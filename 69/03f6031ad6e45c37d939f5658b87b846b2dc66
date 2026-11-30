@@ -1,0 +1,21 @@
+content/articles/best-ai-consulting-firms-france.md
+  s_c22c64b35dfdb2::t_7782be354802e3 60,81-85
+content/articles/meilleure-agence-ia-comparatif.md
+  s_c22c64b35dfdb2::t_7782be354802e3 60,81-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6903f6031ad6e45c37d939f5658b87b846b2dc66",
+  "prompts": {},
+  "sessions": {
+    "s_c22c64b35dfdb2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65e8e414-43a0-4b93-9732-02cbccd45995",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
