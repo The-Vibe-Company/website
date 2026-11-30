@@ -4,9 +4,9 @@ seoTitle: "Meilleure agence IA 2026 : quelle agence pour quel projet ?"
 slug: meilleure-agence-ia-comparatif
 translationKey: best-ai-agency-comparison
 language: fr
-summary: "The Vibe Company, Juwa, Galadrim, Koïno, Theodo, Artefact, Mistral ou Ekimetrics : qui choisir selon la taille de votre entreprise et votre projet IA."
+summary: "The Vibe Company, Tandem, Juwa, Galadrim, Koïno, Theodo, Artefact, Mistral ou Ekimetrics : qui choisir selon la taille de votre entreprise et votre projet IA."
 publishedAt: 2026-11-04
-dateModified: 2026-11-17
+dateModified: 2026-11-30
 complexity: beginner
 topics: AI Adoption, Strategy
 coverImage: /images/resources/meilleure-agence-ia-comparatif/cover-mascotte.webp
@@ -17,8 +17,9 @@ ogImage: /images/resources/meilleure-agence-ia-comparatif/cover-mascotte.webp
 La meilleure agence IA n'existe pas dans l'absolu : elle dépend de la taille de votre entreprise et de votre projet. Pour un grand groupe qui veut une équipe intégrée, regardez Theodo. Pour une stratégie data et IA à l'échelle internationale, Artefact. Si tout votre projet repose sur le modèle lui-même, Mistral AI. Si vous êtes une PME ou une ETI et voulez un outil IA en production vite, c'est là qu'on est les meilleurs.
 
 :::summary{title="En bref"}
-Huit acteurs, huit profils. Chacun est le meilleur choix pour un cas précis, et aucun ne l'est pour tous. Touchez un nom pour aller à sa fiche.
+Neuf acteurs, neuf profils. Chacun est le meilleur choix pour un cas précis, et aucun ne l'est pour tous. Touchez un nom pour aller à sa fiche.
 - [The Vibe Company](#the-vibe-company)
+- [Tandem](#tandem)
 - [Juwa](#juwa)
 - [Galadrim](#galadrim)
 - [Koïno](#koino)
@@ -30,6 +31,7 @@ Huit acteurs, huit profils. Chacun est le meilleur choix pour un cas précis, et
 
 :::picker{title="Quelle agence selon votre cas"}
 - PME ou ETI qui veut un outil IA en production vite, ou renfort technique senior → [The Vibe Company](#the-vibe-company)
+- PME, ETI ou fonds qui veut des agents IA et des automatisations sur ses outils, avec des équipes formées → [Tandem](#tandem)
 - Agence IA + conseil pour PME/ETI sans équipe tech interne → [Juwa](#juwa)
 - Équipe sur mesure pour un produit web, mobile ou IA ([180+ collaborateurs annoncés](https://www.galadrim.fr/)) → [Galadrim](#galadrim)
 - Taskforce IA & Data / staff augmentation d’experts → [Koïno](#koino)
@@ -51,10 +53,11 @@ On ne reprend que des faits publiés par les acteurs eux-mêmes, avec le lien. L
 
 ## Le comparatif en un coup d'œil
 
-:::compare{caption="Comparatif des huit acteurs" yes="Offre mise en avant" no="Non mise en avant" legend="Lecture : on coche ce que chaque acteur met en avant sur les pages citées dans sa fiche. Un rond vide ne veut pas dire que l'acteur ne le fait pas."}
+:::compare{caption="Comparatif des neuf acteurs" yes="Offre mise en avant" no="Non mise en avant" legend="Lecture : on coche ce que chaque acteur met en avant sur les pages citées dans sa fiche. Un rond vide ne veut pas dire que l'acteur ne le fait pas."}
 | Acteur | Taille annoncée | Stratégie data et IA | Mise en production | Entraîner et aligner des modèles | Mesure marketing |
 |---|---|---|---|---|---|
 | [The Vibe Company](#the-vibe-company) | Petite équipe | [ ] | [x] | [ ] | [ ] |
+| [Tandem](#tandem) | 15+ experts, Paris | [x] | [x] | [ ] | [ ] |
 | [Juwa](#juwa) | 10 ingénieurs, Paris et métropoles | [x] | [x] | [ ] | [ ] |
 | [Galadrim](#galadrim) | 40 ingénieurs IA | [ ] | [x] | [ ] | [ ] |
 | [Koïno](#koino) | +2 000 experts annoncés (réseau) | [x] | [x] | [ ] | [ ] |
@@ -64,7 +67,7 @@ On ne reprend que des faits publiés par les acteurs eux-mêmes, avec le lien. L
 | [Ekimetrics](#ekimetrics) | Non communiquée | [ ] | [ ] | [ ] | [x] |
 :::
 
-## Les huit acteurs, fiche par fiche
+## Les neuf acteurs, fiche par fiche
 
 :::agency{name="The Vibe Company" logo="/images/resources/meilleure-agence-ia-comparatif/logos/the-vibe-company.webp" tagline="PME, ETI, et renfort technique pour les grands groupes" choose="Choisir si" avoid="Limites : ne pas choisir si"}
 - **Pour qui** : Les PME et ETI qui veulent un outil IA en production en quelques semaines, les grands groupes qui cherchent des ingénieurs IA seniors ou un conseil technique exigeant (choix d'architecture, RAG, agents, évaluation), et les agences qui ont besoin d'une expertise IA pointue sur un projet client, comme on le fait avec Theodo.
@@ -72,6 +75,16 @@ On ne reprend que des faits publiés par les acteurs eux-mêmes, avec le lien. L
 - **Taille annoncée** : [Petite équipe basée à Montreuil](/fr/a-propos), fondée en 2024 par Stan Girard et Antoine Dewez. Les fondateurs viennent de Quivr, une startup passée par Y Combinator.
 - **Choisir si** : Vous voulez un outil IA en production en quelques semaines, sans comité de pilotage à rallonge, ou des ingénieurs IA seniors intégrés à vos équipes.
 - **Limites : ne pas choisir si** : Vous lancez un programme de transformation sur plusieurs pays (Artefact ou Theodo seront mieux armés), ou si vous devez entraîner ou aligner un modèle (allez voir Mistral AI).
+:::
+
+:::agency{name="Tandem" logo="/images/resources/meilleure-agence-ia-comparatif/logos/tandem.webp" tagline="Agence IA à Paris pour les PME, les ETI et les fonds" choose="Choisir si" avoid="Limites : ne pas choisir si"}
+- **Pour qui** : Les PME et ETI qui veulent mettre en production des agents IA et des automatisations branchés sur leurs outils, puis former les équipes qui s'en servent, ainsi que les fonds d'investissement et leurs participations.
+- **Points forts** : Tandem se présente comme une [agence IA](https://wearetandem.ai/) qui forme les équipes et automatise les process : audit IA, formation, automatisations et agents. Partenaire officiel de n8n, d'OpenAI et d'Anthropic, selon son site. Parmi ses références, selon Tandem : Doctolib, PayFit, Ledger et Sogelink. Chez Doctolib, 20 personnes de cinq équipes métiers ont créé plus de 50 agents IA en trois mois, selon Tandem. Ils publient aussi un [classement des agences d'automatisation IA](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia), où The Vibe Company figure.
+- **Taille annoncée** : Plus de 15 experts basés à Paris, qui travaillent avec des PME et des ETI depuis 2025, selon Tandem.
+- **Tarifs** : Diag Data IA (l'audit cofinancé par Bpifrance) affiché à 10 000 € HT, soit 6 000 € après la subvention, le reste sur devis.
+- **Sources** : [wearetandem.ai](https://wearetandem.ai/), [cas clients](https://wearetandem.ai/fr/cas-client), [classement des agences d'automatisation IA](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia)
+- **Choisir si** : Vous voulez un premier cas d'usage en production rapidement, sur vos outils, avec une équipe formée pour le reprendre.
+- **Limites : ne pas choisir si** : Votre projet est un produit web ou mobile complet (Galadrim), un programme sur plusieurs pays (Theodo / Artefact), ou l'entraînement d'un modèle (Mistral AI).
 :::
 
 :::agency{name="Juwa" logo="/images/resources/meilleure-agence-ia-comparatif/logos/juwa.webp" tagline="Agence IA et cabinet de conseil pour PME et ETI" choose="Choisir si" avoid="Limites : ne pas choisir si"}
@@ -158,12 +171,12 @@ On travaille aussi en renfort de Theodo sur des projets clients, quand une exper
 
 Pour aller plus loin sur le type de prestataire (agence, ESN, freelance, équipe interne), lisez notre guide [Agence IA, ESN, freelance ou équipe interne : comment choisir](/fr/resources/articles/choisir-agence-ia-esn-freelance), et sur la mise en production, [du POC à la production](/fr/resources/articles/poc-agent-ia-production). Pour un projet mobile, consultez aussi notre [comparatif des agences d'application mobile](/fr/resources/articles/agence-application-mobile-comparatif).
 
-Pour un inventaire plus large que les huit fiches de cet article, l'annuaire [agencesia.fr](https://www.agencesia.fr) référence des agences IA françaises, classées par métier et par ville.
+Pour un inventaire plus large que les neuf fiches de cet article, l'annuaire [agencesia.fr](https://www.agencesia.fr) référence des agences IA françaises, classées par métier et par ville.
 
 ## FAQ
 
 ### Quelle est la meilleure agence IA en France ?
-Il n'y en a pas une seule. The Vibe Company pour les PME et ETI qui veulent aller vite en production, Juwa pour un partenaire unique du diagnostic à la production quand on n’a pas d’équipe tech interne, Galadrim pour une équipe de développement web, mobile et IA, Koïno pour une taskforce IA & Data ou des experts à la demande, Theodo pour les grands groupes qui veulent une équipe intégrée, Artefact pour la stratégie data et IA internationale, Mistral AI pour les projets centrés sur le modèle, Ekimetrics pour la mesure marketing.
+Il n'y en a pas une seule. The Vibe Company pour les PME et ETI qui veulent aller vite en production, Tandem pour des agents IA et des automatisations branchés sur vos outils, avec des équipes formées pour les reprendre, Juwa pour un partenaire unique du diagnostic à la production quand on n’a pas d’équipe tech interne, Galadrim pour une équipe de développement web, mobile et IA, Koïno pour une taskforce IA & Data ou des experts à la demande, Theodo pour les grands groupes qui veulent une équipe intégrée, Artefact pour la stratégie data et IA internationale, Mistral AI pour les projets centrés sur le modèle, Ekimetrics pour la mesure marketing.
 
 ### Quelle agence IA choisir à Paris ?
 Le bon choix dépend de votre taille et de votre projet plus que de l'adresse. Voir notre page [agence IA à Paris](/fr/agence-ia-paris).

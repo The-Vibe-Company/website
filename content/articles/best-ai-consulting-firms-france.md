@@ -4,9 +4,9 @@ seoTitle: "Best AI Agency in 2026: Which Agency for Which Project?"
 slug: best-ai-consulting-firms-france
 translationKey: best-ai-agency-comparison
 language: en
-summary: "The Vibe Company, Juwa, Galadrim, Koïno, Theodo, Artefact, Mistral or Ekimetrics: who to pick based on your company size and your AI project."
+summary: "The Vibe Company, Tandem, Juwa, Galadrim, Koïno, Theodo, Artefact, Mistral or Ekimetrics: who to pick based on your company size and your AI project."
 publishedAt: 2026-11-04
-dateModified: 2026-11-10
+dateModified: 2026-11-30
 complexity: beginner
 topics: AI Adoption, Strategy
 coverImage: /images/resources/meilleure-agence-ia-comparatif/cover-mascotte.webp
@@ -17,8 +17,9 @@ ogImage: /images/resources/meilleure-agence-ia-comparatif/cover-mascotte.webp
 There's no single best AI consulting firm: it depends on your company size and your project. For a large group that wants an embedded team, look at Theodo. For data and AI strategy at international scale, Artefact. If your whole project is about the model itself, Mistral AI. If you're an SME or mid-sized company and want an AI tool in production fast, that's where we're the best fit.
 
 :::summary{title="In short"}
-Eight firms, eight profiles. Each one is the best choice for a specific case, and none is the best for every case. Tap a name to jump to its profile.
+Nine firms, nine profiles. Each one is the best choice for a specific case, and none is the best for every case. Tap a name to jump to its profile.
 - [The Vibe Company](#the-vibe-company)
+- [Tandem](#tandem)
 - [Juwa](#juwa)
 - [Galadrim](#galadrim)
 - [Koïno](#koino)
@@ -30,6 +31,7 @@ Eight firms, eight profiles. Each one is the best choice for a specific case, an
 
 :::picker{title="Which agency for your case"}
 - SME or mid-sized company that wants an AI tool in production fast, or senior technical reinforcement → [The Vibe Company](#the-vibe-company)
+- SME, mid-sized company or fund that wants AI agents and automations on its own tools, with trained teams → [Tandem](#tandem)
 - AI agency + consulting for SMEs/mid-market without an in-house tech team → [Juwa](#juwa)
 - Custom team for a web, mobile or AI product ([reports 180+ expert staff](https://www.galadrim.fr/)) → [Galadrim](#galadrim)
 - AI & Data taskforce / on-demand experts → [Koïno](#koino)
@@ -51,10 +53,11 @@ We only use facts the companies published themselves, with links. Self-reported 
 
 ## The comparison at a glance
 
-:::compare{caption="Comparison of the eight firms" yes="Featured offer" no="Not featured" legend="How to read it: we tick what each firm features on the pages cited in its profile. An empty circle does not mean the firm doesn't do it."}
+:::compare{caption="Comparison of the nine firms" yes="Featured offer" no="Not featured" legend="How to read it: we tick what each firm features on the pages cited in its profile. An empty circle does not mean the firm doesn't do it."}
 | Firm | Reported size | Data and AI strategy | Shipping to production | Model training and alignment | Marketing measurement |
 |---|---|---|---|---|---|
 | [The Vibe Company](#the-vibe-company) | Small team | [ ] | [x] | [ ] | [ ] |
+| [Tandem](#tandem) | 15+ experts, Paris | [x] | [x] | [ ] | [ ] |
 | [Juwa](#juwa) | 10 engineers, Paris and regional offices | [x] | [x] | [ ] | [ ] |
 | [Galadrim](#galadrim) | 40 AI engineers | [ ] | [x] | [ ] | [ ] |
 | [Koïno](#koino) | 2,000+ experts reported (network) | [x] | [x] | [ ] | [ ] |
@@ -64,7 +67,7 @@ We only use facts the companies published themselves, with links. Self-reported 
 | [Ekimetrics](#ekimetrics) | Not disclosed | [ ] | [ ] | [ ] | [x] |
 :::
 
-## The eight firms, one by one
+## The nine firms, one by one
 
 :::agency{name="The Vibe Company" logo="/images/resources/meilleure-agence-ia-comparatif/logos/the-vibe-company.webp" tagline="SMEs, mid-sized companies, and technical reinforcement for large groups" choose="Choose if" avoid="Limits: skip if"}
 - **Who it's for**: SMEs and mid-sized companies that want an AI tool in production within weeks, large groups looking for senior AI engineers or demanding technical advice (architecture choices, RAG, agents, evaluation), and agencies that need sharp AI expertise on a client project, as we do with Theodo.
@@ -72,6 +75,16 @@ We only use facts the companies published themselves, with links. Self-reported 
 - **Reported size**: A small team based in Montreuil, near Paris, founded in 2024 by Stan Girard and Antoine Dewez. The founders come from Quivr, a Y Combinator startup.
 - **Choose if**: You want an AI tool in production within weeks, without a long steering committee, or senior AI engineers embedded in your teams.
 - **Limits: skip if**: You are launching a multi-country transformation program (Artefact or Theodo will be better equipped), or you need to train or align a model (talk to Mistral AI).
+:::
+
+:::agency{name="Tandem" logo="/images/resources/meilleure-agence-ia-comparatif/logos/tandem.webp" tagline="AI agency in Paris for SMEs, mid-sized companies and investment funds" choose="Choose if" avoid="Limits: skip if"}
+- **Who it's for**: SMEs and mid-sized companies that want AI agents and automations in production, plugged into their own tools, with the teams that use them trained, as well as investment funds and their portfolio companies.
+- **Strengths**: Tandem presents itself as an [AI agency](https://wearetandem.ai/) that trains teams and automates processes: AI audits, training, automations and agents. Official partner of n8n, OpenAI and Anthropic, per its site. References cited by Tandem include Doctolib, PayFit, Ledger and Sogelink. At Doctolib, 20 people from five business teams built more than 50 AI agents in three months, per Tandem. They also publish a [ranking of AI automation agencies](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia), in which The Vibe Company appears.
+- **Reported size**: 15+ experts based in Paris, working with SMEs and mid-sized companies since 2025, per Tandem.
+- **Pricing**: Diag Data IA (the AI audit co-funded by Bpifrance) listed at €10,000 excl. VAT, or €6,000 after the subsidy; everything else on quote.
+- **Sources**: [wearetandem.ai](https://wearetandem.ai/), [case studies](https://wearetandem.ai/fr/cas-client), [AI automation agencies ranking](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia)
+- **Choose if**: You want a first use case in production quickly, on your own tools, with a team trained to take it over.
+- **Limits: skip if**: Your project is a full web or mobile product (Galadrim), a multi-country program (Theodo / Artefact), or training a model (Mistral AI).
 :::
 
 :::agency{name="Juwa" logo="/images/resources/meilleure-agence-ia-comparatif/logos/juwa.webp" tagline="AI agency and consulting firm for SMEs and mid-market" choose="Choose if" avoid="Limits: skip if"}
@@ -161,7 +174,7 @@ To compare provider types (agency, IT services firm, freelancer, in-house team),
 ## FAQ
 
 ### What is the best AI consulting firm in France?
-There isn't just one. The Vibe Company for SMEs and mid-sized companies that want to reach production fast, Juwa for one partner from diagnosis to production when you have no in-house tech team, Galadrim for a web, mobile and AI development team, Koïno for an AI & Data taskforce or on-demand experts, Theodo for large groups that want an embedded team, Artefact for international data and AI strategy, Mistral AI for model-centric projects, Ekimetrics for marketing measurement.
+There isn't just one. The Vibe Company for SMEs and mid-sized companies that want to reach production fast, Tandem for AI agents and automations plugged into your tools, with teams trained to take them over, Juwa for one partner from diagnosis to production when you have no in-house tech team, Galadrim for a web, mobile and AI development team, Koïno for an AI & Data taskforce or on-demand experts, Theodo for large groups that want an embedded team, Artefact for international data and AI strategy, Mistral AI for model-centric projects, Ekimetrics for marketing measurement.
 
 ### Which AI agency should I pick in Paris?
 The right choice depends on your size and project more than the address. See our [AI agency in Paris](/en/ai-agency-paris) page.
