@@ -4,22 +4,22 @@ seoTitle: "IA et journalisme : 7 usages concrets dans les rédactions"
 slug: ia-generative-medias
 translationKey: generative-ai-media-newsrooms
 language: fr
-summary: "IA et journalisme : 7 usages concrets dans les rédactions, des exemples français (Ouest-France, RSF, AFP), les garde-fous, la Charte de Paris et l'AI Act."
-seoDescription: "IA et journalisme : 7 usages concrets en rédaction, des exemples français (Ouest-France, RSF, AFP) et les garde-fous à poser avant de publier un texte."
+summary: "IA et journalisme : 7 usages concrets dans les rédactions, des exemples français (Ouest-France, RSF, Sciences Po), les garde-fous, la Charte de Paris et l'AI Act."
+seoDescription: "IA et journalisme : 7 usages concrets en rédaction, des exemples français (Ouest-France, RSF, Sciences Po) et les garde-fous à poser avant de publier un texte."
 publishedAt: 2026-11-02
 dateModified: 2026-11-30
 complexity: beginner
 topics: AI Adoption, AI Agents, Strategy
 coverImage: /images/resources/ia-generative-medias/cover-mascotte.webp
-coverAlt: "La mascotte, loupe en main sur un bureau de rédaction, regarde une petite presse transformer un journal en vidéo, podcast et format mobile, devant des tiroirs d'archives"
+coverAlt: "La mascotte, loupe en main dans une rédaction, regarde une presse transformer un journal en vidéo, podcast et format mobile"
 ogImage: /images/resources/ia-generative-medias/cover-mascotte.webp
 ---
 
-**La réponse courte.** Entre IA et journalisme, le partage des rôles est net : l'outil prépare, un journaliste vérifie et signe. En rédaction, l'IA générative sert surtout à transcrire, veiller, fouiller les archives, décliner un sujet, aider à l'édition, dépouiller des documents et contrôler la qualité. Elle ne remplace ni le terrain ni la décision de publier.
+**La réponse courte.** Entre IA et journalisme, le partage des rôles est net : l'outil prépare, un journaliste vérifie et signe. En rédaction, l'IA générative, c'est-à-dire des modèles qui produisent du texte, du son ou des images à partir d'une consigne, sert surtout à transcrire, veiller, fouiller les archives, décliner un sujet, aider à l'édition, dépouiller des documents et contrôler la qualité. Elle ne remplace ni le terrain ni la décision de publier.
 
 *Mis à jour le 30 novembre 2026 : exemples de médias français ajoutés.*
 
-On voit beaucoup de démos de ChatGPT qui « écrit un article ». Les rédactions gagnent surtout du temps ailleurs, sur les tâches de fond qui mangent les journées : la transcription d'une interview d'une heure, le tri de 400 communiqués, la recherche d'une photo de 2009 dans un fonds mal indexé. Voici les sept usages, chacun avec un exemple réel et son garde-fou.
+Les démos de ChatGPT qui « écrit un article » se multiplient. Les rédactions gagnent surtout du temps ailleurs, sur les tâches de fond qui mangent les journées : la transcription d'une interview d'une heure, le tri de 400 communiqués, la recherche d'une photo de 2009 dans un fonds mal indexé. Voici les sept usages, la plupart avec un exemple réel, et le garde-fou de chacun.
 
 ## Les rédactions utilisent-elles vraiment l'IA ?
 
@@ -30,31 +30,25 @@ Oui, surtout pour les tâches de fond, et avec des résultats encore inégaux. L
 - **44 %** décrivent les résultats de leurs projets IA comme « prometteurs », **42 %** comme « limités ».
 - **67 %** disent n'avoir supprimé aucun poste grâce à l'IA.
 
-Bref, tout le monde s'y met, mais peu de projets changent vraiment les choses. Ce qui fait la différence, c'est le choix de l'usage et la façon de brancher [des outils d'IA pour les rédactions](/fr/ia-medias) dans le travail de tous les jours.
-
-## Que font déjà les médias français ?
-
-Les projets rendus publics touchent aux archives, à la traçabilité des sources et à la formation des journalistes. En voici trois. Chacun renvoie à sa source.
-
-| Acteur | Ce qu'il fait avec l'IA | Date |
-|---|---|---|
-| Ouest-France, CNRS, Université de Rennes | Laboratoire commun Synapses sur les archives du journal | 14 janvier 2025 |
-| RSF et l'Alliance de la presse d'information générale | Prototype Spinoza pour couvrir le changement climatique | 16 mai 2024 |
-| École de journalisme de Sciences Po | Cours obligatoire en M1 et prototypes d'étudiants | Depuis 2022-2023 |
-
-**Ouest-France ouvre ses archives à la recherche.** Le 14 janvier 2025, à Médias en Seine, Ouest-France, le CNRS et l'Université de Rennes ont présenté Synapses, un laboratoire commun. Selon le [communiqué de l'ANR](https://anr.fr/fr/actus/details/news/ia-et-medias-ouest-france-le-cnrs-et-luniversite-de-rennes-avec-le-soutien-de-lanr-creent-un/), c'est le premier LabCom qui associe un organe de presse et la recherche académique. Le fonds du journal compte plus de 105 millions de documents, de 1899 à nos jours, dont 48 millions d'articles et 38 millions de photos. L'ANR apporte 363 000 €. Le programme prévoit d'analyser les archives photographiques, de traiter plus de 100 ans d'archives textuelles et de visualiser des informations complexes. Objectif affiché : garder la souveraineté sur ses données et respecter les droits des personnes citées, photographiées ou enregistrées.
-
-**RSF et l'Alliance testent Spinoza sur le climat.** Le 16 mai 2024, RSF et l'Alliance de la presse d'information générale ont [dévoilé le prototype Spinoza](https://www.alliancepresse.fr/actualite/lintelligence-artificielle-au-service-du-journalisme-rsf-et-lalliance-devoilent-le-prototype-spinoza/). Premier cas d'usage : la couverture du changement climatique. L'outil s'appuie sur une base qualifiée de 12 000 articles de presse et rapports scientifiques sur le climat. Transparence et traçabilité des sources sont au centre. Au lancement, une dizaine de journalistes issus de 12 médias membres de l'Alliance le testaient.
-
-**Sciences Po forme ses étudiants de M1.** Depuis 2022-2023, tous les étudiants de M1 de l'École de journalisme suivent le cours « faire travailler l'IA au service du journalisme », en français et en anglais. Il est obligatoire. L'école le raconte dans [un article du 18 avril 2025](https://www.sciencespo.fr/ecole-journalisme/fr/actualites/l-ia-au-service-du-journalisme/). Le 17 avril 2025, une master class a présenté des prototypes pensés pour des médias existants, dans le respect des chartes déontologiques. L'un d'eux classe automatiquement les quelque 500 articles publiés chaque semaine par Libération en quatre catégories de besoins du public. C'est un prototype d'étudiants, imaginé pour Libération.
-
-L'AFP mène de son côté le projet MediaGen. On y participe. Il est décrit plus bas, dans la section « Ce qu'on construit avec l'AFP dans MediaGen ».
+Bref, tout le monde s'y met. Peu de projets changent vraiment les choses. Ce qui fait la différence, c'est le choix de l'usage et la façon de brancher [des outils d'IA pour les rédactions](/fr/ia-medias) dans le travail de tous les jours.
 
 ## Les 7 usages concrets
 
+Le tableau résume chaque usage, l'exemple cité plus bas et son garde-fou.
+
+| Usage | Exemple déjà cité | Garde-fou |
+|---|---|---|
+| 1. Transcrire, traduire, sous-titrer | New York Times : des milliers de podcasts et de vidéos transcrits en deux semaines | Vérifier chaque citation sur l'enregistrement |
+| 2. La veille augmentée | Helsingin Sanomat (chaînes Telegram), FactGenie chez Reuters | Chaque alerte renvoie à sa source |
+| 3. Fouiller les archives | Synapses, laboratoire commun d'Ouest-France, du CNRS et de l'Université de Rennes | Afficher le document source, sa date et ses droits d'usage |
+| 4. Décliner un sujet en plusieurs formats | Outil d'aide à la production prévu dans MediaGen (AFP) | Partir d'un texte relu, relire chaque déclinaison |
+| 5. Aider à l'édition | Prototype d'étudiants de Sciences Po imaginé pour Libération | L'IA propose, le secrétaire de rédaction choisit |
+| 6. Dépouiller des documents pour une enquête | Djinn chez iTromsø, Spinoza de RSF et de l'Alliance | Recouper à la main tout ce qui sort |
+| 7. Contrôler la qualité avant publication | Repérage des biais prévu dans MediaGen (AFP) | L'outil signale, le journaliste décide |
+
 ### 1. Transcrire, traduire, sous-titrer
 
-C'est l'usage le plus répandu, et le moins risqué. Une interview, une conférence de presse ou une vidéo devient du texte exploitable en quelques minutes, puis une traduction de travail.
+C'est l'usage le plus répandu. Et le moins risqué. Une interview, une conférence de presse ou une vidéo devient du texte exploitable en quelques minutes, puis une traduction de travail.
 
 Pour donner une idée de l'échelle : selon le Reuters Institute, le New York Times a transcrit des milliers de podcasts et de vidéos pour analyser les prises de parole de Charlie Kirk. Le travail a pris deux semaines. Des enquêtes comparables prenaient auparavant un an ou plus.
 
@@ -66,13 +60,15 @@ Demandez à une rédaction ce qui coince, et le flux de veille saturé arrive vi
 
 Deux exemples cités par le Reuters Institute : Helsingin Sanomat, en Finlande, fait tourner des bots qui surveillent des chaînes Telegram russophones publiques et alertent les journalistes. L'agence Reuters utilise FactGenie, qui extrait les faits clés des communiqués pour que les journalistes les vérifient vite. 150 journalistes s'en servent, et le temps moyen d'envoi de certaines alertes a été divisé par deux.
 
-**Garde-fou :** la veille propose, elle ne publie rien. Chaque alerte renvoie à sa source d'origine, pour qu'on puisse la vérifier en un clic.
+**Garde-fou :** la veille propose. Elle ne publie rien. Chaque alerte renvoie à sa source d'origine, vérifiable en un clic.
 
 ### 3. Fouiller les archives
 
 Beaucoup de médias ont un énorme fonds texte, photo et vidéo dont ils se servent peu, parce que la recherche par mots-clés ne retrouve que ce qui a été bien indexé. La recherche sémantique et multimodale permet de chercher par sens (« manifestation d'agriculteurs devant une préfecture, de nuit ») et de retrouver images et extraits vidéo, pas seulement des articles.
 
-Techniquement, c'est un RAG appliqué à un fonds d'archives. On explique le principe dans notre guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise).
+Ouest-France s'y attaque avec Synapses, son laboratoire commun avec le CNRS et l'Université de Rennes, présenté le 14 janvier 2025 : plus de 105 millions de documents, de 1899 à nos jours, dont 48 millions d'articles et 38 millions de photos. Selon le [communiqué de l'ANR](https://anr.fr/fr/actus/details/news/ia-et-medias-ouest-france-le-cnrs-et-luniversite-de-rennes-avec-le-soutien-de-lanr-creent-un/), c'est le premier LabCom qui associe un organe de presse et la recherche académique. L'ANR apporte 363 000 €. Le programme prévoit d'analyser les archives photographiques, de traiter plus de 100 ans d'archives textuelles et de visualiser des informations complexes. Objectif affiché : garder la souveraineté sur ses données et respecter les droits des personnes citées, photographiées ou enregistrées.
+
+Techniquement, c'est un RAG appliqué à un fonds d'archives : le modèle répond à partir des documents qu'il retrouve. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) en explique le principe.
 
 **Garde-fou :** l'outil doit afficher le document source, sa date et ses droits d'usage. Ressortir une archive sans son contexte, c'est s'exposer à une erreur.
 
@@ -80,29 +76,33 @@ Techniquement, c'est un RAG appliqué à un fonds d'archives. On explique le pri
 
 Un même sujet doit vivre en article, en version courte pour le mobile, en script vidéo, en newsletter, parfois en audio. L'IA générative produit des premières versions de ces déclinaisons à partir du papier validé.
 
-**Garde-fou :** on part toujours d'un texte déjà relu, jamais d'une dépêche brute. Chaque déclinaison est relue avant publication, car un résumé peut déplacer le sens d'une phrase.
+**Garde-fou :** le point de départ est toujours un texte déjà relu, jamais une dépêche brute. Chaque déclinaison est relue avant publication, car un résumé peut déplacer le sens d'une phrase.
 
 ### 5. Aider à l'édition
 
 Propositions de titres, chapôs, résumés, texte alternatif pour les images, mots-clés et métadonnées, respect du guide de style maison intégré au CMS. Le Reuters Institute les cite parmi les usages déjà courants en rédaction.
 
-**Garde-fou :** l'IA propose plusieurs options, le secrétaire de rédaction choisit. Un titre qui promet plus que l'article est un problème éditorial, que l'outil l'ait écrit ou non.
+À l'École de journalisme de Sciences Po, tous les étudiants de M1 suivent depuis 2022-2023 le cours « faire travailler l'IA au service du journalisme », en français et en anglais. Il est obligatoire. L'école le raconte dans [un article du 18 avril 2025](https://www.sciencespo.fr/ecole-journalisme/fr/actualites/l-ia-au-service-du-journalisme/). Le 17 avril 2025, une master class a présenté des prototypes pensés pour des médias existants, dans le respect des chartes déontologiques. L'un d'eux, imaginé pour Libération, classerait automatiquement les quelque 500 articles publiés chaque semaine par le journal en quatre catégories de besoins du public. C'est un prototype d'étudiants.
+
+**Garde-fou :** l'IA propose plusieurs options. Le secrétaire de rédaction choisit. Un titre qui promet plus que l'article est un problème éditorial, que l'outil l'ait écrit ou non.
 
 ### 6. Dépouiller des documents pour une enquête
 
 Rapports publics, décisions de justice, budgets, fuites de milliers de pages : l'IA peut lire en masse, extraire des entités, repérer des incohérences et pointer les passages à lire en premier. Le Reuters Institute cite iTromsø, un média local norvégien, dont l'outil Djinn fouille des documents publics et a mené à plusieurs scoops. La rédaction dit que ça lui libère du temps pour aller sur le terrain.
 
-**Garde-fou :** l'IA trouve des pistes, les journalistes établissent les faits. Tout ce qui sort d'un dépouillement automatique se recoupe à la main.
+En France, RSF et l'Alliance de la presse d'information générale ont [dévoilé le prototype Spinoza](https://www.alliancepresse.fr/actualite/lintelligence-artificielle-au-service-du-journalisme-rsf-et-lalliance-devoilent-le-prototype-spinoza/) le 16 mai 2024. Premier cas d'usage : la couverture du changement climatique. L'outil s'appuie sur une base qualifiée de 12 000 articles de presse et rapports scientifiques sur le climat. Transparence et traçabilité des sources sont au centre. Au lancement, une dizaine de journalistes issus de 12 médias membres de l'Alliance le testaient.
+
+**Garde-fou :** l'IA trouve des pistes. Les journalistes établissent les faits. Tout ce qui sort d'un dépouillement automatique se recoupe à la main.
 
 ### 7. Contrôler la qualité avant publication
 
-On en parle peu, et c'est peut-être le plus utile : relire un papier pour repérer un chiffre qui ne correspond pas à la source, une formulation biaisée, un nom mal orthographié, une affirmation sans attribution. C'est d'ailleurs l'un des trois outils du projet MediaGen de l'AFP : repérer les biais qui nuiraient à la qualité de l'information.
+Usage peu cité, et peut-être le plus utile : relire un papier pour repérer un chiffre qui ne correspond pas à la source, une formulation biaisée, un nom mal orthographié, une affirmation sans attribution. C'est d'ailleurs l'un des trois outils du projet MediaGen de l'AFP : repérer les biais qui nuiraient à la qualité de l'information.
 
-**Garde-fou :** l'outil signale, il ne corrige pas en silence. Le journaliste voit chaque alerte et décide.
+**Garde-fou :** l'outil signale, il ne corrige pas en silence. Le journaliste voit chaque alerte. Il décide.
 
 ## Que ne faut-il pas confier à l'IA ?
 
-Le reportage, l'analyse et l'arbitrage éditorial restent aux journalistes. On automatise ce qui est structuré et vérifiable, dans un cadre fixé par la rédaction. Deux cas le montrent.
+Le reportage, l'analyse et l'arbitrage éditorial restent aux journalistes. L'automatisation vise ce qui est structuré et vérifiable, dans un cadre fixé par la rédaction. Deux cas le montrent.
 
 En janvier 2023, CNET a dû corriger 41 de ses 77 articles financiers générés par IA après un audit interne, selon [The Verge](https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures). Erreurs de calcul, formulations floues, passages repris d'ailleurs. Le site affirmait pourtant que des éditeurs relisaient.
 
@@ -120,11 +120,11 @@ En pratique, le bon réflexe est le même dans les deux cas : un humain identifi
 
 ## Une rédaction ouvre son SI à des contenus qu'elle ne maîtrise pas
 
-On l'oublie souvent. Un outil de veille ou de dépouillement lit forcément des contenus extérieurs : communiqués, pages web, PDF reçus d'une source inconnue. C'est exactement là que se loge l'injection de prompt indirecte, première vulnérabilité du classement [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) : une instruction cachée dans un document modifie le comportement du modèle qui le lit.
+Point souvent oublié. Un outil de veille ou de dépouillement lit forcément des contenus extérieurs : communiqués, pages web, PDF reçus d'une source inconnue. C'est exactement là que se loge l'injection de prompt indirecte, première vulnérabilité du classement [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) : une instruction cachée dans un document modifie le comportement du modèle qui le lit.
 
-On peut confier une partie de cette défense à des agents. Un agent de contrôle rejoue une batterie de documents piégés à chaque modification de l'outil, vérifie que l'assistant n'a que des droits de lecture et jamais celui de publier dans le CMS, et que les clés d'accès ne traînent pas dans les prompts ou les logs. On détaille cette approche dans [agents IA pour durcir un SaaS](/fr/resources/articles/agents-ia-durcir-saas).
+Une partie de cette défense peut revenir à des agents. Un agent de contrôle rejoue une batterie de documents piégés à chaque modification de l'outil, vérifie que l'assistant n'a que des droits de lecture et jamais celui de publier dans le CMS, et que les clés d'accès ne traînent pas dans les prompts ou les logs. L'article [agents IA pour durcir un SaaS](/fr/resources/articles/agents-ia-durcir-saas) détaille cette approche.
 
-## Ce qu'on construit avec l'AFP dans MediaGen
+## Ce que The Vibe Company construit avec l'AFP dans MediaGen
 
 [MediaGen](/fr/case-studies/afp) est le projet d'IA générative de l'AFP, sélectionné dans le cadre de France 2030 et soutenu par Bpifrance, avec un budget total de 4 M€ sur 24 mois. Le consortium réunit Quivr/The Vibe Company, Kairntech et Dawex. Le projet doit livrer trois outils aux rédactions :
 
@@ -134,16 +134,16 @@ On peut confier une partie de cette défense à des agents. Un agent de contrôl
 
 Une partie des composants sera publiée en licence libre. Et tout est conçu pour rester sous le contrôle des journalistes. Comme le dit Fabrice Fries, PDG de l'AFP, dans le [communiqué de lancement](https://www.afp.com/fr/lagence/notre-actualite/communiques-de-presse/lafp-lance-mediagen-un-projet-dia-generative-au) : « MediaGen est un des rares projets France 2030 consacrés aux médias. Il doit démontrer que l'innovation en intelligence artificielle peut se faire au service d'une information fiable, responsable et indépendante. »
 
-Pour être clair, The Vibe Company est membre du consortium technique. On construit les outils, on n'est pas l'AFP, et on ne monte pas de dossiers France 2030. Pour le panorama des aides, voir [financer un projet IA : CIR, CII et France 2030](/fr/resources/articles/financer-projet-ia-cir-cii-france-2030).
+Pour être clair, The Vibe Company est membre du consortium technique. L'agence construit les outils. Elle n'est pas l'AFP et ne monte pas de dossiers France 2030. Pour le panorama des aides, voir [financer un projet IA : CIR, CII et France 2030](/fr/resources/articles/financer-projet-ia-cir-cii-france-2030).
 
 ## Par où commencer
 
 1. **Choisir un seul workflow douloureux.** La veille d'un service, la transcription des interviews, la recherche photo. Pas « l'IA dans la rédaction ».
 2. **Fixer des critères mesurables.** Temps gagné, volume traité, et surtout taux d'acceptation par les journalistes : combien de suggestions sont gardées telles quelles.
-3. **Démarrer en mode brouillon.** L'outil suggère, rien ne part sans validation. On élargit quand les chiffres tiennent.
-4. **Passer en production proprement.** Droits d'accès, journaux, tests, documentation, et quelqu'un en interne qui sait faire tourner l'outil. Notre [checklist du POC à la production](/fr/resources/articles/poc-agent-ia-production) détaille cette étape.
+3. **Démarrer en mode brouillon.** L'outil suggère. Rien ne part sans validation. Le périmètre s'élargit quand les chiffres tiennent.
+4. **Passer en production proprement.** Droits d'accès, journaux, tests, documentation, et quelqu'un en interne qui sait faire tourner l'outil. La [checklist du POC à la production](/fr/resources/articles/poc-agent-ia-production) détaille cette étape.
 
-Pour le détail de notre offre, voir notre page [IA pour les médias](/fr/ia-medias).
+Pour le détail de l'offre, voir la page [IA pour les médias](/fr/ia-medias).
 
 ## FAQ
 
@@ -173,6 +173,6 @@ MediaGen est le projet d'IA générative de l'AFP, sélectionné par France 2030
 
 ## Un outil IA pour votre rédaction ?
 
-The Vibe Company est une [agence IA à Paris](/fr/agence-ia-paris). On construit des outils d'IA générative pour les rédactions, jusqu'en production, et on travaille avec l'AFP sur MediaGen. En 30 minutes, on regarde vos flux, vos sources et vos archives, et on vous dit quel premier outil a du sens.
+The Vibe Company est une [agence IA à Paris](/fr/agence-ia-paris). Elle construit des outils d'IA générative pour les rédactions, jusqu'en production, et travaille avec l'AFP sur MediaGen. En 30 minutes, l'équipe regarde vos flux, vos sources et vos archives, et vous dit quel premier outil a du sens.
 
 [Réserver 30 minutes pour en parler →](https://cal.com/stangirard/thevibecompany)
