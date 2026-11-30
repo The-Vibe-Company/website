@@ -1,6 +1,6 @@
 ---
-title: "Autoresearch : +8,5 points sur un vrai moteur de recherche"
-seoTitle: "Autoresearch : +8,5 points sur un vrai moteur de recherche"
+title: "Autoresearch de Karpathy testée sur un moteur de recherche"
+seoTitle: "Autoresearch de Karpathy testée sur un moteur de recherche"
 seoDescription: "Autoresearch hors entraînement de modèle : 508 essais sur un moteur de recherche, +8,5 points de nDCG@10, 31 % de mémoire en moins, une évaluation verrouillée."
 slug: autoresearch-moteur-de-recherche
 translationKey: autoresearch-search-engine

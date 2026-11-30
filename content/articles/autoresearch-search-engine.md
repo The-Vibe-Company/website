@@ -1,6 +1,6 @@
 ---
-title: "Autoresearch: +8.5 points on a real news search engine"
-seoTitle: "Autoresearch: +8.5 points on a real news search engine"
+title: "Karpathy's autoresearch, tested on a news search engine"
+seoTitle: "Karpathy's autoresearch, tested on a news search engine"
 seoDescription: "Autoresearch beyond model training: 508 runs on a news search engine, +8.5 points of nDCG@10, 31% less vector memory, and an evaluation locked before the loop."
 slug: autoresearch-search-engine
 translationKey: autoresearch-search-engine
