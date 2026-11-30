@@ -57,7 +57,7 @@ On ne reprend que des faits publiés par les acteurs eux-mêmes, avec le lien. L
 | Acteur | Taille annoncée | Stratégie data et IA | Mise en production | Entraîner et aligner des modèles | Mesure marketing |
 |---|---|---|---|---|---|
 | [The Vibe Company](#the-vibe-company) | Petite équipe | [ ] | [x] | [ ] | [ ] |
-| [Tandem](#tandem) | 15+ experts, Paris | [x] | [x] | [ ] | [ ] |
+| [Tandem](#tandem) | Équipe resserrée, Paris | [x] | [x] | [ ] | [ ] |
 | [Juwa](#juwa) | 10 ingénieurs, Paris et métropoles | [x] | [x] | [ ] | [ ] |
 | [Galadrim](#galadrim) | 40 ingénieurs IA | [ ] | [x] | [ ] | [ ] |
 | [Koïno](#koino) | +2 000 experts annoncés (réseau) | [x] | [x] | [ ] | [ ] |
@@ -78,11 +78,11 @@ On ne reprend que des faits publiés par les acteurs eux-mêmes, avec le lien. L
 :::
 
 :::agency{name="Tandem" logo="/images/resources/meilleure-agence-ia-comparatif/logos/tandem.webp" tagline="Agence IA à Paris pour les PME, les ETI et les fonds" choose="Choisir si" avoid="Limites : ne pas choisir si"}
-- **Pour qui** : Les PME et ETI qui veulent mettre en production des agents IA et des automatisations branchés sur leurs outils, puis former les équipes qui s'en servent, ainsi que les fonds d'investissement et leurs participations.
-- **Points forts** : Tandem se présente comme une [agence IA](https://wearetandem.ai/) qui forme les équipes et automatise les process : audit IA, formation, automatisations et agents. Partenaire officiel de n8n, d'OpenAI et d'Anthropic, selon son site. Parmi ses références, selon Tandem : Doctolib, PayFit, Ledger et Sogelink. Chez Doctolib, 20 personnes de cinq équipes métiers ont créé plus de 50 agents IA en trois mois, selon Tandem. Ils publient aussi un [classement des agences d'automatisation IA](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia), où The Vibe Company figure.
-- **Taille annoncée** : Plus de 15 experts basés à Paris, qui travaillent avec des PME et des ETI depuis 2025, selon Tandem.
-- **Tarifs** : Diag Data IA (l'audit cofinancé par Bpifrance) affiché à 10 000 € HT, soit 6 000 € après la subvention, le reste sur devis.
-- **Sources** : [wearetandem.ai](https://wearetandem.ai/), [cas clients](https://wearetandem.ai/fr/cas-client), [classement des agences d'automatisation IA](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia)
+- **Pour qui** : Les PME et ETI qui veulent mettre en production des agents IA et des automatisations branchés sur leurs outils, puis former les équipes qui s'en servent, et les fonds d'investissement avec leurs participations.
+- **Points forts** : Tandem est une [agence IA](https://wearetandem.ai/), partenaire officiel de n8n, OpenAI et Anthropic. Depuis 2025, Tandem travaille avec des entreprises comme Doctolib, PayFit, Ledger et Sogelink, et avec des fonds d'investissement comme InfraVia. Chez Doctolib, 20 personnes de cinq équipes commerciales ont créé plus de 50 agents IA en trois mois. Ils publient aussi un [classement des agences d'automatisation IA](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia), où The Vibe Company figure.
+- **Taille annoncée** : Équipe resserrée basée à Paris.
+- **Tarifs** : Diag Data IA entre 5 000 et 15 000 € HT, 6 000 € après subvention Bpifrance, le reste sur devis.
+- **Sources** : [wearetandem.ai](https://wearetandem.ai/), [wearetandem.ai/fr/cas-client](https://wearetandem.ai/fr/cas-client)
 - **Choisir si** : Vous voulez un premier cas d'usage en production rapidement, sur vos outils, avec une équipe formée pour le reprendre.
 - **Limites : ne pas choisir si** : Votre projet est un produit web ou mobile complet (Galadrim), un programme sur plusieurs pays (Theodo / Artefact), ou l'entraînement d'un modèle (Mistral AI).
 :::

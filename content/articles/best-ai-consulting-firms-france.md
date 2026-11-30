@@ -57,7 +57,7 @@ We only use facts the companies published themselves, with links. Self-reported 
 | Firm | Reported size | Data and AI strategy | Shipping to production | Model training and alignment | Marketing measurement |
 |---|---|---|---|---|---|
 | [The Vibe Company](#the-vibe-company) | Small team | [ ] | [x] | [ ] | [ ] |
-| [Tandem](#tandem) | 15+ experts, Paris | [x] | [x] | [ ] | [ ] |
+| [Tandem](#tandem) | Tight-knit team, Paris | [x] | [x] | [ ] | [ ] |
 | [Juwa](#juwa) | 10 engineers, Paris and regional offices | [x] | [x] | [ ] | [ ] |
 | [Galadrim](#galadrim) | 40 AI engineers | [ ] | [x] | [ ] | [ ] |
 | [Koïno](#koino) | 2,000+ experts reported (network) | [x] | [x] | [ ] | [ ] |
@@ -78,11 +78,11 @@ We only use facts the companies published themselves, with links. Self-reported 
 :::
 
 :::agency{name="Tandem" logo="/images/resources/meilleure-agence-ia-comparatif/logos/tandem.webp" tagline="AI agency in Paris for SMEs, mid-sized companies and investment funds" choose="Choose if" avoid="Limits: skip if"}
-- **Who it's for**: SMEs and mid-sized companies that want AI agents and automations in production, plugged into their own tools, with the teams that use them trained, as well as investment funds and their portfolio companies.
-- **Strengths**: Tandem presents itself as an [AI agency](https://wearetandem.ai/) that trains teams and automates processes: AI audits, training, automations and agents. Official partner of n8n, OpenAI and Anthropic, per its site. References cited by Tandem include Doctolib, PayFit, Ledger and Sogelink. At Doctolib, 20 people from five business teams built more than 50 AI agents in three months, per Tandem. They also publish a [ranking of AI automation agencies](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia), in which The Vibe Company appears.
-- **Reported size**: 15+ experts based in Paris, working with SMEs and mid-sized companies since 2025, per Tandem.
-- **Pricing**: Diag Data IA (the AI audit co-funded by Bpifrance) listed at €10,000 excl. VAT, or €6,000 after the subsidy; everything else on quote.
-- **Sources**: [wearetandem.ai](https://wearetandem.ai/), [case studies](https://wearetandem.ai/fr/cas-client), [AI automation agencies ranking](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia)
+- **Who it's for**: SMEs and mid-sized companies that want to put AI agents and automations plugged into their own tools into production, then train the teams that use them, and investment funds with their portfolio companies.
+- **Strengths**: Tandem is an [AI agency](https://wearetandem.ai/), official partner of n8n, OpenAI and Anthropic. Since 2025, Tandem has worked with companies such as Doctolib, PayFit, Ledger and Sogelink, and with investment funds such as InfraVia. At Doctolib, 20 people from five sales teams built more than 50 AI agents in three months. They also publish a [ranking of AI automation agencies](https://www.wearetandem.ai/fr/blog/marche/meilleures-agences-automatisation-ia), in which The Vibe Company appears.
+- **Reported size**: A tight-knit team based in Paris.
+- **Pricing**: Diag Data IA between €5,000 and €15,000 excl. VAT, €6,000 after the Bpifrance subsidy; everything else on quote.
+- **Sources**: [wearetandem.ai](https://wearetandem.ai/), [wearetandem.ai/fr/cas-client](https://wearetandem.ai/fr/cas-client)
 - **Choose if**: You want a first use case in production quickly, on your own tools, with a team trained to take it over.
 - **Limits: skip if**: Your project is a full web or mobile product (Galadrim), a multi-country program (Theodo / Artefact), or training a model (Mistral AI).
 :::
