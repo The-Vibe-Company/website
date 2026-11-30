@@ -166,11 +166,6 @@
       "targetUrl": null,
       "targetHash": null
     },
-    "content:/images/resources/autoresearch-search-engine/cover-mascotte.webp": {
-      "sourceHash": "17a1b2c2d67c438e33a4de91e9247036c627104e998c6c67efee8c523c686113",
-      "targetUrl": null,
-      "targetHash": null
-    },
     "content:/images/resources/black-october-securite-agents-ia/cover-mascotte.webp": {
       "sourceHash": "d14bdeb2461eb44b19359dd12d38f9b611494e82f44c10230890c3a1cf3f039a",
       "targetUrl": null,
@@ -742,11 +737,6 @@
       "targetHash": null
     },
     "og:/images/resources/autoresearch-moteur-de-recherche/cover-mascotte.webp": {
-      "sourceHash": "17a1b2c2d67c438e33a4de91e9247036c627104e998c6c67efee8c523c686113",
-      "targetUrl": null,
-      "targetHash": null
-    },
-    "og:/images/resources/autoresearch-search-engine/cover-mascotte.webp": {
       "sourceHash": "17a1b2c2d67c438e33a4de91e9247036c627104e998c6c67efee8c523c686113",
       "targetUrl": null,
       "targetHash": null
