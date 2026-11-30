@@ -1,11 +1,13 @@
 ---
-title: "IA générative dans les médias : 7 usages concrets en rédaction"
-seoTitle: "IA générative dans les médias : 7 usages en rédaction"
+title: "IA et journalisme : 7 usages concrets dans les rédactions"
+seoTitle: "IA et journalisme : 7 usages concrets dans les rédactions"
 slug: ia-generative-medias
 translationKey: generative-ai-media-newsrooms
 language: fr
-summary: "IA générative dans les médias : 7 usages concrets en rédaction, exemples sourcés, garde-fous, AI Act, Charte de Paris et par où commencer."
+summary: "IA et journalisme : 7 usages concrets dans les rédactions, des exemples français (Ouest-France, RSF, AFP), les garde-fous, la Charte de Paris et l'AI Act."
+seoDescription: "IA et journalisme : 7 usages concrets en rédaction, des exemples français (Ouest-France, RSF, AFP) et les garde-fous à poser avant de publier un texte."
 publishedAt: 2026-11-02
+dateModified: 2026-11-30
 complexity: beginner
 topics: AI Adoption, AI Agents, Strategy
 coverImage: /images/resources/ia-generative-medias/cover-mascotte.webp
@@ -13,20 +15,40 @@ coverAlt: "La mascotte, loupe en main sur un bureau de rédaction, regarde une p
 ogImage: /images/resources/ia-generative-medias/cover-mascotte.webp
 ---
 
-**La réponse courte.** Dans les médias, l'IA générative sert surtout à sept choses : transcrire et traduire, faire la veille, fouiller les archives, décliner un sujet en plusieurs formats, aider à l'édition (titres, résumés, métadonnées), dépouiller des documents pour une enquête et contrôler la qualité avant publication. Elle ne remplace pas le travail de terrain ni la décision de publier. Les usages qui marchent ont tous le même point commun : l'outil prépare, un journaliste vérifie et signe.
+**La réponse courte.** Entre IA et journalisme, le partage des rôles est net : l'outil prépare, un journaliste vérifie et signe. En rédaction, l'IA générative sert surtout à transcrire, veiller, fouiller les archives, décliner un sujet, aider à l'édition, dépouiller des documents et contrôler la qualité. Elle ne remplace ni le terrain ni la décision de publier.
+
+*Mis à jour le 30 novembre 2026 : exemples de médias français ajoutés.*
 
 On voit beaucoup de démos de ChatGPT qui « écrit un article ». Les rédactions gagnent surtout du temps ailleurs, sur les tâches de fond qui mangent les journées : la transcription d'une interview d'une heure, le tri de 400 communiqués, la recherche d'une photo de 2009 dans un fonds mal indexé. Voici les sept usages, chacun avec un exemple réel et son garde-fou.
 
-## Où en sont les rédactions
+## Les rédactions utilisent-elles vraiment l'IA ?
 
-Le rapport [Journalism, media and technology trends and predictions 2026](https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026) du Reuters Institute interroge 280 dirigeants de médias dans 51 pays. Quelques chiffres :
+Oui, surtout pour les tâches de fond, et avec des résultats encore inégaux. Le rapport [Journalism, media and technology trends and predictions 2026](https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026) du Reuters Institute interroge 280 dirigeants de médias dans 51 pays. Ses chiffres :
 
 - **97 %** jugent importante l'automatisation des tâches de fond : transcription, aide à l'édition, métadonnées.
 - **82 %** citent la collecte d'information, et **81 %** le développement de code et de produits.
 - **44 %** décrivent les résultats de leurs projets IA comme « prometteurs », **42 %** comme « limités ».
 - **67 %** disent n'avoir supprimé aucun poste grâce à l'IA.
 
-Bref, tout le monde s'y met, mais peu de projets changent vraiment les choses. Ce qui fait la différence, c'est le choix de l'usage et la façon de le brancher dans le travail de tous les jours.
+Bref, tout le monde s'y met, mais peu de projets changent vraiment les choses. Ce qui fait la différence, c'est le choix de l'usage et la façon de brancher [des outils d'IA pour les rédactions](/fr/ia-medias) dans le travail de tous les jours.
+
+## Que font déjà les médias français ?
+
+Les projets rendus publics touchent aux archives, à la traçabilité des sources et à la formation des journalistes. En voici trois. Chacun renvoie à sa source.
+
+| Acteur | Ce qu'il fait avec l'IA | Date |
+|---|---|---|
+| Ouest-France, CNRS, Université de Rennes | Laboratoire commun Synapses sur les archives du journal | 14 janvier 2025 |
+| RSF et l'Alliance de la presse d'information générale | Prototype Spinoza pour couvrir le changement climatique | 16 mai 2024 |
+| École de journalisme de Sciences Po | Cours obligatoire en M1 et prototypes d'étudiants | Depuis 2022-2023 |
+
+**Ouest-France ouvre ses archives à la recherche.** Le 14 janvier 2025, à Médias en Seine, Ouest-France, le CNRS et l'Université de Rennes ont présenté Synapses, un laboratoire commun. Selon le [communiqué de l'ANR](https://anr.fr/fr/actus/details/news/ia-et-medias-ouest-france-le-cnrs-et-luniversite-de-rennes-avec-le-soutien-de-lanr-creent-un/), c'est le premier LabCom qui associe un organe de presse et la recherche académique. Le fonds du journal compte plus de 105 millions de documents, de 1899 à nos jours, dont 48 millions d'articles et 38 millions de photos. L'ANR apporte 363 000 €. Le programme prévoit d'analyser les archives photographiques, de traiter plus de 100 ans d'archives textuelles et de visualiser des informations complexes. Objectif affiché : garder la souveraineté sur ses données et respecter les droits des personnes citées, photographiées ou enregistrées.
+
+**RSF et l'Alliance testent Spinoza sur le climat.** Le 16 mai 2024, RSF et l'Alliance de la presse d'information générale ont [dévoilé le prototype Spinoza](https://www.alliancepresse.fr/actualite/lintelligence-artificielle-au-service-du-journalisme-rsf-et-lalliance-devoilent-le-prototype-spinoza/). Premier cas d'usage : la couverture du changement climatique. L'outil s'appuie sur une base qualifiée de 12 000 articles de presse et rapports scientifiques sur le climat. Transparence et traçabilité des sources sont au centre. Au lancement, une dizaine de journalistes issus de 12 médias membres de l'Alliance le testaient.
+
+**Sciences Po forme ses étudiants de M1.** Depuis 2022-2023, tous les étudiants de M1 de l'École de journalisme suivent le cours « faire travailler l'IA au service du journalisme », en français et en anglais. Il est obligatoire. L'école le raconte dans [un article du 18 avril 2025](https://www.sciencespo.fr/ecole-journalisme/fr/actualites/l-ia-au-service-du-journalisme/). Le 17 avril 2025, une master class a présenté des prototypes pensés pour des médias existants, dans le respect des chartes déontologiques. L'un d'eux classe automatiquement les quelque 500 articles publiés chaque semaine par Libération en quatre catégories de besoins du public. C'est un prototype d'étudiants. Libération ne l'utilise pas en production.
+
+L'AFP mène de son côté le projet MediaGen. On y participe. Il est décrit plus bas, dans la section « Ce qu'on construit avec l'AFP dans MediaGen ».
 
 ## Les 7 usages concrets
 
@@ -78,15 +100,17 @@ On en parle peu, et c'est peut-être le plus utile : relire un papier pour repé
 
 **Garde-fou :** l'outil signale, il ne corrige pas en silence. Le journaliste voit chaque alerte et décide.
 
-## Ce qu'il ne faut pas automatiser
+## Que ne faut-il pas confier à l'IA ?
+
+Le reportage, l'analyse et l'arbitrage éditorial restent aux journalistes. On automatise ce qui est structuré et vérifiable, dans un cadre fixé par la rédaction. Deux cas le montrent.
 
 En janvier 2023, CNET a dû corriger 41 de ses 77 articles financiers générés par IA après un audit interne, selon [The Verge](https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures). Erreurs de calcul, formulations floues, passages repris d'ailleurs. Le site affirmait pourtant que des éditeurs relisaient.
 
-À l'inverse, l'Associated Press automatise depuis 2014 les dépêches de résultats trimestriels d'entreprises, à partir de données structurées et de modèles rédigés par ses journalistes. Elle est passée d'environ 300 à 3 000 dépêches par trimestre, d'après [The Verge](https://www.theverge.com/2015/1/29/7939067/ap-journalism-automation-robots-financial-reporting). Ce n'était pas encore de l'IA générative, mais la leçon tient : on automatise ce qui est structuré et vérifiable, avec un cadre fixé par la rédaction. Pas le reportage, pas l'analyse, pas l'arbitrage éditorial.
+À l'inverse, l'Associated Press automatise depuis 2014 les dépêches de résultats trimestriels d'entreprises, à partir de données structurées et de modèles rédigés par ses journalistes. Elle est passée d'environ 300 à 3 000 dépêches par trimestre, d'après [The Verge](https://www.theverge.com/2015/1/29/7939067/ap-journalism-automation-robots-financial-reporting). Ce n'était pas encore de l'IA générative, mais la leçon vaut aussi pour elle.
 
-## Le cadre : Charte de Paris et AI Act
+## Que disent la Charte de Paris et l'AI Act ?
 
-Deux textes servent de boussole en France et en Europe.
+La Charte de Paris demande que la décision humaine reste centrale et que le public soit informé des usages significatifs de l'IA. L'AI Act oblige à signaler un texte d'information généré ou modifié par IA, sauf relecture humaine et responsabilité éditoriale. Ces deux textes servent de boussole en France et en Europe.
 
 La [Charte de Paris sur l'IA et le journalisme](https://rsf.org/fr/la-charte-de-paris-sur-l-ia-et-le-journalisme), publiée par RSF et ses partenaires en novembre 2023, pose dix principes. Les plus opérationnels : la décision humaine reste centrale, le média est responsable de tout ce qu'il publie, et tout usage de l'IA qui a un impact significatif sur un contenu est signalé au public. La charte demande aussi de tenir un registre public des systèmes d'IA utilisés.
 
@@ -135,9 +159,13 @@ Les chiffres disent plutôt non pour l'instant : 67 % des dirigeants de médias 
 
 L'article 50 de l'AI Act impose de signaler un texte généré par IA publié pour informer le public, sauf s'il a été relu sur le fond par un humain et qu'une personne en porte la responsabilité éditoriale. La Charte de Paris va plus loin et demande de signaler tout usage de l'IA ayant un impact significatif sur un contenu.
 
-### Comment éviter les hallucinations dans un outil pour rédaction ?
+### Quelles précautions contre les hallucinations dans un outil pour rédaction ?
 
-En ancrant les réponses sur des sources (archives, dépêches, documents) affichées à côté de chaque réponse, en mesurant la qualité sur un jeu de cas réels, et en gardant une validation humaine avant toute publication. Le cas CNET de 2023, avec 41 articles corrigés sur 77, montre ce qui arrive quand cette validation est superficielle.
+Ancrer les réponses sur des sources (archives, dépêches, documents) affichées à côté de chaque réponse, mesurer la qualité sur un jeu de cas réels, et garder une validation humaine avant toute publication. Le cas CNET de 2023, avec 41 articles corrigés sur 77, montre ce qui arrive quand cette validation est superficielle.
+
+### L'IA est-elle compatible avec la déontologie journalistique ?
+
+L'IA est compatible avec la déontologie journalistique si la décision humaine reste centrale. C'est le principe que pose la Charte de Paris sur l'IA et le journalisme, publiée par RSF et ses partenaires en novembre 2023. Le média reste responsable de tout ce qu'il publie et signale au public tout usage de l'IA à impact significatif. L'article 50 de l'AI Act ajoute une obligation de signalement, sauf si un humain a relu le fond et qu'une personne porte la responsabilité éditoriale. À l'École de journalisme de Sciences Po, une master class a présenté en avril 2025 des prototypes pensés dans le respect des chartes déontologiques.
 
 ### Qu'est-ce que le projet MediaGen de l'AFP ?
 
