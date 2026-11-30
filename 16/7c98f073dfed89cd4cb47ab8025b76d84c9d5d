@@ -1,0 +1,28 @@
+content/articles/best-ai-consulting-firms-france.md
+  s_c22c64b35dfdb2::t_e99e6ac6aa544f 7,88-89,177
+  s_c22c64b35dfdb2::t_4733b1b34a8c63 80
+  s_c22c64b35dfdb2::t_97e20e22a0ccd3 9,20,22,34,56,60,70,81-87
+src/generated/image-optimize-cache.json
+  s_c22c64b35dfdb2::t_4733b1b34a8c63 474-478
+content/articles/meilleure-agence-ia-comparatif.md
+  s_c22c64b35dfdb2::t_4733b1b34a8c63 80
+  s_c22c64b35dfdb2::t_97e20e22a0ccd3 9,20,22,34,56,60,70,81-83,85-87,174
+  s_c22c64b35dfdb2::t_e99e6ac6aa544f 7,88-89,179
+  s_c22c64b35dfdb2::t_f5a231c8723296 84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "167c98f073dfed89cd4cb47ab8025b76d84c9d5d",
+  "prompts": {},
+  "sessions": {
+    "s_c22c64b35dfdb2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65e8e414-43a0-4b93-9732-02cbccd45995",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
