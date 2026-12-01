@@ -108,11 +108,9 @@ The docs give no savings percentage for these settings. Your pilot will give you
 
 ## What does a real enterprise rollout show?
 
-At one client, the bill runs at about €80,000 a month for about 300 developers. That client is on the API. The math: €80,000 / 300 ≈ €267 per developer per month (my calculation).
+At one client, the bill runs at about €80,000 a month for about 300 developers. That client is on the API. My math: €80,000 / 300 ≈ €267 per developer per month.
 
-[TO PROVIDE: scope of the amount (API tokens only or all-in, before or after VAT, which month, 300 active developers or open accounts)]
-
-That is one client's order of magnitude, and it holds for that client only. I support its software delivery with agents as technical expert, with The Vibe Company, an [AI agency in Paris](/en/ai-agency-paris).
+That is one client's order of magnitude, and it holds for that client only. With The Vibe Company, an [AI agency in Paris](/en/ai-agency-paris), I support its software delivery with agents.
 
 To know whether the spend pays off, measure the [ROI of your AI project](/en/resources/articles/measure-ai-project-roi) with metrics set before the pilot.
 

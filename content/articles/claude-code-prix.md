@@ -108,11 +108,9 @@ La doc ne donne aucun pourcentage d'économie pour ces réglages. Votre pilote d
 
 ## Que montre un déploiement en entreprise ?
 
-Chez un client, la facture tourne autour de 80 000 € par mois pour environ 300 développeurs. Ce client est sur l'API. Le calcul : 80 000 € / 300 ≈ 267 € par développeur et par mois (mon calcul).
+Chez un client, la facture tourne autour de 80 000 € par mois pour environ 300 développeurs. Ce client est sur l'API. Mon calcul : 80 000 € / 300 ≈ 267 € par développeur et par mois.
 
-[À FOURNIR : périmètre du montant (tokens API seuls ou tout compris, HT ou TTC, mois concerné, 300 développeurs actifs ou comptes ouverts)]
-
-C'est l'ordre de grandeur d'un seul client, et il ne vaut que pour lui. J'accompagne sa livraison logicielle avec des agents, comme expert technique, avec The Vibe Company, [agence IA à Paris](/fr/agence-ia-paris).
+C'est l'ordre de grandeur d'un seul client, et il ne vaut que pour lui. Avec The Vibe Company, [agence IA à Paris](/fr/agence-ia-paris), j'accompagne sa livraison logicielle avec des agents.
 
 Pour savoir si la dépense rapporte, mesurez le [ROI d'un projet IA](/fr/resources/articles/roi-ia) avec des indicateurs fixés avant le pilote.
 
