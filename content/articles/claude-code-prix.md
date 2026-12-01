@@ -11,7 +11,7 @@ complexity: intermediate
 topics: Claude Code, AI Adoption, Engineering
 author: stan-girard
 coverImage: /images/resources/claude-code-prix/cover-mascotte.webp
-coverAlt: "La mascotte The Vibe Company déroule une longue facture devant une équipe de petits robots codeurs assis à leurs bureaux"
+coverAlt: "La mascotte The Vibe Company pèse une pile de sièges face à un coffre de jetons, devant une rangée d'ordinateurs portables"
 ogImage: /images/resources/claude-code-prix/cover-mascotte.webp
 ---
 

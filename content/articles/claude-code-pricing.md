@@ -11,7 +11,7 @@ complexity: intermediate
 topics: Claude Code, AI Adoption, Engineering
 author: stan-girard
 coverImage: /images/resources/claude-code-prix/cover-mascotte.webp
-coverAlt: "The Vibe Company mascot unrolls a long invoice in front of a team of small coding robots sitting at their desks"
+coverAlt: "The Vibe Company mascot weighs a stack of seat cards against a chest of token coins, in front of a row of laptops"
 ogImage: /images/resources/claude-code-prix/cover-mascotte.webp
 ---
 
