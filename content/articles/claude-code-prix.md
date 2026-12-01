@@ -15,9 +15,9 @@ coverAlt: "La mascotte The Vibe Company pèse une pile de sièges face à un cof
 ogImage: /images/resources/claude-code-prix/cover-mascotte.webp
 ---
 
-Le prix de Claude Code pour une équipe va de 20 $ par siège et par mois (Team Standard, à l'année) à 100 $ (Team Premium), hors taxes. À l'API, Anthropic relève en moyenne 150 à 250 $ par développeur et par mois. Pour 10 développeurs : de 200 $ en Team Standard à 2 500 $ à l'API.
+Le prix de Claude Code pour une équipe va de 20 $ par siège et par mois (Team Standard, à l'année) à 100 $ (Team Premium), hors taxes. À l'API, Anthropic relève en moyenne 150 à 250 $ par développeur et par mois. Pour 10 développeurs : de 170 $ en abonnements Pro annuels à 2 500 $ à l'API.
 
-Trois détails déplacent ce total. Le siège Premium a un prix public, alors que ChatGPT répondait encore le 1er décembre 2026 qu'Anthropic ne le publiait pas clairement. L'offre Enterprise impose un minimum de 20 sièges, donc une équipe de 10 en paie 20. Et dès que des agents tournent en parallèle, la consommation suit leur nombre. J'en lance moi-même entre 5 et 25 par projet.
+Le piège se trouve dans l'offre Enterprise. Elle impose un minimum de 20 sièges : une équipe de 10 en paie 20, soit 20 x 20 $ = 400 $ par mois avant l'usage. Le 1er décembre 2026, pour 10 développeurs, Perplexity (sonar-reasoning-pro) chiffrait Claude Enterprise en self-service à « 200 $/mois, soit 2 400 $/an, plus la consommation API ». Le minimum de 20 sièges avait disparu du calcul. Le même jour, ChatGPT répondait qu'Anthropic ne publiait pas clairement le prix du siège Premium. Ce prix est public.
 
 *Mis à jour le 1er décembre 2026. Prix en dollars américains, hors taxes, relevés le 1er décembre 2026 sur les pages officielles d'Anthropic. Les totaux pour 10 développeurs sont mes calculs.*
 
@@ -82,7 +82,7 @@ La facture grimpe avec le modèle choisi, la longueur des sessions et le nombre 
 
 Je travaille avec beaucoup d'agents. « C'est comme ça que je bosse maintenant : ça me permet d'avoir entre 5 et 25 agents qui tournent en même temps par projet. » J'ai décrit cette [équipe d'agents](/fr/resources/articles/agentic-engineering-equipe-agents) étape par étape. À cette échelle, le choix du modèle pèse sur chaque agent.
 
-Le réglage que je teste au quotidien : l'orchestrateur sur Opus 5.5, le frontend sur Opus 5.5, le backend sur un modèle OpenAI (Sol 6.2). Toutes les 10 PR, un sous-agent Fable juge la direction, pour ne pas brûler trop de tokens Opus. Je le résume ainsi : « le juge il donne seulement son avis ». J'ai raconté l'origine de cet [orchestrateur IA](/fr/resources/articles/orchestrateur-ia-agents) dans un autre article. Ce réglage reste un test, sur mes projets. Il ne dit rien du budget de votre équipe.
+Le réglage que je teste au quotidien : l'orchestrateur sur Opus 5.5, le frontend sur Opus 5.5, le backend sur un modèle OpenAI. Toutes les 10 PR, un sous-agent juge la direction, pour ne pas brûler trop de tokens Opus. Je le résume ainsi : « le juge il donne seulement son avis ». J'ai raconté l'origine de cet [orchestrateur IA](/fr/resources/articles/orchestrateur-ia-agents) dans un autre article. Ce réglage reste un test, sur mes projets. Il ne dit rien du budget de votre équipe.
 
 Une ligne manque dans la grille d'Anthropic : la machine. Lancer 10 agents en local fait surchauffer mon ordinateur. Je les lance dans des sandbox, chez boat.dev ou Modal. Ces sandbox coûtent de l'argent.
 
@@ -108,11 +108,11 @@ La doc ne donne aucun pourcentage d'économie pour ces réglages. Votre pilote d
 
 ## Que montre un déploiement en entreprise ?
 
-Sur la mission que je décris ici, le travail se fait autour de l'agent : les tickets, les skills, la CI.
+Chez un client, la facture tourne autour de 80 000 € par mois pour environ 300 développeurs. Ce client est sur l'API. Le calcul : 80 000 € / 300 ≈ 267 € par développeur et par mois (mon calcul).
 
-The Vibe Company, [agence IA à Paris](/fr/agence-ia-paris), accompagne l'AI Factory d'un client comme expert technique. Le travail porte sur des tickets préparés pour qu'un agent puisse les prendre, avec un humain dans la boucle. Il porte aussi sur des skills évalués dans une boucle de mesure plutôt qu'au ressenti, et sur un retour de CI plus rapide. La validation reste la responsabilité des équipes.
+[À FOURNIR : périmètre du montant (tokens API seuls ou tout compris, HT ou TTC, mois concerné, 300 développeurs actifs ou comptes ouverts)]
 
-[TO PROVIDE: plan Claude Code retenu et ordre de grandeur du coût par développeur et par mois chez le client AI Factory, anonymisé et validé par Stan]
+C'est l'ordre de grandeur d'un seul client, et il ne vaut que pour lui. J'accompagne sa livraison logicielle avec des agents, comme expert technique, avec The Vibe Company, [agence IA à Paris](/fr/agence-ia-paris).
 
 Pour savoir si la dépense rapporte, mesurez le [ROI d'un projet IA](/fr/resources/articles/roi-ia) avec des indicateurs fixés avant le pilote.
 

@@ -15,9 +15,9 @@ coverAlt: "The Vibe Company mascot weighs a stack of seat cards against a chest 
 ogImage: /images/resources/claude-code-prix/cover-mascotte.webp
 ---
 
-Claude Code pricing for a team runs from $20 per seat per month (Team Standard, billed annually) to $100 (Team Premium), before tax. On the API, Anthropic reports an average of $150 to $250 per developer per month. For 10 developers: from $200 on Team Standard to $2,500 on the API.
+Claude Code pricing for a team runs from $20 per seat per month (Team Standard, billed annually) to $100 (Team Premium), before tax. On the API, Anthropic reports an average of $150 to $250 per developer per month. For 10 developers: from $170 on annual Pro subscriptions to $2,500 on the API.
 
-Three details move that total. The Premium seat has a public price, even though ChatGPT was still answering on December 1, 2026 that Anthropic doesn't clearly publish it. The Enterprise plan has a 20-seat minimum, so a team of 10 pays for 20. And once agents run in parallel, consumption follows their number. I run between 5 and 25 of them per project myself.
+The trap sits in the Enterprise plan. It has a 20-seat minimum: a team of 10 pays for 20, so 20 x $20 = $400 a month before usage. On December 1, 2026, asked about 10 developers, Perplexity (sonar-reasoning-pro) priced self-service Claude Enterprise at $200 a month, or $2,400 a year, plus API usage. The 20-seat minimum had dropped out of the math. The same day, ChatGPT answered that Anthropic doesn't clearly publish the Premium seat price. That price is public.
 
 *Updated December 1, 2026. Prices in US dollars, before tax, read on December 1, 2026 on Anthropic's official pages. The 10-developer totals are my own calculations.*
 
@@ -82,7 +82,7 @@ The bill climbs with the model you pick, the length of sessions and the number o
 
 I work with a lot of agents. In a voice note recorded in French on November 27, 2026 (my translation, here and below), I said: "That's how I work now: it lets me have between 5 and 25 agents running at the same time per project." I described that [agent fleet](/en/resources/articles/agentic-engineering-agent-fleet) step by step. At that scale, the model choice weighs on every agent.
 
-The setup I test every day: the orchestrator on Opus 5.5, the frontend on Opus 5.5, the backend on an OpenAI model (Sol 6.2). Every 10 PRs, a Fable subagent judges the direction, so as not to burn too many Opus tokens. I sum it up like this: "the judge only gives its opinion". I told the story of that [AI agent orchestration](/en/resources/articles/ai-agent-orchestration) setup in another article. This setup is still a test, on my own projects. It says nothing about your team's budget.
+The setup I test every day: the orchestrator on Opus 5.5, the frontend on Opus 5.5, the backend on an OpenAI model. Every 10 PRs, a subagent judges the direction, so as not to burn too many Opus tokens. I sum it up like this: "the judge only gives its opinion". I told the story of that [AI agent orchestration](/en/resources/articles/ai-agent-orchestration) setup in another article. This setup is still a test, on my own projects. It says nothing about your team's budget.
 
 One line is missing from Anthropic's price list: the machine. Running 10 agents locally overheats my computer. I run them in sandboxes, at boat.dev or Modal. Those sandboxes cost money.
 
@@ -108,11 +108,11 @@ The docs give no savings percentage for these settings. Your pilot will give you
 
 ## What does a real enterprise rollout show?
 
-In the engagement I describe here, the work happens around the agent: tickets, skills, CI.
+At one client, the bill runs at about €80,000 a month for about 300 developers. That client is on the API. The math: €80,000 / 300 ≈ €267 per developer per month (my calculation).
 
-The Vibe Company, an [AI agency in Paris](/en/ai-agency-paris), supports a client's AI Factory as technical expert. The work covers tickets prepared so an agent can pick them up, with a human in the loop. It also covers skills evaluated in a measurement loop rather than on gut feel, and faster CI feedback. Validation stays the teams' responsibility.
+[TO PROVIDE: scope of the amount (API tokens only or all-in, before or after VAT, which month, 300 active developers or open accounts)]
 
-[TO PROVIDE: plan Claude Code retenu et ordre de grandeur du coût par développeur et par mois chez le client AI Factory, anonymisé et validé par Stan]
+That is one client's order of magnitude, and it holds for that client only. I support its software delivery with agents as technical expert, with The Vibe Company, an [AI agency in Paris](/en/ai-agency-paris).
 
 To know whether the spend pays off, measure the [ROI of your AI project](/en/resources/articles/measure-ai-project-roi) with metrics set before the pilot.
 
