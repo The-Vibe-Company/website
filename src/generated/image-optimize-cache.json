@@ -541,6 +541,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/rag-definition-architecture/cover-mascotte.webp": {
+      "sourceHash": "9c16e2da527fc70b2643f378a11375cc22593ed57a7021e828dd7bc995f75b35",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/rag-entreprise/cover-mascotte.webp": {
       "sourceHash": "c6c63b98b73f4346632975d282f9dfa1c5758a485bc3f818ad629749d639def2",
       "targetUrl": null,
@@ -918,6 +923,11 @@
     },
     "og:/images/resources/quivr-to-the-vibe-company/cover-mascotte.webp": {
       "sourceHash": "7109ea81c6c184b46946b6bbe7d7af272baa4adf0d4ee9ca1c3ffeb215d82b7b",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/rag-definition-architecture/cover-mascotte.webp": {
+      "sourceHash": "9c16e2da527fc70b2643f378a11375cc22593ed57a7021e828dd7bc995f75b35",
       "targetUrl": null,
       "targetHash": null
     },
