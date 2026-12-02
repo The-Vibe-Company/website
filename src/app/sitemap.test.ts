@@ -2,7 +2,12 @@ import { describe, expect, setSystemTime, test } from "bun:test";
 import { contentPath, getAllContent } from "@/lib/content-source";
 import { CUSTOMER_SLUGS, getCustomer } from "@/lib/customers";
 import { PROJECT_SLUGS } from "@/lib/projects";
-import { localizedAlternates } from "@/lib/site";
+import {
+  INDEXABLE_SPLIT_PATH_ROUTES,
+  INDEXABLE_STATIC_ROUTES,
+  localizedAlternates,
+  localizedUrl,
+} from "@/lib/site";
 import {
   CUSTOMER_LASTMOD,
   PROJECT_LASTMOD,
@@ -184,9 +189,26 @@ describe("sitemap", () => {
     expect(futures).toEqual([]);
   });
 
-  test("the sitemap keeps its 165 URLs and every entry still declares x-default", () => {
+  test("lists every indexable URL once and declares x-default on every entry", () => {
+    const locales = ["fr", "en"] as const;
+    const expectedUrls = new Set([
+      ...getAllContent().map((item) => localizedUrl(item.language, contentPath(item))),
+      ...locales.flatMap((locale) => [
+        ...INDEXABLE_STATIC_ROUTES.map(({ path }) => localizedUrl(locale, path)),
+        ...INDEXABLE_SPLIT_PATH_ROUTES.map(({ paths }) => localizedUrl(locale, paths[locale])),
+        ...PROJECT_SLUGS.map((slug) => localizedUrl(locale, `/portfolio/${slug}`)),
+        localizedUrl(locale, "/case-studies"),
+        ...CUSTOMER_SLUGS.filter((slug) => getCustomer(slug, locale)).map((slug) =>
+          localizedUrl(locale, `/case-studies/${slug}`),
+        ),
+      ]),
+    ]);
+
     const entries = sitemap();
-    expect(entries).toHaveLength(165);
+    const urls = new Set(entries.map((entry) => entry.url));
+    expect(entries).toHaveLength(expectedUrls.size);
+    expect(urls.size).toBe(entries.length);
+    expect(urls).toEqual(expectedUrls);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");
@@ -195,8 +217,7 @@ describe("sitemap", () => {
       // and split-path landings are covered by their own dedicated tests.
     }
 
-    // The 46 URLs that used to carry the build timestamp still each declare
-    // the full self-inclusive fr/en/x-default set.
+    // Pages outside the article and skill collections declare all three alternates.
     const buildTimeUrls = entries.filter(
       (entry) =>
         !entry.url.includes("/resources/articles/") &&
