@@ -55,3 +55,35 @@ export const QUIVR_FAQ_KEYS = [
   "selfHost",
   "support",
 ] as const;
+
+/**
+ * Articles linked from the FAQ answers through rich-text tags (<rag>,
+ * <autoresearch>, <story>). The Quivr to The Vibe Company story exists in
+ * English only, so only the English answer carries its tag.
+ */
+export const QUIVR_FAQ_ARTICLE_PATHS = {
+  rag: {
+    fr: "/resources/articles/rag-definition-architecture",
+    en: "/resources/articles/rag-definition-architecture-guide",
+  },
+  autoresearch: {
+    fr: "/resources/articles/autoresearch-moteur-de-recherche",
+    en: "/resources/articles/autoresearch-search-engine",
+  },
+  story: { en: "/resources/articles/quivr-to-the-vibe-company" },
+} as const;
+
+export type QuivrFaqTag = keyof typeof QUIVR_FAQ_ARTICLE_PATHS;
+
+/** The FAQ tags read as their inner text, for the FAQPage structured data. */
+export const QUIVR_FAQ_PLAIN_TAGS: Record<QuivrFaqTag, (chunks: string) => string> = {
+  rag: (chunks) => chunks,
+  autoresearch: (chunks) => chunks,
+  story: (chunks) => chunks,
+};
+
+/** The article a FAQ tag links to in a language, if it exists there. */
+export function quivrFaqArticlePath(tag: QuivrFaqTag, locale: string): string | undefined {
+  const paths: Partial<Record<"fr" | "en", string>> = QUIVR_FAQ_ARTICLE_PATHS[tag];
+  return paths[locale === "en" ? "en" : "fr"];
+}

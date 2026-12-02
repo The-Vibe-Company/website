@@ -846,7 +846,7 @@
         },
         "underTheHood": {
           "q": "Qu’y a-t-il sous le capot ?",
-          "a": "Un moteur en Go, un seul binaire pour l’API, le worker et les migrations, sur PostgreSQL, un stockage compatible S3 et Temporal. La recherche tourne sur Weaviate, par mot-clé et par vecteurs, avec des embeddings E5 multilingues. Il expose une API HTTP (v0), des webhooks signés, un flux de changements (polling ou SSE) et MCP pour les agents IA. Nous détaillons cette architecture dans RAG : définition et architecture, et son réglage dans notre campagne d’autoresearch sur Quivr."
+          "a": "Un moteur en Go, un seul binaire pour l’API, le worker et les migrations, sur PostgreSQL, un stockage compatible S3 et Temporal. La recherche tourne sur Weaviate, par mot-clé et par vecteurs, avec des embeddings E5 multilingues. Il expose une API HTTP (v0), des webhooks signés, un flux de changements (polling ou SSE) et MCP pour les agents IA. Nous détaillons cette architecture dans <rag>RAG : définition et architecture</rag>, et son réglage dans <autoresearch>notre campagne d’autoresearch sur Quivr</autoresearch>."
         },
         "v1": {
           "q": "Qu’est devenue Quivr V1 ?",

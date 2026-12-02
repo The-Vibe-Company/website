@@ -1,16 +1,22 @@
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
 import { bookingLocation } from "@/lib/booking";
 import {
   QUIVR_BOOKING_URL,
+  QUIVR_FAQ_ARTICLE_PATHS,
   QUIVR_FAQ_KEYS,
   QUIVR_MEDIAGEN_SOURCE,
   QUIVR_SERVICE_KEYS,
   QUIVR_SERVICES_ID,
+  quivrFaqArticlePath,
+  type QuivrFaqTag,
 } from "@/lib/quivr";
 
 import { QuivrBento } from "./QuivrBento";
 import { BrandSquare } from "@/components/BrandSquare";
+import { OFFER_INLINE_LINK } from "@/components/offer/offer-styles";
+import { Link } from "@/i18n/navigation";
 
 /**
  * What the Quivr project page adds under the shared project template: how the
@@ -30,6 +36,27 @@ const PROSE = "m-0 max-w-[620px] text-[15px] leading-[1.6] text-muted-foreground
 
 export async function QuivrSections({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "quivr" });
+
+  // FAQ answers may wrap an article title in a tag (<rag>, <autoresearch>,
+  // <story>): it becomes a link to that article in this language. Answers
+  // without tags render as plain text, as before.
+  const faqLinks = Object.fromEntries(
+    (Object.keys(QUIVR_FAQ_ARTICLE_PATHS) as QuivrFaqTag[]).map((tag) => {
+      const href = quivrFaqArticlePath(tag, locale);
+      return [
+        tag,
+        function FaqLink(chunks: ReactNode) {
+          return href ? (
+            <Link href={href} locale={locale === "en" ? "en" : "fr"} className={OFFER_INLINE_LINK}>
+              {chunks}
+            </Link>
+          ) : (
+            chunks
+          );
+        },
+      ];
+    }),
+  ) as Record<QuivrFaqTag, (chunks: ReactNode) => ReactNode>;
 
   return (
     <>
@@ -130,7 +157,7 @@ export async function QuivrSections({ locale }: { locale: string }) {
                   </span>
                 </summary>
                 <p className="m-0 max-w-[72ch] pb-7 text-base leading-[1.6] text-muted-foreground">
-                  {t(`faq.items.${key}.a`)}
+                  {t.rich(`faq.items.${key}.a`, faqLinks)}
                 </p>
               </details>
             ))}
