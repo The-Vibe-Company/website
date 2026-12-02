@@ -431,6 +431,11 @@
       "targetUrl": "/images/_optimized/resources/les-skills/cover.webp",
       "targetHash": "ae6189c71ee291dae215c1097a1fd3bf82a6ced3088193bbab7438e2c1b92c88"
     },
+    "content:/images/resources/mcp-definition-skills-webmcp/cover-mascotte.webp": {
+      "sourceHash": "75dba6e2add2bb4b8b78515ce8a6fd9e2e3b93123843ef811c1f6823f6b8d1e0",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/mcp-servers-dont-just-expose-tools-they-encode-how-work-gets-done/cover-mascotte.webp": {
       "sourceHash": "74dff6fbfd414bbe4e44ffcebed756f59f7e149eeb57435adbc54c23789b5384",
       "targetUrl": null,
@@ -888,6 +893,11 @@
     },
     "og:/images/resources/les-skills/cover.png": {
       "sourceHash": "291badfa9a710bc2255ef2176cf6b731b4b608f59d5b00ce55d24338d5988324",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/mcp-definition-skills-webmcp/cover-mascotte.webp": {
+      "sourceHash": "75dba6e2add2bb4b8b78515ce8a6fd9e2e3b93123843ef811c1f6823f6b8d1e0",
       "targetUrl": null,
       "targetHash": null
     },
