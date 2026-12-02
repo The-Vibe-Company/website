@@ -832,13 +832,21 @@
     "faq": {
       "title": "Questions fréquentes",
       "items": {
+        "whatIs": {
+          "q": "Qu’est-ce que Quivr ?",
+          "a": "Quivr est un moteur open source sous licence MIT. Il collecte articles, e-mails et posts au fil de l’eau, permet de les chercher par le sens et prévient votre application quand un sujet que vous suivez apparaît. Stan Girard et Antoine Dewez l’ont créé en 2023, et c’est avec Quivr qu’ils sont entrés chez Y Combinator (W24)."
+        },
+        "theVibeCompany": {
+          "q": "Quel lien entre Quivr et The Vibe Company ?",
+          "a": "Après Quivr, Y Combinator, l’open source et un pivot vers le support client, Stan et Antoine ont arrêté Quivr comme activité principale pour fonder The Vibe Company, une agence née avec l’IA. Quivr reste son moteur open source : l’équipe qui le construit peut aussi le déployer sur vos contenus."
+        },
         "whatFor": {
           "q": "Concrètement, que fait Quivr pour moi ?",
           "a": "Il garde chaque article, e-mail et post, même quand un service tombe, et conserve la version précédente quand un article est corrigé. Il permet de chercher par le sens, pas seulement par mot-clé, et montre le passage exact. Et il prévient votre application quand un nouvel article correspond à un sujet que vous avez décrit, en disant pourquoi."
         },
         "underTheHood": {
           "q": "Qu’y a-t-il sous le capot ?",
-          "a": "Un moteur en Go, un seul binaire pour l’API, le worker et les migrations, sur PostgreSQL, un stockage compatible S3 et Temporal. La recherche tourne sur Weaviate, par mot-clé et par vecteurs, avec des embeddings E5 multilingues. Il expose une API HTTP (v0), des webhooks signés, un flux de changements (polling ou SSE) et MCP pour les agents IA."
+          "a": "Un moteur en Go, un seul binaire pour l’API, le worker et les migrations, sur PostgreSQL, un stockage compatible S3 et Temporal. La recherche tourne sur Weaviate, par mot-clé et par vecteurs, avec des embeddings E5 multilingues. Il expose une API HTTP (v0), des webhooks signés, un flux de changements (polling ou SSE) et MCP pour les agents IA. Nous détaillons cette architecture dans RAG : définition et architecture, et son réglage dans notre campagne d’autoresearch sur Quivr."
         },
         "v1": {
           "q": "Qu’est devenue Quivr V1 ?",

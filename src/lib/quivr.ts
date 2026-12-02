@@ -45,6 +45,8 @@ export const QUIVR_SERVICE_KEYS = ["plugins", "production", "security"] as const
 
 /** The FAQ holds the longer answers, plain-words first. */
 export const QUIVR_FAQ_KEYS = [
+  "whatIs",
+  "theVibeCompany",
   "whatFor",
   "underTheHood",
   "v1",
