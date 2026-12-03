@@ -133,7 +133,7 @@ On November 11, 2026, OpenAI's comparison table had 84 rows: 55 identical, 29 di
 As of November 11, 2026, a Standard seat costs $20 per month billed annually or $25 billed monthly, before tax. A Premium seat costs $100 billed annually or $125 billed monthly. At list price, 50 Standard seats billed annually come to $12,000 a year. Enterprise pricing isn't public and goes through OpenAI's sales team.
 
 **Is ChatGPT Enterprise the best option for rolling out AI across a whole company?**
-Not always. If none of the six situations above applies to you, ChatGPT Business is enough. For one specific, repetitive task inside an internal tool, a custom agent wired into that tool does better than a general assistant. And if your company already lives in Microsoft 365, Copilot remains a sensible option.
+Not always. If none of the six situations above applies to you, ChatGPT Business is enough. For [one specific, repetitive task](/en/resources/articles/ai-automation-which-processes-first) inside an internal tool, a custom agent wired into that tool does better than a general assistant. And if your company already lives in Microsoft 365, Copilot remains a sensible option.
 
 **Does OpenAI train its models on ChatGPT Business or Enterprise data?**
 Not by default. OpenAI doesn't train its models on Business or Enterprise data unless you explicitly opt in, and it can sign a DPA, the GDPR addendum, for both plans. OpenAI's pages diverge on who controls the retention period, so get that answer in writing before you buy.

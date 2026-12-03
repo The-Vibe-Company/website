@@ -29,7 +29,7 @@ Then models got much better at managing other agents. My reading: Claude Code pu
 
 Hence where I stand today. In a voice note in French, I put it this way: "the problem is no longer how many agents you can launch at once, it is rather how well you orchestrate these agents" (my translation).
 
-In practice, orchestrating means answering four questions. Who splits the work? Which model does what? Who checks the direction? Where do the agents run? Those are the same questions you have to settle to go from a demo to [AI agents in production](/en/ai-agents-in-production).
+In practice, orchestrating means answering four questions. Who splits the work? Which model does what? Who checks the direction? Where do the agents run? Those are the same questions you have to settle to [go from a demo to AI agents in production](/en/ai-agents-in-production).
 
 ## Quivr V2: from Grill Me to tickets, in three moves
 

@@ -134,7 +134,7 @@ Le détail est dans [mon guide pour coordonner vos agents sur un board](/fr/reso
 
 Commencez petit. Prenez votre prochain ticket et passez-le au tableau plus haut. Lancez l'agent quand le PO n'aurait plus aucune question.
 
-Pour mettre vos tickets et vos [agents IA en production](/fr/agents-ia-production) à ce niveau, [prenons rendez-vous](https://cal.com/stangirard/thevibecompany).
+Pour mettre vos tickets et [vos agents IA en production](/fr/agents-ia-production) à ce niveau, [prenons rendez-vous](https://cal.com/stangirard/thevibecompany).
 
 ## FAQ
 

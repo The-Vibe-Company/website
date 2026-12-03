@@ -110,7 +110,7 @@ The docs give no savings percentage for these settings. Your pilot will give you
 
 At one client, the bill runs at about €80,000 a month for about 300 developers. That client is on the API. My math: €80,000 / 300 ≈ €267 per developer per month.
 
-That is one client's order of magnitude, and it holds for that client only. With The Vibe Company, an [AI agency in Paris](/en/ai-agency-paris), I support its software delivery with agents.
+That is one client's order of magnitude, and it holds for that client only. With [The Vibe Company, an AI agency in Paris](/en/ai-agency-paris), I support its software delivery with agents.
 
 To know whether the spend pays off, measure the [ROI of your AI project](/en/resources/articles/measure-ai-project-roi) with metrics set before the pilot.
 

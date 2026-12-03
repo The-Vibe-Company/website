@@ -33,7 +33,7 @@ The same model can produce very different results depending on the harness. Lang
 
 ## Why the harness matters more than the model choice
 
-Enterprise debates often focus on the model: Claude, GPT, Gemini, open source. It matters, but you can change it later. What blocks a production rollout almost always comes from elsewhere:
+Enterprise debates often focus on the model: [Claude, GPT, Gemini](/en/resources/articles/claude-vs-chatgpt-for-business), open source. It matters, but you can change it later. What blocks a production rollout almost always comes from elsewhere:
 
 - the agent loops forever on a task and burns the budget;
 - it has a production write tool when it was only supposed to read;
