@@ -113,7 +113,7 @@ Pour aller plus loin : le [guide de l'agent IA en entreprise](/fr/resources/arti
 Non. Le registre délègue l'analyse de sécurité aux registres de paquets et aux agrégateurs en aval, et peut seulement retirer à la main les serveurs de spam ou malveillants. Il est aussi en preview. Il ne dit pas non plus si un serveur exige un jeton : testez ce point vous-même avant de brancher un agent.
 
 **Quelle différence entre un LLM et un serveur MCP ?**
-La spec appelle l'hôte une « application LLM » : c'est l'application IA, comme Claude ou ChatGPT, qui utilise le modèle. Le serveur MCP n'est pas un modèle. C'est le programme qui expose des outils, des ressources et des prompts à cet hôte, via un client dédié. MCP ne fixe que l'échange de contexte, pas la façon dont l'application utilise le LLM.
+La spec appelle l'hôte une « application LLM » : c'est l'application IA, comme [Claude ou ChatGPT](/fr/resources/articles/claude-vs-chatgpt-entreprise), qui utilise le modèle. Le serveur MCP n'est pas un modèle. C'est le programme qui expose des outils, des ressources et des prompts à cet hôte, via un client dédié. MCP ne fixe que l'échange de contexte, pas la façon dont l'application utilise le LLM.
 
 **Un serveur MCP doit-il exiger une authentification ?**
 La spec rend l'autorisation optionnelle. Quand un serveur la prend en charge, il doit implémenter RFC 9728, vérifier que chaque jeton a ce serveur pour destinataire et ne jamais relayer un jeton vers l'API en aval. Les scopes minimaux sont une recommandation (SHOULD). Pour un serveur distant qui touche vos données, MCP recommande OAuth : exigez-le dans le cahier des charges.

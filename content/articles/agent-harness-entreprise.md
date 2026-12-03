@@ -33,7 +33,7 @@ Le même modèle peut donner des résultats très différents selon le harness. 
 
 ## Pourquoi le harness compte plus que le choix du modèle
 
-Les débats en entreprise portent souvent sur le modèle : Claude, GPT, Gemini, open source. Ça compte, mais ça se change. Les problèmes qui bloquent une mise en production viennent presque toujours d'ailleurs :
+Les débats en entreprise portent souvent sur le modèle : [Claude, GPT, Gemini](/fr/resources/articles/claude-vs-chatgpt-entreprise), open source. Ça compte, mais ça se change. Les problèmes qui bloquent une mise en production viennent presque toujours d'ailleurs :
 
 - l'agent boucle sans fin sur une tâche et brûle le budget ;
 - il a accès à un outil d'écriture en production alors qu'il devait seulement lire ;

@@ -76,7 +76,7 @@ Beaucoup d'entreprises testent aussi [Codex d'OpenAI](https://developers.openai.
 
 ## Ce qu'on fait chez The Vibe Company
 
-The Vibe Company est une agence IA à Paris, fondée en 2024 par Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly), passée par Y Combinator (W24). On a mené des dizaines de projets, avec trois spécialités : HDS et sécurité, frontend, DevOps.
+The Vibe Company est une agence IA à Paris, fondée en 2024 par [Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly)](/fr/a-propos), passée par Y Combinator (W24). On a mené des dizaines de projets, avec trois spécialités : HDS et sécurité, frontend, DevOps.
 
 On utilise ces agents de code tous les jours pour livrer. Sur un déploiement, on s'occupe de la configuration des réglages managés et des permissions, l'écriture des `CLAUDE.md` avec vos équipes, et la formation pendant le pilote. Précision utile pour vos achats : on ne revendique aucune certification de sécurité.
 
