@@ -636,6 +636,11 @@
       "targetUrl": "/images/_optimized/resources/veille-ia-automatique/cover.webp",
       "targetHash": "97c2c5904d42549115d977b5648112249e26869cff74513346fb5c0464bfad1f"
     },
+    "content:/images/resources/vibe-coding/cover-mascotte.webp": {
+      "sourceHash": "2e5294c971a866eb3d36afd64593ad22294bff0165c5b2e48d9bcc19ca908e33",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/vos-skills-ia-en-prod-au-doigt-mouille/cover-mascotte.webp": {
       "sourceHash": "eea7eebf0f3726fd2501f43cf5cd8bed8fd8dc3d301eaaacd6262b7efeb97ab1",
       "targetUrl": null,
@@ -998,6 +1003,11 @@
     },
     "og:/images/resources/veille-ia-automatique/cover.png": {
       "sourceHash": "7d124c15b66d7e6f3ca3b0223abbde550c44416889545c37b2a192461b427d8e",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/vibe-coding/cover-mascotte.webp": {
+      "sourceHash": "2e5294c971a866eb3d36afd64593ad22294bff0165c5b2e48d9bcc19ca908e33",
       "targetUrl": null,
       "targetHash": null
     },
