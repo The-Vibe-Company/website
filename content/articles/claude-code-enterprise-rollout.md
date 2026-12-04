@@ -13,7 +13,7 @@ coverAlt: "The mascot hands keys to developers at the gate of a citadel protecte
 ogImage: /images/resources/deployer-claude-code-entreprise/cover-mascotte-v3.webp
 ---
 
-Installing Claude Code on one laptop is quick. Rolling it out to 50 or 500 developers, under rules your security team accepts, is a different project.
+[Installing Claude Code on one laptop](/en/resources/articles/claude-code-installation-teams) is quick. Rolling it out to 50 or 500 developers, under rules your security team accepts, is a different project.
 
 Here's what to decide before rollout: where settings live, what the agent can do, which data it sees, and how to tell if it's worth it. Everything about the product comes from the [official Claude Code documentation](https://code.claude.com/docs/en/settings). It changes fast, so check it again when you deploy.
 

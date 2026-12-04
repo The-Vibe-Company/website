@@ -13,7 +13,7 @@ coverAlt: "La mascotte remet des clés aux développeurs à l'entrée d'une cita
 ogImage: /images/resources/deployer-claude-code-entreprise/cover-mascotte-v3.webp
 ---
 
-Installer Claude Code sur un poste est rapide. Le déployer pour 50 ou 500 développeurs, avec des règles que la sécurité accepte, c'est un autre projet.
+[Installer Claude Code sur un poste](/fr/resources/articles/claude-code-installation) est rapide. Le déployer pour 50 ou 500 développeurs, avec des règles que la sécurité accepte, c'est un autre projet.
 
 Voici ce qu'il faut décider avant de déployer : où vivent les réglages, ce que l'agent a le droit de faire, quelles données il voit, et comment savoir si ça vaut le coup. Tout ce qui concerne le produit vient de la [documentation officielle de Claude Code](https://code.claude.com/docs/en/settings) . Elle bouge vite, relisez-la au moment de déployer.
 

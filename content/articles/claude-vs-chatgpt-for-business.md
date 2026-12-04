@@ -51,7 +51,7 @@ A word on taxes. Anthropic states that its prices do not include applicable taxe
 
 Claude Team is built, according to [Anthropic's pricing page](https://claude.com/pricing), for teams of 2 to 150 people. The Premium seat, at $100 or $125 depending on billing, gives 5x the usage of a Standard seat.
 
-The Team plan already includes single sign-on, or SSO, which lets your staff log in with their company account. It also includes Claude for Microsoft 365 and Claude for Microsoft Outlook. Claude Code is included in every paid plan and shares the plan's usage limits, and a separate guide explains how to [roll out Claude Code to a team of developers](/en/resources/articles/claude-code-enterprise-rollout).
+The Team plan already includes single sign-on, or SSO, which lets your staff log in with their company account. It also includes Claude for Microsoft 365 and Claude for Microsoft Outlook. Claude Code is included in every paid plan and shares the plan's usage limits, and a separate guide explains how to [roll out Claude Code to a team of developers](/en/resources/articles/claude-code-enterprise-rollout). Another covers [Claude Code installation for a team](/en/resources/articles/claude-code-installation-teams).
 
 Claude Enterprise changes the billing logic, which Anthropic sums up as seat price plus usage at API rates. The seat costs $20 per month, billed annually, with a 20-seat minimum, and usage comes on top at a cost that varies by model and task. In return, Anthropic's table reserves for Enterprise, among other things, three features that Team lacks:
 

@@ -51,7 +51,7 @@ Un mot sur les taxes. Anthropic indique que ses prix n'incluent pas les taxes ap
 
 Claude Team s'adresse, selon [la page tarifs d'Anthropic](https://claude.com/pricing), aux « équipes de 2 à 150 personnes ». Le siège Premium, à 100 $ ou 125 $ selon la facturation, donne « 5x plus d'utilisation » que le siège Standard.
 
-L'offre Team comprend déjà l'authentification unique, ou SSO, qui laisse vos collaborateurs se connecter avec leur compte d'entreprise. Elle comprend aussi Claude for Microsoft 365 et Claude for Microsoft Outlook. Claude Code est inclus dans toutes les formules payantes et partage leurs limites d'utilisation. Un guide séparé explique comment [déployer Claude Code auprès d'une équipe de développeurs](/fr/resources/articles/deployer-claude-code-entreprise).
+L'offre Team comprend déjà l'authentification unique, ou SSO, qui laisse vos collaborateurs se connecter avec leur compte d'entreprise. Elle comprend aussi Claude for Microsoft 365 et Claude for Microsoft Outlook. Claude Code est inclus dans toutes les formules payantes et partage leurs limites d'utilisation. Un guide séparé explique comment [déployer Claude Code auprès d'une équipe de développeurs](/fr/resources/articles/deployer-claude-code-entreprise). Un autre détaille [l'installation de Claude Code en équipe](/fr/resources/articles/claude-code-installation).
 
 Claude Enterprise change la logique de facturation, qu'Anthropic résume ainsi : « Prix du siège + utilisation aux tarifs API ». Le siège coûte 20 $ par mois, facturé annuellement, avec 20 sièges minimum, et l'usage s'ajoute à un coût qui « varie selon le modèle et la tâche ». En échange, le tableau d'Anthropic réserve notamment à Enterprise trois fonctions absentes de Team :
 
