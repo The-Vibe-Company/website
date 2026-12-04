@@ -51,7 +51,7 @@ Picture the morning after a nightly CI with a team of agents. A whole day of wor
 
 I mean all the tests. Integration tests, end-to-end tests (the kind that walk through the whole application) and the rest: try to make them pass as fast as possible. And on the machine, where the agent works. Adding new tests has to be easy too.
 
-Same reasoning as with [Claude Code skills shipped on gut feel](/en/resources/articles/claude-code-skills-ship-on-gut-feel): measure before you roll out. For an agent that writes code, the measurement is called a test suite, and it only helps if it answers while the agent is still working.
+Same reasoning as with [Claude Code skills shipped on gut feel](/en/resources/articles/claude-code-skills-ship-on-gut-feel): measure before you roll out. For an agent that writes code, the measurement is called a test suite, and it only helps if it answers while the agent is still working. The same measurement rule applies to [vibe coding and where it breaks](/en/resources/articles/vibe-coding-explained).
 
 On [Monka's mobile app](/en/case-studies/monka), I saw what happens when you take that idea all the way.
 
