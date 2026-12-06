@@ -1,10 +1,10 @@
 ---
 title: "Automatisation IA en entreprise : quels processus automatiser en premier"
-seoTitle: "Automatisation IA : process à prioriser | The Vibe Company"
+seoTitle: "Automatisation IA : quels processus automatiser en premier"
 slug: automatisation-ia-entreprise
 translationKey: ai-process-automation
 language: fr
-summary: "Quel processus automatiser en premier avec l'IA, et qui peut le mettre en place : grille de choix, prestataires, outils no-code, cas LocService."
+summary: "Quels processus automatiser en premier avec l'IA : une grille de 5 critères notée sur 10, qui s'en charge (no-code, agence, interne) et le cas LocService."
 publishedAt: 2026-10-19
 complexity: intermediate
 topics: AI Adoption, AI Operations

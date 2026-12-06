@@ -1,10 +1,10 @@
 ---
 title: "AI automation for companies: which processes to automate first"
-seoTitle: "AI automation: which processes go first | The Vibe Company"
+seoTitle: "Which processes to automate first with AI: a scoring grid"
 slug: ai-automation-which-processes-first
 translationKey: ai-process-automation
 language: en
-summary: "Which process to automate first with AI, and who can set it up: a scoring grid, in-house vs agency vs no-code tools, and the LocService case."
+summary: "Which processes to automate first with AI: a 5-criteria grid scored out of 10, who can build it (no-code, agency, in-house) and the LocService case."
 publishedAt: 2026-10-19
 complexity: intermediate
 topics: AI Adoption, AI Operations
