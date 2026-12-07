@@ -15,11 +15,11 @@ coverAlt: "La mascotte The Vibe Company examine le fil d'un run d'agent sur un g
 ogImage: /images/resources/langfuse/cover-mascotte.webp
 ---
 
-Langfuse est une plateforme open source d'observabilité et d'évaluation pour les agents IA. Elle enregistre chaque run, c'est-à-dire chaque exécution d'un agent : les prompts envoyés, les réponses du modèle, les appels d'outils, le coût et la durée. Vous notez ces runs, vous en tirez des cas de test, puis vous corrigez les skills, les procédures écrites que l'agent charge pour une tâche. Deux pièges attendent : installer un skill ne suffit pas à le relier aux traces, et publier une nouvelle version ne la met pas en production.
+Langfuse est une plateforme open source d'observabilité et d'évaluation pour les agents IA. Elle enregistre chaque run, c'est-à-dire chaque exécution d'un agent : les prompts envoyés, les réponses du modèle, les appels d'outils, le coût et la durée. Vous notez ces runs, vous en tirez des cas de test, puis vous corrigez les skills, les procédures écrites que l'agent charge pour une tâche.
 
 Un agent IA est un programme qui confie une tâche et des outils à un LLM (grand modèle de langage), puis le laisse enchaîner les étapes. Si rien ne les enregistre, ces étapes vous échappent. Un skill se retouche alors au feeling. Rien ne dit que la nouvelle version fait mieux.
 
-Ce guide déroule la boucle en six étapes pour améliorer un skill avec Langfuse, fonction par fonction. Il donne aussi les prix, le choix entre le cloud et vos propres serveurs, et un plan pour cette semaine.
+Deux pièges attendent : installer un skill ne suffit pas à le relier aux traces, et publier une nouvelle version ne la met pas en production. Ce guide déroule la boucle en six étapes pour améliorer un skill avec Langfuse, fonction par fonction. Il donne aussi les prix, le choix entre le cloud et vos propres serveurs, et un plan pour cette semaine.
 
 *Mis à jour le 7 décembre 2026.*
 
@@ -152,7 +152,7 @@ Oui. Pour Claude Code, le plugin Langfuse Observability s'installe en deux comma
 
 ### Que change le rachat de Langfuse par ClickHouse ?
 
-Peu de choses pour un utilisateur, d'après l'annonce du 16 janvier 2026. Langfuse reste open source et auto-hébergeable, aucun changement de licence n'est prévu et Langfuse Cloud continue à l'identique.
+ClickHouse, l'éditeur de la base de données sur laquelle tourne Langfuse, a racheté l'entreprise. Peu de choses changent pour un utilisateur, d'après [l'annonce du 16 janvier 2026](https://langfuse.com/blog/joining-clickhouse) : Langfuse reste open source et auto-hébergeable, aucun changement de licence n'est prévu et Langfuse Cloud continue à l'identique.
 
 ## Besoin d'aide pour passer vos agents en production ?
 

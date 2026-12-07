@@ -15,11 +15,11 @@ coverAlt: "The Vibe Company mascot inspects an agent run on a large trace screen
 ogImage: /images/resources/langfuse/cover-mascotte.webp
 ---
 
-Langfuse is an open-source observability and evaluation platform for AI agents. It records every run, meaning every execution of an agent: the prompts sent, the model's responses, the tool calls, the cost and the duration. You score those runs, turn them into test cases, then fix the skills, the written procedures the agent loads for a task. Two traps wait: installing a skill is not enough to link it to your traces, and publishing a new version does not put it in production.
+Langfuse is an open-source observability and evaluation platform for AI agents. It records every run, meaning every execution of an agent: the prompts sent, the model's responses, the tool calls, the cost and the duration. You score those runs, turn them into test cases, then fix the skills, the written procedures the agent loads for a task.
 
 An AI agent is a program that hands a task and some tools to an LLM (large language model), then lets it chain the steps. If nothing records them, those steps escape you. A skill then gets edited on gut feel. Nothing says the new version does better.
 
-This guide walks through the six-step loop to improve a skill with Langfuse, feature by feature. It also covers prices, the choice between the cloud and your own servers, and a plan for this week.
+Two traps wait: installing a skill is not enough to link it to your traces, and publishing a new version does not put it in production. This guide walks through the six-step loop to improve a skill with Langfuse, feature by feature. It also covers prices, the choice between the cloud and your own servers, and a plan for this week.
 
 *Updated December 7, 2026.*
 
@@ -152,7 +152,7 @@ Yes. For Claude Code, the Langfuse Observability plugin installs with two comman
 
 ### What does ClickHouse's acquisition of Langfuse change?
 
-Not much for a user, according to the announcement of January 16, 2026. Langfuse stays open source and self-hostable, with no licensing change planned, and Langfuse Cloud keeps running as is.
+ClickHouse, the company behind the database Langfuse runs on, acquired the company. Not much changes for a user, according to [the announcement of January 16, 2026](https://langfuse.com/blog/joining-clickhouse): Langfuse stays open source and self-hostable, with no licensing change planned, and Langfuse Cloud keeps running as is.
 
 ## Need help getting your agents into production?
 
