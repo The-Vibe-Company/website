@@ -1,6 +1,6 @@
 ---
-title: "Langfuse: trace your AI agents and improve their skills"
-seoTitle: "Langfuse: trace your AI agents and improve their skills"
+title: "Langfuse: a 6-step loop to improve your AI agent skills"
+seoTitle: "Langfuse: a 6-step loop to improve your AI agent skills"
 seoDescription: "Langfuse records every run of your AI agents. A six-step loop to improve their skills, prices as of December 7, 2026, and a plan to get started this week."
 slug: langfuse-agent-skills
 translationKey: langfuse
@@ -15,11 +15,11 @@ coverAlt: "The Vibe Company mascot inspects an agent run on a large trace screen
 ogImage: /images/resources/langfuse/cover-mascotte.webp
 ---
 
-Langfuse is an open-source observability and evaluation platform for AI agents. It records every run, meaning every execution of an agent: the prompts sent, the model's responses, the tool calls, the cost and the duration. You score those runs, turn them into test cases, then fix the skills based on facts.
+Langfuse is an open-source observability and evaluation platform for AI agents. It records every run, meaning every execution of an agent: the prompts sent, the model's responses, the tool calls, the cost and the duration. You score those runs, turn them into test cases, then fix the skills, the written procedures the agent loads for a task. Two traps wait: installing a skill is not enough to link it to your traces, and publishing a new version does not put it in production.
 
-An AI agent is a program that hands a task and some tools to an LLM (large language model), then lets it chain the steps. If nothing records them, those steps escape you. A skill, the written procedure the agent loads for a task, then gets edited on gut feel. Nothing says the new version does better.
+An AI agent is a program that hands a task and some tools to an LLM (large language model), then lets it chain the steps. If nothing records them, those steps escape you. A skill then gets edited on gut feel. Nothing says the new version does better.
 
-This guide walks through a six-step loop to improve a skill with Langfuse, feature by feature. It also covers prices, the choice between the cloud and your own servers, and a plan for this week.
+This guide walks through the six-step loop to improve a skill with Langfuse, feature by feature. It also covers prices, the choice between the cloud and your own servers, and a plan for this week.
 
 *Updated December 7, 2026.*
 
@@ -28,8 +28,6 @@ This guide walks through a six-step loop to improve a skill with Langfuse, featu
 Langfuse describes itself as an open-source AI engineering platform. You use the hosted version, Langfuse Cloud, which has a free tier. Or you install it on your own infrastructure: that is self-hosting.
 
 Its features chain together. Tracing records what the application does. Evaluation scores the results. Datasets, which are sets of test cases, feed experiments that compare versions of prompts, models or agents. Prompt and skill management takes the instructions out of the code and stores them in Langfuse, with versions.
-
-The owner changed this year. ClickHouse, the company behind the database Langfuse runs on, acquired the company. [Langfuse announced it on January 16, 2026](https://langfuse.com/blog/joining-clickhouse). The announcement is clear on what matters: Langfuse stays open source and self-hostable, with no planned changes to licensing, and Langfuse Cloud keeps running as is.
 
 ## What does a Langfuse trace contain?
 
@@ -53,6 +51,22 @@ One example, a hypothetical one. If 50 agents each spend 5 minutes installing to
 
 The more agents you run in parallel, for instance with [AI agent orchestration](/en/resources/articles/ai-agent-orchestration) that hands work to subagents, the less you can review each run by hand. The trace is then the record of what the skill really did.
 
+## What changed with skill management in November 2026?
+
+Since [November 3, 2026](https://langfuse.com/changelog), Langfuse manages skills too. Its changelog announces it in these words: "Collaborate and version AI agent skills in Langfuse, and connect them with your agent traces."
+
+A Langfuse skill is a `SKILL.md` file, with supporting files if needed, in the open Agent Skills format. A version covers the whole skill: if a single file changes, the entire skill gets a new version. A label such as `production` points to a version, and your code typically targets the label.
+
+The gain is first a team matter. According to the documentation, non-technical team members update the skill in the UI while the application fetches the version labelled `production`. No code deployment. You still have to decide who approves a version before it gets that label: that is the job of the [skill architect](/en/resources/articles/claude-code-skills-governance).
+
+Three behaviours are worth knowing before you plug your agents in.
+
+- A skill installed with the CLI is a file read from disk. Loading it does not call Langfuse. It keeps its version until `langfuse skills update`.
+- The SDKs do not cache skills. Each fetch through an SDK or the API is a request. It adds network time and depends on Langfuse being available.
+- If no version carries the requested label, the request fails with a 404 error. Langfuse does not silently fall back to `production`.
+
+The feature is available on the Hobby, Core, Pro and Enterprise plans. Self-hosted, it requires Langfuse [v4.73.0](https://langfuse.com/docs/skill-management/get-started) or later.
+
 ## Which loop improves a skill with Langfuse?
 
 Follow six steps: trace, spot, turn into a test case, fix the skill, compare versions, promote. Langfuse describes its own loop: trace, monitor, build datasets, experiment, evaluate. It starts again at each deployment, with new traces. The table applies it to a skill.
@@ -70,29 +84,13 @@ The first trap sits in step 1. Installing or fetching a skill is not enough. Acc
 
 Step 3 builds your test cases. Each one is an input and an expected output. To go faster, open the Observations table, filter, tick the rows, then click Actions and Add to dataset.
 
-In step 4, start from the facts. To improve a skill, my team reviews what happened with the skill, then proposes improvements. The Usage tab of a skill version helps: it shows the Available and Loaded counts, the loads per file and the linked observations.
+In step 4, start from the facts. The Usage tab of a skill version helps: it shows the Available and Loaded counts, the loads per file and the linked observations.
 
 Step 5 separates measurement from impression. Without it, your [Claude Code skills go to prod on gut feel](/en/resources/articles/claude-code-skills-ship-on-gut-feel). To compare two versions, pin one with `langfuse skills install skill_name --version 2`. For scoring, Langfuse accepts LLM-as-a-judge (an LLM that scores the output against your criteria), code evaluators, human annotation queues and scores from your own pipelines.
 
 The comparison can run in CI, short for continuous integration, meaning the automated checks launched on every code change. Add the `langfuse/experiment-action` GitHub Action to a `pull_request` workflow. Your script raises `RegressionError` when a score violates your threshold, and the job fails. The action also works self-hosted.
 
 One last trap, in step 6. Publishing a version does not put it in production. The `production` label stays on the old one until you move it. In the UI, select the version, open Labels, choose `production`, then click Save and promote to production.
-
-## What changed with skill management in November 2026?
-
-Since November 3, 2026, Langfuse manages skills too. Its changelog announces it in these words: "Collaborate and version AI agent skills in Langfuse, and connect them with your agent traces."
-
-A Langfuse skill is a `SKILL.md` file, with supporting files if needed, in the open Agent Skills format. A version covers the whole skill: if a single file changes, the entire skill gets a new version. A label such as `production` points to a version, and your code typically targets the label.
-
-The gain is first a team matter. According to the documentation, non-technical team members update the skill in the UI while the application fetches the version labelled `production`. No code deployment. You still have to decide who approves a version before it gets that label: that is the job of the [skill architect](/en/resources/articles/claude-code-skills-governance).
-
-Three behaviours are worth knowing before you plug your agents in.
-
-- A skill installed with the CLI is a file read from disk. Loading it does not call Langfuse. It keeps its version until `langfuse skills update`.
-- The SDKs do not cache skills. Each fetch through an SDK or the API is a request. It adds network time and depends on Langfuse being available.
-- If no version carries the requested label, the request fails with a 404 error. Langfuse does not silently fall back to `production`.
-
-The feature is available on the Hobby, Core, Pro and Enterprise plans. Self-hosted, it requires Langfuse v4.73.0 or later.
 
 ## Langfuse Cloud or self-hosted: which one to pick?
 

@@ -1,6 +1,6 @@
 ---
-title: "Langfuse : tracer vos agents IA pour améliorer leurs skills"
-seoTitle: "Langfuse : tracer vos agents IA pour améliorer leurs skills"
+title: "Langfuse : 6 étapes pour améliorer les skills de vos agents"
+seoTitle: "Langfuse : 6 étapes pour améliorer les skills de vos agents"
 seoDescription: "Langfuse enregistre chaque run de vos agents IA. La boucle en six étapes pour améliorer leurs skills, les prix au 7 décembre 2026 et un plan pour démarrer."
 slug: langfuse
 translationKey: langfuse
@@ -15,11 +15,11 @@ coverAlt: "La mascotte The Vibe Company examine le fil d'un run d'agent sur un g
 ogImage: /images/resources/langfuse/cover-mascotte.webp
 ---
 
-Langfuse est une plateforme open source d'observabilité et d'évaluation pour les agents IA. Elle enregistre chaque run, c'est-à-dire chaque exécution d'un agent : les prompts envoyés, les réponses du modèle, les appels d'outils, le coût et la durée. Vous notez ces runs, vous en tirez des cas de test, puis vous corrigez les skills sur des faits.
+Langfuse est une plateforme open source d'observabilité et d'évaluation pour les agents IA. Elle enregistre chaque run, c'est-à-dire chaque exécution d'un agent : les prompts envoyés, les réponses du modèle, les appels d'outils, le coût et la durée. Vous notez ces runs, vous en tirez des cas de test, puis vous corrigez les skills, les procédures écrites que l'agent charge pour une tâche. Deux pièges attendent : installer un skill ne suffit pas à le relier aux traces, et publier une nouvelle version ne la met pas en production.
 
-Un agent IA est un programme qui confie une tâche et des outils à un LLM (grand modèle de langage), puis le laisse enchaîner les étapes. Si rien ne les enregistre, ces étapes vous échappent. Un skill, la procédure écrite que l'agent charge pour une tâche, se retouche alors au feeling. Rien ne dit que la nouvelle version fait mieux.
+Un agent IA est un programme qui confie une tâche et des outils à un LLM (grand modèle de langage), puis le laisse enchaîner les étapes. Si rien ne les enregistre, ces étapes vous échappent. Un skill se retouche alors au feeling. Rien ne dit que la nouvelle version fait mieux.
 
-Ce guide déroule une boucle en six étapes pour améliorer un skill avec Langfuse, fonction par fonction. Il donne aussi les prix, le choix entre le cloud et vos propres serveurs, et un plan pour cette semaine.
+Ce guide déroule la boucle en six étapes pour améliorer un skill avec Langfuse, fonction par fonction. Il donne aussi les prix, le choix entre le cloud et vos propres serveurs, et un plan pour cette semaine.
 
 *Mis à jour le 7 décembre 2026.*
 
@@ -28,8 +28,6 @@ Ce guide déroule une boucle en six étapes pour améliorer un skill avec Langfu
 Langfuse se décrit comme une plateforme open source d'ingénierie IA. Vous l'utilisez en version hébergée, Langfuse Cloud, qui a une offre gratuite. Ou vous l'installez sur votre propre infrastructure : c'est l'auto-hébergement, ou self-hosting.
 
 Ses fonctions s'enchaînent. Le tracing enregistre ce que fait l'application. L'évaluation note les résultats. Les datasets, des jeux de cas de test, servent aux experiments, qui comparent des versions de prompts, de modèles ou d'agents. La gestion des prompts et des skills sort les consignes du code et les range dans Langfuse, avec des versions.
-
-Le propriétaire a changé cette année. ClickHouse, l'éditeur de la base de données sur laquelle tourne Langfuse, a racheté l'entreprise. [Langfuse l'a annoncé le 16 janvier 2026](https://langfuse.com/blog/joining-clickhouse). L'annonce est claire sur l'essentiel : Langfuse reste open source et auto-hébergeable, sans changement de licence prévu, et Langfuse Cloud continue à l'identique.
 
 ## Que contient une trace Langfuse ?
 
@@ -47,11 +45,27 @@ Les agents de code se tracent aussi. Langfuse fournit [un plugin pour Claude Cod
 
 Parce qu'un skill modifié sans trace est modifié à l'aveugle. La documentation de Langfuse le dit en substance : les systèmes d'IA générative ne sont pas déterministes, et déboguer sans outil d'observabilité revient à deviner.
 
-Mon équipe utilise Langfuse sur ses projets, et presque tout y est tracé. Ses agents tournent dans des sandbox [Armada](/fr/portfolio/armada). Une sandbox est un environnement d'exécution séparé, ici un par ticket. Ces sandbox envoient tout dans Langfuse. Ensuite, mon équipe analyse facilement les derniers runs pour améliorer les skills, corriger des bugs et optimiser.
+Mon équipe utilise Langfuse sur ses projets, et presque tout y est tracé. Ses agents tournent dans des sandbox [Armada](/fr/portfolio/armada). Une sandbox est un environnement d'exécution séparé, ici un par ticket. Ces sandbox envoient tout dans Langfuse. Ensuite, mon équipe peut analyser facilement les derniers runs pour améliorer les skills, corriger des bugs et optimiser.
 
 Un exemple, hypothétique. Si 50 agents passent chacun 5 minutes à installer des outils dans la sandbox, ça se voit et ça se mesure. Sans trace, ce temps perdu reste invisible.
 
 Plus vous lancez d'agents en parallèle, par exemple avec un [orchestrateur IA](/fr/resources/articles/orchestrateur-ia-agents) qui distribue le travail à des sous-agents, moins vous pouvez relire chaque run à la main. La trace reste alors le récit de ce que le skill a vraiment fait.
+
+## Que change la gestion des skills arrivée en novembre 2026 ?
+
+Depuis le [3 novembre 2026](https://langfuse.com/changelog), Langfuse gère aussi les skills. Son changelog l'annonce ainsi, en substance : collaborer sur les skills d'agents IA, les versionner dans Langfuse et les connecter aux traces de vos agents.
+
+Un skill Langfuse est un fichier `SKILL.md`, avec des fichiers de support si besoin, au format ouvert Agent Skills. Une version couvre le skill entier : si un seul fichier change, tout le skill reçoit une nouvelle version. Un label comme `production` pointe vers une version, et votre code vise en général le label.
+
+Le gain est d'abord une affaire d'équipe. D'après la documentation, des personnes non techniques modifient le skill dans l'interface pendant que l'application récupère la version étiquetée `production`. Aucun déploiement de code. Reste à décider qui valide une version avant de lui donner ce label : c'est le rôle du [skill architect](/fr/resources/articles/gouvernance-skills-claude-code).
+
+Trois comportements sont à connaître avant de brancher vos agents.
+
+- Un skill installé avec le CLI est un fichier lu sur le disque. Son chargement n'appelle pas Langfuse. Il garde sa version jusqu'à `langfuse skills update`.
+- Les SDK ne mettent pas les skills en cache. Chaque récupération par SDK ou par API est une requête. Elle ajoute du temps réseau et dépend de la disponibilité de Langfuse.
+- Si aucune version ne porte le label demandé, la requête échoue avec une erreur 404. Langfuse ne se rabat pas en silence sur `production`.
+
+La fonction est disponible sur les plans Hobby, Core, Pro et Enterprise. En auto-hébergé, elle demande Langfuse [v4.73.0](https://langfuse.com/docs/skill-management/get-started) ou plus récent.
 
 ## Quelle boucle suivre pour améliorer un skill avec Langfuse ?
 
@@ -70,29 +84,13 @@ Le premier piège est à l'étape 1. Installer ou récupérer un skill ne suffit
 
 L'étape 3 fabrique vos cas de test. Chacun tient en une entrée et une sortie attendue. Pour aller plus vite, ouvrez la table Observations, filtrez, cochez les lignes, puis cliquez sur Actions et Add to dataset.
 
-À l'étape 4, partez des faits. Pour améliorer un skill, mon équipe revoit ce qui s'est passé avec le skill, puis propose des améliorations. L'onglet Usage d'une version vous y aide : il affiche les compteurs Available et Loaded, les chargements par fichier et les observations liées.
+À l'étape 4, partez des faits. L'onglet Usage d'une version vous y aide : il affiche les compteurs Available et Loaded, les chargements par fichier et les observations liées.
 
 L'étape 5 sépare la mesure de l'impression. Sans elle, vos [skills partent en prod au doigt mouillé](/fr/resources/articles/vos-skills-ia-en-prod-au-doigt-mouille). Pour comparer deux versions, épinglez-en une avec `langfuse skills install skill_name --version 2`. Pour noter, Langfuse accepte le LLM-as-a-judge (un LLM qui note la sortie selon vos critères), des évaluateurs en code, des files d'annotation humaine et des scores venus de vos propres pipelines.
 
 La comparaison peut tourner en CI, l'intégration continue, c'est-à-dire les vérifications automatiques lancées à chaque modification du code. Ajoutez l'action GitHub `langfuse/experiment-action` à un workflow `pull_request`. Votre script lève `RegressionError` quand un score viole votre seuil, et le job échoue. L'action fonctionne aussi en auto-hébergé.
 
 Dernier piège, à l'étape 6. Publier une version ne la met pas en production. Le label `production` reste sur l'ancienne tant que vous ne le déplacez pas. Dans l'interface, sélectionnez la version, ouvrez Labels, choisissez `production`, puis cliquez sur Save and promote to production.
-
-## Que change la gestion des skills arrivée en novembre 2026 ?
-
-Depuis le 3 novembre 2026, Langfuse gère aussi les skills. Son changelog l'annonce ainsi, en substance : collaborer sur les skills d'agents IA, les versionner dans Langfuse et les connecter aux traces de vos agents.
-
-Un skill Langfuse est un fichier `SKILL.md`, avec des fichiers de support si besoin, au format ouvert Agent Skills. Une version couvre le skill entier : si un seul fichier change, tout le skill reçoit une nouvelle version. Un label comme `production` pointe vers une version, et votre code vise en général le label.
-
-Le gain est d'abord une affaire d'équipe. D'après la documentation, des personnes non techniques modifient le skill dans l'interface pendant que l'application récupère la version étiquetée `production`. Aucun déploiement de code. Reste à décider qui valide une version avant de lui donner ce label : c'est le rôle du [skill architect](/fr/resources/articles/gouvernance-skills-claude-code).
-
-Trois comportements sont à connaître avant de brancher vos agents.
-
-- Un skill installé avec le CLI est un fichier lu sur le disque. Son chargement n'appelle pas Langfuse. Il garde sa version jusqu'à `langfuse skills update`.
-- Les SDK ne mettent pas les skills en cache. Chaque récupération par SDK ou par API est une requête. Elle ajoute du temps réseau et dépend de la disponibilité de Langfuse.
-- Si aucune version ne porte le label demandé, la requête échoue avec une erreur 404. Langfuse ne se rabat pas en silence sur `production`.
-
-La fonction est disponible sur les plans Hobby, Core, Pro et Enterprise. En auto-hébergé, elle demande Langfuse v4.73.0 ou plus récent.
 
 ## Langfuse Cloud ou auto-hébergé : que choisir ?
 
