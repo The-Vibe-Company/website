@@ -431,6 +431,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/langfuse/cover-mascotte.webp": {
+      "sourceHash": "81cf88c0f4f66d1ded66264121b9e9a084c38517ab16bf1c0786a42fea306ee8",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/les-skills/cover.png": {
       "sourceHash": "291badfa9a710bc2255ef2176cf6b731b4b608f59d5b00ce55d24338d5988324",
       "targetUrl": "/images/_optimized/resources/les-skills/cover.webp",
@@ -903,6 +908,11 @@
     },
     "og:/images/resources/laisser-lia-faire-votre-cir-sans-la-laisser-inventer/cover-mascotte.webp": {
       "sourceHash": "4e86775c3b42420a71b43376842edbc9602c1ed14fd7510999e10bae718cb5bc",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/langfuse/cover-mascotte.webp": {
+      "sourceHash": "81cf88c0f4f66d1ded66264121b9e9a084c38517ab16bf1c0786a42fea306ee8",
       "targetUrl": null,
       "targetHash": null
     },
