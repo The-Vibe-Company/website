@@ -51,7 +51,7 @@ Imaginez le lendemain matin d'une CI de nuit avec une équipe d'agents. Le trava
 
 Je parle de tous les tests. Les tests d'intégration, les tests end-to-end (ceux qui traversent l'application de bout en bout) et les autres : il faut essayer de les faire passer le plus rapidement possible. Et sur la machine, là où l'agent travaille. Il faut aussi pouvoir en ajouter facilement.
 
-Même raisonnement qu'avec [les skills Claude Code envoyés en prod au doigt mouillé](/fr/resources/articles/vos-skills-ia-en-prod-au-doigt-mouille) : il faut mesurer avant de diffuser. Pour un agent qui code, la mesure s'appelle une suite de tests, et elle ne lui sert que si elle répond pendant qu'il travaille.
+Même raisonnement qu'avec [les skills Claude Code envoyés en prod au doigt mouillé](/fr/resources/articles/vos-skills-ia-en-prod-au-doigt-mouille) : il faut mesurer avant de diffuser. Pour un agent qui code, la mesure s'appelle une suite de tests, et elle ne lui sert que si elle répond pendant qu'il travaille. Cette règle de mesure vaut aussi pour [le vibe coding et ses limites](/fr/resources/articles/vibe-coding).
 
 Sur [l'application mobile de Monka](/fr/case-studies/monka), j'ai vu ce que ça donne quand on va au bout de cette idée.
 
