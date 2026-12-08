@@ -11,7 +11,7 @@ dateModified: 2026-12-08
 complexity: intermediate
 topics: AI Adoption, AI Agents, Strategy
 coverImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
-coverAlt: "La mascotte assemble quatre briques lumineuses, outils, mémoire, clé d'autorité et jauge de mesure, pour construire un agent IA d'entreprise"
+coverAlt: "La mascotte assemble quatre blocs lumineux, outils, mémoire, clé d'autorité et jauge, pour bâtir un agent IA d'entreprise"
 ogImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
 ---
 
@@ -29,7 +29,7 @@ Un agent IA en entreprise est un programme qui reçoit un objectif, choisit lui-
 
 ## 7 types d'agents IA se prêtent à un premier déploiement
 
-Dans les entreprises moyennes et grandes, les premiers agents qui tiennent partagent souvent un profil. Le volume est élevé, les données sont accessibles, et un humain valide déjà le travail. Les sept types suivants l'ont. Quatre ont un exemple réel : deux chez des clients, deux en interne chez The Vibe Company. Pour les trois autres (code, sécurité dans la CI, recherche documentaire), cet article ne cite pas encore de cas client.
+Dans les entreprises moyennes et grandes, les premiers agents qui tiennent partagent souvent un profil. Le volume est élevé, les données sont accessibles, et un humain valide déjà le travail. Les sept types suivants l'ont. Trois ont un exemple réel : deux chez des clients, un en interne chez The Vibe Company. Pour les quatre autres (code, sécurité dans la CI, recherche documentaire, back-office), cet article ne cite pas encore de cas client.
 
 ### 1. L'agent de support client
 
@@ -37,7 +37,7 @@ L'agent lit le ticket, l'historique et la doc, puis rédige un brouillon de rép
 
 ### 2. L'agent de contrôle de documents
 
-L'agent compare, vérifie et recoupe des documents selon vos règles. Chez [Coup de Pates](/fr/case-studies/coup-de-pates), trois skills le font sur les documents produit. Sur deux versions d'un même cahier des charges, l'IA a relevé 72 modifications. L'équipe qualité décide de chacune.
+L'agent compare, vérifie et recoupe des documents selon vos règles. Chez [Coup de Pates](/fr/case-studies/coup-de-pates), trois skills le font sur les documents produit. Sur deux versions d'un même cahier des charges, l'IA a relevé 72 modifications. Une personne peut ensuite les parcourir une à une.
 
 ### 3. L'agent de veille et de tri
 
@@ -53,23 +53,23 @@ Placé dans la chaîne d'intégration, l'agent relit chaque pull request sous l'
 
 ### 6. L'assistant de recherche documentaire
 
-L'assistant répond aux questions à partir de vos documents, avec la source. C'est souvent un assistant plus qu'un agent. Ça suffit très bien. C'est en général le premier pas le moins cher. Le point dur reste les droits d'accès. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) les détaille.
+L'assistant répond aux questions à partir de vos documents, avec la source. C'est souvent un assistant plus qu'un agent. Ça suffit très bien. Le point dur reste les droits d'accès. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) les détaille.
 
 ### 7. L'agent de back-office
 
-Comptabilité, factures, préparation de dossiers : l'agent prépare, un humain valide. The Vibe Company l'applique à sa propre comptabilité, avec une règle simple pour les cas que l'IA ne reconnaît pas. Elle est détaillée plus bas.
+Comptabilité, factures, préparation de dossiers : l'agent prépare, un humain valide.
 
 Le tableau résume les sept types. Le niveau de départ conseillé suit l'échelle lire, proposer, préparer, exécuter, détaillée dans la section sur les briques.
 
 | Type | Ce que fait l'agent | Niveau de départ conseillé | Exemple réel |
 | --- | --- | --- | --- |
 | 1. Support client | Rédige un brouillon de réponse, un humain l'envoie | Proposer | LocService : les brouillons servent sur 87 % des tickets |
-| 2. Contrôle de documents | Relève les écarts selon vos règles, l'équipe qualité tranche | Proposer | Coup de Pates : 72 modifications relevées sur deux versions |
+| 2. Contrôle de documents | Relève les écarts selon vos règles, une personne les parcourt | Proposer | Coup de Pates : 72 modifications relevées sur deux versions |
 | 3. Veille et tri | Range chaque annonce dans l'un de quatre paniers | Exécuter, sur une alerte interne | Veille IA interne de The Vibe Company |
 | 4. Code | Écrit, teste et corrige du code sous revue | Préparer | Aucun cas client cité ici |
 | 5. Sécurité dans la CI | Relit chaque pull request avant la fusion | Proposer | Aucun cas client cité ici |
 | 6. Recherche documentaire | Répond à partir de vos documents, avec la source | Lire | Aucun cas client cité ici |
-| 7. Back-office | Prépare, un humain valide | Préparer | Comptabilité interne de The Vibe Company |
+| 7. Back-office | Prépare, un humain valide | Préparer | Aucun cas client cité ici |
 
 À garder pour plus tard : les décisions irréversibles, les processus que personne ne sait décrire, et les données qui vivent dans des mails et des têtes.
 

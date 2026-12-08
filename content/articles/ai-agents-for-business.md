@@ -1,6 +1,6 @@
 ---
-title: "AI agents for business: 7 types to deploy first"
-seoTitle: "AI agents for business: 7 types to deploy first"
+title: "AI agents for business: the 7 types to deploy first"
+seoTitle: "AI agents for business: the 7 types to deploy first"
 seoDescription: "AI agents for business: the 7 types to deploy first, with real examples from LocService and Coup de Pates, a summary table and the steps to launch yours."
 slug: ai-agents-for-business
 translationKey: ai-agents-enterprise-guide
@@ -12,11 +12,13 @@ complexity: intermediate
 topics: AI Adoption, AI Agents, Strategy
 author: stan-girard
 coverImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
-coverAlt: "The mascot assembles four glowing building blocks, tools, memory, an authority key and a measurement gauge, to build a business AI agent"
+coverAlt: "The mascot assembles four glowing blocks, tools, memory, an authority key and a gauge, to build a business AI agent"
 ogImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
 ---
 
-The seven types of AI agents for business to deploy first are customer support, document checks, monitoring and triage, code, security in CI, document search and back office. Each one fits work that arrives in high volume and that a person already reviews.
+The seven types of AI agents for business to deploy first are customer support, document checks, monitoring and triage, code, security reviews in the continuous integration (CI) pipeline, document search and back office. Each one fits work that arrives in high volume and that a person already reviews.
+
+AI agents for business are software that takes a goal, decides the steps, and works in your company's own systems, within limits you set.
 
 A good way to understand these agents is to watch one that isn't allowed to send anything. It works on the support desk at LocService, a peer-to-peer property rental platform that handles several hundred tickets a day.
 
@@ -30,8 +32,6 @@ Why LocService holds back an agent whose drafts get used that often is the most 
 
 ## What are AI agents for business, compared with a chatbot?
 
-AI agents for business are software that takes a goal, decides the steps, and works in your company's own systems, within limits you set.
-
 A chatbot answers the question in front of it. An automation follows a path someone drew in advance: say an invoice arrives, and the same sequence classifies it, files it and notifies accounting, every time. An agent gets a goal instead of a path. Hand it "answer this ticket" and it decides what to look up, in which system, and what to write once it has the facts. The long version is in [the difference between a chatbot and an AI agent](/en/resources/articles/chatbot-vs-ai-agent).
 
 Notice what the definition leaves out: how much the agent does alone. That part is a dial, and you set it.
@@ -44,7 +44,23 @@ An agent earns its place when the path changes with every case, which is daily l
 
 ## Which business applications of AI agents work today?
 
-Seven types of AI agents suit a first deployment. They share a profile: high volume, accessible data, and a person who already validates the work. Four have a real example, two at clients and two inside The Vibe Company.
+Seven types of AI agents suit a first deployment. Three have a real example: two at clients and one inside The Vibe Company. The table below gives each type, the level to start at and why. The two client cases follow it.
+
+In the table, the starting level follows [the four levels of authority](/fr/resources/articles/agents-ia-formation-autorite) (in French) that The Vibe Company uses: read, propose (an output the agent doesn't apply), prepare (an action brought to the edge of execution) and execute.
+
+| Type | What the agent does | Recommended starting level | Real example |
+| --- | --- | --- | --- |
+| 1. Customer support | Drafts a reply, a person sends it | Propose: a wrong answer goes out under LocService's name | LocService: drafts used on 87% of tickets |
+| 2. Document checks | Flags the gaps against your rules, a person clicks through each one | Propose: a person goes through every gap | Coup de Pates: 72 changes found between two versions |
+| 3. Monitoring and triage | Files each announcement into one of four bins, from an immediate Slack alert down to "nothing" | Execute, on an internal alert | [The Vibe Company's internal AI watch](/fr/resources/articles/veille-ia-automatique) (in French) |
+| 4. Code | In a product team, Claude Code or Codex writes, tests and fixes code under review. Guide: [rolling out Claude Code across a company](/en/resources/articles/claude-code-enterprise-rollout) | Prepare: the code goes through review | No client case cited here |
+| 5. Security in CI | Reviews each pull request for security before a person merges it. Setup: [adding a security agent to your CI](/en/resources/articles/ci-security-agent) | Propose: a person merges after the review | No client case cited here |
+| 6. Document search | Answers from your documents, with the source | Read: the hard part is access rights | No client case cited here |
+| 7. Back office | Accounting, invoices, preparing files: the agent prepares, a person validates | Prepare: the agent prepares, a person validates | No client case cited here |
+
+These levels are starting points drawn from the cases on this page, not a measured ranking, and the dial can move up once the numbers hold.
+
+You'll notice what's missing. The roundups in your other tabs also promise agents for sales, and some of those may be good. None is covered here.
 
 ### 1. Customer support
 
@@ -53,10 +69,6 @@ The agent drafts the reply. A person sends it, as on the LocService desk.
 The Vibe Company, which built the LocService agent, chose not to build a chatbot that answers customers on its own. On that desk, the right answer depends on each customer's file. An AI mistake shows right away, and it goes out with LocService's name on it. So the agent does the research and the writing, and the team keeps the decision.
 
 That worry has a ruling behind it. In February 2024, a British Columbia tribunal [found Air Canada liable](https://businesslawtoday.org/2024/02/bc-tribunal-confirms-companies-remain-liable-for-information-provided-by-ai-chatbot/) for wrong information its chatbot had given a customer. The company answered for the bot.
-
-The draft model has research behind it too. A [study of 5,179 customer support agents](https://www.nber.org/papers/w31161) (the human kind) looked at what happened when they got a generative AI assistant.
-
-Issues resolved per hour rose by 14% on average. Novice and low-skilled workers improved by 34%. Experienced, highly skilled workers saw minimal impact.
 
 Full autonomy exists as well. In February 2024, one month after going live, Klarna [announced](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/) that its AI assistant had handled two-thirds of its customer service chats. Klarna called that the equivalent work of 700 full-time agents. Those are the company's own first-month figures, and even there, customers could still choose a live agent.
 
@@ -68,47 +80,11 @@ The agent compares, checks and cross-checks documents against your rules. Coup d
 
 The skills verify that a corrected label follows every annotation, even boxes someone drew in PowerPoint. They list everything that changed between two versions of a specification: 72 changes on a single document. They also make sure the development sheet, the specification, the label and the technical sheet all say the same thing.
 
-Every gap lands in a side-by-side viewer, where a person can click through it, and the quality team decides on each one.
-
-### 3. Monitoring and triage
-
-The agent watches a stream of information and sorts it. The Vibe Company runs one internally on AI news: each announcement goes into one of four bins, from an immediate Slack alert down to "nothing".
-
-### 4. Code
-
-In a product team, Claude Code or Codex writes, tests and fixes code under review.
-
-This page cites no client case for this type. The Vibe Company does work with Theodo on AI Software Factories for hundreds of developers. That means standardized tools, agents and skills, so every team starts from the same foundation. The guide to [rolling out Claude Code across a company](/en/resources/articles/claude-code-enterprise-rollout) goes deeper.
-
-### 5. Security in CI
-
-Placed in the continuous integration (CI) pipeline, the agent reviews each pull request for security before a person merges it. The setup is in the guide to [adding a security agent to your CI](/en/resources/articles/ci-security-agent).
-
-### 6. Document search
-
-The assistant answers questions from your documents and gives the source. It is generally the cheapest first step. The hard part is access rights.
-
-### 7. Back office
-
-Accounting, invoices, preparing files: the agent prepares and a person validates. The Vibe Company applies this to its own accounting, where a bank line the AI doesn't recognize goes into "Other" and a person decides.
-
-In the table, the starting level follows the four levels of authority The Vibe Company uses: read, propose (an output the agent doesn't apply), prepare (an action brought to the edge of execution) and execute.
-
-| Type | What the agent does | Recommended starting level | Real example |
-| --- | --- | --- | --- |
-| 1. Customer support | Drafts a reply, a person sends it | Propose | LocService: drafts used on 87% of tickets |
-| 2. Document checks | Flags the gaps against your rules, the quality team decides | Propose | Coup de Pates: 72 changes found between two versions |
-| 3. Monitoring and triage | Files each announcement into one of four bins | Execute, on an internal alert | The Vibe Company's internal AI watch |
-| 4. Code | Writes, tests and fixes code under review | Prepare | No client case cited here |
-| 5. Security in CI | Reviews each pull request before the merge | Propose | No client case cited here |
-| 6. Document search | Answers from your documents, with the source | Read | No client case cited here |
-| 7. Back office | Prepares, a person validates | Prepare | The Vibe Company's internal accounting |
-
-You'll notice what's missing. The roundups in your other tabs also promise agents for sales, and some of those may be good. This list stops at what the page can describe.
+Every gap lands in a side-by-side viewer, where a person can click through it.
 
 ## Where should a first AI agent go?
 
-A first AI agent belongs where the volume is high and someone already knows the work. Look at what the LocService desk and the Coup de Pates documents have in common. The task comes back constantly. The material the agent needs already exists in writing: past tickets, internal documentation, annotated documents. And people who know the work were already doing it by hand, so someone could judge a draft from the first day.
+A first AI agent belongs on the task that looks most like the LocService desk. Look at what that desk and the Coup de Pates documents have in common. The task comes back constantly. The material the agent needs already exists in writing: past tickets, internal documentation, annotated documents. And people who know the work were already doing it by hand, so someone could judge a draft from the first day.
 
 A small business with one overloaded inbox can fit that description as easily as a mid-size company.
 
@@ -127,7 +103,7 @@ So expect to spend more time on access and rules than on choosing a model. There
 
 For step four, LocService tracks one measure, day to day: is the draft used? The people who do the work answer that question on every ticket.
 
-To work on that number, record each run of the agent. The Langfuse guide shows how to [improve an agent's skills from its traces](/en/resources/articles/langfuse-agent-skills), meaning the written procedures it loads for a task.
+To work on that number, you need a record of each run of the agent. The guide on Langfuse, an open-source tool that does that, shows how to [improve an agent's skills from its traces](/en/resources/articles/langfuse-agent-skills), meaning the written procedures it loads for a task.
 
 Getting from a pilot to something the whole team relies on has its own traps. The [checklist for taking an AI agent from POC to production](/en/resources/articles/ai-agent-poc-to-production) walks through them.
 
@@ -163,7 +139,7 @@ AI agents for business are software that takes a goal, decides the steps, and us
 
 ### What types of AI agents can a business deploy first?
 
-A business can deploy seven types of AI agents first: customer support, document checks, monitoring and triage, code, security in CI, document search and back office. All seven rely on a high-volume process where a person already validates the work. Begin with the one whose result you can measure.
+A business can deploy seven types of AI agents first: customer support, document checks, monitoring and triage, code, security reviews in the CI pipeline, document search and back office. Begin with the one whose result you can measure.
 
 ### Is ChatGPT an AI agent?
 
@@ -171,11 +147,11 @@ It depends on how ChatGPT is used. If you ask a question in a browser tab and ca
 
 ### What are businesses using AI agents for?
 
-Businesses are using AI agents where one task repeats at high volume and a person can review the result. At LocService, a peer-to-peer rental platform, an agent drafts the reply to each support ticket and someone on the support team sends it. At Coup de Pates, which supplies frozen products to food professionals, AI skills compare versions of product documents and flag every gap.
+Businesses are using AI agents on support tickets and on product documents. At LocService, a peer-to-peer rental platform, an agent drafts the reply to each support ticket and someone on the support team sends it. At Coup de Pates, which supplies frozen products to food professionals, AI skills compare versions of product documents and flag every gap.
 
 ### Can AI agents work for B2C businesses?
 
-Yes, AI agents for B2C already handle customer service. Klarna announced that its AI assistant handled two-thirds of its customer service chats in its first month, by the company's own figures. A lower-risk start is a draft that a person sends. At LocService, a peer-to-peer rental platform, the support team uses such drafts on 87% of tickets.
+Klarna's customer service chats are consumer-facing, and its AI assistant handled two-thirds of them in its first month, by the company's own figures. A lower-risk start is a draft that a person sends. At LocService, a peer-to-peer rental platform, the support team uses such drafts on 87% of tickets.
 
 ### Where do I start with a first AI agent?
 
