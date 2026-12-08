@@ -1,12 +1,13 @@
 ---
 title: "Agent IA en entreprise : 7 types à déployer en premier"
-seoTitle: "Déployer un agent IA en entreprise | The Vibe Company"
-seoDescription: "Agent IA en entreprise : 7 types à déployer en premier (support, documents, veille, code, sécurité) et les 5 étapes pour lancer le premier."
+seoTitle: "Agent IA en entreprise : 7 types à déployer en premier"
+seoDescription: "Agent IA en entreprise : 7 types à déployer en premier (support, documents, veille, code, sécurité) et les 5 étapes pour lancer le premier agent."
 slug: agent-ia-entreprise
 translationKey: ai-agents-enterprise-guide
 language: fr
 summary: "Les 7 types d'agents IA à déployer en premier en entreprise, avec un exemple réel quand il existe, puis les 4 briques, le cadre RGPD, AI Act et ANSSI, et cinq étapes pour lancer le premier."
 publishedAt: 2026-10-20
+dateModified: 2026-12-08
 complexity: intermediate
 topics: AI Adoption, AI Agents, Strategy
 coverImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
@@ -23,6 +24,8 @@ Le but est de ne pas finir dans ces 40 %. Ce guide part des agents qui tiennent 
 Un agent IA en entreprise est un programme qui reçoit un objectif, choisit lui-même ses étapes et agit dans vos outils pour l'atteindre : il lit un dossier, interroge le CRM, prépare une réponse, ouvre un ticket. Un chatbot répond. Un agent fait.
 
 **La réponse courte.** Pour déployer un agent IA en production dans une entreprise française, partez d'un seul processus à fort volume où un humain valide déjà le travail. Branchez l'agent sur vos vrais outils avec un compte de service aux droits minimaux. Prévoyez par écrit sa conduite en cas de doute. Réglez le RGPD avec votre DPO avant la mise en ligne, prévenez les personnes qu'elles échangent avec une IA, et gardez toute action critique sous validation humaine. Puis mesurez chaque semaine avant d'élargir.
+
+*Mis à jour le 8 décembre 2026 : lien vers le guide Langfuse ajouté dans la section sur la mesure.*
 
 ## 7 types d'agents IA se prêtent à un premier déploiement
 
@@ -118,6 +121,8 @@ Sans chiffres, aucun deuxième agent financé. Avant de lancer, notez l'état de
 - **le taux d'utilisation** : la part des sorties de l'agent vraiment utilisées (87 % chez LocService, où cette mesure est suivie au quotidien) ;
 - **le taux de correction** : la part que l'humain réécrit ou rejette ;
 - **le coût par cas** : appels au modèle, infrastructure et temps de relecture compris.
+
+Pour agir sur ces chiffres, enregistrez chaque run de l'agent, puis suivez le guide Langfuse pour [améliorer les skills d'un agent à partir de ses traces](/fr/resources/articles/langfuse) plutôt que de les retoucher au feeling.
 
 ## Cinq étapes suffisent pour lancer un premier agent IA
 
