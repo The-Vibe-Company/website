@@ -15,7 +15,7 @@ coverAlt: "La mascotte assemble quatre blocs lumineux, outils, mémoire, clé d'
 ogImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
 ---
 
-Les sept types d'agent IA en entreprise à déployer en premier sont le support client, le contrôle de documents, la veille et le tri, le code, la sécurité dans la CI, la recherche documentaire et le back-office. Chacun s'appuie sur un volume élevé et sur un humain qui relit déjà.
+Les sept types d'agent IA en entreprise à déployer en premier sont le support client, le contrôle de documents, la veille et le tri, le code, la sécurité dans la CI, la recherche documentaire et le back-office. Commencez par les brouillons de support ou le contrôle de documents, où quelqu'un de l'équipe vérifie déjà le résultat, car le point dur de la recherche documentaire reste les droits d'accès.
 
 Les agents IA sont aussi un des sujets les plus survendus du moment. En juin 2025, [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) prévoyait que plus de 40 % des projets d'IA agentique seraient abandonnés d'ici fin 2027, à cause des coûts, d'une valeur floue ou de contrôles de risque insuffisants. Le cabinet estimait aussi qu'environ 130 éditeurs seulement, sur des milliers qui se disent « agentiques », proposaient de vrais agents.
 
@@ -67,15 +67,15 @@ Le tableau résume les sept types. Le niveau de départ conseillé suit l'échel
 
 | Type | Ce que fait l'agent | Niveau de départ conseillé | Exemple réel |
 | --- | --- | --- | --- |
-| 1. Support client | Rédige un brouillon de réponse, un humain l'envoie | Proposer | LocService : les brouillons servent sur 87 % des tickets |
-| 2. Contrôle de documents | Relève les écarts selon vos règles, une personne les parcourt | Proposer | Coup de Pates : 72 modifications relevées sur deux versions |
+| 1. Support client | Rédige un brouillon de réponse, un humain l'envoie | Proposer : une réponse fausse part sous le nom de LocService | LocService : les brouillons servent sur 87 % des tickets |
+| 2. Contrôle de documents | Relève les écarts selon vos règles, une personne les parcourt | Proposer : une personne parcourt chaque écart | Coup de Pates : 72 modifications relevées sur deux versions |
 | 3. Veille et tri | Range chaque annonce dans l'un de quatre paniers | Exécuter : il se contente de trier et d'alerter l'équipe en interne | Veille IA interne de The Vibe Company |
-| 4. Code | Écrit, teste et corrige du code sous revue | Préparer | Aucun cas client cité ici |
-| 5. Sécurité dans la CI | Relit chaque pull request avant la fusion | Proposer | Aucun cas client cité ici |
-| 6. Recherche documentaire | Répond à partir de vos documents, avec la source | Lire | Aucun cas client cité ici |
+| 4. Code | Écrit, teste et corrige du code sous revue | Préparer : le code passe en revue | Aucun cas client cité ici |
+| 5. Sécurité dans la CI | Relit chaque pull request avant la fusion | Proposer : une personne fusionne après la revue | Aucun cas client cité ici |
+| 6. Recherche documentaire | Répond à partir de vos documents, avec la source | Lire : le point dur reste les droits d'accès | Aucun cas client cité ici |
 | 7. Back-office | Prépare, un humain valide | Préparer : les décisions irréversibles restent pour plus tard | Aucun cas client cité ici |
 
-Ces niveaux sont des points de départ, pas un classement mesuré : seules les deux premières lignes reposent sur un cas décrit ici.
+Ces niveaux sont des points de départ, pas un classement mesuré : seules les deux premières lignes reposent sur un cas client décrit ici.
 
 À garder pour plus tard : les décisions irréversibles, les processus que personne ne sait décrire, et les données qui vivent dans des mails et des têtes.
 

@@ -16,7 +16,7 @@ coverAlt: "The mascot assembles four glowing blocks, tools, memory, an authority
 ogImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
 ---
 
-The seven types of AI agents for business to deploy first are customer support, document checks, monitoring and triage, code, security reviews in the continuous integration (CI) pipeline, document search and back office. Each one fits work that arrives in high volume and that a person already reviews.
+The seven types of AI agents for business to deploy first are customer support, document checks, monitoring and triage, code, security reviews in the continuous integration (CI) pipeline, document search and back office. Start with support drafts or document checks, where someone on your team already checks the output, because document search's hard part is access rights.
 
 AI agents for business are software that takes a goal, decides the steps, and works in your company's own systems, within limits you set.
 
@@ -60,7 +60,7 @@ In the table, the starting level follows [the four levels of authority](/fr/reso
 | 6. Document search | Answers from your documents, with the source | Read: the hard part is access rights | No client case cited here |
 | 7. Back office | Accounting, invoices, preparing files: the agent prepares, a person validates | Prepare: leave anything irreversible, like moving money, for later | No client case cited here |
 
-These levels are starting points, not a measured ranking: only the first two rows rest on a case described here.
+These levels are starting points, not a measured ranking: only the first two rows rest on a client case described here.
 
 You'll notice what's missing. The roundups in your other tabs also promise agents for sales, and some of those may be good. None is covered here.
 
