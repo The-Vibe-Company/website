@@ -236,6 +236,11 @@
       "targetUrl": "/images/_optimized/resources/claude-vs-chatgpt-for-business/choose-claude-chatgpt-copilot.webp",
       "targetHash": "518e0bfe4e8aaa79a0b058cda34d58ec2af818eddbd22c3c88e589db319db3e3"
     },
+    "content:/images/resources/codex-vs-claude-code/cover-mascotte.webp": {
+      "sourceHash": "fde6d33e0bbfa016c525936d742c774c13949ee5f55cee9c47b30892450c687b",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/comment-j-ecris-ces-articles/cover.png": {
       "sourceHash": "f8cf897038259e1aa30f21f147e8b42293bbebfd5f245a28e903e1f9a38dddd7",
       "targetUrl": "/images/_optimized/resources/comment-j-ecris-ces-articles/cover.webp",
@@ -813,6 +818,11 @@
     },
     "og:/images/resources/claude-vs-chatgpt-entreprise/cover-mascotte.webp": {
       "sourceHash": "656cfb64e9f4ff8214335c32be85c04525fc1ccbe0de6473cd22e1765b48f770",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/codex-vs-claude-code/cover-mascotte.webp": {
+      "sourceHash": "fde6d33e0bbfa016c525936d742c774c13949ee5f55cee9c47b30892450c687b",
       "targetUrl": null,
       "targetHash": null
     },
