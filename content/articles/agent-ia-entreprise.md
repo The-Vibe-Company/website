@@ -1,20 +1,21 @@
 ---
 title: "Agent IA en entreprise : 7 types à déployer en premier"
-seoTitle: "Déployer un agent IA en entreprise | The Vibe Company"
-seoDescription: "Agent IA en entreprise : 7 types à déployer en premier (support, documents, veille, code, sécurité) et les 5 étapes pour lancer le premier."
+seoTitle: "Agent IA en entreprise : 7 types à déployer en premier"
+seoDescription: "Agent IA en entreprise : 7 types à déployer en premier (support, documents, veille, code, sécurité) et les 5 étapes pour lancer le premier agent."
 slug: agent-ia-entreprise
 translationKey: ai-agents-enterprise-guide
 language: fr
 summary: "Les 7 types d'agents IA à déployer en premier en entreprise, avec un exemple réel quand il existe, puis les 4 briques, le cadre RGPD, AI Act et ANSSI, et cinq étapes pour lancer le premier."
 publishedAt: 2026-10-20
+dateModified: 2026-12-08
 complexity: intermediate
 topics: AI Adoption, AI Agents, Strategy
 coverImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
-coverAlt: "La mascotte assemble quatre briques lumineuses, outils, mémoire, clé d'autorité et jauge de mesure, pour construire un agent IA d'entreprise"
+coverAlt: "La mascotte assemble quatre blocs lumineux, outils, mémoire, clé d'autorité et jauge, pour bâtir un agent IA d'entreprise"
 ogImage: /images/resources/agent-ia-entreprise/cover-mascotte.webp
 ---
 
-Les sept types d'agent IA en entreprise à déployer en premier sont le support client, le contrôle de documents, la veille et le tri, le code, la sécurité dans la CI, la recherche documentaire et le back-office. Chacun s'appuie sur un volume élevé et sur un humain qui relit déjà.
+Les sept types d'agent IA en entreprise à déployer en premier sont le support client, le contrôle de documents, la veille et le tri, le code, la sécurité dans la CI, la recherche documentaire et le back-office. Commencez par les brouillons de support ou le contrôle de documents, où quelqu'un de l'équipe vérifie déjà le résultat, car le point dur de la recherche documentaire reste les droits d'accès.
 
 Les agents IA sont aussi un des sujets les plus survendus du moment. En juin 2025, [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) prévoyait que plus de 40 % des projets d'IA agentique seraient abandonnés d'ici fin 2027, à cause des coûts, d'une valeur floue ou de contrôles de risque insuffisants. Le cabinet estimait aussi qu'environ 130 éditeurs seulement, sur des milliers qui se disent « agentiques », proposaient de vrais agents.
 
@@ -24,17 +25,23 @@ Un agent IA en entreprise est un programme qui reçoit un objectif, choisit lui-
 
 **La réponse courte.** Pour déployer un agent IA en production dans une entreprise française, partez d'un seul processus à fort volume où un humain valide déjà le travail. Branchez l'agent sur vos vrais outils avec un compte de service aux droits minimaux. Prévoyez par écrit sa conduite en cas de doute. Réglez le RGPD avec votre DPO avant la mise en ligne, prévenez les personnes qu'elles échangent avec une IA, et gardez toute action critique sous validation humaine. Puis mesurez chaque semaine avant d'élargir.
 
+*Mis à jour le 8 décembre 2026 : lien vers le guide Langfuse ajouté dans la section sur la mesure.*
+
 ## 7 types d'agents IA se prêtent à un premier déploiement
 
-Dans les entreprises moyennes et grandes, les premiers agents qui tiennent partagent souvent un profil. Le volume est élevé, les données sont accessibles, et un humain valide déjà le travail. Les sept types suivants l'ont. Quatre ont un exemple réel : deux chez des clients, deux en interne chez The Vibe Company. Pour les trois autres (code, sécurité dans la CI, recherche documentaire), cet article ne cite pas encore de cas client.
+Dans les entreprises moyennes et grandes, les premiers agents qui tiennent partagent souvent un profil. Le volume est élevé, les données sont accessibles, et un humain valide déjà le travail. Les sept types suivants l'ont. Trois ont un exemple réel : deux chez des clients, un en interne chez The Vibe Company. Pour les quatre autres (code, sécurité dans la CI, recherche documentaire, back-office), cet article ne cite pas encore de cas client.
+
+Commencez par une ligne où quelqu'un de l'équipe vérifie déjà le résultat : les brouillons de support ou le contrôle de documents. La recherche documentaire peut sembler le premier pas le plus sûr, mais son point dur reste les droits d'accès. Un brouillon de support a son relecteur en place dès le premier jour.
 
 ### 1. L'agent de support client
 
 L'agent lit le ticket, l'historique et la doc, puis rédige un brouillon de réponse. Un humain l'envoie. Chez [LocService](/fr/case-studies/locservice), les brouillons de l'autodraft de Quivr servent sur 87 % des tickets. La section sur les briques explique pourquoi le contexte pèse autant ici.
 
+Une [étude portant sur 5 179 agents de support client](https://www.nber.org/papers/w31161), des humains équipés d'un assistant d'IA générative, a mesuré 14 % de demandes résolues par heure en plus en moyenne, et 34 % de plus pour les débutants et les moins qualifiés.
+
 ### 2. L'agent de contrôle de documents
 
-L'agent compare, vérifie et recoupe des documents selon vos règles. Chez [Coup de Pates](/fr/case-studies/coup-de-pates), trois skills le font sur les documents produit. Sur deux versions d'un même cahier des charges, l'IA a relevé 72 modifications. L'équipe qualité décide de chacune.
+L'agent compare, vérifie et recoupe des documents selon vos règles. Chez [Coup de Pates](/fr/case-studies/coup-de-pates), trois skills le font sur les documents produit. Sur deux versions d'un même cahier des charges, l'IA a relevé 72 modifications. Une personne peut ensuite les parcourir une à une.
 
 ### 3. L'agent de veille et de tri
 
@@ -50,23 +57,25 @@ Placé dans la chaîne d'intégration, l'agent relit chaque pull request sous l'
 
 ### 6. L'assistant de recherche documentaire
 
-L'assistant répond aux questions à partir de vos documents, avec la source. C'est souvent un assistant plus qu'un agent. Ça suffit très bien. C'est en général le premier pas le moins cher. Le point dur reste les droits d'accès. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) les détaille.
+L'assistant répond aux questions à partir de vos documents, avec la source. C'est souvent un assistant plus qu'un agent. Ça suffit très bien. Le point dur reste les droits d'accès. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) les détaille.
 
 ### 7. L'agent de back-office
 
-Comptabilité, factures, préparation de dossiers : l'agent prépare, un humain valide. The Vibe Company l'applique à sa propre comptabilité, avec une règle simple pour les cas que l'IA ne reconnaît pas. Elle est détaillée plus bas.
+Comptabilité, factures, préparation de dossiers : l'agent prépare, un humain valide.
 
 Le tableau résume les sept types. Le niveau de départ conseillé suit l'échelle lire, proposer, préparer, exécuter, détaillée dans la section sur les briques.
 
 | Type | Ce que fait l'agent | Niveau de départ conseillé | Exemple réel |
 | --- | --- | --- | --- |
-| 1. Support client | Rédige un brouillon de réponse, un humain l'envoie | Proposer | LocService : les brouillons servent sur 87 % des tickets |
-| 2. Contrôle de documents | Relève les écarts selon vos règles, l'équipe qualité tranche | Proposer | Coup de Pates : 72 modifications relevées sur deux versions |
-| 3. Veille et tri | Range chaque annonce dans l'un de quatre paniers | Exécuter, sur une alerte interne | Veille IA interne de The Vibe Company |
-| 4. Code | Écrit, teste et corrige du code sous revue | Préparer | Aucun cas client cité ici |
-| 5. Sécurité dans la CI | Relit chaque pull request avant la fusion | Proposer | Aucun cas client cité ici |
-| 6. Recherche documentaire | Répond à partir de vos documents, avec la source | Lire | Aucun cas client cité ici |
-| 7. Back-office | Prépare, un humain valide | Préparer | Comptabilité interne de The Vibe Company |
+| 1. Support client | Rédige un brouillon de réponse, un humain l'envoie | Proposer : une réponse fausse part sous le nom de LocService | LocService : les brouillons servent sur 87 % des tickets |
+| 2. Contrôle de documents | Relève les écarts selon vos règles, une personne les parcourt | Proposer : une personne parcourt chaque écart | Coup de Pates : 72 modifications relevées sur deux versions |
+| 3. Veille et tri | Range chaque annonce dans l'un de quatre paniers | Exécuter : il se contente de trier et d'alerter l'équipe en interne | Veille IA interne de The Vibe Company |
+| 4. Code | Écrit, teste et corrige du code sous revue | Préparer : le code passe en revue | Aucun cas client cité ici |
+| 5. Sécurité dans la CI | Relit chaque pull request avant la fusion | Proposer : une personne fusionne après la revue | Aucun cas client cité ici |
+| 6. Recherche documentaire | Répond à partir de vos documents, avec la source | Lire : le point dur reste les droits d'accès | Aucun cas client cité ici |
+| 7. Back-office | Prépare, un humain valide | Préparer : les décisions irréversibles restent pour plus tard | Aucun cas client cité ici |
+
+Ces niveaux sont des points de départ, pas un classement mesuré : seules les deux premières lignes reposent sur un cas client décrit ici.
 
 À garder pour plus tard : les décisions irréversibles, les processus que personne ne sait décrire, et les données qui vivent dans des mails et des têtes.
 
@@ -109,7 +118,7 @@ La sécurité se joue surtout ici. Un agent qui lit des données n'a pas le mêm
 
 Démarrez bas. Montez avec les chiffres.
 
-La règle la plus utile tient en une phrase : écrire ce que l'agent fait quand il ne sait pas. Dans la comptabilité de The Vibe Company, une ligne bancaire que l'IA ne reconnaît pas part dans « Autre », et un humain tranche ([le détail ici](/fr/resources/articles/focus-skill-compta-qonto)).
+La règle la plus utile tient en une phrase : écrire ce que l'agent fait quand il ne sait pas.
 
 ### 4. La mesure : prouver que l'agent sert à quelque chose
 
@@ -118,6 +127,8 @@ Sans chiffres, aucun deuxième agent financé. Avant de lancer, notez l'état de
 - **le taux d'utilisation** : la part des sorties de l'agent vraiment utilisées (87 % chez LocService, où cette mesure est suivie au quotidien) ;
 - **le taux de correction** : la part que l'humain réécrit ou rejette ;
 - **le coût par cas** : appels au modèle, infrastructure et temps de relecture compris.
+
+Pour agir sur ces chiffres, enregistrez chaque run de l'agent, puis suivez le guide Langfuse pour [améliorer les skills d'un agent à partir de ses traces](/fr/resources/articles/langfuse) plutôt que de les retoucher au feeling.
 
 ## Cinq étapes suffisent pour lancer un premier agent IA
 
