@@ -46,19 +46,21 @@ An agent earns its place when the path changes with every case, which is daily l
 
 Seven types of AI agents suit a first deployment. Three have a real example: two at clients and one inside The Vibe Company. The table below gives each type, the level to start at and why. The two client cases follow it.
 
+Start with a row where someone on your team already checks the output: support drafts or document checks. Document search can look like the safer first step, but its hard part is access rights. A support draft has its reviewer in place from the first day.
+
 In the table, the starting level follows [the four levels of authority](/fr/resources/articles/agents-ia-formation-autorite) (in French) that The Vibe Company uses: read, propose (an output the agent doesn't apply), prepare (an action brought to the edge of execution) and execute.
 
 | Type | What the agent does | Recommended starting level | Real example |
 | --- | --- | --- | --- |
 | 1. Customer support | Drafts a reply, a person sends it | Propose: a wrong answer goes out under LocService's name | LocService: drafts used on 87% of tickets |
 | 2. Document checks | Flags the gaps against your rules, a person clicks through each one | Propose: a person goes through every gap | Coup de Pates: 72 changes found between two versions |
-| 3. Monitoring and triage | Files each announcement into one of four bins, from an immediate Slack alert down to "nothing" | Execute, on an internal alert | [The Vibe Company's internal AI watch](/fr/resources/articles/veille-ia-automatique) (in French) |
+| 3. Monitoring and triage | Files each announcement into one of four bins, from an immediate Slack alert down to "nothing" | Execute: it only files and alerts the team internally | [The Vibe Company's internal AI watch](/fr/resources/articles/veille-ia-automatique) (in French) |
 | 4. Code | In a product team, Claude Code or Codex writes, tests and fixes code under review. Guide: [rolling out Claude Code across a company](/en/resources/articles/claude-code-enterprise-rollout) | Prepare: the code goes through review | No client case cited here |
 | 5. Security in CI | Reviews each pull request for security before a person merges it. Setup: [adding a security agent to your CI](/en/resources/articles/ci-security-agent) | Propose: a person merges after the review | No client case cited here |
 | 6. Document search | Answers from your documents, with the source | Read: the hard part is access rights | No client case cited here |
-| 7. Back office | Accounting, invoices, preparing files: the agent prepares, a person validates | Prepare: the agent prepares, a person validates | No client case cited here |
+| 7. Back office | Accounting, invoices, preparing files: the agent prepares, a person validates | Prepare: leave anything irreversible, like moving money, for later | No client case cited here |
 
-These levels are starting points drawn from the cases on this page, not a measured ranking, and the dial can move up once the numbers hold.
+These levels are starting points, not a measured ranking: only the first two rows rest on a case described here.
 
 You'll notice what's missing. The roundups in your other tabs also promise agents for sales, and some of those may be good. None is covered here.
 
@@ -69,6 +71,8 @@ The agent drafts the reply. A person sends it, as on the LocService desk.
 The Vibe Company, which built the LocService agent, chose not to build a chatbot that answers customers on its own. On that desk, the right answer depends on each customer's file. An AI mistake shows right away, and it goes out with LocService's name on it. So the agent does the research and the writing, and the team keeps the decision.
 
 That worry has a ruling behind it. In February 2024, a British Columbia tribunal [found Air Canada liable](https://businesslawtoday.org/2024/02/bc-tribunal-confirms-companies-remain-liable-for-information-provided-by-ai-chatbot/) for wrong information its chatbot had given a customer. The company answered for the bot.
+
+A [study of 5,179 customer support agents](https://www.nber.org/papers/w31161), the human kind, found that with a generative AI assistant, issues resolved per hour rose by 14% on average and by 34% for novice and low-skilled workers.
 
 Full autonomy exists as well. In February 2024, one month after going live, Klarna [announced](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/) that its AI assistant had handled two-thirds of its customer service chats. Klarna called that the equivalent work of 700 full-time agents. Those are the company's own first-month figures, and even there, customers could still choose a live agent.
 
