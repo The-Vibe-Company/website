@@ -63,7 +63,7 @@ Depuis le 24 novembre 2026, Skills over MCP est en bêta publique dans Claude et
 
 Claude ne charge un skill que lorsqu'il en a besoin, ce qui ménage le contexte, la mémoire de travail du modèle. C'est du [context engineering](/fr/resources/articles/context-engineering-agents-ia) appliqué. Les skills se mettent aussi à jour avec le serveur. Vos utilisateurs n'ont rien à installer à part.
 
-L'article sur les [skills Claude](/fr/resources/articles/vos-skills-ia-en-prod-au-doigt-mouille) explique ce qu'est un skill et de quelle façon le tester.
+L'article sur les [skills Claude](/fr/resources/articles/vos-skills-ia-en-prod-au-doigt-mouille) explique ce qu'est un skill et de quelle façon le tester. Un skill tiers pris dans un registre public se relit avant d'être activé, comme le montre le guide sur [les risques de sécurité d'OpenClaw](/fr/resources/articles/openclaw).
 
 Encore faut-il voir ce qui circule réellement entre le serveur et l'agent.
 

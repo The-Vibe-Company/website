@@ -63,7 +63,7 @@ Since November 24, 2026, Skills over MCP has been in public beta in Claude and C
 
 Claude loads a skill only when it's needed, which keeps context use low. Context is the model's working memory. This is [context engineering](/en/resources/articles/context-engineering-ai-agents) applied. Skills also update with the server. Your users have nothing separate to install.
 
-The article on [Claude skills](/en/resources/articles/claude-code-skills-ship-on-gut-feel) explains what a skill is and one way to test it.
+The article on [Claude skills](/en/resources/articles/claude-code-skills-ship-on-gut-feel) explains what a skill is and one way to test it. Third-party skills from a public registry need a read before you enable them, as the guide to [OpenClaw's security risks for a business](/en/resources/articles/openclaw-for-business) shows.
 
 What actually travels between the server and the agent is the next thing to see.
 
