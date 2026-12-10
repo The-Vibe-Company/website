@@ -346,6 +346,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/hermes-agent/cover-mascotte.webp": {
+      "sourceHash": "b6723a90d7e1640fa8a72a5977e4a0ab7cde90a948f7713c3c6eeb3a7b0f2965",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/how-i-finally-started-my-game-using-scenario/bucherons.png": {
       "sourceHash": "4be0ed577a8a080e6aae2caf58bf2495a3af936ab2549e8b4dc772477b321807",
       "targetUrl": "/images/_optimized/resources/how-i-finally-started-my-game-using-scenario/bucherons.webp",
@@ -868,6 +873,11 @@
     },
     "og:/images/resources/hebergement-hds-ia/cover-mascotte.webp": {
       "sourceHash": "45996223f4c39e669e2fa8f6d0f3dc552b8d3b84715d4a643d2cad0563c0edf6",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/hermes-agent/cover-mascotte.webp": {
+      "sourceHash": "b6723a90d7e1640fa8a72a5977e4a0ab7cde90a948f7713c3c6eeb3a7b0f2965",
       "targetUrl": null,
       "targetHash": null
     },
