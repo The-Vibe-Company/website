@@ -56,7 +56,7 @@ Restait un problème très physique.
 
 Dans des sandboxes, des environnements isolés qui tournent hors de votre machine. Si vous lancez dix agents sur votre poste, il surchauffe. J'en ai eu marre, et c'est pour ça que j'ai créé Armada.
 
-Les sandboxes ont un défaut : elles coûtent de l'argent. Il existe beaucoup de providers. J'aime bien [Boat](https://boat.dev), il y a aussi [Modal](https://modal.com). Selon le besoin, j'ai besoin de l'un ou de l'autre, ou d'une machine que j'héberge moi-même.
+Les sandboxes ont un défaut : elles coûtent de l'argent. Il existe beaucoup de providers. J'aime bien [Boat](https://boat.dev), il y a aussi [Modal](https://modal.com). Selon le besoin, j'ai besoin de l'un ou de l'autre, ou d'une machine que j'héberge moi-même. Le choix de la machine se pose aussi pour des agents qui gèrent des reçus et des factures, et je le raconte dans [le parcours de mon équipe, d'OpenClaw à Grok Bot](/fr/resources/articles/openclaw).
 
 [Armada](/fr/portfolio/armada) règle ça. D'après son README, c'est un projet open source sous licence MIT qui donne à chaque tâche de code sa propre machine :
 

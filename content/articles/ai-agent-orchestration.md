@@ -56,7 +56,7 @@ That left a very physical problem.
 
 In sandboxes, isolated environments that run off your machine. Launch ten agents on your laptop and it overheats. I got fed up with that, which is why I built Armada.
 
-Sandboxes have one drawback: they cost money. There are plenty of providers. I like [Boat](https://boat.dev), and there is also [Modal](https://modal.com). Depending on the job I need one or the other, or a machine I host myself.
+Sandboxes have one drawback: they cost money. There are plenty of providers. I like [Boat](https://boat.dev), and there is also [Modal](https://modal.com). Depending on the job I need one or the other, or a machine I host myself. My team faced the same machine question for the agents that handle its receipts and invoices, and I tell that story in [how my team went from OpenClaw to a hosted agent](/en/resources/articles/openclaw-for-business).
 
 [Armada](/en/portfolio/armada) handles that. According to its README, it is an open source project under the MIT licence that gives every coding task its own machine:
 
