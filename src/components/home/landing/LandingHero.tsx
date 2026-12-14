@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { BOOKING_URL, bookingLocation } from "@/lib/booking";
@@ -11,10 +10,7 @@ import { Backers } from "../Backers";
 import { FitText } from "../FitText";
 import { MascotCutout } from "../MascotCutout";
 import type { Origin } from "./SecretLevel";
-
-/** The secret level (and framer-motion with it) only loads where it can be
- *  played: on a desktop, once the hero has hydrated. Phones never fetch it. */
-const SecretLevel = dynamic(() => import("./SecretLevel").then((m) => m.SecretLevel), { ssr: false });
+import "./mascot/mascot.css";
 
 /** The game needs a keyboard: a wide screen with a hovering pointer. */
 const PLAY_MEDIA = "(min-width: 1024px) and (hover: hover)";
@@ -33,16 +29,16 @@ function subscribeReduced(onChange: () => void): () => void {
   return () => query.removeEventListener("change", onChange);
 }
 
-/** The mascot's part in the easter egg: at rest, leaping out, away while the
+/** The mascot's part in the easter egg: at rest, loading, leaping out, away while the
  *  level is open, landing back when it closes. */
-type Mascot = "rest" | "leap" | "away" | "land";
+type Mascot = "rest" | "loading" | "leap" | "away" | "land";
 
 const LEAP_MS = 420;
 
 /**
  * The approved hero, with only the mascot as its picture: the headline on
  * the ink, the pitch on the left, and the mascot on the right in its own
- * orange light, floating a little and leaning with the pointer. The paper
+ * orange light, turning to follow the pointer. The paper
  * section that follows is its floor: the mascot is cut where the paper starts.
  *
  * The easter egg: on a desktop, the space bar (or a click on the mascot) makes
@@ -56,9 +52,11 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const liftRef = useRef<HTMLDivElement>(null);
   const mascotRef = useRef<HTMLButtonElement>(null);
+  const stageRef = useRef<HTMLSpanElement>(null);
 
   const canPlay = useSyncExternalStore(subscribePlay, () => window.matchMedia(PLAY_MEDIA).matches, () => false);
   const [mascot, setMascotState] = useState<Mascot>("rest");
+  const [SecretLevel, setSecretLevel] = useState<typeof import("./SecretLevel").SecretLevel>();
   const [origin, setOrigin] = useState<Origin>({ x: 0, y: 0, r: 0 });
   // Read by the key listener without re-subscribing it on every change.
   const mascotStateRef = useRef<Mascot>("rest");
@@ -68,30 +66,51 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
   }, []);
 
   const play = useCallback(() => {
-    const el = mascotRef.current;
-    if (!el || mascotStateRef.current !== "rest") return;
-    const rect = el.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height * 0.4;
-    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    setMascot("leap");
-    captureEvent("hero_secret_level_opened");
-    window.setTimeout(
-      () => {
-        setOrigin({ x, y, r });
-        setMascot("away");
-      },
-      reduceMotion ? 0 : LEAP_MS,
-    );
-  }, [reduceMotion, setMascot]);
+    if (mascotStateRef.current === "rest") setMascot("loading");
+  }, [setMascot]);
 
-  const closeLevel = useCallback(() => setMascot(reduceMotion ? "rest" : "land"), [reduceMotion, setMascot]);
+  // Keep the mascot visible and cancellable until the overlay is ready.
+  useEffect(() => {
+    if (!canPlay || mascot !== "loading") return;
+    let cancelled = false;
+    import("./SecretLevel").then(
+      ({ SecretLevel }) => {
+        const el = mascotRef.current;
+        if (cancelled || !el) return;
+        const rect = el.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height * 0.4;
+        const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        setOrigin({ x, y, r });
+        setSecretLevel(() => SecretLevel);
+        setMascot("leap");
+        captureEvent("hero_secret_level_opened");
+      },
+      () => { if (!cancelled) setMascot("rest"); },
+    );
+    return () => { cancelled = true; };
+  }, [canPlay, mascot, setMascot]);
+
+  useEffect(() => {
+    if (mascot !== "leap") return;
+    const timer = window.setTimeout(() => setMascot("away"), reduceMotion ? 0 : LEAP_MS);
+    return () => window.clearTimeout(timer);
+  }, [mascot, reduceMotion, setMascot]);
+
+  const closeLevel = useCallback(() => {
+    setMascot(reduceMotion ? "rest" : "land");
+    mascotRef.current?.focus({ preventScroll: true });
+  }, [reduceMotion, setMascot]);
 
   // The space bar opens the level while the hero is the screen, unless the
   // reader is typing or sitting on a link or a button.
   useEffect(() => {
     if (!canPlay) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && mascotStateRef.current === "loading") {
+        setMascot("rest");
+        return;
+      }
       if (event.code !== "Space" || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       if (mascotStateRef.current !== "rest") return;
       const section = sectionRef.current;
@@ -102,19 +121,53 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
       play();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [canPlay, play]);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (mascotStateRef.current !== "rest") setMascot("rest");
+    };
+  }, [canPlay, play, setMascot]);
 
-  // Pointer depth: written to CSS variables, so moving the mouse never
-  // re-renders the hero.
-  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (reduceMotion || event.pointerType !== "mouse") return;
-    const el = sectionRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--px", ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3));
-    el.style.setProperty("--py", ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3));
-  };
+  const showModel = canPlay && !reduceMotion && mascot !== "away" && mascot !== "land";
+
+  // Keep the first paint identical to the lightweight service heroes. Only
+  // a mouse inside the desktop hero pays for the 3D model.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage || !showModel) return;
+    let dispose: (() => void) | undefined;
+    let latest: PointerEvent | undefined;
+    let loading = false;
+    const leave = () => { latest = undefined; };
+    const stop = () => {
+      section.removeEventListener("pointermove", start);
+      section.removeEventListener("pointerleave", leave);
+      leave();
+    };
+    const start = async (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      latest = event;
+      if (loading) return;
+      loading = true;
+      try {
+        const { animateMascot } = await import("./mascot/animate");
+        // The mouse may have left or the hero unmounted during the fetch.
+        if (!latest) return;
+        dispose = animateMascot(section, stage, latest);
+      } catch {
+        // Keep the cutout if the optional chunk is unavailable.
+      } finally {
+        loading = false;
+      }
+      stop();
+    };
+    section.addEventListener("pointermove", start);
+    section.addEventListener("pointerleave", leave);
+    return () => {
+      stop();
+      dispose?.();
+    };
+  }, [showModel]);
 
   // Scrolling away lifts the desktop mascot a touch slower than the page:
   // up to 12% of its height by the time the hero has left the screen. Written
@@ -158,21 +211,14 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
   const rise = (delay: number, y = 18) => ({ "--rise-y": `${y}px`, animationDelay: `${delay}s` }) as CSSProperties;
 
   return (
-    <section
-      ref={sectionRef}
-      onPointerMove={onPointerMove}
-      style={{ "--px": 0, "--py": 0 } as CSSProperties}
-      className="relative overflow-hidden bg-background"
-    >
-      {/* The mascot's light: a low orange bloom in the corner it stands in,
-          drifting a little with the pointer. */}
+    <section ref={sectionRef} className="relative overflow-hidden bg-background">
+      {/* The mascot's light: a low orange bloom in the corner it stands in. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-72 -right-48 h-[900px] w-[1100px] transition-transform duration-700 ease-out"
+        className="pointer-events-none absolute -bottom-72 -right-48 h-[900px] w-[1100px]"
         style={{
           background:
             "radial-gradient(closest-side, rgb(242 115 19 / 0.24), rgb(242 115 19 / 0.07) 55%, transparent)",
-          transform: "translate3d(calc(var(--px) * 40px), calc(var(--py) * 30px), 0)",
         }}
       />
 
@@ -240,28 +286,28 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
               is drawn from the server HTML; the scroll lift is written to
               `transform` (see the effect above). */}
           <div ref={liftRef} style={{ transform: "none" }} className="landing-mascot-enter relative hidden lg:block">
-            <div
-              className="absolute -top-28 left-1/2 w-[min(470px,36vw)] transition-transform duration-700 ease-out xl:-top-[132px]"
-              style={{ transform: "translate3d(calc(-24% + var(--px) * -18px), calc(var(--py) * -12px), 0) rotate(calc(var(--px) * 2deg))" }}
-            >
+            <div className="absolute -top-28 -right-6 w-[min(470px,36vw)] xl:-top-[132px] xl:right-[4%]">
               {canPlay ? (
                 <button
                   ref={mascotRef}
                   type="button"
                   onClick={play}
+                  aria-busy={mascot === "loading"}
                   aria-label={en ? "Play the hidden game" : "Jouer au jeu caché"}
                   className={cn(
-                    "group/mascot relative block w-full cursor-pointer focus-visible:outline-none",
-                    mascot !== "rest" && `landing-${mascot}`,
+                    "group/mascot landing-player relative block w-full cursor-pointer focus-visible:outline-none",
+                    mascot === "loading" ? "cursor-progress" : mascot !== "rest" && `landing-${mascot}`,
                   )}
-                  onAnimationEnd={() => {
-                    if (mascotStateRef.current === "land") setMascot("rest");
+                  onAnimationEnd={(event) => {
+                    if (event.target === event.currentTarget && mascotStateRef.current === "land") setMascot("rest");
                   }}
                 >
-                  <MascotCutout variant="desktop" />
+                  <span ref={stageRef} className="landing-float relative block">
+                    <MascotCutout variant="desktop" />
+                  </span>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-full top-[30%] whitespace-nowrap pr-2 font-mono text-[11px] uppercase tracking-[0.2em] text-soft-foreground opacity-0 transition-opacity duration-300 group-hover/mascot:opacity-100 group-focus-visible/mascot:opacity-100"
+                    className="pointer-events-none absolute right-full top-[10%] whitespace-nowrap xl:top-[30%] pr-2 font-mono text-[11px] uppercase tracking-[0.2em] text-soft-foreground opacity-0 transition-opacity duration-300 group-hover/mascot:opacity-100 group-focus-visible/mascot:opacity-100"
                   >
                     [ {en ? "space" : "espace"} ] {en ? "play" : "jouer"}
                   </span>
@@ -274,7 +320,7 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
         </div>
       </div>
 
-      {canPlay && <SecretLevel open={mascot === "away"} origin={origin} items={runnerItems} onClose={closeLevel} />}
+      {canPlay && SecretLevel && <SecretLevel open={mascot === "away"} origin={origin} items={runnerItems} onClose={closeLevel} />}
     </section>
   );
 }

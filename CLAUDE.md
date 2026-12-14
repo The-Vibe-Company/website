@@ -101,6 +101,8 @@ When planning, always create a graph of tasks and dependencies between them.
 
 `bun run agents:check` uses curl to verify public agent endpoints, Markdown/HTML negotiation, MCP and discovery digests against a running local server.
 
+`./scripts/check-home-mascot.sh` exercises the desktop 3D mascot, idle rendering, secret level, WebGL fallback and mobile layout with agent-browser, saving captures in `.context/mascot/`.
+
 `./scripts/screenshot-pages.sh <out-dir> /fr /fr/portfolio …` takes full-page agent-browser screenshots of local pages (scrolled first so reveal animations have played); `WIDTH=390 HEIGHT=844` for a phone.
 
 `bun run indexnow:submit-all --dry-run` runs `scripts/indexnow.ts` to inspect production sitemap URLs and IndexNow payloads without submitting (see `docs/indexnow.md`).
