@@ -140,7 +140,7 @@ Skills become much more powerful when they are connected to memory.
 
 A publishing skill that cannot see prior articles will repeat them. An inbox skill that cannot see client history will archive the wrong thing. A meeting skill that cannot write durable notes will create nice summaries and lose the actual learning.
 
-That is why Granite sits underneath most of my workflows. It gives skills a shared company memory: sources, notes, syntheses, outputs, people, organizations, links, and wakeup context.
+That is why [Granite, our company memory layer](/en/portfolio/granite), sits underneath most of my workflows. It gives skills a shared company memory: sources, notes, syntheses, outputs, people, organizations, links, and wakeup context.
 
 The skill defines the job. The memory gives the job continuity.
 
