@@ -1,12 +1,13 @@
 ---
-title: "Orchestrateur IA : mon setup réel, un juge toutes les 10 PR"
-seoTitle: "Orchestrateur IA : mon setup réel, un juge toutes les 10 PR"
-seoDescription: "Orchestrateur IA : mon setup réel. Grill Me, des tickets, un orchestrateur qui lance des sous-agents, un modèle par rôle, un juge toutes les 10 PR, Armada."
+title: "Orchestrateur IA : définition, 5 patterns et mon setup réel"
+seoTitle: "Orchestrateur IA : définition, 5 patterns et mon setup réel"
+seoDescription: "Orchestrateur IA : la définition, les 5 patterns d'orchestration décrits par Microsoft, les cas où un seul agent suffit et mon setup réel avec Armada."
 slug: orchestrateur-ia-agents
 translationKey: ai-agent-orchestration
 language: fr
-summary: "Lancer dix agents en parallèle ne suffit plus. Ce qui compte, c'est qui découpe le travail, quel modèle fait quoi, qui juge la direction et où tournent les agents. Mon setup réel avec Armada."
+summary: "Un orchestrateur IA découpe le travail, lance des sous-agents et vérifie la direction. Les 5 patterns d'orchestration décrits par Microsoft, les cas où un seul agent suffit, puis mon setup réel avec Armada et un juge toutes les 10 PR."
 publishedAt: 2026-11-23
+dateModified: 2026-12-14
 complexity: intermediate
 topics: AI Agents, Agent Orchestration, Claude Code, Armada
 author: stan-girard
@@ -15,11 +16,39 @@ coverAlt: "La mascotte The Vibe Company dirige depuis un pupitre une flotte de p
 ogImage: /images/resources/orchestrateur-ia-agents/cover-mascotte.webp
 ---
 
-Un orchestrateur IA est un agent qui découpe le travail, lance des sous-agents (des agents secondaires qui reçoivent chacun une tâche) sur chaque morceau et vérifie que l'ensemble va dans la bonne direction. Pendant longtemps, la question était de savoir combien d'agents vous pouviez lancer en même temps. Aujourd'hui, la vraie question est de savoir comment vous les orchestrez.
+Un orchestrateur IA est un agent qui découpe le travail, lance des sous-agents (des agents secondaires qui reçoivent chacun une tâche) sur chaque morceau et vérifie que l'ensemble va dans la bonne direction. Microsoft recense cinq patterns pour orchestrer des agents dans son [guide d'architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns), et demande d'abord de vérifier qu'un seul agent ne suffit pas. Pendant longtemps, la question était de savoir combien d'agents vous pouviez lancer en même temps. Aujourd'hui, la vraie question est de savoir comment vous les orchestrez.
 
-Je travaille vraiment comme ça tous les jours. Entre le 9 et le 22 novembre 2026, le repo GitHub d'[Armada](https://github.com/The-Vibe-Company/armada), l'outil que j'ai créé pour faire tourner ces agents, a reçu 2 584 pull requests, dont 2 543 mergées. Hors 79 PR de release automatique, elles viennent des agents que j'orchestre. Compté le 23/11/2026, recherche GitHub [repo:The-Vibe-Company/armada is:pr created:2026-11-09..2026-11-22](https://github.com/The-Vibe-Company/armada/pulls?q=is%3Apr+created%3A2026-11-09..2026-11-22).
+Je travaille vraiment comme ça tous les jours. Entre le 9 et le 22 novembre 2026, le [repo GitHub d'Armada](https://github.com/The-Vibe-Company/armada), l'outil que j'ai créé pour faire tourner ces agents, a reçu 2 584 pull requests, dont 2 543 mergées. Hors 79 PR de release automatique, elles viennent des agents que j'orchestre. Compté le 23/11/2026, recherche GitHub [repo:The-Vibe-Company/armada is:pr created:2026-11-09..2026-11-22](https://github.com/The-Vibe-Company/armada/pulls?q=is%3Apr+created%3A2026-11-09..2026-11-22).
 
-Voici le setup, rôle par rôle, avec ce qui marche et ce qui déraille encore.
+*Mis à jour le 14 décembre 2026 : ajout des cinq patterns et d'un tableau des outils.*
+
+## Quels sont les 5 patterns d'orchestration d'agents IA ?
+
+Microsoft en décrit cinq : sequential, concurrent, group chat, handoff et magentic. Ce tableau traduit et condense celui de son guide, mis à jour le 12 février 2026 et lu le 14 décembre 2026.
+
+| Pattern | Coordination | Adapté à | À surveiller |
+| --- | --- | --- | --- |
+| Séquentiel (sequential) | Chaque agent traite la sortie du précédent, dans un ordre fixé d'avance | Affinage étape par étape | Une erreur en début de chaîne se propage ; aucun parallélisme |
+| Parallèle (concurrent) | Les agents travaillent indépendamment sur la même entrée | Analyse sous plusieurs angles, cas sensibles à la latence | Résultats contradictoires à arbitrer ; gourmand en ressources |
+| Conversation de groupe (group chat) | Un fil commun, un chat manager règle l'ordre des tours | Consensus, brainstorming, validation maker-checker | Conversations en boucle ; trois agents au plus, suggère Microsoft |
+| Passage de relais (handoff) | Un seul agent actif à la fois, les agents décident quand passer la main | Tâches où le bon spécialiste se révèle en cours de traitement | Relais en boucle infinie ; routage imprévisible |
+| Manager et registre de tâches (magentic) | Un agent manager construit un plan de tâches, puis les assigne et les réordonne en cours de route | Problèmes ouverts, sans chemin de solution fixé d'avance | Lent à converger ; cale sur des objectifs ambigus |
+
+Lu avec cette grille, mon setup se rapproche du magentic. Un orchestrateur crée les tickets et les distribue à des sous-agents, ce qu'Anthropic appelle [orchestrator-workers](https://www.anthropic.com/engineering/building-effective-agents) : un LLM central découpe les tâches, les délègue et synthétise les résultats. Mon juge toutes les dix PR rappelle la boucle maker-checker de Microsoft, où un agent propose et un autre évalue contre des critères définis. Mon juge, lui, donne un avis sur la direction plutôt qu'un contrôle contre des critères.
+
+## Quand un seul agent suffit-il ?
+
+Tant qu'il répond au besoin de manière fiable. Le guide de Microsoft distingue trois niveaux de complexité : l'appel direct à un modèle, l'agent unique avec des outils, puis l'orchestration multi-agent. Sa consigne est de prendre le niveau le plus bas qui y parvient. Il présente l'agent unique avec outils comme souvent le bon choix par défaut en entreprise.
+
+Dans son [article sur les systèmes multi-agents](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them), Anthropic retient trois situations où plusieurs agents font régulièrement mieux qu'un seul :
+
+- quand la pollution du contexte dégrade les performances ;
+- quand les tâches peuvent tourner en parallèle ;
+- quand la spécialisation améliore le choix des outils ou la concentration sur la tâche.
+
+Ailleurs, les coûts de coordination dépassent le plus souvent les bénéfices. La facture se lit en tokens. Dans les tests d'Anthropic, les systèmes multi-agents en consomment en général 3 à 10 fois plus qu'un agent unique pour une tâche équivalente.
+
+[L'article sur l'agent harness](/fr/resources/articles/agent-harness-entreprise) suit la même ligne et conseille un seul agent avant l'essaim.
 
 ## Pourquoi lancer plus d'agents ne suffit plus ?
 
@@ -83,13 +112,13 @@ Le meilleur modèle pour chaque rôle, et le plus cher seulement là où il sert
 | Sous-agents frontend | Opus 5.5 | À mon avis, il est très bon pour le front |
 | Juge, toutes les 10 PR | Fable | Un modèle très intelligent appelé de temps en temps, pour vérifier la direction |
 
-Statut : en test depuis environ deux semaines, résultat pas encore connu.
+Statut au 23/11/2026 : en test depuis environ deux semaines, résultat pas encore connu.
 
 Le juge est la pièce la plus intéressante. Toutes les dix PR, l'orchestrateur lance un sous-agent sur Fable. Ce sous-agent regarde ce que les autres sous-agents ont produit et dit si le projet va dans la bonne direction.
 
 Pourquoi ne pas tout confier au modèle le plus intelligent ? Pour le coût. Je ne veux pas dépenser trop de tokens avec Opus en tant qu'orchestrateur. Le juge sur Fable n'intervient qu'une fois toutes les dix PR, et il apporte un regard très intelligent sur la direction.
 
-Ce setup peut sembler contredire [l'article sur l'agent harness](/fr/resources/articles/agent-harness-entreprise), qui conseille un seul agent avant l'essaim. Dans son [article sur les systèmes multi-agents](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them), Anthropic déconseille de découper les agents par type de travail, mais garde des exceptions : un frontend et un backend qui avancent en parallèle quand un contrat d'API bien défini les sépare, et le sous-agent de vérification, utile pour imposer des points de contrôle explicites. Mon découpage backend et frontend peut relever de la première, à condition qu'un contrat d'API sépare les deux. Mon juge toutes les dix PR se rapproche de la seconde, même s'il donne un avis sur la direction plutôt qu'un contrôle contre des critères. Et ma raison de coût rejoint le chiffre d'Anthropic : les systèmes multi-agents consomment en général 3 à 10 fois plus de tokens qu'un agent unique pour une tâche équivalente.
+Ce setup peut sembler contredire la consigne d'un seul agent avant l'essaim. Dans son article sur les systèmes multi-agents, Anthropic déconseille de découper les agents par type de travail, mais garde des exceptions : un frontend et un backend qui avancent en parallèle quand un contrat d'API bien défini les sépare, et le sous-agent de vérification, utile pour imposer des points de contrôle explicites. Mon découpage backend et frontend peut relever de la première, à condition qu'un contrat d'API sépare les deux. Mon juge toutes les dix PR se rapproche de la seconde. Et ma raison de coût rejoint le chiffre d'Anthropic cité plus haut.
 
 Ce juge, je l'ai ajouté pour une raison précise.
 
@@ -116,7 +145,19 @@ Trois points utiles pour orchestrer :
 - **Vous choisissez le modèle par sous-agent.** Le champ `model` accepte `sonnet`, `opus`, `haiku`, `fable`, un ID complet comme `claude-opus-5-5`, ou `inherit`.
 - **Ils comptent dans vos limites.** Leurs requêtes comptent dans les mêmes limites d'usage que la conversation principale.
 
-Pour une session, c'est ce qu'il faut. La doc précise que les sous-agents travaillent dans une seule session. Pour lancer beaucoup de sessions indépendantes en parallèle, elle renvoie aux background agents, et pour une équipe de sessions que Claude lance et supervise, aux agent teams. Armada entre en jeu quand il faut en plus plusieurs machines et des modèles de plusieurs éditeurs. Pour le cadrage côté entreprise, voyez aussi comment [déployer Claude Code en entreprise](/fr/resources/articles/deployer-claude-code-entreprise).
+Pour une session, c'est ce qu'il faut. Pour lancer beaucoup de sessions indépendantes en parallèle, la doc renvoie aux background agents, et pour une équipe de sessions que Claude lance et supervise, aux agent teams.
+
+Armada entre en jeu quand il faut en plus plusieurs machines et des modèles de plusieurs éditeurs. Selon l'outil, l'orchestration ne vit pas au même endroit (docs lues le 14 décembre 2026) :
+
+| Outil | Où vit l'orchestration | À savoir |
+| --- | --- | --- |
+| Sous-agents de Claude Code | Dans une seule session | Résultats résumés pour l'agent principal, coût en tokens plus bas que les agent teams |
+| [Agent teams](https://code.claude.com/docs/en/agent-teams) de Claude Code | Entre plusieurs sessions | Expérimental, désactivé par défaut (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`). Une session lead coordonne, avec une liste de tâches partagée. Nettement plus de tokens qu'une session seule |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/multi_agent/) | Dans le LLM ou dans le code | Agents comme outils (un manager appelle des spécialistes via `Agent.as_tool()`) ou handoffs (un agent de tri route vers un spécialiste, qui reste actif) |
+| Microsoft Agent Framework | Dans un SDK open source | Prise en charge intégrée des cinq orchestrations du guide Microsoft |
+| Armada | Sur des sandboxes, une par tâche | Un agent orchestrateur peut lancer et suivre d'autres agents via le serveur MCP |
+
+Pour le cadrage côté entreprise, voyez aussi comment [déployer Claude Code en entreprise](/fr/resources/articles/deployer-claude-code-entreprise).
 
 ## Par où commencer avec un orchestrateur IA ?
 
@@ -151,4 +192,8 @@ Vous pouvez essayer, mais la machine surchauffe. Les sandboxes règlent le probl
 
 Ce sont des assistants spécialisés, définis dans `.claude/agents/`, qui travaillent chacun dans leur propre fenêtre de contexte et renvoient un résumé. Ils fonctionnent à l'intérieur d'une seule session Claude Code.
 
-Si vous voulez mettre en place ce type d'orchestration sur vos projets, [prenons rendez-vous](https://cal.com/stangirard/thevibecompany).
+### Faut-il toujours plusieurs agents IA ?
+
+Non. Microsoft conseille le niveau de complexité le plus bas qui répond au besoin de manière fiable. Anthropic retient trois situations où plusieurs agents IA font mieux qu'un seul : un contexte pollué qui dégrade les performances, des tâches qui peuvent tourner en parallèle, une spécialisation qui améliore le choix des outils.
+
+Si vous voulez mettre en place ce type d'orchestration sur vos projets, [réservez un échange](https://cal.com/stangirard/thevibecompany).

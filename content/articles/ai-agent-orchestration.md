@@ -1,12 +1,13 @@
 ---
-title: "AI agent orchestration: my setup, a judge every 10 PRs"
-seoTitle: "AI agent orchestration: my setup, a judge every 10 PRs"
-seoDescription: "AI agent orchestration, my real setup: Grill Me, tickets, an orchestrator that spawns subagents, one model per role, a judge every 10 PRs, and Armada."
+title: "AI agent orchestration: 5 patterns and the setup I run"
+seoTitle: "AI agent orchestration: 5 patterns and the setup I run"
+seoDescription: "AI agent orchestration: what an orchestrator does, the 5 patterns Microsoft describes, when a single agent is enough, and my real setup with Armada."
 slug: ai-agent-orchestration
 translationKey: ai-agent-orchestration
 language: en
-summary: "Running ten agents in parallel is no longer the hard part. What matters is who splits the work, which model does what, who checks the direction and where the agents run. My real setup with Armada."
+summary: "An AI orchestrator splits the work, spawns subagents and checks the direction. The 5 orchestration patterns Microsoft describes, the cases where a single agent is enough, then my real setup with Armada and a judge every 10 PRs."
 publishedAt: 2026-11-23
+dateModified: 2026-12-14
 complexity: intermediate
 topics: AI Agents, Agent Orchestration, Claude Code, Armada
 author: stan-girard
@@ -15,11 +16,39 @@ coverAlt: "The Vibe Company mascot conducts a fleet of small boats from a contro
 ogImage: /images/resources/orchestrateur-ia-agents/cover-mascotte.webp
 ---
 
-AI agent orchestration means one agent splits the work, spawns subagents (secondary agents that each get one task) on each piece and checks that the whole thing is heading the right way. For a long time the question was how many agents you could run at once. Today the real question is how well you orchestrate them.
+AI agent orchestration means one agent splits the work, spawns subagents (secondary agents that each get one task) on each piece and checks that the whole thing is heading the right way. Microsoft lists five patterns for orchestrating agents in its [architecture guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns), and asks you to check first whether a single agent would do. For a long time the question was how many agents you could run at once. Today the real question is how well you orchestrate them.
 
-I really do work this way every day. Between 9 and 22 November 2026, the GitHub repo of [Armada](https://github.com/The-Vibe-Company/armada), the tool I built to run these agents, received 2,584 pull requests, 2,543 of them merged. Apart from 79 automated release PRs, they come from the agents I orchestrate. Counted on 23/11/2026 with the GitHub search [repo:The-Vibe-Company/armada is:pr created:2026-11-09..2026-11-22](https://github.com/The-Vibe-Company/armada/pulls?q=is%3Apr+created%3A2026-11-09..2026-11-22).
+I really do work this way every day. Between 9 and 22 November 2026, the [GitHub repo of Armada](https://github.com/The-Vibe-Company/armada), the tool I built to run these agents, received 2,584 pull requests, 2,543 of them merged. Apart from 79 automated release PRs, they come from the agents I orchestrate. Counted on 23/11/2026 with the GitHub search [repo:The-Vibe-Company/armada is:pr created:2026-11-09..2026-11-22](https://github.com/The-Vibe-Company/armada/pulls?q=is%3Apr+created%3A2026-11-09..2026-11-22).
 
-Here is the setup, role by role, with what works and what still goes off the rails.
+*Updated December 14, 2026: added the five patterns and a table of tools.*
+
+## What are the 5 AI agent orchestration patterns?
+
+Microsoft describes five: sequential, concurrent, group chat, handoff and magentic. This table condenses the one in its guide, last updated on February 12, 2026 and read on December 14, 2026.
+
+| Pattern | Coordination | Best for | Watch out for |
+| --- | --- | --- | --- |
+| Sequential | Each agent processes the previous agent's output, in a predefined order | Step-by-step refinement | Early failures propagate; no parallelism |
+| Concurrent | Agents work independently on the same input | Analysis from several perspectives, latency-sensitive cases | Contradicting results to resolve; resource-intensive |
+| Group chat | A shared thread, with a chat manager controlling turn order | Consensus, brainstorming, maker-checker validation | Conversation loops; Microsoft suggests three agents or fewer |
+| Handoff | One active agent at a time, and agents decide when to transfer control | Tasks where the right specialist emerges during processing | Infinite handoff loops; unpredictable routing |
+| Magentic | A manager agent builds a task plan, then assigns and reorders tasks along the way | Open-ended problems with no predetermined solution path | Slow to converge; stalls on ambiguous goals |
+
+Read against that grid, my setup is closest to magentic. An orchestrator creates the tickets and hands them to subagents, which Anthropic calls [orchestrator-workers](https://www.anthropic.com/engineering/building-effective-agents): a central LLM breaks down tasks, delegates them and synthesises the results. My judge every ten PRs recalls Microsoft's maker-checker loop, where one agent proposes and another evaluates against defined criteria. My judge, though, gives an opinion on direction rather than checking against criteria.
+
+## When is a single agent enough?
+
+As long as it reliably meets the need. Microsoft's guide separates three levels of complexity: a direct model call, a single agent with tools, then multi-agent orchestration. The rule it gives is "Use the lowest level of complexity that reliably meets your requirements." It describes the single agent with tools as often the right default for enterprise use cases.
+
+In its [post on multi-agent systems](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them), Anthropic names three situations where several agents consistently outperform one:
+
+- when context pollution degrades performance;
+- when tasks can run in parallel;
+- when specialisation improves tool selection or task focus.
+
+Elsewhere, coordination costs tend to exceed the benefits. The bill shows up in tokens. In Anthropic's testing, multi-agent systems typically use 3 to 10 times more of them than a single agent for equivalent tasks.
+
+[The piece on the agent harness](/en/resources/articles/enterprise-agent-harness) takes the same line and advises one agent before the swarm.
 
 ## Why is running more agents no longer enough?
 
@@ -83,13 +112,13 @@ The best model for each role, and the expensive one only where it pays. Here is 
 | Frontend subagents | Opus 5.5 | In my view, it is very good for the front |
 | Judge, every 10 PRs | Fable | A very smart model called now and then to check the direction |
 
-Status: in testing for about two weeks, no result yet.
+Status as of 23/11/2026: in testing for about two weeks, no result yet.
 
 The judge is the most interesting piece. Every ten PRs, the orchestrator spawns a subagent on Fable. That subagent looks at what the other subagents have produced and says whether the project is heading the right way.
 
 Why not run everything on the smartest model? Cost. I do not want to spend too many Opus tokens on orchestration. The Fable judge only steps in once every ten PRs, and it brings a very sharp eye to the direction.
 
-This setup may seem to contradict [the piece on the agent harness](/en/resources/articles/enterprise-agent-harness), which advises one agent before the swarm. In its [post on multi-agent systems](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them), Anthropic advises against splitting agents by type of work, but keeps exceptions: frontend and backend work proceeding in parallel when a well-defined API contract separates them, and the verification subagent, useful to enforce explicit checkpoints. My backend and frontend split can fit the first, provided an API contract separates them. My judge every ten PRs is close to the second, though it gives an opinion on direction rather than checking against criteria. And my cost reason matches Anthropic's figure: multi-agent systems typically use 3 to 10 times more tokens than a single agent for equivalent tasks.
+This setup may seem to contradict the advice of one agent before the swarm. In its post on multi-agent systems, Anthropic advises against splitting agents by type of work, but keeps exceptions: frontend and backend work proceeding in parallel when a well-defined API contract separates them, and the verification subagent, useful to enforce explicit checkpoints. My backend and frontend split can fit the first, provided an API contract separates them. My judge every ten PRs is close to the second. And my cost reason matches the Anthropic figure quoted above.
 
 I added that judge for a specific reason.
 
@@ -116,7 +145,19 @@ Three points that matter for orchestration:
 - **You pick the model per subagent.** The `model` field accepts `sonnet`, `opus`, `haiku`, `fable`, a full ID such as `claude-opus-5-5`, or `inherit`.
 - **They count against your limits.** Their requests count toward the same usage limits as the main conversation.
 
-For one session, that is what you need. The docs state that subagents work within a single session. To run many independent sessions in parallel, they point to background agents, and for a coordinated team of sessions Claude spawns and supervises, to agent teams. Armada comes in when you also need several machines and models from several vendors. For the company side, see how to [roll out Claude Code in the enterprise](/en/resources/articles/claude-code-enterprise-rollout).
+For one session, that is what you need. To run many independent sessions in parallel, the docs point to background agents, and for a coordinated team of sessions Claude spawns and supervises, to agent teams.
+
+Armada comes in when you also need several machines and models from several vendors. Orchestration lives in a different place in each tool (docs read on December 14, 2026):
+
+| Tool | Where orchestration lives | Good to know |
+| --- | --- | --- |
+| Claude Code subagents | Inside one session | Results come back summarised to the main agent, so the token cost is lower than with agent teams |
+| Claude Code [agent teams](https://code.claude.com/docs/en/agent-teams) | Across several sessions | Experimental, disabled by default (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`). One session leads and coordinates, with a shared task list. Significantly more tokens than a single session |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/multi_agent/) | In the LLM or in code | Agents as tools (a manager calls specialists through `Agent.as_tool()`) or handoffs (a triage agent routes to a specialist, which stays active) |
+| Microsoft Agent Framework | In an open-source SDK | Built-in support for the five orchestrations in Microsoft's guide |
+| Armada | On sandboxes, one per task | An orchestrator agent can launch and follow other agents through the MCP server |
+
+For the company side, see how to [roll out Claude Code in the enterprise](/en/resources/articles/claude-code-enterprise-rollout).
 
 ## Where should you start with AI agent orchestration?
 
@@ -150,5 +191,9 @@ You can try, but the machine overheats. Sandboxes fix that, but they cost money.
 ### What are Claude Code subagents?
 
 They are specialised assistants, defined in `.claude/agents/`, each working in its own context window and returning a summary. They work inside a single Claude Code session.
+
+### Do you always need several AI agents?
+
+No. Microsoft advises the lowest level of complexity that reliably meets the requirements. Anthropic names three situations where several AI agents outperform one: context pollution that degrades performance, tasks that can run in parallel, and specialisation that improves tool selection.
 
 If you want to set up this kind of orchestration on your own projects, [book a call](https://cal.com/stangirard/thevibecompany).
