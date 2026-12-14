@@ -1,6 +1,6 @@
 ---
-title: "AI agent orchestration: 5 patterns and the setup I run"
-seoTitle: "AI agent orchestration: 5 patterns and the setup I run"
+title: "AI agent orchestration: 5 patterns and my real setup"
+seoTitle: "AI agent orchestration: 5 patterns and my real setup"
 seoDescription: "AI agent orchestration: what an orchestrator does, the 5 patterns Microsoft describes, when a single agent is enough, and my real setup with Armada."
 slug: ai-agent-orchestration
 translationKey: ai-agent-orchestration
@@ -48,7 +48,7 @@ In its [post on multi-agent systems](https://claude.com/blog/building-multi-agen
 
 Elsewhere, coordination costs tend to exceed the benefits. In Anthropic's testing, multi-agent systems typically use 3 to 10 times more tokens than a single agent for equivalent tasks, and [the piece on the agent harness](/en/resources/articles/enterprise-agent-harness) also advises one agent before the swarm.
 
-That rule holds as long as one agent is enough. Past a handful of agents, the person following them becomes the bottleneck: the next section starts there.
+Past a handful of agents, the person following them becomes the bottleneck: the next section starts there.
 
 ## Why is running more agents no longer enough?
 
@@ -118,7 +118,7 @@ The judge is the most interesting piece. Every ten PRs, the orchestrator spawns 
 
 Why not run everything on the smartest model? Cost. I do not want to spend too many Opus tokens on orchestration. The Fable judge only steps in once every ten PRs, and it brings a very sharp eye to the direction.
 
-This setup may seem to contradict the advice of one agent before the swarm. In its post on multi-agent systems, Anthropic advises against splitting agents by type of work, but keeps exceptions: frontend and backend work proceeding in parallel when a well-defined API contract separates them, and the verification subagent, useful to enforce explicit checkpoints. My backend and frontend split can fit the first, provided an API contract separates them. The judge every ten PRs is close to the second. And my cost reason matches the Anthropic figure quoted above.
+This setup may seem to contradict the advice of one agent before the swarm. In its post on multi-agent systems, Anthropic advises against splitting agents by type of work, but keeps exceptions: frontend and backend work proceeding in parallel when a well-defined API contract separates them, and the verification subagent, useful to enforce explicit checkpoints. A backend and frontend split can fit the first, provided an API contract separates them. The judge every ten PRs is close to the second. And the cost reason given above is in line with the Anthropic figure.
 
 I added that judge for a specific reason.
 
@@ -162,7 +162,7 @@ Orchestration lives inside one session, across several sessions, in the LLM or i
 
 ## Where should you start with AI agent orchestration?
 
-With the split, before the machines. Here is the order I would follow today:
+With the split, before the machines. Here is the order to follow:
 
 1. **Get grilled** on the project with Grill Me, until no decision is left implicit.
 2. **Turn the answers into short tickets**, each with its decision.

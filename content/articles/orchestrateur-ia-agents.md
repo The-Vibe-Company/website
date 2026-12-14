@@ -48,7 +48,7 @@ Dans son [article sur les systèmes multi-agents](https://claude.com/blog/buildi
 
 Ailleurs, les coûts de coordination dépassent le plus souvent les bénéfices. Dans les tests d'Anthropic, les systèmes multi-agents consomment en général 3 à 10 fois plus de tokens qu'un agent unique pour une tâche équivalente, et [l'article sur l'agent harness](/fr/resources/articles/agent-harness-entreprise) conseille lui aussi un seul agent avant l'essaim.
 
-Cette règle tient tant qu'un agent suffit. Au-delà de quelques agents, la personne qui les suit devient le goulot : la section suivante part de là.
+Au-delà de quelques agents, la personne qui les suit devient le goulot : la section suivante part de là.
 
 ## Pourquoi lancer plus d'agents ne suffit plus ?
 
@@ -118,7 +118,7 @@ Le juge est la pièce la plus intéressante. Toutes les dix PR, l'orchestrateur 
 
 Pourquoi ne pas tout confier au modèle le plus intelligent ? Pour le coût. Je ne veux pas dépenser trop de tokens avec Opus en tant qu'orchestrateur. Le juge sur Fable n'intervient qu'une fois toutes les dix PR, et il apporte un regard très intelligent sur la direction.
 
-Ce setup peut sembler contredire la consigne d'un seul agent avant l'essaim. Dans son article sur les systèmes multi-agents, Anthropic déconseille de découper les agents par type de travail, mais garde des exceptions : un frontend et un backend qui avancent en parallèle quand un contrat d'API bien défini les sépare, et le sous-agent de vérification, utile pour imposer des points de contrôle explicites. Mon découpage backend et frontend peut relever de la première, à condition qu'un contrat d'API sépare les deux. Le juge toutes les dix PR se rapproche de la seconde. Et ma raison de coût rejoint le chiffre d'Anthropic cité plus haut.
+Ce setup peut sembler contredire la consigne d'un seul agent avant l'essaim. Dans son article sur les systèmes multi-agents, Anthropic déconseille de découper les agents par type de travail, mais garde des exceptions : un frontend et un backend qui avancent en parallèle quand un contrat d'API bien défini les sépare, et le sous-agent de vérification, utile pour imposer des points de contrôle explicites. Un découpage backend et frontend peut relever de la première, à condition qu'un contrat d'API sépare les deux. Le juge toutes les dix PR se rapproche de la seconde. Et la raison de coût donnée plus haut va dans le sens du chiffre d'Anthropic.
 
 Ce juge, je l'ai ajouté pour une raison précise.
 
@@ -162,7 +162,7 @@ L'orchestration vit dans une seule session, entre plusieurs sessions, dans le LL
 
 ## Par où commencer avec un orchestrateur IA ?
 
-Par le découpage, avant les machines. Voici l'ordre que je suivrais aujourd'hui :
+Par le découpage, avant les machines. Voici l'ordre à suivre :
 
 1. **Faites-vous cuisiner** sur le projet avec Grill Me, jusqu'à ce qu'il ne reste plus de décision implicite.
 2. **Transformez les réponses en tickets** courts, chacun avec sa décision.
