@@ -141,7 +141,7 @@ Not when you only give them more tools.
 
 When you give them a method, memory, an execution environment, and a real scope of responsibility.
 
-That is also why we are building our own internal systems, like Granite, agent skills, and our publishing, delivery, and knowledge-management pipelines. We want to be our own first client. If our own company does not run better with our tools, we have no legitimacy selling them.
+That is also why we are building our own internal systems, like [the Granite memory system](/en/portfolio/granite), agent skills, and our publishing, delivery, and knowledge-management pipelines. We want to be our own first client. If our own company does not run better with our tools, we have no legitimacy selling them.
 
 We have started documenting this vision in other articles, especially on [company memory for agents](/en/resources/articles/agents-dont-lack-tools-they-lack-company-memory), [our personal OS](/en/resources/articles/my-personal-os-lives-in-a-folder), and [MCP servers as working methods](/en/resources/articles/mcp-servers-dont-just-expose-tools-they-encode-how-work-gets-done).
 

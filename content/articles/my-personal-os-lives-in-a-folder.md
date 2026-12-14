@@ -35,7 +35,7 @@ In early April 2026, Andrej Karpathy [tweeted the alternative to RAG](https://x.
 
 I had already been building it. I just did not have the words.
 
-The guy who wrote half the papers modern deep learning is built on had just described the product I was shipping. He did not know Granite existed.
+The guy who wrote half the papers modern deep learning is built on had just described the product I was shipping. He did not know [Granite](/en/portfolio/granite) existed.
 
 ## I built the wrong layer
 
