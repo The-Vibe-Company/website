@@ -15,7 +15,7 @@ coverAlt: "La mascotte The Vibe Company observe une balance où un engrenage d'I
 ogImage: /images/resources/roi-ia/cover-mascotte.webp
 ---
 
-Le ROI IA, le retour sur investissement d'un projet d'intelligence artificielle, se calcule comme celui de n'importe quel investissement : les gains mesurés, moins le coût complet, divisés par le coût complet. Pour une entreprise qui lance ou pilote un projet IA, ce calcul demande une ligne de base, relevée avant le lancement. Elle manque presque toujours. Selon KPMG, 8 % des entreprises seulement peuvent montrer un ROI mesurable sur leur IA. Ce guide donne cinq indicateurs à suivre chaque semaine et un gabarit de calcul à remplir.
+Le ROI IA, le retour sur investissement d'un projet d'intelligence artificielle, se calcule comme celui de n'importe quel investissement : les gains mesurés, moins le coût complet, divisés par le coût complet. Pour une entreprise qui lance ou pilote un projet IA, ce calcul demande une ligne de base, relevée avant le lancement. Elle manque presque toujours. Selon KPMG, 8 % des entreprises seulement peuvent montrer un ROI mesurable sur leur IA. Ce guide donne cinq indicateurs à suivre chaque semaine, un gabarit de calcul à remplir et une règle d'arrêt, de poursuite ou d'élargissement à écrire avant le lancement.
 
 :::summary{title="En bref"}
 Suivez cinq indicateurs, définis avant de lancer et relevés chaque semaine.
@@ -27,7 +27,7 @@ Suivez cinq indicateurs, définis avant de lancer et relevés chaque semaine.
 Le ROI et le délai de retour se calculent à partir de ces cinq chiffres.
 :::
 
-*Mis à jour le 15 décembre 2026 : titres en questions, tableau des signaux précoces et des résultats, exemple de terrain.*
+*Mis à jour le 15 décembre 2026 : titres en questions, tableau des signaux précoces et des résultats, exemple chiffré du gabarit (chiffres fictifs).*
 
 ## Pourquoi si peu d'entreprises mesurent-elles le ROI de leur IA ?
 
@@ -53,7 +53,7 @@ Relevez la ligne de base sur le processus actuel, avant que l'IA n'y touche. Tro
 
 Relevez-les sur quelques semaines représentatives, avec les personnes qui font le travail. Écrivez au même moment le chiffre qui déclenchera la suite : le niveau à partir duquel élargir, et celui en dessous duquel arrêter.
 
-Prenez la mesure au chronomètre, avant de toucher à quoi que ce soit. Chez un client de Stan Girard, la CI (la chaîne qui lance les tests automatiquement) tournait la nuit et les tests d'intégration mettaient plus de quatre heures. Il a lancé des agents dessus et obtenu, sur sa propre machine, [des tests d'intégration passés de 4h27 à 4 min 30](/fr/resources/articles/software-factory-ia-tests-rapides). Ce chiffre est un temps par cas, relevé avant puis après. Ce n'est pas encore un ROI. Le coût complet reste à compter.
+Prenez la mesure au chronomètre, avant de toucher à quoi que ce soit. Un temps de test relevé avant puis après, comme des [tests passés de 4h27 à 4 min 30](/fr/resources/articles/software-factory-ia-tests-rapides), donne un temps par cas. Ce n'est pas encore un ROI : le coût complet reste à compter.
 
 Cette étape tient en une page. Elle pèse lourd au moment de défendre le budget du deuxième projet.
 
@@ -75,15 +75,13 @@ Comptez de bout en bout. Si l'IA rédige en dix secondes et qu'un humain passe e
 
 Le taux d'usage compte ce qui, dans la production de l'IA, sert pour de bon : brouillons envoyés, alertes traitées, documents repris. C'est l'indicateur le plus honnête. Il ne dépend de l'avis de personne.
 
-Chez [LocService](/fr/case-studies/locservice), plateforme de location entre particuliers qui reçoit plusieurs centaines de tickets par jour, la mesure suivie au quotidien tient en une question : le brouillon est-il utilisé ? Sur l'usage réel, les brouillons de l'autodraft Quivr servent sur 87 % des tickets. Un humain relit et envoie chaque réponse.
+Chez [LocService](/fr/case-studies/locservice), plateforme de location entre particuliers qui reçoit plusieurs centaines de tickets par jour, la mesure suivie au quotidien tient en une question : le brouillon est-il utilisé ? Sur l'usage réel, l'outil de brouillons de réponse Quivr produit un brouillon utilisé sur 87 % des tickets. Un humain relit et envoie chaque réponse.
 
 Un taux d'usage faible signale souvent un manque de contexte. L'article sur [l'agent IA pour le support client](/fr/resources/articles/agent-ia-support-client) détaille ce point.
 
 ### 3. Le taux de correction
 
 Le taux de correction mesure la part du travail de l'IA qu'un humain réécrit, corrige ou rejette. Il complète le taux d'usage. Un brouillon utilisé puis réécrit à moitié fait gagner peu de temps.
-
-Pour un contrôle documentaire, la qualité se mesure aussi à ce que l'IA trouve. Chez [Coup de Pates](/fr/case-studies/coup-de-pates), trois skills comparent, vérifient et recoupent les documents produit. Sur deux versions d'un même cahier des charges, l'IA a relevé 72 modifications. L'équipe qualité décide de chacune.
 
 ### 4. Le coût complet par cas
 
@@ -147,6 +145,16 @@ Le gabarit reprend ces formules. Remplissez la dernière colonne, ou télécharg
 | Gain net mensuel | (A + B + C − D) ramené au mois | Lignes A à D | à remplir |
 | Délai de retour (mois) | E / gain net mensuel | Lignes A à E | à remplir |
 
+**Exemple de lecture, avec des chiffres fictifs.** Ces valeurs servent à montrer le calcul. Elles ne viennent d'aucun projet réel.
+
+- **A. Gain de temps** : 600 cas par mois, 20 minutes avant, 14 minutes après, à 40 € de l'heure. (20 − 14) × 600 = 3 600 minutes, soit 60 heures, soit 2 400 € par mois.
+- **B. Erreurs évitées** : le taux d'erreur passe de 10 % à 6 %, soit 24 cas en moins par mois, à 25 € l'erreur. Soit 600 € par mois.
+- **C. Effet métier** : non mesuré, donc laissé à 0 €.
+- **D. Coût de fonctionnement** : 1,50 € par cas, relecture comprise, × 600 cas = 900 € par mois.
+- **E. Investissement de départ** : 12 000 €.
+
+Sur 12 mois, les gains mesurés valent (2 400 + 600 + 0) × 12 = 36 000 €. Le coût complet vaut 900 × 12 + 12 000 = 22 800 €. Le ROI est donc (36 000 − 22 800) / 22 800, soit 58 %. Le gain net mensuel vaut 2 400 + 600 + 0 − 900 = 2 100 €. Le délai de retour vaut 12 000 / 2 100, soit 5,7 mois.
+
 Gardez les hypothèses visibles. Celui qui les conteste doit pouvoir changer un chiffre et voir le résultat bouger. Si le budget passe par un dispositif public, le guide pour [financer un projet IA (CIR, CII, France 2030)](/fr/resources/articles/financer-projet-ia-cir-cii-france-2030) aide à intégrer les aides au calcul.
 
 ## Quels pièges faussent la mesure du ROI ?
@@ -175,27 +183,27 @@ Le passage du pilote à la production est l'étape où la plupart des projets ca
 
 ### Qu'est-ce que le ROI de l'IA générative ?
 
-Le ROI de l'IA générative compare ce qu'un projet rapporte à ce qu'il coûte : les gains mesurés, moins le coût complet, divisés par le coût complet. Peu d'entreprises arrivent à le prouver. Selon KPMG, 8 % des entreprises interrogées affichent un ROI mesurable sur leur IA, et dans l'étude CEO 2025 d'IBM, 25 % des initiatives IA ont atteint le ROI attendu.
+Le ROI de l'IA générative compare ce qu'un projet rapporte à ce qu'il coûte. Peu d'entreprises arrivent à le prouver : les chiffres sont dans la section « Pourquoi si peu d'entreprises mesurent-elles le ROI de leur IA ? ».
 
 ### Quelle formule pour calculer le ROI d'un projet IA ?
 
-Divisez le gain net (gains mesurés moins coût complet) par le coût complet, sur une période donnée. Les gains viennent du temps gagné, des erreurs évitées et de l'effet métier, comparés à une ligne de base relevée avant le lancement. Le coût complet inclut le modèle, l'infrastructure, la maintenance et le temps de relecture humaine.
+ROI = (gains mesurés − coût complet) / coût complet. Les lignes du calcul et un exemple chiffré (fictif) sont dans la section « Quelle formule donne le ROI et le délai de retour ? ».
 
 ### Quels KPI suivre pour un projet d'IA ?
 
-Cinq suffisent pour commencer : le temps par cas, le taux d'usage, le taux de correction, le coût complet par cas et un effet métier principal. Relevez-les chaque semaine, sur le même périmètre que la ligne de base.
+Cinq : le temps par cas, le taux d'usage, le taux de correction, le coût complet par cas et l'effet métier. Chacun est défini dans la section « Quels indicateurs suivre pour mesurer le ROI d'un projet IA ? ».
 
 ### Combien de temps faut-il pour mesurer le ROI de l'IA ?
 
-Le temps de relever une ligne de base sur quelques semaines représentatives, puis de comparer des semaines stables après la période de rodage. Mesurer pendant les réglages donne des chiffres trompeurs dans un sens comme dans l'autre.
+Quelques semaines pour la ligne de base, puis des semaines stables après le rodage. Le calendrier de lecture de chaque indicateur est dans la section « Signal précoce ou résultat : quand lire chaque indicateur ? ».
 
 ### Pourquoi si peu d'entreprises affichent un ROI mesurable ?
 
-Selon KPMG, seules 8 % des entreprises interrogées en 2026 affichent un ROI mesurable. Les causes les plus fréquentes : pas de ligne de base, des indicateurs d'adoption pris pour des résultats, et des coûts cachés comme la relecture humaine.
+Surtout faute de ligne de base : sans chiffre relevé avant le lancement, un gain ne se compare à rien. Voir la section « Quelle ligne de base relever avant le lancement ? ».
 
 ### Faut-il un ROI positif dès le premier projet IA ?
 
-Il faut au moins des chiffres fiables. Un premier projet bien mesuré, même modeste, sert à décider du suivant. Un projet sans mesure ne permet ni d'arrêter ni d'élargir.
+Il faut au moins des chiffres fiables. Un premier projet bien mesuré, même modeste, sert à décider du suivant. La règle d'arrêt, de poursuite ou d'élargissement est dans la section « Quand arrêter, continuer ou élargir un projet IA ? ».
 
 ## La mesure du ROI du premier projet commence avant le déploiement
 

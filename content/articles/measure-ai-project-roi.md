@@ -15,7 +15,7 @@ coverAlt: "The Vibe Company mascot watches a scale weighing an AI gear against a
 ogImage: /images/resources/roi-ia/cover-mascotte.webp
 ---
 
-AI ROI, the return on investment of an AI project, is calculated like any other investment: measured gains, minus the full cost, divided by the full cost. If your company is launching or running an AI project, the calculation needs a baseline, recorded before launch. That baseline is almost always missing. Only 8% of organizations in KPMG's survey can show established ROI on AI. This guide gives five metrics to track every week and a calculation template to fill in.
+AI ROI, the return on investment of an AI project, is calculated like any other investment: measured gains, minus the full cost, divided by the full cost. If your company is launching or running an AI project, the calculation needs a baseline, recorded before launch. That baseline is almost always missing. Only 8% of organizations in KPMG's survey can show established ROI on AI. This guide gives five metrics to track every week, a calculation template to fill in and a stop, continue or scale rule to write before launch.
 
 :::summary{title="In short"}
 Track five metrics, defined before launch and recorded every week.
@@ -27,7 +27,7 @@ Track five metrics, defined before launch and recorded every week.
 ROI and payback period are calculated from these five numbers.
 :::
 
-*Updated December 15, 2026: question-led headings, a table of early signals and results, and a field example.*
+*Updated December 15, 2026: question-led headings, a table of early signals and results, and a worked example of the template (illustrative figures).*
 
 ## Why do so few companies measure their AI ROI?
 
@@ -53,7 +53,7 @@ Record the baseline on the current process, before the AI touches it. Three numb
 
 Record them over a few representative weeks, with the people who do the work. Write down, at the same time, the number that triggers what comes next: the level above which to widen the scope, and the one below which to stop.
 
-Take the measurement with a stopwatch, before you touch anything. At one of Stan Girard's clients, the CI (the pipeline that runs the tests automatically) ran at night and the integration tests took more than four hours. He pointed agents at it and, on his own machine, the [integration tests went from 4h27 to 4 min 30](/en/resources/articles/ai-software-factory-fast-tests). That figure is a time per case, recorded before and then after. It isn't an ROI. The full cost still has to be counted.
+Take the measurement with a stopwatch, before you touch anything. A test time recorded before and after, like [tests that went from 4h27 to 4 min 30](/en/resources/articles/ai-software-factory-fast-tests), gives a time per case. It isn't an ROI yet: the full cost still has to be counted.
 
 This step fits on one page. It carries a lot of weight when you defend the budget for the second project.
 
@@ -75,15 +75,13 @@ Count end to end. If the AI drafts in ten seconds and someone then spends severa
 
 Usage rate counts what the AI produces that really gets put to work: drafts sent, alerts handled, documents kept. It's the most honest metric. It doesn't depend on anyone's opinion.
 
-At [LocService](/en/case-studies/locservice), a peer-to-peer rental platform that gets several hundred tickets a day, the measure tracked day to day comes down to one question: is the draft used? On real usage, Quivr autodraft drafts are used on 87% of tickets. A human reviews and sends every reply.
+At [LocService](/en/case-studies/locservice), a peer-to-peer rental platform that gets several hundred tickets a day, the measure tracked day to day comes down to one question: is the draft used? On real usage, Quivr's reply-drafting tool produces a draft that gets used on 87% of tickets. A human reviews and sends every reply.
 
 A low usage rate often signals missing context. The article on [AI agents for customer support](/en/resources/articles/ai-customer-support-agent) covers this in detail.
 
 ### 3. Correction rate
 
 Correction rate measures the share of the AI's work that a human rewrites, corrects or rejects. It completes the usage rate. A draft that gets used, then half rewritten, saves little time.
-
-For document checks, quality also shows in what the AI finds. At [Coup de Pates](/en/case-studies/coup-de-pates), three skills compare, check and cross-check product documents. Across two versions of one specification, the AI flagged 72 changes. The quality team decides on each one.
 
 ### 4. Full cost per case
 
@@ -147,6 +145,16 @@ The template takes these formulas, so it doubles as a simple AI ROI calculator. 
 | Net monthly gain | (A + B + C − D) brought down to one month | Lines A to D | to fill in |
 | Payback period (months) | E / net monthly gain | Lines A to E | to fill in |
 
+**Reading example, with illustrative figures.** These values show how the calculation works. They come from no real project.
+
+- **A. Time saved**: 600 cases a month, 20 minutes before, 14 minutes after, at €40 an hour. (20 − 14) × 600 = 3,600 minutes, or 60 hours, or €2,400 a month.
+- **B. Errors avoided**: the error rate drops from 10% to 6%, which is 24 fewer cases a month, at €25 an error. That is €600 a month.
+- **C. Business outcome**: not measured, so left at €0.
+- **D. Running cost**: €1.50 a case, review time included, × 600 cases = €900 a month.
+- **E. Upfront investment**: €12,000.
+
+Over 12 months, measured gains come to (2,400 + 600 + 0) × 12 = €36,000. Full cost comes to 900 × 12 + 12,000 = €22,800. ROI is therefore (36,000 − 22,800) / 22,800, or 58%. Net monthly gain is 2,400 + 600 + 0 − 900 = €2,100. Payback period is 12,000 / 2,100, or 5.7 months.
+
 Keep the assumptions visible. Anyone who disputes them should be able to change one number and watch the result move. If the budget goes through a French public scheme, the guide on [how to fund an AI project in France (CIR, CII, France 2030)](/en/resources/articles/fund-ai-project-france-cir-cii) helps you factor the aid into the calculation.
 
 ## Which traps skew AI ROI measurement?
@@ -175,27 +183,27 @@ Moving from pilot to production is where most projects break. The [AI agent POC 
 
 ### Is there an ROI for AI?
 
-There can be, and measuring is how you find out: AI ROI is the measured gains of a project, minus the full cost, divided by the full cost. Few organizations manage to prove theirs. According to KPMG, 8% of the organizations surveyed report established ROI on AI, and in IBM's 2025 CEO Study, 25% of AI initiatives delivered the expected ROI.
+There can be, and measuring is how you find out: AI ROI compares what a project returns with what it costs. Few organizations manage to prove theirs. The figures are in the section "Why do so few companies measure their AI ROI?".
 
 ### What formula calculates the ROI of an AI project?
 
-Divide the net gain (measured gains minus full cost) by the full cost, over a given period. Gains come from time saved, errors avoided and the business outcome, compared with a baseline recorded before launch. Full cost includes the model, infrastructure, maintenance and human review time.
+ROI = (measured gains − full cost) / full cost. The lines of the calculation and a worked example (illustrative figures) are in the section "What formula gives ROI and the payback period?".
 
 ### Which KPIs should you track for an AI project?
 
-Five are enough to start: time per case, usage rate, correction rate, full cost per case and one main business outcome. Record them every week, on the same scope as the baseline.
+Five: time per case, usage rate, correction rate, full cost per case and business outcome. Each one is defined in the section "Which metrics measure the ROI of an AI project?".
 
 ### Measuring AI ROI: how long does it take?
 
-Long enough to record a baseline over a few representative weeks, then to compare stable weeks after the run-in period. Measuring during tuning gives misleading numbers, in both directions.
+A few weeks for the baseline, then stable weeks after the run-in period. When to read each metric is in the section "Early signal or result: when do you read each metric?".
 
 ### Why do so few companies report measurable AI ROI?
 
-According to KPMG, only 8% of organizations surveyed in 2026 report established ROI. The usual causes: no baseline, adoption metrics mistaken for results, and hidden costs such as human review.
+Mostly for lack of a baseline: without a number recorded before launch, a gain has nothing to be compared with. See the section "What baseline should you record before launch?".
 
 ### Does the first AI project need a positive ROI?
 
-It needs reliable numbers at least. A first project that is well measured, even a modest one, tells you what to do next. A project without measurement lets you neither stop nor widen.
+It needs reliable numbers at least. A first project that is well measured, even a modest one, tells you what to do next. The stop, continue or scale rule is in the section "When should you stop, continue or scale an AI project?".
 
 ## Measuring ROI on the first project starts before deployment
 
