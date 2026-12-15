@@ -360,9 +360,13 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
   if (start === -1) return [];
 
   const items: { question: string; answer: string[] }[] = [];
+  let closedByHeading = false;
   for (const raw of lines.slice(start + 1)) {
     const line = raw.trim();
-    if (/^#{1,2}\s/.test(line)) break;
+    if (/^#{1,2}\s/.test(line)) {
+      closedByHeading = true;
+      break;
+    }
 
     const heading = line.match(/^###\s+(.+)$/);
     const bold = line.match(/^\*\*(.+)\*\*$/);
@@ -373,12 +377,13 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
     }
   }
 
-  // Nothing marks where the last answer ends: an article's closing paragraphs
-  // and its call to action usually follow the FAQ under the same `##` heading.
-  // So the last answer is its first block only, up to a blank line or a
-  // thematic break; answers followed by another question keep every paragraph.
+  // When the FAQ runs to the end of the article, nothing marks where the last
+  // answer ends: the closing paragraphs and the call to action follow it under
+  // the same `##` heading. The last answer is then its first block only, up to
+  // a blank line or a thematic break. A FAQ closed by a heading, and answers
+  // followed by another question, keep every paragraph.
   const last = items[items.length - 1];
-  if (last) last.answer = firstBlock(last.answer);
+  if (last && !closedByHeading) last.answer = firstBlock(last.answer);
 
   return items
     .map((item) => ({

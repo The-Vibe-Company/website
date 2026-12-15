@@ -601,10 +601,26 @@ describe("articles", () => {
         "La fenêtre de contexte de GPT-6.3 Astra est de 1 050 000 tokens, pour une sortie maximale de 128 000 tokens, selon la fiche du modèle publiée par OpenAI. Ses connaissances s'arrêtent au 18 mai 2026.",
     });
 
-    for (const article of articles) {
-      const last = extractMarkdownFaq(article.body).at(-1);
-      if (last) expect({ slug: article.slug, paragraphs: last.answer.split("\n").length }).toEqual({ slug: article.slug, paragraphs: 1 });
-    }
+  });
+
+  test("a FAQ closed by a heading keeps its last answer whole", () => {
+    const markdown = [
+      "## FAQ",
+      "",
+      "### Quelles options ?",
+      "",
+      "Trois options :",
+      "",
+      "- la première ;",
+      "- la seconde.",
+      "",
+      "## Conclusion",
+      "",
+      "Texte de clôture.",
+    ].join("\n");
+    expect(extractMarkdownFaq(markdown)).toEqual([
+      { question: "Quelles options ?", answer: "Trois options :\n- la première ; - la seconde." },
+    ]);
   });
 
   test("an article without a FAQ section gets no FAQPage", () => {
