@@ -360,9 +360,13 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
   if (start === -1) return [];
 
   const items: { question: string; answer: string[] }[] = [];
+  let closedByHeading = false;
   for (const raw of lines.slice(start + 1)) {
     const line = raw.trim();
-    if (/^#{1,2}\s/.test(line)) break;
+    if (/^#{1,2}\s/.test(line)) {
+      closedByHeading = true;
+      break;
+    }
 
     const heading = line.match(/^###\s+(.+)$/);
     const bold = line.match(/^\*\*(.+)\*\*$/);
@@ -372,6 +376,14 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
       items[items.length - 1].answer.push(raw);
     }
   }
+
+  // When the FAQ runs to the end of the article, nothing marks where the last
+  // answer ends: the closing paragraphs and the call to action follow it under
+  // the same `##` heading. The last answer is then its first block only, up to
+  // a blank line or a thematic break. A FAQ closed by a heading, and answers
+  // followed by another question, keep every paragraph.
+  const last = items[items.length - 1];
+  if (last && !closedByHeading) last.answer = firstBlock(last.answer);
 
   return items
     .map((item) => ({
@@ -384,6 +396,21 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
         .join("\n"),
     }))
     .filter((item) => item.question && item.answer);
+}
+
+/** The first run of non-blank lines, leading blank lines skipped, stopping at a thematic break. */
+function firstBlock(lines: string[]): string[] {
+  const block: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^([-*_])(\s*\1){2,}$/.test(trimmed)) break;
+    if (!trimmed) {
+      if (block.length > 0) break;
+      continue;
+    }
+    block.push(line);
+  }
+  return block;
 }
 
 /** Inline Markdown to the text it renders: links, emphasis and code marks dropped. */
