@@ -373,6 +373,13 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
     }
   }
 
+  // Nothing marks where the last answer ends: an article's closing paragraphs
+  // and its call to action usually follow the FAQ under the same `##` heading.
+  // So the last answer is its first block only, up to a blank line or a
+  // thematic break; answers followed by another question keep every paragraph.
+  const last = items[items.length - 1];
+  if (last) last.answer = firstBlock(last.answer);
+
   return items
     .map((item) => ({
       question: markdownToText(item.question),
@@ -384,6 +391,21 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
         .join("\n"),
     }))
     .filter((item) => item.question && item.answer);
+}
+
+/** The first run of non-blank lines, leading blank lines skipped, stopping at a thematic break. */
+function firstBlock(lines: string[]): string[] {
+  const block: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^([-*_])(\s*\1){2,}$/.test(trimmed)) break;
+    if (!trimmed) {
+      if (block.length > 0) break;
+      continue;
+    }
+    block.push(line);
+  }
+  return block;
 }
 
 /** Inline Markdown to the text it renders: links, emphasis and code marks dropped. */

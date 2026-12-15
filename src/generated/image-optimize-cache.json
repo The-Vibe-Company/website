@@ -346,6 +346,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/gpt-6-3-astra/cover.webp": {
+      "sourceHash": "a5e34acd3eebffb18226e5d2c2ca62ea9856416897f3c96567d92208a231e84d",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/hebergement-hds-ia/cover-mascotte.webp": {
       "sourceHash": "45996223f4c39e669e2fa8f6d0f3dc552b8d3b84715d4a643d2cad0563c0edf6",
       "targetUrl": null,
@@ -873,6 +878,11 @@
     },
     "og:/images/resources/gouvernance-skills-claude-code/cover-mascotte.webp": {
       "sourceHash": "641cba91509bf318f677313644c5fed43cadbdbb461536f03cccebdf4056ad39",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/gpt-6-3-astra/cover.webp": {
+      "sourceHash": "a5e34acd3eebffb18226e5d2c2ca62ea9856416897f3c96567d92208a231e84d",
       "targetUrl": null,
       "targetHash": null
     },

@@ -563,6 +563,50 @@ describe("articles", () => {
     expect(schema.author).toMatchObject({ "@id": `${SITE}/#stan-girard`, name: "Stan Girard" });
   });
 
+  // Regression: the closing paragraphs and call to action that follow the last
+  // FAQ answer under the same `## FAQ` heading used to be appended to it.
+  test("the last FAQ answer stops before the article's closing paragraphs", () => {
+    const markdown = [
+      "## FAQ",
+      "",
+      "### Première question ?",
+      "",
+      "Premier paragraphe.",
+      "",
+      "Second paragraphe de la même réponse.",
+      "",
+      "### Dernière question ?",
+      "",
+      "La vraie réponse.",
+      "",
+      "Paragraphe de clôture de l'article.",
+      "",
+      "---",
+      "",
+      "[Réservez un échange](https://cal.com/stangirard/thevibecompany).",
+    ].join("\n");
+    expect(extractMarkdownFaq(markdown)).toEqual([
+      { question: "Première question ?", answer: "Premier paragraphe.\nSecond paragraphe de la même réponse." },
+      { question: "Dernière question ?", answer: "La vraie réponse." },
+    ]);
+    expect(extractMarkdownFaq("## FAQ\n\n**Question ?**\nRéponse.\n---\nClôture.")).toEqual([
+      { question: "Question ?", answer: "Réponse." },
+    ]);
+
+    const astra = articles.find((article) => article.slug === "gpt-6-3-astra");
+    const items = extractMarkdownFaq(astra!.body);
+    expect(items.at(-1)).toEqual({
+      question: "Quelle est la fenêtre de contexte de GPT-6.3 Astra ?",
+      answer:
+        "La fenêtre de contexte de GPT-6.3 Astra est de 1 050 000 tokens, pour une sortie maximale de 128 000 tokens, selon la fiche du modèle publiée par OpenAI. Ses connaissances s'arrêtent au 18 mai 2026.",
+    });
+
+    for (const article of articles) {
+      const last = extractMarkdownFaq(article.body).at(-1);
+      if (last) expect({ slug: article.slug, paragraphs: last.answer.split("\n").length }).toEqual({ slug: article.slug, paragraphs: 1 });
+    }
+  });
+
   test("an article without a FAQ section gets no FAQPage", () => {
     expect(extractMarkdownFaq("## Intro\n\nText.\n\n## Next\n\n**Not a question**\nBody.")).toEqual([]);
     expect(faqPageSchema([])).toBeNull();
