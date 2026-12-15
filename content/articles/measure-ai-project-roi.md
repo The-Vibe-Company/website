@@ -15,7 +15,7 @@ coverAlt: "The Vibe Company mascot watches a scale weighing an AI gear against a
 ogImage: /images/resources/roi-ia/cover-mascotte.webp
 ---
 
-AI ROI, the return on investment of an AI project, is calculated like any other investment: measured gains, minus the full cost, divided by the full cost. If your company is launching or running an AI project, the calculation needs a baseline, recorded before launch. That baseline is almost always missing. Only 8% of organizations in KPMG's survey can show established ROI on AI. This guide gives five metrics to track every week, a calculation template to fill in and a stop, continue or scale rule to write before launch.
+AI ROI, the return on investment of an AI project, is calculated like any other investment: measured gains, minus the full cost, divided by the full cost. If your company is launching or running an AI project, the calculation needs a baseline, recorded before launch. That baseline is almost always missing. Only 8% of organizations in KPMG's survey can show established ROI on AI. This guide gives five metrics, when to read each one, a stop, continue or scale rule to write before launch, and a template with a worked example.
 
 :::summary{title="In short"}
 Track five metrics, defined before launch and recorded every week.
@@ -195,7 +195,7 @@ Five: time per case, usage rate, correction rate, full cost per case and busines
 
 ### Measuring AI ROI: how long does it take?
 
-A few weeks for the baseline, then stable weeks after the run-in period. When to read each metric is in the section "Early signal or result: when do you read each metric?".
+Usage rate and correction rate can be read in the first weeks; time per case, full cost and business outcome only after the run-in period.
 
 ### Why do so few companies report measurable AI ROI?
 

@@ -15,7 +15,7 @@ coverAlt: "La mascotte The Vibe Company observe une balance où un engrenage d'I
 ogImage: /images/resources/roi-ia/cover-mascotte.webp
 ---
 
-Le ROI IA, le retour sur investissement d'un projet d'intelligence artificielle, se calcule comme celui de n'importe quel investissement : les gains mesurés, moins le coût complet, divisés par le coût complet. Pour une entreprise qui lance ou pilote un projet IA, ce calcul demande une ligne de base, relevée avant le lancement. Elle manque presque toujours. Selon KPMG, 8 % des entreprises seulement peuvent montrer un ROI mesurable sur leur IA. Ce guide donne cinq indicateurs à suivre chaque semaine, un gabarit de calcul à remplir et une règle d'arrêt, de poursuite ou d'élargissement à écrire avant le lancement.
+Le ROI IA, le retour sur investissement d'un projet d'intelligence artificielle, se calcule comme celui de n'importe quel investissement : les gains mesurés, moins le coût complet, divisés par le coût complet. Pour une entreprise qui lance ou pilote un projet IA, ce calcul demande une ligne de base, relevée avant le lancement. Elle manque presque toujours. Selon KPMG, 8 % des entreprises seulement peuvent montrer un ROI mesurable sur leur IA. Ce guide donne cinq indicateurs, le moment où lire chacun, une règle d'arrêt, de poursuite ou d'élargissement à écrire avant le lancement, et un gabarit avec un exemple chiffré.
 
 :::summary{title="En bref"}
 Suivez cinq indicateurs, définis avant de lancer et relevés chaque semaine.
@@ -195,7 +195,7 @@ Cinq : le temps par cas, le taux d'usage, le taux de correction, le coût comple
 
 ### Combien de temps faut-il pour mesurer le ROI de l'IA ?
 
-Quelques semaines pour la ligne de base, puis des semaines stables après le rodage. Le calendrier de lecture de chaque indicateur est dans la section « Signal précoce ou résultat : quand lire chaque indicateur ? ».
+Le taux d'usage et le taux de correction se lisent dès les premières semaines ; le temps par cas, le coût complet et l'effet métier seulement après la période de rodage.
 
 ### Pourquoi si peu d'entreprises affichent un ROI mesurable ?
 
