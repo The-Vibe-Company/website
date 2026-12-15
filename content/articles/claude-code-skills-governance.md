@@ -27,7 +27,7 @@ Because a skill changes the work of everyone who uses it, and not always for the
 
 My take, in my own words: some skills have a huge impact on the process, and not necessarily a positive one. Scale makes it worse. Create a skill, ship it to 200 people, roll it out, and you get a mess.
 
-The first shape hangs on a single line of text. Claude picks a skill from its description. Write that description too broadly and the skill shows up in tasks that are none of its business. The whole team inherits it.
+The first shape hangs on a single line of text. Claude picks a skill from its description, its [trigger surface](/en/resources/skills/improve-agent-skills). Write that description too broadly and the skill shows up in tasks that are none of its business. The whole team inherits it.
 
 Next comes the gut-feel update. Someone tweaks a skill, likes the result and pushes it to everyone. No measurement. A tweaked version is not automatically better, so [measure it against the old one](/en/resources/articles/claude-code-skills-ship-on-gut-feel).
 

@@ -15,7 +15,7 @@ coverAlt: "The Vibe Company mascot compares two skill versions on a test bench b
 ogImage: /images/resources/vos-skills-ia-en-prod-au-doigt-mouille/cover-mascotte.webp
 ---
 
-When you edit a Claude Code skill, you assume the new version beats the old one, because you just improved it. So you push it to the whole team and wait to see whether anyone complains.
+When you [edit a Claude Code skill](/en/resources/skills/improve-agent-skills), you assume the new version beats the old one, because you just improved it. So you push it to the whole team and wait to see whether anyone complains.
 
 French has an expression for this: *au doigt mouillé*, a wet finger held up to the wind. It slipped out of me in early November, in a meeting at a mid-sized software vendor I work with, about updates to an internal tool. Here it is in English, like my other quotes below: "It's more of a wet finger in the wind. You figure it will improve things, and afterwards it's the human feedback that validates."
 
