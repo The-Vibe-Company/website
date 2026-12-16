@@ -1,11 +1,13 @@
 ---
-title: "AI automation for companies: which processes to automate first"
+title: "Which processes to automate first with AI: a scoring grid"
 seoTitle: "Which processes to automate first with AI: a scoring grid"
+seoDescription: "Which processes to automate first with AI: a 5-criteria grid scored 0 to 2 (8/10 or more), who builds it (no-code, agency, in-house) and the LocService case."
 slug: ai-automation-which-processes-first
 translationKey: ai-process-automation
 language: en
 summary: "Which processes to automate first with AI: a 5-criteria grid scored out of 10, who can build it (no-code, agency, in-house) and the LocService case."
 publishedAt: 2026-10-19
+dateModified: 2026-12-16
 complexity: intermediate
 topics: AI Adoption, AI Operations
 coverImage: /images/resources/automatisation-ia-entreprise/cover-mascotte.webp
@@ -13,13 +15,15 @@ coverAlt: "The mascot picks the first process to automate on a large board, insi
 ogImage: /images/resources/automatisation-ia-entreprise/cover-mascotte.webp
 ---
 
-## The short answer
+## Which processes should you automate first with AI?
 
-Start with a single process: high volume, accessible data, mistakes you can catch, and someone who already reviews the work. Customer support, document classification and compliance checks often come out on top.
+Start with a single process: high volume, accessible data, mistakes you can catch, and someone who already reviews the work. Our grid scores each candidate from 0 to 2 on five criteria: aim for 8 or more out of 10. Customer support, document classification and compliance checks often come out on top.
 
 To set it up, the business team can handle it with a no-code tool as long as the flow stays simple. [An AI agency makes sense](/en/resources/articles/ai-native-agency) when the AI has to be wired into your APIs and databases, taken to production, and measured before and after.
 
 For an agent that needs to hold up in daily operations, see [AI agents in production](/en/ai-agents-in-production).
+
+*Updated on 16 December 2026: title, direct answer up front and a grid summary.*
 
 ## Why the first choice matters
 
@@ -43,7 +47,7 @@ Our rule: use the simplest level that solves the problem. If rules are enough, y
 
 A lot of failed projects start backwards: someone wants "an agent", then looks for a place to put it.
 
-## The grid for picking your first process
+## Which grid helps you pick the first process?
 
 For a first project, you want a process that ticks as many boxes as possible. Score each candidate from 0 to 2 on these five criteria.
 
@@ -119,7 +123,7 @@ If you don't measure the starting point, you can't prove the gain. And without a
 
 That last one matters more and more. In the same McKinsey survey, about one respondent in five says AI operating costs, including tokens, have constrained their use. If a case costs more in review time than it saves, you've just moved the work somewhere else.
 
-## How we approach it at The Vibe Company
+## Our approach at The Vibe Company
 
 [The Vibe Company](https://www.thevibecompany.co/en) is an AI agency founded in Paris in 2024 by Stan Girard and Antoine Dewez (ex-Theodo, ex-Stockly), backed by Y Combinator (W24), with $1.7M raised. We've shipped dozens of projects, from LocService's support assistant to the products we delivered for [Monka](https://www.thevibecompany.co/en/case-studies/monka) in a health-data environment.
 

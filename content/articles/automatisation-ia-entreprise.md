@@ -1,11 +1,13 @@
 ---
-title: "Automatisation IA en entreprise : quels processus automatiser en premier"
+title: "Automatisation IA : quels processus automatiser en premier"
 seoTitle: "Automatisation IA : quels processus automatiser en premier"
+seoDescription: "Automatisation IA : une grille de 5 critères notés de 0 à 2 pour choisir le premier processus (8 sur 10 ou plus), qui s'en charge et le cas LocService."
 slug: automatisation-ia-entreprise
 translationKey: ai-process-automation
 language: fr
 summary: "Quels processus automatiser en premier avec l'IA : une grille de 5 critères notée sur 10, qui s'en charge (no-code, agence, interne) et le cas LocService."
 publishedAt: 2026-10-19
+dateModified: 2026-12-16
 complexity: intermediate
 topics: AI Adoption, AI Operations
 coverImage: /images/resources/automatisation-ia-entreprise/cover-mascotte.webp
@@ -13,13 +15,15 @@ coverAlt: "La mascotte choisit sur un grand tableau le premier processus à auto
 ogImage: /images/resources/automatisation-ia-entreprise/cover-mascotte.webp
 ---
 
-## La réponse courte
+## Quels processus automatiser en premier avec l'IA ?
 
-Commencez par un seul processus : beaucoup de volume, des données accessibles, une erreur qu'on peut rattraper et quelqu'un qui relit déjà le travail. Le support client, le classement de documents et le contrôle de conformité arrivent souvent en tête.
+Commencez par un seul processus : beaucoup de volume, des données accessibles, une erreur qu'on peut rattraper et quelqu'un qui relit déjà le travail. Notre grille note chaque candidat de 0 à 2 sur cinq critères : visez 8 sur 10 ou plus. Le support client, le classement de documents et le contrôle de conformité arrivent souvent en tête.
 
 Pour le mettre en place, l'équipe métier peut s'en charger avec un outil no-code tant que le flux reste simple. Une agence IA se justifie quand il faut brancher l'IA sur vos API et vos bases, l'amener en production et mesurer le gain avant / après.
 
 Pour un agent qui doit tenir en run, voir [Agents IA en production](/fr/agents-ia-production).
+
+*Mis à jour le 16 décembre 2026 : titre, réponse directe en tête et grille résumée.*
 
 ## Pourquoi le premier choix compte
 
@@ -43,7 +47,7 @@ La règle qu'on applique : prendre le niveau le plus simple qui règle le probl�
 
 Beaucoup de projets ratés partent à l'envers : on veut « un agent », puis on cherche où le mettre.
 
-## La grille pour choisir le premier processus
+## Quelle grille pour choisir le premier processus ?
 
 Pour le premier projet, on cherche un processus qui coche le plus de cases possible. Notez chaque candidat de 0 à 2 sur ces cinq critères.
 
@@ -119,7 +123,7 @@ Si vous ne mesurez pas l'état de départ, vous ne pourrez pas prouver le gain. 
 
 Le dernier point compte de plus en plus. Dans la même enquête McKinsey, environ un répondant sur cinq dit que les coûts de fonctionnement de l'IA, tokens compris, ont limité son usage. Si un cas coûte plus cher en relecture qu'il ne fait gagner, on a juste déplacé le travail.
 
-## Comment on s'y prend chez The Vibe Company
+## Notre méthode chez The Vibe Company
 
 [The Vibe Company](https://www.thevibecompany.co/fr) est une agence IA [fondée à Paris en 2024](/fr/a-propos) par Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly), passée par Y Combinator (W24), avec 1,7 M$ levés. On a mené des dizaines de projets, de l'assistant support de LocService aux produits livrés pour [Monka](https://www.thevibecompany.co/fr/case-studies/monka) dans un environnement de [données de santé](/fr/resources/articles/ia-donnees-de-sante-hds).
 
