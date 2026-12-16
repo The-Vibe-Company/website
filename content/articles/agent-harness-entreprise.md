@@ -82,6 +82,8 @@ Dès qu'un agent exécute du code, lit des pages web ou manipule des fichiers, p
 - système de fichiers restreint au dépôt ou au dossier de travail ;
 - navigateur et dépendances à jour dans l'image du sandbox.
 
+Chez The Vibe Company, chaque tâche de code tourne dans sa propre machine, lancée avec [Armada](/fr/portfolio/armada).
+
 On a détaillé les attaques qui visent les agents eux-mêmes (secrets volés, dépendances piégées) dans [Black October](/fr/resources/articles/black-october-securite-agents-ia).
 
 ### 4. Contexte et mémoire : charger moins, mieux

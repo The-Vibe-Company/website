@@ -49,7 +49,7 @@ Captain reprend ce principe dans son mode `plan`. Il tranche les décisions avec
 
 ### 3. Lancer une sandbox équipée par ticket
 
-« Armada permet d'avoir des sandbox. Dans les sandbox, tu peux connecter des MCP, ajouter des variables d'environnement, pré-installer des CLI. » Le code d'[Armada est public sur GitHub](https://github.com/The-Vibe-Company/armada), sous licence MIT.
+« Armada permet d'avoir des sandbox. Dans les sandbox, tu peux connecter des MCP, ajouter des variables d'environnement, pré-installer des CLI. » La [fiche Armada](/fr/portfolio/armada) présente l'outil. Son code est [public sur GitHub](https://github.com/The-Vibe-Company/armada), sous licence MIT.
 
 La préparation passe par un snapshot. Selon le README, sa construction clone les repos et exécute un script `--setup` optionnel. Les commandes `--init`, elles, tournent à chaque lancement, après le pull. Un agent part ensuite avec `armada new <snapshot> --provider boat|modal --agent claude|codex`, et `--connections` branche les MCP. Les variables et les secrets se gèrent dans le dashboard ou par l'API du coffre.
 

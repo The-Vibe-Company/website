@@ -51,7 +51,7 @@ GPTBot collecte du contenu pour l'entraînement des modèles de fondation. OpenA
 
 ChatGPT-User suit une autre logique. Il visite une page quand un utilisateur, ou une Action, le déclenche. OpenAI l'écrit en toutes lettres. « ChatGPT-User is not used for crawling the web in an automatic fashion. Because these actions are initiated by a user, robots.txt rules may not apply. ChatGPT-User is not used to determine whether content may appear in Search. » Une ligne ChatGPT-User dans robots.txt ne rend donc aucun site visible dans ChatGPT Search.
 
-**À la place.** Autorisez OAI-SearchBot dans robots.txt, puis vérifiez que votre CDN ou votre WAF laisse passer les IP de [searchbot.json](https://openai.com/searchbot.json). Réglez GPTBot à part, selon votre choix sur l'entraînement. Surveillez ensuite vos logs. Des bots IA absents des logs signalent un problème d'infrastructure.
+**À la place.** Autorisez OAI-SearchBot dans robots.txt, puis vérifiez que votre CDN ou votre WAF laisse passer les IP de [searchbot.json](https://openai.com/searchbot.json). Réglez GPTBot à part, selon votre choix sur l'entraînement. Surveillez ensuite vos logs. Des bots IA absents des logs signalent un problème d'infrastructure. Notre [test agent-ready gratuit](/fr/tools/agent-ready) vérifie votre robots.txt, votre sitemap et votre llms.txt en moins de 30 secondes.
 
 ## Bing Webmaster Tools ne figure pas dans les critères d'éligibilité d'OpenAI
 
