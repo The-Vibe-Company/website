@@ -43,12 +43,12 @@ export function SkillAIInstaller({ context }: SkillAIInstallerProps) {
             <BrandSquare />
             {t('recommended')}
           </p>
-          <h3
+          <h2
             id="ai-installer-heading"
             className="m-0 mt-2 text-[26px] font-bold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
             {t('installWithAi')}
-          </h3>
+          </h2>
           <p className="m-0 mt-3 max-w-xl text-[15px] leading-[1.6] text-muted-foreground">
             {t('installWithAiDescription')}
           </p>
