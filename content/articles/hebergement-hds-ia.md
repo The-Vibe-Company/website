@@ -1,11 +1,13 @@
 ---
-title: "Hébergement HDS et IA : ce qu'il faut pour traiter des données de santé"
-seoTitle: "Hébergement HDS et IA : choisir et configurer"
+title: "Hébergement IA en santé : où faire tourner le modèle en HDS"
+seoTitle: "Hébergement IA en santé : où faire tourner le modèle en HDS"
 slug: hebergement-hds-ia
 translationKey: hds-hosting-ai
 language: fr
-summary: "Hébergement HDS pour l'IA : activités à couvrir, souveraineté 2024, flux modèle/logs/index, pièges cloud et checklist de sélection."
+summary: "Hébergement HDS pour l'IA : trois façons de faire tourner le modèle sur des données de santé, quoi lire sur le certificat, où vont logs et index, et une checklist fournisseur."
+seoDescription: "Hébergement HDS et IA : trois façons de faire tourner un modèle sur des données de santé, quoi lire sur le certificat, logs et index, checklist fournisseur."
 publishedAt: 2026-11-03
+dateModified: 2026-12-03
 complexity: intermediate
 topics: AI Agents, Health Data, Security
 coverImage: /images/resources/hebergement-hds-ia/cover-mascotte.webp
@@ -13,21 +15,35 @@ coverAlt: "La mascotte branche un câble turquoise d'une sphère IA vers une bai
 ogImage: /images/resources/hebergement-hds-ia/cover-mascotte.webp
 ---
 
-**La réponse courte.** Pour traiter des données de santé avec de l'IA en France, il vous faut un **hébergement HDS** adapté à votre workload. Un badge « HDS » sur une page marketing ne suffit pas. En pratique : lire le certificat (activités 1 à 6 + version du référentiel), vérifier la souveraineté du référentiel 2024 (stockage dans l'EEE, transparence des accès hors EEE), cartographier chaque flux IA (app, modèle, logs, index, sauvegardes, staging), et signer un contrat qui couvre ce que vous confiez vraiment. Sans ça, même un excellent modèle ne partira pas en production.
+**La réponse courte.** Un modèle d'IA qui traite des données de santé tourne dans le périmètre de votre **hébergement HDS** : auto-hébergé, ou fourni comme un service inscrit au certificat. Sinon, pseudonymisez avant d'appeler une API externe. N'envoyez pas de données de santé en clair à une API publique. Le certificat doit couvrir les services utilisés, logs et index compris.
+
+*Mis à jour le 3 décembre 2026 : section « où faire tourner le modèle » ajoutée.*
 
 Ce guide traite d'achat et d'architecture : **quel hébergement HDS choisir, et comment le configurer pour faire tourner de l'IA**. Pour le cadre juridique du projet (qui doit être certifié, RGPD, CNIL), voir notre article [IA et données de santé : ce que l'HDS impose](/fr/resources/articles/ia-donnees-de-sante-hds). Ici, on reste côté infra.
 
 > Ce texte n'est pas un avis juridique. Pour votre cas, voyez votre DPO ou un juriste spécialisé.
 
-## HDS, rappel utile avant de comparer les devis
+## Où faire tourner le modèle quand il traite des données de santé ?
 
-La certification [HDS](https://esante.gouv.fr/produits-services/hds) (hébergeur de données de santé) atteste qu'un hébergeur applique un niveau de sécurité adapté aux données de santé à caractère personnel. Elle est délivrée par un organisme certificateur accrédité, sur un référentiel publié par l'Agence du Numérique en Santé.
+Dans le périmètre HDS, ou derrière une pseudonymisation faite avant l'appel. Trois montages existent. Chacun déplace ce que vous devez vérifier.
 
-L'obligation vient de l'[article L.1111-8 du code de la santé publique](https://gnius.esante.gouv.fr/fr/reglementation/fiches-reglementation/hebergement-des-donnees-de-sante-hds) : héberger pour le compte d'un tiers (ou du patient) des données de santé recueillies lors d'activités de prévention, diagnostic, soins ou suivi médico-social impose un hébergeur certifié. Le [guide HAS-CNIL](https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf) (mars 2026) le rappelle aussi pour les systèmes d'IA en contexte de soins : hébergement chez un tiers = HDS + contrat conforme.
+| Option | Où passent prompts et réponses | Ce qu'il faut vérifier | Quand la choisir | Limite |
+|---|---|---|---|---|
+| Modèle open source auto-hébergé dans le périmètre HDS (GPU chez l'hébergeur certifié, ou environnement HDS déjà en place chez le client) | Ils restent dans le périmètre HDS. | Le GPU et les services autour (Kubernetes, object storage, registry) sont-ils tous dans le périmètre certifié ? Qui administre le modèle (activité 5) ? | Le prompt ou le contexte contient des données de santé en clair, et vous voulez garder la main sur le modèle. | Si vous (ou votre prestataire) administrez le modèle, un cloud certifié sur 1 à 4 ne couvre pas l'activité 5. |
+| Modèle fourni comme service par l'hébergeur (endpoint privé) | Chez l'hébergeur, sans que les prompts sortent. | Ce service précis figure-t-il dans le périmètre du certificat (activités et version), ou seulement une partie du catalogue ? | Le prompt ou le contexte contient des données de santé en clair, et vous préférez ne pas exploiter le modèle vous-même. | L'option tient seulement si ce service est au certificat. Le mot « HDS » sur la home page ne le dit pas. |
+| Pseudonymisation avant l'appel d'une API externe | Le prompt pseudonymisé sort. Les données de santé en clair ne sortent pas. | La table de correspondance reste dans le périmètre HDS. Le DPO valide la pseudonymisation. | Le modèle retenu passe par une API externe, un LLM américain par exemple. | Avec une donnée de santé laissée en clair dans le prompt, vous sortez en général du cadre. |
+
+Les logs, les traces et l'index vectoriel suivent la même règle que les prompts : même périmètre, ou pseudonymisation avant d'en sortir. Le tableau des flux, plus bas, les reprend un par un. Une « région Europe » règle la localisation. Les activités certifiées et le contrat restent à vérifier.
+
+## Que garantit la certification HDS, et que ne garantit-elle pas ?
+
+La certification [HDS](https://esante.gouv.fr/produits-services/hds) (hébergeur de données de santé) atteste qu'un hébergeur applique un niveau de sécurité adapté aux données de santé à caractère personnel, selon un référentiel publié par l'Agence du Numérique en Santé (ANS). Elle couvre les activités listées sur le certificat, pour les services inclus dans le périmètre ; ce que vous faites tourner à côté n'y entre pas. L'obligation vient de l'[article L.1111-8 du code de la santé publique](https://gnius.esante.gouv.fr/fr/reglementation/fiches-reglementation/hebergement-des-donnees-de-sante-hds), et le [guide HAS-CNIL](https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf) (mars 2026) la rappelle pour les systèmes d'IA en contexte de soins : hébergement chez un tiers = HDS + contrat conforme. Le détail juridique est dans notre article sur le cadre légal, à commencer par [qui doit être certifié et pourquoi](/fr/resources/articles/ia-donnees-de-sante-hds).
 
 The Vibe Company n'est pas un hébergeur HDS. Sur les projets santé, on développe en général dans l'environnement HDS déjà en place chez le client, comme pour [Monka](/fr/case-studies/monka). Détail de l'offre : [IA santé et HDS](/fr/ia-sante-hds).
 
-## Lire le certificat : les 6 activités, pas le slogan
+## Quelles activités du certificat couvrent un projet IA ?
+
+Celles qui correspondent à ce que vous confiez vraiment, administration (activité 5) et sauvegarde externalisée (activité 6) comprises. Le certificat se lit activité par activité.
 
 Le référentiel découpe l'hébergement en **six activités** (article R.1111-9 du code de la santé publique, reprises dans le [référentiel HDS v2](https://esante.gouv.fr/sites/default/files/media_entity/documents/referentiel_certification_hds---fr--v2.pdf)) :
 
@@ -46,7 +62,9 @@ Les activités ne s'empilent pas comme des « niveaux ». Chaque hébergeur choi
 - Si les sauvegardes partent chez un tiers distinct, regardez l'activité 6 de ce tiers.
 - Le mot « HDS » sur la home page ne dit pas quelles activités sont dans le certificat, ni sur quelle version.
 
-## Souveraineté : ce que le référentiel 2024 impose vraiment
+## Que change le référentiel HDS 2024 pour l'hébergement d'une IA ?
+
+Il ajoute quatre exigences de souveraineté, dont le stockage des données de santé dans l'EEE et une cartographie publique des transferts hors EEE. Côté achat, exigez la v2.
 
 La version révisée du référentiel a été publiée au Journal officiel le 16 mai 2024 ([communiqué ANS](https://esante.gouv.fr/espace-presse/publication-au-journal-officiel-du-referentiel-de-certification-hds-souverainete-des-donnees-et-ameliorations-du-referentiel)) :
 
@@ -56,11 +74,11 @@ La version révisée du référentiel a été publiée au Journal officiel le 16
 
 L'ANS le dit clairement : la localisation dans l'EEE renforce la protection, **sans garantir l'immunité extraterritoriale**. Le référentiel HDS n'est pas aligné, à date, sur les exigences d'immunité du SecNumCloud sur ce point (réévaluation au plus tard en 2027).
 
-En novembre 2026, un certificat encore affiché en v1.1 ne doit plus vous suffire. Demandez le certificat à jour, les activités, la version, et la cartographie des transferts.
+L'échéance de transition du 16 mai 2026 est passée : un certificat encore affiché en v1.1 ne vous suffit plus. Demandez le certificat à jour, les activités, la version, et la cartographie des transferts.
 
-## Cartographier la stack IA avant de signer
+## Quels flux IA cartographier avant de signer ?
 
-Une app classique a déjà ses flux, et une stack IA en ajoute. Avant de demander un devis, dessinez :
+Tous ceux où une donnée de santé peut passer : application, appel au modèle, logs et traces, embeddings et index, sauvegardes, staging. Une app classique a déjà ses flux, et une stack IA en ajoute. Avant de demander un devis, dessinez :
 
 | Composant | Question HDS |
 |---|---|
@@ -73,7 +91,9 @@ Une app classique a déjà ses flux, et une stack IA en ajoute. Avant de demande
 
 Si un seul de ces chemins sort du cadre, le certificat de la baie de prod ne suffit pas.
 
-## Les pièges cloud qu'on voit souvent
+## Quels pièges cloud bloquent les projets IA en santé ?
+
+Ceux qu'on voit souvent tiennent en sept cas. Ce sont eux qui bloquent les projets, plus souvent que le choix du modèle.
 
 1. **« On a une région Europe » ≠ certificat HDS sur vos services.** La région compte pour la localisation. Elle ne remplace pas les activités certifiées ni le contrat.
 2. **API LLM publique avec dossier patient en clair.** Même si la base est HDS, l'appel sort. Il faut un modèle dans le périmètre, une pseudonymisation avant l'appel, ou pas d'appel externe.
@@ -83,15 +103,15 @@ Si un seul de ces chemins sort du cadre, le certificat de la baie de prod ne suf
 6. **Environnements de test** remplis avec un extrait de prod « pour aller plus vite ».
 7. **Sous-traitants en chaîne** (infogéreur, éditeur de plateforme ML, support offshore) non listés dans le contrat et la cartographie des transferts.
 
-Ce sont eux qui bloquent les projets, plus souvent que le choix du modèle.
-
 ## Comment on a configuré ça avec Monka
 
 Chez [Monka](/fr/case-studies/monka), l'environnement HDS était déjà en place. En deux mois, on a mis en production l'app des aidants (bilan de 165 questions qui devient un plan d'action), Lifeline pour les infirmières de coordination, et le moteur clinique versionné. Depuis, le rythme est d'environ une version tous les deux jours ; 90 versions de l'app en six mois, 12 versions du référentiel clinique.
 
 Ce qui compte côté architecture : on n'a pas « ajouté HDS après la démo ». On a construit dans le cadre d'hébergement déjà choisi, avec des données de santé chiffrées et un passage en prod calé sur ce socle. C'est le même ordre qu'on recommande dans [Du POC à la production](/fr/resources/articles/poc-agent-ia-production) : le périmètre d'hébergement avant le polish du prompt.
 
-## Checklist de sélection (à envoyer au fournisseur)
+## Quelles questions poser à un hébergeur HDS ?
+
+Dix questions, à envoyer telles quelles au fournisseur. Elles portent sur le certificat, la localisation, l'administration, les services couverts et ce que deviennent les logs, le modèle et l'export.
 
 1. Quel est le numéro / l'URL de vérification du certificat auprès de l'organisme certificateur ?
 2. Quelles **activités** (1 à 6) sont couvertes, et sur quelle **version** du référentiel (v2.0) ?
@@ -121,6 +141,12 @@ Dès que des données de santé à caractère personnel sont hébergées chez un
 
 **Un cloud « certifié HDS » couvre-t-il automatiquement mon agent IA ?**  
 Non. Il couvre les activités listées sur son certificat, pour les services inclus dans le périmètre. L'agent, ses outils, ses logs et ses appels modèle restent à cartographier.
+
+**Où héberger un modèle d'IA open source avec des données de santé ?**  
+Dans le périmètre HDS. Soit sur des GPU chez un hébergeur certifié dont le certificat couvre ce service, soit dans l'environnement déjà certifié du client. Les logs de prompts et l'index vectoriel restent dans le même périmètre que le modèle.
+
+**Une région cloud en Europe suffit-elle pour un modèle d'IA en santé ?**  
+Non. La localisation dans l'EEE est une des exigences du référentiel 2024. Il reste à vérifier les activités inscrites au certificat, les services qu'il couvre et le contrat.
 
 **Que change le référentiel 2024 pour mon appel d'offres ?**  
 Exigez la v2, le stockage dans l'EEE, la transparence des accès hors EEE et la cartographie publique des transferts. Un devis sans ces pièces est incomplet.

@@ -1,13 +1,13 @@
 ---
-title: "Agent IA service client : des brouillons que l'équipe envoie"
-seoTitle: "Agent IA service client : des brouillons que l'équipe envoie"
+title: "Agent IA service client : automatiser sans perdre la main"
+seoTitle: "Agent IA service client : automatiser sans perdre la main"
 slug: agent-ia-support-client
 translationKey: ai-customer-support-agent
 language: fr
-summary: "Automatiser le support client avec l'IA sans perdre la qualité : cas LocService (87 % des tickets), Klarna et Air Canada."
-seoDescription: "Un agent IA service client peut répondre seul ou préparer des brouillons relus par l'équipe. Chez LocService, ils sont utilisés sur 87 % des tickets."
+summary: "Ce qu'un agent IA fait au service client, et pourquoi automatiser d'abord avec des brouillons relus : cas LocService (87 % des tickets), Klarna et Air Canada."
+seoDescription: "Agent IA service client : pour automatiser sans dégrader les réponses, commencez par des brouillons relus. Chez LocService, ils servent sur 87 % des tickets."
 publishedAt: 2026-10-15
-dateModified: 2026-11-27
+dateModified: 2026-12-14
 complexity: intermediate
 topics: AI Agents, AI Adoption, AI Operations
 author: stan-girard
@@ -23,6 +23,8 @@ Le service client est souvent le premier endroit où une entreprise veut mettre 
 C'est aussi l'endroit où une erreur de l'IA se voit tout de suite. Elle part chez un client, avec votre nom dessus.
 
 Chez [The Vibe Company](https://www.thevibecompany.co/fr), [agence IA native](/fr/resources/articles/agence-ia-native) fondée à Paris en 2024 et passée par Y Combinator (W24), on a construit pour [LocService](https://www.thevibecompany.co/fr/case-studies/locservice) un assistant qui rédige les réponses du support. L'équipe utilise ses brouillons sur 87 % des tickets. Il n'a jamais envoyé une réponse seul. La suite s'appuie sur ce projet et sur les chiffres publics pour dire quels tickets confier à un agent, et dans quel ordre.
+
+*Mis à jour le 14 décembre 2026.*
 
 ## Agent IA service client : qui envoie la réponse, l'IA ou une personne ?
 
@@ -45,6 +47,20 @@ Les deux ne s'excluent pas, mais l'ordre compte. Commencer par des brouillons va
 Le mode brouillon a un autre effet, utile si un essai vous inquiète. Vos clients ne le voient jamais. Un brouillon que personne n'envoie reste invisible hors de votre équipe. Vous pouvez donc faire tourner l'agent sur vos vrais tickets aussi longtemps qu'il le faut, et ses mauvais jours restent en interne. On peut ainsi [mettre un agent IA en production](/fr/agents-ia-production) avant de lui confier le moindre envoi.
 
 Hors du service client, la frontière se trace autrement : voir [la différence entre chatbot et agent IA](/fr/resources/articles/chatbot-vs-agent-ia).
+
+## Que peut faire un agent IA au service client ?
+
+À lire les éditeurs en tête de Google, dont Salesforce, HubSpot et Zendesk, un agent IA au service client répond à toute heure et sur plusieurs canaux. Il agit aussi dans les outils, transfère une demande à un conseiller et analyse les conversations. On reprend ici leurs arguments, sans les avoir mesurés.
+
+| Tâche | Agent autonome | Brouillon relu |
+| --- | --- | --- |
+| Répondre 24 h/24 | l'IA envoie à toute heure | l'envoi attend un conseiller |
+| Couvrir les canaux (chat web, SMS, e-mail, WhatsApp) | l'IA répond sur chaque canal | l'IA rédige, un conseiller envoie |
+| Agir dans les outils, jusqu'à clôturer le ticket | l'IA effectue l'action | la décision reste au conseiller |
+| Transférer la demande à un conseiller | l'IA passe la main | un conseiller lit déjà chaque réponse |
+| Repérer les tendances dans les conversations | rien ne part chez le client | rien non plus |
+
+Sauf pour l'analyse, la tâche est identique d'une colonne à l'autre. La différence tient à qui appuie sur « envoyer ».
 
 ## Quels tickets confier à un agent IA ?
 
@@ -78,7 +94,7 @@ Parce que l'assistant part du vrai dossier du client et de règles qui reconnais
 
 LocService est une plateforme de location immobilière entre particuliers. Son support reçoit plusieurs centaines de tickets par jour.
 
-On a construit un assistant qui lit tous leurs anciens tickets et leur documentation interne, puis rédige la réponse à chaque nouveau ticket. La réponse est adaptée au profil et à l'historique du client. L'équipe garde la décision d'envoyer. Trois choix ont fait la différence.
+On a construit un assistant qui lit tous leurs anciens tickets et leur documentation interne, puis rédige la réponse à chaque nouveau ticket. Cet assistant, c'est l'autodraft de Quivr. La réponse est adaptée au profil et à l'historique du client. L'équipe garde la décision d'envoyer. Trois choix ont fait la différence.
 
 **Le vrai contexte client.** L'assistant est connecté aux API internes de LocService. Il sait de quel client il s'agit et où en est son dossier. Une FAQ seule lui ferait répondre « en général ».
 
@@ -97,6 +113,8 @@ Par vos tickets, avant tout choix d'outil. L'ordre tient en cinq étapes.
 5. **N'élargissez qu'avec des chiffres.** Une catégorie de tickets où presque tous les brouillons partent sans modification peut, peut-être, passer en réponse automatique. Gardez toujours un chemin simple vers un humain, et dites au client quand il parle à une IA.
 
 Notre [checklist du POC à la production](https://www.thevibecompany.co/fr/resources/articles/poc-agent-ia-production) détaille l'étape suivante.
+
+Si le support n'est qu'un chantier parmi d'autres, voyez [quels processus automatiser en premier](/fr/resources/articles/automatisation-ia-entreprise).
 
 ## Faut-il acheter un outil ou faire construire ?
 
@@ -130,9 +148,9 @@ Un agent IA ne remplace pas l'équipe support sur les cas qui dépendent du doss
 
 Oui, un assistant généraliste comme ChatGPT peut aider à rédiger des réponses, à condition qu'une personne relise chacune avant l'envoi. Chez LocService, la justesse des brouillons vient du vrai contexte client, tiré des systèmes internes, et de règles qui reconnaissent le cas avant la rédaction. Quel que soit l'outil, vérifiez qu'il peut voir le dossier du client et suivre vos règles.
 
-### Combien de tickets faut-il pour démarrer ?
+### Quel outil choisir pour un agent IA au service client ?
 
-Il n'y a pas de seuil officiel pour lancer un agent IA au service client. Ce qui compte, c'est d'avoir un historique de tickets et de réponses sur lequel l'IA peut s'appuyer, et une documentation à jour. Chez LocService, l'assistant lit tous les anciens tickets.
+L'outil d'un agent IA au service client se choisit sur vos vrais tickets. Zendesk, Intercom, HubSpot et d'autres en vendent : testez-en un avant de signer. Faire construire a du sens quand la bonne réponse dépend de vos systèmes internes, comme chez LocService. Il n'y a pas de seuil officiel de tickets pour démarrer : il faut un historique de tickets et de réponses, et une documentation à jour. L'assistant de LocService lit tous les anciens tickets.
 
 ### Quels chiffres suivre pour mesurer si ça marche ?
 
@@ -147,3 +165,5 @@ Si l'IA échange directement avec le client, l'article 50 de l'AI Act l'impose d
 Venez avec un export de tickets et vos contraintes. On vous dit ce qui se prête à des brouillons, ce qui peut être automatisé, et ce qui doit rester humain.
 
 [Réservez 30 minutes avec Stan](https://cal.com/stangirard/thevibecompany).
+
+*Sources lues le 14 décembre 2026 ; le chiffre LocService vient de l'étude de cas The Vibe Company.*

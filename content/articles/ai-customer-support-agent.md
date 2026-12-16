@@ -20,7 +20,7 @@ An AI customer service agent can answer your customers by itself, or it can writ
 
 That was a choice. LocService is a peer-to-peer property rental platform that handles several hundred support tickets a day, and on its desk the right answer depends on each customer's file. An AI mistake there shows right away, and it goes out with LocService's name on it.
 
-An AI customer service agent, then, is software that reads an incoming request, pulls the context it needs and writes a reply. What shapes everything else is who presses send. To automate without hurting service, start with drafts a person reviews and count how many your team actually uses. Then hand over the send button one kind of ticket at a time.
+An AI customer service agent, then, is software that reads an incoming request, pulls the context it needs and writes a reply. What shapes everything else is who presses send. [To automate without hurting service](/en/resources/articles/ai-automation-which-processes-first), start with drafts a person reviews and count how many your team actually uses. Then hand over the send button one kind of ticket at a time.
 
 ## An AI customer service agent either sends the reply or hands it to a person
 
@@ -103,7 +103,7 @@ An AI customer service agent can take on simple, closed questions, but replacing
 
 ### Can I use ChatGPT for customer service?
 
-You can use a general-purpose assistant such as ChatGPT to help write customer service replies, as long as a person reads each one before it goes out. At LocService, what made the drafts right was the real customer context pulled from internal systems, plus rules that recognize the case before drafting. Whatever tool you use, check that it can see the customer's file and follow your rules.
+You can use [a general-purpose assistant such as ChatGPT](/en/resources/articles/chatgpt-enterprise-rollout) to help write customer service replies, as long as a person reads each one before it goes out. At LocService, what made the drafts right was the real customer context pulled from internal systems, plus rules that recognize the case before drafting. Whatever tool you use, check that it can see the customer's file and follow your rules.
 
 ### Do I have to tell customers they are talking to an AI?
 
@@ -115,6 +115,6 @@ Yes. In draft mode, an AI support agent writes replies that customers never see 
 
 ## A ticket export is enough to start the conversation
 
-If you would rather not do that first sorting alone, bring a ticket export. The Vibe Company, the Paris agency Stan Girard and Antoine Dewez founded in 2024 after [Quivr](/en/resources/articles/quivr-to-the-vibe-company) went through Y Combinator (W24), built the LocService assistant. [Book 30 minutes with Stan](https://cal.com/stangirard/thevibecompany) to go through which tickets suit drafts, which could be automated, and which should stay with a person.
+If you would rather not do that first sorting alone, bring a ticket export. The Vibe Company, the Paris agency [Stan Girard and Antoine Dewez founded in 2024](/en/about) after [Quivr](/en/resources/articles/quivr-to-the-vibe-company) went through Y Combinator (W24), built the LocService assistant. [Book 30 minutes with Stan](https://cal.com/stangirard/thevibecompany) to go through which tickets suit drafts, which could be automated, and which should stay with a person.
 
 *Sources were read on November 16, 2026, and the LocService figure comes from The Vibe Company's own case study.*

@@ -1,11 +1,13 @@
 ---
-title: "HDS hosting for AI: what you need to process health data"
-seoTitle: "HDS hosting for AI: how to choose and configure"
+title: "HDS health data hosting for AI: where to run the model"
+seoTitle: "HDS health data hosting for AI: where to run the model"
 slug: hds-hosting-for-ai
 translationKey: hds-hosting-ai
 language: en
-summary: "HDS hosting for AI in France: activities to cover, 2024 sovereignty rules, model/logs/index flows, cloud pitfalls and a vendor checklist."
+summary: "HDS hosting for AI in France: three ways to run the model on health data, what to read on the certificate, where logs and indexes live, and a vendor checklist."
+seoDescription: "HDS hosting for AI in France: three ways to run a model on health data, what to check on the certificate, where logs and indexes go, and a vendor checklist."
 publishedAt: 2026-11-03
+dateModified: 2026-12-03
 complexity: intermediate
 topics: AI Agents, Health Data, Security
 coverImage: /images/resources/hebergement-hds-ia/cover-mascotte.webp
@@ -13,21 +15,35 @@ coverAlt: "The mascot plugs a teal cable from an AI orb into a secure server cab
 ogImage: /images/resources/hebergement-hds-ia/cover-mascotte.webp
 ---
 
-**The short answer.** To process health data with AI in France, you need **HDS hosting** that fits your workload. An "HDS" badge on a marketing page isn't enough. In practice: read the certificate (activities 1 to 6 and the référentiel version), check the 2024 sovereignty rules (storage in the EEA, transparency for access from outside the EEA), map every AI flow (app, model, logs, indexes, backups, staging), and sign a contract that covers what you actually outsource. Without that, a great model still won't ship.
+**The short answer.** An AI model that processes health data runs inside your **HDS hosting** perimeter: self-hosted, or as a service listed in the host's certificate scope. Otherwise, pseudonymize before you call an external API. Don't send clear-text health data to a public API. The certificate has to cover the services you use, logs and indexes included.
+
+*Updated 3 December 2026: added a section on where to run the model.*
 
 This guide is about buying and architecture: **how to choose and configure HDS hosting so AI can run**. For the legal frame of the project (who must be certified, GDPR, CNIL), see [AI and health data: what HDS really requires](/en/resources/articles/ai-health-data-hds-france). Here we stay on the infrastructure side.
 
 > This is not legal advice. For your case, talk to your DPO or a specialist lawyer.
 
-## HDS, a short reminder before you compare quotes
+## Where should the model run when it processes health data?
 
-[HDS](https://esante.gouv.fr/produits-services/hds) certification (hébergeur de données de santé) shows that a host applies a security level suited to personal health data. It is issued by an accredited certification body, against a référentiel published by France's Agence du Numérique en Santé.
+Inside the HDS perimeter, or behind pseudonymization done before the call. Three setups work. Each one moves what you have to check.
 
-The duty comes from [article L.1111-8 of the French public health code](https://gnius.esante.gouv.fr/fr/reglementation/fiches-reglementation/hebergement-des-donnees-de-sante-hds): hosting, for a third party (or the patient), health data collected in prevention, diagnosis, care or social/medico-social follow-up requires a certified host. The [HAS-CNIL guide](https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf) (March 2026) repeats it for AI systems in care settings: hosting with a third party means HDS plus a compliant contract.
+| Option | Where prompts and answers go | What to check | When to pick it | Limit |
+|---|---|---|---|---|
+| Open-source model, self-hosted inside the HDS perimeter (GPU at the certified host, or the client's existing HDS environment) | They stay inside the HDS perimeter. | Are the GPU and the services around it (Kubernetes, object storage, registry) all in the certified perimeter? Who administers the model (activity 5)? | The prompt or context holds clear-text health data, and you want to keep control of the model. | If you (or your vendor) administer the model, a cloud certified for 1 to 4 doesn't cover activity 5. |
+| Model provided as a service by the host (private endpoint) | To the host, without prompts being sent out. | Is this exact service in the certificate's scope (activities and version), or is only part of the catalog covered? | The prompt or context holds clear-text health data, and you'd rather not run the model yourself. | It works only if that service is on the certificate. The word "HDS" on a homepage doesn't tell you. |
+| Pseudonymization before calling an external API | The pseudonymized prompt leaves. Clear-text health data doesn't. | The mapping table stays inside the HDS perimeter. The DPO validates the pseudonymization. | The model you chose sits behind an external API, a US LLM for example. | Leave clear-text health data in the prompt and you're usually outside the frame. |
+
+Logs, traces and the vector index follow the same rule as prompts: same perimeter, or pseudonymized before they leave it. The stack map further down takes them one by one. A "Europe region" settles location. The certified activities and the contract are still yours to check.
+
+## What does HDS certification guarantee, and what doesn't it?
+
+[HDS](https://esante.gouv.fr/produits-services/hds) certification (hébergeur de données de santé) shows that a host applies a security level suited to personal health data, against a référentiel published by France's Agence du Numérique en Santé (ANS). It covers the activities on the certificate, for the services in scope; whatever you run beside them is left out. The duty comes from [article L.1111-8 of the French public health code](https://gnius.esante.gouv.fr/fr/reglementation/fiches-reglementation/hebergement-des-donnees-de-sante-hds), and the [HAS-CNIL guide](https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf) (March 2026) repeats it for AI systems in care settings: hosting with a third party means HDS plus a compliant contract. The legal detail lives in our article on the legal frame, starting with [who must be certified and why](/en/resources/articles/ai-health-data-hds-france).
 
 The Vibe Company isn't an HDS host. On health projects, we usually build inside the client's existing HDS environment, as with [Monka](/en/case-studies/monka). Offer page: [Healthcare AI and HDS](/en/healthcare-ai-hds).
 
-## Read the certificate: six activities, not the slogan
+## Which certificate activities cover an AI project?
+
+The ones that match what you actually outsource, administration (activity 5) and outsourced backup (activity 6) included. Read a certificate one activity at a time.
 
 The référentiel splits hosting into **six activities** (article R.1111-9 of the public health code, as set out in the [HDS v2 référentiel](https://esante.gouv.fr/sites/default/files/media_entity/documents/referentiel_certification_hds---en--v2.pdf)):
 
@@ -46,7 +62,9 @@ These aren't stacked "levels". Each host picks the activities it gets certified 
 - If backups go to a separate third party, check that party's activity 6.
 - The word "HDS" on a homepage doesn't tell you which activities are on the certificate, or on which version.
 
-## Sovereignty: what the 2024 référentiel actually requires
+## What changes with the 2024 HDS référentiel when you host AI?
+
+It adds four sovereignty requirements, including storage of health data in the EEA and a public map of transfers outside the EEA. When you buy, require v2.
 
 The revised référentiel was published in the Official Journal on May 16, 2024 ([ANS release](https://esante.gouv.fr/espace-presse/publication-au-journal-officiel-du-referentiel-de-certification-hds-souverainete-des-donnees-et-ameliorations-du-referentiel)):
 
@@ -56,11 +74,11 @@ The revised référentiel was published in the Official Journal on May 16, 2024 
 
 ANS is explicit: EEA location strengthens protection, **without guaranteeing extraterritorial immunity**. HDS is not aligned, for now, with SecNumCloud immunity requirements on that point (to be reassessed by 2027 at the latest).
 
-In November 2026, a certificate still shown as v1.1 shouldn't be good enough. Ask for the up-to-date certificate, activities, version, and the transfer map.
+The May 16, 2026 transition deadline has passed, so a certificate still shown as v1.1 isn't good enough. Ask for the up-to-date certificate, activities, version, and the transfer map.
 
-## Map the AI stack before you sign
+## Which AI data flows should you map before you sign?
 
-A classic app already has data flows, and an AI stack adds more. Before you ask for a quote, draw:
+Every flow health data can travel through: application, model call, logs and traces, embeddings and indexes, backups, staging. A classic app already has data flows, and an AI stack adds more. Before you ask for a quote, draw:
 
 | Component | HDS question |
 |---|---|
@@ -73,7 +91,9 @@ A classic app already has data flows, and an AI stack adds more. Before you ask 
 
 If even one path leaves the frame, the prod rack certificate isn't enough.
 
-## Cloud pitfalls we see often
+## Which cloud pitfalls stall health AI projects?
+
+The ones we see often come down to seven cases. They stall projects more often than the choice of model.
 
 1. **"We have a Europe region" ≠ HDS on your services.** Region matters for location. It doesn't replace certified activities or the contract.
 2. **Public LLM API with a patient file in clear.** Even if the database is HDS, the call leaves. Host the model inside the perimeter, pseudonymize first, or don't call out.
@@ -83,15 +103,15 @@ If even one path leaves the frame, the prod rack certificate isn't enough.
 6. **Test environments** filled with a prod extract "to move faster".
 7. **Subcontractor chains** (ops partner, ML platform vendor, offshore support) missing from the contract and the transfer map.
 
-These stall projects more often than the choice of model.
-
 ## How we configured this with Monka
 
 At [Monka](/en/case-studies/monka), the HDS environment was already in place. In two months we shipped the caregivers' app (a 165-question assessment that becomes an action plan), Lifeline for coordinating nurses, and a versioned clinical engine. Since then the cadence is about one release every two days; 90 app versions in six months, 12 versions of the clinical référentiel.
 
 What matters for architecture: we didn't "add HDS after the demo". We built inside the hosting frame already decided, with encrypted health data and a go-live tied to that foundation. It's the same order we recommend in [From AI agent POC to production](/en/resources/articles/ai-agent-poc-to-production): hosting perimeter before prompt polish.
 
-## Vendor checklist (send this)
+## What should you ask an HDS host?
+
+Ten questions you can send as they are. They cover the certificate, location, administration, the services in scope, and what happens to logs, the model and your exit.
 
 1. What is the certificate number / verification URL at the certification body?
 2. Which **activities** (1 to 6) are covered, and on which **référentiel version** (v2.0)?
@@ -121,6 +141,12 @@ As soon as personal health data is hosted with a third party under L.1111-8, yes
 
 **Does an "HDS-certified" cloud automatically cover my AI agent?**  
 No. It covers the activities on its certificate, for the services in scope. The agent, its tools, its logs and its model calls still need mapping.
+
+**Where can I host an open-source AI model with health data?**  
+Inside the HDS perimeter. Either on GPUs at a certified host whose certificate covers that service, or in the client's own already-certified environment. Prompt logs and the vector index stay in the same perimeter as the model.
+
+**Is a European cloud region enough for a health AI model?**  
+No. EEA location is one requirement of the 2024 référentiel. You still have to check the activities on the certificate, the services it covers and the contract.
 
 **What does the 2024 référentiel change in an RFP?**  
 Require v2, EEA storage, transparency for access outside the EEA, and the public transfer map. A quote without those pieces is incomplete.

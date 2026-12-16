@@ -68,12 +68,12 @@ Pour une agence IA native, produire coûte moins cher. Elle facture ce qui est l
 
 Une agence IA native organise sa production autour d'agents, pas autour d'heures facturées. Le travail suit quatre étapes :
 
-1. **Cadrer avant de coder.** Le besoin est écrit en détail, assez pour qu'un agent puisse avancer sans revenir vers vous à chaque question.
+1. **[Cadrer avant de coder](/fr/resources/articles/claude-code-mode-plan).** Le besoin est écrit en détail, assez pour qu'un agent puisse avancer sans revenir vers vous à chaque question.
 2. **Découper en tickets.** Chaque ticket est une tâche qu'un agent peut livrer seul.
 3. **Orchestrer.** Un [orchestrateur](/fr/resources/articles/orchestrateur-ia-agents) distribue les tickets à des sous-agents qui travaillent en parallèle.
 4. **Relire.** Une personne de l'équipe relit et valide chaque livraison avant qu'elle parte chez le client.
 
-Un exemple chez The Vibe Company : pour Quivr V2, Stan Girard a d'abord répondu à environ 200 questions de cadrage, avec la méthode Grill Me de Matt Pocock. Ces réponses sont devenues des tickets, qu'un orchestrateur confie à des sous-agents. Toutes les 10 PR, un agent juge donne son avis sur la direction prise. Il donne seulement son avis : la décision reste à l'équipe.
+Un exemple chez The Vibe Company : pour [Quivr V2](/fr/portfolio/quivr), Stan Girard a d'abord répondu à environ 200 questions de cadrage, avec la méthode Grill Me de Matt Pocock. Ces réponses sont devenues des tickets, qu'un orchestrateur confie à des sous-agents. Toutes les 10 PR, un agent juge donne son avis sur la direction prise. Il donne seulement son avis : la décision reste à l'équipe.
 
 Ce qui se réutilise d'un projet à l'autre (consignes, skills, tests) fait baisser le coût du suivant. C'est là que se joue la « marge logicielle » dont parle YC.
 

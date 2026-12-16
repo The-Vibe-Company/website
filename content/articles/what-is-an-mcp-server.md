@@ -113,7 +113,7 @@ Further reading: the [guide to AI agents for business](/en/resources/articles/ai
 No. The registry delegates security scanning to package registries and downstream aggregators, and it can only manually remove spam or malicious servers. It is also in preview. It doesn't tell you whether a server requires a token either: test that point yourself before you plug in an agent.
 
 **What is the difference between an LLM and an MCP server?**
-The spec calls the host an "LLM application": it is the AI application, such as Claude or ChatGPT, that uses the model. The MCP server isn't a model. It's the program that exposes tools, resources, and prompts to that host, through a dedicated client. MCP only governs the context exchange and leaves the use of the LLM to the application.
+The spec calls the host an "LLM application": it is the AI application, such as [Claude or ChatGPT](/en/resources/articles/claude-vs-chatgpt-for-business), that uses the model. The MCP server isn't a model. It's the program that exposes tools, resources, and prompts to that host, through a dedicated client. MCP only governs the context exchange and leaves the use of the LLM to the application.
 
 **Must an MCP server require authentication?**
 The spec makes authorization optional. When a server supports it, the server must implement RFC 9728, check that each token is meant for it, and never relay a token to the downstream API. Minimal scopes are a recommendation (SHOULD). For a remote server that touches your data, MCP recommends OAuth: require it in your specifications.

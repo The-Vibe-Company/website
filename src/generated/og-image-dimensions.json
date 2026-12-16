@@ -79,9 +79,17 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/resources/claude-code-installation/cover-mascotte.webp": {
+    "width": 1280,
+    "height": 720
+  },
   "/images/resources/claude-code-mode-plan/cover-mascotte.webp": {
     "width": 1536,
     "height": 1024
+  },
+  "/images/resources/claude-code-plugin/cover-mascotte.webp": {
+    "width": 1280,
+    "height": 720
   },
   "/images/resources/claude-code-prix/cover-mascotte.webp": {
     "width": 1536,
@@ -127,6 +135,10 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/resources/gpt-6-3-astra/cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
   "/images/resources/hebergement-hds-ia/cover-mascotte.webp": {
     "width": 1536,
     "height": 1024
@@ -167,9 +179,17 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/resources/langfuse/cover-mascotte.webp": {
+    "width": 1280,
+    "height": 720
+  },
   "/images/resources/les-skills/cover.png": {
     "width": 1536,
     "height": 1024
+  },
+  "/images/resources/mcp-definition-skills-webmcp/cover-mascotte.webp": {
+    "width": 1280,
+    "height": 720
   },
   "/images/resources/mcp-servers-dont-just-expose-tools-they-encode-how-work-gets-done/cover-mascotte.webp": {
     "width": 1536,
@@ -186,6 +206,10 @@
   "/images/resources/my-personal-os-lives-in-a-folder/cover-mascotte.webp": {
     "width": 1536,
     "height": 1024
+  },
+  "/images/resources/openclaw/cover-mascotte.webp": {
+    "width": 1280,
+    "height": 720
   },
   "/images/resources/orchestrateur-ia-agents/cover-mascotte.webp": {
     "width": 1536,
@@ -242,6 +266,10 @@
   "/images/resources/veille-ia-automatique/cover.png": {
     "width": 1536,
     "height": 1024
+  },
+  "/images/resources/vibe-coding/cover-mascotte.webp": {
+    "width": 1280,
+    "height": 720
   },
   "/images/resources/vos-skills-ia-en-prod-au-doigt-mouille/cover-mascotte.webp": {
     "width": 1536,

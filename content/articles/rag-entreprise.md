@@ -1,11 +1,13 @@
 ---
-title: "RAG en entreprise : connecter l'IA à vos documents"
-seoTitle: "RAG en entreprise : connecter l'IA à vos documents"
+title: "RAG en entreprise : droits d'accès et citation des sources"
+seoTitle: "RAG en entreprise : droits d'accès et citation des sources"
 slug: rag-entreprise
 translationKey: enterprise-rag
 language: fr
-summary: "RAG en entreprise : faire répondre l'IA générative à partir de vos documents, avec les bonnes sources, les bons droits d'accès et le cas LocService."
+summary: "RAG en entreprise : des réponses tirées de vos documents internes, avec le passage cité, les droits d'accès appliqués dès la recherche et le cas LocService."
+seoDescription: "RAG en entreprise : répondre à partir de vos documents internes, avec des sources citées et les droits d'accès de chacun. Tests à prévoir et cas LocService."
 publishedAt: 2026-10-27
+dateModified: 2026-12-04
 complexity: intermediate
 topics: AI Infrastructure, Knowledge Systems, Security
 coverImage: /images/resources/rag-entreprise/cover-mascotte.webp
@@ -13,21 +15,17 @@ coverAlt: "La mascotte, sur une échelle de bibliothèque, tend une fiche surlig
 ogImage: /images/resources/rag-entreprise/cover-mascotte.webp
 ---
 
-Un RAG en entreprise, c'est un assistant d'IA générative qui répond à partir de vos documents plutôt que de sa mémoire. À chaque question, le système va chercher les passages utiles dans vos contrats, procédures, tickets ou wikis. Le modèle les lit et rédige une réponse qui cite ses sources. Le terme vient d'un article de chercheurs de Facebook AI Research publié en 2020, [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). Leur argument tient toujours : la connaissance reste dans un index que vous pouvez lire, corriger et mettre à jour, sans réentraîner le modèle.
+Un RAG en entreprise est un assistant d'IA générative qui répond à partir de vos documents internes : contrats, procédures, tickets, wikis. Chaque réponse doit citer le passage utilisé et son document d'origine, pour qu'on puisse la vérifier. Et la recherche ne doit remonter que ce que la personne qui pose la question a le droit de lire.
 
-Ce guide explique comment ça marche, quand le RAG est la bonne réponse, et où les projets se cassent les dents : surtout sur la qualité de la recherche et sur les droits d'accès.
+Le terme vient d'un article de chercheurs de Facebook AI Research publié en 2020, [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). Le principe et les briques techniques sont dans notre guide [définition et architecture d'un RAG](/fr/resources/articles/rag-definition-architecture).
 
-## Comment marche un RAG, en une minute
+Ici, on reste côté entreprise : les droits d'accès, la citation des sources, le cas LocService et le choix entre outil du marché et sur-mesure.
 
-Il y a deux temps.
+*Mis à jour le 4 décembre 2026.*
 
-**Avant les questions : l'indexation.** On récupère les documents et on les découpe en passages de quelques centaines de mots. Chaque passage devient un vecteur (une représentation numérique de son sens), rangé dans un index.
+## Quand un RAG est-il la bonne réponse ?
 
-**Au moment de la question : la recherche puis la réponse.** La question est transformée de la même façon. Le système retrouve les passages les plus proches, les ajoute à la consigne envoyée au modèle, et le modèle répond en s'appuyant dessus.
-
-Le modèle ne « connaît » donc pas vos documents. Il les lit au moment où on lui pose la question. On peut citer la source exacte, et retirer un document de l'index le jour où il n'est plus valable.
-
-## Quand le RAG est la bonne réponse (et quand il ne l'est pas)
+Un RAG est la bonne réponse quand il faut répondre à partir de milliers de documents qui changent. Pour quelques dizaines de pages stables, un ton à changer ou une action dans un outil, le tableau indique ce qui marche mieux.
 
 | Votre besoin | Le RAG convient ? | Ce qui marche mieux sinon |
 | --- | --- | --- |
@@ -53,7 +51,7 @@ Un passage isolé perd vite son sens. « Le délai est porté à 30 jours » ne 
 
 ### 3. Une recherche hybride
 
-La recherche par vecteurs trouve les passages proches par le sens. Elle rate parfois les correspondances exactes : un numéro de contrat, une référence produit, un code d'erreur. La recherche par mots-clés (BM25, l'algorithme classique des moteurs de recherche) fait l'inverse. Combiner les deux donne de meilleurs résultats que les vecteurs seuls, c'est l'une des conclusions des tests d'Anthropic.
+La recherche par vecteurs trouve les passages proches par le sens. Elle rate parfois les correspondances exactes : un numéro de contrat, une référence produit, un code d'erreur. La recherche par mots-clés (BM25, l'algorithme classique des moteurs de recherche) fait l'inverse. Combiner les deux donne de meilleurs résultats que les vecteurs seuls, c'est l'une des conclusions des tests d'Anthropic. Côté stockage, PostgreSQL avec une extension comme [pgvector](https://github.com/pgvector/pgvector) suffit pour beaucoup de projets.
 
 ### 4. Un reclassement avant la réponse
 
@@ -61,9 +59,25 @@ On récupère large, par exemple 150 passages, puis un modèle de reclassement g
 
 ### 5. Une réponse citée, ou un « je ne sais pas »
 
-Chaque réponse doit renvoyer au passage et au document d'origine, pour que l'utilisateur puisse vérifier en un clic. Et quand la recherche ne trouve rien de solide, l'assistant doit le dire au lieu de compléter avec ce qu'il croit savoir. C'est une consigne à écrire et à tester, elle ne vient pas toute seule.
+Chaque réponse doit renvoyer au passage et au document d'origine, pour que l'utilisateur puisse vérifier en un clic. Quand la recherche ne trouve rien de solide, l'assistant doit le dire. La section suivante reprend, élément par élément, ce que la réponse doit afficher.
 
-## Les droits d'accès : là où les projets RAG fuient
+## Citation des sources : que doit afficher un RAG d'entreprise ?
+
+Un RAG d'entreprise doit afficher, avec chaque réponse, le passage exact qu'il a utilisé et le document d'origine avec son lien. Il affiche aussi la date et la version de ce document, et il dit « je ne sais pas » quand la recherche ne trouve rien de solide.
+
+| Élément affiché | Pourquoi | Ce qu'on vérifie en test |
+| --- | --- | --- |
+| Le passage exact | Un modèle peut mal lire un passage ou combler un vide ; le lecteur voit le texte utilisé | Sur un jeu de vraies questions, le bon passage remonte dans les premiers résultats |
+| Le document d'origine, avec son lien | L'utilisateur vérifie la réponse en un clic | La réponse cite la bonne source : le document de référence de la question |
+| La date et la version du document | Plusieurs versions d'une même procédure peuvent coexister ; le lecteur voit laquelle a servi | L'ingestion a gardé la date et la version, et la resynchronisation suit quand le document change |
+| « Je ne sais pas » quand la recherche ne trouve rien de solide | Sans consigne, l'assistant complète avec ce qu'il croit savoir | Quand la réponse n'est pas dans les documents, l'assistant dit « je ne sais pas » |
+| Seulement des documents que l'utilisateur peut lire | Les droits se filtrent pendant la recherche ; filtrer la réponse une fois générée arrive trop tard | Avec des comptes aux droits limités, aucune réponse ne cite un document hors périmètre |
+
+Le « je ne sais pas » est une consigne à écrire et à tester, elle ne vient pas toute seule. La dernière ligne du tableau demande, elle, un travail sur les droits.
+
+## Qui peut lire quoi : où un RAG d'entreprise fuit-il ?
+
+Un RAG d'entreprise fuit quand l'index ignore les droits du document d'origine, ou quand ces droits étaient déjà trop larges dans vos outils.
 
 Sur un RAG d'entreprise, le risque le plus sérieux dépasse souvent l'hallucination. C'est la fuite : un salarié pose une question et reçoit un passage d'un document qu'il n'aurait jamais dû voir. L'[OWASP](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) classe ce risque dans son Top 10 2025 des applications LLM (LLM08, faiblesses des vecteurs et embeddings). Il cite les accès non autorisés, les fuites entre clients ou équipes qui partagent le même index, et l'empoisonnement des données : un CV contenant du texte blanc sur fond blanc qui ordonne à l'IA de recommander le candidat.
 
@@ -89,9 +103,9 @@ Deux leçons valent pour tout RAG d'entreprise.
 
 **Les règles métier comptent autant que la recherche.** La même question n'appelle pas la même réponse selon le type de client. Des règles de classification identifient le cas avant la rédaction. On raconte le projet en détail dans [Agent IA pour le support client](/fr/resources/articles/agent-ia-support-client).
 
-## Mesurer la qualité avant la mise en production
+## Que mesurer avant la mise en production ?
 
-Un RAG se teste en deux étages, séparément.
+Avant la mise en production, un RAG se teste en deux étages, séparément : la recherche d'abord, la réponse ensuite.
 
 1. **La recherche.** Sur un jeu de vraies questions, avec pour chacune le document qui contient la réponse, on vérifie que le bon passage remonte dans les premiers résultats. Anthropic mesure ainsi la part des passages pertinents ratés dans les 20 premiers.
 2. **La réponse.** Sur les mêmes questions, on vérifie que la réponse est juste et qu'elle cite la bonne source. Quand la réponse n'est pas dans les documents, elle doit dire « je ne sais pas ».
@@ -106,7 +120,9 @@ Le sur-mesure se justifie quand la bonne réponse dépend de vos systèmes inter
 
 Pour l'auto-hébergement, notre moteur de recherche open source [Quivr](/fr/portfolio/quivr) combine recherche par mots-clés et par vecteurs, montre le passage exact et s'expose aux agents via MCP. Il tourne sur vos serveurs. Il est encore en phase d'évaluation, avec une API qui peut changer.
 
-## Par où commencer
+## Par où commencer un RAG documentaire en entreprise ?
+
+Un RAG documentaire en entreprise commence par une question métier précise et fréquente, puis par les sources qui y répondent. Le reste suit dans cet ordre.
 
 1. Choisir une question métier précise et fréquente, pas « tous nos documents ».
 2. Inventorier les sources qui y répondent, avec leurs propriétaires et leurs droits.
@@ -116,9 +132,13 @@ Pour l'auto-hébergement, notre moteur de recherche open source [Quivr](/fr/port
 
 ## FAQ
 
-### Quelle différence entre RAG et fine-tuning ?
+### Que vérifier quand un RAG cite une source ?
 
-Le fine-tuning modifie le modèle lui-même, utile pour un ton, un format ou une tâche répétitive. Le RAG laisse le modèle tel quel et lui fournit vos documents à chaque question. Pour une connaissance qui change souvent et qu'il faut pouvoir citer, le RAG est presque toujours le bon choix.
+Quand un RAG cite une source, vérifiez d'abord que le passage cité contient vraiment la réponse. Regardez ensuite si le document est la version à jour, celle qui fait autorité, et si l'utilisateur a le droit de le lire. En test, un jeu de vraies questions, chacune avec son document de référence, permet de faire ces contrôles avant la mise en production.
+
+### Que faire d'un document périmé dans l'index ?
+
+Un document périmé se retire de l'index le jour où il n'est plus valable. Le modèle lit les passages au moment de la question, sans les avoir « appris », donc il n'y a rien à réentraîner. Pour repérer ces documents, l'ingestion garde la date et la version de chacun et prévoit la resynchronisation quand la source change.
 
 ### Le RAG supprime-t-il les hallucinations ?
 
@@ -127,10 +147,6 @@ Il les réduit, sans les supprimer. Un modèle peut mal lire un passage ou combl
 ### Nos documents partent-ils chez le fournisseur du modèle ?
 
 Les passages retrouvés sont envoyés au modèle à chaque question. Vérifiez la rétention, le non-entraînement et la localisation au niveau du contrat applicable, ou utilisez un modèle hébergé dans votre infrastructure.
-
-### Faut-il une base vectorielle dédiée ?
-
-Pas forcément. PostgreSQL avec une extension comme [pgvector](https://github.com/pgvector/pgvector) suffit pour beaucoup de projets. Le choix compte moins que la qualité des documents, la recherche hybride et le filtrage par droits.
 
 ### RAG ou mémoire d'agent : quelle différence ?
 

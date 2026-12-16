@@ -17,7 +17,7 @@ ogImage: /images/resources/automatisation-ia-entreprise/cover-mascotte.webp
 
 Start with a single process: high volume, accessible data, mistakes you can catch, and someone who already reviews the work. Customer support, document classification and compliance checks often come out on top.
 
-To set it up, the business team can handle it with a no-code tool as long as the flow stays simple. An AI agency makes sense when the AI has to be wired into your APIs and databases, taken to production, and measured before and after.
+To set it up, the business team can handle it with a no-code tool as long as the flow stays simple. [An AI agency makes sense](/en/resources/articles/ai-native-agency) when the AI has to be wired into your APIs and databases, taken to production, and measured before and after.
 
 For an agent that needs to hold up in daily operations, see [AI agents in production](/en/ai-agents-in-production).
 

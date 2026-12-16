@@ -88,7 +88,7 @@ Before editing, measure the current skill. Keep the outputs. Read them. The poin
 
 5. Allow only small edits
 
-This is the most important habit. Do not rewrite the whole skill. Change one section. Add one invariant. Remove one confusing instruction. Replace one weak routing rule.
+This is the most important habit. Do not rewrite the whole skill. Change one section. Add one invariant. Remove one confusing instruction. Replace one [weak routing rule](/en/resources/skills/improve-agent-skills).
 
 SkillOpt's edit budget is the text equivalent of a learning rate. If the step is too large, you lose causality. The file may look better, but you will not know what improved the behavior.
 

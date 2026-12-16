@@ -53,7 +53,7 @@ Captain reprend ce principe dans son mode `plan`. Il tranche les décisions avec
 
 La préparation passe par un snapshot. Selon le README, sa construction clone les repos et exécute un script `--setup` optionnel. Les commandes `--init`, elles, tournent à chaque lancement, après le pull. Un agent part ensuite avec `armada new <snapshot> --provider boat|modal --agent claude|codex`, et `--connections` branche les MCP. Les variables et les secrets se gèrent dans le dashboard ou par l'API du coffre.
 
-La règle de Captain : une sandbox = un ticket = une PR, arrêtée dès le merge. Selon le skill, réutiliser une sandbox d'un ticket à l'autre laisse fuir un état git périmé et des caches de build. Ces machines préparées font partie de l'[agent harness](/fr/resources/articles/agent-harness-entreprise), l'équipement autour du modèle.
+La règle de Captain : une sandbox = un ticket = une PR, arrêtée dès le merge. Selon le skill, réutiliser une sandbox d'un ticket à l'autre laisse fuir un état git périmé et des caches de build. Ces machines préparées font partie de l'[agent harness](/fr/resources/articles/agent-harness-entreprise), l'équipement autour du modèle. Le guide pour [installer OpenClaw en limitant les risques](/fr/resources/articles/openclaw) part lui aussi d'une machine dédiée à l'agent.
 
 ### 4. Ancrer l'objectif dans Open Board
 

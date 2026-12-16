@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuivrStage } from "@/components/quivr/QuivrStage";
 import { QuivrSections } from "@/components/quivr/QuivrSections";
 import { PORTFOLIO_CATEGORY_MAP, PROJECT_SLUGS, getProject, type ContentLocale } from "@/lib/projects";
-import { QUIVR_FAQ_KEYS, QUIVR_OG_IMAGE, QUIVR_SLUG } from "@/lib/quivr";
+import { QUIVR_FAQ_KEYS, QUIVR_FAQ_PLAIN_TAGS, QUIVR_OG_IMAGE, QUIVR_SLUG } from "@/lib/quivr";
 import { absoluteUrl, localizedAlternates, localizedSocialMetadata, localizedUrl } from "@/lib/site";
 import { breadcrumbList, faqPageSchema, softwareApplicationSchema } from "@/lib/structured-data";
 import { BrandSquare } from "@/components/BrandSquare";
@@ -103,13 +103,14 @@ export default async function PortfolioProjectPage({
         operatingSystem: categoryConfig.operatingSystem,
       })
     : null;
-  // The Quivr page shows a FAQ (QuivrSections); its markup repeats it.
+  // The Quivr page shows a FAQ (QuivrSections); its markup repeats it, with
+  // the article links of the answers read as their plain text.
   const tQuivr = isQuivr ? await getTranslations({ locale, namespace: "quivr" }) : null;
   const faq = tQuivr
     ? faqPageSchema(
         QUIVR_FAQ_KEYS.map((key) => ({
           question: tQuivr(`faq.items.${key}.q`),
-          answer: tQuivr(`faq.items.${key}.a`),
+          answer: tQuivr.markup(`faq.items.${key}.a`, QUIVR_FAQ_PLAIN_TAGS),
         })),
       )
     : null;

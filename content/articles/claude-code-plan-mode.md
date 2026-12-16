@@ -1,12 +1,13 @@
 ---
-title: "Claude Code plan mode is a ritual that reassures, not a tool that protects"
-seoTitle: "Claude Code plan mode reassures you. It doesn't protect you"
-seoDescription: "Claude Code plan mode reassures more than it protects. Why I stopped reading plans and now spend my time on the ticket, grilled with Matt Pocock's Grill Me."
+title: "Claude Code plan mode: how to use it, and when to skip it"
+seoTitle: "Claude Code plan mode: how to use it, and when to skip it"
+seoDescription: "Claude Code plan mode: Claude reads files, proposes a plan and edits nothing until you approve. Turn it on with Shift+Tab. I now work the ticket with Grill Me."
 slug: claude-code-plan-mode
 translationKey: claude-code-plan-mode
 language: en
-summary: "For a long time I asked the AI for a plan before every line of code. Today I don't look at plans at all: I spend my time on the ticket, with Grill Me."
+summary: "Plan mode has Claude read and plan without touching a file until you approve, and Shift+Tab turns it on. I stopped reading those plans: I work the ticket with Grill Me."
 publishedAt: 2026-11-19
+dateModified: 2026-12-11
 complexity: intermediate
 topics: Claude Code, AI Agents, Engineering
 author: stan-girard
@@ -15,7 +16,7 @@ coverAlt: "The Vibe Company mascot writes on a blank ticket surrounded by questi
 ogImage: /images/resources/claude-code-mode-plan/cover-mascotte.webp
 ---
 
-Claude Code plan mode reassures more than it protects. You ask the agent for a plan, you read it, you approve it, and you feel like you stayed in control. I did that for a long time. I first reread the plans, then wrote skills to make them cheaper, before moving up to the ticket with Grill Me. Today I don't look at plans at all, and the work that matters happens before the code.
+Claude Code plan mode is a permission mode in which Claude reads files and proposes a plan, and makes no edits until you approve it. To turn it on, press `Shift+Tab` mid-session until the status bar shows "plan mode on", or start Claude with `claude --permission-mode plan`. To my mind, it reassures more than it protects. I used it a long time. I first reread the plans, then wrote skills to make them cheaper, before moving up to the ticket with Grill Me. Today I don't look at plans at all, and the work that matters happens before the code.
 
 ## What Claude Code plan mode does
 
@@ -86,7 +87,7 @@ If you'd like me to look at your tickets with you rather than your plans, [book 
 
 It's a permission mode in which Claude reads files and proposes a plan, without making any edits until you approve it.
 
-### How do you turn on plan mode in Claude Code?
+### Which shortcut turns on plan mode in Claude Code?
 
 Run `claude --permission-mode plan`, or press `Shift+Tab` mid-session until the status bar shows "plan mode on".
 

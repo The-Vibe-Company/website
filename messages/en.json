@@ -832,13 +832,21 @@
     "faq": {
       "title": "Frequently asked questions",
       "items": {
+        "whatIs": {
+          "q": "What is Quivr?",
+          "a": "Quivr is an open-source engine under the MIT license. It collects news, emails and posts as they arrive, lets you search them by meaning, and tells your app when a topic you follow comes up. Stan Girard and Antoine Dewez created it in 2023, and Quivr is what got them into Y Combinator (W24)."
+        },
+        "theVibeCompany": {
+          "q": "How are Quivr and The Vibe Company related?",
+          "a": "After Quivr, Y Combinator, open source and a pivot to customer support, Stan and Antoine stopped Quivr as their main company direction to build The Vibe Company, an AI-native agency. Quivr stays its open-source engine, and the team that builds it can also deploy it on your content. The full story is in <story>From Quivr to The Vibe Company</story>."
+        },
         "whatFor": {
           "q": "What does Quivr do for me, in plain words?",
           "a": "It keeps every article, email and post, even when a service goes down, and keeps the earlier version when one is corrected. It lets you search by meaning, not just keywords, and shows the exact passage. And it tells your app when a new article matches a topic you described, with the reason it matched."
         },
         "underTheHood": {
           "q": "What is under the hood?",
-          "a": "A Go engine, one binary for the API, the worker and migrations, on PostgreSQL, S3-compatible storage and Temporal. Search runs on Weaviate, by keyword and by vector, with multilingual E5 embeddings. It exposes an HTTP API (v0), signed webhooks, a change feed (polling or SSE) and MCP for AI agents."
+          "a": "A Go engine, one binary for the API, the worker and migrations, on PostgreSQL, S3-compatible storage and Temporal. Search runs on Weaviate, by keyword and by vector, with multilingual E5 embeddings. It exposes an HTTP API (v0), signed webhooks, a change feed (polling or SSE) and MCP for AI agents. We walk through this architecture in <rag>RAG: definition and architecture</rag>, and how we tuned it in <autoresearch>our autoresearch campaign on Quivr</autoresearch>."
         },
         "v1": {
           "q": "What happened to Quivr V1?",

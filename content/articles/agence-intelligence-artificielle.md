@@ -123,7 +123,7 @@ Pour choisir le partenaire, posez ces 6 questions, tirées du guide [Agence IA, 
 
 Méfiez-vous des classements où l'auteur est n°1. Ils servent seulement à découvrir des noms.
 
-Méfiez-vous aussi des « agents » rebaptisés. [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) appelle ça l'« agent washing » : des chatbots ou des automatisations renommés sans vraie capacité d'agent. Il estime qu'environ 130 éditeurs sur des milliers proposent de vrais agents. Demandez à voir l'agent agir dans un de vos outils.
+Méfiez-vous aussi des « agents » rebaptisés. [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) appelle ça l'« agent washing » : [des chatbots ou des automatisations renommés](/fr/resources/articles/chatbot-vs-agent-ia) sans vraie capacité d'agent. Il estime qu'environ 130 éditeurs sur des milliers proposent de vrais agents. Demandez à voir l'agent agir dans un de vos outils.
 
 ## Livrables à exiger : code, prompts et évals appartiennent au client
 

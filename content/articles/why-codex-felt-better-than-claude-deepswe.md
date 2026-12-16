@@ -17,7 +17,7 @@ DeepSWE finally gives a measurable answer: Codex with GPT-5.5 outperforms Claude
 
 For the past few months, I had a very clear feeling in my day-to-day work: when I needed to actually move code forward, Codex with GPT-5.5 felt more reliable than Claude Opus 4.7.
 
-Not "more intelligent" in some vague general sense. Not better in every context. Better in one very specific moment of vibe coding: when you give an agent a complex task and expect it to hold the loop until the end. Understand the repo. Find the right files. Change several places. Run the tests. Fix the side effects. Avoid dropping a requirement along the way.
+Not "more intelligent" in some vague general sense. Not better in every context. Better in one very specific moment of [vibe coding](/en/resources/articles/vibe-coding-explained): when you give an agent a complex task and expect it to hold the loop until the end. Understand the repo. Find the right files. Change several places. Run the tests. Fix the side effects. Avoid dropping a requirement along the way.
 
 ![A premium operating table showing coding-agent workstreams, benchmark signals, code review cards, and a verified software task](/images/resources/why-codex-felt-better-than-claude-deepswe/cover.png "The useful question is not which model wins everywhere. It is which model closes this part of the loop.")
 

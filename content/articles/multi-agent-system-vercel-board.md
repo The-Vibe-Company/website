@@ -172,7 +172,7 @@ vercel board tasks run --ready work/ --label step=test --wait 10m -- npm test
 
 6. **Keep a human on sensitive steps** with `tasks block`, for example before a deploy.
 
-Next, read [my AI orchestrator setup](/en/resources/articles/ai-agent-orchestration), with a judge every 10 PRs. [The software factory piece](/en/resources/articles/ai-software-factory-fast-tests) shows why fast tests set the agents' speed. And to move from a demo to [AI agents in production](/en/ai-agents-in-production), that is what The Vibe Company does.
+Next, read [my AI orchestrator setup](/en/resources/articles/ai-agent-orchestration), with a judge every 10 PRs. [The software factory piece](/en/resources/articles/ai-software-factory-fast-tests) shows why fast tests set the agents' speed. And to [move from a demo to AI agents in production](/en/ai-agents-in-production), that is what The Vibe Company does.
 
 ## FAQ
 

@@ -172,7 +172,7 @@ vercel board tasks run --ready work/ --label step=test --wait 10m -- npm test
 
 6. **Gardez un humain sur les étapes sensibles** avec `tasks block`, par exemple avant un déploiement.
 
-Pour la suite, lisez [mon setup d'orchestrateur IA](/fr/resources/articles/orchestrateur-ia-agents), avec un juge toutes les 10 PR. [L'article sur la software factory](/fr/resources/articles/software-factory-ia-tests-rapides) montre pourquoi des tests rapides décident de la vitesse des agents. Et pour passer de la démo à des [agents IA en production](/fr/agents-ia-production), c'est le métier de The Vibe Company.
+Pour la suite, lisez [mon setup d'orchestrateur IA](/fr/resources/articles/orchestrateur-ia-agents), avec un juge toutes les 10 PR. [L'article sur la software factory](/fr/resources/articles/software-factory-ia-tests-rapides) montre pourquoi des tests rapides décident de la vitesse des agents. Et pour [passer de la démo à des agents IA en production](/fr/agents-ia-production), c'est le métier de The Vibe Company.
 
 ## FAQ
 

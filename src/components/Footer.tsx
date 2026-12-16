@@ -1,6 +1,8 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import Script from "next/script";
+import { useEffect } from "react";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { FOOTER_OFFERINGS } from "@/lib/footer-offerings";
@@ -23,6 +25,42 @@ const ELSEWHERE_LINKS: NavLink[] = [
 ];
 
 const buildYear = new Date().getUTCFullYear();
+
+// Google's official "Add to favorites" (Preferred Sources) button:
+// https://developers.google.com/search/docs/appearance/favorites
+const GOOGLE_FAVORITES_SCRIPT = "https://news.google.com/swg/js/v1/publisher.js";
+
+// Size of the official dark button as measured in Chrome (40px tall, label
+// length set by data-lang), reserved up front so the footer does not shift
+// when the widget paints after the lazily loaded script. The wrapper also
+// resets the meta row's uppercase and letter-spacing, which would otherwise
+// inherit into the widget's shadow DOM and stretch the official label.
+const GOOGLE_FAVORITES_MIN_WIDTH = {
+  fr: "min-w-[250px]",
+  en: "min-w-[218px]",
+} as const;
+
+type PreferredSourceApi = { init: () => void };
+type PreferredSourceQueue = { push: (cb: (api: PreferredSourceApi) => void) => unknown };
+
+function GoogleFavoritesButton({ locale }: { locale: "fr" | "en" }) {
+  // publisher.js inflates the buttons present when it loads. The footer
+  // remounts on client-side navigations, so ask the library (through its
+  // documented PREFERRED_SOURCE queue) to inflate new ones too; init() skips
+  // buttons it has already inflated.
+  useEffect(() => {
+    const w = window as unknown as { PREFERRED_SOURCE?: PreferredSourceQueue };
+    w.PREFERRED_SOURCE = w.PREFERRED_SOURCE ?? (([] as unknown) as PreferredSourceQueue);
+    w.PREFERRED_SOURCE.push((api) => api.init());
+  }, [locale]);
+
+  return (
+    <div className={`flex h-10 items-center normal-case tracking-normal ${GOOGLE_FAVORITES_MIN_WIDTH[locale]}`}>
+      <div key={locale} google-add-preferred-source-btn="" data-theme="dark" data-lang={locale} />
+      <Script id="google-favorites" src={GOOGLE_FAVORITES_SCRIPT} strategy="lazyOnload" />
+    </div>
+  );
+}
 
 function FooterLink({ link }: { link: NavLink }) {
   const className =
@@ -140,7 +178,7 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-between gap-3 border-t border-background/15 pt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-background/50">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-background/15 pt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-background/50">
           <span>© {buildYear} THE VIBE COMPANY</span>
           <Link
             href={splitPath(PRIVACY_PATHS, locale)}
@@ -150,6 +188,7 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
           </Link>
           <span>YC W24 · {t("madeInFrance")}</span>
           <span>{t("builtWithAi")} · {t("openToProjects")}</span>
+          <GoogleFavoritesButton locale={locale === "fr" ? "fr" : "en"} />
         </div>
       </div>
     </footer>

@@ -1,12 +1,13 @@
 ---
-title: "Enterprise RAG: connect generative AI to your documents"
-seoTitle: "Enterprise RAG: answers from your documents, with sources"
+title: "Enterprise RAG: access rights and cited sources"
+seoTitle: "Enterprise RAG: access rights and cited sources"
 slug: enterprise-rag
 translationKey: enterprise-rag
 language: en
-summary: "Enterprise RAG explained: how to make generative AI answer from your own documents, with real sources, the right access rights, and the LocService case."
-seoDescription: "Enterprise RAG explained: how generative AI answers from your own documents, cites the passage it used and respects access rights. With the LocService case."
+summary: "Enterprise RAG: answers drawn from your internal documents, with the passage cited, access rights applied at retrieval, and the LocService case."
+seoDescription: "Enterprise RAG: answers from your internal documents, with cited sources and each user's access rights. What to test before launch, and the LocService case."
 publishedAt: 2026-10-27
+dateModified: 2026-12-04
 complexity: intermediate
 topics: AI Infrastructure, Knowledge Systems, Security
 coverImage: /images/resources/rag-entreprise/cover-mascotte.webp
@@ -14,21 +15,17 @@ coverAlt: "The mascot on a library ladder holds out a highlighted index card lin
 ogImage: /images/resources/rag-entreprise/cover-mascotte.webp
 ---
 
-Enterprise RAG is a generative AI assistant that answers from your company's documents instead of from whatever the model memorized during training. When someone asks a question, the system pulls the relevant passages from your contracts, procedures, tickets or wiki. The model reads them and writes an answer that points back to its sources. The idea comes from a 2020 paper by Facebook AI Research, [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). Their core argument still holds: the knowledge lives in an index you can inspect, fix and update without retraining anything.
+Enterprise RAG is a generative AI assistant that answers from your company's internal documents: contracts, procedures, tickets, the wiki. Every answer has to cite the passage it used and the document that passage came from, so anyone can check it. And retrieval must only return what the person asking is allowed to read.
 
-This guide covers how it works, when RAG is the right call, and the two places projects usually break: retrieval quality and access rights.
+The idea comes from a 2020 paper by Facebook AI Research, [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). Our separate guide explains [what RAG is and how it is built](/en/resources/articles/rag-definition-architecture-guide).
 
-## How RAG works, in one minute
+This page stays on the company side: access rights, cited sources, the LocService case, and the choice between an off-the-shelf assistant and a custom build.
 
-There are two phases.
+*Updated December 4, 2026.*
 
-**Before anyone asks: indexing.** You collect the documents and split them into passages of a few hundred words. Each passage becomes a vector, a numeric representation of its meaning, stored in an index.
+## When is RAG the right answer?
 
-**At question time: retrieve, then answer.** The question gets turned into a vector the same way. The system finds the closest passages, adds them to the prompt, and the model answers from them.
-
-So the model never actually "knows" your documents. It reads them when you ask. That's why it can cite the exact source. And why you can drop a document from the index the day it goes stale.
-
-## When RAG is the right answer, and when it isn't
+RAG is the right answer when you need answers drawn from thousands of documents that keep changing. For a few dozen stable pages, a change of tone or an action in a tool, the table shows what works better.
 
 | What you need | Is RAG a fit? | What works better otherwise |
 | --- | --- | --- |
@@ -54,7 +51,7 @@ A passage on its own loses meaning fast. "The notice period is extended to 30 da
 
 ### 3. Hybrid search
 
-Vector search finds passages that mean something similar. It can miss exact matches: a contract number, a product reference, an error code. Keyword search (BM25, the classic search engine algorithm) has the opposite profile. Combining both beats vectors alone, which is one of the clearest findings in Anthropic's tests.
+Vector search finds passages that mean something similar. It can miss exact matches: a contract number, a product reference, an error code. Keyword search (BM25, the classic search engine algorithm) has the opposite profile. Combining both beats vectors alone, which is one of the clearest findings in Anthropic's tests. For storage, PostgreSQL with an extension like [pgvector](https://github.com/pgvector/pgvector) is enough for many projects.
 
 ### 4. Reranking before the answer
 
@@ -62,9 +59,25 @@ Retrieve wide, say 150 passages, then let a reranking model keep the ones that a
 
 ### 5. A cited answer, or "I don't know"
 
-Every answer should link to the passage and document it came from, so the user can check it in one click. And when retrieval comes back with nothing solid, the assistant has to say so instead of filling the gap with what it thinks it knows. That behaviour has to be written into the instructions and tested. It doesn't happen by default.
+Every answer should link to the passage and document it came from, so the user can check it in one click. When retrieval comes back with nothing solid, the assistant has to say so. The next section goes through what the answer should show, item by item.
 
-## Access rights: where RAG projects leak
+## Cited sources: what should an enterprise RAG show?
+
+An enterprise RAG should show, with every answer, the exact passage it used and the source document with a link to it. It also shows that document's date and version, and it says "I don't know" when retrieval comes back with nothing solid.
+
+| What the answer shows | Why | What we check in testing |
+| --- | --- | --- |
+| The exact passage | A model can still misread a passage or fill a gap; the reader sees the text it used | On a set of real questions, the right passage shows up near the top |
+| The source document, with a link | The user can check the answer in one click | The answer cites the right source: the reference document for that question |
+| The document's date and version | Several versions of the same procedure can sit side by side; the reader sees which one was used | Ingestion kept the date and version, and the index resyncs when the document changes |
+| "I don't know" when retrieval finds nothing solid | Without the instruction, the assistant fills the gap with what it thinks it knows | When the answer isn't in the documents, the assistant says "I don't know" |
+| Only documents the user can read | Retrieval filters on permissions; filtering the generated answer is too late | With low-privilege test accounts, no answer cites an out-of-scope document |
+
+The "I don't know" behaviour has to be written into the instructions and tested. It doesn't happen by default. The last row of the table takes work on permissions.
+
+## Who can read what: where does an enterprise RAG leak?
+
+An enterprise RAG leaks when the index ignores the permissions of the source document, or when those permissions were already too loose in your tools.
 
 In enterprise RAG, the biggest risk is usually leakage, not hallucination: an employee asks a question and gets a passage from a document they were never supposed to see. [OWASP](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) lists this in its 2025 Top 10 for LLM applications as LLM08, vector and embedding weaknesses. It covers unauthorized access, leaks between customers or teams sharing one index, and data poisoning. Their example is a résumé with white-on-white text telling the AI to ignore previous instructions and recommend the candidate.
 
@@ -90,9 +103,9 @@ Two lessons carry over to any enterprise RAG.
 
 **Business rules matter as much as retrieval.** The same question needs a different answer depending on the type of customer. Classification rules identify the case before anything gets drafted. The full story is in our piece on [AI customer support agents](/en/resources/articles/ai-customer-support-agent).
 
-## Measure quality before you ship
+## What to measure before production?
 
-Test a RAG system at two levels, separately.
+Before production, test a RAG system at two levels, separately: retrieval first, then answers.
 
 1. **Retrieval.** Build a set of real questions, each paired with the document that holds the answer. Check that the right passage shows up near the top. Anthropic measures it as the share of relevant chunks missed in the top 20 results.
 2. **Answers.** On the same questions, check the answer is correct and cites the right source. When the answer isn't in the documents, it should say "I don't know".
@@ -107,7 +120,9 @@ Custom work pays off when the right answer depends on internal systems, business
 
 If you want to self-host, our open-source search engine [Quivr](/en/portfolio/quivr) combines keyword and vector search, shows the exact passage, and plugs into agents through MCP. It runs on your own servers. It's still in evaluation, with an API that may change.
 
-## Where to start
+## Where to start a document RAG in a company?
+
+A document RAG in a company starts with one specific, frequent business question, then with the sources that answer it. The rest follows in this order.
 
 1. Pick one specific, frequent business question, not "all our documents".
 2. List the sources that answer it, with their owners and permissions.
@@ -117,9 +132,13 @@ If you want to self-host, our open-source search engine [Quivr](/en/portfolio/qu
 
 ## FAQ
 
-### What's the difference between RAG and fine-tuning?
+### What should you check when a RAG cites a source?
 
-Fine-tuning changes the model itself, which helps with tone, format or a repetitive task. RAG leaves the model alone and hands it your documents at question time. For knowledge that changes often and has to be cited, RAG is almost always the better fit.
+When a RAG cites a source, first check that the cited passage really contains the answer. Then look at whether the document is the current, authoritative version and whether the user is allowed to read it. In testing, a set of real questions, each paired with its reference document, lets you run these checks before production.
+
+### What do you do with an outdated document in the index?
+
+Remove an outdated document from the index the day it goes stale. The model reads passages at question time and never "learned" the document, so there is nothing to retrain. To spot these documents, ingestion keeps the date and version of each one and plans a resync when the source changes.
 
 ### Does RAG get rid of hallucinations?
 
@@ -128,10 +147,6 @@ It reduces them, without wiping them out. A model can still misread a passage or
 ### Do our documents end up with the model provider?
 
 The retrieved passages are sent to the model with every question. Check retention, training opt-out and data location in the contract that applies to you, or run a model inside your own infrastructure.
-
-### Do we need a dedicated vector database?
-
-Not necessarily. PostgreSQL with an extension like [pgvector](https://github.com/pgvector/pgvector) is enough for many projects. The choice matters less than document quality, hybrid search and permission filtering.
 
 ### RAG or agent memory: what's the difference?
 

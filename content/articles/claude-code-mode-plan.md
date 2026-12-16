@@ -1,12 +1,13 @@
 ---
-title: "Le mode plan de Claude Code : un rituel qui rassure, pas un outil qui protège"
-seoTitle: "Claude Code plan mode : un rituel qui rassure, sans protéger"
-seoDescription: "Le mode plan de Claude Code rassure plus qu'il ne protège. Pourquoi je ne relis plus les plans et passe mon temps sur le ticket, avec Grill Me."
+title: "Mode plan Claude Code : l'activer, et quand s'en passer"
+seoTitle: "Mode plan Claude Code : l'activer, et quand s'en passer"
+seoDescription: "Mode plan Claude Code : Claude lit les fichiers, propose un plan, ne modifie rien avant votre accord. Shift+Tab l'active. Je préfère le ticket, avec Grill Me."
 slug: claude-code-mode-plan
 translationKey: claude-code-plan-mode
 language: fr
-summary: "J'ai longtemps demandé un plan à l'IA avant chaque ligne de code. Aujourd'hui je ne les regarde plus : je passe mon temps sur le ticket, avec Grill Me."
+summary: "Le mode plan de Claude Code fait lire et planifier l'agent sans toucher aux fichiers avant votre feu vert, via Shift+Tab. Je ne relis plus ces plans : je travaille le ticket avec Grill Me."
 publishedAt: 2026-11-19
+dateModified: 2026-12-11
 complexity: intermediate
 topics: Claude Code, AI Agents, Engineering
 author: stan-girard
@@ -15,7 +16,7 @@ coverAlt: "La mascotte The Vibe Company écrit sur un ticket vierge, entourée d
 ogImage: /images/resources/claude-code-mode-plan/cover-mascotte.webp
 ---
 
-Le mode plan de Claude Code rassure plus qu'il ne protège. Vous demandez un plan à l'agent, vous le lisez, vous l'approuvez, et vous avez le sentiment d'avoir gardé la main. Je l'ai fait pendant longtemps. J'ai d'abord relu, puis écrit des skills pour payer les plans moins cher, avant de remonter sur le ticket avec Grill Me. Aujourd'hui je ne regarde plus les plans du tout, et le travail qui compte se passe avant le code.
+Le mode plan de Claude Code est un mode de permission : Claude lit les fichiers et propose un plan, mais ne modifie rien tant que vous ne l'avez pas approuvé. Pour l'activer, appuyez sur `Shift+Tab` en cours de session jusqu'à ce que la barre d'état affiche « plan mode on », ou lancez `claude --permission-mode plan`. À mes yeux, il rassure plus qu'il ne protège. Je l'ai utilisé longtemps. J'ai d'abord relu les plans, puis écrit des skills pour les payer moins cher, avant de remonter sur le ticket avec Grill Me. Aujourd'hui je ne regarde plus les plans du tout, et le travail qui compte se passe avant le code.
 
 ## Ce que fait le mode plan de Claude Code
 
@@ -47,7 +48,7 @@ Grill Me fait une chose simple : il vous interroge. Vous le lancez vous-même av
 
 Une fois le ticket posé comme ça, l'IA est assez intelligente pour implémenter le sujet presque à chaque fois. Le plan qu'elle produirait ne m'apprendrait rien que je n'aie déjà tranché pendant l'interrogatoire. Il lui faut seulement des tests qui répondent pendant qu'elle travaille, sur la machine, comme je l'explique dans [l'article sur la software factory IA](/fr/resources/articles/software-factory-ia-tests-rapides).
 
-Sans ce travail, une session dérive. Vous ouvrez Claude Code avec un objectif flou, et des dizaines de prompts plus tard l'agent a refait la moitié du module. Un ticket bien interrogé avant de commencer reste la façon la plus simple de ne pas en arriver là.
+Sans ce travail, une session dérive. Vous ouvrez Claude Code avec un objectif flou, et des dizaines de prompts plus tard l'agent a refait la moitié du module. Un ticket bien interrogé avant de commencer reste la façon la plus simple de ne pas en arriver là. C'est aussi la première des [règles pour faire du vibe coding correctement](/fr/resources/articles/vibe-coding).
 
 ## Matt Pocock éteint le mode plan pour interroger
 
@@ -86,7 +87,7 @@ Si vous voulez que je regarde vos tickets avec vous plutôt que vos plans, [pren
 
 C'est un mode de permission dans lequel Claude lit les fichiers et propose un plan, sans rien modifier tant que vous ne l'avez pas approuvé.
 
-### Comment activer le mode plan dans Claude Code ?
+### Quel raccourci active le mode plan dans Claude Code ?
 
 Lancez `claude --permission-mode plan`, ou appuyez sur `Shift+Tab` en cours de session jusqu'à voir « plan mode on » dans la barre d'état.
 

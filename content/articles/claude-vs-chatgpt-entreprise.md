@@ -1,12 +1,13 @@
 ---
-title: "Claude vs ChatGPT vs Copilot en entreprise : le comparatif 2026"
-seoTitle: "Claude vs ChatGPT vs Copilot en entreprise (2026)"
-seoDescription: "Claude vs ChatGPT vs Copilot en entreprise : prix par siège, administration, données en Europe et quatre questions pour choisir, au 12 novembre 2026."
+title: "Claude vs ChatGPT vs Copilot en entreprise : verdict 2026"
+seoTitle: "Claude vs ChatGPT vs Copilot en entreprise : verdict 2026"
+seoDescription: "Claude vs ChatGPT vs Copilot en entreprise : le verdict par profil, les sièges à 20 $ comparés, les données en Europe, SCIM et Microsoft 365."
 slug: claude-vs-chatgpt-entreprise
 translationKey: claude-vs-chatgpt-copilot-business
 language: fr
-summary: "Claude Team et ChatGPT Business affichent le même prix. Le choix se joue sur Microsoft 365, l'Europe, l'administration et la taille de l'équipe."
+summary: "ChatGPT Enterprise pour garder stockage et inférence en Europe, Microsoft 365 Copilot pour les équipes installées dans Word et Teams, Claude pour SCIM et journaux d'audit à prix affiché."
 publishedAt: 2026-11-12
+dateModified: 2026-12-10
 complexity: intermediate
 topics: AI Adoption, AI Operations, Security
 coverImage: /images/resources/claude-vs-chatgpt-entreprise/cover-mascotte.webp
@@ -14,7 +15,7 @@ coverAlt: "La mascotte de The Vibe Company, une liste à cocher en main, compare
 ogImage: /images/resources/claude-vs-chatgpt-entreprise/cover-mascotte.webp
 ---
 
-Claude vs ChatGPT en entreprise : au 12 novembre 2026, le prix ne vous aidera pas à choisir. Claude Team et ChatGPT Business affichent le même tarif au dollar près, 20 $ par siège et par mois en facturation annuelle, 25 $ en mensuel. Microsoft 365 Copilot complique le duel, puisque son agent Researcher laisse choisir entre des modèles GPT et des modèles Claude. Microsoft les exclut pourtant de l'EU Data Boundary, la zone géographique qu'il définit dans l'Union européenne pour stocker et traiter les données de ses clients. Le choix se fait donc ailleurs : vos outils de travail, l'Europe, l'administration des comptes et la taille de l'équipe.
+Claude vs ChatGPT vs Copilot en entreprise : choisissez ChatGPT Enterprise si le stockage et l'inférence doivent rester en Europe, ce qu'OpenAI documente pour ses clients Enterprise éligibles, et Microsoft 365 Copilot si vos équipes vivent dans Word, Excel, Outlook et Teams. Choisissez Claude si vous voulez SCIM et journaux d'audit à prix affiché. Claude Enterprise affiche 20 $ par siège et par mois, facturé annuellement, avec 20 sièges minimum, plus l'usage aux tarifs API. Le prix ne départage pas Claude et ChatGPT : Claude Team et ChatGPT Business affichent tous deux 20 $ par siège et par mois en facturation annuelle, 25 $ en mensuel, deux tarifs revérifiés le 10 décembre 2026. Microsoft 365 Copilot complique le duel. Son agent Researcher laisse choisir entre des modèles GPT et des modèles Claude, que Microsoft exclut pourtant de l'EU Data Boundary, la zone géographique qu'il définit dans l'Union européenne pour stocker et traiter les données de ses clients.
 
 ## Le bon premier test dépend de votre profil
 
@@ -51,7 +52,7 @@ Un mot sur les taxes. Anthropic indique que ses prix n'incluent pas les taxes ap
 
 Claude Team s'adresse, selon [la page tarifs d'Anthropic](https://claude.com/pricing), aux « équipes de 2 à 150 personnes ». Le siège Premium, à 100 $ ou 125 $ selon la facturation, donne « 5x plus d'utilisation » que le siège Standard.
 
-L'offre Team comprend déjà l'authentification unique, ou SSO, qui laisse vos collaborateurs se connecter avec leur compte d'entreprise. Elle comprend aussi Claude for Microsoft 365 et Claude for Microsoft Outlook. Claude Code est inclus dans toutes les formules payantes et partage leurs limites d'utilisation. Un guide séparé explique comment [déployer Claude Code auprès d'une équipe de développeurs](/fr/resources/articles/deployer-claude-code-entreprise).
+L'offre Team comprend déjà l'authentification unique, ou SSO, qui laisse vos collaborateurs se connecter avec leur compte d'entreprise. Elle comprend aussi Claude for Microsoft 365 et Claude for Microsoft Outlook. Claude Code est inclus dans toutes les formules payantes et partage leurs limites d'utilisation. Un guide séparé explique comment [déployer Claude Code auprès d'une équipe de développeurs](/fr/resources/articles/deployer-claude-code-entreprise). Un autre détaille [l'installation de Claude Code en équipe](/fr/resources/articles/claude-code-installation).
 
 Claude Enterprise change la logique de facturation, qu'Anthropic résume ainsi : « Prix du siège + utilisation aux tarifs API ». Le siège coûte 20 $ par mois, facturé annuellement, avec 20 sièges minimum, et l'usage s'ajoute à un coût qui « varie selon le modèle et la tâche ». En échange, le tableau d'Anthropic réserve notamment à Enterprise trois fonctions absentes de Team :
 

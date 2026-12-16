@@ -206,8 +206,18 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/claude-code-installation/cover-mascotte.webp": {
+      "sourceHash": "7d1bc69a2063441b9cccccdb42f49c8b0c1be4ecf3c1167028335ef4fd0e87a0",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/claude-code-mode-plan/cover-mascotte.webp": {
       "sourceHash": "1c380760e3bc74a51055f80b8c1c50c431ccf6eaaca19eb6f031ade99e2c1af6",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/claude-code-plugin/cover-mascotte.webp": {
+      "sourceHash": "bda04ab05233da753426b7631822fd8d432b147f3d7ba6e0e0c90fb30b7f0f64",
       "targetUrl": null,
       "targetHash": null
     },
@@ -336,6 +346,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/gpt-6-3-astra/cover.webp": {
+      "sourceHash": "f95aa0a4a3184ad1677594fbe8bf2036fb47dbae48cfcb8cb1c09178a9d18f69",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/hebergement-hds-ia/cover-mascotte.webp": {
       "sourceHash": "45996223f4c39e669e2fa8f6d0f3dc552b8d3b84715d4a643d2cad0563c0edf6",
       "targetUrl": null,
@@ -426,10 +441,20 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/langfuse/cover-mascotte.webp": {
+      "sourceHash": "81cf88c0f4f66d1ded66264121b9e9a084c38517ab16bf1c0786a42fea306ee8",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/les-skills/cover.png": {
       "sourceHash": "291badfa9a710bc2255ef2176cf6b731b4b608f59d5b00ce55d24338d5988324",
       "targetUrl": "/images/_optimized/resources/les-skills/cover.webp",
       "targetHash": "ae6189c71ee291dae215c1097a1fd3bf82a6ced3088193bbab7438e2c1b92c88"
+    },
+    "content:/images/resources/mcp-definition-skills-webmcp/cover-mascotte.webp": {
+      "sourceHash": "75dba6e2add2bb4b8b78515ce8a6fd9e2e3b93123843ef811c1f6823f6b8d1e0",
+      "targetUrl": null,
+      "targetHash": null
     },
     "content:/images/resources/mcp-servers-dont-just-expose-tools-they-encode-how-work-gets-done/cover-mascotte.webp": {
       "sourceHash": "74dff6fbfd414bbe4e44ffcebed756f59f7e149eeb57435adbc54c23789b5384",
@@ -516,6 +541,11 @@
       "targetUrl": "/images/_optimized/resources/my-personal-os-lives-in-a-folder/granite-constellation.webp",
       "targetHash": "07032bc3da7e7238e2c8c9d829d2b32aa91d1b994dee6fd716997f02b8f0ac59"
     },
+    "content:/images/resources/openclaw/cover-mascotte.webp": {
+      "sourceHash": "c91a43d85553729ce280fc7931fcecda064f093f286f81ef9474369b12d880c1",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/orchestrateur-ia-agents/cover-mascotte.webp": {
       "sourceHash": "6578e462a620c73fd9f1a3491304c56f4d0e82a240a730616a6ae10831df5321",
       "targetUrl": null,
@@ -557,9 +587,9 @@
       "targetHash": null
     },
     "content:/images/resources/roi-ia/ai-roi-5-metrics.png": {
-      "sourceHash": "fda29b3a415d144b1bc8a3d8608cd6be0deb1d914936ca56a8f8e30ca331f28d",
+      "sourceHash": "9348c155847526484afabdded3c5b44c7df6963da7e70a8e3f56c88178c55ab9",
       "targetUrl": "/images/_optimized/resources/roi-ia/ai-roi-5-metrics.webp",
-      "targetHash": "05514e17dfdf3979c8dec875ab5c4d1b1d4ac0a23e36eedbc7e027c366d70688"
+      "targetHash": "dbf3a7f145c480519456db507310772fa065e6dfc5c6688db71916b9878345c8"
     },
     "content:/images/resources/roi-ia/cover-mascotte.webp": {
       "sourceHash": "e69e9a6728e3d0df04785ea02ba4eb686dc5a2cca2a84f8b06620949b2e87adb",
@@ -567,9 +597,9 @@
       "targetHash": null
     },
     "content:/images/resources/roi-ia/roi-ia-5-indicateurs.png": {
-      "sourceHash": "e009658df338054ea11e56274afb91a7e7ff9b6fe5a5d84dfae75b32b7303e27",
+      "sourceHash": "9958f2ecc53bdf960b386e73d4bae254e914256b16535d71a472edf7f571165f",
       "targetUrl": "/images/_optimized/resources/roi-ia/roi-ia-5-indicateurs.webp",
-      "targetHash": "3fe2e07af8c066fa8d319b932db155997314e4b85622389766deefa377c80832"
+      "targetHash": "2548e01dd848b2c947f0d4d6fc8d429c92534e387791d1f89150be933284b06d"
     },
     "content:/images/resources/serveur-mcp-entreprise/4-points-controle-serveur-mcp.png": {
       "sourceHash": "0eea690873855d75e32ebb9b97a7f2d9564b7aadadaebab94d21ad1511e717b9",
@@ -625,6 +655,11 @@
       "sourceHash": "7d124c15b66d7e6f3ca3b0223abbde550c44416889545c37b2a192461b427d8e",
       "targetUrl": "/images/_optimized/resources/veille-ia-automatique/cover.webp",
       "targetHash": "97c2c5904d42549115d977b5648112249e26869cff74513346fb5c0464bfad1f"
+    },
+    "content:/images/resources/vibe-coding/cover-mascotte.webp": {
+      "sourceHash": "2e5294c971a866eb3d36afd64593ad22294bff0165c5b2e48d9bcc19ca908e33",
+      "targetUrl": null,
+      "targetHash": null
     },
     "content:/images/resources/vos-skills-ia-en-prod-au-doigt-mouille/cover-mascotte.webp": {
       "sourceHash": "eea7eebf0f3726fd2501f43cf5cd8bed8fd8dc3d301eaaacd6262b7efeb97ab1",
@@ -776,8 +811,18 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "og:/images/resources/claude-code-installation/cover-mascotte.webp": {
+      "sourceHash": "7d1bc69a2063441b9cccccdb42f49c8b0c1be4ecf3c1167028335ef4fd0e87a0",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "og:/images/resources/claude-code-mode-plan/cover-mascotte.webp": {
       "sourceHash": "1c380760e3bc74a51055f80b8c1c50c431ccf6eaaca19eb6f031ade99e2c1af6",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/claude-code-plugin/cover-mascotte.webp": {
+      "sourceHash": "bda04ab05233da753426b7631822fd8d432b147f3d7ba6e0e0c90fb30b7f0f64",
       "targetUrl": null,
       "targetHash": null
     },
@@ -836,6 +881,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "og:/images/resources/gpt-6-3-astra/cover.webp": {
+      "sourceHash": "f95aa0a4a3184ad1677594fbe8bf2036fb47dbae48cfcb8cb1c09178a9d18f69",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "og:/images/resources/hebergement-hds-ia/cover-mascotte.webp": {
       "sourceHash": "45996223f4c39e669e2fa8f6d0f3dc552b8d3b84715d4a643d2cad0563c0edf6",
       "targetUrl": null,
@@ -886,8 +936,18 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "og:/images/resources/langfuse/cover-mascotte.webp": {
+      "sourceHash": "81cf88c0f4f66d1ded66264121b9e9a084c38517ab16bf1c0786a42fea306ee8",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "og:/images/resources/les-skills/cover.png": {
       "sourceHash": "291badfa9a710bc2255ef2176cf6b731b4b608f59d5b00ce55d24338d5988324",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/mcp-definition-skills-webmcp/cover-mascotte.webp": {
+      "sourceHash": "75dba6e2add2bb4b8b78515ce8a6fd9e2e3b93123843ef811c1f6823f6b8d1e0",
       "targetUrl": null,
       "targetHash": null
     },
@@ -908,6 +968,11 @@
     },
     "og:/images/resources/my-personal-os-lives-in-a-folder/cover-mascotte.webp": {
       "sourceHash": "e1652b16857a4f48d3476c2a87d5133edbb057496b665ad173b5ab1cfc4b4b7d",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/openclaw/cover-mascotte.webp": {
+      "sourceHash": "c91a43d85553729ce280fc7931fcecda064f093f286f81ef9474369b12d880c1",
       "targetUrl": null,
       "targetHash": null
     },
@@ -978,6 +1043,11 @@
     },
     "og:/images/resources/veille-ia-automatique/cover.png": {
       "sourceHash": "7d124c15b66d7e6f3ca3b0223abbde550c44416889545c37b2a192461b427d8e",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/vibe-coding/cover-mascotte.webp": {
+      "sourceHash": "2e5294c971a866eb3d36afd64593ad22294bff0165c5b2e48d9bcc19ca908e33",
       "targetUrl": null,
       "targetHash": null
     },

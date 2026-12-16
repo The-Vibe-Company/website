@@ -45,7 +45,7 @@ Captain applies the same principle in its `plan` mode. It settles decisions with
 
 ### 2. Give the agents skills
 
-[Skillpack](/en/portfolio/skillpack) lets agents use lots of skills. Its CLI, presented on [skillpack.app](https://skillpack.app), installs and publishes portable agent skills. Captain is one of them. It depends on two others, `grilling` and `ship-pr-dev`.
+[Skillpack](/en/portfolio/skillpack) lets agents use lots of skills. Its CLI, presented on [skillpack.app](https://skillpack.app), installs and publishes portable agent skills. Captain is one of them. It depends on two others, `grilling` and `ship-pr-dev`. Skills are also why my team once left OpenClaw for Hermes, a story I tell in [choosing between OpenClaw, Hermes and a hosted agent](/en/resources/articles/openclaw-for-business).
 
 ### 3. Launch one equipped sandbox per ticket
 
