@@ -16,9 +16,9 @@ coverAlt: "The Vibe Company mascot at night, watching a wall of small experiment
 ogImage: /images/resources/autoresearch-moteur-de-recherche/cover-mascotte.webp
 ---
 
-Karpathy's autoresearch is a loop in which an AI agent tests code changes alone and keeps only the ones that improve a metric. It works beyond model training as long as you lock the evaluation before the loop starts: on a media client's search engine, 508 runs gained 8.5 points of nDCG@10, with 31% less vector memory. That score rises when the right documents reach the top ten results. Here it covers topics never seen during tuning.
+Karpathy's autoresearch is a loop in which an AI agent tests code changes alone and keeps only the ones that improve a metric. In this test on a media client's search engine, it worked beyond model training, with the evaluation locked before the loop: 508 runs gained 8.5 points of nDCG@10, with 31% less vector memory. nDCG@10 is a score between 0 and 1 that rises when the right documents reach the top ten results. Here it is measured on topics never seen during tuning.
 
-The trap is the measurement. Tobi Lütke said it about his own run at Shopify: "This is probably somewhat overfit".
+The trap is the measurement: a gain on the tuning set can be nothing more than overfitting.
 
 I ran the loop in late November on Quivr, The Vibe Company's open-source engine. This article covers the locks I set before the first run, the before/after table, and what the loop still can't see.
 
@@ -43,7 +43,7 @@ The same article notes that the agent "also does ugly hacks sometimes, like remo
 The test on Quivr follows that recipe. Compared with the original repo:
 
 - **What stays**: an agent that edits the code, a short run, a keep/discard gate, an evaluation out of its reach.
-- **What changes**: nDCG@10 and a Pareto tuple instead of val_bpb, no model to train, a gate that includes latency and licence, a human who picks the tier.
+- **What changes**: nDCG@10 and a Pareto tuple instead of val_bpb, no model to train, a gate that includes latency and licence, a human who chooses between the fast tier and the deep tier (table below).
 
 ## Where did the test run?
 
@@ -71,7 +71,7 @@ At this client, the split gives 11 working topics, where the agents tune, and 7 
 
 Quivr publishes this gate in its public harness ([PR #4081](https://github.com/The-Vibe-Company/quivr/pull/4081)): zero query failures, an nDCG@10 of at least 0.99 times the champion's, a p95 under 400 ms on the worst query set.
 
-The campaign was coordinated with Captain, my skill for [AI agent orchestration](/en/resources/articles/ai-agent-orchestration), which launches its sub-agents in Armada, The Vibe Company's cloud-sandbox agent tool. With those locks, the loop can run all night without lying to me.
+The campaign relied on Captain, my skill for [AI agent orchestration](/en/resources/articles/ai-agent-orchestration). With those locks, the loop can run all night without lying to me.
 
 ## Which ideas did the loop keep or discard in 508 runs?
 

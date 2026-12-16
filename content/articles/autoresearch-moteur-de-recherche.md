@@ -16,9 +16,9 @@ coverAlt: "La mascotte The Vibe Company, de nuit, regarde un mur de petites fich
 ogImage: /images/resources/autoresearch-moteur-de-recherche/cover-mascotte.webp
 ---
 
-L'autoresearch de Karpathy est une boucle où un agent IA teste seul des changements de code et ne garde que ceux qui améliorent une métrique. Elle marche hors entraînement de modèle si vous verrouillez l'évaluation avant la boucle : sur le moteur de recherche d'un client média, 508 essais ont gagné 8,5 points de nDCG@10, avec 31 % de mémoire vectorielle en moins. Cette note monte quand les bons documents ouvrent les dix premiers résultats. Ici, elle porte sur des sujets jamais vus pendant le réglage.
+L'autoresearch de Karpathy est une boucle où un agent IA teste seul des changements de code et ne garde que ceux qui améliorent une métrique. Dans ce test sur le moteur de recherche d'un client média, elle a marché hors entraînement de modèle, avec l'évaluation verrouillée avant la boucle : 508 essais ont gagné 8,5 points de nDCG@10, avec 31 % de mémoire vectorielle en moins. Le nDCG@10 est une note entre 0 et 1 qui monte quand les bons documents ouvrent les dix premiers résultats. Ici, elle est mesurée sur des sujets jamais vus pendant le réglage.
 
-Le piège est dans la mesure. Tobi Lütke l'a écrit de son propre essai chez Shopify : « This is probably somewhat overfit ».
+Le piège est dans la mesure : un gain sur le jeu de réglage peut n'être que du surajustement.
 
 J'ai fait tourner cette boucle fin novembre sur Quivr, le moteur open source de The Vibe Company. Cet article détaille les verrous posés avant le premier essai, le tableau avant/après et ce que la boucle ne voit toujours pas.
 
@@ -43,7 +43,7 @@ Le même article note que l'agent « also does ugly hacks sometimes, like removi
 Le test sur Quivr suit cette recette. Face au dépôt d'origine :
 
 - **Ce qui reste** : un agent qui modifie le code, un essai court, une porte « garder ou jeter », une évaluation hors de sa portée.
-- **Ce qui change** : le nDCG@10 et un tuple de Pareto à la place de val_bpb, aucun modèle à entraîner, une porte qui inclut la latence et la licence, un humain qui choisit le palier.
+- **Ce qui change** : le nDCG@10 et un tuple de Pareto à la place de val_bpb, aucun modèle à entraîner, une porte qui inclut la latence et la licence, un humain qui choisit entre le palier rapide et le palier profond (tableau plus bas).
 
 ## Sur quel terrain le test a-t-il tourné ?
 
@@ -71,7 +71,7 @@ Chez ce client, la coupe donne 11 sujets de travail, où les agents règlent, et
 
 Quivr publie cette porte dans son harnais public ([PR #4081](https://github.com/The-Vibe-Company/quivr/pull/4081)) : zéro requête en échec, un nDCG@10 au moins égal à 0,99 fois celui du champion, un p95 sous 400 ms sur le pire jeu de requêtes.
 
-La campagne était coordonnée avec Captain, mon skill d'[orchestration d'agents](/fr/resources/articles/orchestrateur-ia-agents), qui lance ses sous-agents dans Armada, l'outil d'agents en sandbox cloud de The Vibe Company. Avec ces verrous, la boucle peut tourner toute la nuit sans me mentir.
+La campagne s'appuyait sur Captain, mon skill d'[orchestration d'agents](/fr/resources/articles/orchestrateur-ia-agents). Avec ces verrous, la boucle peut tourner toute la nuit sans me mentir.
 
 ## Que garde et que jette la boucle sur 508 essais ?
 
