@@ -370,6 +370,19 @@ export const getRelatedContent = cache((type: string, slug: string, limit = 3): 
   const isVictorStory = current.series === 'victor-story'
   const sameCategory = pool.filter((item) => (item.series === 'victor-story') === isVictorStory)
 
+  // A series reads in order: a Victor's Story article suggests its neighbours
+  // (nearest day first, the next one before the previous one) rather than the
+  // newest posts, otherwise the older days never get a link from a sibling.
+  // Articles without a day keep their order and go last (the sort is stable).
+  const currentDay = current.seriesDay
+  if (isVictorStory && currentDay !== undefined) {
+    const distance = (item: ContentEntry) =>
+      item.seriesDay === undefined ? Infinity : Math.abs(item.seriesDay - currentDay)
+    sameCategory.sort(
+      (a, b) => distance(a) - distance(b) || (b.seriesDay ?? 0) - (a.seriesDay ?? 0),
+    )
+  }
+
   return (sameCategory.length > 0 ? sameCategory : pool).slice(0, limit)
 })
 
