@@ -373,14 +373,22 @@ export const getRelatedContent = cache((type: string, slug: string, limit = 3): 
   // A series reads in order: a Victor's Story article suggests its neighbours
   // (nearest day first, the next one before the previous one) rather than the
   // newest posts, otherwise the older days never get a link from a sibling.
+  // Two days equally far, beyond the direct neighbours, go to the nearest end
+  // of the series (the earlier day when the article sits in the first half or
+  // right in the middle, the later day otherwise): without that the first day
+  // would only ever be suggested by the second one.
   // Articles without a day keep their order and go last (the sort is stable).
   const currentDay = current.seriesDay
   if (isVictorStory && currentDay !== undefined) {
+    const days = [currentDay, ...sameCategory.flatMap((item) => item.seriesDay ?? [])]
+    const towardStart = currentDay - Math.min(...days) <= Math.max(...days) - currentDay
     const distance = (item: ContentEntry) =>
       item.seriesDay === undefined ? Infinity : Math.abs(item.seriesDay - currentDay)
-    sameCategory.sort(
-      (a, b) => distance(a) - distance(b) || (b.seriesDay ?? 0) - (a.seriesDay ?? 0),
-    )
+    sameCategory.sort((a, b) => {
+      if (distance(a) !== distance(b)) return distance(a) - distance(b)
+      const laterFirst = (b.seriesDay ?? 0) - (a.seriesDay ?? 0)
+      return distance(a) > 1 && towardStart ? -laterFirst : laterFirst
+    })
   }
 
   return (sameCategory.length > 0 ? sameCategory : pool).slice(0, limit)

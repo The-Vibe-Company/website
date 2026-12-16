@@ -5,13 +5,11 @@ import { getContentByType, getRelatedContent } from './content-source'
 // <= 2 incoming internal links: every article of the series suggested the same
 // 3 newest posts (D12, D11, D10), so the older days never got a sibling link.
 // The "keep reading" block of a series article must follow the series instead:
-// its nearest neighbours, next then previous.
+// its nearest neighbours, next then previous, then the day two steps away on
+// the side of the nearest end of the series, so the first and the last day are
+// suggested by two articles too.
 const SERIES = 'victor-story'
 const MIN_INCOMING_SERIES_LINKS = 2
-// The opening day is the one exception: with 3 suggestions and ties going to
-// the later day, only the day right after it is close enough to link back
-// (D2 suggests D3, D1, D4). It gets that one link, never zero.
-const MIN_INCOMING_SERIES_LINKS_FIRST_DAY = 1
 // A classic French article, outside of any series.
 const CLASSIC_SLUG = 'roi-ia'
 
@@ -42,9 +40,6 @@ test("a Victor's Story article links to its previous and next article in the ser
 })
 
 test("every Victor's Story article is suggested by at least 2 other articles of the series", () => {
-  const minimumFor = (article: (typeof seriesArticles)[number]) =>
-    article === seriesArticles[0] ? MIN_INCOMING_SERIES_LINKS_FIRST_DAY : MIN_INCOMING_SERIES_LINKS
-
   const underLinked = seriesArticles
     .map((article) => {
       const sources = seriesArticles
@@ -53,10 +48,10 @@ test("every Victor's Story article is suggested by at least 2 other articles of 
         .map((other) => other.slug)
       return { article, sources }
     })
-    .filter(({ article, sources }) => sources.length < minimumFor(article))
+    .filter(({ sources }) => sources.length < MIN_INCOMING_SERIES_LINKS)
     .map(
       ({ article, sources }) =>
-        `${article.slug} (D${article.seriesDay}): ${sources.length} incoming series link(s) [${sources.join(', ')}], expected at least ${minimumFor(article)}`,
+        `${article.slug} (D${article.seriesDay}): ${sources.length} incoming series link(s) [${sources.join(', ')}], expected at least ${MIN_INCOMING_SERIES_LINKS}`,
     )
   expect(underLinked).toEqual([])
 })
