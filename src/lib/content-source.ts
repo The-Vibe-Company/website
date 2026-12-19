@@ -391,6 +391,23 @@ export const getRelatedContent = cache((type: string, slug: string, limit = 3): 
     })
   }
 
+  // A classic article suggests the articles sharing the most topics with it,
+  // then those written in its own language before the other-language fallback
+  // versions, then the newest (the sort is stable). Without that every classic
+  // page linked the same 3 newest posts and older articles never got a link.
+  // An article without topics keeps the newest first, same language first.
+  // Skills keep their own order.
+  if (current.type === 'article' && !isVictorStory) {
+    const normalize = (topics: string[] = []) => topics.map((t) => t.trim().toLowerCase())
+    const currentTopics = new Set(normalize(current.topics).filter(Boolean))
+    const shared = (item: ContentEntry) =>
+      new Set(normalize(item.topics).filter((t) => currentTopics.has(t))).size
+    const otherLanguage = (item: ContentEntry) => (item.language === current.language ? 0 : 1)
+    sameCategory.sort(
+      (a, b) => shared(b) - shared(a) || otherLanguage(a) - otherLanguage(b),
+    )
+  }
+
   return (sameCategory.length > 0 ? sameCategory : pool).slice(0, limit)
 })
 
