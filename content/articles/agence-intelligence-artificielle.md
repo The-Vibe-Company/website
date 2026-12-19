@@ -1,12 +1,13 @@
 ---
 title: "Agence intelligence artificielle : 3 étapes d'une mission"
 seoTitle: "Agence intelligence artificielle : 3 étapes d'une mission"
+seoDescription: "Agence IA : audit, prototype puis mise en production. Projets de 10 000 à 300 000 ou 400 000 €, livrables à exiger et 6 questions à poser avant de choisir."
 slug: agence-intelligence-artificielle
 translationKey: what-an-ai-agency-does
 language: fr
 summary: "Agence IA : audit, prototype, mise en production. Rôles, livrables (code, prompts, évals) et cas Monka quand il faut ralentir."
 publishedAt: 2026-11-06
-dateModified: 2026-11-10
+dateModified: 2026-12-17
 complexity: beginner
 topics: AI Adoption, Strategy, AI Agents
 coverImage: /images/resources/agence-intelligence-artificielle/cover-mascotte.webp
@@ -27,7 +28,9 @@ Chez [Monka](/fr/case-studies/monka), l'app des aidants est partie en production
 - Le goulot se trouve souvent chez le client, du côté du référent métier.
 :::
 
-## C'est quoi une agence IA : elle conçoit, construit et déploie pour d'autres entreprises
+*Mis à jour le 17 décembre 2026 : prix d'un projet, questions reformulées et FAQ complétée.*
+
+## C'est quoi une agence IA ?
 
 Une **agence d'intelligence artificielle** (ou agence IA) est une équipe qui prend un besoin métier et le transforme en système IA utilisable : agent, RAG sur documents, automatisation branchée sur vos outils, produit complet. Elle travaille pour d'autres entreprises.
 
@@ -63,7 +66,7 @@ On clarifie d'abord le problème. Dans les 65 entretiens menés par la [RAND](ht
 
 Le cadrage livre en général des cas d'usage priorisés, un périmètre et un hors périmètre, une esquisse d'architecture, une estimation et des critères de succès. Les parcours publics suivent souvent la même logique (audit, priorisation, prototype, développement), par exemple [celui résumé par Jayd](https://www.jayd.ai/meilleures-agences-ia-france-2026).
 
-Bpifrance subventionne un [Diag Data IA](https://www.bpifrance.fr/catalogue-offres/diag-data-ia) de 8 jours avec un expert agréé. Le devis est plafonné à 10 000 € HT, avec 40 % de subvention, soit 6 000 € HT de reste à charge, pour les PME et ETI de 10 à 2 000 ETP qui font au moins 1 M€ de chiffre d'affaires et ont plus d'un an d'existence. Rapporté aux 8 jours, ce plafond donne 10 000 / 8 = 1 250 € HT par jour (calcul fait par TVC, non publié par Bpifrance). C'est un étalon utile pour juger le prix d'un cadrage.
+Bpifrance subventionne un [Diag Data IA](https://www.bpifrance.fr/catalogue-offres/diag-data-ia) de 8 jours avec un expert agréé. Le devis est plafonné à 10 000 € HT, avec 40 % de subvention, soit 6 000 € HT de reste à charge, pour les PME et ETI de 10 à 2 000 ETP qui font au moins 1 M€ de chiffre d'affaires et ont plus d'un an d'existence.
 
 Si le cadrage ne produit rien de testable, vous payez de la procrastination.
 
@@ -110,7 +113,13 @@ Le champ de l'Insee couvre les entreprises de 10 salariés ou plus des secteurs 
 
 On ne dénigre personne. Un mauvais match perd du temps des deux côtés. Le détail « qui pour quel projet » est dans le [comparatif honnête d'agences IA](/fr/resources/articles/meilleure-agence-ia-comparatif). Pour le local, voyez [Agence IA à Paris](/fr/agence-ia-paris).
 
-## Choisir son agence IA : 6 questions
+## Combien coûte une agence IA ?
+
+Chez The Vibe Company, un projet coûte de 10 000 € à 300 000 ou 400 000 €, selon le périmètre.
+
+Le prix suit le nombre d'étapes achetées : le cadrage seul, le prototype, ou jusqu'à la mise en production. Les intégrations au SI (CRM, ticketing, SSO, API internes) le font monter, tout comme le travail d'évaluation et de monitoring une fois l'outil en production. Pour un cadrage seul, le Diag Data IA de Bpifrance décrit plus haut sert de repère public : 8 jours, un devis plafonné à 10 000 € HT et 6 000 € HT de reste à charge après les 40 % de subvention.
+
+## Quelles questions poser pour choisir son agence IA ?
 
 Pour choisir le partenaire, posez ces 6 questions, tirées du guide [Agence IA, ESN ou freelance : comment choisir](/fr/resources/articles/choisir-agence-ia-esn-freelance).
 
@@ -143,13 +152,17 @@ Quelle que soit l'agence, le code, les prompts et les jeux d'évaluation apparti
 
 Une agence IA est une équipe externe. Elle transforme un besoin métier en système IA utilisable, comme un agent, un RAG sur documents, une automatisation branchée sur vos outils ou un produit complet. Elle conçoit, construit et déploie pour d'autres entreprises, et mène un cas d'usage jusqu'à l'outil en production, avec intégration au système existant et suivi de la qualité.
 
+### Combien coûte une agence IA ?
+
+Chez The Vibe Company, un projet coûte de 10 000 € à 300 000 ou 400 000 €, selon les étapes achetées, les intégrations au SI et le suivi en production. Pour un cadrage seul, le Diag Data IA de Bpifrance sert de repère : 6 000 € HT de reste à charge.
+
 ### Une agence IA entraîne-t-elle des modèles ?
 
 Le plus souvent, non : elle intègre des modèles existants (RAG, agents, outils). L'entraînement ou le fine-tuning lourd est l'exception, souvent chez l'éditeur de modèles ou un labo dédié.
 
 ### Combien de temps dure le cadrage ?
 
-Ça dépend du besoin. Ce qui compte, c'est d'avoir un livrable testable à la fin, quel que soit le nombre de semaines.
+La durée du cadrage dépend du besoin. Il existe un repère public : le Diag Data IA de Bpifrance dure 8 jours. Ce qui compte, c'est d'avoir un livrable testable à la fin, quel que soit le nombre de semaines.
 
 ### Quelle différence avec une agence d'automatisation no-code ?
 

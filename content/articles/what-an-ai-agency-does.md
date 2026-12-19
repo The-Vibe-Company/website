@@ -1,12 +1,13 @@
 ---
 title: "What an AI agency does: 3 steps of an engagement"
 seoTitle: "AI agency: 3 steps from audit to production"
+seoDescription: "AI agency: audit, prototype, then production. Projects from €10,000 to €300,000 or €400,000, the deliverables to demand and 6 questions to ask first."
 slug: what-an-ai-agency-does
 translationKey: what-an-ai-agency-does
 language: en
 summary: "AI agency: audit, prototype, production. Roles, deliverables (code, prompts, evals), and the Monka case on when to slow down."
 publishedAt: 2026-11-06
-dateModified: 2026-11-10
+dateModified: 2026-12-17
 complexity: beginner
 topics: AI Adoption, Strategy, AI Agents
 coverImage: /images/resources/agence-intelligence-artificielle/cover-mascotte.webp
@@ -27,7 +28,9 @@ At [Monka](/en/case-studies/monka), the caregiver app went into production on Ma
 - The bottleneck often sits with the client, on the business owner's side.
 :::
 
-## What is an AI agency: it designs, builds, and deploys for other companies
+*Updated on 17 December 2026: project pricing, reworded questions and a fuller FAQ.*
+
+## What is an AI agency?
 
 An **artificial intelligence agency** (or AI agency) is a team that takes a business need and turns it into a usable AI system: an agent, [RAG over documents](/en/resources/articles/enterprise-rag), automation wired into your tools, a full product. It works for other companies.
 
@@ -63,7 +66,7 @@ First, clarify the problem. In the 65 interviews [RAND](https://www.rand.org/pub
 
 Scoping usually delivers prioritized use cases, an in-scope and out-of-scope list, an architecture sketch, an estimate, and success criteria. Public playbooks often follow the same logic (audit, prioritization, prototype, build), for example [the one summarized by Jayd](https://www.jayd.ai/meilleures-agences-ia-france-2026).
 
-Bpifrance, the French public investment bank, subsidizes an 8-day [Diag Data IA](https://www.bpifrance.fr/catalogue-offres/diag-data-ia) with an approved expert. The quote is capped at €10,000 excl. VAT, with a 40% subsidy, leaving €6,000 excl. VAT to pay, for SMEs and mid-market companies with 10 to 2,000 FTEs, at least €1M in revenue, and over a year in business. Spread over the 8 days, that cap comes to 10,000 / 8 = €1,250 excl. VAT per day (a calculation done by TVC, not published by Bpifrance). It's a useful benchmark for pricing a scoping phase.
+Bpifrance, the French public investment bank, subsidizes an 8-day [Diag Data IA](https://www.bpifrance.fr/catalogue-offres/diag-data-ia) with an approved expert. The quote is capped at €10,000 excl. VAT, with a 40% subsidy, leaving €6,000 excl. VAT to pay, for SMEs and mid-market companies with 10 to 2,000 FTEs, at least €1M in revenue, and over a year in business.
 
 If scoping produces nothing testable, you're paying for procrastination.
 
@@ -110,7 +113,13 @@ Insee's scope covers companies with 10 or more employees in mainly market sector
 
 Nobody gets bashed here. A bad match wastes both sides' time. Who fits which project is in the [honest AI agency comparison](/en/resources/articles/best-ai-consulting-firms-france). Locally, see [AI agency in Paris](/en/ai-agency-paris).
 
-## Choosing your AI agency: 6 questions
+## What does an AI agency cost?
+
+At The Vibe Company, projects range from €10,000 to €300,000 or €400,000, depending on scope.
+
+The price follows how many steps you buy: scoping only, a prototype, or the whole way to production. IT integrations (CRM, ticketing, SSO, internal APIs) push it up, and so does the evaluation and monitoring work once the tool is in production. For scoping alone, the Bpifrance Diag Data IA described above is a public reference point: 8 days, a quote capped at €10,000 excl. VAT, and €6,000 excl. VAT left to pay after the 40% subsidy.
+
+## Which questions should you ask before choosing an AI agency?
 
 To choose the partner, ask these 6 questions, taken from the guide [AI agency, IT services firm, or freelancer: how to choose](/en/resources/articles/how-to-choose-an-ai-agency).
 
@@ -143,15 +152,19 @@ Whatever the agency, the code, the prompts, and the evaluation sets belong to th
 
 An AI agency is an external team. It turns a business need into a usable AI system, like an agent, RAG over documents, automation wired into your tools, or a full product. It designs, builds, and deploys for other companies, and takes a use case to a tool in production, with integration into the existing system and quality tracking.
 
+### What does an AI agency cost?
+
+At The Vibe Company, an AI agency project costs €10,000 to €300,000 or €400,000, depending on the steps bought, the IT integrations and the follow-up in production. For scoping alone, Bpifrance's Diag Data IA is a reference point: €6,000 excl. VAT left to pay on a €10,000 cap.
+
 ### Does an AI agency train models?
 
 Most of the time, no: it integrates existing models (RAG, agents, tools). Training or heavy fine-tuning is the exception, often at the model vendor or a dedicated lab.
 
-### How long does scoping take?
+### Is there a standard length for scoping?
 
-It depends on the need. What matters is having a testable deliverable at the end, whatever the number of weeks.
+No, the length of scoping depends on the need. There is one public reference point: Bpifrance's Diag Data IA runs for 8 days. What matters is having a testable deliverable at the end, whatever the number of weeks.
 
-### How is this different from a no-code automation agency?
+### What sets an AI agency apart from a no-code automation agency?
 
 An automation agency mostly chains no-code tools (Make, Zapier…). An engineering AI agency builds systems wired into your data and your IT systems (agents, RAG, evaluations). The two can coexist. Risk and ownership differ.
 
