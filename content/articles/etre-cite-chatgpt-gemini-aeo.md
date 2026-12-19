@@ -1,12 +1,13 @@
 ---
-title: "Être cité par ChatGPT : 6 mythes AEO vérifiés aux sources"
-seoTitle: "Être cité par ChatGPT : 6 mythes AEO et leurs preuves"
+title: "Comment être cité par ChatGPT et Gemini : ce qui marche"
+seoTitle: "Comment être cité par ChatGPT et Gemini : ce qui marche"
+seoDescription: "Comment être cité par ChatGPT et Gemini : réglage OAI-SearchBot, règles Google AI Overviews, suivi des citations et 6 mythes AEO vérifiés aux sources."
 slug: etre-cite-chatgpt-gemini-aeo
 translationKey: aeo-chatgpt-citations
 language: fr
-summary: "Être cité par ChatGPT et Gemini : 6 idées reçues sur l'AEO tranchées avec la documentation d'OpenAI et de Google et l'étude SE Ranking."
+summary: "Comment être cité par ChatGPT et Gemini : réglage OAI-SearchBot, règles Google AI Overviews, suivi des citations et 6 mythes AEO vérifiés aux sources."
 publishedAt: 2026-10-28
-dateModified: 2026-11-10
+dateModified: 2026-12-18
 complexity: intermediate
 topics: Answer Engines, AI Search, Content Marketing
 coverImage: /images/resources/etre-cite-chatgpt-gemini-aeo/cover-mascotte.webp
@@ -26,9 +27,7 @@ Vos acheteurs posent déjà leurs questions dans ChatGPT, Gemini et les AI Overv
 - Le ratio de 3,5 publié par SE Ranking est une corrélation observée dans son corpus.
 :::
 
-**Comment on sait.** Chaque verdict renvoie à une page officielle d'OpenAI ou de Google, au papier GEO ou à l'étude SE Ranking, toutes relues le 9 novembre 2026. Cet article ne contient aucune mesure de citations faite par The Vibe Company. En fin d'article, The Vibe Company propose de cartographier vos pages citables : l'auteur a donc un intérêt dans le sujet.
-
-## Être cité par ChatGPT : 6 idées reçues tranchées par les sources
+## Ce qui fait vraiment citer une page par ChatGPT (6 mythes vérifiés)
 
 Chaque idée reçue de ce tableau se confronte à une source primaire, avec un verdict en une ligne. Le compte de 6 est un choix de l'article, qui retient les idées reçues de la version publiée et des résultats Google du 9 novembre 2026.
 
@@ -41,7 +40,7 @@ Chaque idée reçue de ce tableau se confronte à une source primaire, avec un v
 | « Le SEO est mort / AEO le remplace » | Faux : mêmes fondamentaux | Google, AI features and your website |
 | « GEO garantit +40 % » et « il faut 32 k backlinks » | Faux : labo sur GEO-bench, corrélation SE Ranking | Papier GEO, étude SE Ranking |
 
-## OAI-SearchBot est le seul des 3 bots OpenAI qui pilote ChatGPT Search
+## Quel bot OpenAI pilote ChatGPT Search ?
 
 ![Trois bots OpenAI : seul OAI-SearchBot pilote ChatGPT Search. Détaillé ci-dessous.](/images/resources/etre-cite-chatgpt-gemini-aeo/3-bots-openai-chatgpt-search.png){.diagram}
 
@@ -53,7 +52,7 @@ ChatGPT-User suit une autre logique. Il visite une page quand un utilisateur, ou
 
 **À la place.** Autorisez OAI-SearchBot dans robots.txt, puis vérifiez que votre CDN ou votre WAF laisse passer les IP de [searchbot.json](https://openai.com/searchbot.json). Réglez GPTBot à part, selon votre choix sur l'entraînement. Surveillez ensuite vos logs. Des bots IA absents des logs signalent un problème d'infrastructure.
 
-## Bing Webmaster Tools ne figure pas dans les critères d'éligibilité d'OpenAI
+## Faut-il Bing Webmaster Tools pour être cité par ChatGPT ?
 
 Beaucoup de guides français font de Bing Webmaster Tools une étape obligatoire pour être cité par ChatGPT. Le mythe circule jusque dans l'aperçu IA de Google, qui affirme que « ChatGPT Search s'appuie en grande partie sur l'index de Bing ». Pour OpenAI, la condition est ailleurs. La preuve tient dans les critères d'éligibilité de sa page d'aide [Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt), relue le 9 novembre 2026, à la partie « Make your website available in search results ». « To make a website eligible for inclusion, allow OAI-Searchbot to crawl the site and confirm that the website host or content delivery network allows traffic from OpenAI’s published searchbot IP addresses. »
 
@@ -61,7 +60,7 @@ Bing n'y figure pas. La même page prévient aussi que « Placement is not guara
 
 **À la place.** Vérifiez d'abord la règle OAI-SearchBot et l'accès des IP OpenAI chez votre hébergeur. Gardez Bing Webmaster Tools comme hygiène d'index, sans en attendre de citation.
 
-## llms.txt est une proposition, et SE Ranking lui trouve un impact négligeable
+## Un fichier llms.txt aide-t-il à être cité ?
 
 Un fichier llms.txt ne garantit aucune citation, et OpenAI ne le documente pas comme une exigence pour apparaître dans ChatGPT Search. Le fichier [llms.txt](https://llmstxt.org/) est une proposition publique, que son site présente ainsi (« This is v2 of the proposal »). Elle se distingue de robots.txt, puisque « robots.txt and llms.txt have different purposes ». Ses auteurs le destinent surtout à l'inférence des modèles.
 
@@ -69,7 +68,7 @@ L'étude [SE Ranking](https://seranking.com/fr/blog/comment-se-referencer-sur-ch
 
 **À la place.** Traitez llms.txt comme un bonus de découverte, une fois réglés le crawl et les preuves. Un schema inventé ne remplace pas non plus ces bases.
 
-## Google-Extended règle l'entraînement, le contrôle Search generative AI règle les AI Overviews
+## Google-Extended contrôle-t-il les AI Overviews de Google ?
 
 ![Deux leviers Google : Search generative AI pour les AI Overviews, Google-Extended pour l'entraînement. Détaillé ci-dessous.](/images/resources/etre-cite-chatgpt-gemini-aeo/2-leviers-google-ai-overviews.png){.diagram}
 
@@ -81,7 +80,7 @@ On en déduit que bloquer Google-Extended ne retire pas un site des AI Overviews
 
 **À la place.** Laissez le contrôle Search generative AI sur « Include », sauf raison métier forte d'exclure. Décidez de Google-Extended séparément, en sachant qu'il compte pour Gemini Apps.
 
-## AI Overviews et AI Mode reposent sur les exigences techniques du SEO
+## Sur quoi Google AI Overviews et AI Mode choisissent-ils leurs sources ?
 
 L'AEO ne remplace pas le SEO côté Google, selon la page [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features). Pour servir de lien dans les AI Overviews ou AI Mode, une page doit être indexée et éligible à un extrait. Google conclut que « There are no additional technical requirements ». Il n'existe donc pas de markup « AI-only » secret.
 
@@ -98,7 +97,7 @@ Inutile d'inventer un « site AEO ». Une page citable répond en quelques phras
 5. Études de cas avec résultats nommés, comme [LocService](/fr/case-studies/locservice).
 6. Pages de cadre réglementaire, sourcées, comme le cadre HDS pour la santé en France dans [IA et données de santé](/fr/resources/articles/ia-donnees-de-sante-hds).
 
-## Chiffres AEO : +40 % en labo sur GEO-bench, ×3,5 en corrélation chez SE Ranking
+## Que prouvent vraiment les études GEO (+40 %) et SE Ranking ?
 
 Le +40 % mesuré en labo sur GEO-bench et le ×3,5 de la corrélation SE Ranking valent chacun dans leur propre périmètre. Le [papier GEO (KDD 2024)](https://arxiv.org/abs/2311.09735) d'Aggarwal et al. rapporte jusqu'à 40 % de gain de visibilité dans les réponses des moteurs génératifs, dans ses expériences de labo sur le benchmark GEO-bench. Ce résultat ne promet rien à un client. Dans ces expériences, citations, citations de sources et statistiques sourcées aident.
 
@@ -106,7 +105,7 @@ L'étude SE Ranking du 23 janvier 2026 observe, par corrélation dans son corpus
 
 **À la place.** Visez des mentions authentiques dans les « core sources » de votre secteur. Forums, podcasts, médias sectoriels, GitHub et newsletters tech en font partie, avec YouTube ou les conférences quand le sujet s'y prête. Cherchez aussi des sites qui vous nomment comme source. Revérifiez ces mentions toutes les 3 à 4 semaines. Dans vos pages, sourcez chaque statistique. Si la source est secondaire, ajoutez un caveat ou retirez le chiffre.
 
-## Mesurer ses citations : le protocole recommandé rejoue 5 à 10 questions acheteur chaque mois
+## Quel protocole pour suivre ses citations dans ChatGPT et Gemini ?
 
 Ce guide recommande un protocole mensuel de 5 à 10 vraies questions d'acheteurs, un choix pratique sans étude derrière. Sans mesure, l'AEO reste du folklore. Le protocole se fait soi-même.
 
@@ -118,7 +117,7 @@ Ce guide recommande un protocole mensuel de 5 à 10 vraies questions d'acheteurs
 
 OpenAI prévient que « Search results and citations can be incomplete, outdated, or incorrect ». Ouvrez donc chaque source citée avant de la noter. Semrush AI Visibility, Mentions.so ou un toolkit OSS comme treg restent des options. Vous mesurez ainsi votre éligibilité et votre présence.
 
-## Checklist AEO : les gestes qui restent valables pour ChatGPT et Gemini
+## Checklist : rendre vos pages éligibles dans ChatGPT et Gemini
 
 Cette checklist reprend la rubrique À la place de chaque mythe, dans l'ordre où les vérifier.
 
@@ -158,6 +157,10 @@ Ce sont des produits distincts. AI Overviews et AI Mode sont des surfaces de Goo
 ### Peut-on garantir d'être cité ?
 
 Personne ne le peut. OpenAI écrit lui-même « Placement is not guaranteed ». On peut viser l'éligibilité et la pertinence, avec OAI-SearchBot, l'indexation Google et des pages claires. Aucune plateforme ne vend un placement garanti dans une réponse de modèle. Méfiez-vous des offres qui promettent de vous faire citer.
+
+### Pourquoi ma page n'est-elle plus citée par ChatGPT, et comment suivre les variations ?
+
+Une perte de citation vient le plus souvent de trois points à vérifier : OAI-SearchBot ou les IP de searchbot.json ont été bloqués par une règle CDN ou WAF, la page a perdu son indexabilité ou sa fraîcheur, ou un concurrent a publié une réponse plus directe sur la même question acheteur. OpenAI ne fournit pas d'historique des citations : suivez les variations en rejouant chaque mois les mêmes 5 à 10 questions acheteur dans ChatGPT et Gemini avec captures, ou via un outil de suivi comme Semrush AI Visibility, Mentions.so ou un toolkit open source comme treg.
 
 ## Cartographier vos pages citables
 
