@@ -1,11 +1,13 @@
 ---
-title: "Déployer Claude Code en entreprise : sécurité, réglages et méthode"
-seoTitle: "Déployer Claude Code en entreprise | The Vibe Company"
+title: "Déployer Claude Code en entreprise : sécurité et réglages"
+seoTitle: "Déployer Claude Code en entreprise : sécurité et réglages"
+seoDescription: "Déployer Claude Code en entreprise : réglages managés serveur ou MDM, permissions allow/ask/deny, gouvernance des données et pilote d'équipe mesuré."
 slug: deployer-claude-code-entreprise
 translationKey: claude-code-enterprise
 language: fr
-summary: "Déployer Claude Code en entreprise : réglages managés, permissions, données, pilote et mesure. Guide concret."
+summary: "Déployer Claude Code en entreprise : réglages managés serveur ou MDM, permissions allow/ask/deny, gouvernance des données et pilote d'équipe mesuré."
 publishedAt: 2026-10-13
+dateModified: 2026-12-21
 complexity: intermediate
 topics: AI Adoption, AI Agents, Engineering
 coverImage: /images/resources/deployer-claude-code-entreprise/cover-mascotte-v3.webp
@@ -13,85 +15,113 @@ coverAlt: "La mascotte remet des clés aux développeurs à l'entrée d'une cita
 ogImage: /images/resources/deployer-claude-code-entreprise/cover-mascotte-v3.webp
 ---
 
-[Installer Claude Code sur un poste](/fr/resources/articles/claude-code-installation) est rapide. Le déployer pour 50 ou 500 développeurs, avec des règles que la sécurité accepte, c'est un autre projet.
+Pour déployer Claude Code sur 50 à 500 postes, imposez vos règles via les réglages managés serveur ou votre MDM, verrouillez les permissions `allow`, `ask` et `deny` sur les secrets et `git push`, validez le périmètre de données avec votre DPO et votre RSSI, puis lancez un pilote mesuré sur une ou deux équipes avec un `CLAUDE.md` par dépôt.
 
-Voici ce qu'il faut décider avant de déployer : où vivent les réglages, ce que l'agent a le droit de faire, quelles données il voit, et comment savoir si ça vaut le coup. Tout ce qui concerne le produit vient de la [documentation officielle de Claude Code](https://code.claude.com/docs/en/settings) . Elle bouge vite, relisez-la au moment de déployer.
+*Mis à jour le 21 décembre 2026.*
 
-## Les quatre décisions à prendre avant d'ouvrir les accès
+[Installer Claude Code sur un poste](/fr/resources/articles/claude-code-installation) prend quelques minutes. Le déployer à l'échelle d'une DSI avec des règles validées par la sécurité demande une méthode claire. Tout ce qui concerne le produit vient de la [documentation officielle de Claude Code](https://code.claude.com/docs/en/settings). Relisez-la avant de déployer, car les réglages évoluent vite.
 
-1. **Quel plan et quelle authentification.** Les réglages gérés côté serveur sont réservés aux offres [Claude for Teams et Claude for Enterprise](https://code.claude.com/docs/en/server-managed-settings). Avec des clés API individuelles, vous perdez ce pilotage central.
-2. **Qui fixe les règles.** Côté Anthropic, seuls les rôles Owner ou Primary Owner peuvent modifier les réglages managés. Décidez qui les détient chez vous (souvent la plateforme ou la sécurité, pas chaque équipe).
-3. **Ce que l'agent peut exécuter sans demander.** C'est la décision la plus sensible. Commandes shell, accès réseau, fichiers interdits.
-4. **Comment vous mesurez.** Sans indicateur fixé au départ, le pilote finit sur une impression.
+:::summary{title="En bref"}
+- Les réglages gérés côté serveur demandent Claude for Teams ou Enterprise ; un parc équipé d'un MDM peut déployer les règles au niveau de l'OS.
+- Les règles managées priment sur les fichiers utilisateur et projet : un développeur peut les durcir, sans les assouplir.
+- Bloquez dès le départ les fichiers `.env` et les secrets, encadrez `git push` en confirmation ou refus, et autorisez lecture, tests et lint.
+- Démarrez par un pilote sur une ou deux équipes volontaires, un `CLAUDE.md` par dépôt et des indicateurs suivis chaque semaine.
+:::
 
-## Réglages managés : serveur ou poste ?
+## Quelles décisions prendre avant de déployer Claude Code ?
 
-Claude Code lit ses réglages dans plusieurs fichiers, du plus personnel au plus global, et l'organisation peut imposer les siens par-dessus ([doc Settings](https://code.claude.com/docs/en/settings)). Il y a deux façons de les imposer :
+Quatre arbitrages débloquent l'essentiel de la revue sécurité avant d'ouvrir le premier accès : le plan, le propriétaire des règles, l'autonomie accordée à l'agent et les indicateurs du pilote.
+
+1. **Quel plan et quelle authentification.** Les réglages gérés côté serveur sont réservés aux offres [Claude for Teams et Claude for Enterprise](https://code.claude.com/docs/en/server-managed-settings) (voir le [guide des tarifs Claude Code](/fr/resources/articles/claude-code-prix)). Des clés API individuelles font perdre ce pilotage central.
+2. **Qui fixe les règles.** Côté Anthropic, seuls les rôles Owner ou Primary Owner peuvent modifier les réglages managés. Désignez ce responsable en interne, en général l'équipe plateforme ou sécurité plutôt que chaque équipe produit.
+3. **Ce que l'agent exécute sans demander.** Cadrez les commandes shell, l'accès réseau et les fichiers interdits. C'est le point le plus sensible.
+4. **Comment mesurer le pilote.** Fixez vos indicateurs au départ. Sans eux, le bilan finit sur une impression.
+
+## Réglages managés serveur ou MDM : quelle option choisir ?
+
+Gardez votre MDM si vous gérez déjà votre parc de postes ; choisissez les réglages côté serveur si vous n'avez pas de MDM ou si des postes restent non gérés.
+
+Claude Code lit ses réglages dans plusieurs fichiers, du plus personnel au plus global, et l'organisation peut imposer les siens par-dessus ([doc Settings](https://code.claude.com/docs/en/settings)). Deux options existent :
 
 | Approche | Pour qui | Fonctionnement |
 | --- | --- | --- |
 | Réglages gérés côté serveur | Entreprises sans MDM, postes non gérés | Configurés dans la console claude.ai, récupérés au démarrage puis rafraîchis toutes les heures |
 | Réglages gérés sur le poste | Entreprises avec MDM ou gestion de parc | Déployés via les politiques de l'OS (préférences gérées macOS, registre Windows) ou des fichiers managés |
 
-Source : [Server-managed settings](https://code.claude.com/docs/en/server-managed-settings). Les postes doivent pouvoir joindre `api.anthropic.com` pour la version serveur.
+Source : [Server-managed settings](https://code.claude.com/docs/en/server-managed-settings). Les postes doivent joindre `api.anthropic.com` pour l'option serveur.
 
-Notre conseil : si vous avez déjà un MDM, utilisez-le. Les règles suivent alors le même circuit que le reste de votre politique de sécurité.
+Conseil pratique : privilégiez le MDM quand il existe. Vos règles Claude Code suivent alors le même circuit que le reste de votre politique sécurité.
 
-## Les permissions : allow, ask, deny
+## Quelles permissions autoriser, confirmer ou bloquer ?
 
-Claude Code distingue ce qu'il peut faire seul (`allow`), ce qui demande une confirmation (`ask`) et ce qui est interdit (`deny`) ([doc Permissions](https://code.claude.com/docs/en/permissions)). Une base raisonnable pour démarrer :
+Autorisez la lecture du dépôt et les tests locaux, demandez confirmation pour l'écriture et les appels réseau inconnus, et bloquez les secrets ainsi que les commandes de production.
+
+Claude Code distingue ce qu'il exécute seul (`allow`), ce qui demande confirmation (`ask`) et ce qui reste interdit (`deny`) ([doc Permissions](https://code.claude.com/docs/en/permissions)). Voici une base saine pour démarrer :
 
 | Catégorie | Règle de départ | Pourquoi |
 | --- | --- | --- |
-| Lecture du code du dépôt | allow | C'est le cœur de l'usage |
+| Lecture du code du dépôt | allow | Cœur de l'usage |
 | Tests, lint, build | allow | Commandes connues, sans effet externe |
 | Écriture de fichiers | ask au début, allow ensuite | Les équipes prennent confiance pendant le pilote |
 | Fichiers `.env`, secrets, clés | deny | L'agent n'en a pas besoin pour coder |
 | `git push`, déploiement, commandes de prod | deny ou ask | Garder un humain sur tout ce qui sort du poste |
 | Réseau vers des domaines inconnus | ask | Limiter les fuites et les dépendances surprises |
 
-Mettez ces règles dans les réglages managés. Un développeur pourra les durcir, pas les assouplir.
+Placez ces règles dans les réglages managés. Un développeur peut les durcir. Il ne peut pas les assouplir.
 
-## Les données : ce que l'agent voit vraiment
+## Quelles données voit Claude Code, et que vérifier avec le RSSI ?
 
-L'agent envoie au modèle le contexte dont il a besoin : morceaux de code, sorties de commandes, fichiers lus. Avant le pilote, posez trois questions à votre DPO et à votre RSSI :
+Claude Code envoie au modèle le contexte qu'il lit : morceaux de code, sorties de commandes et fichiers ouverts. Avant le pilote, posez trois questions à votre DPO et à votre RSSI :
 
-- **Quels dépôts sont concernés ?** Commencez par ceux qui ne contiennent ni données personnelles ni secrets en clair.
-- **Quelles conditions de conservation s'appliquent ?** Elles dépendent de votre contrat. Lisez-les dans vos conditions commerciales Anthropic, pas dans un article de blog (y compris celui-ci).
-- **Et les données sensibles ?** Pour des données de santé, le cadre HDS s'ajoute. On l'a détaillé dans [notre article sur l'IA et les données de santé](/fr/resources/articles/ia-donnees-de-sante-hds).
+- **Quels dépôts entrent dans le périmètre ?** Commencez par ceux sans données personnelles ni secrets en clair.
+- **Quelles conditions de conservation s'appliquent ?** Elles dépendent de votre contrat. Vérifiez-les directement dans vos conditions commerciales Anthropic.
+- **Et les données sensibles ?** Pour des données de santé en France, le cadre HDS s'ajoute. Le détail figure dans le [guide sur l'IA et les données de santé](/fr/resources/articles/ia-donnees-de-sante-hds).
 
-## Le pilote : une ou deux équipes
+## Quel pilote lancer pour 50 à 500 développeurs ?
 
-N'ouvrez pas l'accès à tout le monde le même jour. Un pilote qui tient la route :
+Ouvrez d'abord l'accès à une ou deux équipes volontaires sur des dépôts représentatifs mais non critiques, plutôt qu'à toute l'entreprise le même jour.
 
-1. **Choisir une ou deux équipes volontaires**, sur des dépôts représentatifs mais non critiques.
-2. **Écrire un fichier `CLAUDE.md` par dépôt** : conventions, commandes de test, pièges connus. Claude Code le lit au démarrage ([doc Memory](https://code.claude.com/docs/en/memory)). Souvent, c'est ce qui sépare un agent utile d'un agent qui improvise. Quand une section devient une procédure, passez-la en skill, et [décidez qui valide les skills avant de les diffuser](/fr/resources/articles/gouvernance-skills-claude-code).
-3. **Fixer deux ou trois indicateurs avant de commencer** : délai entre ticket et PR, part des PR qui passent la revue sans retouche majeure, temps passé sur les tâches répétitives (migrations, tests).
-4. **Faire un point chaque semaine** sur ce qui a bloqué : permissions trop strictes, contexte manquant, tâches mal choisies.
-5. **Décider à la fin** : élargir, ajuster, ou arrêter.
+1. **Choisir une ou deux équipes volontaires.** Prenez de vrais dépôts, hors chemins critiques de production.
+2. **Écrire un fichier `CLAUDE.md` par dépôt.** Documentez les conventions, les commandes de test et les pièges connus. Claude Code le lit au démarrage ([doc Memory](https://code.claude.com/docs/en/memory)). Ce contexte fait la différence entre un agent utile et un agent qui improvise. Quand une section devient une procédure récurrente, passez-la en skill et [décidez qui valide les skills avant diffusion](/fr/resources/articles/gouvernance-skills-claude-code).
+3. **Fixer deux ou trois indicateurs dès le départ.** Suivez le délai entre ticket et PR, la part des PR validées sans retouche majeure, et le temps passé sur les tâches répétitives (migrations, tests).
+4. **Faire un point chaque semaine.** Relevez les blocages : permissions trop strictes, contexte manquant ou tâches mal choisies.
+5. **Trancher à la fin du pilote.** Élargir, ajuster ou arrêter.
 
 ## Claude Code, Codex ou les deux ?
 
-Beaucoup d'entreprises testent aussi [Codex d'OpenAI](https://developers.openai.com/codex), qui a ses propres modes de sandbox et d'approbation. Le choix dépend surtout de vos contrats en cours et de votre politique de données. La méthode reste la même : réglages centralisés, permissions explicites, pilote mesuré. Si vos équipes utilisent plusieurs agents, gardez des règles équivalentes partout. Sinon, les usages filent vers l'outil le moins encadré.
+Le choix dépend surtout de vos contrats en cours et de votre politique de données ; la méthode de déploiement reste identique.
 
-## Ce qu'on fait chez The Vibe Company
+Beaucoup d'entreprises testent aussi [Codex d'OpenAI](https://developers.openai.com/codex), qui propose ses propres modes de sandbox et d'approbation. Gardez des réglages centralisés, des permissions explicites et un pilote mesuré dans tous les cas. Si vos équipes utilisent plusieurs agents, appliquez des règles équivalentes partout. Sinon, les usages glissent vers l'outil le moins encadré.
 
-The Vibe Company est une agence IA à Paris, fondée en 2024 par [Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly)](/fr/a-propos), passée par Y Combinator (W24). On a mené des dizaines de projets, avec trois spécialités : HDS et sécurité, frontend, DevOps.
+## Que prend en charge The Vibe Company sur un déploiement ?
 
-On utilise ces agents de code tous les jours pour livrer. Sur un déploiement, on s'occupe de la configuration des réglages managés et des permissions, l'écriture des `CLAUDE.md` avec vos équipes, et la formation pendant le pilote. Précision utile pour vos achats : on ne revendique aucune certification de sécurité.
+The Vibe Company est une [agence IA à Paris](/fr/agence-ia-paris), fondée en 2024 par [Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly)](/fr/a-propos), passée par Y Combinator (W24). L'équipe a mené des dizaines de projets sur trois spécialités : HDS et sécurité, frontend et DevOps.
+
+L'équipe utilise ces agents de code tous les jours pour livrer. Sur un déploiement, The Vibe Company configure les réglages managés et les permissions, rédige les `CLAUDE.md` avec vos équipes et forme les développeurs pendant le pilote. Précision utile pour vos achats : l'agence ne revendique aucun label sécurité externe.
 
 Une fois l'outil cadré, des agents peuvent aussi durcir votre produit dans la CI : voir [Agents IA et sécurité : durcir un SaaS, ses secrets et sa CI](/fr/resources/articles/agents-ia-durcir-saas).
 
 ## FAQ
 
-**Faut-il un plan Enterprise pour déployer Claude Code ?**
-Pas pour l'utiliser, mais les réglages gérés côté serveur demandent Claude for Teams ou Enterprise. Sans eux, il faut passer par votre MDM ou par des fichiers managés.
+### Faut-il un plan Enterprise pour déployer Claude Code ?
 
-**Un développeur peut-il contourner les règles ?**
-Les réglages managés ont la priorité sur les réglages utilisateur et projet, d'après la [documentation](https://code.claude.com/docs/en/settings). Ça ne remplace pas les contrôles habituels : droits sur les dépôts, protection des branches, revue de code.
+Non. Vous pouvez utiliser Claude Code sans plan Enterprise, mais les réglages gérés côté serveur exigent Claude for Teams ou Enterprise. Sans ces offres, passez par votre MDM ou par des fichiers managés.
 
-**Combien de temps pour un déploiement ?**
-Il faut configurer, puis mener un pilote avant d'élargir. La durée dépend surtout de vos circuits de validation sécurité.
+### Un développeur peut-il contourner les règles managées ?
+
+Non. Les réglages managés priment sur les réglages utilisateur et projet, d'après la [documentation officielle](https://code.claude.com/docs/en/settings). Maintenez vos contrôles habituels en complément : droits sur les dépôts, protection des branches et revue de code.
+
+### Quels contrôles de gouvernance IA offre Claude Code pour la DSI ?
+
+Les responsables de l'organisation imposent leurs règles via les réglages managés serveur ou le MDM, limitent leur modification aux rôles Owner et Primary Owner côté Anthropic, et cadrent commandes, fichiers et accès réseau avec `allow`, `ask` et `deny`. Les fichiers `CLAUDE.md` et la validation des skills encadrent ensuite l'usage quotidien.
+
+### Combien de temps prend un déploiement en entreprise ?
+
+Comptez deux étapes : la configuration initiale, puis un pilote mesuré avant d'élargir. La durée totale dépend surtout de vos circuits internes de validation sécurité.
+
+### Qui peut accompagner un déploiement Claude Code en entreprise ?
+
+Vos équipes plateforme et sécurité gardent la main sur les règles, et un partenaire externe peut accélérer la mise en place et la formation. The Vibe Company configure les réglages managés et les permissions, rédige les `CLAUDE.md` avec vos équipes et accompagne le pilote.
 
 ## Parlons de votre déploiement
 
