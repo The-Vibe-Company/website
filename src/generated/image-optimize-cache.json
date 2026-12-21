@@ -551,6 +551,21 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/pentest-ia-automatise/cover.webp": {
+      "sourceHash": "fce1a281ed940106e8a7ea84d2c0a12ea7fb7a28774abfa9cbd1db0d2a421c18",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/pentest-ia-automatise/monthly-ai-pentest-4-steps-en.png": {
+      "sourceHash": "24112cb71c3c76afd2320d0b152ab5a9dd4965154ce3cf67f61e987199995060",
+      "targetUrl": "/images/_optimized/resources/pentest-ia-automatise/monthly-ai-pentest-4-steps-en.webp",
+      "targetHash": "697889422736ebd5ff647023b7b18ee3ba6b156b62af36cb5792794c7d2e93f4"
+    },
+    "content:/images/resources/pentest-ia-automatise/pentest-mensuel-4-etapes-fr.png": {
+      "sourceHash": "72fd53d39705af9d1a87a1447fd83b3618415ef7248dfc3e219214fc815ca536",
+      "targetUrl": "/images/_optimized/resources/pentest-ia-automatise/pentest-mensuel-4-etapes-fr.webp",
+      "targetHash": "9a27d5c8270b524b3b6f7158d21eb32825cd2051533bd930447d62393daf02c1"
+    },
     "content:/images/resources/poc-agent-ia-production/cover-mascotte-v3.webp": {
       "sourceHash": "6fee3582119108fa852c4a7542beb1bfec31a99859dea38136d035dcf0327d04",
       "targetUrl": null,
@@ -978,6 +993,11 @@
     },
     "og:/images/resources/orchestrateur-ia-agents/cover-mascotte.webp": {
       "sourceHash": "6578e462a620c73fd9f1a3491304c56f4d0e82a240a730616a6ae10831df5321",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/pentest-ia-automatise/cover.webp": {
+      "sourceHash": "fce1a281ed940106e8a7ea84d2c0a12ea7fb7a28774abfa9cbd1db0d2a421c18",
       "targetUrl": null,
       "targetHash": null
     },
