@@ -2,7 +2,7 @@ import { teamAvatar, type TeamMemberKey } from "@/lib/team";
 
 /**
  * The careers drawn as lines on one time axis, meeting at The Vibe Company:
- * Stan's and Antoine's join at Quivr in 2023, Victor's comes in
+ * Stan's and Antoine's join at Quivr in 2023, Victor's and Baptiste's come in
  * later. Paper lines while the paths are apart, orange once they are shared.
  * Jobs are named above a line, studies below it. Decorative for assistive
  * tech beyond its label: every step is written out in the cards that follow.
@@ -59,15 +59,28 @@ export function TeamMap({ t }: { t: (key: string) => string }) {
         { year: 2025, label: "CMR" },
       ],
     },
+    {
+      key: "baptiste",
+      name: "Baptiste",
+      y: 384,
+      start: 2016,
+      d: `M${x(2016)} 384 H${x(2026.3)} C ${x(2026.8)} 384, ${x(2026.6)} ${VIBE_Y}, ${x(2027)} ${VIBE_Y}`,
+      stops: [
+        { year: 2016, label: "ESTP", study: true, bare: true },
+        { year: 2019, label: "KPMG" },
+        { year: 2023, label: "Engel & Völkers" },
+        { year: 2025, label: "MEOGROUP" },
+      ],
+    },
   ];
   const years = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
   const shared = `M${x(2023)} ${QUIVR_Y} H${x(2025.4)} C ${x(2025.8)} ${QUIVR_Y}, ${x(2025.65)} ${VIBE_Y}, ${x(2026)} ${VIBE_Y} H1300`;
 
   return (
-    <svg viewBox="0 0 1312 350" role="img" aria-label={t("alt")} className="block h-auto w-full">
+    <svg viewBox="0 0 1312 440" role="img" aria-label={t("alt")} className="block h-auto w-full">
       {years.map((year) => (
         <g key={year}>
-          <path d={`M${x(year)} 36 V338`} className="stroke-border" strokeWidth={1} />
+          <path d={`M${x(year)} 36 V428`} className="stroke-border" strokeWidth={1} />
           <text x={x(year)} y={20} textAnchor="middle" className="fill-muted-foreground font-mono text-[12px] tracking-[0.1em]">
             {year}
           </text>
@@ -77,8 +90,8 @@ export function TeamMap({ t }: { t: (key: string) => string }) {
       {lanes.map((lane) => (
         <path key={lane.key} d={lane.d} className="fill-none stroke-muted-foreground" strokeWidth={2} />
       ))}
-      <path d={shared} pathLength={100} className="schema-line fill-none stroke-brand" strokeWidth={5} />
-      <path d={shared} pathLength={100} className="schema-flow fill-none stroke-brand" strokeWidth={5} />
+      <path d={shared} pathLength={100} className="fill-none stroke-brand" strokeWidth={5} />
+      <path d={shared} pathLength={100} className="team-map-spark fill-none stroke-foreground" strokeWidth={5} />
 
       {lanes.map((lane) => (
         <g key={lane.key}>
@@ -126,6 +139,7 @@ export function TeamMap({ t }: { t: (key: string) => string }) {
       <text x={x(2026) + 6} y={VIBE_Y - 22} className="fill-foreground text-[20px] font-bold tracking-[-0.02em]">
         The Vibe Company
       </text>
+      <rect x={x(2027) - 6} y={VIBE_Y - 6} width={12} height={12} className="fill-brand" />
     </svg>
   );
 }

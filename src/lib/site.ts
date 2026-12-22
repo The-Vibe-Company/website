@@ -137,7 +137,7 @@ export const INDEXABLE_SPLIT_PATH_ROUTES: SplitPathRoute[] = [
     paths: TEAM_PATHS,
     title: "Team",
     description:
-      "The people who build at The Vibe Company: Stan Girard, Antoine Dewez and Victor Nivault, their careers, their skills and what each one does on a project.",
+      "The people who build at The Vibe Company: Stan Girard, Antoine Dewez, Victor Nivault and Baptiste Ofcard, their careers, their skills and what each one does on a project.",
     changeFrequency: "monthly",
     priority: 0.6,
   },

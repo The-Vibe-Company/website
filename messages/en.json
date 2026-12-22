@@ -2804,14 +2804,14 @@
   },
   "team": {
     "metaTitle": "Product and AI team in Paris | The Vibe Company",
-    "metaDescription": "Stan Girard, Antoine Dewez and Victor Nivault: their careers, their skills and what each of them does on your project.",
+    "metaDescription": "Stan Girard, Antoine Dewez, Victor Nivault and Baptiste Ofcard: their careers, their skills and what each of them does on your project.",
     "kicker": "The team",
     "title": "You talk to the people who build.",
     "lede": "The people who answer your questions are the ones who design, build and maintain your applications.",
     "map": {
       "title": "Different paths, the same team.",
       "sorbonne": "Paris 1, history and political science",
-      "alt": "Careers from 2016 to 2026: Stan and Antoine meet at Quivr in 2023, then Victor joins them in 2026 at The Vibe Company.",
+      "alt": "Careers from 2016 to 2027: Stan and Antoine meet at Quivr in 2023, then Victor in 2026 and Baptiste in 2027 join them at The Vibe Company.",
       "padok": "Padok, then Theodo"
     },
     "onYourProject": "On your project",
@@ -2959,6 +2959,51 @@
             "company": "Kedge Business School",
             "role": "Master in Management, logistics and purchasing",
             "years": "2019-2023"
+          }
+        ]
+      },
+      "baptiste": {
+        "role": "Project manager and developer",
+        "project": "He keeps the project on track: the calendar, the budget, the progress reviews. And he builds with the team.",
+        "skills": [
+          "Project management",
+          "Programme management",
+          "Budget tracking",
+          "Tenders, buyer side",
+          "Development"
+        ],
+        "experience": [
+          {
+            "company": "The Vibe Company",
+            "role": "Project manager and developer",
+            "years": "From January 2027"
+          },
+          {
+            "company": "MEOGROUP",
+            "role": "Consultant, operational performance and mobility",
+            "years": "2025-2026"
+          },
+          {
+            "company": "Engel & Völkers",
+            "role": "Luxury property adviser",
+            "years": "2023-2025"
+          },
+          {
+            "company": "KPMG",
+            "role": "Financial auditor, large accounts",
+            "years": "2019-2022"
+          }
+        ],
+        "education": [
+          {
+            "company": "ESTP",
+            "role": "Engineering degree, electrical and electronics",
+            "years": "2016-2019"
+          },
+          {
+            "company": "The University of Queensland",
+            "role": "Exchange year",
+            "years": "2018"
           }
         ]
       }

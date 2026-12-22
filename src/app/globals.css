@@ -1119,25 +1119,21 @@
   .offer-block-slide { animation: none; }
 }
 
-/* The team's map (TeamMap.tsx): a short orange dash runs along the shared
-   line, itself dimmed so the dash reads. Paths declare a length of 100. */
-@keyframes schema-flow {
-  from { stroke-dashoffset: 10; }
+/* The team's map (TeamMap.tsx): a short light runs along the shared orange
+   line. The path declares a length of 100. */
+@keyframes team-map-spark {
+  from { stroke-dashoffset: 3; }
   to { stroke-dashoffset: -100; }
 }
 
-.schema-line { opacity: 0.45; }
-
-.schema-flow {
-  stroke-dasharray: 10 200;
-  stroke-dashoffset: 10;
-  stroke-linecap: butt;
-  animation: schema-flow 3.6s ease-in-out infinite;
+.team-map-spark {
+  stroke-dasharray: 3 200;
+  stroke-dashoffset: 3;
+  animation: team-map-spark 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .schema-line { opacity: 1; }
-  .schema-flow { display: none; }
+  .team-map-spark { display: none; }
 }
 
 /* The homepage showcase (Showcase.tsx): the bar under the active kind of

@@ -9,6 +9,7 @@ export const TEAM_MEMBERS = [
   { key: "stan", name: "Stanislas Girard", linkedin: "https://www.linkedin.com/in/stan-girard/" },
   { key: "antoine", name: "Antoine Dewez", linkedin: "https://www.linkedin.com/in/antoine-dewez-367774157" },
   { key: "victor", name: "Victor Nivault", linkedin: "https://www.linkedin.com/in/victor-nivault-698a77217" },
+  { key: "baptiste", name: "Baptiste Ofcard", linkedin: undefined },
 ] as const;
 
 export type TeamMemberKey = (typeof TEAM_MEMBERS)[number]["key"];

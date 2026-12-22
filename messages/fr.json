@@ -2818,14 +2818,14 @@
   },
   "team": {
     "metaTitle": "Équipe produit et IA à Paris | The Vibe Company",
-    "metaDescription": "Stan Girard, Antoine Dewez et Victor Nivault : leurs parcours, leurs spécialités et ce que chacun fait sur votre projet.",
+    "metaDescription": "Stan Girard, Antoine Dewez, Victor Nivault et Baptiste Ofcard : leurs parcours, leurs spécialités et ce que chacun fait sur votre projet.",
     "kicker": "L’équipe",
     "title": "Vous parlez à ceux qui construisent.",
     "lede": "Ceux qui répondent à vos questions sont ceux qui dessinent, développent et maintiennent vos applications.",
     "map": {
       "title": "Des chemins différents, la même équipe.",
       "sorbonne": "Paris 1, histoire et science politique",
-      "alt": "Frise des parcours de 2016 à 2026 : Stan et Antoine se rejoignent chez Quivr en 2023, puis Victor les retrouve en 2026 chez The Vibe Company.",
+      "alt": "Frise des parcours de 2016 à 2027 : Stan et Antoine se rejoignent chez Quivr en 2023, puis Victor en 2026 et Baptiste en 2027 les retrouvent chez The Vibe Company.",
       "padok": "Padok, puis Theodo"
     },
     "onYourProject": "Sur votre projet",
@@ -2973,6 +2973,51 @@
             "company": "Kedge Business School",
             "role": "Programme Grande École, logistique et achat",
             "years": "2019-2023"
+          }
+        ]
+      },
+      "baptiste": {
+        "role": "Chef de projet et développeur",
+        "project": "Il tient le projet : le calendrier, le budget, les points d’avancement. Et il développe avec l’équipe.",
+        "skills": [
+          "Gestion de projet",
+          "Pilotage de programme",
+          "Suivi budgétaire",
+          "Appels d’offres côté acheteur",
+          "Développement"
+        ],
+        "experience": [
+          {
+            "company": "The Vibe Company",
+            "role": "Chef de projet et développeur",
+            "years": "Dès janvier 2027"
+          },
+          {
+            "company": "MEOGROUP",
+            "role": "Consultant, performance opérationnelle et mobilité",
+            "years": "2025-2026"
+          },
+          {
+            "company": "Engel & Völkers",
+            "role": "Conseiller en immobilier de prestige",
+            "years": "2023-2025"
+          },
+          {
+            "company": "KPMG",
+            "role": "Auditeur financier, grands comptes",
+            "years": "2019-2022"
+          }
+        ],
+        "education": [
+          {
+            "company": "ESTP",
+            "role": "Diplôme d’ingénieur, génie électrique et électronique",
+            "years": "2016-2019"
+          },
+          {
+            "company": "The University of Queensland",
+            "role": "Échange universitaire",
+            "years": "2018"
           }
         ]
       }
