@@ -246,6 +246,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/claude-sonnet-5-6/cover.webp": {
+      "sourceHash": "2d08ccfe546e620310a49d103aaeb9f47b4f84c757d21dada7636f62c0bd82c9",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/claude-vs-chatgpt-entreprise/choisir-claude-chatgpt-copilot.png": {
       "sourceHash": "17983995f70eb5993671109dcadaf331134feaca683ea9c09319fff3ddca3604",
       "targetUrl": "/images/_optimized/resources/claude-vs-chatgpt-entreprise/choisir-claude-chatgpt-copilot.webp",
@@ -873,6 +878,11 @@
     },
     "og:/images/resources/claude-opus-5-6/cover.webp": {
       "sourceHash": "15ec11763bdb3b62bda2954fee64753619b3624250adc72976fbc8fd83b7d86a",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/claude-sonnet-5-6/cover.webp": {
+      "sourceHash": "2d08ccfe546e620310a49d103aaeb9f47b4f84c757d21dada7636f62c0bd82c9",
       "targetUrl": null,
       "targetHash": null
     },
