@@ -1,0 +1,24 @@
+messages/fr.json
+  s_1f5e2b4fa879a8::t_5b5d648f893756 43
+  s_1f5e2b4fa879a8::t_14b7e12eedd137 38,42,2820
+DESIGN.md
+  s_1f5e2b4fa879a8::t_14b7e12eedd137 457
+messages/en.json
+  s_1f5e2b4fa879a8::t_74685a5901dc96 43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0788609c991896667cd291b29eda7382c7a8935d",
+  "prompts": {},
+  "sessions": {
+    "s_1f5e2b4fa879a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e47ca0b-ae1f-4d4f-81fa-d2909f1408f0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
