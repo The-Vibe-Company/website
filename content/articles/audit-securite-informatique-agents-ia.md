@@ -94,7 +94,7 @@ Le droit français pousse dans le même sens. [L'article 323-1 du Code pénal](h
 
 Une armée d'agents ne sait pas ce qu'elle a le droit de tester. Le périmètre, c'est vous qui le fixez, par écrit, avant le premier lancement.
 
-Elle ne tranche pas non plus. Les agents remontent des cas candidats et les sous-agents les confirment dans le code. Il faut encore quelqu'un pour valider chaque résultat, puis pour superviser le pentest si vous allez jusque-là.
+Elle ne tranche pas non plus. Les agents remontent des cas candidats et les sous-agents les confirment dans le code. Il faut encore quelqu'un pour valider chaque résultat, puis pour superviser le [pentest automatisé par IA](/fr/resources/articles/pentest-ia-automatise) si vous allez jusque-là.
 
 L'ordre des corrections vous revient aussi. Les agents proposent des quick fixes, mais choisir ce qui se corrige avant la mise en prod et ce qui attend reste votre décision.
 
