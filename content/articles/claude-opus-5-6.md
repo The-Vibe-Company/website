@@ -72,7 +72,7 @@ Restent les garde-fous, qu'Anthropic qualifie de « forts », sur Opus 5.6 comme
 Une lecture des chiffres publiés par Anthropic, pas un test maison :
 
 - Code agentique de longue durée et travail documentaire dense : Opus 5.6, devant GPT-6.3 Astra dans les chiffres d'Anthropic.
-- Budget serré : Sonnet 5.6, ou Opus 5.6 via la Batch API si le traitement peut attendre.
+- Budget serré : [Sonnet 5.6](/fr/resources/articles/claude-sonnet-5-6), ou Opus 5.6 via la Batch API si le traitement peut attendre.
 - Workflows métier : comparer avec Gemini 4 Neon, qui garde 8 points d'avance sur AutomationBench 1.5.
 - Organisation en ZDR : vérifier l'éligibilité avant toute bascule.
 

@@ -93,7 +93,7 @@ Les autres changements (sorties structurées, outil advisor, entre autres) sont 
 Cette grille découle des chiffres et de la documentation publiés par Anthropic. Aucun test maison ne l'appuie. Quatre critères ressortent.
 
 - **Budget.** À volume égal, Sonnet 5.6 coûte moitié moins par token.
-- **Nature des tâches.** Tâches bien cadrées et gros volumes : Sonnet 5.6. Opus 5.6 mène sur les quatre benchmarks du tableau : à retenir si cet écart, vérifié sur vos propres tâches, justifie le double du prix par token.
+- **Nature des tâches.** Tâches bien cadrées et gros volumes : Sonnet 5.6. [Opus 5.6](/fr/resources/articles/claude-opus-5-6) mène sur les quatre benchmarks du tableau : à retenir si cet écart, vérifié sur vos propres tâches, justifie le double du prix par token.
 - **Conformité.** Organisation en ZDR ? Vérifier son éligibilité avant de choisir Opus 5.6. Sonnet 5.6 n'apparaît pas dans la liste des modèles soumis à la rétention de 30 jours.
 - **Accès.** Sonnet 5.6 est disponible sans abonnement sur claude.ai. Opus 5.6 exige une offre payante.
 
