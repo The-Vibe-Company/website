@@ -1,0 +1,31 @@
+src/lib/team.ts
+  s_1f5e2b4fa879a8::t_2709ecaafd971f 12
+src/components/team/TeamMap.tsx
+  s_1f5e2b4fa879a8::t_2709ecaafd971f 5,62-74,80,83,93-94,142
+src/lib/site.ts
+  s_1f5e2b4fa879a8::t_2709ecaafd971f 140
+messages/en.json
+  s_1f5e2b4fa879a8::t_2709ecaafd971f 2807,2814,2964-3007
+  s_1f5e2b4fa879a8::t_22cb0c03b8b44c 3008
+messages/fr.json
+  s_1f5e2b4fa879a8::t_2709ecaafd971f 2821,2828,2978-3021
+  s_1f5e2b4fa879a8::t_e4788e5dd86292 3022
+src/app/globals.css
+  s_1f5e2b4fa879a8::t_260168a770ed0e 1122-1125,1129-1132,1136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "506f78811e49baf61956a161eb5406341c12a36c",
+  "prompts": {},
+  "sessions": {
+    "s_1f5e2b4fa879a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e47ca0b-ae1f-4d4f-81fa-d2909f1408f0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
