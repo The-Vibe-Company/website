@@ -72,7 +72,7 @@ That leaves safeguards, which Anthropic calls "strong", on both Opus 5.6 and Son
 A reading of Anthropic's published figures, not an in-house test:
 
 - Long-running agentic coding and document-heavy knowledge work: Opus 5.6, ahead of GPT-6.3 Astra in Anthropic's figures.
-- Tight budget: Sonnet 5.6, or Opus 5.6 through the Batch API if the work can wait.
+- Tight budget: [Sonnet 5.6](/en/resources/articles/claude-sonnet-5-6-vs-opus-5-6), or Opus 5.6 through the Batch API if the work can wait.
 - Business workflows: compare with Gemini 4 Neon, still 8 points ahead on AutomationBench 1.5.
 - ZDR organizations: confirm eligibility before any switch.
 

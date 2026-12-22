@@ -93,7 +93,7 @@ The other changes (structured outputs and the advisor tool, among others) are do
 This grid comes from the figures and documentation Anthropic published. No in-house test backs it. Four criteria emerge.
 
 - **Budget.** At equal volume, Sonnet 5.6 costs half as much per token.
-- **Type of task.** Well-scoped tasks and high volume: Sonnet 5.6. Opus 5.6 leads on all four benchmarks in the table: pick it if that gap, checked on your own tasks, justifies twice the per-token price.
+- **Type of task.** Well-scoped tasks and high volume: Sonnet 5.6. [Opus 5.6](/en/resources/articles/claude-opus-5-6-pricing-benchmarks) leads on all four benchmarks in the table: pick it if that gap, checked on your own tasks, justifies twice the per-token price.
 - **Compliance.** Using ZDR? Check eligibility before choosing Opus 5.6. Sonnet 5.6 does not appear on the list of models that require 30-day retention.
 - **Access.** Sonnet 5.6 is available without a subscription on claude.ai. Opus 5.6 requires a paid plan.
 
