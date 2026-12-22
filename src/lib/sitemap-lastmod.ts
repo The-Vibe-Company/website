@@ -33,7 +33,7 @@ export const CASE_STUDIES_INDEX_LASTMOD = "2026-10-15";
 export const SPLIT_PATH_LASTMOD: Record<string, string> = {
   "/a-propos": "2026-12-22",
   "/equipe": "2026-12-22",
-  "/agence-ia-paris": "2026-11-16",
+  "/agence-ia-paris": "2026-12-22",
   "/agents-ia-securite-produit": "2026-10-24",
   "/agents-ia-production": "2026-10-24",
   "/ia-sante-hds": "2026-10-24",

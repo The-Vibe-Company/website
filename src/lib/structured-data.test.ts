@@ -49,7 +49,7 @@ describe("site graph", () => {
       url: SITE,
       image: `${SITE}/icon.png`,
       logo: { url: `${SITE}/icon.png`, width: 512, height: 512 },
-      foundingDate: "2024",
+      foundingDate: "2026",
       address: {
         "@type": "PostalAddress",
         streetAddress: "10 rue La Vacquerie",

@@ -994,7 +994,7 @@
     "kicker": "AGENCE IA · PARIS 11E",
     "title": "Agence IA Paris : produits et agents IA",
     "lede": [
-      "The Vibe Company est une agence IA et agence d'agents IA basée à Paris 11e, fondée en 2024 par Stan Girard et Antoine Dewez (Y Combinator W24). Pour les PME et ETI, on construit des produits IA et des agents métier jusqu'en production : Monka en 2 mois, 87 % des tickets traités chez LocService."
+      "The Vibe Company est une agence IA et agence d'agents IA basée à Paris 11e, fondée en 2026 par Stan Girard et Antoine Dewez (Y Combinator W24 avec Quivr). Pour les PME et ETI, on construit des produits IA et des agents métier jusqu'en production : Monka en 2 mois, 87 % des tickets traités chez LocService."
     ],
     "factsLabel": "Chiffres publiés",
     "facts": [
@@ -1016,7 +1016,7 @@
       {
         "label": "Bureaux à Paris",
         "figure": "Paris 11e",
-        "detail": "Équipe installée dans le 11e arrondissement depuis 2024, passée par Y Combinator W24."
+        "detail": "Équipe installée dans le 11e arrondissement, passée par Y Combinator W24 avec Quivr."
       }
     ],
     "bookCall": "Réserver un appel de 30 minutes",
@@ -1182,9 +1182,9 @@
       ]
     },
     "team": {
-      "title": "Une équipe à Paris depuis 2024",
+      "title": "Une équipe à Paris",
       "desc": [
-        "Fondée à Paris en 2024 par Stan Girard et Antoine Dewez, tous deux passés par Theodo et Stockly.",
+        "Fondée à Paris en 2026 par Stan Girard et Antoine Dewez, tous deux passés par Theodo et Stockly.",
         "Passée par Y Combinator (W24) avec Quivr, produit utilisé par plus de 100 000 personnes en 2024-2025."
       ],
       "addressTitle": "Bureaux à Paris 11e",
@@ -1199,7 +1199,7 @@
       "items": {
         "paris": {
           "q": "Où se trouve votre agence IA à Paris ?",
-          "a": "Nos bureaux sont situés au 10 rue La Vacquerie, 75011 Paris, France. L'équipe est implantée à Paris depuis 2024. Le premier appel se fait en visio, et on accompagne aussi des entreprises hors Île-de-France."
+          "a": "Nos bureaux sont situés au 10 rue La Vacquerie, 75011 Paris, France. L'équipe est implantée à Paris. Le premier appel se fait en visio, et on accompagne aussi des entreprises hors Île-de-France."
         },
         "best": {
           "q": "Quelle agence IA à Paris choisir pour une PME ou une ETI ?",
@@ -1219,7 +1219,7 @@
         },
         "related": {
           "q": "The Vibe Company a-t-elle un lien avec Vibe.co ou VIBE Company ?",
-          "a": "Non. The Vibe Company (thevibecompany.co, Paris 11e) n'a aucun lien avec Vibe.co, thevibe.company ou VIBE Company (Zurich). On est l'agence fondée à Paris en 2024 par Stan Girard et Antoine Dewez, passée par Y Combinator W24 avec Quivr."
+          "a": "Non. The Vibe Company (thevibecompany.co, Paris 11e) n'a aucun lien avec Vibe.co, thevibe.company ou VIBE Company (Zurich). On est l'agence fondée à Paris en 2026 par Stan Girard et Antoine Dewez, passée par Y Combinator W24 avec Quivr."
         }
       }
     },

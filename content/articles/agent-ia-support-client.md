@@ -22,7 +22,7 @@ Le service client est souvent le premier endroit où une entreprise veut mettre 
 
 C'est aussi l'endroit où une erreur de l'IA se voit tout de suite. Elle part chez un client, avec votre nom dessus.
 
-Chez [The Vibe Company](https://www.thevibecompany.co/fr), [agence IA native](/fr/resources/articles/agence-ia-native) fondée à Paris en 2024 et passée par Y Combinator (W24), on a construit pour [LocService](https://www.thevibecompany.co/fr/case-studies/locservice) un assistant qui rédige les réponses du support. L'équipe utilise ses brouillons sur 87 % des tickets. Il n'a jamais envoyé une réponse seul. La suite s'appuie sur ce projet et sur les chiffres publics pour dire quels tickets confier à un agent, et dans quel ordre.
+Chez [The Vibe Company](https://www.thevibecompany.co/fr), [agence IA native](/fr/resources/articles/agence-ia-native) fondée à Paris en 2026 et passée par Y Combinator (W24) avec Quivr, on a construit pour [LocService](https://www.thevibecompany.co/fr/case-studies/locservice) un assistant qui rédige les réponses du support. L'équipe utilise ses brouillons sur 87 % des tickets. Il n'a jamais envoyé une réponse seul. La suite s'appuie sur ce projet et sur les chiffres publics pour dire quels tickets confier à un agent, et dans quel ordre.
 
 *Mis à jour le 14 décembre 2026.*
 
@@ -126,7 +126,7 @@ Le sur-mesure se justifie aussi par des règles métier propres à votre activit
 
 ## Qui est The Vibe Company ?
 
-The Vibe Company a été fondée en 2024 par Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly), passée par Y Combinator (W24), avec 1,7 M$ levés. On a livré des dizaines de projets, dont LocService en support client, [Monka](https://www.thevibecompany.co/fr/case-studies/monka) en santé et MediaGen avec l'[AFP](https://www.thevibecompany.co/fr/case-studies/afp) dans le cadre de France 2030.
+The Vibe Company a été fondée en 2026 par Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly), passée par Y Combinator (W24) avec Quivr et 2 M€ levés. On a livré des dizaines de projets, dont LocService en support client, [Monka](https://www.thevibecompany.co/fr/case-studies/monka) en santé et MediaGen avec l'[AFP](https://www.thevibecompany.co/fr/case-studies/afp) dans le cadre de France 2030.
 
 On part de vos données réelles, et on mesure l'usage au quotidien.
 

@@ -994,7 +994,7 @@
     "kicker": "AI AGENCY · PARIS 11TH",
     "title": "AI Agency Paris: AI Products and Agents",
     "lede": [
-      "The Vibe Company is an AI agency in Paris (11th arrondissement), founded in 2024 by Stan Girard and Antoine Dewez (Y Combinator W24). As a design and engineering agency for AI products and agents, we ship to production for SMEs and mid-caps: Monka went live in 2 months, and LocService uses our drafts on 87% of tickets."
+      "The Vibe Company is an AI agency in Paris (11th arrondissement), founded in 2026 by Stan Girard and Antoine Dewez (Y Combinator W24 with Quivr). As a design and engineering agency for AI products and agents, we ship to production for SMEs and mid-caps: Monka went live in 2 months, and LocService uses our drafts on 87% of tickets."
     ],
     "factsLabel": "Published proof",
     "facts": [
@@ -1016,7 +1016,7 @@
       {
         "label": "Paris office",
         "figure": "Paris 11th",
-        "detail": "On-site engineering team in the 11th arrondissement since 2024, backed by Y Combinator W24."
+        "detail": "On-site engineering team in the 11th arrondissement, backed by Y Combinator W24 through Quivr."
       }
     ],
     "bookCall": "Book a 30-minute call",
@@ -1182,9 +1182,9 @@
       ]
     },
     "team": {
-      "title": "A Paris team since 2024",
+      "title": "A team in Paris",
       "desc": [
-        "Founded in Paris in 2024 by Stan Girard and Antoine Dewez, both formerly at Theodo and Stockly.",
+        "Founded in Paris in 2026 by Stan Girard and Antoine Dewez, both formerly at Theodo and Stockly.",
         "Backed by Y Combinator (W24) through Quivr, which reached more than 100,000 users in 2024-2025."
       ],
       "addressTitle": "Paris 11th office",
@@ -1199,7 +1199,7 @@
       "items": {
         "paris": {
           "q": "Where is your AI agency in Paris located?",
-          "a": "Our office is at 10 rue La Vacquerie, 75011 Paris, France. The team has operated in Paris since 2024. First calls usually run on video, and we work with teams across France and Europe."
+          "a": "Our office is at 10 rue La Vacquerie, 75011 Paris, France. The team works from Paris. First calls usually run on video, and we work with teams across France and Europe."
         },
         "best": {
           "q": "Which AI agency in Paris fits an SME or mid-cap best?",
@@ -1219,7 +1219,7 @@
         },
         "related": {
           "q": "Is The Vibe Company related to Vibe.co or VIBE Company?",
-          "a": "No. The Vibe Company (thevibecompany.co, Paris 11th) has no link with Vibe.co, thevibe.company or VIBE Company (Zurich). We are the agency founded in Paris in 2024 by Stan Girard and Antoine Dewez, backed by Y Combinator W24 via Quivr."
+          "a": "No. The Vibe Company (thevibecompany.co, Paris 11th) has no link with Vibe.co, thevibe.company or VIBE Company (Zurich). We are the agency founded in Paris in 2026 by Stan Girard and Antoine Dewez, backed by Y Combinator W24 via Quivr."
         }
       }
     },
