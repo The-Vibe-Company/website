@@ -35,12 +35,12 @@
   },
   "meta": {
     "homeTitle": "Agence IA à Paris : produits et formation | The Vibe Company",
-    "description": "Votre équipe produit et IA à Paris : on conçoit, développe et maintient vos sites, applis et outils métier, et on forme vos équipes à l'IA."
+    "description": "Votre équipe IA et produit à Paris : on conçoit, développe et maintient vos sites, applis et outils métier, et on forme vos équipes à l'IA."
   },
   "hero": {
     "titleLine1": "Votre équipe",
-    "titleLine1b": "produit et IA.",
-    "titleLine2": "On conçoit, on développe et on maintient vos applications.",
+    "titleLine1b": "IA et produit.",
+    "titleLine2": "On conçoit, on développe et on maintient vos produits.",
     "subtitle": "Sites web, applis mobiles, logiciels métiers. Et on forme vos équipes à l’IA.",
     "bookCall": "Prendre 30 minutes",
     "seeWhatWeDo": "Voir nos réalisations",
@@ -2817,7 +2817,7 @@
     }
   },
   "team": {
-    "metaTitle": "Équipe produit et IA à Paris | The Vibe Company",
+    "metaTitle": "Équipe IA et produit à Paris | The Vibe Company",
     "metaDescription": "Stan Girard, Antoine Dewez, Victor Nivault et Baptiste Ofcard : leurs parcours, leurs spécialités et ce que chacun fait sur votre projet.",
     "kicker": "L’équipe",
     "title": "Vous parlez à ceux qui construisent.",
