@@ -206,6 +206,21 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/claude-api-prix-acces-entreprise/cover.webp": {
+      "sourceHash": "0ea89ac41d66b8ec9e1cc58cdaad41e1b7e8df5fba665e9586b5b25e470c137a",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/claude-api-prix-acces-entreprise/diagnostic-http-429-400-claude-api-en.png": {
+      "sourceHash": "90b0431452c187fbddc9216c8e276fd1842d2fb82e1cc9dc672b9c3a8dae69e6",
+      "targetUrl": "/images/_optimized/resources/claude-api-prix-acces-entreprise/diagnostic-http-429-400-claude-api-en.webp",
+      "targetHash": "616d571e0a95cff3fe21f00cf180861734f93264104c317574325981a485ec55"
+    },
+    "content:/images/resources/claude-api-prix-acces-entreprise/diagnostic-http-429-400-claude-api-fr.png": {
+      "sourceHash": "67e3fb1ce69259695d78158e438dcf5cddb146ff87b5b3b4e7e437c5036917b9",
+      "targetUrl": "/images/_optimized/resources/claude-api-prix-acces-entreprise/diagnostic-http-429-400-claude-api-fr.webp",
+      "targetHash": "a9b2b428bcba6509a85ef39ce1858cf89f5866324157ad3712d6edab1fefdb47"
+    },
     "content:/images/resources/claude-code-installation/cover-mascotte.webp": {
       "sourceHash": "7d1bc69a2063441b9cccccdb42f49c8b0c1be4ecf3c1167028335ef4fd0e87a0",
       "targetUrl": null,
@@ -223,6 +238,16 @@
     },
     "content:/images/resources/claude-code-prix/cover-mascotte.webp": {
       "sourceHash": "79b4f256f9d4937f9f465e2cb838d0bf346562a585a785a60c67fa22793274b4",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/claude-opus-5-6/cover.webp": {
+      "sourceHash": "15ec11763bdb3b62bda2954fee64753619b3624250adc72976fbc8fd83b7d86a",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/claude-sonnet-5-6/cover.webp": {
+      "sourceHash": "2d08ccfe546e620310a49d103aaeb9f47b4f84c757d21dada7636f62c0bd82c9",
       "targetUrl": null,
       "targetHash": null
     },
@@ -826,6 +851,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "og:/images/resources/claude-api-prix-acces-entreprise/cover.webp": {
+      "sourceHash": "0ea89ac41d66b8ec9e1cc58cdaad41e1b7e8df5fba665e9586b5b25e470c137a",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "og:/images/resources/claude-code-installation/cover-mascotte.webp": {
       "sourceHash": "7d1bc69a2063441b9cccccdb42f49c8b0c1be4ecf3c1167028335ef4fd0e87a0",
       "targetUrl": null,
@@ -843,6 +873,16 @@
     },
     "og:/images/resources/claude-code-prix/cover-mascotte.webp": {
       "sourceHash": "79b4f256f9d4937f9f465e2cb838d0bf346562a585a785a60c67fa22793274b4",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/claude-opus-5-6/cover.webp": {
+      "sourceHash": "15ec11763bdb3b62bda2954fee64753619b3624250adc72976fbc8fd83b7d86a",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/claude-sonnet-5-6/cover.webp": {
+      "sourceHash": "2d08ccfe546e620310a49d103aaeb9f47b4f84c757d21dada7636f62c0bd82c9",
       "targetUrl": null,
       "targetHash": null
     },

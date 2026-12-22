@@ -79,6 +79,10 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/resources/claude-api-prix-acces-entreprise/cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
   "/images/resources/claude-code-installation/cover-mascotte.webp": {
     "width": 1280,
     "height": 720
@@ -92,6 +96,14 @@
     "height": 720
   },
   "/images/resources/claude-code-prix/cover-mascotte.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/resources/claude-opus-5-6/cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/resources/claude-sonnet-5-6/cover.webp": {
     "width": 1536,
     "height": 1024
   },
@@ -214,6 +226,10 @@
   "/images/resources/orchestrateur-ia-agents/cover-mascotte.webp": {
     "width": 1536,
     "height": 864
+  },
+  "/images/resources/pentest-ia-automatise/cover.webp": {
+    "width": 1536,
+    "height": 1024
   },
   "/images/resources/poc-agent-ia-production/cover-mascotte-v3.webp": {
     "width": 1536,
