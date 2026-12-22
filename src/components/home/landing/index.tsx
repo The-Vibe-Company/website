@@ -12,9 +12,9 @@ import { PublicSector } from "./PublicSector";
  * The homepage: the hero with the mascot alone on the ink, then the page
  * turns to warm paper with a clean cut at the mascot's floor (clients, what
  * we do), an ink band for how we carry a project from start to finish, the
- * paper again for what we have built (our own products among it) and for
- * public buyers, the client quote as the second ink band, and the closing
- * scene full width.
+ * paper again for what we have built (our own products among it), the client
+ * quote as the second ink band, a paper band for public buyers, and the
+ * closing question on the ink.
  * The runner game is hidden in the hero: the mascot jumps into it.
  */
 export function Landing({ runnerItems }: { runnerItems: RunnerItem[] }) {
@@ -29,9 +29,11 @@ export function Landing({ runnerItems }: { runnerItems: RunnerItem[] }) {
       <Journey />
       <div data-surface="paper">
         <Built />
-        <PublicSector />
       </div>
       <LitQuote />
+      <div data-surface="paper">
+        <PublicSector />
+      </div>
       <FinalCTA />
     </>
   );

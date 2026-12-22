@@ -2,21 +2,19 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandSquare } from "@/components/BrandSquare";
 import { RevealItem } from "../RevealItem";
-import { OfferSchema } from "./OfferSchema";
+import { OfferBlocks } from "./OfferBlocks";
 import { AGENCY_PARIS_PATHS, HEALTHCARE_AI_PATHS, splitPath } from "@/lib/site";
-import { cn } from "@/lib/design-system";
 
 /**
  * The three offers, in the order the work happens: we build the product, we
- * keep it running, and we train the teams that use it. The first two stand
- * under the warm lamp; training sits a step quieter, on a plain card. A small
- * line drawing (OfferSchema.tsx) shows how each one works. Each
- * card carries an id so the footer's "Offers" links land on it.
+ * keep it running, and we train the teams that use it. One picture each, a
+ * construction in blocks (OfferBlocks.tsx), a name and two lines. Each card
+ * carries an id so the footer's "Offers" links land on it.
  */
 const OFFERS = [
-  { key: "build", id: "developpement", lit: true },
-  { key: "maintain", id: "maintenance", lit: true },
-  { key: "train", id: "formation", lit: false },
+  { key: "build", id: "developpement" },
+  { key: "maintain", id: "maintenance" },
+  { key: "train", id: "formation" },
 ] as const;
 
 export function Offers() {
@@ -40,44 +38,20 @@ export function Offers() {
           {t("titleLine2")}
         </h2>
 
-        <ol className="m-0 mt-14 grid list-none grid-cols-1 gap-4 p-0 lg:grid-cols-3">
-          {OFFERS.map(({ key, id, lit }, i) => {
-            const bullets = t.raw(`items.${key}.bullets`) as string[];
-            return (
-              <RevealItem
-                key={key}
-                id={id}
-                delay={i * 0.08}
-                // Side by side, the cards share the row tracks (header, drawing,
-                // title, intro, list), so a longer intro never pushes one card's
-                // rule and list below its neighbours'.
-                className={cn(
-                  "relative flex scroll-mt-28 flex-col overflow-hidden border border-border p-7 md:p-9 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-y-0",
-                  lit ? "lamp-card" : "bg-card",
-                )}
-              >
-                <div className="relative flex items-baseline justify-between gap-4">
-                  <span className="text-[56px] font-bold leading-none tracking-[-0.05em] text-foreground">0{i + 1}</span>
-                  <span className="text-right font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                    {t(`items.${key}.tag`)}
-                  </span>
-                </div>
-                <OfferSchema offer={key} label={(part) => t(`items.${key}.schema.${part}`)} className="relative mt-8" />
-                <h3 className="relative m-0 mt-8 text-[clamp(1.6rem,2.2vw,2.1rem)] font-bold leading-[1.05] tracking-[-0.03em] text-foreground">
+        <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+          {OFFERS.map(({ key, id }, i) => (
+            <RevealItem key={key} id={id} delay={i * 0.08} className="flex scroll-mt-28 flex-col border border-border bg-card">
+              <div className="bg-border/60 px-4 md:px-0">
+                <OfferBlocks offer={key} />
+              </div>
+              <div className="p-7 lg:p-9">
+                <h3 className="m-0 text-[clamp(1.6rem,2.3vw,2.1rem)] font-bold leading-[1.05] tracking-[-0.035em] text-foreground">
                   {t(`items.${key}.title`)}
                 </h3>
-                <p className="relative m-0 mt-4 text-[16px] leading-[1.6] text-soft-foreground">{t(`items.${key}.desc`)}</p>
-                <ul className="relative m-0 mt-7 flex list-none flex-col gap-2.5 border-t border-border p-0 pt-6">
-                  {bullets.map((b) => (
-                    <li key={b} className="flex gap-3 text-[14px] leading-[1.5] text-muted-foreground">
-                      <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-brand" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </RevealItem>
-            );
-          })}
+                <p className="m-0 mt-4 text-[16px] leading-[1.6] text-soft-foreground">{t(`items.${key}.desc`)}</p>
+              </div>
+            </RevealItem>
+          ))}
         </ol>
 
         {/* The one sector we name as an expertise. Security is not a sector:

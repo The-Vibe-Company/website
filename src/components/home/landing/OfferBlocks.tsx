@@ -1,0 +1,122 @@
+/**
+ * The three offers told with one construction in blocks: a building going up,
+ * its orange block coming down into place (development); the finished building,
+ * one block drawn out to be replaced (maintenance); one orange tower whose
+ * colour has spread to every block around it (training). Decorative: the card's
+ * text says it all. The orange block moves a little, still with reduced motion.
+ *
+ * Everything is computed from a grid of unit cubes in isometric view, painted
+ * back to front. Colours are fixed: it is an illustration, not a surface.
+ */
+
+export type OfferKey = "build" | "maintain" | "train";
+
+const UNIT = 30;
+const DX = 0.866 * UNIT;
+const DY = 0.5 * UNIT;
+/** Faces lit from above, then the left, the right in shadow. */
+const FACES = {
+  paper: ["#ffffff", "#d8d1c4", "#bfb7a8"],
+  ink: ["#3a3937", "#0c0c0d", "#1d1c1b"],
+  orange: ["#ff9d55", "#f27313", "#c4560a"],
+} as const;
+
+type Tone = keyof typeof FACES;
+type Cube = { x: number; y: number; z: number; tone: Tone; h?: number };
+type Point = readonly [number, number];
+type Origin = Point;
+
+const path = (points: Point[]) => `M${points.map(([a, b]) => `${a.toFixed(2)} ${b.toFixed(2)}`).join("L")}Z`;
+
+function CubeFaces({ cube, origin }: { cube: Cube; origin: Origin }) {
+  const { x, y, z, tone, h = 1 } = cube;
+  const cx = origin[0] + (x - y) * DX;
+  const cy = origin[1] + (x + y) * DY - z * UNIT;
+  const e = UNIT * h;
+  const [top, left, right] = FACES[tone];
+  const faces: [string, Point[]][] = [
+    [left, [[cx - DX, cy + DY - e], [cx, cy + 2 * DY - e], [cx, cy + 2 * DY], [cx - DX, cy + DY]]],
+    [right, [[cx + DX, cy + DY - e], [cx, cy + 2 * DY - e], [cx, cy + 2 * DY], [cx + DX, cy + DY]]],
+    [top, [[cx, cy - e], [cx + DX, cy + DY - e], [cx, cy + 2 * DY - e], [cx - DX, cy + DY - e]]],
+  ];
+  // The hair of stroke closes the seams between neighbouring faces.
+  return faces.map(([fill, points]) => <path key={fill} d={path(points)} fill={fill} stroke={fill} strokeWidth={0.5} strokeLinejoin="round" />);
+}
+
+function Cubes({ cubes, origin }: { cubes: Cube[]; origin: Origin }) {
+  const sorted = [...cubes].sort((a, b) => a.x + a.y - (b.x + b.y) || a.z - b.z);
+  return sorted.map((cube) => <CubeFaces key={`${cube.x}-${cube.y}-${cube.z}`} cube={cube} origin={origin} />);
+}
+
+const BASE = 0.28;
+const slab: Cube[] = [0, 1, 2].flatMap((x) => [0, 1, 2].map((y) => ({ x, y, z: 0, tone: "paper" as const, h: BASE })));
+const tower = (heights: number[][]): Cube[] =>
+  heights.flatMap((row, x) =>
+    row.flatMap((height, y) =>
+      Array.from({ length: height }, (_, z) => ({ x, y, z: z + BASE, tone: (x + y + z) % 3 === 0 ? ("ink" as const) : ("paper" as const) })),
+    ),
+  );
+
+function Build() {
+  const origin: Origin = [190, 128];
+  const x = origin[0];
+  const floor = origin[1] + 4 * DY - BASE * UNIT;
+  return (
+    <>
+      <Cubes cubes={[...slab, ...tower([[3, 2, 1], [2, 2, 1], [1, 1, 0]])]} origin={origin} />
+      <path
+        d={`M${x - DX} ${floor + DY}V${floor - 70}M${x + DX} ${floor + DY}V${floor - 70}M${x} ${floor + 2 * DY}V${floor - 56}`}
+        fill="none"
+        stroke={FACES.orange[1]}
+        strokeWidth={1.6}
+        strokeDasharray="3 5"
+      />
+      <g className="offer-block-drop">
+        <CubeFaces cube={{ x: 2, y: 2, z: 3.55, tone: "orange" }} origin={origin} />
+      </g>
+    </>
+  );
+}
+
+function Maintain() {
+  const origin: Origin = [170, 128];
+  const gone = { x: 2, y: 1, z: 1 + BASE };
+  const cubes = tower([[3, 3, 3], [3, 3, 3], [3, 3, 3]]).filter((c) => !(c.x === gone.x && c.y === gone.y && c.z === gone.z));
+  const cx = origin[0] + (gone.x - gone.y) * DX;
+  const cy = origin[1] + (gone.x + gone.y) * DY - gone.z * UNIT;
+  return (
+    <>
+      <Cubes cubes={[...slab, ...cubes]} origin={origin} />
+      {/* The opening it leaves in the wall. */}
+      <path d={path([[cx + DX, cy + DY - UNIT], [cx, cy + 2 * DY - UNIT], [cx, cy + 2 * DY], [cx + DX, cy + DY]])} fill="#4a2408" />
+      <g className="offer-block-slide">
+        <CubeFaces cube={{ x: 3.6, y: gone.y, z: gone.z, tone: "orange" }} origin={origin} />
+      </g>
+    </>
+  );
+}
+
+function Train() {
+  const heights = [0, 1, 0.45];
+  const cubes: Cube[] = [];
+  for (let x = 0; x < 5; x++) {
+    for (let y = 0; y < 5; y++) {
+      const ring = Math.max(Math.abs(x - 2), Math.abs(y - 2));
+      if (ring === 0) continue;
+      cubes.push({ x, y, z: 0, tone: "ink", h: heights[ring] }, { x, y, z: heights[ring], tone: "orange", h: 0.12 });
+    }
+  }
+  cubes.push({ x: 2, y: 2, z: 0, tone: "orange" }, { x: 2, y: 2, z: 1, tone: "orange" }, { x: 2, y: 2, z: 2, tone: "orange", h: 0.6 });
+  return <Cubes cubes={cubes} origin={[190, 78]} />;
+}
+
+const DRAWINGS = { build: Build, maintain: Maintain, train: Train };
+
+export function OfferBlocks({ offer }: { offer: OfferKey }) {
+  const Drawing = DRAWINGS[offer];
+  return (
+    <svg viewBox="20 10 340 232" aria-hidden="true" className="block h-auto w-full">
+      <Drawing />
+    </svg>
+  );
+}

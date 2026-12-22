@@ -195,53 +195,16 @@
       "titleLine2": "et former à l’IA.",
       "items": {
         "build": {
-          "tag": "Design + code",
           "title": "Développement",
-          "desc": "Sites, applis web et mobiles, outils métier. On part de votre besoin, on dessine des maquettes que vous validez, puis on développe par cycles courts jusqu’à la mise en ligne.",
-          "bullets": [
-            "Cadrage du besoin et maquettes des écrans",
-            "Interfaces soignées et accessibles (RGAA)",
-            "Développement web et mobile par cycles courts",
-            "De l’IA dans le produit quand elle sert vraiment",
-            "Mise en ligne, documentation et passation"
-          ],
-          "schema": {
-            "mockup": "Maquette",
-            "code": "Code",
-            "live": "En ligne"
-          }
+          "desc": "Sites, applis web et mobiles, outils métier. On dessine des maquettes que vous validez, puis on développe par cycles courts."
         },
         "maintain": {
-          "tag": "Correctifs + évolutions",
           "title": "Maintenance",
-          "desc": "On reprend une application existante, ou celle qu’on vous a livrée. On la corrige, on la fait évoluer et on la garde en ligne, avec des engagements écrits.",
-          "bullets": [
-            "Reprise d’une application existante",
-            "Maintenance corrective et évolutive",
-            "Hébergement, sauvegardes et supervision",
-            "Mises à jour de sécurité suivies",
-            "Un seul interlocuteur, des délais d’intervention écrits"
-          ],
-          "schema": {
-            "watch": "Surveiller",
-            "improve": "Évoluer",
-            "fix": "Corriger"
-          }
+          "desc": "On reprend une application existante, ou celle qu’on vous a livrée. On la corrige, on la fait évoluer, on la garde en ligne."
         },
         "train": {
-          "tag": "Ateliers + skills",
           "title": "Formation et skills IA",
-          "desc": "Des ateliers sur vos vrais cas, pour que vos équipes se servent de l’IA au quotidien. Et des skills sur mesure : des modes d’emploi que l’IA suit pour faire une tâche de votre métier.",
-          "bullets": [
-            "Ateliers pratiques sur vos propres documents",
-            "Skills sur mesure, branchés sur vos outils",
-            "Bonnes pratiques : données, confidentialité, vérification",
-            "Suivi après les ateliers"
-          ],
-          "schema": {
-            "skill": "Un skill",
-            "team": "Vos équipes"
-          }
+          "desc": "Des ateliers sur vos vrais cas, et des skills sur mesure : des modes d’emploi que l’IA suit pour faire une tâche de votre métier."
         }
       },
       "domainLabel": "Domaine d’expertise",
@@ -367,7 +330,7 @@
     }
   },
   "finalCta": {
-    "kicker": "EMBARQUEMENT",
+    "kicker": "Contact",
     "titleLine1": "Un projet",
     "titleLine2": "à construire ?",
     "bookCall": "Prendre 30 minutes",
@@ -1292,7 +1255,7 @@
       }
     },
     "finalCta": {
-      "kicker": "EMBARQUEMENT",
+      "kicker": "Contact",
       "titleLine1": "On en parle",
       "titleLine2": "30 minutes ?",
       "text": "Racontez votre problème. On vous dit sous 24 heures si on peut le résoudre.",
@@ -1755,7 +1718,7 @@
       }
     },
     "finalCta": {
-      "kicker": "EMBARQUEMENT",
+      "kicker": "Contact",
       "titleLine1": "Un premier agent",
       "titleLine2": "à mener jusqu'au run ?",
       "bookCall": "Prendre 30 minutes",

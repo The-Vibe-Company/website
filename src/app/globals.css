@@ -1099,9 +1099,28 @@
   animation: nav-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
 }
 
-/* The offers' line drawings (OfferSchema.tsx): a short orange dash runs along
-   each curve, whose own line is dimmed so the dash reads. Paths declare a
-   length of 100. */
+/* The offers' construction (OfferBlocks.tsx): the orange block comes down
+   towards its place, or slides in and out of the wall along its own axis. */
+@keyframes offer-block-drop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(11px); }
+}
+
+@keyframes offer-block-slide {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-12px, -6.93px); }
+}
+
+.offer-block-drop { animation: offer-block-drop 4.5s ease-in-out infinite; }
+.offer-block-slide { animation: offer-block-slide 4.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-block-drop,
+  .offer-block-slide { animation: none; }
+}
+
+/* The team's map (TeamMap.tsx): a short orange dash runs along the shared
+   line, itself dimmed so the dash reads. Paths declare a length of 100. */
 @keyframes schema-flow {
   from { stroke-dashoffset: 10; }
   to { stroke-dashoffset: -100; }

@@ -195,53 +195,16 @@
       "titleLine2": "and we teach AI.",
       "items": {
         "build": {
-          "tag": "Design + code",
           "title": "Development",
-          "desc": "Websites, web and mobile apps, business tools. We start from your needs, draw mockups you approve, then build in short cycles all the way to launch.",
-          "bullets": [
-            "Scoping and screen mockups",
-            "Polished, accessible interfaces",
-            "Web and mobile development in short cycles",
-            "AI inside the product when it truly helps",
-            "Launch, documentation and handover"
-          ],
-          "schema": {
-            "mockup": "Mockup",
-            "code": "Code",
-            "live": "Live"
-          }
+          "desc": "Websites, web and mobile apps, business tools. We draw mockups you approve, then build in short cycles."
         },
         "maintain": {
-          "tag": "Fixes + improvements",
           "title": "Maintenance",
-          "desc": "We take over an existing application, or the one we delivered. We fix it, improve it and keep it online, with written commitments.",
-          "bullets": [
-            "Taking over an existing application",
-            "Corrective and evolutive maintenance",
-            "Hosting, backups and monitoring",
-            "Security updates kept on track",
-            "One contact, written response times"
-          ],
-          "schema": {
-            "watch": "Watch",
-            "improve": "Improve",
-            "fix": "Fix"
-          }
+          "desc": "We take over an existing application, or the one we delivered. We fix it, improve it and keep it online."
         },
         "train": {
-          "tag": "Workshops + skills",
           "title": "AI training and skills",
-          "desc": "Workshops on your real cases, so your teams use AI every day. And custom skills: instructions AI follows to do a task from your trade.",
-          "bullets": [
-            "Hands-on workshops on your own documents",
-            "Custom skills, connected to your tools",
-            "Good practice: data, confidentiality, checking",
-            "Follow-up after the workshops"
-          ],
-          "schema": {
-            "skill": "One skill",
-            "team": "Your teams"
-          }
+          "desc": "Workshops on your real cases, and custom skills: instructions AI follows to do a task from your trade."
         }
       },
       "domainLabel": "Area of expertise",
@@ -367,7 +330,7 @@
     }
   },
   "finalCta": {
-    "kicker": "NOW BOARDING",
+    "kicker": "Contact",
     "titleLine1": "A product",
     "titleLine2": "to build?",
     "bookCall": "Book 30 minutes",
@@ -1292,7 +1255,7 @@
       }
     },
     "finalCta": {
-      "kicker": "NOW BOARDING",
+      "kicker": "Contact",
       "titleLine1": "Shall we talk",
       "titleLine2": "for 30 minutes?",
       "text": "Describe your problem. Within 24 hours we tell you if we can help.",
