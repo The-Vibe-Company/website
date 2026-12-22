@@ -1,0 +1,42 @@
+DESIGN.md
+  s_1f5e2b4fa879a8::t_170f90080b065a 457,546
+  s_1f5e2b4fa879a8::t_a56ebb1f7b4e0b 247,455,467,492,536,540,592
+  s_1f5e2b4fa879a8::t_23569d823fcaae 530
+src/components/home/landing/index.tsx
+  s_1f5e2b4fa879a8::t_00858f79b1f6ca 15-17,34-36
+src/components/home/landing/OfferBlocks.tsx
+  s_1f5e2b4fa879a8::t_23569d823fcaae 118
+  s_1f5e2b4fa879a8::t_170f90080b065a 1-117,119-122
+messages/en.json
+  s_1f5e2b4fa879a8::t_170f90080b065a 199,203,207
+  s_1f5e2b4fa879a8::t_a56ebb1f7b4e0b 333,1258
+messages/fr.json
+  s_1f5e2b4fa879a8::t_170f90080b065a 199,203,207
+  s_1f5e2b4fa879a8::t_00858f79b1f6ca 333,1258,1721
+src/components/home/landing/Offers.tsx
+  s_1f5e2b4fa879a8::t_170f90080b065a 5,10-12,15-17,41-48,51-54
+CLAUDE.md
+  s_1f5e2b4fa879a8::t_a56ebb1f7b4e0b 42,49
+  s_1f5e2b4fa879a8::t_170f90080b065a 57
+src/app/globals.css
+  s_1f5e2b4fa879a8::t_170f90080b065a 1102-1123
+src/components/home/FinalCTA.tsx
+  s_1f5e2b4fa879a8::t_00858f79b1f6ca 7-8,11-12,27,30-31,34,38-52,65-72
+  s_1f5e2b4fa879a8::t_94d1115ee44a3a 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "87c0558cae9f51a25f264d5270eb16c7187b5c57",
+  "prompts": {},
+  "sessions": {
+    "s_1f5e2b4fa879a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e47ca0b-ae1f-4d4f-81fa-d2909f1408f0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
