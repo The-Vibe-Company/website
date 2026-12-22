@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { BrandSquare } from "@/components/BrandSquare";
 import { RevealItem } from "../RevealItem";
 import { OfferBlocks } from "./OfferBlocks";
-import { AGENCY_PARIS_PATHS, HEALTHCARE_AI_PATHS, splitPath } from "@/lib/site";
+import { AGENCY_PARIS_PATHS, splitPath } from "@/lib/site";
 
 /**
  * The three offers, in the order the work happens: we build the product, we
@@ -53,21 +53,6 @@ export function Offers() {
             </RevealItem>
           ))}
         </ol>
-
-        {/* The one sector we name as an expertise. Security is not a sector:
-            it is part of every offer above. */}
-        <div className="mt-6 flex flex-col gap-3 border border-border px-7 py-6 md:flex-row md:items-center md:gap-8 md:px-9">
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            {t("domainLabel")}
-          </span>
-          <p className="m-0 flex-1 text-[16px] leading-[1.5] text-foreground">{t("domain")}</p>
-          <Link
-            href={splitPath(HEALTHCARE_AI_PATHS, locale)}
-            className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-soft-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-foreground"
-          >
-            {t("domainLink")} →
-          </Link>
-        </div>
 
         {/* Tells search engines which page carries the "agency in Paris" query. */}
         <Link

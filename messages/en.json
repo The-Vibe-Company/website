@@ -206,10 +206,7 @@
           "title": "AI training and skills",
           "desc": "Workshops on your real cases, and custom skills: instructions AI follows to do a task from your trade."
         }
-      },
-      "domainLabel": "Area of expertise",
-      "domain": "Healthcare: health data hosted on certified (HDS) infrastructure, GDPR, already in production at Monka.",
-      "domainLink": "AI in healthcare"
+      }
     },
     "journey": {
       "kicker": "From start to finish",

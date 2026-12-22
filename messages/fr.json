@@ -206,10 +206,7 @@
           "title": "Formation et skills IA",
           "desc": "Des ateliers sur vos vrais cas, et des skills sur mesure : des modes d’emploi que l’IA suit pour faire une tâche de votre métier."
         }
-      },
-      "domainLabel": "Domaine d’expertise",
-      "domain": "La santé : données de santé hébergées en HDS, RGPD, déjà en production chez Monka.",
-      "domainLink": "IA et santé"
+      }
     },
     "journey": {
       "kicker": "Du début à la fin",
