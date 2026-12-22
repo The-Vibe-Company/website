@@ -19,6 +19,7 @@ describe("llms.txt localized discovery", () => {
       ["/portfolio", fr.portfolio.metaTitle, fr.portfolio.metaDescription],
       ["/resources", fr.resources.metaTitle, fr.resources.subtitle],
       ["/a-propos", fr.about.metaTitle, fr.about.metaDescription],
+      ["/equipe", fr.team.metaTitle, fr.team.metaDescription],
       ["/agence-ia-paris", fr.agencyParis.metaTitle, fr.agencyParis.metaDescription],
       ["/agents-ia-securite-produit", fr.hardening.metaTitle, fr.hardening.metaDescription],
       ["/agents-ia-production", fr.agentsProduction.metaTitle, fr.agentsProduction.metaDescription],

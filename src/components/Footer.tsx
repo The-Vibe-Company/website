@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { FOOTER_OFFERINGS } from "@/lib/footer-offerings";
 import { PRIORITY_ARTICLES } from "@/lib/priority-articles";
-import { ABOUT_PATHS, CONTACT_PATHS, PRIVACY_PATHS, splitPath, TOOLS_PATHS } from "@/lib/site";
+import { ABOUT_PATHS, CONTACT_PATHS, HEALTHCARE_AI_PATHS, PRIVACY_PATHS, splitPath, TEAM_PATHS, TOOLS_PATHS } from "@/lib/site";
 
 interface NavLink {
   label: string;
@@ -99,6 +99,7 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
   const siteLinks: NavLink[] = [
     { label: t("home"), href: "/" },
     { label: t("about"), href: splitPath(ABOUT_PATHS, locale) },
+    { label: t("team"), href: splitPath(TEAM_PATHS, locale) },
     { label: t("contact"), href: splitPath(CONTACT_PATHS, locale) },
     { label: t("portfolio"), href: "/portfolio" },
     { label: tNav("caseStudies"), href: "/case-studies" },
@@ -112,7 +113,18 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
       : []),
   ];
 
-  const offeringLinks: NavLink[] = FOOTER_OFFERINGS.map(({ key, paths }) => ({
+  // The three homepage offers (their cards carry these anchors) and the one
+  // sector we name as an expertise.
+  const offerLinks: NavLink[] = [
+    { label: t("offers.development"), href: "/#developpement" },
+    { label: t("offers.maintenance"), href: "/#maintenance" },
+    { label: t("offers.training"), href: "/#formation" },
+    { label: t("offers.health"), href: splitPath(HEALTHCARE_AI_PATHS, locale) },
+  ];
+
+  // The specialist landings, kept for search engines; healthcare is already
+  // linked from the offers column.
+  const expertiseLinks: NavLink[] = FOOTER_OFFERINGS.filter(({ key }) => key !== "healthcareAi").map(({ key, paths }) => ({
     label: t(`offerings.${key}`),
     href: splitPath(paths, locale),
   }));
@@ -122,7 +134,7 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
       <div className="mx-auto max-w-[90rem] px-6 pb-6 pt-12 md:px-10 lg:px-16 md:pt-20">
         {/* On a phone the link lists sit two by two under the wordmark:
             stacked, the footer alone ran past a full screen. */}
-        <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-16 md:grid-cols-[2fr_1fr_1fr_1fr] md:gap-12">
+        <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-16 md:grid-cols-[1.6fr_1fr_1fr_1fr_0.7fr] md:gap-12">
           <div className="col-span-2 flex flex-col md:col-span-1">
             <h2 className="m-0 mb-4 text-5xl font-bold leading-[0.9] tracking-[-0.04em] md:text-[56px]">
               The Vibe Co.
@@ -156,7 +168,20 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
               {t("offeringsHeading")}
             </div>
             <ul className="m-0 flex list-none flex-col gap-0.5 p-0 md:gap-2">
-              {offeringLinks.map((link) => (
+              {offerLinks.map((link) => (
+                <li key={link.href}>
+                  <FooterLink link={link} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">
+              {t("expertiseHeading")}
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-0.5 p-0 md:gap-2">
+              {expertiseLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink link={link} />
                 </li>

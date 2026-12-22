@@ -8,7 +8,6 @@ import { captureEvent } from "@/lib/posthog";
 import type { RunnerItem } from "@/lib/runner-worlds";
 import { cn } from "@/lib/design-system";
 import { Backers } from "../Backers";
-import { FitText } from "../FitText";
 import { MascotCutout } from "../MascotCutout";
 import type { Origin } from "./SecretLevel";
 
@@ -50,7 +49,6 @@ const LEAP_MS = 420;
  */
 export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
   const t = useTranslations("hero");
-  const tFooter = useTranslations("footer");
   const en = useLocale() === "en";
   const reduceMotion = useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED_MEDIA).matches, () => false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -182,18 +180,23 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
           className="m-0 inline-flex items-center gap-3 pt-12 font-mono text-[12px] uppercase tracking-[0.2em] text-soft-foreground lg:pt-[80px] landing-rise"
         >
           <span aria-hidden="true" className="h-2 w-2 bg-brand" />
-          {tFooter("openToProjects")}
+          {t("kicker")}
         </p>
 
         <h1 className="m-0 font-bold text-foreground">
-          <span style={rise(0.06, 28)} className="mt-8 block leading-[0.86] [container-type:inline-size] lg:mt-10 landing-rise">
-            <FitText trackingEm={-0.055} className="-ml-[0.04em] transition-none">
-              {t("titleLine1")}
-            </FitText>
+          {/* Two lines set large rather than one fitted line: the title says
+              what the team is, so it reads as a sentence, not a logo. */}
+          <span
+            style={rise(0.06, 28)}
+            className="-ml-[0.04em] mt-8 block text-[clamp(3.4rem,9.4vw,9.75rem)] leading-[0.9] tracking-[-0.055em] lg:mt-10 landing-rise"
+          >
+            {t("titleLine1")}
+            <br />
+            {t("titleLine1b")}
           </span>
           <span
             style={rise(0.16)}
-            className="relative z-20 mt-10 block max-w-[17ch] text-[clamp(1.6rem,2.5vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.03em] lg:mt-[58px] landing-rise"
+            className="relative z-20 mt-10 block max-w-[24ch] text-[clamp(1.5rem,2.3vw,2.1rem)] font-medium leading-[1.12] tracking-[-0.03em] lg:mt-[58px] landing-rise"
           >
             {t("titleLine2")}
           </span>
@@ -215,16 +218,15 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
                 </span>
               </a>
               <a
-                href="#offres"
+                href="#realisations"
                 onClick={() => captureEvent("see_what_we_do_clicked")}
                 className="text-[15px] font-medium text-foreground underline decoration-1 underline-offset-[7px] transition-colors hover:text-brand"
               >
                 {t("seeWhatWeDo")}
               </a>
             </div>
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-border pt-7">
+            <div className="mt-12 border-t border-border pt-7">
               <Backers className="flex-wrap gap-x-10" />
-              <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-muted-foreground">{t("response")}</span>
             </div>
           </div>
 
@@ -233,16 +235,18 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
             <MascotCutout variant="phone" />
           </div>
 
-          {/* Desktop: the mascot stands in the right column and runs out of
-              the section, cut at the chest by the floor. It is also the way
+          {/* Desktop: the mascot stands whole in the right column, its feet on
+              the paper's edge (anchored to the floor, so the copy's length
+              never moves it), its head beside the title. On the widest
+              screens it steps right, clear of the title. It is also the way
               into the secret level. */}
           {/* Its entrance is CSS (landing-mascot-enter, on `translate`), so it
               is drawn from the server HTML; the scroll lift is written to
               `transform` (see the effect above). */}
           <div ref={liftRef} style={{ transform: "none" }} className="landing-mascot-enter relative hidden lg:block">
             <div
-              className="absolute -top-28 left-1/2 w-[min(470px,36vw)] transition-transform duration-700 ease-out xl:-top-[132px]"
-              style={{ transform: "translate3d(calc(-24% + var(--px) * -18px), calc(var(--py) * -12px), 0) rotate(calc(var(--px) * 2deg))" }}
+              className="absolute -bottom-3 left-1/2 w-[min(470px,36vw)] transition-transform duration-700 ease-out [--mascot-x:-38%] xl:w-[min(500px,38vw)] xl:[--mascot-x:-24%] 2xl:[--mascot-x:-13%]"
+              style={{ transform: "translate3d(calc(var(--mascot-x) + var(--px) * -18px), calc(var(--py) * -12px), 0) rotate(calc(var(--px) * 2deg))" }}
             >
               {canPlay ? (
                 <button

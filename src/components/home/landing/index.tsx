@@ -1,17 +1,21 @@
 import type { RunnerItem } from "@/lib/runner-worlds";
 import { FinalCTA } from "../FinalCTA";
+import { Built } from "./Built";
 import { Clientele } from "./Clientele";
+import { Journey } from "./Journey";
 import { LandingHero } from "./LandingHero";
 import { LitQuote } from "./LitQuote";
 import { Offers } from "./Offers";
-import { Tools } from "./Tools";
-import { Workbench } from "./Workbench";
+import { PublicSector } from "./PublicSector";
 
 /**
  * The homepage: the hero with the mascot alone on the ink, then the page
- * turns to warm paper with a clean cut at the mascot's floor, the client
- * quote as one ink band in the middle, and the closing scene full width. The
- * runner game is hidden in the hero: the mascot jumps into it.
+ * turns to warm paper with a clean cut at the mascot's floor (clients, what
+ * we do), an ink band for how we carry a project from start to finish, the
+ * paper again for what we have built (our own products among it) and for
+ * public buyers, the client quote as the second ink band, and the closing
+ * scene full width.
+ * The runner game is hidden in the hero: the mascot jumps into it.
  */
 export function Landing({ runnerItems }: { runnerItems: RunnerItem[] }) {
   return (
@@ -21,12 +25,13 @@ export function Landing({ runnerItems }: { runnerItems: RunnerItem[] }) {
       <div data-surface="paper">
         <Clientele />
         <Offers />
-        <Workbench />
+      </div>
+      <Journey />
+      <div data-surface="paper">
+        <Built />
+        <PublicSector />
       </div>
       <LitQuote />
-      <div data-surface="paper">
-        <Tools />
-      </div>
       <FinalCTA />
     </>
   );

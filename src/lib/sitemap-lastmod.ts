@@ -15,9 +15,8 @@
  * landings use the FR path, matching `INDEXABLE_SPLIT_PATH_ROUTES.paths.fr`.
  */
 
-// Home: `services.items.build.bullets` was reworked on 2026-10-24 (#270
-// "soft-home security bullets + cross-links"), which is page-visible.
-export const HOME_LASTMOD = "2026-10-24";
+// Home: rebuilt around what we make (offers, showcase, team) on 2026-12-22.
+export const HOME_LASTMOD = "2026-12-22";
 export const PORTFOLIO_INDEX_LASTMOD = "2026-10-22";
 export const CASE_STUDIES_INDEX_LASTMOD = "2026-10-15";
 
@@ -32,7 +31,8 @@ export const CASE_STUDIES_INDEX_LASTMOD = "2026-10-15";
  * page was rewritten for PME and ETI on 2026-11-16 (THE-2137).
  */
 export const SPLIT_PATH_LASTMOD: Record<string, string> = {
-  "/a-propos": "2026-11-03",
+  "/a-propos": "2026-12-22",
+  "/equipe": "2026-12-22",
   "/agence-ia-paris": "2026-11-16",
   "/agents-ia-securite-produit": "2026-10-24",
   "/agents-ia-production": "2026-10-24",

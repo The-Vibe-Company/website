@@ -82,8 +82,6 @@ export function FinalCTA({
             </span>
           </CaptureLink>
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.2em]">
-            <dt className="text-muted-foreground">{t("responseLabel")}</dt>
-            <dd className="m-0 text-foreground">{t("responseValue")}</dd>
             <dt className="text-muted-foreground">{t("emailLabel")}</dt>
             <dd className="m-0">
               <CaptureLink

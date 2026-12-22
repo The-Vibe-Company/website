@@ -9,7 +9,8 @@ import { BOOKING_URL, bookingLocation } from "@/lib/booking";
  * About page can be told apart from the homepage CTAs (which fire
  * `discovery_call_clicked` and `contact_cta_clicked`). The landing pages that
  * reuse it pass their own `page`, `location` and message namespace (which must
- * hold `bookCall` and `response`); `inverse` paints it paper on an ink band.
+ * hold `bookCall`, and `response` unless `showResponse` is off); `inverse`
+ * paints it paper on an ink band.
  *
  * A server component: its copy is read on the server, so the landing
  * namespaces never travel to the client. Only the link is hydrated.
@@ -20,6 +21,7 @@ export function AboutBookingCta({
   namespace = "about",
   inverse = false,
   lit = false,
+  showResponse = true,
 }: {
   page?: string;
   location?: string;
@@ -27,6 +29,8 @@ export function AboutBookingCta({
   inverse?: boolean;
   /** Warm orange underside glow used for the hero booking slab on ink. */
   lit?: boolean;
+  /** The reply time beside the button. */
+  showResponse?: boolean;
 }) {
   const t = useTranslations(namespace);
 
@@ -51,13 +55,15 @@ export function AboutBookingCta({
           →
         </span>
       </CaptureLink>
-      <span
-        className={`font-mono text-[11px] uppercase tracking-[0.18em] ${
-          inverse ? "text-white/55" : "text-muted-foreground"
-        }`}
-      >
-        {t("response")}
-      </span>
+      {showResponse ? (
+        <span
+          className={`font-mono text-[11px] uppercase tracking-[0.18em] ${
+            inverse ? "text-white/55" : "text-muted-foreground"
+          }`}
+        >
+          {t("response")}
+        </span>
+      ) : null}
     </div>
   );
 }

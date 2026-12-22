@@ -1099,6 +1099,44 @@
   animation: nav-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
 }
 
+/* The offers' line drawings (OfferSchema.tsx): a short orange dash runs along
+   each curve, whose own line is dimmed so the dash reads. Paths declare a
+   length of 100. */
+@keyframes schema-flow {
+  from { stroke-dashoffset: 10; }
+  to { stroke-dashoffset: -100; }
+}
+
+.schema-line { opacity: 0.45; }
+
+.schema-flow {
+  stroke-dasharray: 10 200;
+  stroke-dashoffset: 10;
+  stroke-linecap: butt;
+  animation: schema-flow 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schema-line { opacity: 1; }
+  .schema-flow { display: none; }
+}
+
+/* The homepage showcase (Showcase.tsx): the bar under the active kind of
+   product fills while its project is on stage, then the next one comes. */
+@keyframes showcase-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.showcase-progress {
+  transform-origin: left;
+  animation: showcase-progress 7s linear forwards;
+}
+
+.showcase-paused .showcase-progress {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .landing-float,
   .landing-rise,

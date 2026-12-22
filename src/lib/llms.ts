@@ -39,6 +39,7 @@ const frenchCoreMetadata: Record<string, { title: string; description: string }>
   "/portfolio": { title: fr.portfolio.metaTitle, description: fr.portfolio.metaDescription },
   "/resources": { title: fr.resources.metaTitle, description: fr.resources.subtitle },
   "/a-propos": { title: fr.about.metaTitle, description: fr.about.metaDescription },
+  "/equipe": { title: fr.team.metaTitle, description: fr.team.metaDescription },
   "/agence-ia-paris": { title: fr.agencyParis.metaTitle, description: fr.agencyParis.metaDescription },
   "/agents-ia-securite-produit": { title: fr.hardening.metaTitle, description: fr.hardening.metaDescription },
   "/agents-ia-production": { title: fr.agentsProduction.metaTitle, description: fr.agentsProduction.metaDescription },

@@ -13,10 +13,13 @@ const SHOWN = { opacity: "1", transform: "none" };
  * between, so the offers no longer ship framer-motion.
  */
 export function RevealItem({
+  id,
   delay = 0,
   className,
   children,
 }: {
+  /** An anchor other pages can link to. */
+  id?: string;
   /** Seconds, like the stagger it replaces. */
   delay?: number;
   className?: string;
@@ -51,7 +54,7 @@ export function RevealItem({
   }, [delay]);
 
   return (
-    <li ref={ref} className={className} style={{ opacity: 0, transform: "translateY(24px)" }}>
+    <li ref={ref} id={id} className={className} style={{ opacity: 0, transform: "translateY(24px)" }}>
       {children}
     </li>
   );
