@@ -1,0 +1,41 @@
+content/articles/claude-opus-5-6.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 1-97
+src/generated/og-image-dimensions.json
+  s_1f5e2b4fa879a8::t_92474cda90b92a 82-85,102-109,230-233
+content/articles/claude-api-prix-acces-entreprise.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 1-166
+content/articles/claude-code-enterprise-rollout.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 2-4,8,10,18,20,22,24-29,31,33-44,51,53,55,57-59,63,66,70,72,74,76-78,80,82,84-88,92-94,96,98,100,106-120,122,124
+content/articles/deployer-claude-code-entreprise.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 2-4,8,10,18,20,22,24-29,31,33-44,51,53,55,57-59,63,70,72,74,76-78,80,82,84-88,92-94,96,98,100,106-120,122,124
+src/generated/image-variants.json
+  s_1f5e2b4fa879a8::t_92474cda90b92a 14-15
+src/app/sitemap.test.ts
+  s_1f5e2b4fa879a8::t_ca1bc957eb446e 187,189
+content/articles/claude-api-pricing-access-enterprise.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 1-166
+content/articles/claude-sonnet-5-6.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 1-120
+content/articles/claude-sonnet-5-6-vs-opus-5-6.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 1-120
+content/articles/claude-opus-5-6-pricing-benchmarks.md
+  s_1f5e2b4fa879a8::t_92474cda90b92a 1-99
+src/generated/image-optimize-cache.json
+  s_1f5e2b4fa879a8::t_92474cda90b92a 209-223,244-253,854-858,879-888
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d9b8a24f8687a771fa52030b19bba5bab96b7b2",
+  "prompts": {},
+  "sessions": {
+    "s_1f5e2b4fa879a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e47ca0b-ae1f-4d4f-81fa-d2909f1408f0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
