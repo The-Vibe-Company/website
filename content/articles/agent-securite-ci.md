@@ -153,7 +153,7 @@ La revue suit le risque. Une PR qui touche `auth/`, la crypto, les policies clou
 4. Écrivez 5 à 10 règles en skills versionnés.
 5. Étendez ensuite, en gardant un humain sur l'auth, les secrets de prod et l'IAM.
 
-Pour aller plus loin : [Déployer Claude Code en entreprise](/fr/resources/articles/deployer-claude-code-entreprise) pour cadrer l'outil, [Agent harness en entreprise](/fr/resources/articles/agent-harness-entreprise) pour la sandbox et les droits, et [Du POC agent IA à la production](/fr/resources/articles/poc-agent-ia-production) si votre agent sort d'un POC.
+Pour aller plus loin : [Déployer Claude Code en entreprise](/fr/resources/articles/deployer-claude-code-entreprise) pour cadrer l'outil, [Agent harness en entreprise](/fr/resources/articles/agent-harness-entreprise) pour la sandbox et les droits, [Du POC agent IA à la production](/fr/resources/articles/poc-agent-ia-production) si votre agent sort d'un POC, et notre guide sur le [pentest IA automatisé](/fr/resources/articles/pentest-ia-automatise) pour tester vos applications en continu.
 
 ## FAQ
 

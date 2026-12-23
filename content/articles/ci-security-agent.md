@@ -153,7 +153,7 @@ Review follows risk. A PR that touches `auth/`, crypto, cloud policies or workfl
 4. Write 5 to 10 rules as versioned skills.
 5. Expand next, keeping a human on auth, production secrets and IAM.
 
-To go further: [Claude Code enterprise rollout](/en/resources/articles/claude-code-enterprise-rollout) to frame the tool, [Enterprise agent harness](/en/resources/articles/enterprise-agent-harness) for the sandbox and permissions, and [AI agent from POC to production](/en/resources/articles/ai-agent-poc-to-production) if your agent is coming out of a POC.
+To go further: [Claude Code enterprise rollout](/en/resources/articles/claude-code-enterprise-rollout) to frame the tool, [Enterprise agent harness](/en/resources/articles/enterprise-agent-harness) for the sandbox and permissions, [AI agent from POC to production](/en/resources/articles/ai-agent-poc-to-production) if your agent is coming out of a POC, and our guide to [AI-automated penetration testing](/en/resources/articles/ai-automated-pentest) for ongoing application checks.
 
 ## FAQ
 
