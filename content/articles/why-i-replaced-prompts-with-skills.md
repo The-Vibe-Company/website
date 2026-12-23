@@ -102,7 +102,7 @@ When a prompt fails, you often patch it emotionally. Add one more line. Add "do 
 
 With a skill, you can treat the previous version as a baseline.
 
-Snapshot it. Run the old and new versions on the same task. Compare outputs. Tighten the trigger. Move brittle shell commands into a script. Add an output contract. Add a review gate. Rerun.
+Snapshot it. Run the old and new versions on the same task. Compare outputs. [Tighten the trigger](/en/resources/skills/improve-agent-skills). Move brittle shell commands into a script. Add an output contract. Add a review gate. Rerun.
 
 Now I can ask a product question: does this skill behave better than yesterday's version? For a more systematic loop, see [my guide to training agent skills with SkillOpt](/en/resources/articles/how-to-use-skillopt-to-train-agent-skills).
 
@@ -125,7 +125,7 @@ Good skills are boring in the right places:
 - out-of-scope boundaries
 - checks before completion
 
-[OpenAI's practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) frames agents as systems that perform workflows using a model, tools, and instructions. In a skill, those instructions become part of the operating surface around the agent, the same surface that decides whether [AI agents for business](/en/resources/articles/ai-agents-for-business) hold up on real work.
+[OpenAI's practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) frames agents as systems that perform workflows using a model, tools, and instructions. In a skill, those instructions become part of the operating surface around the agent, the same surface that decides whether AI agents for business hold up on real work.
 
 ### Boundaries make delegation cleaner
 
