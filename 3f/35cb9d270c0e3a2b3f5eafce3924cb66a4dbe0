@@ -1,0 +1,25 @@
+messages/en.json
+  s_1f5e2b4fa879a8::t_613cd8b8fb0998 212-214
+DESIGN.md
+  s_1f5e2b4fa879a8::t_613cd8b8fb0998 457
+src/components/home/landing/Journey.tsx
+  s_1f5e2b4fa879a8::t_613cd8b8fb0998 9-11,38,40,42
+messages/fr.json
+  s_1f5e2b4fa879a8::t_613cd8b8fb0998 212-214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f35cb9d270c0e3a2b3f5eafce3924cb66a4dbe0",
+  "prompts": {},
+  "sessions": {
+    "s_1f5e2b4fa879a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e47ca0b-ae1f-4d4f-81fa-d2909f1408f0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
