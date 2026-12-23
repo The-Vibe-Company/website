@@ -209,8 +209,9 @@
       }
     },
     "journey": {
-      "kicker": "Du début à la fin",
-      "sentence": "Du cahier des charges à la maintenance, vous gardez la même équipe.",
+      "kicker": "Comment on travaille",
+      "title": "Votre projet en six étapes.",
+      "lede": "La même équipe vous suit du cadrage à la formation.",
       "stepsLabel": "Les étapes du projet",
       "optional": "Facultatif",
       "steps": {

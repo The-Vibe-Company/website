@@ -6,9 +6,9 @@ import { splitPath, TEAM_PATHS } from "@/lib/site";
 import { TEAM_MEMBERS, teamAvatar } from "@/lib/team";
 
 /**
- * One sentence between the offers and the work: the same team carries the
- * project from the brief to maintenance. Under it, the steps as one short
- * line (an optional audit first, drawn with an empty square), then the faces
+ * How a project runs, between the offers and the work: a plain title, one
+ * line saying the same team stays on it, then the steps as one short line
+ * (an optional audit first, drawn with an empty square), then the faces
  * of that team, leading to their page. An ink band in the orange light, like the client quote.
  */
 
@@ -35,10 +35,11 @@ export function Journey() {
         </span>
         <h2
           id="parcours-title"
-          className="m-0 mt-6 max-w-[22ch] text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-foreground"
+          className="m-0 mt-6 text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-foreground"
         >
-          {t("sentence")}
+          {t("title")}
         </h2>
+        <p className="m-0 mt-5 text-[17px] leading-[1.6] text-soft-foreground md:text-[19px]">{t("lede")}</p>
 
         <ol
           aria-label={t("stepsLabel")}

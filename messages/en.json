@@ -209,8 +209,9 @@
       }
     },
     "journey": {
-      "kicker": "From start to finish",
-      "sentence": "From the brief to maintenance, you keep the same team.",
+      "kicker": "How we work",
+      "title": "Your project in six steps.",
+      "lede": "The same team works with you from scoping to training.",
       "stepsLabel": "The project's steps",
       "optional": "Optional",
       "steps": {
