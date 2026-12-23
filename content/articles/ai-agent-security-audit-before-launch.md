@@ -94,7 +94,7 @@ French law pushes the same way. [Article 323-1 of the French Criminal Code](http
 
 An army of agents does not know what it is allowed to test. You set the scope, in writing, before the first run.
 
-It does not make the call either. Agents surface candidates and sub-agents confirm them in the code. Someone still has to validate each finding, then supervise the pentest if you go that far.
+It does not make the call either. Agents surface candidates and sub-agents confirm them in the code. Someone still has to validate each finding, then supervise the [automated AI pentest](/en/resources/articles/ai-automated-pentest) if you go that far.
 
 The order of the fixes is yours too. Agents propose quick fixes, but choosing what gets fixed before launch and what waits is still your decision.
 
