@@ -196,7 +196,7 @@ export function LandingHero({ runnerItems }: { runnerItems: RunnerItem[] }) {
           </span>
           <span
             style={rise(0.16)}
-            className="relative z-20 mt-10 block max-w-[24ch] text-[clamp(1.5rem,2.3vw,2.1rem)] font-medium leading-[1.12] tracking-[-0.03em] lg:mt-[58px] landing-rise"
+            className="relative z-20 mt-10 block max-w-[24ch] text-balance text-[clamp(1.5rem,2.3vw,2.1rem)] font-medium leading-[1.12] tracking-[-0.03em] lg:mt-[58px] landing-rise"
           >
             {t("titleLine2")}
           </span>

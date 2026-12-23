@@ -1,9 +1,7 @@
-import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { BrandSquare } from "@/components/BrandSquare";
 import { RevealItem } from "../RevealItem";
 import { OfferBlocks } from "./OfferBlocks";
-import { AGENCY_PARIS_PATHS, splitPath } from "@/lib/site";
 
 /**
  * The three offers, in the order the work happens: we build the product, we
@@ -19,8 +17,6 @@ const OFFERS = [
 
 export function Offers() {
   const t = useTranslations("landing.offers");
-  const tParis = useTranslations("agencyParis");
-  const locale = useLocale();
 
   return (
     <section id="offres" aria-labelledby="offres-title" className="bg-background">
@@ -53,14 +49,6 @@ export function Offers() {
             </RevealItem>
           ))}
         </ol>
-
-        {/* Tells search engines which page carries the "agency in Paris" query. */}
-        <Link
-          href={splitPath(AGENCY_PARIS_PATHS, locale)}
-          className="mt-10 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-soft-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-foreground"
-        >
-          {tParis("homeLink")} →
-        </Link>
       </div>
     </section>
   );

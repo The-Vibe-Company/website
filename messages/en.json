@@ -40,7 +40,7 @@
   "hero": {
     "titleLine1": "Your product",
     "titleLine1b": "and AI team.",
-    "titleLine2": "We design, build and maintain your products.",
+    "titleLine2": "We design, we build, we maintain, we train.",
     "subtitle": "Websites, mobile apps, business software. And we train your teams in AI.",
     "bookCall": "Book 30 minutes",
     "seeWhatWeDo": "See our work",
@@ -1259,7 +1259,6 @@
       "bookCall": "Book a 30-minute call",
       "emailLabel": "EMAIL"
     },
-    "homeLink": "See our AI agency in Paris page",
     "caseLink": "The Vibe Company is an <link>AI agency in Paris</link>: AI products, agents and training, all the way to production.",
     "aboutLink": "Our AI agency in Paris page"
   },

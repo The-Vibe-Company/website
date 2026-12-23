@@ -2,7 +2,7 @@
  * The three offers told with one construction in blocks: a building going up,
  * its orange block coming down into place (development); the finished building,
  * one block drawn out to be replaced (maintenance); one orange tower whose
- * colour has spread to every block around it (training). Decorative: the card's
+ * colour spreads to every block around it, the nearest first (training). Decorative: the card's
  * text says it all. The orange block moves a little, still with reduced motion.
  *
  * Everything is computed from a grid of unit cubes in isometric view, painted
@@ -97,17 +97,32 @@ function Maintain() {
 }
 
 function Train() {
+  const origin: Origin = [190, 78];
   const heights = [0, 1, 0.45];
-  const cubes: Cube[] = [];
-  for (let x = 0; x < 5; x++) {
-    for (let y = 0; y < 5; y++) {
-      const ring = Math.max(Math.abs(x - 2), Math.abs(y - 2));
-      if (ring === 0) continue;
-      cubes.push({ x, y, z: 0, tone: "ink", h: heights[ring] }, { x, y, z: heights[ring], tone: "orange", h: 0.12 });
+  const cells = [0, 1, 2, 3, 4]
+    .flatMap((x) => [0, 1, 2, 3, 4].map((y) => ({ x, y, away: Math.abs(x - 2) + Math.abs(y - 2) })))
+    .sort((a, b) => a.x + a.y - (b.x + b.y));
+  return cells.map(({ x, y, away }) => {
+    if (away === 0) {
+      return (
+        <g key="tower" className="offer-block-lift">
+          {[0, 1, 2].map((z) => (
+            <CubeFaces key={z} cube={{ x, y, z, tone: "orange", h: z === 2 ? 0.6 : 1 }} origin={origin} />
+          ))}
+        </g>
+      );
     }
-  }
-  cubes.push({ x: 2, y: 2, z: 0, tone: "orange" }, { x: 2, y: 2, z: 1, tone: "orange" }, { x: 2, y: 2, z: 2, tone: "orange", h: 0.6 });
-  return <Cubes cubes={cubes} origin={[190, 78]} />;
+    const height = heights[Math.max(Math.abs(x - 2), Math.abs(y - 2))];
+    return (
+      <g key={`${x}-${y}`}>
+        <CubeFaces cube={{ x, y, z: 0, tone: "ink", h: height }} origin={origin} />
+        {/* The colour it takes from the tower: the nearest blocks first. */}
+        <g className={`offer-block-spread-${away}`}>
+          <CubeFaces cube={{ x, y, z: height, tone: "orange", h: 0.12 }} origin={origin} />
+        </g>
+      </g>
+    );
+  });
 }
 
 const DRAWINGS = { build: Build, maintain: Maintain, train: Train };

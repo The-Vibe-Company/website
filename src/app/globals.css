@@ -1100,7 +1100,9 @@
 }
 
 /* The offers' construction (OfferBlocks.tsx): the orange block comes down
-   towards its place, or slides in and out of the wall along its own axis. */
+   towards its place, slides in and out of the wall along its own axis, or, for
+   the training offer, lifts and lands, and its colour reaches the blocks
+   around it (1 to 4: how far each one stands from the tower). */
 @keyframes offer-block-drop {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(11px); }
@@ -1111,12 +1113,47 @@
   50% { transform: translate(-12px, -6.93px); }
 }
 
+@keyframes offer-block-lift {
+  0%, 42%, 74%, 100% { transform: translateY(0); }
+  62% { transform: translateY(-13px); }
+}
+
+@keyframes offer-block-spread-1 {
+  0%, 54%, 80%, 100% { opacity: 1; }
+  60%, 74% { opacity: 0; }
+}
+
+@keyframes offer-block-spread-2 {
+  0%, 50%, 84%, 100% { opacity: 1; }
+  56%, 78% { opacity: 0; }
+}
+
+@keyframes offer-block-spread-3 {
+  0%, 46%, 88%, 100% { opacity: 1; }
+  52%, 82% { opacity: 0; }
+}
+
+@keyframes offer-block-spread-4 {
+  0%, 42%, 92%, 100% { opacity: 1; }
+  48%, 86% { opacity: 0; }
+}
+
 .offer-block-drop { animation: offer-block-drop 4.5s ease-in-out infinite; }
 .offer-block-slide { animation: offer-block-slide 4.5s ease-in-out infinite; }
+.offer-block-lift { animation: offer-block-lift 6s ease-in-out infinite; }
+.offer-block-spread-1 { animation: offer-block-spread-1 6s ease-in-out infinite; }
+.offer-block-spread-2 { animation: offer-block-spread-2 6s ease-in-out infinite; }
+.offer-block-spread-3 { animation: offer-block-spread-3 6s ease-in-out infinite; }
+.offer-block-spread-4 { animation: offer-block-spread-4 6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .offer-block-drop,
-  .offer-block-slide { animation: none; }
+  .offer-block-slide,
+  .offer-block-lift,
+  .offer-block-spread-1,
+  .offer-block-spread-2,
+  .offer-block-spread-3,
+  .offer-block-spread-4 { animation: none; }
 }
 
 /* The team's map (TeamMap.tsx): a short light runs along the shared orange
