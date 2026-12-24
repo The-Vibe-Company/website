@@ -456,6 +456,11 @@
       "targetUrl": "/images/_optimized/resources/je-mappelle-victor/cover.webp",
       "targetHash": "7dba470ed704e6e5105188dc924ec62297011f90e75395822515ec932c03c81f"
     },
+    "content:/images/resources/kimi-k3-2-flash/cover.webp": {
+      "sourceHash": "3bc39ead6cdd0a8ecf80e08270f320a5314cc9bcdc4abb6fdc610ecfe4b15a23",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/l-outil-qui-me-fait-gagner-du-temps/cover.png": {
       "sourceHash": "714c369f2443bc6bbc620828954b5b0f97d645ff37888a3b9ac2868c01dc10d9",
       "targetUrl": "/images/_optimized/resources/l-outil-qui-me-fait-gagner-du-temps/cover.webp",
@@ -988,6 +993,11 @@
     },
     "og:/images/resources/je-mappelle-victor/cover-mascotte.webp": {
       "sourceHash": "45ebcbefd168157d9f07df956976c9def463be1894f7e85427ddb169660598de",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/kimi-k3-2-flash/cover.webp": {
+      "sourceHash": "3bc39ead6cdd0a8ecf80e08270f320a5314cc9bcdc4abb6fdc610ecfe4b15a23",
       "targetUrl": null,
       "targetHash": null
     },
