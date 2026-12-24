@@ -351,6 +351,11 @@
       "targetUrl": "/images/_optimized/resources/focus-skill-logo-svg/stack-logo.webp",
       "targetHash": "909dd86c07cecf2a32a4af2823aaf14f519cfe980966bceb636f5dea89f43a41"
     },
+    "content:/images/resources/formation-claude-code/cover.webp": {
+      "sourceHash": "eb7789995299278b33ada60e194f8d3282c7ba7af14872856e99bca60fa0553a",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/fund-ai-project-france-cir-cii/decision-tree-fund-ai-project-france.png": {
       "sourceHash": "95f83a8cffec98172644e7a3ca6423162cc56801b0e39efd4d9160dcb53c84bf",
       "targetUrl": "/images/_optimized/resources/fund-ai-project-france-cir-cii/decision-tree-fund-ai-project-france.webp",
@@ -938,6 +943,11 @@
     },
     "og:/images/resources/focus-skill-logo-svg/cover.png": {
       "sourceHash": "b1694317fee204d685d06b90d6510fcaf1e9546093262e6e77830df3a71a0154",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/formation-claude-code/cover.webp": {
+      "sourceHash": "eb7789995299278b33ada60e194f8d3282c7ba7af14872856e99bca60fa0553a",
       "targetUrl": null,
       "targetHash": null
     },
