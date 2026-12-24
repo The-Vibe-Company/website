@@ -212,7 +212,7 @@ It depends on scope. At Monka, the app, CRM and clinical engine were in producti
 
 ## Working on an AI project with health data?
 
-The Vibe Company is an AI agency in Paris, founded in 2024 by Stan Girard and Antoine Dewez and backed by Y Combinator. Health data (HDS) and security are among our specialties, along with frontend and DevOps. We work with mid-size and large companies, from data mapping to production.
+The Vibe Company is an AI agency in Paris, founded in 2026 by Stan Girard and Antoine Dewez and backed by Y Combinator through Quivr. Health data (HDS) and security are among our specialties, along with frontend and DevOps. We work with mid-size and large companies, from data mapping to production.
 
 [Need a healthcare AI project in production?](/en/healthcare-ai-hds) Our Healthcare AI & HDS page covers what we deliver and how we start.
 

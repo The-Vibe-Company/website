@@ -172,8 +172,8 @@ describe("sitemap", () => {
     // The /resources listing itself carries `latestContentDate` (sitemap.ts),
     // so it inherits that same exemption and the match must not require a
     // trailing slash.
-    setSystemTime(new Date("2026-11-17T00:00:00.000Z"));
-    const today = new Date("2026-11-17T23:59:59.999Z");
+    setSystemTime(new Date("2026-12-22T00:00:00.000Z"));
+    const today = new Date("2026-12-22T23:59:59.999Z");
     const futures = sitemap().filter(
       (entry) =>
         !/\/resources(\/|$)/.test(entry.url) &&
@@ -184,9 +184,9 @@ describe("sitemap", () => {
     expect(futures).toEqual([]);
   });
 
-  test("the sitemap keeps its 186 URLs and every entry still declares x-default", () => {
+  test("the sitemap keeps its 188 URLs and every entry still declares x-default", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(186);
+    expect(entries).toHaveLength(188);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");
@@ -245,6 +245,7 @@ describe("sitemap", () => {
   test("every split-path landing has a lastmod date keyed by its FR path", () => {
     const landings = [
       "/a-propos",
+      "/equipe",
       "/agence-ia-paris",
       "/agents-ia-securite-produit",
       "/agents-ia-production",

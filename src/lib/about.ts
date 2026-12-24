@@ -6,25 +6,17 @@
  * cannot source is left off it entirely rather than guessed at.
  */
 
-/** Order of the three services, same keys as the homepage `services` namespace. */
-export const ABOUT_SERVICE_KEYS = ["build", "operate", "advise"] as const;
-
-/** Order of the differentiators, each one carrying a figure we can source. */
-export const ABOUT_EDGE_KEYS = [
-  "production",
-  "agents",
-  "sectors",
-  "security",
-  "openSource",
+/** The moments numbered on the star curve, and their text's keys. */
+export const ABOUT_STORY = [
+  { key: "open", day: "2023-05-13" },
+  { key: "trending", day: "2023-07-13" },
+  { key: "yc", day: "2024-02-15" },
+  { key: "support", day: "2025-04-15" },
+  { key: "vibe", day: "2026-04-10" },
 ] as const;
 
-/** Order of the four delivery steps, reusing the homepage `process` namespace. */
-export const ABOUT_PROCESS_STEPS = [
-  { n: "01", key: "brief" },
-  { n: "02", key: "design" },
-  { n: "03", key: "build" },
-  { n: "04", key: "operate" },
-] as const;
+/** What that story changes for a client. */
+export const ABOUT_LESSON_KEYS = ["after", "useful", "own"] as const;
 
 export interface AboutTeamMember {
   key: "stan" | "antoine";
@@ -45,12 +37,6 @@ export const ABOUT_TEAM: AboutTeamMember[] = [
   },
 ];
 
-/** Company accounts, the same one the footer links to. */
-export const ABOUT_SOCIALS = [{ label: "GitHub", url: "https://github.com/The-Vibe-Company" }];
-
-/** The open-source engine the company grew out of. */
-export { QUIVR_REPO_URL } from "@/lib/quivr";
-
 /**
  * The announcement that turned Quivr into The Vibe Company. Published in
  * English only, so it is linked under /en from both languages: the /fr URL
@@ -60,21 +46,17 @@ export const ABOUT_ORIGIN_ARTICLE_PATH =
   "/resources/articles/quivr-to-the-vibe-company";
 export const ABOUT_ORIGIN_ARTICLE_LOCALE = "en";
 
-/** Rows of the "key facts" table, in reading order. */
+/** Rows of the key facts, in reading order. */
 export const ABOUT_FACT_KEYS = [
   "name",
   "type",
   "founded",
   "founders",
   "hq",
-  "site",
   "offer",
   "funding",
-  "clients",
-  "projects",
-  "networks",
   "notToConfuse",
 ] as const;
 
 /** Order of the FAQ entries. */
-export const ABOUT_FAQ_KEYS = ["timeline", "data", "start", "freelance"] as const;
+export const ABOUT_FAQ_KEYS = ["start", "timeline", "tenders", "data", "freelance"] as const;

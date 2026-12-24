@@ -63,6 +63,9 @@ export type SplitPaths = { fr: string; en: string };
 
 export const ABOUT_PATHS: SplitPaths = { fr: "/a-propos", en: "/about" };
 
+/** The team page: who builds, and where they come from. Translated segment. */
+export const TEAM_PATHS: SplitPaths = { fr: "/equipe", en: "/team" };
+
 /** The service landing on hardening a product and its stack with AI agents. */
 export const HARDENING_PATHS: SplitPaths = {
   fr: "/agents-ia-securite-produit",
@@ -129,6 +132,14 @@ export const INDEXABLE_SPLIT_PATH_ROUTES: SplitPathRoute[] = [
       "Who The Vibe Company is: an AI-first agency in Paris, YC W24, with the key facts about the company, its team, and how it works.",
     changeFrequency: "monthly",
     priority: 0.7,
+  },
+  {
+    paths: TEAM_PATHS,
+    title: "Team",
+    description:
+      "The people who build at The Vibe Company: Stan Girard, Antoine Dewez, Victor Nivault and Baptiste Ofcard, their careers, their skills and what each one does on a project.",
+    changeFrequency: "monthly",
+    priority: 0.6,
   },
   {
     paths: AGENCY_PARIS_PATHS,

@@ -95,7 +95,7 @@ Many companies also trial [OpenAI's Codex](https://developers.openai.com/codex),
 
 ## What does The Vibe Company handle on a rollout?
 
-The Vibe Company is an [AI agency in Paris](/en/ai-agency-paris), founded in 2024 by Stan Girard and Antoine Dewez (ex-Theodo, ex-Stockly), backed by Y Combinator (W24). The team has delivered dozens of projects across three specialties: HDS and security, frontend, and DevOps.
+The Vibe Company is an [AI agency in Paris](/en/ai-agency-paris), founded in 2026 by Stan Girard and Antoine Dewez (ex-Theodo, ex-Stockly), backed by Y Combinator (W24) through Quivr. The team has delivered dozens of projects across three specialties: HDS and security, frontend, and DevOps.
 
 The team uses coding agents every day to ship. On a rollout, The Vibe Company configures managed settings and permissions, writes `CLAUDE.md` files with your engineers, and trains developers during the pilot. Useful for procurement: the agency claims no third-party security label.
 

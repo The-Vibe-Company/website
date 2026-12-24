@@ -1099,6 +1099,96 @@
   animation: nav-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
 }
 
+/* The offers' construction (OfferBlocks.tsx): the orange block comes down
+   towards its place, slides in and out of the wall along its own axis, or, for
+   the training offer, lifts and lands, and its colour reaches the blocks
+   around it (1 to 4: how far each one stands from the tower). */
+@keyframes offer-block-drop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(11px); }
+}
+
+@keyframes offer-block-slide {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-12px, -6.93px); }
+}
+
+@keyframes offer-block-lift {
+  0%, 42%, 74%, 100% { transform: translateY(0); }
+  62% { transform: translateY(-13px); }
+}
+
+@keyframes offer-block-spread-1 {
+  0%, 54%, 80%, 100% { opacity: 1; }
+  60%, 74% { opacity: 0; }
+}
+
+@keyframes offer-block-spread-2 {
+  0%, 50%, 84%, 100% { opacity: 1; }
+  56%, 78% { opacity: 0; }
+}
+
+@keyframes offer-block-spread-3 {
+  0%, 46%, 88%, 100% { opacity: 1; }
+  52%, 82% { opacity: 0; }
+}
+
+@keyframes offer-block-spread-4 {
+  0%, 42%, 92%, 100% { opacity: 1; }
+  48%, 86% { opacity: 0; }
+}
+
+.offer-block-drop { animation: offer-block-drop 4.5s ease-in-out infinite; }
+.offer-block-slide { animation: offer-block-slide 4.5s ease-in-out infinite; }
+.offer-block-lift { animation: offer-block-lift 6s ease-in-out infinite; }
+.offer-block-spread-1 { animation: offer-block-spread-1 6s ease-in-out infinite; }
+.offer-block-spread-2 { animation: offer-block-spread-2 6s ease-in-out infinite; }
+.offer-block-spread-3 { animation: offer-block-spread-3 6s ease-in-out infinite; }
+.offer-block-spread-4 { animation: offer-block-spread-4 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-block-drop,
+  .offer-block-slide,
+  .offer-block-lift,
+  .offer-block-spread-1,
+  .offer-block-spread-2,
+  .offer-block-spread-3,
+  .offer-block-spread-4 { animation: none; }
+}
+
+/* The team's map (TeamMap.tsx): a short light runs along the shared orange
+   line. The path declares a length of 100. */
+@keyframes team-map-spark {
+  from { stroke-dashoffset: 3; }
+  to { stroke-dashoffset: -100; }
+}
+
+.team-map-spark {
+  stroke-dasharray: 3 200;
+  stroke-dashoffset: 3;
+  animation: team-map-spark 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-map-spark { display: none; }
+}
+
+/* The homepage showcase (Showcase.tsx): the bar under the active kind of
+   product fills while its project is on stage, then the next one comes. */
+@keyframes showcase-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.showcase-progress {
+  transform-origin: left;
+  animation: showcase-progress 7s linear forwards;
+}
+
+.showcase-paused .showcase-progress {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .landing-float,
   .landing-rise,

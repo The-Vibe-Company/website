@@ -95,7 +95,7 @@ Beaucoup d'entreprises testent aussi [Codex d'OpenAI](https://developers.openai.
 
 ## Que prend en charge The Vibe Company sur un déploiement ?
 
-The Vibe Company est une [agence IA à Paris](/fr/agence-ia-paris), fondée en 2024 par [Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly)](/fr/a-propos), passée par Y Combinator (W24). L'équipe a mené des dizaines de projets sur trois spécialités : HDS et sécurité, frontend et DevOps.
+The Vibe Company est une [agence IA à Paris](/fr/agence-ia-paris), fondée en 2026 par [Stan Girard et Antoine Dewez (ex-Theodo, ex-Stockly)](/fr/a-propos), passée par Y Combinator (W24) avec Quivr. L'équipe a mené des dizaines de projets sur trois spécialités : HDS et sécurité, frontend et DevOps.
 
 L'équipe utilise ces agents de code tous les jours pour livrer. Sur un déploiement, The Vibe Company configure les réglages managés et les permissions, rédige les `CLAUDE.md` avec vos équipes et forme les développeurs pendant le pilote. Précision utile pour vos achats : l'agence ne revendique aucun label sécurité externe.
 

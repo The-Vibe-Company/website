@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, RefObject } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandGlyph } from "@/components/BrandGlyph";
 import { ContactMenu } from "@/components/ContactMenu";
@@ -9,7 +9,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { typography, cn } from "@/lib/design-system";
 import { BOOKING_URL, bookingLocation } from "@/lib/booking";
 import { captureEvent } from "@/lib/posthog";
-import { navItems } from "./nav-items";
+import { navItemsFor } from "./nav-items";
 
 /**
  * The full-screen mobile menu: it fades in (0.3s), its links rise in one
@@ -37,6 +37,8 @@ export function MobileMenu({
   closeRef: RefObject<HTMLButtonElement | null>;
 }) {
   const t = useTranslations("nav");
+  const locale = useLocale();
+  const items = navItemsFor(locale);
   const tA11y = useTranslations("accessibility");
 
   return (
@@ -89,7 +91,7 @@ export function MobileMenu({
           <path d="M6 6l12 12" />
         </svg>
       </button>
-      {navItems.map((item, index) => (
+      {items.map((item, index) => (
         <div
           key={item.key}
           className={cn(typography.heading.h3, "text-foreground menu-rise")}
@@ -115,7 +117,7 @@ export function MobileMenu({
           </Link>
         </div>
       ))}
-      <div className="mt-4 flex flex-col items-center gap-3 menu-rise" style={rise(navItems.length * 0.1)}>
+      <div className="mt-4 flex flex-col items-center gap-3 menu-rise" style={rise(items.length * 0.1)}>
         <a
           href={BOOKING_URL}
           {...bookingLocation("header_mobile_menu")}

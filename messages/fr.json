@@ -1,9 +1,10 @@
 {
   "nav": {
-    "portfolio": "Nos projets",
-    "caseStudies": "Cas clients",
+    "portfolio": "Nos produits",
+    "caseStudies": "Réalisations",
     "tools": "Outils",
     "resources": "Ressources",
+    "about": "À propos",
     "getInTouch": "Nous contacter",
     "searchShort": "Rechercher…",
     "searchLong": "Chercher dans les ressources…",
@@ -33,15 +34,16 @@
     "externalGitHubSource": "Source GitHub externe"
   },
   "meta": {
-    "homeTitle": "Agence IA à Paris : agents et formation | The Vibe Company",
-    "description": "Une agence IA-first qui conçoit des produits, déploie des automatisations agentiques et forme les équipes, de l'audit à la production sécurisée."
+    "homeTitle": "Agence IA à Paris : produits et formation | The Vibe Company",
+    "description": "Votre équipe IA et produit à Paris : on conçoit, développe et maintient vos sites, applis et outils métier, et on forme vos équipes à l'IA."
   },
   "hero": {
-    "titleLine1": "Agence IA-First.",
-    "titleLine2": "Audit, automatisation, production sécurisée.",
-    "subtitle": "On construit vos produits, on déploie des agents chez vous, on forme vos équipes.",
+    "titleLine1": "Votre équipe",
+    "titleLine1b": "IA et produit.",
+    "titleLine2": "On conçoit, on développe, on maintient, on forme.",
+    "subtitle": "Sites web, applis mobiles, logiciels métiers. Et des skills qui apprennent à l’IA à travailler comme vous.",
     "bookCall": "Prendre 30 minutes",
-    "seeWhatWeDo": "Notre travail",
+    "seeWhatWeDo": "Voir nos réalisations",
     "items": {
       "build": {
         "label": "Construire",
@@ -60,7 +62,7 @@
       "Agence",
       "IA-First."
     ],
-    "response": "Réponse sous 24h"
+    "kicker": "Agence IA à Paris"
   },
   "runner": {
     "heading": "Mini-jeu",
@@ -186,13 +188,150 @@
     "indexTitle": "Nos produits",
     "indexTag": "Open source"
   },
+  "landing": {
+    "offers": {
+      "kicker": "Ce qu’on fait",
+      "titleLine1": "Développer, maintenir,",
+      "titleLine2": "et former à l’IA.",
+      "items": {
+        "build": {
+          "title": "Développement",
+          "desc": "Sites, applis web et mobiles, outils métier. On dessine des maquettes que vous validez, puis on développe par cycles courts."
+        },
+        "maintain": {
+          "title": "Maintenance",
+          "desc": "On reprend une application existante, ou celle qu’on vous a livrée. On la corrige, on la fait évoluer, on la garde en ligne."
+        },
+        "train": {
+          "title": "Formation et skills IA",
+          "desc": "Des ateliers sur vos vrais cas, et des skills sur mesure : des modes d’emploi que l’IA suit pour faire une tâche de votre métier."
+        }
+      }
+    },
+    "journey": {
+      "kicker": "Comment on travaille",
+      "title": "Votre projet en six étapes.",
+      "lede": "La même équipe vous suit du cadrage à la formation.",
+      "stepsLabel": "Les étapes du projet",
+      "optional": "Facultatif",
+      "steps": {
+        "audit": "Audit",
+        "scope": "Cadrage",
+        "mockups": "Maquettes",
+        "build": "Développement",
+        "launch": "Mise en ligne",
+        "maintain": "Maintenance",
+        "train": "Formation"
+      },
+      "teamLink": "Rencontrer l’équipe"
+    },
+    "built": {
+      "kicker": "Réalisations",
+      "title": "Ce qu’on a construit.",
+      "seeAll": "Voir tous les cas clients",
+      "read": "Voir le projet",
+      "prev": "Projet précédent",
+      "next": "Projet suivant",
+      "carousel": "Nos réalisations",
+      "productCaption": "Notre produit · {tag}",
+      "kinds": {
+        "mobile": {
+          "title": "Applications mobiles"
+        },
+        "business": {
+          "title": "Logiciels métiers et CRM"
+        },
+        "ai": {
+          "title": "Outils IA"
+        },
+        "skills": {
+          "title": "Skills et formation IA"
+        },
+        "saas": {
+          "title": "Produits SaaS"
+        }
+      },
+      "slides": {
+        "monkaApp": {
+          "name": "Monka",
+          "title": "L’appli qui accompagne les aidants au quotidien",
+          "caption": "Santé"
+        },
+        "ensemble": {
+          "name": "Coup de Pâtes",
+          "title": "L’appli interne qui rassemble les collaborateurs",
+          "caption": "Agroalimentaire"
+        },
+        "lifeline": {
+          "name": "Monka",
+          "title": "Le CRM des infirmières qui suivent les aidants",
+          "caption": "Santé"
+        },
+        "catalogue": {
+          "name": "Coup de Pâtes",
+          "title": "Un skill IA qui relit le catalogue produit",
+          "caption": "Agroalimentaire"
+        },
+        "afp": {
+          "name": "AFP",
+          "title": "Des outils d’IA générative pour les journalistes de l’AFP",
+          "caption": "Presse · MediaGen, projet France 2030 de 4 M€"
+        },
+        "zapa": {
+          "name": "Zapa",
+          "title": "Les réponses du support, pré-rédigées par l’IA",
+          "caption": "Mode"
+        },
+        "theodo": {
+          "name": "Theodo",
+          "title": "Outiller et former des centaines de développeurs à l’IA",
+          "caption": "Expertise technique"
+        }
+      },
+      "products": {
+        "quivr": {
+          "title": "Notre moteur de recherche et de veille, en open source"
+        },
+        "skillpack": {
+          "title": "La bibliothèque de skills de toute une équipe"
+        },
+        "aeom": {
+          "title": "Le designer d’un produit codé par des agents"
+        }
+      }
+    },
+    "public": {
+      "kicker": "Secteur public",
+      "titleLine1": "Collectivités, établissements publics :",
+      "titleLine2": "on répond à vos marchés.",
+      "intro": "Sites institutionnels, portails, applications mobiles, maintenance applicative. La même équipe conçoit, développe et maintient, avec les garanties que vos cahiers des charges demandent.",
+      "guarantees": {
+        "accessibility": {
+          "label": "Accessibilité",
+          "value": "RGAA pris en compte dès les maquettes"
+        },
+        "privacy": {
+          "label": "Données",
+          "value": "RGPD, et hébergement HDS quand le marché l’exige"
+        },
+        "reversibility": {
+          "label": "Réversibilité",
+          "value": "Code, données et documentation remis en fin de marché"
+        },
+        "maintenance": {
+          "label": "Maintenance",
+          "value": "Corrective et évolutive, avec des délais écrits"
+        }
+      },
+      "cta": "Voir nos réalisations",
+      "write": "Nous écrire"
+    }
+  },
   "finalCta": {
-    "kicker": "EMBARQUEMENT",
-    "titleLine1": "Un problème",
-    "titleLine2": "à résoudre ?",
+    "kicker": "Contact",
+    "titleLine1": "Un projet",
+    "titleLine2": "à construire ?",
     "bookCall": "Prendre 30 minutes",
-    "responseLabel": "RÉPONSE",
-    "responseValue": "24H",
     "emailLabel": "EMAIL"
   },
   "footer": {
@@ -206,10 +345,11 @@
     "tagline": "Une agence née avec l'IA. Paris.",
     "siteHeading": "SITE",
     "offeringsHeading": "OFFRES",
+    "expertiseHeading": "EXPERTISES",
     "elsewhereHeading": "RÉSEAUX",
     "madeInFrance": "Fabriqué en France",
     "home": "Accueil",
-    "portfolio": "Nos projets",
+    "portfolio": "Nos produits",
     "resources": "Ressources",
     "mission": "Mission",
     "builtWithAi": "Construit avec l'IA",
@@ -223,9 +363,16 @@
       "mediaAi": "IA médias",
       "customAiApp": "Application IA sur mesure"
     },
+    "offers": {
+      "development": "Développement",
+      "maintenance": "Maintenance",
+      "training": "Formation et skills IA",
+      "health": "Santé"
+    },
     "contact": "Contact",
     "privacy": "Mentions légales et confidentialité",
-    "tools": "Outils"
+    "tools": "Outils",
+    "team": "Équipe"
   },
   "caseStudiesPage": {
     "metaTitle": "Cas clients IA : projets en production",
@@ -347,146 +494,112 @@
     "bodyIronic": "Ironique ? Complètement."
   },
   "about": {
-    "kicker": "À PROPOS",
+    "kicker": "À propos de The Vibe Company",
     "metaTitle": "À propos de The Vibe Company : agence IA à Paris (YC W24)",
-    "metaDescription": "The Vibe Company, agence IA à Paris fondée en 2024 par Stan Girard et Antoine Dewez (YC W24). Produits IA, agents, HDS et sécurité, jusqu’en production.",
-    "title": "À propos de The Vibe Company",
-    "lede": "The Vibe Company est une agence IA-first basée à Paris qui conçoit des produits IA, automatise avec des agents et forme les équipes, pour les {audience}.",
-    "audience": "entreprises de taille moyenne à grande",
+    "metaDescription": "The Vibe Company, agence IA à Paris née de Quivr et passée par Y Combinator (W24). On conçoit, développe et maintient des applications web, mobiles et IA.",
+    "title": "On a construit nos produits avant de construire les vôtres.",
+    "lede": "The Vibe Company est une agence IA à Paris. On conçoit, on développe et on maintient des applications pour les entreprises et le secteur public.",
     "bookCall": "Prendre 30 minutes",
     "response": "Réponse sous 24h",
-    "backedBy": "Soutenus par",
-    "services": {
-      "title": "Ce que fait The Vibe Company",
-      "intro": "Trois façons de travailler ensemble, les mêmes que sur notre page d’accueil.",
+    "story": {
+      "title": "Tout a commencé par un projet open source.",
+      "unit": "étoiles",
+      "link": "Lire l’annonce, en anglais",
+      "alt": "Courbe des étoiles GitHub de Quivr de mai 2023 à décembre 2026 : plus de 13 000 en deux mois à l’été 2023, puis près de 40 000.",
+      "moments": {
+        "open": {
+          "date": "Mai 2023",
+          "title": "Quivr sort en open source",
+          "text": "Un moteur qui permet d’interroger ses documents avec l’IA, ouvert à tous."
+        },
+        "trending": {
+          "date": "Juillet 2023",
+          "title": "Numéro 1 des tendances GitHub",
+          "text": "Plus de 13 000 étoiles en deux mois. Le projet devient une entreprise."
+        },
+        "yc": {
+          "date": "Hiver 2024",
+          "title": "Y Combinator",
+          "text": "L’accélérateur d’Airbnb et de Stripe. On lève 2 M€."
+        },
+        "support": {
+          "date": "2025",
+          "title": "L’épreuve du terrain",
+          "text": "Quivr entre dans les équipes support : de vrais clients, de vrais tickets, chaque jour."
+        },
+        "vibe": {
+          "date": "Avril 2026",
+          "title": "The Vibe Company",
+          "text": "On met ce savoir-faire au service des produits des autres. Les vôtres."
+        }
+      }
+    },
+    "lessons": {
+      "title": "Ce que ça change pour vous.",
       "items": {
-        "build": {
-          "desc": "On transforme votre besoin en produit fiable, par cycles courts, jusqu’à la mise en production. Le cadrage produit et technique, l’architecture, le développement, l’observabilité et la documentation font partie du travail. On livre en production sécurisée, en travaillant selon les exigences RGPD et HDS, puis on passe la main à vos équipes."
+        "after": {
+          "title": "On sait ce que vit un produit après sa sortie.",
+          "text": "On a tenu le nôtre, avec ses utilisateurs, ses tickets et ses mises à jour. On pense donc à la maintenance dès la première maquette."
         },
-        "operate": {
-          "desc": "On audite vos workflows et on mesure le temps réellement passé, puis on crée les skills et on connecte vos outils. Les agents sont déployés chez vous, de façon sécurisée, sur les tâches répétitives. Le résultat se mesure au temps gagné par vos équipes, et on continue d’améliorer après la mise en service."
+        "useful": {
+          "title": "On vous dit quand l’IA ne sert à rien.",
+          "text": "On en met dans des produits depuis 2023. On sait où elle fait gagner du temps, et où un simple formulaire suffit."
         },
-        "advise": {
-          "desc": "On aide votre entreprise à prendre le pli de l’IA : choisir les usages qui créent de la valeur, décider quoi développer ou acheter. On construit ensuite une feuille de route d’adoption adaptée à votre organisation. Les formations sont pratiques, et on accompagne vos équipes jusqu’aux premiers usages en production."
+        "own": {
+          "title": "On utilise ce qu’on enseigne.",
+          "text": "Nos skills et nos agents travaillent avec nous tous les jours. C’est ce qu’on transmet à vos équipes."
         }
       }
     },
-    "edge": {
-      "title": "Ce qui nous différencie",
-      "intro": "Des projets en production, chez des clients qui ont des contraintes réelles. Voici les chiffres qu’on peut citer.",
-      "items": {
-        "production": {
-          "figure": "2 mois",
-          "figureLabel": "pour mettre Monka en production",
-          "title": "Des produits en production, pas des prototypes",
-          "desc": "Chez Monka, on a repris l’API et le CRM existants, et mis en production en deux mois l’app des aidants, Lifeline (le CRM des infirmières de coordination) et le moteur clinique. Le bilan aidant compte 165 questions et le référentiel clinique a déjà connu 12 versions, sans casser l’app. Depuis, on livre une nouvelle version tous les deux jours environ."
-        },
-        "agents": {
-          "figure": "87%",
-          "figureLabel": "des tickets LocService traités grâce à nos brouillons IA",
-          "title": "Des agents qui tiennent le volume réel",
-          "desc": "LocService traite plusieurs centaines de tickets support par jour. On a lu tous leurs anciens tickets et leur documentation interne pour rédiger la réponse à chaque nouveau ticket, connectée à leurs API internes pour récupérer le vrai contexte client. Nos brouillons sont utilisés sur 87 % des tickets."
-        },
-        "sectors": {
-          "figure": "France 2030",
-          "figureLabel": "avec l’AFP, dans le projet MediaGen",
-          "title": "Des secteurs exigeants : presse, santé, agroalimentaire",
-          "desc": "The Vibe Company fait partie du consortium technique de MediaGen, le projet France 2030 d’IA générative de l’AFP, aux côtés de Kairntech et Dawex : trois outils pour les rédactions en 24 mois, dont une partie des composants sera publiée en licence libre. En santé, on travaille sur des données chiffrées et conformes au RGPD pour Monka. En agroalimentaire, on contrôle les documents produit de Coup de Pates."
-        },
-        "security": {
-          "figure": "RGPD + HDS",
-          "figureLabel": "les exigences selon lesquelles on travaille en production",
-          "title": "La sécurité et l’exploitation font partie du livrable",
-          "desc": "L’hébergement de données de santé (HDS) et la sécurité sont deux sujets qu’on maîtrise, parce que nos clients en santé l’exigent. On est aussi très solides sur le frontend et le DevOps : l’interface comme la chaîne de déploiement font partie du même travail. On peut passer la main avec la documentation et les runbooks, ou continuer à faire tourner le produit."
-        },
-        "openSource": {
-          "figure": "39,5k",
-          "figureLabel": "étoiles GitHub sur Quivr, notre moteur RAG open source",
-          "title": "Une équipe passée par l’open source et Y Combinator",
-          "desc": "Avant The Vibe Company, on a construit Quivr, un moteur RAG open source qui a dépassé 39 500 étoiles sur GitHub et nous a menés chez Y Combinator (W24), avec qui on a levé 1,7 M$. Les deux fondateurs sont passés par Theodo et Stockly. C’est de là que vient notre façon de livrer : vite, en public, et jusqu’à la production."
-        }
-      }
-    },
-    "clients": {
-      "title": "Qui travaille avec nous",
-      "intro": "Des groupes établis comme des startups en croissance nous confient leurs produits et leurs opérations.",
-      "logoAlt": "Logo {name}, client de The Vibe Company",
-      "seeCaseStudies": "Voir les cas clients"
-    },
-    "team": {
-      "title": "L’équipe",
-      "intro": "The Vibe Company est née de Quivr. Les deux fondateurs sont passés par Theodo et Stockly avant de lancer Quivr en 2023, puis de l’arrêter pour construire The Vibe Company.",
-      "originLink": "Lire « We are stopping Quivr. We are building The Vibe Company. »",
-      "role": "Cofondateur",
-      "members": {
-        "stan": {
-          "bio": "Stan a créé Quivr en 2023, un moteur RAG open source devenu l’un des projets les plus suivis de GitHub, numéro 1 des tendances en juillet 2023. Il l’a construit avec Antoine Dewez, est passé par Y Combinator (W24), et dirige aujourd’hui The Vibe Company avec lui."
-        },
-        "antoine": {
-          "bio": "Antoine a lancé Quivr en 2023 avec Stan Girard et a construit l’entreprise avec lui pendant deux ans, de l’open source à Y Combinator (W24). Il co-dirige The Vibe Company, où il suit de près les produits livrés aux clients."
-        }
-      },
-      "linkedin": "LinkedIn"
-    },
-    "how": {
-      "title": "Comment ça se passe",
-      "intro": "Le premier échange est un appel de 30 minutes. On répond sous 24 h, et vous voyez du logiciel qui marche tôt plutôt qu’un rapport.",
-      "stepsLabel": "Du brief à la production",
-      "contactTitle": "Nous joindre",
-      "contactCall": "Appel de 30 minutes",
-      "contactEmail": "Email",
-      "contactResponse": "Délai de réponse"
-    },
-    "facts": {
-      "title": "Faits clés",
-      "caption": "Faits clés sur The Vibe Company",
-      "columnFact": "Information",
-      "columnValue": "Valeur",
-      "rows": {
-        "name": "Nom",
-        "type": "Type",
-        "founded": "Création",
-        "founders": "Fondateurs",
-        "hq": "Bureaux",
-        "site": "Site",
-        "offer": "Offre principale",
-        "funding": "Financement",
-        "clients": "Clients notables",
-        "projects": "Projets livrés",
-        "networks": "Réseaux",
-        "notToConfuse": "À ne pas confondre avec"
-      },
-      "values": {
-        "name": "The Vibe Company",
-        "type": "Agence IA",
-        "founded": "2024",
-        "hq": "Paris, France",
-        "offer": "Développement de produits, automatisation agentique, stratégie et formation IA",
-        "funding": "1,7 M$ levés avec Y Combinator (W24)",
-        "clients": "AFP, Monka, LocService, Trusk, Coup de Pates, Zapa, Theodo",
-        "projects": "Plusieurs dizaines de projets livrés",
-        "notToConfuse": "thevibe.company, VIBE Company (Zurich), Vibe.co"
-      }
+    "people": {
+      "title": "L’équipe que vous aurez en face.",
+      "link": "Voir leurs parcours"
     },
     "faq": {
-      "title": "Questions fréquentes",
+      "title": "Vos questions.",
       "items": {
-        "timeline": {
-          "q": "Combien de temps prend un projet ?",
-          "a": "On travaille par cycles courts et vous voyez du logiciel qui marche tôt et souvent. Chez Monka, l’app des aidants, le CRM des infirmières et le moteur clinique sont partis en production en deux mois, puis une nouvelle version tous les deux jours environ. Le délai dépend du périmètre, qu’on fixe ensemble au cadrage."
-        },
-        "data": {
-          "q": "Que devient notre donnée, et selon quelles exigences travaillez-vous ?",
-          "a": "On travaille selon les exigences RGPD et HDS. Pour Monka, les données de santé sont chiffrées et conformes au RGPD. L’hébergement de données de santé (HDS) et la sécurité sont deux sujets qu’on maîtrise, parce que nos clients en santé l’exigent."
-        },
         "start": {
           "q": "Comment on démarre ?",
-          "a": "Un appel de 30 minutes : vous expliquez le problème, on explique comment on le construirait. Si ça matche, on envoie une proposition à périmètre fixe. On répond sous 24 h."
+          "a": "Par un appel de 30 minutes. Vous expliquez votre besoin, on vous dit comment on le construirait. Ensuite, on vous envoie une proposition écrite, à périmètre fixe."
+        },
+        "timeline": {
+          "q": "Combien de temps prend un projet ?",
+          "a": "Ça dépend du périmètre, qu’on fixe ensemble au cadrage. On avance par cycles courts : vous essayez une première version tôt, puis les suivantes au fil de l’eau. Chez Monka, l’appli des aidants et le CRM des infirmières sont partis en production en deux mois."
+        },
+        "tenders": {
+          "q": "Répondez-vous aux marchés publics ?",
+          "a": "Oui : sites institutionnels, portails, applications mobiles et maintenance. L’accessibilité (RGAA), le RGPD et la réversibilité sont prévus dès le départ."
+        },
+        "data": {
+          "q": "Que deviennent nos données ?",
+          "a": "On travaille selon les exigences du RGPD, et de l’hébergement de données de santé (HDS) quand le projet en contient. C’est le cas pour Monka, où elles sont chiffrées."
         },
         "freelance": {
           "q": "Quelle différence avec un freelance ?",
-          "a": "Une équipe complète plutôt qu’une paire de mains : cadrage produit et technique, développement, sécurité, exploitation. On couvre le frontend, le backend et le DevOps dans le même mouvement, jusqu’à la mise en production. À la fin, on passe la main à vos équipes avec la documentation et les runbooks, ou on continue de faire tourner le produit."
+          "a": "Vous avez une équipe : le cadrage, le design, le développement, l’hébergement et la maintenance. La propriété du code est écrite noir sur blanc dans la proposition, et la documentation vous est remise : vous pouvez continuer avec nous ou reprendre la main."
         }
+      }
+    },
+    "facts": {
+      "title": "En bref",
+      "rows": {
+        "name": "Nom",
+        "type": "Métier",
+        "founded": "Création",
+        "founders": "Fondateurs",
+        "hq": "Bureaux",
+        "offer": "Offres",
+        "funding": "Financement",
+        "notToConfuse": "Sans lien avec"
+      },
+      "values": {
+        "name": "The Vibe Company",
+        "type": "Agence IA et développement d’applications",
+        "founded": "Quivr en 2023, The Vibe Company en 2026",
+        "hq": "Paris, France",
+        "offer": "Développement, maintenance, formation et skills IA",
+        "funding": "2 M€ levés, passage par Y Combinator (W24)",
+        "notToConfuse": "thevibe.company, VIBE Company (Zurich), Vibe.co"
       }
     }
   },
@@ -879,7 +992,7 @@
     "kicker": "AGENCE IA · PARIS 11E",
     "title": "Agence IA Paris : produits et agents IA",
     "lede": [
-      "The Vibe Company est une agence IA et agence d'agents IA basée à Paris 11e, fondée en 2024 par Stan Girard et Antoine Dewez (Y Combinator W24). Pour les PME et ETI, on construit des produits IA et des agents métier jusqu'en production : Monka en 2 mois, 87 % des tickets traités chez LocService."
+      "The Vibe Company est une agence IA et agence d'agents IA basée à Paris 11e, fondée en 2026 par Stan Girard et Antoine Dewez (Y Combinator W24 avec Quivr). Pour les PME et ETI, on construit des produits IA et des agents métier jusqu'en production : Monka en 2 mois, 87 % des tickets traités chez LocService."
     ],
     "factsLabel": "Chiffres publiés",
     "facts": [
@@ -901,7 +1014,7 @@
       {
         "label": "Bureaux à Paris",
         "figure": "Paris 11e",
-        "detail": "Équipe installée dans le 11e arrondissement depuis 2024, passée par Y Combinator W24."
+        "detail": "Équipe installée dans le 11e arrondissement, passée par Y Combinator W24 avec Quivr."
       }
     ],
     "bookCall": "Réserver un appel de 30 minutes",
@@ -1067,9 +1180,9 @@
       ]
     },
     "team": {
-      "title": "Une équipe à Paris depuis 2024",
+      "title": "Une équipe à Paris",
       "desc": [
-        "Fondée à Paris en 2024 par Stan Girard et Antoine Dewez, tous deux passés par Theodo et Stockly.",
+        "Fondée à Paris en 2026 par Stan Girard et Antoine Dewez, tous deux passés par Theodo et Stockly.",
         "Passée par Y Combinator (W24) avec Quivr, produit utilisé par plus de 100 000 personnes en 2024-2025."
       ],
       "addressTitle": "Bureaux à Paris 11e",
@@ -1084,7 +1197,7 @@
       "items": {
         "paris": {
           "q": "Où se trouve votre agence IA à Paris ?",
-          "a": "Nos bureaux sont situés au 10 rue La Vacquerie, 75011 Paris, France. L'équipe est implantée à Paris depuis 2024. Le premier appel se fait en visio, et on accompagne aussi des entreprises hors Île-de-France."
+          "a": "Nos bureaux sont situés au 10 rue La Vacquerie, 75011 Paris, France. L'équipe est implantée à Paris. Le premier appel se fait en visio, et on accompagne aussi des entreprises hors Île-de-France."
         },
         "best": {
           "q": "Quelle agence IA à Paris choisir pour une PME ou une ETI ?",
@@ -1104,7 +1217,7 @@
         },
         "related": {
           "q": "The Vibe Company a-t-elle un lien avec Vibe.co ou VIBE Company ?",
-          "a": "Non. The Vibe Company (thevibecompany.co, Paris 11e) n'a aucun lien avec Vibe.co, thevibe.company ou VIBE Company (Zurich). On est l'agence fondée à Paris en 2024 par Stan Girard et Antoine Dewez, passée par Y Combinator W24 avec Quivr."
+          "a": "Non. The Vibe Company (thevibecompany.co, Paris 11e) n'a aucun lien avec Vibe.co, thevibe.company ou VIBE Company (Zurich). On est l'agence fondée à Paris en 2026 par Stan Girard et Antoine Dewez, passée par Y Combinator W24 avec Quivr."
         }
       }
     },
@@ -1140,16 +1253,13 @@
       }
     },
     "finalCta": {
-      "kicker": "EMBARQUEMENT",
+      "kicker": "Contact",
       "titleLine1": "On en parle",
       "titleLine2": "30 minutes ?",
       "text": "Racontez votre problème. On vous dit sous 24 heures si on peut le résoudre.",
       "bookCall": "Réserver un appel de 30 minutes",
-      "responseLabel": "RÉPONSE",
-      "responseValue": "24H",
       "emailLabel": "EMAIL"
     },
-    "homeLink": "Voir notre page Agence IA à Paris",
     "caseLink": "The Vibe Company est une <link>agence IA à Paris</link> : produits IA, agents et formation, jusqu'en production.",
     "aboutLink": "Notre page Agence IA à Paris"
   },
@@ -1385,8 +1495,6 @@
       "titleLine1": "Un projet IA santé",
       "titleLine2": "à cadrer ?",
       "bookCall": "Prendre 30 minutes",
-      "responseLabel": "RÉPONSE",
-      "responseValue": "SOUS 24 H",
       "emailLabel": "EMAIL"
     }
   },
@@ -1607,12 +1715,10 @@
       }
     },
     "finalCta": {
-      "kicker": "EMBARQUEMENT",
+      "kicker": "Contact",
       "titleLine1": "Un premier agent",
       "titleLine2": "à mener jusqu'au run ?",
       "bookCall": "Prendre 30 minutes",
-      "responseLabel": "RÉPONSE",
-      "responseValue": "SOUS 24 H",
       "emailLabel": "EMAIL"
     }
   },
@@ -1823,8 +1929,6 @@
       "titleLine1": "Un outil IA pour",
       "titleLine2": "votre rédaction ?",
       "bookCall": "Prendre 30 minutes",
-      "responseLabel": "RÉPONSE",
-      "responseValue": "SOUS 24 H",
       "emailLabel": "EMAIL"
     }
   },
@@ -2706,6 +2810,213 @@
           "q": "Je n'ai pas de développeur, comment corriger ?",
           "a": "Chaque point à corriger vient avec une explication simple et le correctif à appliquer. Le bouton de copie prépare des instructions à coller dans un agent de code comme Claude Code, Cursor ou Codex. Et si vous préférez être accompagné, vous pouvez réserver 30 minutes avec nous depuis le rapport."
         }
+      }
+    }
+  },
+  "team": {
+    "metaTitle": "Équipe IA et produit à Paris | The Vibe Company",
+    "metaDescription": "Stan Girard, Antoine Dewez, Victor Nivault et Baptiste Ofcard : leurs parcours, leurs spécialités et ce que chacun fait sur votre projet.",
+    "kicker": "L’équipe",
+    "title": "Vous parlez à ceux qui construisent.",
+    "lede": "Ceux qui répondent à vos questions sont ceux qui dessinent, développent et maintiennent vos applications.",
+    "map": {
+      "title": "Des chemins différents, la même équipe.",
+      "sorbonne": "Paris 1, histoire et science politique",
+      "alt": "Frise des parcours de 2016 à 2027 : Stan et Antoine se rejoignent chez Quivr en 2023, puis Victor en 2026 et Baptiste en 2027 les retrouvent chez The Vibe Company.",
+      "padok": "Padok, puis Theodo"
+    },
+    "onYourProject": "Sur votre projet",
+    "skills": "Compétences",
+    "experience": "Parcours",
+    "education": "Formation",
+    "members": {
+      "stan": {
+        "role": "Cofondateur et président · architecture, cloud et IA",
+        "project": "Votre interlocuteur. Il pose l’architecture, la sécurité et l’hébergement, et il anime les ateliers.",
+        "skills": [
+          "Architecture logicielle",
+          "DevOps et cloud souverain",
+          "IA générative et RAG",
+          "Agents IA",
+          "Sécurité et RGPD",
+          "Logiciels libres"
+        ],
+        "experience": [
+          {
+            "company": "The Vibe Company",
+            "role": "Cofondateur et président",
+            "years": "Depuis 2026"
+          },
+          {
+            "company": "Quivr",
+            "role": "Cofondateur",
+            "years": "2023-2025"
+          },
+          {
+            "company": "Theodo",
+            "role": "Ingénieur DevOps et cloud",
+            "years": "2023"
+          },
+          {
+            "company": "Padok (groupe Theodo)",
+            "role": "Ingénieur DevOps et cloud",
+            "years": ""
+          },
+          {
+            "company": "Natixis",
+            "role": "Développeur blockchain",
+            "years": "2017-2020"
+          }
+        ],
+        "education": [
+          {
+            "company": "Y Combinator",
+            "role": "Programme d’accélération de startups",
+            "years": "Hiver 2024"
+          },
+          {
+            "company": "EPITA",
+            "role": "Diplôme d’ingénieur en informatique",
+            "years": "2020"
+          }
+        ]
+      },
+      "antoine": {
+        "role": "Cofondateur · produit, design et développement",
+        "project": "Il dessine vos écrans, puis il les code. La maquette que vous validez et l’application que vous recevez passent par les mêmes mains.",
+        "skills": [
+          "Product design",
+          "Design d’interfaces",
+          "React et Next.js",
+          "Accessibilité RGAA et DSFR",
+          "Développement full stack",
+          "Agents IA"
+        ],
+        "experience": [
+          {
+            "company": "The Vibe Company",
+            "role": "Cofondateur",
+            "years": "Depuis 2026"
+          },
+          {
+            "company": "Quivr",
+            "role": "Cofondateur",
+            "years": "2023-2025"
+          },
+          {
+            "company": "Stockly",
+            "role": "Ingénieur logiciel",
+            "years": "2021-2023"
+          },
+          {
+            "company": "IBM",
+            "role": "Ingénieur logiciel",
+            "years": "2018-2021"
+          }
+        ],
+        "education": [
+          {
+            "company": "Y Combinator",
+            "role": "Programme d’accélération de startups",
+            "years": "Hiver 2024"
+          },
+          {
+            "company": "EPITA",
+            "role": "Diplôme d’ingénieur en informatique",
+            "years": "2021"
+          },
+          {
+            "company": "Université Paris 1 Panthéon-Sorbonne",
+            "role": "Double licence histoire et science politique",
+            "years": "2016"
+          }
+        ]
+      },
+      "victor": {
+        "role": "Développeur et coordinateur",
+        "project": "Il développe, il coordonne, et c’est lui qui vous répond en premier quand vous avez une question ou un souci.",
+        "skills": [
+          "Applis mobiles React Native",
+          "Publication sur les stores",
+          "Back-office Next.js",
+          "Tests et recette",
+          "Coordination de projet",
+          "Support"
+        ],
+        "experience": [
+          {
+            "company": "The Vibe Company",
+            "role": "Développeur et coordinateur",
+            "years": "Depuis 2026"
+          },
+          {
+            "company": "CMR (Espace Aubade)",
+            "role": "Approvisionneur",
+            "years": "2025-2026"
+          },
+          {
+            "company": "Stockly",
+            "role": "Chargé des opérations et coordinateur logistique",
+            "years": "2023-2024"
+          }
+        ],
+        "education": [
+          {
+            "company": "Master",
+            "role": "Achat international et innovation",
+            "years": "2023-2024"
+          },
+          {
+            "company": "Kedge Business School",
+            "role": "Programme Grande École, logistique et achat",
+            "years": "2019-2023"
+          }
+        ]
+      },
+      "baptiste": {
+        "role": "Chef de projet et développeur",
+        "project": "Il tient le projet : le calendrier, le budget, les points d’avancement. Et il développe avec l’équipe.",
+        "skills": [
+          "Gestion de projet",
+          "Pilotage de programme",
+          "Suivi budgétaire",
+          "Appels d’offres côté acheteur",
+          "Développement"
+        ],
+        "experience": [
+          {
+            "company": "The Vibe Company",
+            "role": "Chef de projet et développeur",
+            "years": "Dès janvier 2027"
+          },
+          {
+            "company": "MEOGROUP",
+            "role": "Consultant, performance opérationnelle et mobilité",
+            "years": "2025-2026"
+          },
+          {
+            "company": "Engel & Völkers",
+            "role": "Conseiller en immobilier de prestige",
+            "years": "2023-2025"
+          },
+          {
+            "company": "KPMG",
+            "role": "Auditeur financier, grands comptes",
+            "years": "2019-2022"
+          }
+        ],
+        "education": [
+          {
+            "company": "ESTP",
+            "role": "Diplôme d’ingénieur, génie électrique et électronique",
+            "years": "2016-2019"
+          },
+          {
+            "company": "The University of Queensland",
+            "role": "Échange universitaire",
+            "years": "2018"
+          }
+        ]
       }
     }
   }
