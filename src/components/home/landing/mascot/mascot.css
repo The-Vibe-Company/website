@@ -1,0 +1,26 @@
+/* The model keeps the poster's footprint. Extra canvas space on either side
+   lets the hand wave beyond the button without enlarging its hit area. */
+.landing-player .landing-float > canvas {
+  position: absolute;
+  top: 0;
+  left: -15.574%;
+  width: 131.148%;
+  max-width: none;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgb(242 115 19 / 0.65));
+  animation: reveal-model 180ms ease-out;
+}
+
+.landing-player .landing-float > canvas + img {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.landing-player > span.landing-float > img {
+  animation: none;
+}
+
+@keyframes reveal-model {
+  from { opacity: 0; }
+}
