@@ -44,6 +44,8 @@ C'est là que j'ai créé ma première loop : un skill qui fait travailler ces d
 
 C'était petit, mais pour moi c'était un déclic. Je ne donnais plus une instruction isolée, je mettais en place un système qui se contrôlait lui-même.
 
+Chez The Vibe Company, [AEOM](/fr/portfolio/aeom) applique la même idée au design d'un produit codé par des agents : il parcourt l'app comme un utilisateur, refait ce qui gêne et ne garde une modification que si moins de choses échouent qu'avant.
+
 ## Puis j'ai créé les miens
 
 Après ça, j'ai pris goût à en créer. Chacun pour un besoin précis.
