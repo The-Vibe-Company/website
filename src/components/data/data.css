@@ -1,0 +1,189 @@
+.dh {
+  font-variant-numeric: tabular-nums;
+}
+.dh [data-surface="paper"] {
+  --background: #f4f3ef;
+}
+.dh :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.dh :is(button, [role="button"], select) {
+  cursor: pointer;
+}
+.dh button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dh :is(button, a, [role="button"], svg g) {
+  transition:
+    color 180ms ease-out,
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    opacity 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh * {
+    transition: none !important;
+  }
+}
+.dh-rail {
+  max-width: 90rem;
+  margin: auto;
+  padding-inline: 1.5rem;
+}
+.dh-panel {
+  margin-block: 2rem;
+  padding: 1rem;
+  background: #141415;
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+.dh-panel h2,
+h2.dh-rail {
+  font-size: clamp(1.7rem, 3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+.dh-button,
+.dh-primary,
+.dh select,
+.dh input:is([type="number"], [type="search"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 0.45rem 0.75rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+.dh-primary,
+.dh-button[aria-pressed="true"],
+[data-view="cards"] [data-mode="cards"],
+[data-view="table"] [data-mode="table"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+.dh-primary {
+  padding: 0.8rem 1rem;
+  font-weight: 500;
+}
+.dh-button:hover,
+.dh-primary:hover {
+  border-color: var(--brand);
+}
+.dh-pin {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  padding: 0.2rem;
+}
+.dh-pin:hover,
+.dh a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dh-pin[aria-pressed="true"] {
+  background: var(--brand);
+  color: #0c0c0d;
+}
+.dh-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-block: 0.65rem;
+  font-size: 0.875rem;
+}
+.dh-caption {
+  font:
+    0.78rem/1.5 var(--font-geist-mono),
+    monospace;
+  color: var(--soft-foreground);
+  margin-block: 1rem;
+}
+.dh-rank {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+.dh-rank small {
+  color: var(--soft-foreground);
+  font-size: 0.8rem;
+}
+.dh-plan {
+  background: #0c0c0d;
+  padding: 0.45rem 0.6rem;
+  border-left: 2px solid;
+  font-size: 0.8rem;
+}
+.dh table {
+  width: 100%;
+  font-size: 0.84rem;
+  text-align: left;
+}
+.dh :is(th, td) {
+  padding: 0.2rem 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  text-align: left;
+}
+.dh th {
+  padding-block: 1rem;
+}
+.dh td .dh-button {
+  padding: 0.12rem 0.45rem;
+  font-size: 0.8rem;
+}
+.dh td:nth-child(4),
+.dh td:nth-child(5) {
+  white-space: nowrap;
+}
+[data-view="table"] .dh-cards,
+[data-view="cards"] .dh-table {
+  display: none;
+}
+@media (min-width: 768px) {
+  .dh-rail {
+    padding-inline: 2.5rem;
+  }
+  .dh-panel {
+    padding: 1.5rem;
+  }
+  .dh-rank {
+    grid-template-columns: 11rem 1fr minmax(14rem, auto) auto;
+  }
+}
+@media (min-width: 1024px) {
+  .dh-rail {
+    padding-inline: 4rem;
+  }
+  [data-view="auto"] .dh-cards {
+    display: none;
+  }
+  [data-view="auto"] [data-mode="table"] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+@media (max-width: 1023px) {
+  [data-view="auto"] .dh-table {
+    display: none;
+  }
+  [data-view="auto"] [data-mode="cards"] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .dh :is(input, select) {
+    font-size: 1rem;
+  }
+}

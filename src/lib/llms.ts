@@ -1,3 +1,4 @@
+import { dataFor, extensions, downloadUrl } from "@/lib/data-hub";
 import fr from "../../messages/fr.json";
 import en from "../../messages/en.json";
 import { getCustomers } from "@/lib/customers";
@@ -70,6 +71,18 @@ export function buildLlmsTxt(): string {
       );
     });
 
+    const { hub, datasets } = dataFor(locale);
+    const dataHub = [
+      "### Data Hub",
+      routeListItem(hub.title, absoluteUrl(hub.slug), hub.seoDescription),
+      ...datasets.map((page) => {
+        const links = extensions.map((ext) =>
+          `[${ext.toUpperCase()}](${absoluteUrl(downloadUrl(page, ext))})`
+        );
+        return [routeListItem(page.title, absoluteUrl(page.slug), page.seoDescription), ...links].join(" ");
+      }),
+    ].join("\n\n");
+
     const messages = locale === "fr" ? fr : en;
     // Same title and description as /[locale]/portfolio/[slug] generateMetadata:
     // Quivr uses its own search title, every other project "<name> · <back>".
@@ -136,6 +149,7 @@ export function buildLlmsTxt(): string {
       `## ${locale === "fr" ? "French" : "English"} canonical URLs`,
       "### Core Pages",
       ...corePages,
+      dataHub,
       projects,
       caseStudies,
       ...contentSections,

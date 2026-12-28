@@ -1,3 +1,4 @@
+import { dataFor } from '@/lib/data-hub';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Link, permanentRedirect } from "@/i18n/navigation";
@@ -179,6 +180,10 @@ export default async function ContentDetailPage({
     permanentRedirect({ href: contentPath(target), locale: target.language });
   }
 
+  const { pricing } = dataFor(language);
+  const dataLink = pricing.internalLinks.toThisPage.find(
+    (link) => link.url === `/${language}/resources/${type}/${slug}`,
+  );
   const related = await getRelated(contentType.slug, slug);
   const translations = (await getTranslationLinks(contentType.slug, slug)).map((version) => ({
     language: version.language,
@@ -415,6 +420,12 @@ export default async function ContentDetailPage({
                       </div>
                     )}
                   </div>
+                  {dataLink && (
+                    <p className="mt-10 border-t border-border pt-6">
+                      <span className="mr-3 font-mono text-xs uppercase text-muted-foreground">Data</span>
+                      <a href={pricing.slug} className="underline underline-offset-4 hover:decoration-brand">{dataLink.anchor}</a>
+                    </p>
+                  )}
                 </div>
 
                 {/* Right Sidebar: ToC Placeholder / Empty for now to create whitespace */}

@@ -523,6 +523,20 @@ Do not mix many radii in one view. If a surface is a card, square is the default
 
 ## Components
 
+### Data Hub
+
+Use tabular numerals, thin rules and regular table cells. Group charts in raised ink panels above a dense paper explorer. Switch to cards below 1024 px. Use 180 ms ease-out feedback with reduced motion support. Pair each provider color with a distinct marker. The following pairs give ink and paper colors in that order.
+
+- OpenAI uses a filled circle (#34D399, #047857).
+- Anthropic uses a filled square (#F27313, #B44700).
+- Google uses a filled diamond (#60A5FA, #1D4ED8).
+- xAI uses an upward triangle (#F4F3EF, #18181B).
+- DeepSeek uses a ring (#A78BFA, #6D28D9).
+- Moonshot AI uses a downward triangle (#FBBF24, #92400E).
+- Mistral AI uses an outlined square (#FB7185, #BE123C).
+- GitHub uses an outlined diamond (#38BDF8, #0369A1).
+- Other providers use a neutral circle (#A1A1AA, #52525B).
+
 Primary CTAs are paper slabs on ink: dark Geist text at medium weight, 52px tall in content (44px in the nav), 2px corners, and a right arrow when action-oriented that nudges right on hover while the slab dims to soft paper. A secondary action next to one is an underlined paper text link, never a second slab. Outline buttons, where a page needs one, are ink with a strong rule that turns paper on hover.
 
 Cards are hairline rectangles, not soft containers. Service cards, case cards and project cards use the hairline, square corners, tight internal hierarchy, mono metadata in strong-ruled tag chips, and the hover step described above. On the homepage, our own products sit in a single-row loop carousel with the same orange arrows as the case studies; each product card borrows that product's own accent as a quiet signature: a 3px rule across the top, a small dot beside the mono category, the product logo next to its name, and on hover its border turns the accent. The accent never fills the card or colours its text. Resource cards use the same hairlines on a slightly raised surface.
