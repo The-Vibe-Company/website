@@ -1,0 +1,74 @@
+{
+  "locale": "fr",
+  "slug": "/fr/data",
+  "alternate": "/en/data",
+  "title": "L’IA en chiffres",
+  "seoTitle": "Data : les chiffres de l’IA | The Vibe Company",
+  "seoDescription": "Comparez les prix des modèles IA et retrouvez les sources officielles, les dates de vérification et les données à télécharger.",
+  "pages": [
+    {
+      "id": "prix-modeles-ia",
+      "title": "Prix des modèles IA",
+      "description": "Comparez les tarifs API, les abonnements individuels et les offres pour les équipes.",
+      "status": "live",
+      "url": "/fr/data/prix-modeles-ia",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "id": "benchmarks-modeles-ia",
+      "title": "Benchmarks des modèles IA",
+      "description": "Quels modèles réussissent le mieux les tests de raisonnement et de code ?",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    },
+    {
+      "id": "coding-agents",
+      "title": "Agents de développement",
+      "description": "Comparez les outils qui écrivent, testent et relisent le code.",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    },
+    {
+      "id": "sorties-modeles-ia",
+      "title": "Sorties de modèles IA",
+      "description": "Suivez les lancements et les changements de version par fournisseur.",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    },
+    {
+      "id": "modeles-open-weight",
+      "title": "Modèles open weight",
+      "description": "Quels poids peut-on télécharger et sous quelle licence ?",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    },
+    {
+      "id": "adoption-ia-entreprise",
+      "title": "Adoption de l’IA en entreprise",
+      "description": "Quels usages se développent dans les entreprises françaises ?",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    },
+    {
+      "id": "ia-souveraine",
+      "title": "IA souveraine",
+      "description": "Où sont hébergés les modèles et qui les opère ?",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    },
+    {
+      "id": "cout-projet-ia",
+      "title": "Coût d’un projet IA",
+      "description": "Quels postes prévoir du prototype à la mise en production ?",
+      "status": "soon",
+      "url": null,
+      "checkedAt": null
+    }
+  ]
+}

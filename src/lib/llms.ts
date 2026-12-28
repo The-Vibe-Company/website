@@ -1,3 +1,4 @@
+import { dataFor } from "@/lib/data-hub";
 import fr from "../../messages/fr.json";
 import en from "../../messages/en.json";
 import { getCustomers } from "@/lib/customers";
@@ -69,6 +70,11 @@ export function buildLlmsTxt(): string {
         metadata.description,
       );
     });
+
+    const { hub, pricing } = dataFor(locale);
+    for (const page of [hub, pricing]) {
+      corePages.push(routeListItem(page.title, absoluteUrl(page.slug), page.seoDescription));
+    }
 
     const messages = locale === "fr" ? fr : en;
     // Same title and description as /[locale]/portfolio/[slug] generateMetadata:

@@ -1,6 +1,7 @@
 import { describe, expect, setSystemTime, test } from "bun:test";
 import { contentPath, getAllContent } from "@/lib/content-source";
 import { CUSTOMER_SLUGS, getCustomer } from "@/lib/customers";
+import { dataFor } from "@/lib/data-hub";
 import { PROJECT_SLUGS } from "@/lib/projects";
 import { localizedAlternates } from "@/lib/site";
 import {
@@ -172,21 +173,36 @@ describe("sitemap", () => {
     // The /resources listing itself carries `latestContentDate` (sitemap.ts),
     // so it inherits that same exemption and the match must not require a
     // trailing slash.
-    setSystemTime(new Date("2026-11-17T00:00:00.000Z"));
-    const today = new Date("2026-11-17T23:59:59.999Z");
+    const today = new Date();
+    today.setUTCHours(23, 59, 59, 999);
     const futures = sitemap().filter(
       (entry) =>
         !/\/resources(\/|$)/.test(entry.url) &&
         (entry.lastModified as Date).getTime() > today.getTime(),
     );
-    setSystemTime();
 
     expect(futures).toEqual([]);
   });
 
-  test("the sitemap keeps its 192 URLs and every entry still declares x-default", () => {
+  test("lists only live Data pages with their verification dates and reciprocal alternates", () => {
+    const entries = sitemap().filter(({ url }) => /\/(fr|en)\/data(\/|$)/.test(url));
+    expect(entries).toHaveLength(4);
+    for (const [fr, en] of [
+      ["/fr/data", "/en/data"],
+      ["/fr/data/prix-modeles-ia", "/en/data/ai-model-pricing"],
+    ]) {
+      for (const path of [fr, en]) {
+        expect(entries.find(({ url }) => url === SITE + path)).toMatchObject({
+          lastModified: new Date(dataFor(path === fr ? "fr" : "en").pricing.version),
+          alternates: { languages: { fr: SITE + fr, en: SITE + en, "x-default": SITE + fr } },
+        });
+      }
+    }
+  });
+
+  test("the sitemap keeps its 196 URLs and every entry still declares x-default", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(192);
+    expect(entries).toHaveLength(196);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");

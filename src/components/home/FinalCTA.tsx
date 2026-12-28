@@ -22,9 +22,11 @@ const SCENE = {
 };
 
 export function FinalCTA({
+  action,
   rail = "wide",
   namespace = "finalCta",
 }: {
+  action?: { text: string; label: string; url: string };
   /** The page's own content width, so the copy lines up with it. */
   rail?: "wide" | "narrow";
   /** A landing can bring its own closing line; same keys as `finalCta`,
@@ -63,25 +65,25 @@ export function FinalCTA({
           <br />
           {t("titleLine2")}
         </h2>
-        {t.has("text") ? (
+        {action || t.has("text") ? (
           <p className="m-0 mt-6 max-w-[34rem] text-[17px] leading-[1.6] text-soft-foreground drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)] md:text-[19px]">
-            {t("text")}
+            {action?.text ?? t("text")}
           </p>
         ) : null}
         <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5 lg:flex-row-reverse">
           <CaptureLink
-            href={BOOKING_URL}
+            href={action?.url ?? BOOKING_URL}
             {...bookingLocation("cta_final")}
             event="contact_cta_clicked"
             properties={{ location: "final_cta" }}
             className="group inline-flex h-[60px] items-center gap-3 rounded-[2px] bg-foreground px-7 text-[17px] font-medium text-background shadow-[0_18px_70px_-14px_rgba(242,115,19,0.75)] transition-colors hover:bg-soft-foreground"
           >
-            {t("bookCall")}
+            {action?.label ?? t("bookCall")}
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
           </CaptureLink>
-          <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.2em]">
+          {!action && <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.2em]">
             <dt className="text-muted-foreground">{t("responseLabel")}</dt>
             <dd className="m-0 text-foreground">{t("responseValue")}</dd>
             <dt className="text-muted-foreground">{t("emailLabel")}</dt>
@@ -95,7 +97,7 @@ export function FinalCTA({
                 {CONTACT_EMAIL}
               </CaptureLink>
             </dd>
-          </dl>
+          </dl>}
         </div>
       </div>
     </section>
