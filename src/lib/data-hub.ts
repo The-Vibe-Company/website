@@ -4,6 +4,10 @@ export { formatUnit };
 import type { Metadata } from "next";
 import hubFr from "../../content/data/hub.fr.json";
 import hubEn from "../../content/data/hub.en.json";
+import benchFr from "../../content/data/benchmarks-modeles-ia/fr.json";
+import benchEn from "../../content/data/benchmarks-modeles-ia/en.json";
+import codingFr from "../../content/data/coding-agents/fr.json";
+import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import {
@@ -36,6 +40,8 @@ export function toPublicDataset({
 
 export const DATASETS: Record<string, Record<Locale, Dataset>> = {
   "prix-modeles-ia": { fr, en },
+  "benchmarks-modeles-ia": { fr: benchFr, en: benchEn },
+  "coding-agents": { fr: codingFr, en: codingEn },
 };
 
 export function dataFor(locale: string) {
@@ -46,6 +52,14 @@ export function dataFor(locale: string) {
     datasets,
     pricing: DATASETS["prix-modeles-ia"][lang],
   };
+}
+
+export function incomingDataLinks(locale: string, path: string) {
+  return dataFor(locale).datasets.flatMap((dataset) =>
+    dataset.internalLinks.toThisPage
+      .filter((link) => link.url === path)
+      .map(({ anchor }) => ({ url: dataset.slug, anchor })),
+  );
 }
 
 export const formats = {
@@ -77,7 +91,7 @@ export function datasetToCsv(data: PublicDataset) {
           s.kind,
           s.valueInput,
           s.valueOutput,
-          s.unit,
+          formatUnit(s.unit, data.locale === "fr" ? "fr" : "en"),
           s.figure,
           s.label,
           s.note,
@@ -88,7 +102,7 @@ export function datasetToCsv(data: PublicDataset) {
           .map((v) =>
             typeof v === "string"
               ? '"' + v.replaceAll('"', '""') + '"'
-              : (v ?? ""),
+              : (v ?? "-"),
           )
           .join(","),
       );
@@ -115,11 +129,14 @@ export function datasetToMarkdown(data: PublicDataset) {
     ].join(", "),
     license: data.jsonLd.datasetLicense,
   };
+  const pricing = data.chapters.some((c) =>
+    c.stats.some((s) => s.kind === "api"),
+  );
   const lines = [
     "---",
-    ...Object.entries(meta).map(
-      ([key, value]) => key + ": " + JSON.stringify(value),
-    ),
+    ...Object.entries(meta)
+      .filter(([, value]) => value !== "")
+      .map(([key, value]) => key + ": " + JSON.stringify(value)),
     "---",
     "",
     data.seoDescription,
@@ -134,7 +151,9 @@ export function datasetToMarkdown(data: PublicDataset) {
     lines.push(
       "## " + chapter.question,
       "",
-      "| Provider | Model | Type | Input | Output | Unit | Figure | Verified | Source |",
+      pricing
+        ? "| Provider | Model | Type | Input | Output | Unit | Figure | Verified | Source |"
+        : "| Provider | Model | Type | Value | Metric | Unit | Figure | Verified | Source |",
       "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     );
     for (const s of chapter.stats)
@@ -144,7 +163,7 @@ export function datasetToMarkdown(data: PublicDataset) {
           s.model,
           s.kind,
           s.valueInput,
-          s.valueOutput,
+          pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),
           s.figure,
           s.checkedAt,
@@ -289,11 +308,7 @@ function datasetSchema(page: PublicDataset) {
       contentUrl: absoluteUrl(downloadUrl(page, ext)),
       encodingFormat: formats[ext],
     })),
-    variableMeasured: [
-      "Input API price (USD per 1M tokens)",
-      "Output API price (USD per 1M tokens)",
-      "Monthly subscription price (USD)",
-    ],
+    variableMeasured: page.chapters.map((chapter) => chapter.question),
     measurementTechnique: page.methodology.points.join(" "),
     temporalCoverage: page.version.slice(0, 7),
     isAccessibleForFree: true,

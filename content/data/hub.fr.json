@@ -4,7 +4,7 @@
   "alternate": "/en/data",
   "title": "L’IA en chiffres",
   "seoTitle": "Data : les chiffres de l’IA | The Vibe Company",
-  "seoDescription": "Comparez les prix des modèles IA et retrouvez les sources officielles, les dates de vérification et les données à télécharger.",
+  "seoDescription": "Comparez les prix, les performances des modèles IA et l’adoption des coding agents.",
   "pages": [
     {
       "id": "prix-modeles-ia",
@@ -18,17 +18,17 @@
       "id": "benchmarks-modeles-ia",
       "title": "Benchmarks des modèles IA",
       "description": "Quels modèles réussissent le mieux les tests de raisonnement et de code ?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "status": "live",
+      "url": "/fr/data/benchmarks-modeles-ia",
+      "checkedAt": "2026-12-28"
     },
     {
       "id": "coding-agents",
-      "title": "Agents de développement",
+      "title": "Coding agents IA",
       "description": "Comparez les outils qui écrivent, testent et relisent le code.",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "status": "live",
+      "url": "/fr/data/coding-agents",
+      "checkedAt": "2026-12-28"
     },
     {
       "id": "sorties-modeles-ia",
@@ -41,7 +41,7 @@
     {
       "id": "modeles-open-weight",
       "title": "Modèles open weight",
-      "description": "Quels poids peut-on télécharger et sous quelle licence ?",
+      "description": "Quels poids télécharger et sous quelle licence ?",
       "status": "soon",
       "url": null,
       "checkedAt": null

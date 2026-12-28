@@ -187,3 +187,9 @@ h2.dh-rail {
     font-size: 1rem;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.dh) {
+    scroll-behavior: smooth;
+  }
+}

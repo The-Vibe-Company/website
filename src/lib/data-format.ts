@@ -4,6 +4,10 @@ export function formatUnit(unit: string, locale: Locale) {
   return locale === "fr"
     ? unit
     : unit
+        .replace("étoiles GitHub", "GitHub stars")
+        .replace("de résolution", "resolved")
+        .replace("résolu", "resolved")
+        .replace("des tâches", "of tasks")
         .replace("mois", "month")
         .replace("siège", "seat")
         .replace("utilisateur", "user")

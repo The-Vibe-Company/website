@@ -112,6 +112,14 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
       : []),
   ];
 
+  const fr = locale === "fr";
+  const dataLinks: NavLink[] = [
+    { label: "Data Hub", href: "/data" },
+    { label: fr ? "Prix des modèles IA" : "AI model pricing", href: fr ? "/data/prix-modeles-ia" : "/data/ai-model-pricing" },
+    { label: fr ? "Benchmarks des modèles IA" : "AI model benchmarks", href: fr ? "/data/benchmarks-modeles-ia" : "/data/ai-model-benchmarks" },
+    { label: "Coding agents", href: "/data/coding-agents" },
+  ];
+
   const offeringLinks: NavLink[] = FOOTER_OFFERINGS.map(({ key, paths }) => ({
     label: t(`offerings.${key}`),
     href: splitPath(paths, locale),
@@ -165,6 +173,16 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
           </div>
 
           <div>
+            <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">
+              Data
+            </div>
+            <ul className="m-0 mb-8 flex list-none flex-col gap-0.5 p-0 md:gap-2">
+              {dataLinks.map((link) => (
+                <li key={link.href}>
+                  <FooterLink link={link} />
+                </li>
+              ))}
+            </ul>
             <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">
               {t("elsewhereHeading")}
             </div>
