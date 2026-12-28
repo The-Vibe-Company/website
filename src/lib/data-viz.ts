@@ -142,7 +142,27 @@ export function chartValue(s: Stat) {
   return (apiPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
 }
 
-export function barFraction(stat: Stat, peers: Stat[]) {
+export function topicFractions(topics: { statsCount: number }[]) {
+  const max = Math.max(1, ...topics.map((topic) => topic.statsCount));
+  return topics.map((topic) => topic.statsCount / max);
+}
+
+export function comparableHighlights(cards: Stat[]) {
+  // In a mixed selection only API output prices form a comparison series.
+  const prices = cards.filter(apiPrice);
+  const series = prices.length ? prices : cards;
+  return series.length > 1 &&
+    series.every(
+      (s) =>
+        s.kind === series[0].kind &&
+        s.unit === series[0].unit &&
+        metric(s) === metric(series[0]),
+    )
+    ? series
+    : [];
+}
+
+export function barFraction(stat: Stat, peers: Stat[], log = false) {
   if (stat.unit.startsWith("%")) return chartValue(stat) / 100;
   const max = Math.max(
     ...peers
@@ -153,5 +173,6 @@ export function barFraction(stat: Stat, peers: Stat[]) {
       )
       .map(chartValue),
   );
+  if (log && monthlyUsd(stat)) return scale(stat.valueInput, 1, max, true);
   return max > 0 ? chartValue(stat) / max : 0;
 }

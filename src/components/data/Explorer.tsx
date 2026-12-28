@@ -4,6 +4,7 @@ import type { PublicDataset, Stat } from "@/lib/data-hub";
 import { formatUnit, markdownRow } from "@/lib/data-format";
 import {
   barFraction,
+  comparableHighlights,
   metric,
   compareNullable,
   money,
@@ -451,6 +452,8 @@ function Reference({
 export function Explorer({ data }: { data: PublicDataset }) {
   const fr = data.locale === "fr";
   const stats = data.chapters.flatMap<Stat>((c) => c.stats);
+  const cards = data.top6.map((id) => stats.find((s) => s.id === id)!);
+  const series = comparableHighlights(cards);
   const [selected, set] = useState<Stat[]>([]);
   function toggle(s: Stat) {
     set((prev) =>
@@ -466,12 +469,12 @@ export function Explorer({ data }: { data: PublicDataset }) {
       <div className="dh-rail">
         <h2 className="dh-caption">{fr ? "Chiffres clés" : "Key figures"}</h2>
         <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
-          {data.top6.map((id) => {
-            const s = stats.find((s) => s.id === id)!;
+          {cards.map((s) => {
+            const comparable = series.includes(s);
             return (
               <article
                 className="flex flex-col gap-2 border border-border bg-card p-5"
-                key={id}
+                key={s.id}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span
@@ -490,6 +493,14 @@ export function Explorer({ data }: { data: PublicDataset }) {
                   </span>
                   <Pin stat={s} />
                 </div>
+                {!comparable && (
+                  <span className="self-start border border-border-strong px-2 py-1 text-xs text-soft-foreground">
+                    {s.kind === "adoption"
+                      ? "Adoption"
+                      : formatUnit(metric(s), fr ? "fr" : "en")}
+                    {s.id === "coding-01" && (fr ? " · annuel" : " · annual")}
+                  </span>
+                )}
                 <h3 className="text-lg font-medium">{s.model}</h3>
                 <div className="mt-auto flex flex-wrap items-baseline gap-x-3 tabular-nums">
                   <span className="text-3xl font-semibold tracking-tight whitespace-nowrap">
@@ -506,29 +517,33 @@ export function Explorer({ data }: { data: PublicDataset }) {
                     </span>
                   )}
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 text-xs text-soft-foreground">
-                  <span className="whitespace-nowrap">
-                    {s.unit.startsWith("USD")
-                      ? formatUnit(s.unit.slice(4), fr ? "fr" : "en")
-                      : s.kind === "adoption"
-                        ? "Adoption"
-                        : metric(s)}
-                    {s.id === "coding-01" && (fr ? " · annuel" : " · annual")}
-                  </span>
-                  <a href={s.url}>Source ↗</a>
+                <div className="flex justify-between gap-2 text-xs text-soft-foreground">
+                  {comparable && (
+                    <span>
+                      {formatUnit(
+                        s.kind === "api" ? s.unit.slice(4) : metric(s),
+                        fr ? "fr" : "en",
+                      )}
+                    </span>
+                  )}
+                  <a className="ml-auto" href={s.url}>
+                    Source ↗
+                  </a>
                 </div>
-                <svg
-                  aria-hidden
-                  className="mt-2 bg-border"
-                  width="100%"
-                  height="3"
-                >
-                  <rect
+                {comparable && (
+                  <svg
+                    aria-hidden
+                    className="mt-2 bg-border"
+                    width="100%"
                     height="3"
-                    width={100 * barFraction(s, stats) + "%"}
-                    fill={providerStyle(s.provider).ink}
-                  />
-                </svg>
+                  >
+                    <rect
+                      height="3"
+                      width={100 * barFraction(s, series) + "%"}
+                      fill={providerStyle(s.provider).ink}
+                    />
+                  </svg>
+                )}
               </article>
             );
           })}

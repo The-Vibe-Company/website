@@ -4,6 +4,9 @@ import {
 } from "@/app/api/data/[locale]/[file]/route";
 import {
   previewStats,
+  comparableHighlights,
+  topicFractions,
+  barFraction,
   metric,
   apiPrice,
   compareNullable,
@@ -40,6 +43,31 @@ import {
 for (const locale of ["fr", "en"]) {
   const { hub, pricing, datasets } = dataFor(locale);
   const stats = pricing.chapters.flatMap<Stat>((c) => c.stats);
+  test(locale + " topic bars use the largest dataset as the full width", () => {
+    const counts = datasets.map((d) => d.statsCount);
+    expect(topicFractions(datasets)).toEqual(
+      counts.map((n) => n / Math.max(...counts)),
+    );
+  });
+  test(
+    locale + " highlight bars compare only matching metrics and units",
+    () => {
+      const cards = highlights(toPublicDataset(pricing));
+      expect(comparableHighlights(cards)).toEqual(cards.filter(apiPrice));
+      expect(comparableHighlights(cards)).toHaveLength(5);
+      const coding = datasets.find((d) => d.slug.endsWith("/coding-agents"))!;
+      expect(comparableHighlights(highlights(toPublicDataset(coding)))).toEqual(
+        [],
+      );
+      const plans = coding.chapters[0].stats;
+      const cheapest = plans
+        .filter(monthlyUsd)
+        .sort((a, b) => a.valueInput - b.valueInput)[0];
+      expect(barFraction(cheapest, plans, true)).toBeGreaterThan(
+        barFraction(cheapest, plans),
+      );
+    },
+  );
   test(locale + " catalogue agrees with the versioned data", () => {
     expect(hub.pages).toHaveLength(8);
     expect(hub.pages.filter((p) => p.status === "live")).toMatchObject(

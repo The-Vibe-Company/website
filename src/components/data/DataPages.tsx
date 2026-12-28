@@ -23,6 +23,7 @@ import {
   previewStats,
   metric,
   barFraction,
+  topicFractions,
 } from "@/lib/data-viz";
 import { CopyButton } from "./Controls";
 import "./data.css";
@@ -71,7 +72,7 @@ function Hero({
   const fr = page.locale === "fr";
   const { hub, datasets } = dataFor(page.locale);
   const entry = hub.pages.find((p) => p.url === page.slug);
-  const total = datasets.reduce((n, d) => n + d.statsCount, 0);
+  const fractions = topicFractions(datasets);
   return (
     <header className="relative overflow-hidden">
       <div
@@ -136,15 +137,20 @@ function Hero({
             <p className={mono}>
               {fr ? "Données par thème" : "Data points by topic"}
             </p>
-            {datasets.map((d) => (
+            {datasets.map((d, i) => (
               <a key={d.slug} href={d.slug} className="block pt-5">
-                <div className="flex justify-between gap-2 mb-2">
+                <div className="flex flex-col items-baseline justify-between gap-x-2 gap-y-1 mb-2 sm:flex-row">
                   <span>
                     {hub.pages.find((p) => p.url === d.slug)?.title} ↗
                   </span>
-                  <span className="font-mono">{d.statsCount}</span>
+                  <span className="whitespace-nowrap text-xs text-soft-foreground">
+                    <span className="font-mono text-sm text-foreground">
+                      {d.statsCount}
+                    </span>{" "}
+                    {fr ? "chiffres sourcés" : "sourced figures"}
+                  </span>
                 </div>
-                <Meter fraction={d.statsCount / total} />
+                <Meter fraction={fractions[i]} />
               </a>
             ))}
           </div>
@@ -202,7 +208,9 @@ function LlmExportBar({ data }: { data: PublicDataset }) {
             : `Copied (${data.statsCount} data points)`
         }
       />
-      <ExportLinks data={data} />
+      <div className="flex flex-nowrap shrink-0 gap-3">
+        <ExportLinks data={data} />
+      </div>
     </div>
   );
 }
@@ -270,8 +278,10 @@ function Preview({
       </div>
       {stats.map((s) => (
         <div key={s.id} className="mt-4">
-          <div className="mb-1.5 flex justify-between gap-3 text-sm">
-            <span>{s.model}</span>
+          <div className="mb-1.5 flex justify-between gap-2 text-xs sm:text-sm">
+            <span className="truncate" title={s.model}>
+              {s.model}
+            </span>
             <span className="font-mono whitespace-nowrap">
               {api ? money(s.valueOutput, fr) : s.figure}
             </span>

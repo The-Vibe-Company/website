@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { PublicDataset, Stat } from "@/lib/data-hub";
 import { formatUnit } from "@/lib/data-format";
 import { barFraction, metric, monthlyUsd } from "@/lib/data-viz";
-import { Bars, Pin } from "./Controls";
+import { Bars, Pin, ScaleSwitch } from "./Controls";
 
 function Filter({
   label,
@@ -35,21 +35,23 @@ function Measure({
   stat,
   peers,
   axis,
+  log = false,
 }: {
   stat: Stat;
   peers: Stat[];
   axis: boolean;
+  log?: boolean;
 }) {
   const dated = stat.kind === "benchmark" && stat.id.startsWith("coding-");
   return (
-    <div className="grid items-center gap-2 border-t border-border py-3 md:grid-cols-[1fr_1fr_1fr_auto]">
+    <div className="grid items-center gap-2 border-t border-border py-3 md:grid-cols-[11rem_1fr_minmax(10rem,28%)_auto]">
       <details>
         <summary className="cursor-pointer">{stat.model}</summary>
         <p className="my-2 text-soft-foreground">{stat.label}</p>
         {!dated && <p>{stat.note}</p>}
       </details>
       {axis ? (
-        <Bars s={stat} values={[barFraction(stat, peers)]} />
+        <Bars s={stat} values={[barFraction(stat, peers, log)]} />
       ) : (
         <span>{stat.provider}</span>
       )}
@@ -67,6 +69,7 @@ function Measure({
 
 export function ChapterStudio({ data }: { data: PublicDataset }) {
   const fr = data.locale === "fr";
+  const [log, setLog] = useState(true);
   const [chapter, setChapter] = useState("");
   const [provider, setProvider] = useState("");
   const [source, setSource] = useState("");
@@ -136,6 +139,11 @@ export function ChapterStudio({ data }: { data: PublicDataset }) {
             <p className="mt-2 max-w-3xl text-soft-foreground">
               {c.description}
             </p>
+            {plans && groups.size > 0 && (
+              <div className="mt-4">
+                <ScaleSwitch fr={fr} log={log} set={setLog} />
+              </div>
+            )}
             {[...groups].map(([key, group]) => (
               <div key={key}>
                 <h4 className="dh-caption">{key}</h4>
@@ -146,7 +154,13 @@ export function ChapterStudio({ data }: { data: PublicDataset }) {
                       (plans ? 1 : -1),
                   )
                   .map((s) => (
-                    <Measure key={s.id} stat={s} peers={c.stats} axis />
+                    <Measure
+                      key={s.id}
+                      stat={s}
+                      peers={c.stats}
+                      axis
+                      log={plans && log}
+                    />
                   ))}
               </div>
             ))}
