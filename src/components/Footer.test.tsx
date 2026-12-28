@@ -35,3 +35,16 @@ describe("footer Google favorites button", () => {
     });
   }
 });
+
+for (const locale of ["fr", "en"] as const) {
+  test(`footer links to the Data Hub and live datasets (${locale})`, () => {
+    const html = render(locale);
+    const paths = locale === "fr"
+      ? ["prix-modeles-ia", "benchmarks-modeles-ia"]
+      : ["ai-model-pricing", "ai-model-benchmarks"];
+    expect(html).toContain('href="/data"');
+    for (const slug of [...paths, "coding-agents"])
+      expect(html).toContain(`href="/data/${slug}"`);
+    expect(html).not.toMatch(/[\u2013\u2014]/);
+  });
+}

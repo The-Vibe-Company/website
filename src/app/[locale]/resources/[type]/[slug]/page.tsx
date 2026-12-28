@@ -1,4 +1,4 @@
-import { dataFor } from '@/lib/data-hub';
+import { incomingDataLinks } from '@/lib/data-hub';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Link, permanentRedirect } from "@/i18n/navigation";
@@ -59,7 +59,7 @@ const getContent = cache(async (typeSlug: string, slug: string) => {
 });
 
 /**
- * Cached content fetch — shared between generateMetadata and the page component
+ * Cached content fetch - shared between generateMetadata and the page component
  * so the content index is only read once per render.
  */
 const getRelated = cache(async (typeSlug: string, slug: string) => {
@@ -180,10 +180,7 @@ export default async function ContentDetailPage({
     permanentRedirect({ href: contentPath(target), locale: target.language });
   }
 
-  const { pricing } = dataFor(language);
-  const dataLink = pricing.internalLinks.toThisPage.find(
-    (link) => link.url === `/${language}/resources/${type}/${slug}`,
-  );
+  const dataLinks = incomingDataLinks(language, `/${language}/resources/${type}/${slug}`);
   const related = await getRelated(contentType.slug, slug);
   const translations = (await getTranslationLinks(contentType.slug, slug)).map((version) => ({
     language: version.language,
@@ -252,7 +249,7 @@ export default async function ContentDetailPage({
       <ReadingProgress />
       <main id="main-content" tabIndex={-1} className="bg-res-bg">
         <article lang={item.language}>
-          {/* 1 — On the ink: the title and its summary, in the orange light. */}
+          {/* 1 - On the ink: the title and its summary, in the orange light. */}
           <header className="relative overflow-hidden">
             <div
               aria-hidden="true"
@@ -307,7 +304,7 @@ export default async function ContentDetailPage({
             </div>
           </header>
 
-          {/* 2 — The reading, ink on warm paper, in a comfortable measure. */}
+          {/* 2 - The reading, ink on warm paper, in a comfortable measure. */}
           <div data-surface="paper">
             <div className={`${page.container} pb-16 pt-12 md:pb-20 md:pt-16`}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative">
@@ -420,10 +417,12 @@ export default async function ContentDetailPage({
                       </div>
                     )}
                   </div>
-                  {dataLink && (
+                  {dataLinks.length > 0 && (
                     <p className="mt-10 border-t border-border pt-6">
                       <span className="mr-3 font-mono text-xs uppercase text-muted-foreground">Data</span>
-                      <a href={pricing.slug} className="underline underline-offset-4 hover:decoration-brand">{dataLink.anchor}</a>
+                      {dataLinks.map(({url, anchor}) => (
+                        <a key={url} href={url} className="mr-4 underline underline-offset-4 hover:decoration-brand">{anchor}</a>
+                      ))}
                     </p>
                   )}
                 </div>

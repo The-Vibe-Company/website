@@ -3,6 +3,11 @@ import {
   generateStaticParams,
 } from "@/app/api/data/[locale]/[file]/route";
 import {
+  previewStats,
+  comparableHighlights,
+  topicFractions,
+  barFraction,
+  metric,
   apiPrice,
   compareNullable,
   monthlyUsd,
@@ -36,13 +41,38 @@ import {
 } from "./data-hub";
 
 for (const locale of ["fr", "en"]) {
-  const { hub, pricing } = dataFor(locale);
+  const { hub, pricing, datasets } = dataFor(locale);
   const stats = pricing.chapters.flatMap<Stat>((c) => c.stats);
+  test(locale + " topic bars use the largest dataset as the full width", () => {
+    const counts = datasets.map((d) => d.statsCount);
+    expect(topicFractions(datasets)).toEqual(
+      counts.map((n) => n / Math.max(...counts)),
+    );
+  });
+  test(
+    locale + " highlight bars compare only matching metrics and units",
+    () => {
+      const cards = highlights(toPublicDataset(pricing));
+      expect(comparableHighlights(cards)).toEqual(cards.filter(apiPrice));
+      expect(comparableHighlights(cards)).toHaveLength(5);
+      const coding = datasets.find((d) => d.slug.endsWith("/coding-agents"))!;
+      expect(comparableHighlights(highlights(toPublicDataset(coding)))).toEqual(
+        [],
+      );
+      const plans = coding.chapters[0].stats;
+      const cheapest = plans
+        .filter(monthlyUsd)
+        .sort((a, b) => a.valueInput - b.valueInput)[0];
+      expect(barFraction(cheapest, plans, true)).toBeGreaterThan(
+        barFraction(cheapest, plans),
+      );
+    },
+  );
   test(locale + " catalogue agrees with the versioned data", () => {
     expect(hub.pages).toHaveLength(8);
-    expect(hub.pages.filter((p) => p.status === "live")).toMatchObject([
-      { url: pricing.slug, checkedAt: pricing.version },
-    ]);
+    expect(hub.pages.filter((p) => p.status === "live")).toMatchObject(
+      datasets.map((d) => ({ url: d.slug, checkedAt: d.version })),
+    );
     expect(stats).toHaveLength(pricing.statsCount);
     expect(new Set(stats.map((s) => s.id)).size).toBe(stats.length);
     expect(highlights(pricing).map((s) => s.id)).toEqual(pricing.top6);
@@ -126,7 +156,7 @@ for (const locale of ["fr", "en"]) {
     expect(dataSchemas(hub)).toMatchObject([
       { "@type": "BreadcrumbList" },
       { "@type": "CollectionPage" },
-      { "@type": "Dataset" },
+      ...datasets.map(() => ({ "@type": "Dataset" })),
     ]);
     expect(dataSchemas(pricing)).toMatchObject([
       { "@type": "BreadcrumbList" },
@@ -176,7 +206,7 @@ function checkHeaders(
 }
 const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
 test("all static routes, localized units and CSV escaping", () => {
-  expect(generateStaticParams()).toHaveLength(6);
+  expect(generateStaticParams()).toHaveLength(18);
   expect(formatUnit("USD / siège / mois", "en")).toBe("USD / seat / month");
   expect(formatUnit("USD / utilisateur / mois", "en")).toBe(
     "USD / user / month",
@@ -236,4 +266,84 @@ test("data UI punctuation", () => {
     expect(readFileSync("src/components/data/" + file, "utf8")).not.toMatch(
       dashes,
     );
+});
+
+for (const locale of ["fr", "en"]) {
+  const { datasets } = dataFor(locale);
+  for (const dataset of datasets) {
+    test(
+      dataset.slug + " publishes only public fields in SSR and downloads",
+      async () => {
+        const data = toPublicDataset(dataset);
+        const stats = data.chapters.flatMap<Stat>((c) => c.stats);
+        expect(stats).toHaveLength(data.statsCount);
+        expect(highlights(data)).toHaveLength(6);
+        expect(JSON.stringify(data)).not.toMatch(privateKeys);
+        const html = renderToStaticMarkup(<Explorer data={data} />);
+        expect(html).not.toMatch(privateKeys);
+        expect(html).not.toMatch(dashes);
+        expect(html.match(/<tr id=/g)).toHaveLength(stats.length);
+        expect(dataSchemas(data)).toMatchObject([
+          { "@type": "BreadcrumbList" },
+          {
+            "@type": "Dataset",
+            distribution: extensions.map((ext) => ({
+              "@type": "DataDownload",
+              contentUrl: absoluteUrl(downloadUrl(data, ext)),
+            })),
+          },
+          { "@type": "FAQPage" },
+          { "@type": "Article" },
+        ]);
+        for (const ext of extensions) {
+          const file = fileName(data, ext);
+          const response = await fileGET(
+            new Request(absoluteUrl(downloadUrl(data, ext))),
+            { params: Promise.resolve({ locale, file }) },
+          );
+          checkHeaders(response, ext, data.slug, locale);
+          const body = await response.text();
+          expect(body).not.toMatch(privateKeys);
+          expect(body).not.toMatch(dashes);
+          if (ext === "json") expect(JSON.parse(body)).toEqual(data);
+        }
+        const preview = previewStats(stats);
+        expect(preview).toHaveLength(4);
+        if (dataset === dataFor(locale).pricing) {
+          expect(
+            preview.every((s) => apiPrice(s) && s.unit === "USD / 1M tokens"),
+          ).toBeTrue();
+          expect(preview[0].valueOutput).toBe(40);
+          expect(preview[3].valueOutput).toBe(0.5);
+        } else if (data.slug.endsWith("/coding-agents")) {
+          expect(
+            preview.every((s) => metric(s) === "Terminal-Bench 4.1"),
+          ).toBeTrue();
+          const euros = stats.filter((s) => s.unit === "EUR / an");
+          expect(euros).toHaveLength(2);
+          for (const s of euros) {
+            expect(monthlyUsd(s)).toBeFalse();
+            expect(
+              html
+                .split(locale === "fr" ? "Hors échelle" : "Off scale")[1]
+                .split("</section>")[0],
+            ).toContain(s.figure);
+            expect(html).not.toContain('id="' + s.id + '-desc"');
+          }
+        } else expect(preview.every((s) => s.kind === "index")).toBeTrue();
+      },
+    );
+  }
+}
+
+test("shared coding-agents slug resolves locally in both languages", async () => {
+  const { generateMetadata } = await import("@/app/[locale]/data/[slug]/page");
+  for (const locale of ["fr", "en"]) {
+    const meta = await generateMetadata({
+      params: Promise.resolve({ locale, slug: "coding-agents" }),
+    });
+    expect(meta.alternates?.canonical).toBe(
+      absoluteUrl(`/${locale}/data/coding-agents`),
+    );
+  }
 });

@@ -40,9 +40,13 @@ export function apiPrice(s: Stat): s is ApiPrice {
 }
 export function monthlyUsd(s: Stat): s is Stat & { valueInput: number } {
   return (
-    ["subscription", "business", "coding"].includes(s.kind) &&
+    ["subscription", "business", "coding", "abonnement", "entreprise"].includes(
+      s.kind,
+    ) &&
     positive(s.valueInput) &&
-    /USD.*(mois|month)/i.test(s.unit)
+    /^USD \/ (?:(?:siège|utilisateur|seat|user) \/ )?(?:mois|month)$/i.test(
+      s.unit,
+    )
   );
 }
 export function monthlyCost(s: ApiPrice, input: number, output: number) {
@@ -93,4 +97,82 @@ export function money(v: number | null, fr: boolean) {
     maximumFractionDigits: 2,
   });
   return fr ? n + " $" : "$" + n;
+}
+
+const benchmarks = [
+  "HLE-Diamond",
+  "Terminal-Bench 4.1",
+  "FrontierCode-AA 2.0",
+  "ARC-AGI-2",
+  "ARC-AGI-3 Standard",
+  "FrontierCode 2.0 Main",
+  "Vals Code Migration v1.1",
+  "SWE-bench Verified",
+  "SWE-bench Multilingual",
+];
+
+export function metric(s: Stat) {
+  if (s.kind === "index") return "Artificial Analysis v5.1.1";
+  return benchmarks.find((name) => s.label.includes(name)) ?? s.unit;
+}
+
+export function previewStats(stats: Stat[]) {
+  const api = stats
+    .filter(apiPrice)
+    .filter((s) => s.unit === "USD / 1M tokens")
+    .sort((a, b) => b.valueOutput - a.valueOutput);
+  if (api.length) {
+    const levels = api.filter(
+      (s, i) => s.valueOutput !== api[i - 1]?.valueOutput,
+    );
+    return levels.length <= 4
+      ? levels
+      : [...levels.slice(0, 3), levels[levels.length - 1]];
+  }
+  const index = stats.some((s) => s.kind === "index");
+  return stats
+    .filter((s) =>
+      index ? s.kind === "index" : metric(s) === "Terminal-Bench 4.1",
+    )
+    .sort((a, b) => compareNullable(a.valueInput, b.valueInput, true))
+    .slice(0, 4);
+}
+
+export function chartValue(s: Stat) {
+  return (apiPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
+}
+
+export function topicFractions(topics: { statsCount: number }[]) {
+  const max = Math.max(1, ...topics.map((topic) => topic.statsCount));
+  return topics.map((topic) => topic.statsCount / max);
+}
+
+export function comparableHighlights(cards: Stat[]) {
+  // In a mixed selection only API output prices form a comparison series.
+  const prices = cards.filter(apiPrice);
+  const series = prices.length ? prices : cards;
+  return series.length > 1 &&
+    series.every(
+      (s) =>
+        s.kind === series[0].kind &&
+        s.unit === series[0].unit &&
+        metric(s) === metric(series[0]),
+    )
+    ? series
+    : [];
+}
+
+export function barFraction(stat: Stat, peers: Stat[], log = false) {
+  if (stat.unit.startsWith("%")) return chartValue(stat) / 100;
+  const max = Math.max(
+    ...peers
+      .filter(
+        (s) =>
+          s.unit === stat.unit &&
+          (monthlyUsd(stat) ? monthlyUsd(s) : s.kind === stat.kind),
+      )
+      .map(chartValue),
+  );
+  if (log && monthlyUsd(stat)) return scale(stat.valueInput, 1, max, true);
+  return max > 0 ? chartValue(stat) / max : 0;
 }

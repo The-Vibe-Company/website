@@ -11,12 +11,20 @@ import {
   type PublicDataset,
   dataSchemas,
   downloadUrl,
-  highlights,
+  incomingDataLinks,
+  type Stat,
   type Hub,
   dataFor,
 } from "@/lib/data-hub";
 import { absoluteUrl } from "@/lib/site";
-import { money, providerStyle } from "@/lib/data-viz";
+import {
+  money,
+  providerStyle,
+  previewStats,
+  metric,
+  barFraction,
+  topicFractions,
+} from "@/lib/data-viz";
 import { CopyButton } from "./Controls";
 import "./data.css";
 import { Explorer } from "./Explorer";
@@ -53,8 +61,18 @@ function Shell({
   );
 }
 
-function Hero({ page }: { page: Hub | PublicDataset }) {
+function Hero({
+  page,
+  children,
+}: {
+  page: Hub | PublicDataset;
+  children?: React.ReactNode;
+}) {
   const detail = "chapters" in page;
+  const fr = page.locale === "fr";
+  const { hub, datasets } = dataFor(page.locale);
+  const entry = hub.pages.find((p) => p.url === page.slug);
+  const fractions = topicFractions(datasets);
   return (
     <header className="relative overflow-hidden">
       <div
@@ -65,42 +83,94 @@ function Hero({ page }: { page: Hub | PublicDataset }) {
             "radial-gradient(closest-side, rgb(242 115 19 / .2), transparent)",
         }}
       />
-      <div className={rail + " relative py-10 md:py-9"}>
-        <div className={mono}>
-          <BrandSquare />
-          {detail ? (
-            <a className="hover:text-foreground" href={page.hub}>
-              Data ↗
-            </a>
-          ) : (
-            "The Vibe Company / Data"
+      <div
+        className={
+          rail +
+          " relative grid items-center gap-8 py-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-14"
+        }
+      >
+        <div className="min-w-0">
+          <div className="font-mono text-[clamp(9px,2.55vw,12px)] whitespace-nowrap uppercase text-soft-foreground">
+            <BrandSquare />
+            {detail ? (
+              <>
+                <a className="hover:text-foreground" href={page.hub}>
+                  Data
+                </a>
+                {fr ? " · Vérifié le " : " · Verified "}
+                {new Date(page.version).toLocaleDateString(page.locale, {
+                  dateStyle: "medium",
+                  timeZone: "UTC",
+                })}
+                {" · "}
+                {page.sourcesCount} sources
+              </>
+            ) : (
+              "The Vibe Company / Data"
+            )}
+          </div>
+          <h1 className="mt-5 text-balance font-bold leading-[.98] tracking-[-.055em] text-[clamp(2.5rem,5.3vw,5rem)]">
+            {entry?.title ?? page.title}
+          </h1>
+          <p className="mt-5 text-soft-foreground md:text-lg">
+            {entry?.description ?? page.seoDescription}
+          </p>
+          {detail && (
+            <>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {page.signature}
+              </p>
+              <LlmExportBar data={page} />
+            </>
           )}
+          {children}
         </div>
-        <h1
-          className={
-            "mt-7 text-balance font-bold leading-[.95] tracking-[-.055em] " +
-            (detail
-              ? "max-w-[21ch] text-[clamp(2.4rem,5.6vw,5.25rem)]"
-              : "text-[clamp(3.5rem,10vw,10rem)]")
-          }
-        >
-          {page.title}
-        </h1>
-        <p className="mt-6 max-w-[92ch] leading-relaxed text-soft-foreground md:text-lg">
-          {detail ? page.intro : page.seoDescription}
-        </p>
-        {detail && <LlmExportBar data={page} />}
-        {detail && (
-          <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
-            <span className="border border-border-strong bg-card px-4 py-3 font-mono text-xs">
-              <BrandSquare />
-              {page.verifiedBadge}
-            </span>
-            {page.signature}
+        {detail ? (
+          <a
+            href="#studio"
+            className="block border border-border-strong bg-card p-5 md:p-7 hover:border-brand"
+          >
+            <Preview data={page} ink />
+          </a>
+        ) : (
+          <div className="border border-border-strong bg-card p-5 md:p-7">
+            <p className={mono}>
+              {fr ? "Données par thème" : "Data points by topic"}
+            </p>
+            {datasets.map((d, i) => (
+              <a key={d.slug} href={d.slug} className="block pt-5">
+                <div className="flex flex-col items-baseline justify-between gap-x-2 gap-y-1 mb-2 sm:flex-row">
+                  <span>
+                    {hub.pages.find((p) => p.url === d.slug)?.title} ↗
+                  </span>
+                  <span className="whitespace-nowrap text-xs text-soft-foreground">
+                    <span className="font-mono text-sm text-foreground">
+                      {d.statsCount}
+                    </span>{" "}
+                    {fr ? "chiffres sourcés" : "sourced figures"}
+                  </span>
+                </div>
+                <Meter fraction={fractions[i]} />
+              </a>
+            ))}
           </div>
         )}
       </div>
     </header>
+  );
+}
+
+function Meter({
+  fraction,
+  color = "var(--brand)",
+}: {
+  fraction: number;
+  color?: string;
+}) {
+  return (
+    <svg aria-hidden width="100%" height="6" className="bg-border">
+      <rect width={100 * fraction + "%"} height="6" fill={color} />
+    </svg>
   );
 }
 
@@ -113,7 +183,7 @@ function ExportLinks({ data }: { data: PublicDataset }) {
           className={link + " font-mono text-sm"}
           href={downloadUrl(data, ext)}
         >
-          {ext === "md" ? "Markdown (.md)" : ext.toUpperCase()}
+          {ext.toUpperCase()}
         </a>
       ))}
     </>
@@ -122,19 +192,25 @@ function ExportLinks({ data }: { data: PublicDataset }) {
 function LlmExportBar({ data }: { data: PublicDataset }) {
   const fr = data.locale === "fr";
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-5">
+    <div className="mt-6 flex flex-wrap items-center gap-3 [&_.dh-button]:py-[.8rem]">
+      <a href="#studio" className="dh-primary">
+        {fr ? "Explorer les graphes" : "Explore charts"} ↓
+      </a>
       <CopyButton
-        primary
         fr={fr}
         value={datasetToMarkdown(data)}
-        label={fr ? "Copier pour un LLM (Markdown)" : "Copy for LLM (Markdown)"}
+        label={
+          fr ? "Copier pour un LLM (Markdown)" : "Copy for an LLM (Markdown)"
+        }
         success={
           fr
-            ? `Copié (${data.statsCount} tarifs)`
-            : `Copied (${data.statsCount} prices)`
+            ? `Copié (${data.statsCount} données)`
+            : `Copied (${data.statsCount} data points)`
         }
       />
-      <ExportLinks data={data} />
+      <div className="flex flex-nowrap shrink-0 gap-3">
+        <ExportLinks data={data} />
+      </div>
     </div>
   );
 }
@@ -180,38 +256,47 @@ function DeveloperAccess({
   );
 }
 
-function Preview({ data }: { data: PublicDataset }) {
-  const stats = highlights(data);
+function Preview({
+  data,
+  ink = false,
+}: {
+  data: PublicDataset;
+  ink?: boolean;
+}) {
+  const stats = previewStats(data.chapters.flatMap<Stat>((c) => c.stats));
   const fr = data.locale === "fr";
-  const max = Math.max(...stats.map((s) => s.valueInput ?? 0));
+  const api = stats[0].kind === "api";
   return (
-    <table
-      aria-label={fr ? "Chiffres clés" : "Key figures"}
-      className="font-mono"
-    >
-      <tbody>
-        {stats.map((s) => (
-          <tr key={s.id}>
-            <th scope="row" style={{ paddingBlock: ".65rem" }}>
+    <>
+      <div className={mono + " flex justify-between gap-2"}>
+        {api
+          ? fr
+            ? "Sortie API · $ / 1M tokens"
+            : "API output · $ / 1M tokens"
+          : metric(stats[0])}
+        {ink && <span>↓</span>}
+      </div>
+      {stats.map((s) => (
+        <div key={s.id} className="mt-4">
+          <div className="mb-1.5 flex justify-between gap-2 text-xs sm:text-sm">
+            <span className="truncate" title={s.model}>
               {s.model}
-            </th>
-            <td className="w-1/3">
-              <svg aria-hidden viewBox="0 0 100 10" className="w-full">
-                <rect
-                  width={max ? (100 * (s.valueInput ?? 0)) / max : 0}
-                  height="10"
-                  fill={providerStyle(s.provider).paper}
-                />
-              </svg>
-            </td>
-            <td style={{ textAlign: "right" }}>
-              {money(s.valueInput, fr)}
-              {s.kind === "api" ? " / 1M" : fr ? " / mois" : " / mo"}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+            </span>
+            <span className="font-mono whitespace-nowrap">
+              {api ? money(s.valueOutput, fr) : s.figure}
+            </span>
+          </div>
+          <Meter
+            fraction={barFraction(s, stats)}
+            color={
+              s.provider === "Terminal-Bench"
+                ? "var(--brand)"
+                : providerStyle(s.provider)[ink ? "ink" : "paper"]
+            }
+          />
+        </div>
+      ))}
+    </>
   );
 }
 export function DataHub({ locale }: { locale: string }) {
@@ -231,7 +316,7 @@ export function DataHub({ locale }: { locale: string }) {
   const counters = [
     [
       live.reduce((n, d) => n + d.statsCount, 0),
-      fr ? "Tarifs vérifiés" : "Verified prices",
+      fr ? "Données vérifiées" : "Verified data points",
     ],
     [
       new Set(live.flatMap((d) => d.methodology.sources)).size,
@@ -247,15 +332,18 @@ export function DataHub({ locale }: { locale: string }) {
   ];
   return (
     <Shell page={hub}>
-      <Hero page={hub} />
-      <dl className={rail + " grid gap-4 sm:grid-cols-3 pb-12"}>
-        {counters.map(([v, label]) => (
-          <div key={label} className="border-t border-border pt-4">
-            <dt className={mono}>{label}</dt>
-            <dd className="mt-2 text-3xl md:text-4xl tracking-tight">{v}</dd>
-          </div>
-        ))}
-      </dl>
+      <Hero page={hub}>
+        <dl className="grid gap-4 sm:grid-cols-3 mt-7">
+          {counters.map(([v, label]) => (
+            <div key={label} className="border-t border-border pt-4">
+              <dt className="font-mono uppercase text-xs text-muted-foreground">
+                {label}
+              </dt>
+              <dd className="mt-2 text-2xl tracking-tight">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </Hero>
       <section data-surface="paper" className="bg-background text-foreground">
         <div className={rail + " grid md:grid-cols-2 gap-5 py-14"}>
           {live.map((d) => {
@@ -282,11 +370,6 @@ export function DataHub({ locale }: { locale: string }) {
                   </div>
                 </div>
                 <figure>
-                  <figcaption className={mono + " mb-3"}>
-                    {fr
-                      ? "Entrée API ou abonnement mensuel"
-                      : "API input or monthly plan"}
-                  </figcaption>
                   <Preview data={d} />
                 </figure>
               </article>
@@ -296,23 +379,8 @@ export function DataHub({ locale }: { locale: string }) {
             <BrandSquare />
             {fr ? "Prochaines publications" : "Coming soon"}
           </h2>
-          {upcoming.slice(0, 2).map((p) => (
-            <article key={p.id} className="border border-border p-6">
-              <h3 className="text-2xl tracking-tight font-medium">{p.title}</h3>
-              <p className="my-3">{p.description}</p>
-              <p className="font-mono text-xs uppercase text-muted-foreground">
-                {p.id === "coding-agents"
-                  ? fr
-                    ? "Prix · licences · intégrations"
-                    : "Pricing · licenses · integrations"
-                  : fr
-                    ? "Scores de raisonnement · tests de code"
-                    : "Reasoning scores · coding tests"}
-              </p>
-            </article>
-          ))}
           <div className="md:col-span-2">
-            {upcoming.slice(2).map((p) => (
+            {upcoming.map((p) => (
               <div
                 key={p.id}
                 className="grid gap-2 md:grid-cols-2 border-t border-border py-4"
@@ -404,7 +472,10 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
             {fr ? "À lire aussi" : "Further reading"}
           </h2>
           <div className="flex flex-wrap gap-x-6 gap-y-4">
-            {source.internalLinks.fromThisPage.map(({ url, anchor }) => (
+            {[
+              ...source.internalLinks.fromThisPage,
+              ...incomingDataLinks(locale, slug),
+            ].map(({ url, anchor }) => (
               <a key={url} className={link} href={url}>
                 {anchor}
               </a>

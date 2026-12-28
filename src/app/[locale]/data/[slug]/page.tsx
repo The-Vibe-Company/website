@@ -17,12 +17,11 @@ export function generateStaticParams({
 async function resolve(params: Props["params"]) {
   const { locale, slug } = await params;
   const { datasets } = dataFor(locale);
+  const local = datasets.find((page) => page.slug === `/${locale}/data/${slug}`);
+  if (local) return local;
   const other = datasets.find((page) => page.alternate.endsWith("/" + slug));
   if (other) permanentRedirect(other.slug);
-  return (
-    datasets.find((page) => page.slug === `/${locale}/data/${slug}`) ??
-    notFound()
-  );
+  notFound();
 }
 
 export async function generateMetadata({ params }: Props) {

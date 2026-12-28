@@ -3,12 +3,16 @@ import { Fragment, useRef, useState } from "react";
 import type { PublicDataset, Stat } from "@/lib/data-hub";
 import { formatUnit, markdownRow } from "@/lib/data-format";
 import {
+  barFraction,
+  comparableHighlights,
+  metric,
   compareNullable,
   money,
   positive,
   providerStyle,
 } from "@/lib/data-viz";
-import { CopyButton, Pin, Selection } from "./Controls";
+import { ChapterStudio } from "./ChapterStudio";
+import { CopyButton, Marker, Pin, Selection } from "./Controls";
 import { Studio } from "./Studio";
 import { SubscriptionTierMatrix } from "./SubscriptionTierMatrix";
 
@@ -21,6 +25,11 @@ function amount(stat: Stat, value: number | null, fr: boolean) {
 
 function kindLabel(kind: string, fr: boolean) {
   const labels: Record<string, string> = {
+    abonnement: fr ? "Abonnement" : "Subscription",
+    entreprise: fr ? "Entreprise" : "Business",
+    index: fr ? "Indice" : "Index",
+    lab: fr ? "Laboratoire" : "Lab",
+    benchmark: "Benchmark",
     api: "API",
     batch: "Batch",
     coding: "Coding",
@@ -31,49 +40,59 @@ function kindLabel(kind: string, fr: boolean) {
   return labels[kind] ?? kind;
 }
 function Comparison({
+  pricing,
   selected,
   clear,
   fr,
 }: {
   selected: Stat[];
+  pricing: boolean;
   clear: () => void;
   fr: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   if (!selected.length) return null;
-  const labels = fr
-    ? [
-        "Fournisseur",
-        "Type",
-        "Tarif exact",
-        "Entrée",
-        "Sortie",
-        "Sortie / entrée",
-        "Note officielle",
-        "Source vérifiée",
-      ]
-    : [
-        "Provider",
-        "Type",
-        "Exact price",
-        "Input",
-        "Output",
-        "Output / input",
-        "Official note",
-        "Verified source",
-      ];
-  const columns = selected.map((s) => [
-    s.provider,
-    kindLabel(s.kind, fr),
-    s.figure,
-    amount(s, s.valueInput, fr),
-    amount(s, s.valueOutput, fr),
-    positive(s.valueInput) && positive(s.valueOutput)
-      ? +(s.valueOutput / s.valueInput).toFixed(2) + "x"
-      : "-",
-    s.note,
-    s.source + " · " + s.checkedAt,
-  ]);
+  const labels = !pricing
+    ? fr
+      ? ["Fournisseur", "Indicateur", "Chiffre", "Note", "Source vérifiée"]
+      : ["Provider", "Metric", "Figure", "Note", "Verified source"]
+    : fr
+      ? [
+          "Fournisseur",
+          "Type",
+          "Tarif exact",
+          "Entrée",
+          "Sortie",
+          "Sortie / entrée",
+          "Note officielle",
+          "Source vérifiée",
+        ]
+      : [
+          "Provider",
+          "Type",
+          "Exact price",
+          "Input",
+          "Output",
+          "Output / input",
+          "Official note",
+          "Verified source",
+        ];
+  const columns = selected.map((s) =>
+    !pricing
+      ? [s.provider, s.label, s.figure, s.note, s.source + " · " + s.checkedAt]
+      : [
+          s.provider,
+          kindLabel(s.kind, fr),
+          s.figure,
+          amount(s, s.valueInput, fr),
+          amount(s, s.valueOutput, fr),
+          positive(s.valueInput) && positive(s.valueOutput)
+            ? +(s.valueOutput / s.valueInput).toFixed(2) + "x"
+            : "-",
+          s.note,
+          s.source + " · " + s.checkedAt,
+        ],
+  );
   const header = [fr ? "Modèle" : "Model", ...selected.map((s) => s.model)];
   const rows = labels.map((l, i) => [l, ...columns.map((c) => c[i])]);
   const markdown = [
@@ -127,8 +146,8 @@ function Comparison({
           <table>
             <thead>
               <tr>
-                {header.map((h) => (
-                  <th scope="col" className="min-w-40" key={h}>
+                {header.map((h, i) => (
+                  <th scope="col" className="min-w-40" key={i}>
                     {h}
                   </th>
                 ))}
@@ -181,6 +200,7 @@ function Reference({
     [expanded, expand] = useState("");
   const [view, setView] = useState("auto");
   const locale = fr ? "fr" : "en";
+  const pricing = stats.some((s) => s.kind === "api");
   const results = data.chapters
     .filter((c) => !chapter || chapter === c.id)
     .flatMap<Stat>((c) => c.stats)
@@ -198,11 +218,17 @@ function Reference({
         return compareNullable(a[sort], b[sort], desc);
       return a[sort].localeCompare(b[sort], locale) * (desc ? -1 : 1);
     });
-  const columns: Record<Key, string> = {
+  const columns: Partial<Record<Key, string>> = {
     model: fr ? "Modèle & fournisseur" : "Model & provider",
     kind: "Type",
-    valueInput: fr ? "Entrée / Mensuel" : "Input / Monthly",
-    valueOutput: fr ? "Sortie" : "Output",
+    valueInput: !pricing
+      ? fr
+        ? "Valeur"
+        : "Value"
+      : fr
+        ? "Entrée / Mensuel"
+        : "Input / Monthly",
+    ...(pricing && { valueOutput: fr ? "Sortie" : "Output" }),
     unit: fr ? "Unité" : "Unit",
     source: "Source",
   };
@@ -239,7 +265,7 @@ function Reference({
       data-view={view}
     >
       <h2 className="dh-rail">
-        {fr ? "Explorateur de référence" : "Price explorer"}
+        {fr ? "Explorateur de référence" : "Data explorer"}
       </h2>
       <div className="sticky z-20 top-16 lg:top-[84px] bg-background border-y border-border">
         <div className="dh-rail">
@@ -291,7 +317,7 @@ function Reference({
               {results.length}
               {fr ? " sur " : " of "}
               {stats.length}
-              {fr ? " tarifs affichés" : " prices shown"}
+              {fr ? " résultats affichés" : " results shown"}
             </span>
             {(chapter || provider || kind || query) && (
               <button
@@ -368,11 +394,17 @@ function Reference({
                           · {s.provider}
                         </span>
                       </button>
-                      {s.valueInput === null && <div>{s.figure}</div>}
+                      {(s.valueInput === null || !pricing) && (
+                        <div className="text-muted-foreground">
+                          {!pricing && metric(s) !== s.unit
+                            ? metric(s)
+                            : s.figure}
+                        </div>
+                      )}
                     </td>
                     <td>{kindLabel(s.kind, fr)}</td>
                     <td>{amount(s, s.valueInput, fr)}</td>
-                    <td>{amount(s, s.valueOutput, fr)}</td>
+                    {pricing && <td>{amount(s, s.valueOutput, fr)}</td>}
                     <td>{formatUnit(s.unit, locale)}</td>
                     <td>
                       <a href={s.url}>{s.source} ↗</a>
@@ -387,7 +419,7 @@ function Reference({
                   </tr>
                   {expanded === s.id && (
                     <tr>
-                      <td colSpan={8}>{details(s)}</td>
+                      <td colSpan={pricing ? 8 : 7}>{details(s)}</td>
                     </tr>
                   )}
                 </Fragment>
@@ -420,6 +452,8 @@ function Reference({
 export function Explorer({ data }: { data: PublicDataset }) {
   const fr = data.locale === "fr";
   const stats = data.chapters.flatMap<Stat>((c) => c.stats);
+  const cards = data.top6.map((id) => stats.find((s) => s.id === id)!);
+  const series = comparableHighlights(cards);
   const [selected, set] = useState<Stat[]>([]);
   function toggle(s: Stat) {
     set((prev) =>
@@ -435,48 +469,103 @@ export function Explorer({ data }: { data: PublicDataset }) {
       <div className="dh-rail">
         <h2 className="dh-caption">{fr ? "Chiffres clés" : "Key figures"}</h2>
         <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
-          {data.top6.map((id) => {
-            const s = stats.find((s) => s.id === id)!;
+          {cards.map((s) => {
+            const comparable = series.includes(s);
             return (
-              <article className="border border-border bg-card p-4" key={id}>
-                <div className="flex flex-wrap justify-between items-baseline gap-1">
-                  <h3 className="text-lg">{s.model}</h3>
+              <article
+                className="flex flex-col gap-2 border border-border bg-card p-5"
+                key={s.id}
+              >
+                <div className="flex items-center justify-between gap-1">
                   <span
-                    className="font-mono text-xs"
+                    className="flex items-center gap-2 font-mono text-xs"
                     style={{ color: providerStyle(s.provider).ink }}
                   >
+                    <svg
+                      aria-hidden
+                      width="16"
+                      height="16"
+                      viewBox="-8 -8 16 16"
+                    >
+                      <Marker provider={s.provider} />
+                    </svg>
                     {s.provider}
                   </span>
-                </div>
-                <p className="my-2 text-sm text-soft-foreground">
-                  {s.figure
-                    .split(/(\$?\d+(?:[.,]\d+)?(?: \$)?)/g)
-                    .map((v, i) =>
-                      i % 2 ? (
-                        <span
-                          key={i}
-                          className="text-2xl tracking-tight text-foreground whitespace-nowrap"
-                        >
-                          {v}
-                        </span>
-                      ) : (
-                        v
-                      ),
-                    )}
-                </p>
-                <div className="flex justify-between text-sm">
-                  <a href={s.url}>Source ↗</a>
                   <Pin stat={s} />
                 </div>
+                {!comparable && (
+                  <span className="self-start border border-border-strong px-2 py-1 text-xs text-soft-foreground">
+                    {s.kind === "adoption"
+                      ? "Adoption"
+                      : formatUnit(metric(s), fr ? "fr" : "en")}
+                    {s.id === "coding-01" && (fr ? " · annuel" : " · annual")}
+                  </span>
+                )}
+                <h3 className="text-lg font-medium">{s.model}</h3>
+                <div className="mt-auto flex flex-wrap items-baseline gap-x-3 tabular-nums">
+                  <span className="text-3xl font-semibold tracking-tight whitespace-nowrap">
+                    {s.kind === "api"
+                      ? money(s.valueOutput, fr)
+                      : s.unit.startsWith("USD")
+                        ? money(s.valueInput, fr).replace(/[.,]00/, "")
+                        : s.figure}
+                  </span>
+                  {s.kind === "api" && (
+                    <span className="text-sm text-soft-foreground">
+                      {fr ? "sortie" : "output"} · {money(s.valueInput, fr)}{" "}
+                      {fr ? "entrée" : "input"}
+                    </span>
+                  )}
+                </div>
+                <div className="flex justify-between gap-2 text-xs text-soft-foreground">
+                  {comparable && (
+                    <span>
+                      {formatUnit(
+                        s.kind === "api" ? s.unit.slice(4) : metric(s),
+                        fr ? "fr" : "en",
+                      )}
+                    </span>
+                  )}
+                  <a className="ml-auto" href={s.url}>
+                    Source ↗
+                  </a>
+                </div>
+                {comparable && (
+                  <svg
+                    aria-hidden
+                    className="mt-2 bg-border"
+                    width="100%"
+                    height="3"
+                  >
+                    <rect
+                      height="3"
+                      width={100 * barFraction(s, series) + "%"}
+                      fill={providerStyle(s.provider).ink}
+                    />
+                  </svg>
+                )}
               </article>
             );
           })}
         </div>
-        <Studio stats={stats} fr={fr} />
-        <SubscriptionTierMatrix stats={stats} fr={fr} />
+        <div id="studio" className="scroll-mt-28">
+          {stats.some((s) => s.kind === "api") ? (
+            <>
+              <Studio stats={stats} fr={fr} />
+              <SubscriptionTierMatrix stats={stats} fr={fr} />
+            </>
+          ) : (
+            <ChapterStudio data={data} />
+          )}
+        </div>
       </div>
       <Reference stats={stats} data={data} fr={fr} />
-      <Comparison selected={selected} clear={() => set([])} fr={fr} />
+      <Comparison
+        pricing={stats.some((s) => s.kind === "api")}
+        selected={selected}
+        clear={() => set([])}
+        fr={fr}
+      />
     </Selection.Provider>
   );
 }
