@@ -186,12 +186,18 @@ describe("sitemap", () => {
 
   test("lists only live Data pages with their verification dates and reciprocal alternates", () => {
     const entries = sitemap().filter(({ url }) => /\/(fr|en)\/data(\/|$)/.test(url));
-    expect(entries).toHaveLength(8);
+    expect(entries).toHaveLength(20);
     for (const [fr, en] of [
       ["/fr/data", "/en/data"],
       ["/fr/data/benchmarks-modeles-ia", "/en/data/ai-model-benchmarks"],
       ["/fr/data/coding-agents", "/en/data/coding-agents"],
       ["/fr/data/prix-modeles-ia", "/en/data/ai-model-pricing"],
+      ["/fr/data/prix-intelligence-ia", "/en/data/ai-price-vs-intelligence"],
+      ["/fr/data/sorties-modeles-ia", "/en/data/ai-model-releases"],
+      ["/fr/data/modeles-open-weight", "/en/data/open-weight-models"],
+      ["/fr/data/adoption-ia-entreprise", "/en/data/enterprise-ai-adoption"],
+      ["/fr/data/ia-souveraine", "/en/data/sovereign-ai"],
+      ["/fr/data/cout-projet-ia", "/en/data/ai-project-cost"],
     ]) {
       for (const path of [fr, en]) {
         const { datasets } = dataFor(path === fr ? "fr" : "en");
@@ -204,9 +210,9 @@ describe("sitemap", () => {
     }
   });
 
-  test("the sitemap keeps its 200 URLs and every entry still declares x-default", () => {
+  test("the sitemap keeps its 212 URLs and every entry still declares x-default", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(200);
+    expect(entries).toHaveLength(212);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");

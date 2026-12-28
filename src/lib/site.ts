@@ -1,4 +1,8 @@
+import hubFr from "../../content/data/hub.fr.json";
+import hubEn from "../../content/data/hub.en.json";
 import type { Metadata } from "next";
+
+export const DATA_HUBS = { fr: hubFr, en: hubEn };
 
 export const SITE_NAME = "The Vibe Company";
 export const SITE_URL = "https://www.thevibecompany.co";

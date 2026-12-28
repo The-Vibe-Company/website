@@ -1,11 +1,11 @@
 import { setRequestLocale } from "next-intl/server";
 import { DataHub } from "@/components/data/DataPages";
-import { dataFor, dataMetadata } from "@/lib/data-hub";
+import { publicDataFor, dataMetadata } from "@/lib/data-hub";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  return dataMetadata(dataFor((await params).locale).hub);
+  return dataMetadata(publicDataFor((await params).locale).hub);
 }
 
 export default async function Page({ params }: Props) {

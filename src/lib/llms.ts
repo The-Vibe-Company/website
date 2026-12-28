@@ -1,4 +1,4 @@
-import { dataFor, extensions, downloadUrl } from "@/lib/data-hub";
+import { publicDataFor, extensions, downloadUrl } from "@/lib/data-hub";
 import fr from "../../messages/fr.json";
 import en from "../../messages/en.json";
 import { getCustomers } from "@/lib/customers";
@@ -71,7 +71,7 @@ export function buildLlmsTxt(): string {
       );
     });
 
-    const { hub, datasets } = dataFor(locale);
+    const { hub, datasets } = publicDataFor(locale);
     const dataHub = [
       "### Data Hub",
       routeListItem(hub.title, absoluteUrl(hub.slug), hub.seoDescription),

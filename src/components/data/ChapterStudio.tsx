@@ -3,7 +3,13 @@
 import { useState } from "react";
 import type { PublicDataset, Stat } from "@/lib/data-hub";
 import { formatUnit } from "@/lib/data-format";
-import { barFraction, metric, monthlyUsd } from "@/lib/data-viz";
+import {
+  barFraction,
+  chartValue,
+  metric,
+  monthlyUsd,
+  positive,
+} from "@/lib/data-viz";
 import { Bars, Pin, ScaleSwitch } from "./Controls";
 
 function Filter({
@@ -31,6 +37,39 @@ function Filter({
   );
 }
 
+function wideRange(group: Stat[]) {
+  const values = group.map(chartValue);
+  return (
+    !group[0].unit.startsWith("%") &&
+    values.every(positive) &&
+    Math.max(...values) >= 20 * Math.min(...values)
+  );
+}
+
+// Release dates are stored as YYYYMMDD. Position each event within its year.
+function ReleaseTimeline({ date, label }: { date: number; label: string }) {
+  const year = Math.floor(date / 10000);
+  const time = Date.UTC(year, (Math.floor(date / 100) % 100) - 1, date % 100);
+  const start = Date.UTC(year, 0, 1);
+  const fraction = (time - start) / (Date.UTC(year + 1, 0, 1) - start);
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      className="flex items-center gap-2 font-mono text-xs"
+    >
+      {year}
+      <div className="relative h-px flex-1 bg-border-strong">
+        <span
+          className="absolute size-2 rounded-full bg-brand -translate-x-1/2 -translate-y-1/2"
+          style={{ left: fraction * 100 + "%" }}
+        />
+      </div>
+      {year + 1}
+    </div>
+  );
+}
+
 function Measure({
   stat,
   peers,
@@ -44,13 +83,15 @@ function Measure({
 }) {
   const dated = stat.kind === "benchmark" && stat.id.startsWith("coding-");
   return (
-    <div className="grid items-center gap-2 border-t border-border py-3 md:grid-cols-[11rem_1fr_minmax(10rem,28%)_auto]">
+    <div className="grid [overflow-wrap:anywhere] items-center gap-2 border-t border-border py-3 md:grid-cols-[11rem_1fr_minmax(10rem,28%)_auto]">
       <details>
         <summary className="cursor-pointer">{stat.model}</summary>
         <p className="my-2 text-soft-foreground">{stat.label}</p>
         {!dated && <p>{stat.note}</p>}
       </details>
-      {axis ? (
+      {stat.kind === "release" && stat.valueInput ? (
+        <ReleaseTimeline date={stat.valueInput} label={stat.figure} />
+      ) : axis ? (
         <Bars s={stat} values={[barFraction(stat, peers, log)]} />
       ) : (
         <span>{stat.provider}</span>
@@ -127,7 +168,9 @@ export function ChapterStudio({ data }: { data: PublicDataset }) {
             continue;
           }
           const unit = formatUnit(metric(s), fr ? "fr" : "en");
-          const key = plans ? unit : unit + " · " + s.source;
+          const key = ["lab", "benchmark"].includes(s.kind)
+            ? unit + " · " + s.source
+            : unit;
           if (!groups.has(key)) groups.set(key, []);
           groups.get(key)!.push(s);
         }
@@ -139,7 +182,9 @@ export function ChapterStudio({ data }: { data: PublicDataset }) {
             <p className="mt-2 max-w-3xl text-soft-foreground">
               {c.description}
             </p>
-            {plans && groups.size > 0 && (
+            {(plans
+              ? groups.size > 0
+              : [...groups.values()].some(wideRange)) && (
               <div className="mt-4">
                 <ScaleSwitch fr={fr} log={log} set={setLog} />
               </div>
@@ -151,15 +196,26 @@ export function ChapterStudio({ data }: { data: PublicDataset }) {
                   .sort(
                     (a, b) =>
                       ((a.valueInput ?? 0) - (b.valueInput ?? 0)) *
-                      (plans ? 1 : -1),
+                      (plans || a.kind === "release" ? 1 : -1),
                   )
                   .map((s) => (
                     <Measure
                       key={s.id}
                       stat={s}
-                      peers={c.stats}
-                      axis
-                      log={plans && log}
+                      peers={group}
+                      axis={
+                        positive(s.valueInput) &&
+                        ![
+                          "release",
+                          "license",
+                          "calendar",
+                          "calendrier",
+                          "timeline",
+                        ].includes(s.kind) &&
+                        (group.length > 1 ||
+                          (s.unit.startsWith("%") && s.valueInput <= 100))
+                      }
+                      log={(plans || wideRange(group)) && log}
                     />
                   ))}
               </div>

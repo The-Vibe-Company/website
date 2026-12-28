@@ -3,16 +3,19 @@ import { Fragment, useRef, useState } from "react";
 import type { PublicDataset, Stat } from "@/lib/data-hub";
 import { formatUnit, markdownRow } from "@/lib/data-format";
 import {
+  isPareto,
   barFraction,
   comparableHighlights,
   metric,
   compareNullable,
   money,
+  monthlyUsd,
   positive,
   providerStyle,
 } from "@/lib/data-viz";
 import { ChapterStudio } from "./ChapterStudio";
 import { CopyButton, Marker, Pin, Selection } from "./Controls";
+import { ParetoStudio } from "./Pareto";
 import { Studio } from "./Studio";
 import { SubscriptionTierMatrix } from "./SubscriptionTierMatrix";
 
@@ -215,7 +218,11 @@ function Reference({
   if (sort)
     results.sort((a, b) => {
       if (sort === "valueInput" || sort === "valueOutput")
-        return compareNullable(a[sort], b[sort], desc);
+        return compareNullable(
+          isPareto(a) ? a.blendedPrice : a[sort],
+          isPareto(b) ? b.blendedPrice : b[sort],
+          desc,
+        );
       return a[sort].localeCompare(b[sort], locale) * (desc ? -1 : 1);
     });
   const columns: Partial<Record<Key, string>> = {
@@ -403,7 +410,17 @@ function Reference({
                       )}
                     </td>
                     <td>{kindLabel(s.kind, fr)}</td>
-                    <td>{amount(s, s.valueInput, fr)}</td>
+                    <td>
+                      {isPareto(s)
+                        ? s.blendedPrice.toLocaleString(locale, {
+                            maximumFractionDigits: 6,
+                          }) +
+                          " / " +
+                          s.intelligenceIndex
+                        : s.kind === "release"
+                          ? s.figure
+                          : amount(s, s.valueInput, fr)}
+                    </td>
                     {pricing && <td>{amount(s, s.valueOutput, fr)}</td>}
                     <td>{formatUnit(s.unit, locale)}</td>
                     <td>
@@ -495,18 +512,16 @@ export function Explorer({ data }: { data: PublicDataset }) {
                 </div>
                 {!comparable && (
                   <span className="self-start border border-border-strong px-2 py-1 text-xs text-soft-foreground">
-                    {s.kind === "adoption"
-                      ? "Adoption"
-                      : formatUnit(metric(s), fr ? "fr" : "en")}
+                    {formatUnit(metric(s), fr ? "fr" : "en")}
                     {s.id === "coding-01" && (fr ? " · annuel" : " · annual")}
                   </span>
                 )}
                 <h3 className="text-lg font-medium">{s.model}</h3>
                 <div className="mt-auto flex flex-wrap items-baseline gap-x-3 tabular-nums">
-                  <span className="text-3xl font-semibold tracking-tight whitespace-nowrap">
+                  <span className="text-2xl font-semibold tracking-tight">
                     {s.kind === "api"
                       ? money(s.valueOutput, fr)
-                      : s.unit.startsWith("USD")
+                      : monthlyUsd(s)
                         ? money(s.valueInput, fr).replace(/[.,]00/, "")
                         : s.figure}
                   </span>
@@ -549,7 +564,9 @@ export function Explorer({ data }: { data: PublicDataset }) {
           })}
         </div>
         <div id="studio" className="scroll-mt-28">
-          {stats.some((s) => s.kind === "api") ? (
+          {stats.every(isPareto) ? (
+            <ParetoStudio stats={stats} fr={fr} />
+          ) : stats.some((s) => s.kind === "api") ? (
             <>
               <Studio stats={stats} fr={fr} />
               <SubscriptionTierMatrix stats={stats} fr={fr} />

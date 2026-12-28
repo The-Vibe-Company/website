@@ -4,7 +4,7 @@
   "alternate": "/fr/data",
   "title": "AI in numbers",
   "seoTitle": "Data: AI in numbers | The Vibe Company",
-  "seoDescription": "Compare AI model prices, benchmark scores and coding agent adoption.",
+  "seoDescription": "Compare AI models and agents, then explore enterprise adoption, sovereign AI investment and project costs.",
   "pages": [
     {
       "id": "prix-modeles-ia",
@@ -12,7 +12,8 @@
       "description": "Compare API rates, individual subscriptions and team plans.",
       "status": "live",
       "url": "/en/data/ai-model-pricing",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "benchmarks-modeles-ia",
@@ -20,7 +21,8 @@
       "description": "Which models perform best on reasoning and coding tests?",
       "status": "live",
       "url": "/en/data/ai-model-benchmarks",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "coding-agents",
@@ -28,47 +30,62 @@
       "description": "Compare tools that write, test and review code.",
       "status": "live",
       "url": "/en/data/coding-agents",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-28",
+      "topic": "models"
+    },
+    {
+      "id": "prix-intelligence-ia",
+      "title": "AI price vs intelligence",
+      "description": "Which models deliver the highest score within a given budget?",
+      "status": "live",
+      "url": "/en/data/ai-price-vs-intelligence",
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "sorties-modeles-ia",
       "title": "AI model releases",
-      "description": "Track launches and version changes by provider.",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "description": "Track launches, release intervals and context windows.",
+      "status": "live",
+      "url": "/en/data/ai-model-releases",
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "modeles-open-weight",
       "title": "Open-weight models",
-      "description": "Which weights can you download and under what licence?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "description": "Compare licenses, parameter counts and scores for models with open weights.",
+      "status": "live",
+      "url": "/en/data/open-weight-models",
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "adoption-ia-entreprise",
-      "title": "AI adoption in business",
-      "description": "How are companies in France using AI?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "title": "Enterprise AI adoption",
+      "description": "Compare AI use in France, across Europe and worldwide.",
+      "status": "live",
+      "url": "/en/data/enterprise-ai-adoption",
+      "checkedAt": "2026-12-28",
+      "topic": "enterprise"
     },
     {
       "id": "ia-souveraine",
       "title": "Sovereign AI",
-      "description": "Where are models hosted and who operates them?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "description": "Explore computing capacity, investment and AI Act deadlines.",
+      "status": "live",
+      "url": "/en/data/sovereign-ai",
+      "checkedAt": "2026-12-28",
+      "topic": "enterprise"
     },
     {
       "id": "cout-projet-ia",
-      "title": "AI project costs",
-      "description": "What should you budget for from prototype to production?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "title": "AI project and agent costs",
+      "description": "Review budgets, spending categories and time to return on investment.",
+      "status": "live",
+      "url": "/en/data/ai-project-cost",
+      "checkedAt": "2026-12-28",
+      "topic": "enterprise"
     }
   ]
 }

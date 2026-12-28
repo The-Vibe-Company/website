@@ -12,12 +12,13 @@ import {
   dataSchemas,
   downloadUrl,
   incomingDataLinks,
-  type Stat,
   type Hub,
   dataFor,
+  publicDataFor,
 } from "@/lib/data-hub";
 import { absoluteUrl } from "@/lib/site";
 import {
+  isPareto,
   money,
   providerStyle,
   previewStats,
@@ -27,6 +28,7 @@ import {
 } from "@/lib/data-viz";
 import { CopyButton } from "./Controls";
 import "./data.css";
+import { ParetoPlot } from "./Pareto";
 import { Explorer } from "./Explorer";
 
 const rail = "mx-auto max-w-[90rem] px-6 md:px-10 lg:px-16";
@@ -70,7 +72,7 @@ function Hero({
 }) {
   const detail = "chapters" in page;
   const fr = page.locale === "fr";
-  const { hub, datasets } = dataFor(page.locale);
+  const { hub, datasets } = publicDataFor(page.locale);
   const entry = hub.pages.find((p) => p.url === page.slug);
   const fractions = topicFractions(datasets);
   return (
@@ -128,17 +130,15 @@ function Hero({
         {detail ? (
           <a
             href="#studio"
-            className="block border border-border-strong bg-card p-5 md:p-7 hover:border-brand"
+            className="block min-w-0 border border-border-strong bg-card p-5 md:p-7 hover:border-brand"
           >
             <Preview data={page} ink />
           </a>
         ) : (
           <div className="border border-border-strong bg-card p-5 md:p-7">
-            <p className={mono}>
-              {fr ? "Données par thème" : "Data points by topic"}
-            </p>
+            <p className={mono}>{fr ? "Données par thème" : "Data by topic"}</p>
             {datasets.map((d, i) => (
-              <a key={d.slug} href={d.slug} className="block pt-5">
+              <a key={d.slug} href={d.slug} className="block pt-3 text-sm">
                 <div className="flex flex-col items-baseline justify-between gap-x-2 gap-y-1 mb-2 sm:flex-row">
                   <span>
                     {hub.pages.find((p) => p.url === d.slug)?.title} ↗
@@ -263,8 +263,23 @@ function Preview({
   data: PublicDataset;
   ink?: boolean;
 }) {
-  const stats = previewStats(data.chapters.flatMap<Stat>((c) => c.stats));
+  const all = data.chapters.flatMap((c) => c.stats);
   const fr = data.locale === "fr";
+  if (all.every(isPareto)) {
+    // Only pass coordinates and labels across the client boundary for previews.
+    const points = all.map(
+      ({ id, model, blendedPrice, intelligenceIndex, paretoFrontierWeak }) => ({
+        id,
+        model,
+        blendedPrice,
+        intelligenceIndex,
+        paretoFrontierWeak,
+      }),
+    );
+    return <ParetoPlot stats={points} fr={fr} />;
+  }
+  const stats = previewStats(all);
+  if (!stats.length) return null;
   const api = stats[0].kind === "api";
   return (
     <>
@@ -279,11 +294,13 @@ function Preview({
       {stats.map((s) => (
         <div key={s.id} className="mt-4">
           <div className="mb-1.5 flex justify-between gap-2 text-xs sm:text-sm">
-            <span className="truncate" title={s.model}>
+            <span className="text-xs truncate sm:text-sm" title={s.model}>
               {s.model}
             </span>
             <span className="font-mono whitespace-nowrap">
-              {api ? money(s.valueOutput, fr) : s.figure}
+              {api
+                ? money(s.valueOutput, fr)
+                : s.valueInput?.toLocaleString(data.locale)}
             </span>
           </div>
           <Meter
@@ -300,15 +317,15 @@ function Preview({
   );
 }
 export function DataHub({ locale }: { locale: string }) {
-  const { hub, datasets } = dataFor(locale);
+  const { hub, datasets: live } = publicDataFor(locale);
   const fr = hub.locale === "fr";
-  const live = datasets.map(toPublicDataset);
-  const upcoming = hub.pages.filter(
-    (p) =>
-      !live.some(
-        (d) => d.slug.endsWith("/" + p.id) || d.alternate.endsWith("/" + p.id),
-      ),
-  );
+  const topics = [
+    { id: "models", label: fr ? "Modèles & agents IA" : "AI models & agents" },
+    {
+      id: "enterprise",
+      label: fr ? "IA en entreprise & B2B" : "Enterprise & B2B AI",
+    },
+  ];
   const latest = live
     .map((d) => d.version)
     .sort()
@@ -344,54 +361,51 @@ export function DataHub({ locale }: { locale: string }) {
           ))}
         </dl>
       </Hero>
-      <section data-surface="paper" className="bg-background text-foreground">
-        <div className={rail + " grid md:grid-cols-2 gap-5 py-14"}>
-          {live.map((d) => {
-            const entry = hub.pages.find((p) => p.url === d.slug);
-            return (
-              <article
-                key={d.slug}
-                className="md:col-span-2 grid md:grid-cols-2 items-center border border-border bg-card p-5 md:p-9 gap-8"
-              >
-                <div>
-                  <p className={mono}>
-                    <BrandSquare />
-                    {fr ? "En ligne" : "Live"} · {d.version}
-                  </p>
-                  <h2 className={heading + " my-5"}>
-                    <a href={d.slug}>{entry?.title ?? d.title} ↗</a>
-                  </h2>
-                  <p>{entry?.description ?? d.seoDescription}</p>
-                  <div className="mt-6 flex gap-4 items-center flex-wrap">
-                    <a className="dh-primary" href={d.slug}>
-                      {fr ? "Explorer" : "Explore"} ↗
-                    </a>
-                    <ExportLinks data={d} />
-                  </div>
-                </div>
-                <figure>
-                  <Preview data={d} />
-                </figure>
-              </article>
-            );
-          })}
-          <h2 className={mono + " md:col-span-2 mt-8"}>
-            <BrandSquare />
-            {fr ? "Prochaines publications" : "Coming soon"}
-          </h2>
-          <div className="md:col-span-2">
-            {upcoming.map((p) => (
-              <div
-                key={p.id}
-                className="grid gap-2 md:grid-cols-2 border-t border-border py-4"
-              >
-                <h3>{p.title}</h3>
-                <p className="text-muted-foreground">{p.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {topics.map((topic) => {
+        const entries = hub.pages.filter((p) => p.topic === topic.id);
+        return (
+          <section
+            key={topic.id}
+            data-surface="paper"
+            className="bg-background text-foreground"
+          >
+            <div className={rail + " grid gap-5 py-10"}>
+              <h2 className={heading}>
+                {topic.label} <span className={mono}>[{entries.length}]</span>
+              </h2>
+              {entries.map((entry) => {
+                const d = live.find((d) => d.slug === entry.url)!;
+                return (
+                  <article
+                    key={d.slug}
+                    className="grid min-w-0 md:grid-cols-2 items-center border border-border bg-card p-5 md:p-9 gap-8"
+                  >
+                    <div>
+                      <p className={mono}>
+                        <BrandSquare />
+                        {fr ? "En ligne" : "Live"} · {d.version}
+                      </p>
+                      <h3 className="my-5 text-3xl font-semibold tracking-tight md:text-4xl">
+                        <a href={d.slug}>{entry.title} ↗</a>
+                      </h3>
+                      <p>{entry.description}</p>
+                      <div className="mt-6 flex gap-4 items-center flex-wrap">
+                        <a className="dh-primary" href={d.slug}>
+                          {fr ? "Explorer" : "Explore"} ↗
+                        </a>
+                        <ExportLinks data={d} />
+                      </div>
+                    </div>
+                    <figure className="min-w-0">
+                      <Preview data={d} />
+                    </figure>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
       <div className={rail + " py-16"}>
         <DeveloperAccess data={live[0]} />
       </div>
@@ -472,10 +486,14 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
             {fr ? "À lire aussi" : "Further reading"}
           </h2>
           <div className="flex flex-wrap gap-x-6 gap-y-4">
-            {[
-              ...source.internalLinks.fromThisPage,
-              ...incomingDataLinks(locale, slug),
-            ].map(({ url, anchor }) => (
+            {Array.from(
+              new Map(
+                [
+                  ...source.internalLinks.fromThisPage,
+                  ...incomingDataLinks(locale, slug),
+                ].map((link) => [link.url, link]),
+              ).values(),
+            ).map(({ url, anchor }) => (
               <a key={url} className={link} href={url}>
                 {anchor}
               </a>

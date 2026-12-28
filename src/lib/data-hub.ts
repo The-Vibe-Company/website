@@ -2,8 +2,18 @@ import type { Locale } from "@/i18n/routing";
 import { formatUnit, markdownRow } from "./data-format";
 export { formatUnit };
 import type { Metadata } from "next";
-import hubFr from "../../content/data/hub.fr.json";
-import hubEn from "../../content/data/hub.en.json";
+import paretoFr from "../../content/data/prix-intelligence-ia/fr.json";
+import paretoEn from "../../content/data/prix-intelligence-ia/en.json";
+import releasesFr from "../../content/data/sorties-modeles-ia/fr.json";
+import releasesEn from "../../content/data/sorties-modeles-ia/en.json";
+import openWeightFr from "../../content/data/modeles-open-weight/fr.json";
+import openWeightEn from "../../content/data/modeles-open-weight/en.json";
+import adoptionFr from "../../content/data/adoption-ia-entreprise/fr.json";
+import adoptionEn from "../../content/data/adoption-ia-entreprise/en.json";
+import sovereignFr from "../../content/data/ia-souveraine/fr.json";
+import sovereignEn from "../../content/data/ia-souveraine/en.json";
+import costFr from "../../content/data/cout-projet-ia/fr.json";
+import costEn from "../../content/data/cout-projet-ia/en.json";
 import benchFr from "../../content/data/benchmarks-modeles-ia/fr.json";
 import benchEn from "../../content/data/benchmarks-modeles-ia/en.json";
 import codingFr from "../../content/data/coding-agents/fr.json";
@@ -11,6 +21,7 @@ import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import {
+  DATA_HUBS,
   absoluteUrl,
   localizedSocialMetadata,
   localizedUrl,
@@ -24,10 +35,12 @@ import {
   isPublishableInArticleFaq,
 } from "./structured-data";
 
-export type Dataset = typeof fr;
-export type Chapter = Dataset["chapters"][number];
-export type Stat = Chapter["stats"][number];
-export type Hub = typeof hubFr;
+type BaseChapter = (typeof fr)["chapters"][number];
+export type ParetoStat = (typeof paretoFr)["chapters"][number]["stats"][number];
+export type Stat = BaseChapter["stats"][number] | ParetoStat;
+export type Chapter = Omit<BaseChapter, "stats"> & { stats: Stat[] };
+export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
+export type Hub = typeof DATA_HUBS.fr;
 
 export type PublicDataset = Omit<Dataset, "internalLinks">;
 export function toPublicDataset({
@@ -42,16 +55,27 @@ export const DATASETS: Record<string, Record<Locale, Dataset>> = {
   "prix-modeles-ia": { fr, en },
   "benchmarks-modeles-ia": { fr: benchFr, en: benchEn },
   "coding-agents": { fr: codingFr, en: codingEn },
+  "prix-intelligence-ia": { fr: paretoFr, en: paretoEn },
+  "sorties-modeles-ia": { fr: releasesFr, en: releasesEn },
+  "modeles-open-weight": { fr: openWeightFr, en: openWeightEn },
+  "adoption-ia-entreprise": { fr: adoptionFr, en: adoptionEn },
+  "ia-souveraine": { fr: sovereignFr, en: sovereignEn },
+  "cout-projet-ia": { fr: costFr, en: costEn },
 };
 
 export function dataFor(locale: string) {
   const lang = locale === "fr" ? "fr" : "en";
-  const datasets = Object.values(DATASETS).map((pair) => pair[lang]);
+  const datasets = DATA_HUBS[lang].pages.map(({ id }) => DATASETS[id][lang]);
   return {
-    hub: lang === "fr" ? hubFr : hubEn,
+    hub: DATA_HUBS[lang],
     datasets,
     pricing: DATASETS["prix-modeles-ia"][lang],
   };
+}
+
+export function publicDataFor(locale: string) {
+  const { hub, datasets } = dataFor(locale);
+  return { hub, datasets: datasets.map(toPublicDataset) };
 }
 
 export function incomingDataLinks(locale: string, path: string) {
@@ -77,8 +101,12 @@ export function downloadUrl(data: PublicDataset, ext: Format = "json") {
 }
 
 export function datasetToCsv(data: PublicDataset) {
+  const pareto = "blendedPrice" in data.chapters[0].stats[0];
   const rows = [
-    "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url",
+    "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url" +
+      (pareto
+        ? ",blended_price,intelligence_index,hle_diamond,terminal_bench_41,arc_agi_2,pareto_frontier_weak,blended_formula"
+        : ""),
   ];
   for (const chapter of data.chapters)
     for (const s of chapter.stats) {
@@ -98,6 +126,17 @@ export function datasetToCsv(data: PublicDataset) {
           s.source,
           s.checkedAt,
           s.url,
+          ...("blendedPrice" in s
+            ? [
+                s.blendedPrice,
+                s.intelligenceIndex,
+                s.hleDiamond,
+                s.terminalBench41,
+                s.arcAgi2,
+                s.paretoFrontierWeak,
+                s.blendedFormula,
+              ]
+            : []),
         ]
           .map((v) =>
             typeof v === "string"
@@ -148,6 +187,34 @@ export function datasetToMarkdown(data: PublicDataset) {
     "",
   ];
   for (const chapter of data.chapters) {
+    if ("blendedPrice" in chapter.stats[0]) {
+      lines.push(
+        "## " + chapter.question,
+        "",
+        "| Provider | Model | Input | Output | Blended USD / 1M tokens | Intelligence Index | HLE-Diamond (%) | Terminal-Bench 4.1 (%) | ARC-AGI-2 (%) | Pareto | Source |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      );
+      for (const s of chapter.stats) {
+        if ("blendedPrice" in s)
+          lines.push(
+            markdownRow([
+              s.provider,
+              s.model,
+              s.valueInput,
+              s.valueOutput,
+              s.blendedPrice,
+              s.intelligenceIndex,
+              s.hleDiamond,
+              s.terminalBench41,
+              s.arcAgi2,
+              String(s.paretoFrontierWeak),
+              `[${s.source}](${s.url})`,
+            ]),
+          );
+      }
+      lines.push("");
+      continue;
+    }
     lines.push(
       "## " + chapter.question,
       "",
@@ -181,11 +248,19 @@ export function datasetToMarkdown(data: PublicDataset) {
   ].join("\n");
 }
 
-export function dataResponse(dataset: Dataset, ext: Format) {
+export function dataResponse(
+  dataset: Dataset,
+  ext: Format,
+  catalogue?: Dataset[],
+) {
   const data = toPublicDataset(dataset);
+  // Keep the original pricing fields for clients of the locale endpoint.
+  const payload = catalogue
+    ? { ...data, datasets: catalogue.map(toPublicDataset) }
+    : data;
   const body =
     ext === "json"
-      ? JSON.stringify(data)
+      ? JSON.stringify(payload)
       : ext === "csv"
         ? datasetToCsv(data)
         : datasetToMarkdown(data);
@@ -211,7 +286,11 @@ export function highlights(data: PublicDataset) {
   });
 }
 
-export function dataAlternates({ locale, slug, alternate }: Hub | Dataset) {
+export function dataAlternates({
+  locale,
+  slug,
+  alternate,
+}: Hub | PublicDataset) {
   const canonical = absoluteUrl(slug);
   const other = absoluteUrl(alternate);
   const fr = locale === "fr" ? canonical : other;
@@ -221,7 +300,7 @@ export function dataAlternates({ locale, slug, alternate }: Hub | Dataset) {
   };
 }
 
-export function dataMetadata(page: Hub | Dataset): Metadata {
+export function dataMetadata(page: Hub | PublicDataset): Metadata {
   const { locale, seoTitle: title, seoDescription: description } = page;
   return {
     title: { absolute: title },
@@ -233,7 +312,7 @@ export function dataMetadata(page: Hub | Dataset): Metadata {
           formats[ext],
           absoluteUrl(
             downloadUrl(
-              "chapters" in page ? page : dataFor(locale).datasets[0],
+              "chapters" in page ? page : publicDataFor(locale).datasets[0],
               ext,
             ),
           ),
@@ -266,12 +345,12 @@ export function dataSchemas(page: Hub | PublicDataset) {
         name,
         description,
         language: locale,
-        items: dataFor(locale).datasets.map((p) => ({
+        items: publicDataFor(locale).datasets.map((p) => ({
           name: p.title,
           url: absoluteUrl(p.slug),
         })),
       }),
-      ...dataFor(locale).datasets.map(datasetSchema),
+      ...publicDataFor(locale).datasets.map(datasetSchema),
     ];
   return [
     crumbs,
