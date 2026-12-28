@@ -53,7 +53,7 @@ Relevez la ligne de base sur le processus actuel, avant que l'IA n'y touche. Tro
 
 Relevez-les sur quelques semaines représentatives, avec les personnes qui font le travail. Écrivez au même moment le chiffre qui déclenchera la suite : le niveau à partir duquel élargir, et celui en dessous duquel arrêter.
 
-Prenez la mesure au chronomètre, avant de toucher à quoi que ce soit. Un temps de test relevé avant puis après, comme des [tests passés de 4h27 à 4 min 30](/fr/resources/articles/software-factory-ia-tests-rapides), donne un temps par cas. Ce n'est pas encore un ROI : le coût complet reste à compter.
+Prenez la mesure au chronomètre, avant de toucher à quoi que ce soit. Un temps de test relevé avant puis après, comme des [tests passés de 4h27 à 4 min 30](/fr/resources/articles/software-factory-ia-tests-rapides), donne un temps par cas. Ce n'est pas encore un ROI : le [coût complet](/fr/resources/articles/cout-projet-ia) reste à compter.
 
 Cette étape tient en une page. Elle pèse lourd au moment de défendre le budget du deuxième projet.
 

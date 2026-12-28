@@ -276,6 +276,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/cout-projet-ia/cover.webp": {
+      "sourceHash": "d37273b2560abb2c49525aff1a5a93da1076f02cc408b34a88b5211e62957caf",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/deployer-claude-code-entreprise/cover-mascotte-v3.webp": {
       "sourceHash": "e5a4c2b263f576bc8bf3e6e9bc6a8976a98edba0f5430652a6443c53fc514dbd",
       "targetUrl": null,
@@ -913,6 +918,11 @@
     },
     "og:/images/resources/context-engineering-agents-ia/cover.webp": {
       "sourceHash": "bd83b731c478ecddf9cb85c44c2f1e63a5cf483e2257b0543791d904ee95654e",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/cout-projet-ia/cover.webp": {
+      "sourceHash": "d37273b2560abb2c49525aff1a5a93da1076f02cc408b34a88b5211e62957caf",
       "targetUrl": null,
       "targetHash": null
     },
