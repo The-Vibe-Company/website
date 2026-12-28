@@ -185,7 +185,7 @@
         {
           "id": "rel-03",
           "provider": "Meta",
-          "model": "Llama 4 Scout et Maverick",
+          "model": "Llama 4 Scout and Maverick",
           "kind": "release",
           "figure": "April 5, 2025",
           "valueInput": 20250405,
@@ -200,12 +200,12 @@
           "country": "United States / international",
           "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
           "citationText": "Release of Llama 4 Scout (109B / 17B active) and Llama 4 Maverick (400B / 17B active), first multimodal MoE Llama models : April 5, 2025 (Meta AI, checked December 28, 2026). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Llama 4 Scout et Maverick : April 5, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Meta AI, December 28, 2026)"
+          "citationMarkdown": "[Llama 4 Scout and Maverick : April 5, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Meta AI, December 28, 2026)"
         },
         {
           "id": "rel-04",
           "provider": "Alibaba Qwen",
-          "model": "Qwen3 (235B-A22B et 30B-A3B)",
+          "model": "Qwen3 (235B-A22B and 30B-A3B)",
           "kind": "release",
           "figure": "April 29, 2025",
           "valueInput": 20250429,
@@ -220,12 +220,12 @@
           "country": "China / international",
           "url": "https://qwenlm.github.io/blog/qwen3/",
           "citationText": "Release of the Qwen3 open-weight family: 2 MoE models and 6 dense models under Apache 2.0 license : April 29, 2025 (Qwen Team, checked December 28, 2026). Source : https://qwenlm.github.io/blog/qwen3/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Qwen3 (235B-A22B et 30B-A3B) : April 29, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Qwen Team, December 28, 2026)"
+          "citationMarkdown": "[Qwen3 (235B-A22B and 30B-A3B) : April 29, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Qwen Team, December 28, 2026)"
         },
         {
           "id": "rel-05",
           "provider": "Anthropic",
-          "model": "Claude Opus 4 et Sonnet 4",
+          "model": "Claude Opus 4 and Sonnet 4",
           "kind": "release",
           "figure": "May 22, 2025",
           "valueInput": 20250522,
@@ -240,12 +240,12 @@
           "country": "United States / international",
           "url": "https://www.anthropic.com/news/claude-4",
           "citationText": "Release of the Claude 4 generation (Opus 4 and Sonnet 4) with extended thinking and beta tool use : May 22, 2025 (Anthropic, checked December 28, 2026). Source : https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Claude Opus 4 et Sonnet 4 : May 22, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
+          "citationMarkdown": "[Claude Opus 4 and Sonnet 4 : May 22, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
         },
         {
           "id": "rel-06",
           "provider": "xAI (SpaceXSI)",
-          "model": "Grok 4 et Grok 4 Heavy",
+          "model": "Grok 4 and Grok 4 Heavy",
           "kind": "release",
           "figure": "July 9, 2025",
           "valueInput": 20250709,
@@ -260,12 +260,12 @@
           "country": "United States / international",
           "url": "https://x.ai/news/grok-4",
           "citationText": "Release of Grok 4 with native tool use, real-time search integration, and SuperGrok Heavy tier : July 9, 2025 (xAI (SpaceXSI), checked December 28, 2026). Source : https://x.ai/news/grok-4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Grok 4 et Grok 4 Heavy : July 9, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (xAI (SpaceXSI), December 28, 2026)"
+          "citationMarkdown": "[Grok 4 and Grok 4 Heavy : July 9, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (xAI (SpaceXSI), December 28, 2026)"
         },
         {
           "id": "rel-07",
           "provider": "OpenAI",
-          "model": "gpt-oss-120b et gpt-oss-20b",
+          "model": "gpt-oss-120b and gpt-oss-20b",
           "kind": "release",
           "figure": "August 5, 2025",
           "valueInput": 20250805,
@@ -280,7 +280,7 @@
           "country": "United States / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
           "citationText": "Release of gpt-oss-120b and gpt-oss-20b, OpenAI's open-weight models under Apache 2.0 license : August 5, 2025 (OpenAI, checked December 28, 2026). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[gpt-oss-120b et gpt-oss-20b : August 5, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (OpenAI, December 28, 2026)"
+          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : August 5, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (OpenAI, December 28, 2026)"
         },
         {
           "id": "rel-08",
@@ -332,7 +332,7 @@
         {
           "id": "rel-10",
           "provider": "Anthropic",
-          "model": "Claude Fable 5 et Mythos 5",
+          "model": "Claude Fable 5 and Mythos 5",
           "kind": "release",
           "figure": "June 9, 2026",
           "valueInput": 20260609,
@@ -347,7 +347,7 @@
           "country": "United States / international",
           "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
           "citationText": "Launch of Claude Fable 5 (Mythos class) with cybersecurity safeguards for general use : June 9, 2026 (Anthropic, checked December 28, 2026). Source : https://www.anthropic.com/news/claude-fable-5-mythos-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Claude Fable 5 et Mythos 5 : June 9, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
+          "citationMarkdown": "[Claude Fable 5 and Mythos 5 : June 9, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
         },
         {
           "id": "rel-11",
@@ -512,7 +512,7 @@
         {
           "id": "rel-19",
           "provider": "Anthropic",
-          "model": "Claude Opus 5.6 et Sonnet 5.6",
+          "model": "Claude Opus 5.6 and Sonnet 5.6",
           "kind": "release",
           "figure": "December 21, 2026",
           "valueInput": 20261221,
@@ -527,7 +527,7 @@
           "country": "United States / international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "citationText": "Release of Claude Opus 5.6 and Claude Sonnet 5.6 at the same per-token price as the 5.5 series : December 21, 2026 (Anthropic, checked December 28, 2026). Source : https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Claude Opus 5.6 et Sonnet 5.6 : December 21, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
+          "citationMarkdown": "[Claude Opus 5.6 and Sonnet 5.6 : December 21, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
         }
       ]
     },
@@ -559,7 +559,7 @@
         {
           "id": "rel-21",
           "provider": "DeepSeek",
-          "model": "DeepSeek-V4 Preview (Pro et Flash)",
+          "model": "DeepSeek-V4 Preview (Pro and Flash)",
           "kind": "release",
           "figure": "April 24, 2026",
           "valueInput": 20260424,
@@ -574,7 +574,7 @@
           "country": "China / international",
           "url": "https://api-docs.deepseek.com/news/news260424/",
           "citationText": "Open-weight launch of DeepSeek-V4-Pro (1.6T / 49B active) and V4-Flash (284B / 13B active) with 1M context : April 24, 2026 (DeepSeek API Docs, checked December 28, 2026). Source : https://api-docs.deepseek.com/news/news260424/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[DeepSeek-V4 Preview (Pro et Flash) : April 24, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (DeepSeek API Docs, December 28, 2026)"
+          "citationMarkdown": "[DeepSeek-V4 Preview (Pro and Flash) : April 24, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (DeepSeek API Docs, December 28, 2026)"
         },
         {
           "id": "rel-22",
@@ -659,7 +659,7 @@
         {
           "id": "rel-26",
           "provider": "Mistral AI",
-          "model": "Mistral 5 Nano et Flash",
+          "model": "Mistral 5 Nano and Flash",
           "kind": "release",
           "figure": "December 17, 2026",
           "valueInput": 20261217,
@@ -674,7 +674,7 @@
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
           "citationText": "Release of Mistral 5 Nano (95B / 7B active) and Mistral 5 Flash (422B / 24B active), co-developed with NVIDIA : December 17, 2026 (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Mistral 5 Nano et Flash : December 17, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Mistral AI, December 28, 2026)"
+          "citationMarkdown": "[Mistral 5 Nano and Flash : December 17, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Mistral AI, December 28, 2026)"
         }
       ]
     },
@@ -686,7 +686,7 @@
         {
           "id": "rel-27",
           "provider": "OpenAI",
-          "model": "Famille GPT-6",
+          "model": "GPT-6 Family",
           "kind": "cadence",
           "figure": "24 days",
           "valueInput": 24,
@@ -701,7 +701,7 @@
           "country": "United States / international",
           "url": "https://openai.com/index/gpt-6-astra/",
           "citationText": "Interval between GPT-6.2 Astra/Sol (November 17, 2026) and GPT-6.3 Astra (December 11, 2026) : 24 days (OpenAI, checked December 28, 2026). Source : https://openai.com/index/gpt-6-astra/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Famille GPT-6 : 24 days](https://www.thevibecompany.co/en/data/ai-model-releases) (OpenAI, December 28, 2026)"
+          "citationMarkdown": "[GPT-6 Family : 24 days](https://www.thevibecompany.co/en/data/ai-model-releases) (OpenAI, December 28, 2026)"
         },
         {
           "id": "rel-28",
@@ -793,7 +793,7 @@
         {
           "id": "rel-32",
           "provider": "DeepSeek / Mistral / Z.ai / Moonshot",
-          "model": "Modèles majeurs fin 2026",
+          "model": "Major late-2026 models",
           "kind": "context",
           "figure": "1M tokens",
           "valueInput": 1000000,
@@ -808,7 +808,7 @@
           "country": "international",
           "url": "https://api-docs.deepseek.com/quick_start/pricing/",
           "citationText": "Context standard shared across major late-2026 open-weight releases (with 384K max output on DeepSeek) : 1M tokens (DeepSeek API Docs, checked December 28, 2026). Source : https://api-docs.deepseek.com/quick_start/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Modèles majeurs fin 2026 : 1M tokens](https://www.thevibecompany.co/en/data/ai-model-releases) (DeepSeek API Docs, December 28, 2026)"
+          "citationMarkdown": "[Major late-2026 models : 1M tokens](https://www.thevibecompany.co/en/data/ai-model-releases) (DeepSeek API Docs, December 28, 2026)"
         },
         {
           "id": "rel-33",

@@ -339,7 +339,7 @@
         {
           "id": "ow-11",
           "provider": "Google DeepMind",
-          "model": "Gemma 4 (31B Dense et 26B-A4B MoE)",
+          "model": "Gemma 4 (31B Dense and 26B-A4B MoE)",
           "kind": "params",
           "figure": "30.7B dense / 25.2B MoE (3.8B active)",
           "valueInput": 30.7,
@@ -354,7 +354,7 @@
           "country": "international",
           "url": "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
           "citationText": "Sizes of the two largest Gemma 4 models: 30.7B dense and 25.2B MoE (3.8B active) : 30.7B dense / 25.2B MoE (3.8B active) (Google DeepMind (Hugging Face), checked December 28, 2026). Source : https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Gemma 4 (31B Dense et 26B-A4B MoE) : 30.7B dense / 25.2B MoE (3.8B active)](https://www.thevibecompany.co/en/data/open-weight-models) (Google DeepMind (Hugging Face), December 28, 2026)"
+          "citationMarkdown": "[Gemma 4 (31B Dense and 26B-A4B MoE) : 30.7B dense / 25.2B MoE (3.8B active)](https://www.thevibecompany.co/en/data/open-weight-models) (Google DeepMind (Hugging Face), December 28, 2026)"
         }
       ]
     },
@@ -366,7 +366,7 @@
         {
           "id": "ow-12",
           "provider": "DeepSeek",
-          "model": "DeepSeek-V4.1-Flash, V4-Pro et R1",
+          "model": "DeepSeek-V4.1-Flash, V4-Pro and R1",
           "kind": "license",
           "figure": "MIT License",
           "valueInput": null,
@@ -381,7 +381,7 @@
           "country": "China / international",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
           "citationText": "Full MIT License covering model weights and repositories for DeepSeek-V4.1-Flash-1214, V4-Pro, and R1 : MIT License (DeepSeek (Hugging Face), checked December 28, 2026). Source : https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[DeepSeek-V4.1-Flash, V4-Pro et R1 : MIT License](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek (Hugging Face), December 28, 2026)"
+          "citationMarkdown": "[DeepSeek-V4.1-Flash, V4-Pro and R1 : MIT License](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek (Hugging Face), December 28, 2026)"
         },
         {
           "id": "ow-13",
@@ -426,7 +426,7 @@
         {
           "id": "ow-15",
           "provider": "OpenAI",
-          "model": "gpt-oss-120b et gpt-oss-20b",
+          "model": "gpt-oss-120b and gpt-oss-20b",
           "kind": "license",
           "figure": "Apache 2.0",
           "valueInput": null,
@@ -441,12 +441,12 @@
           "country": "United States / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
           "citationText": "Apache 2.0 license on gpt-oss-120b and gpt-oss-20b : Apache 2.0 (OpenAI, checked December 28, 2026). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[gpt-oss-120b et gpt-oss-20b : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
+          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
         },
         {
           "id": "ow-16",
           "provider": "Mistral AI",
-          "model": "Mistral 5 (Flash, Nano) et Large 4",
+          "model": "Mistral 5 (Flash, Nano) and Large 4",
           "kind": "license",
           "figure": "Mistral Ecosystem Open-Weight 5 (modified MIT)",
           "valueInput": null,
@@ -461,7 +461,7 @@
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
           "citationText": "Modified MIT license free for use and commercialization, with a clause for large MaaS hosters or large enterprises : Mistral Ecosystem Open-Weight 5 (modified MIT) (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 (Flash, Nano) et Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT)](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationMarkdown": "[Mistral 5 (Flash, Nano) and Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT)](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
         },
         {
           "id": "ow-17",
@@ -506,7 +506,7 @@
         {
           "id": "ow-19",
           "provider": "Meta",
-          "model": "Llama 4 (Scout et Maverick)",
+          "model": "Llama 4 (Scout and Maverick)",
           "kind": "license",
           "figure": "Llama 4 Community License (700M MAU)",
           "valueInput": 700,
@@ -521,7 +521,7 @@
           "country": "United States / international",
           "url": "https://www.llama.com/llama4/license/",
           "citationText": "Additional commercial terms in the Llama 4 Community License above 700 million monthly active users : Llama 4 Community License (700M MAU) (Meta (Llama 4 License), checked December 28, 2026). Source : https://www.llama.com/llama4/license/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Llama 4 (Scout et Maverick) : Llama 4 Community License (700M MAU)](https://www.thevibecompany.co/en/data/open-weight-models) (Meta (Llama 4 License), December 28, 2026)"
+          "citationMarkdown": "[Llama 4 (Scout and Maverick) : Llama 4 Community License (700M MAU)](https://www.thevibecompany.co/en/data/open-weight-models) (Meta (Llama 4 License), December 28, 2026)"
         }
       ]
     },
@@ -760,7 +760,7 @@
         {
           "id": "ow-31",
           "provider": "Moonshot AI / Z.ai",
-          "model": "Kimi K3.1 Pro et GLM-5.4",
+          "model": "Kimi K3.1 Pro and GLM-5.4",
           "kind": "pricing",
           "figure": "$2.00 / $10.00 (Kimi) and $1.40 / $4.40 (GLM)",
           "valueInput": 2,
@@ -775,7 +775,7 @@
           "country": "international",
           "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
           "citationText": "Serverless API prices for mega-scale open-weight models: $2.00 / $10.00 for Kimi K3.1 Pro (2.8T) and $1.40 / $4.40 for GLM-5.4 (754B) : $2.00 / $10.00 (Kimi) and $1.40 / $4.40 (GLM) (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Kimi K3.1 Pro et GLM-5.4 : $2.00 / $10.00 (Kimi) and $1.40 / $4.40 (GLM)](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationMarkdown": "[Kimi K3.1 Pro and GLM-5.4 : $2.00 / $10.00 (Kimi) and $1.40 / $4.40 (GLM)](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
         }
       ]
     },
@@ -807,7 +807,7 @@
         {
           "id": "ow-33",
           "provider": "OpenAI",
-          "model": "gpt-oss-120b et gpt-oss-20b",
+          "model": "gpt-oss-120b and gpt-oss-20b",
           "kind": "hardware",
           "figure": "80 GB (120b) / 16 GB (20b)",
           "valueInput": 80,
@@ -822,7 +822,7 @@
           "country": "United States / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
           "citationText": "Official MXFP4 memory footprint: a single 80 GB GPU for gpt-oss-120b and 16 GB for gpt-oss-20b : 80 GB (120b) / 16 GB (20b) (OpenAI, checked December 28, 2026). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[gpt-oss-120b et gpt-oss-20b : 80 GB (120b) / 16 GB (20b)](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
+          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : 80 GB (120b) / 16 GB (20b)](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
         },
         {
           "id": "ow-34",

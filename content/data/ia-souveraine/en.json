@@ -196,7 +196,7 @@
         },
         {
           "id": "souv-05",
-          "provider": "Commission européenne",
+          "provider": "European Commission",
           "model": "AI Factories and Antennas",
           "kind": "infrastructure",
           "figure": "19 AI Factories and 13 Antennas",
@@ -216,7 +216,7 @@
         },
         {
           "id": "souv-06",
-          "provider": "Commission européenne",
+          "provider": "European Commission",
           "model": "New AI-optimized supercomputers",
           "kind": "infrastructure",
           "figure": "At least 9 systems (>3x capacity)",
@@ -236,7 +236,7 @@
         },
         {
           "id": "souv-07",
-          "provider": "Commission européenne",
+          "provider": "European Commission",
           "model": "European AI Gigafactories",
           "kind": "infrastructure",
           "figure": "Up to 7 sites (>100,000 AI chips each)",
@@ -283,7 +283,7 @@
       "stats": [
         {
           "id": "souv-09",
-          "provider": "Commission européenne",
+          "provider": "European Commission",
           "model": "InvestAI initiative (EU)",
           "kind": "investment",
           "figure": "€200 billion",
@@ -303,7 +303,7 @@
         },
         {
           "id": "souv-10",
-          "provider": "Commission européenne",
+          "provider": "European Commission",
           "model": "EU AI Gigafactories fund",
           "kind": "investment",
           "figure": "€20 billion",
@@ -323,7 +323,7 @@
         },
         {
           "id": "souv-11",
-          "provider": "Gouvernement français",
+          "provider": "French Government",
           "model": "Paris AI Action Summit",
           "kind": "investment",
           "figure": "€109 billion",
@@ -343,7 +343,7 @@
         },
         {
           "id": "souv-12",
-          "provider": "Gouvernement français",
+          "provider": "French Government",
           "model": "Ready-to-use French data center sites",
           "kind": "infrastructure",
           "figure": "35 ready-to-use sites",
@@ -423,7 +423,7 @@
         },
         {
           "id": "souv-16",
-          "provider": "Commission européenne",
+          "provider": "European Commission",
           "model": "AI Gigafactories public-private leverage",
           "kind": "investment",
           "figure": "€10B public for >=€20B private",
@@ -450,7 +450,7 @@
       "stats": [
         {
           "id": "souv-17",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "EU AI Act (Regulation 2024/1689)",
           "kind": "regulation",
           "figure": "4 risk tiers",
@@ -470,7 +470,7 @@
         },
         {
           "id": "souv-18",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "Prohibited AI practices (1-8)",
           "kind": "timeline",
           "figure": "February 2025",
@@ -490,7 +490,7 @@
         },
         {
           "id": "souv-19",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "General-purpose AI models (GPAI)",
           "kind": "timeline",
           "figure": "August 2025",
@@ -510,7 +510,7 @@
         },
         {
           "id": "souv-20",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "Transparency obligations (Art. 50)",
           "kind": "timeline",
           "figure": "August 2026",
@@ -530,7 +530,7 @@
         },
         {
           "id": "souv-21",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "High-risk AI systems (AI Omnibus)",
           "kind": "timeline",
           "figure": "December 2, 2027",
@@ -550,7 +550,7 @@
         },
         {
           "id": "souv-22",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "Max fine for prohibited practices (Art. 99(3))",
           "kind": "penalty",
           "figure": "€35M or 7% of global turnover",
@@ -570,7 +570,7 @@
         },
         {
           "id": "souv-23",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "Max fine for operator obligations (Art. 99(4))",
           "kind": "penalty",
           "figure": "€15M or 3% of global turnover",
@@ -590,7 +590,7 @@
         },
         {
           "id": "souv-24",
-          "provider": "Union européenne",
+          "provider": "European Union",
           "model": "Fine for incorrect information (Art. 99(5))",
           "kind": "penalty",
           "figure": "€7.5M or 1% of global turnover",
