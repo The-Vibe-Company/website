@@ -37,14 +37,15 @@ describe("footer Google favorites button", () => {
 });
 
 for (const locale of ["fr", "en"] as const) {
-  test(`footer links to the Data Hub and live datasets (${locale})`, () => {
+  test(`footer links to the Data Hub and live datasets (${locale})`, async () => {
     const html = render(locale);
-    const paths = locale === "fr"
-      ? ["prix-modeles-ia", "benchmarks-modeles-ia"]
-      : ["ai-model-pricing", "ai-model-benchmarks"];
+    const pages = locale === "fr"
+      ? (await import("../../content/data/hub.fr.json")).default.pages
+      : (await import("../../content/data/hub.en.json")).default.pages;
+    expect(pages).toHaveLength(9);
     expect(html).toContain('href="/data"');
-    for (const slug of [...paths, "coding-agents"])
-      expect(html).toContain(`href="/data/${slug}"`);
+    for (const page of pages)
+      expect(html).toContain(`href="${page.url.slice(3)}"`);
     expect(html).not.toMatch(/[\u2013\u2014]/);
   });
 }

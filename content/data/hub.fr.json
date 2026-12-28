@@ -4,7 +4,7 @@
   "alternate": "/en/data",
   "title": "L’IA en chiffres",
   "seoTitle": "Data : les chiffres de l’IA | The Vibe Company",
-  "seoDescription": "Comparez les prix, les performances des modèles IA et l’adoption des coding agents.",
+  "seoDescription": "Comparez les modèles et agents IA, puis explorez les chiffres de l’adoption, des investissements et des coûts en entreprise.",
   "pages": [
     {
       "id": "prix-modeles-ia",
@@ -12,7 +12,8 @@
       "description": "Comparez les tarifs API, les abonnements individuels et les offres pour les équipes.",
       "status": "live",
       "url": "/fr/data/prix-modeles-ia",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "benchmarks-modeles-ia",
@@ -20,7 +21,8 @@
       "description": "Quels modèles réussissent le mieux les tests de raisonnement et de code ?",
       "status": "live",
       "url": "/fr/data/benchmarks-modeles-ia",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "coding-agents",
@@ -28,47 +30,62 @@
       "description": "Comparez les outils qui écrivent, testent et relisent le code.",
       "status": "live",
       "url": "/fr/data/coding-agents",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-28",
+      "topic": "models"
+    },
+    {
+      "id": "prix-intelligence-ia",
+      "title": "Prix par intelligence IA",
+      "description": "Quels modèles offrent le meilleur score pour un budget donné ?",
+      "status": "live",
+      "url": "/fr/data/prix-intelligence-ia",
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "sorties-modeles-ia",
       "title": "Sorties de modèles IA",
-      "description": "Suivez les lancements et les changements de version par fournisseur.",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "description": "Suivez les sorties, la cadence des versions et les fenêtres de contexte.",
+      "status": "live",
+      "url": "/fr/data/sorties-modeles-ia",
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "modeles-open-weight",
-      "title": "Modèles open weight",
-      "description": "Quels poids télécharger et sous quelle licence ?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "title": "Modèles open-weight",
+      "description": "Comparez les licences, les paramètres et les scores des modèles à poids ouverts.",
+      "status": "live",
+      "url": "/fr/data/modeles-open-weight",
+      "checkedAt": "2026-12-28",
+      "topic": "models"
     },
     {
       "id": "adoption-ia-entreprise",
-      "title": "Adoption de l’IA en entreprise",
-      "description": "Quels usages se développent dans les entreprises françaises ?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "title": "Adoption IA en entreprise",
+      "description": "Comparez les usages en France, en Europe et dans le monde.",
+      "status": "live",
+      "url": "/fr/data/adoption-ia-entreprise",
+      "checkedAt": "2026-12-28",
+      "topic": "enterprise"
     },
     {
       "id": "ia-souveraine",
       "title": "IA souveraine",
-      "description": "Où sont hébergés les modèles et qui les opère ?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "description": "Explorez les capacités de calcul, les investissements et les échéances de l’AI Act.",
+      "status": "live",
+      "url": "/fr/data/ia-souveraine",
+      "checkedAt": "2026-12-28",
+      "topic": "enterprise"
     },
     {
       "id": "cout-projet-ia",
-      "title": "Coût d’un projet IA",
-      "description": "Quels postes prévoir du prototype à la mise en production ?",
-      "status": "soon",
-      "url": null,
-      "checkedAt": null
+      "title": "Coût des projets et agents IA",
+      "description": "Examinez les budgets, les postes de dépense et les délais de retour sur investissement.",
+      "status": "live",
+      "url": "/fr/data/cout-projet-ia",
+      "checkedAt": "2026-12-28",
+      "topic": "enterprise"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { DataPage } from "@/components/data/DataPages";
-import { dataFor, dataMetadata } from "@/lib/data-hub";
+import { publicDataFor, dataMetadata } from "@/lib/data-hub";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -10,13 +10,13 @@ export function generateStaticParams({
 }: {
   params: { locale: string };
 }) {
-  return dataFor(params.locale).datasets.map((page) => ({
+  return publicDataFor(params.locale).datasets.map((page) => ({
     slug: page.slug.split("/").pop(),
   }));
 }
 async function resolve(params: Props["params"]) {
   const { locale, slug } = await params;
-  const { datasets } = dataFor(locale);
+  const { datasets } = publicDataFor(locale);
   const local = datasets.find((page) => page.slug === `/${locale}/data/${slug}`);
   if (local) return local;
   const other = datasets.find((page) => page.alternate.endsWith("/" + slug));

@@ -1,4 +1,4 @@
-import type { Stat } from "./data-hub";
+import type { ParetoStat, Stat } from "./data-hub";
 
 export const PROVIDER_COLORS = {
   OpenAI: { ink: "#34D399", paper: "#047857", shape: "circle" },
@@ -129,13 +129,29 @@ export function previewStats(stats: Stat[]) {
       ? levels
       : [...levels.slice(0, 3), levels[levels.length - 1]];
   }
-  const index = stats.some((s) => s.kind === "index");
+  // Pick one series per topic. Anchor IDs are shared by both languages.
+  const anchor =
+    stats.find((s) => s.kind === "index") ??
+    stats.find((s) => metric(s) === "Terminal-Bench 4.1") ??
+    stats.find(
+      (s) =>
+        s.kind === "cadence" ||
+        ["souv-09", "adopt-01", "cout-09"].includes(s.id),
+    );
+  if (!anchor) return [];
   return stats
-    .filter((s) =>
-      index ? s.kind === "index" : metric(s) === "Terminal-Bench 4.1",
+    .filter(
+      (s) =>
+        s.kind === anchor.kind &&
+        metric(s) === metric(anchor) &&
+        s.unit === anchor.unit,
     )
     .sort((a, b) => compareNullable(a.valueInput, b.valueInput, true))
     .slice(0, 4);
+}
+
+export function isPareto(stat: Stat): stat is ParetoStat {
+  return "blendedPrice" in stat;
 }
 
 export function chartValue(s: Stat) {
@@ -148,6 +164,7 @@ export function topicFractions(topics: { statsCount: number }[]) {
 }
 
 export function comparableHighlights(cards: Stat[]) {
+  if (cards.some((s) => isPareto(s) || s.kind === "release")) return [];
   // In a mixed selection only API output prices form a comparison series.
   const prices = cards.filter(apiPrice);
   const series = prices.length ? prices : cards;
@@ -163,16 +180,19 @@ export function comparableHighlights(cards: Stat[]) {
 }
 
 export function barFraction(stat: Stat, peers: Stat[], log = false) {
-  if (stat.unit.startsWith("%")) return chartValue(stat) / 100;
+  if (stat.unit.startsWith("%")) return Math.min(1, chartValue(stat) / 100);
   const max = Math.max(
     ...peers
       .filter(
         (s) =>
           s.unit === stat.unit &&
-          (monthlyUsd(stat) ? monthlyUsd(s) : s.kind === stat.kind),
+          (monthlyUsd(stat) ? monthlyUsd(s) : metric(s) === metric(stat)),
       )
       .map(chartValue),
   );
-  if (log && monthlyUsd(stat)) return scale(stat.valueInput, 1, max, true);
+  if (log) {
+    const floor = monthlyUsd(stat) ? 1 : Math.min(...peers.map(chartValue)) / 2;
+    return scale(stat.valueInput, floor, max, true);
+  }
   return max > 0 ? chartValue(stat) / max : 0;
 }

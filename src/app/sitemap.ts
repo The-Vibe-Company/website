@@ -1,4 +1,4 @@
-import { dataAlternates, dataFor } from "@/lib/data-hub";
+import { dataAlternates, publicDataFor } from "@/lib/data-hub";
 import type { MetadataRoute } from "next";
 import { CUSTOMER_SLUGS, getCustomer } from "@/lib/customers";
 import {
@@ -132,7 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...LOCALES.flatMap((locale) => {
-      const { hub, datasets } = dataFor(locale);
+      const { hub, datasets } = publicDataFor(locale);
       const latest = datasets.map((data) => data.version).sort().at(-1)!;
       return [hub, ...datasets].map((page) => {
         const { canonical, languages } = dataAlternates(page);

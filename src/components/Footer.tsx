@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { FOOTER_OFFERINGS } from "@/lib/footer-offerings";
 import { PRIORITY_ARTICLES } from "@/lib/priority-articles";
-import { ABOUT_PATHS, CONTACT_PATHS, PRIVACY_PATHS, splitPath, TOOLS_PATHS } from "@/lib/site";
+import { DATA_HUBS, ABOUT_PATHS, CONTACT_PATHS, PRIVACY_PATHS, splitPath, TOOLS_PATHS } from "@/lib/site";
 
 interface NavLink {
   label: string;
@@ -115,9 +115,10 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
   const fr = locale === "fr";
   const dataLinks: NavLink[] = [
     { label: "Data Hub", href: "/data" },
-    { label: fr ? "Prix des modèles IA" : "AI model pricing", href: fr ? "/data/prix-modeles-ia" : "/data/ai-model-pricing" },
-    { label: fr ? "Benchmarks des modèles IA" : "AI model benchmarks", href: fr ? "/data/benchmarks-modeles-ia" : "/data/ai-model-benchmarks" },
-    { label: "Coding agents", href: "/data/coding-agents" },
+    ...DATA_HUBS[fr ? "fr" : "en"].pages.map(({ title, url }) => ({
+      label: title,
+      href: url.slice(3),
+    })),
   ];
 
   const offeringLinks: NavLink[] = FOOTER_OFFERINGS.map(({ key, paths }) => ({
@@ -130,8 +131,8 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
       <div className="mx-auto max-w-[90rem] px-6 pb-6 pt-12 md:px-10 lg:px-16 md:pt-20">
         {/* On a phone the link lists sit two by two under the wordmark:
             stacked, the footer alone ran past a full screen. */}
-        <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-16 md:grid-cols-[2fr_1fr_1fr_1fr] md:gap-12">
-          <div className="col-span-2 flex flex-col md:col-span-1">
+        <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-16 lg:grid-cols-[2fr_1fr_1fr_1.3fr] lg:gap-8">
+          <div className="col-span-2 flex flex-col lg:col-span-1">
             <h2 className="m-0 mb-4 text-5xl font-bold leading-[0.9] tracking-[-0.04em] md:text-[56px]">
               The Vibe Co.
             </h2>
@@ -172,11 +173,11 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">
               Data
             </div>
-            <ul className="m-0 mb-8 flex list-none flex-col gap-0.5 p-0 md:gap-2">
+            <ul className="m-0 mb-8 grid grid-cols-2 lg:grid-cols-1 list-none gap-x-6 gap-y-1 p-0 md:gap-2">
               {dataLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink link={link} />

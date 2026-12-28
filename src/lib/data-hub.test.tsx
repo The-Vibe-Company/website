@@ -69,7 +69,7 @@ for (const locale of ["fr", "en"]) {
     },
   );
   test(locale + " catalogue agrees with the versioned data", () => {
-    expect(hub.pages).toHaveLength(8);
+    expect(hub.pages).toHaveLength(9);
     expect(hub.pages.filter((p) => p.status === "live")).toMatchObject(
       datasets.map((d) => ({ url: d.slug, checkedAt: d.version })),
     );
@@ -89,6 +89,7 @@ for (const locale of ["fr", "en"]) {
     expect(body).not.toMatch(privateKeys);
     checkHeaders(res, "json", pricing.slug, locale);
     const data = JSON.parse(body);
+    expect(data.datasets).toEqual(datasets.map(toPublicDataset));
     expect(data).not.toHaveProperty("internalLinks");
     expect(data).toMatchObject({
       top6: pricing.top6,
@@ -144,7 +145,7 @@ for (const locale of ["fr", "en"]) {
     }
   });
   test(locale + " publishes reciprocal metadata and structured sources", () => {
-    for (const page of [hub, pricing]) {
+    for (const page of [hub, ...datasets]) {
       const meta = dataMetadata(page);
       expect(meta.title).toEqual({ absolute: page.seoTitle });
       expect(meta.description).toBe(page.seoDescription);
@@ -206,7 +207,7 @@ function checkHeaders(
 }
 const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
 test("all static routes, localized units and CSV escaping", () => {
-  expect(generateStaticParams()).toHaveLength(18);
+  expect(generateStaticParams()).toHaveLength(54);
   expect(formatUnit("USD / siège / mois", "en")).toBe("USD / seat / month");
   expect(formatUnit("USD / utilisateur / mois", "en")).toBe(
     "USD / user / month",
@@ -307,6 +308,28 @@ for (const locale of ["fr", "en"]) {
           expect(body).not.toMatch(dashes);
           if (ext === "json") expect(JSON.parse(body)).toEqual(data);
         }
+        if (stats.every((s) => "blendedPrice" in s)) {
+          expect(stats).toHaveLength(18);
+          expect(datasetToCsv(data)).toContain(
+            "blended_price,intelligence_index",
+          );
+          expect(datasetToMarkdown(data)).toContain("ARC-AGI-2 (%)");
+          expect(stats.filter((s) => s.paretoFrontierWeak)).toHaveLength(7);
+          expect(html.match(/role="button"/g)).toHaveLength(18);
+          expect(html.match(/tabindex="0"/gi)).toHaveLength(18);
+          const points =
+            html.match(/<polyline[^>]*points="([^"]+)"/)?.[1].split(" ") ?? [];
+          expect(points).toHaveLength(7);
+          const prices = points.map((p) => Number(p.split(",")[0]));
+          expect(prices).toEqual([...prices].sort((a, b) => a - b));
+          expect(html).toContain(
+            locale === "fr"
+              ? "(3 x entrée + sortie) / 4"
+              : "(3 x input + output) / 4",
+          );
+          expect(comparableHighlights(highlights(data))).toEqual([]);
+          return;
+        }
         const preview = previewStats(stats);
         expect(preview).toHaveLength(4);
         if (dataset === dataFor(locale).pricing) {
@@ -330,7 +353,12 @@ for (const locale of ["fr", "en"]) {
             ).toContain(s.figure);
             expect(html).not.toContain('id="' + s.id + '-desc"');
           }
-        } else expect(preview.every((s) => s.kind === "index")).toBeTrue();
+        } else {
+          expect(new Set(preview.map((s) => s.unit)).size).toBe(1);
+          expect(new Set(preview.map(metric)).size).toBe(1);
+          if (stats.some((s) => s.kind === "index"))
+            expect(preview.every((s) => s.kind === "index")).toBeTrue();
+        }
       },
     );
   }

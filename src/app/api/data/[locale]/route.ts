@@ -13,5 +13,6 @@ export async function GET(
   const { locale } = await params;
   if (locale !== "fr" && locale !== "en")
     return new Response(null, { status: 404 });
-  return dataResponse(dataFor(locale).pricing, "json");
+  const { pricing, datasets } = dataFor(locale);
+  return dataResponse(pricing, "json", datasets);
 }
