@@ -1,9 +1,39 @@
+import {
+  GET as fileGET,
+  generateStaticParams,
+} from "@/app/api/data/[locale]/[file]/route";
+import {
+  apiPrice,
+  compareNullable,
+  monthlyUsd,
+  monthlyCost,
+  orbit,
+  scale,
+  presets,
+} from "./data-viz";
+import {
+  formats,
+  toPublicDataset,
+  extensions,
+  fileName,
+  formatUnit,
+  datasetToCsv,
+  datasetToMarkdown,
+} from "./data-hub";
+import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Explorer, Figure } from "@/components/data/Explorer";
+import { Explorer } from "@/components/data/Explorer";
 import { GET } from "@/app/api/data/[locale]/route";
 import { absoluteUrl } from "./site";
-import { dataFor, dataSchemas, dataMetadata, highlights, downloadUrl, type Stat } from "./data-hub";
+import {
+  dataFor,
+  dataSchemas,
+  dataMetadata,
+  highlights,
+  downloadUrl,
+  type Stat,
+} from "./data-hub";
 
 for (const locale of ["fr", "en"]) {
   const { hub, pricing } = dataFor(locale);
@@ -22,9 +52,12 @@ for (const locale of ["fr", "en"]) {
       params: Promise.resolve({ locale }),
     });
     expect(res.status).toBe(200);
-    expect(res.headers.get("Content-Type")).toBe("application/json; charset=utf-8");
+    expect(res.headers.get("Content-Type")).toBe(
+      "application/json; charset=utf-8",
+    );
     const body = await res.text();
-    expect(body).not.toContain("internalLinks");
+    expect(body).not.toMatch(privateKeys);
+    checkHeaders(res, "json", pricing.slug, locale);
     const data = JSON.parse(body);
     expect(data).not.toHaveProperty("internalLinks");
     expect(data).toMatchObject({
@@ -35,18 +68,50 @@ for (const locale of ["fr", "en"]) {
     });
   });
   test(locale + " renders every price and only plots API figures", () => {
-    const html = renderToStaticMarkup(<Explorer locale={locale} chapters={pricing.chapters} />);
+    const html = renderToStaticMarkup(
+      <Explorer data={toPublicDataset(pricing)} />,
+    );
     for (const s of stats) {
       expect(html).toContain('id="' + s.id + '"');
       expect(html).toContain(s.figure);
       expect(html).toContain('href="' + s.url + '"');
     }
-    const api = stats
-      .filter((s) => s.kind === "api")
-      .sort((a, b) => Number(b.valueOutput) - Number(a.valueOutput));
-    expect([...html.matchAll(/<desc id="([^"]+)-desc">/g)].map((m) => m[1])).toEqual(api.map((s) => s.id));
-    for (const s of highlights(pricing))
-      expect(renderToStaticMarkup(<Figure figure={s.figure} />).replace(/<[^>]+>/g, "")).toBe(s.figure);
+    expect(html).toContain("<table");
+    expect(html.match(/<tr id=/g)).toHaveLength(stats.length);
+    expect(html.match(/role="button"/g)).toHaveLength(17);
+    expect(html).not.toMatch(privateKeys);
+    expect(html).not.toMatch(dashes);
+    expect(html.match(/<table[\s\S]*?<\/table>/)?.[0]).not.toMatch(
+      /<(br|strong|b)\b/,
+    );
+  });
+  test(locale + " public formats", async () => {
+    const data = toPublicDataset(pricing);
+    expect(JSON.stringify(data)).not.toMatch(privateKeys);
+    expect(pricing).toHaveProperty("internalLinks");
+    const csv = datasetToCsv(data),
+      md = datasetToMarkdown(data);
+    expect(csv.trim().split("\r\n")).toHaveLength(stats.length + 1);
+    expect(md).toContain('verified_at: "' + pricing.version + '"');
+    expect(md).toContain("stats_count: 37");
+    if (locale === "en") expect(md).not.toContain("USD / mois");
+    for (const ext of extensions) {
+      const file = fileName(data, ext);
+      const res = await fileGET(
+        new Request(absoluteUrl(downloadUrl(data, ext))),
+        { params: Promise.resolve({ locale, file }) },
+      );
+      checkHeaders(res, ext, pricing.slug, locale);
+      const body = await res.text();
+      expect(body).not.toMatch(privateKeys);
+      expect(body).not.toMatch(dashes);
+      expect(body).toBe(
+        ext === "json" ? JSON.stringify(data) : ext === "csv" ? csv : md,
+      );
+      expect(dataMetadata(pricing).alternates?.types?.[formats[ext]]).toBe(
+        absoluteUrl(downloadUrl(data, ext)),
+      );
+    }
   });
   test(locale + " publishes reciprocal metadata and structured sources", () => {
     for (const page of [hub, pricing]) {
@@ -54,22 +119,121 @@ for (const locale of ["fr", "en"]) {
       expect(meta.title).toEqual({ absolute: page.seoTitle });
       expect(meta.description).toBe(page.seoDescription);
       expect(meta.alternates?.canonical).toBe(absoluteUrl(page.slug));
-      expect(meta.alternates?.languages?.[locale === "fr" ? "en" : "fr"]).toBe(absoluteUrl(page.alternate));
+      expect(meta.alternates?.languages?.[locale === "fr" ? "en" : "fr"]).toBe(
+        absoluteUrl(page.alternate),
+      );
     }
-    expect(dataSchemas(hub)).toMatchObject([{ "@type": "BreadcrumbList" }, { "@type": "CollectionPage" }]);
+    expect(dataSchemas(hub)).toMatchObject([
+      { "@type": "BreadcrumbList" },
+      { "@type": "CollectionPage" },
+      { "@type": "Dataset" },
+    ]);
     expect(dataSchemas(pricing)).toMatchObject([
       { "@type": "BreadcrumbList" },
       {
         "@type": "Dataset",
         dateModified: pricing.version,
         isBasedOn: pricing.methodology.sources,
-        distribution: { contentUrl: absoluteUrl(downloadUrl(pricing)) },
+        distribution: extensions.map((ext) => ({
+          "@type": "DataDownload",
+          contentUrl: absoluteUrl(downloadUrl(pricing, ext)),
+          encodingFormat: formats[ext],
+        })),
+        temporalCoverage: pricing.version.slice(0, 7),
+        isAccessibleForFree: true,
       },
       {
         "@type": "FAQPage",
-        mainEntity: pricing.faq.map((f) => ({ name: f.q, acceptedAnswer: { text: f.a } })),
+        mainEntity: pricing.faq.map((f) => ({
+          name: f.q,
+          acceptedAnswer: { text: f.a },
+        })),
       },
       { "@type": "Article", author: { name: "Stan Girard" } },
     ]);
   });
 }
+const privateKeys = /internalLinks|toThisPage|impressions|clicks/i;
+const dashes = /[\u2013\u2014]/;
+function checkHeaders(
+  res: Response,
+  ext: keyof typeof formats,
+  slug: string,
+  locale: string,
+) {
+  expect(res.status).toBe(200);
+  expect(res.headers.get("Content-Type")).toBe(
+    formats[ext] + "; charset=utf-8",
+  );
+  expect(res.headers.get("Cache-Control")).toBe(
+    "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+  );
+  expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+  expect(res.headers.get("Content-Disposition")).toBe(
+    `inline; filename="tvc-${slug.split("/").pop()}-${locale}.${ext}"`,
+  );
+  expect(res.headers.get("X-Robots-Tag")).toBe("noindex, follow");
+}
+const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
+test("all static routes, localized units and CSV escaping", () => {
+  expect(generateStaticParams()).toHaveLength(6);
+  expect(formatUnit("USD / siège / mois", "en")).toBe("USD / seat / month");
+  expect(formatUnit("USD / utilisateur / mois", "en")).toBe(
+    "USD / user / month",
+  );
+  const fixture = structuredClone(toPublicDataset(dataFor("en").pricing));
+  fixture.chapters[0].stats[0].note = 'a, "quote"';
+  expect(datasetToCsv(fixture)).toContain('"a, ""quote"""');
+});
+test("standard rates, bounded scales and monthly USD only", () => {
+  const api = stats.filter(apiPrice);
+  expect(api).toHaveLength(17);
+  const { input, output } = presets[1];
+  expect(
+    monthlyCost(
+      api.find((s) => s.model === "GPT-6.3 Astra")!,
+      input,
+      output,
+    ),
+  ).toBe(1000);
+  expect(
+    monthlyCost(
+      api.find((s) => s.model === "GPT-6 Luna")!,
+      input,
+      output,
+    ),
+  ).toBe(12.5);
+  const plans = stats.filter(monthlyUsd);
+  expect(plans).toHaveLength(17);
+  for (const unit of ["EUR / an", "USD / year", "EUR / mois"])
+    expect(monthlyUsd({ ...plans[0], unit })).toBeFalse();
+  for (const value of [null, 0, -1, NaN, Infinity])
+    expect(scale(value, 0.1, 8, true)).toBe(0);
+  expect(scale(1, 0, 8, true)).toBe(0);
+  expect(scale(0.1, 0.05, 40, true)).toBeGreaterThan(0);
+  for (const size of [2, 3]) {
+    const points = Array.from({ length: size }, (_, i) => orbit(i, size));
+    expect(new Set(points.map((p) => p.join())).size).toBe(size);
+    for (const point of points)
+      expect(Math.hypot(...point)).toBeCloseTo(size === 2 ? 10 : 12);
+  }
+});
+test("missing prices always sort last", () => {
+  for (const key of ["valueInput", "valueOutput"] as const)
+    for (const desc of [true, false]) {
+      const sorted = stats
+        .map((s) => s[key])
+        .sort((a, b) => compareNullable(a, b, desc));
+      const prices = sorted.filter((n): n is number => n !== null);
+      expect(sorted.slice(prices.length).every((n) => n === null)).toBeTrue();
+      expect(prices).toEqual(
+        [...prices].sort((a, b) => (desc ? b - a : a - b)),
+      );
+    }
+});
+test("data UI punctuation", () => {
+  for (const file of readdirSync("src/components/data"))
+    expect(readFileSync("src/components/data/" + file, "utf8")).not.toMatch(
+      dashes,
+    );
+});

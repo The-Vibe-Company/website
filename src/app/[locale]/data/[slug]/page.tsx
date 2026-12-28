@@ -5,15 +5,24 @@ import { dataFor, dataMetadata } from "@/lib/data-hub";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return [{ slug: dataFor(params.locale).pricing.slug.split("/").pop() }];
+export function generateStaticParams({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  return dataFor(params.locale).datasets.map((page) => ({
+    slug: page.slug.split("/").pop(),
+  }));
 }
 async function resolve(params: Props["params"]) {
   const { locale, slug } = await params;
-  const { pricing } = dataFor(locale);
-  if (pricing.alternate.endsWith("/" + slug)) permanentRedirect(pricing.slug);
-  if (pricing.slug !== `/${locale}/data/${slug}`) notFound();
-  return pricing;
+  const { datasets } = dataFor(locale);
+  const other = datasets.find((page) => page.alternate.endsWith("/" + slug));
+  if (other) permanentRedirect(other.slug);
+  return (
+    datasets.find((page) => page.slug === `/${locale}/data/${slug}`) ??
+    notFound()
+  );
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -23,5 +32,5 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const data = await resolve(params);
   setRequestLocale(data.locale);
-  return <DataPage data={data} />;
+  return <DataPage locale={data.locale} slug={data.slug} />;
 }

@@ -1,292 +1,482 @@
 "use client";
+import { Fragment, useRef, useState } from "react";
+import type { PublicDataset, Stat } from "@/lib/data-hub";
+import { formatUnit, markdownRow } from "@/lib/data-format";
+import {
+  compareNullable,
+  money,
+  positive,
+  providerStyle,
+} from "@/lib/data-viz";
+import { CopyButton, Pin, Selection } from "./Controls";
+import { Studio } from "./Studio";
+import { SubscriptionTierMatrix } from "./SubscriptionTierMatrix";
 
-import { useEffect, useRef, useState } from "react";
-import { Copy, Search } from "lucide-react";
-import type { Chapter, Stat } from "@/lib/data-hub";
-import { BrandSquare } from "@/components/BrandSquare";
-
-const rail = "mx-auto max-w-[90rem] px-6 md:px-10 lg:px-16";
-const mono = "font-mono text-xs uppercase tracking-[.12em] text-muted-foreground";
-const amount = /(\$?\d+(?:[.,]\d+)?(?: \$)?)/g;
-
-// Roll the original digits into place, without ever displaying an intermediate price.
-export function Figure({ figure }: { figure: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      observer.disconnect();
-      node.querySelectorAll("span").forEach((digit, i) =>
-        digit.animate(
-          [
-            { transform: "translateY(.35em)", opacity: 0.2 },
-            { transform: "none", opacity: 1 },
-          ],
-          { duration: 360, delay: i * 40, easing: "ease-out" },
-        ),
-      );
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <p ref={ref} className="mt-7 text-base leading-loose text-soft-foreground">
-      {figure.split(amount).map((part, i) =>
-        i % 2 ? (
-          <span
-            key={i}
-            className="inline-block whitespace-nowrap text-4xl font-semibold leading-tight tracking-[-.055em] text-foreground lg:text-5xl"
-          >
-            {part}
-          </span>
-        ) : (
-          part
-        ),
-      )}
-    </p>
-  );
+function amount(stat: Stat, value: number | null, fr: boolean) {
+  if (value === null) return "-";
+  return stat.unit.startsWith("USD")
+    ? money(value, fr)
+    : value.toLocaleString(fr ? "fr" : "en");
 }
 
-function Citation({ stat, fr }: { stat: Stat; fr: boolean }) {
-  const [status, setStatus] = useState("");
-  const [manual, setManual] = useState("");
-  useEffect(() => {
-    if (!status) return;
-    const timer = setTimeout(() => setStatus(""), 2000);
-    return () => clearTimeout(timer);
-  }, [status]);
-  async function copy(format: "citationText" | "citationMarkdown") {
-    setManual("");
-    try {
-      await navigator.clipboard.writeText(stat[format]);
-      setStatus(format);
-    } catch {
-      setStatus("");
-      setManual(stat[format]);
-    }
-  }
-  return (
-    <div>
-      <div aria-live="polite" className="flex flex-wrap items-center gap-2 text-sm">
-        {(["citationText", "citationMarkdown"] as const).map((format) => {
-          const label =
-            format === "citationText" ? (fr ? "Copier la citation" : "Copy citation") : "Markdown";
-          return (
-            <button
-              type="button"
-              key={format}
-              onClick={() => copy(format)}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-border bg-card px-3 hover:border-foreground"
-            >
-              <Copy size={14} />
-              {status === format ? (fr ? "Copié" : "Copied") : label}
-            </button>
-          );
-        })}
-      </div>
-      {manual && (
-        <label className="mt-4 block text-sm">
-          {fr ? "Copiez la citation manuellement" : "Copy the citation manually"}
-          <textarea
-            readOnly
-            value={manual}
-            onFocus={(e) => e.target.select()}
-            className="mt-2 block w-full border p-2"
-          />
-        </label>
-      )}
-    </div>
-  );
-}
-
-export function Chart({ stats, fr }: { stats: Stat[]; fr: boolean }) {
-  const api = stats
-    .filter((s) => s.kind === "api")
-    .sort((a, b) => Number(b.valueOutput) - Number(a.valueOutput));
-  if (!api.length) return null;
-  const max = Math.max(...api.flatMap((s) => [Number(s.valueInput), Number(s.valueOutput)]));
-  return (
-    <figure className="border-b border-border py-14">
-      <figcaption className="mb-8 flex flex-wrap items-end justify-between gap-5">
-        <h2 className="text-3xl font-bold tracking-[-.045em] md:text-5xl">
-          {fr ? "API par million de tokens" : "API per million tokens"}
-        </h2>
-        <div className={mono}>
-          <span className="mr-2 inline-block h-2 w-4 bg-foreground" />
-          {fr ? "Entrée" : "Input"}
-          <span className="ml-6 mr-2 inline-block h-2 w-4 bg-brand" />
-          {fr ? "Sortie" : "Output"}
-        </div>
-      </figcaption>
-      {api.map((s) => (
-        <div
-          key={s.id}
-          className="grid items-center gap-2 border-t border-border py-4 md:grid-cols-[12rem_1fr] xl:grid-cols-[13rem_1fr_26rem] xl:gap-6"
-        >
-          <a className="font-medium hover:underline" href={"#" + s.id}>
-            {s.model}
-          </a>
-          <svg role="img" className="h-6 w-full" aria-labelledby={s.id + "-title " + s.id + "-desc"}>
-            <title id={s.id + "-title"}>{s.model}</title>
-            <desc id={s.id + "-desc"}>{s.figure}</desc>
-            <rect width={(100 * Number(s.valueInput)) / max + "%"} height="9" fill="currentColor" />
-            <rect y="13" width={(100 * Number(s.valueOutput)) / max + "%"} height="9" fill="var(--brand)" />
-          </svg>
-          <div className="text-sm tabular-nums md:col-span-2 xl:col-span-1 xl:text-right">
-            <p>{s.figure}</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.label}</p>
-          </div>
-        </div>
-      ))}
-    </figure>
-  );
-}
-
-export function Explorer({ chapters, locale }: { chapters: Chapter[]; locale: string }) {
-  const fr = locale === "fr";
-  const panel = useRef<HTMLDivElement>(null);
-  const [chapter, setChapter] = useState("");
-  const [provider, setProvider] = useState("");
-  const [kind, setKind] = useState("");
-  const [query, setQuery] = useState("");
-  const providers = Array.from(new Set(chapters.flatMap((c) => c.stats.map((s) => s.provider)))).sort();
-  const kinds: Record<string, string> = {
+function kindLabel(kind: string, fr: boolean) {
+  const labels: Record<string, string> = {
     api: "API",
-    subscription: fr ? "Abonnement" : "Subscription",
-    business: fr ? "Entreprise" : "Business",
-    coding: "Coding",
     batch: "Batch",
+    coding: "Coding",
+    business: fr ? "Entreprise" : "Business",
+    subscription: fr ? "Abonnement" : "Subscription",
     discount: fr ? "Remise" : "Discount",
   };
-  const results = chapters
-    .filter((c) => !chapter || c.id === chapter)
-    .map((c) => ({
-      ...c,
-      stats: c.stats.filter(
-        (s) =>
-          (!provider || s.provider === provider) &&
-          (!kind || s.kind === kind) &&
-          [s.model, s.provider, s.label].some((field) =>
-            field.toLowerCase().includes(query.trim().toLowerCase()),
-          ),
-      ),
-    }))
-    .filter((c) => c.stats.length);
-  const field = "h-11 min-w-0 w-full border border-border bg-card px-2 text-base truncate";
+  return labels[kind] ?? kind;
+}
+function Comparison({
+  selected,
+  clear,
+  fr,
+}: {
+  selected: Stat[];
+  clear: () => void;
+  fr: boolean;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  if (!selected.length) return null;
+  const labels = fr
+    ? [
+        "Fournisseur",
+        "Type",
+        "Tarif exact",
+        "Entrée",
+        "Sortie",
+        "Sortie / entrée",
+        "Note officielle",
+        "Source vérifiée",
+      ]
+    : [
+        "Provider",
+        "Type",
+        "Exact price",
+        "Input",
+        "Output",
+        "Output / input",
+        "Official note",
+        "Verified source",
+      ];
+  const columns = selected.map((s) => [
+    s.provider,
+    kindLabel(s.kind, fr),
+    s.figure,
+    amount(s, s.valueInput, fr),
+    amount(s, s.valueOutput, fr),
+    positive(s.valueInput) && positive(s.valueOutput)
+      ? +(s.valueOutput / s.valueInput).toFixed(2) + "x"
+      : "-",
+    s.note,
+    s.source + " · " + s.checkedAt,
+  ]);
+  const header = [fr ? "Modèle" : "Model", ...selected.map((s) => s.model)];
+  const rows = labels.map((l, i) => [l, ...columns.map((c) => c[i])]);
+  const markdown = [
+    header,
+    header.map(() => "---"),
+    ...rows.map((row, i) =>
+      i === labels.length - 1
+        ? row.map((v, j) => (j ? `[${v}](${selected[j - 1].url})` : v))
+        : row,
+    ),
+  ]
+    .map(markdownRow)
+    .join("\n");
   return (
-    <div
-      ref={panel}
-      data-surface="paper"
-      className="scroll-mt-16 bg-background text-foreground [color-scheme:light] lg:scroll-mt-[84px]"
-    >
-      <div
-        onChangeCapture={() => panel.current?.scrollIntoView({ behavior: "instant" })}
-        className="sticky top-16 z-20 border-y border-border bg-background lg:top-[84px]"
+    <>
+      <div className="fixed inset-x-0 bottom-0 z-[80] flex flex-wrap justify-center items-center gap-3 border-t border-border bg-card p-3 text-sm">
+        <span aria-live="polite">
+          {selected.length}/4 {fr ? "sélectionnés" : "selected"}
+        </span>
+        <button
+          className="dh-primary"
+          disabled={selected.length < 2}
+          onClick={() => dialog.current?.showModal()}
+        >
+          {fr ? "Comparer" : "Compare"}
+        </button>
+        <button className="dh-button" onClick={clear}>
+          {fr ? "Vider" : "Clear"}
+        </button>
+      </div>
+      <dialog
+        ref={dialog}
+        aria-label={fr ? "Comparateur" : "Comparison"}
+        className="m-auto w-[94vw] max-w-6xl bg-card text-foreground p-4 backdrop:bg-black/75"
       >
-        <div className={rail + " grid grid-cols-2 gap-2 py-3 lg:grid-cols-4"}>
-          <label className="relative">
-            <Search className="absolute left-3 top-3" size={18} />
-            <input
-              className={field + " pl-10"}
-              type="search"
-              aria-label={fr ? "Rechercher" : "Search"}
-              placeholder={fr ? "Rechercher" : "Search"}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <select
-            className={field}
-            value={chapter}
-            aria-label={fr ? "Chapitre" : "Chapter"}
-            onChange={(e) => setChapter(e.target.value)}
-          >
-            <option value="">{fr ? "Chapitres" : "Chapters"}</option>
-            {chapters.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.question}
-              </option>
-            ))}
-          </select>
-          <select
-            className={field}
-            value={provider}
-            aria-label={fr ? "Fournisseur" : "Provider"}
-            onChange={(e) => setProvider(e.target.value)}
-          >
-            <option value="">{fr ? "Fournisseurs" : "Providers"}</option>
-            {providers.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
-          </select>
-          <select className={field} value={kind} aria-label="Type" onChange={(e) => setKind(e.target.value)}>
-            <option value="">Types</option>
-            {Object.entries(kinds).map(([id, label]) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </select>
+        <div className="dh-row">
+          <button className="dh-button" onClick={() => dialog.current?.close()}>
+            {fr ? "Fermer" : "Close"} ×
+          </button>
+          <CopyButton
+            value={markdown}
+            fr={fr}
+            label={
+              fr
+                ? "Copier le comparatif (Markdown)"
+                : "Copy comparison (Markdown)"
+            }
+          />
+        </div>
+        <div className="overflow-auto">
+          <table>
+            <thead>
+              <tr>
+                {header.map((h) => (
+                  <th scope="col" className="min-w-40" key={h}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i}>
+                  {row.map((v, j) =>
+                    j ? (
+                      <td key={j}>
+                        {i === labels.length - 1 ? (
+                          <a href={selected[j - 1].url}>{v} ↗</a>
+                        ) : (
+                          v
+                        )}
+                      </td>
+                    ) : (
+                      <th scope="row" key={j}>
+                        {v}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+type Key = "model" | "kind" | "valueInput" | "valueOutput" | "unit" | "source";
+function Reference({
+  data,
+  stats,
+  fr,
+}: {
+  data: PublicDataset;
+  stats: Stat[];
+  fr: boolean;
+}) {
+  const [chapter, setChapter] = useState(""),
+    [provider, setProvider] = useState(""),
+    [kind, setKind] = useState(""),
+    [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Key>(),
+    [desc, setDesc] = useState(false),
+    [expanded, expand] = useState("");
+  const [view, setView] = useState("auto");
+  const locale = fr ? "fr" : "en";
+  const results = data.chapters
+    .filter((c) => !chapter || chapter === c.id)
+    .flatMap<Stat>((c) => c.stats)
+    .filter(
+      (s) =>
+        (!provider || s.provider === provider) &&
+        (!kind || s.kind === kind) &&
+        [s.model, s.provider, s.label].some((v) =>
+          v.toLowerCase().includes(query.trim().toLowerCase()),
+        ),
+    );
+  if (sort)
+    results.sort((a, b) => {
+      if (sort === "valueInput" || sort === "valueOutput")
+        return compareNullable(a[sort], b[sort], desc);
+      return a[sort].localeCompare(b[sort], locale) * (desc ? -1 : 1);
+    });
+  const columns: Record<Key, string> = {
+    model: fr ? "Modèle & fournisseur" : "Model & provider",
+    kind: "Type",
+    valueInput: fr ? "Entrée / Mensuel" : "Input / Monthly",
+    valueOutput: fr ? "Sortie" : "Output",
+    unit: fr ? "Unité" : "Unit",
+    source: "Source",
+  };
+  function details(s: Stat) {
+    return (
+      <div className="space-y-2 py-2">
+        <p>
+          {s.figure} · {formatUnit(s.unit, locale)}
+        </p>
+        <p>{s.label}</p>
+        <p>{s.note}</p>
+        <a href={s.url} className="underline">
+          {s.source} ↗ · {s.checkedAt}
+        </a>
+        <div className="flex flex-wrap gap-2">
+          <CopyButton
+            fr={fr}
+            value={s.citationText}
+            label={fr ? "Copier citation" : "Copy citation"}
+          />
+          <CopyButton
+            fr={fr}
+            value={s.citationMarkdown}
+            label={fr ? "Copier Markdown" : "Copy Markdown"}
+          />
         </div>
       </div>
-      <div className={rail + " pb-20"}>
-        {!results.length && (
-          <div role="status" className="pt-20">
-            {fr ? "Aucun résultat." : "No results."}{" "}
-            <button
-              className="cursor-pointer underline"
-              onClick={() => {
-                setQuery("");
-                setChapter("");
-                setKind("");
-                setProvider("");
-              }}
+    );
+  }
+  return (
+    <section
+      data-surface="paper"
+      className="bg-background text-foreground py-10 [color-scheme:light]"
+      data-view={view}
+    >
+      <h2 className="dh-rail">
+        {fr ? "Explorateur de référence" : "Price explorer"}
+      </h2>
+      <div className="sticky z-20 top-16 lg:top-[84px] bg-background border-y border-border">
+        <div className="dh-rail">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-3">
+            <input
+              type="search"
+              value={query}
+              placeholder={fr ? "Rechercher" : "Search"}
+              aria-label={fr ? "Rechercher" : "Search"}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <select
+              aria-label={fr ? "Chapitre" : "Chapter"}
+              value={chapter}
+              onChange={(e) => setChapter(e.target.value)}
             >
-              {fr ? "Effacer les filtres" : "Clear filters"}
-            </button>
+              <option value="">{fr ? "Chapitres" : "Chapters"}</option>
+              {data.chapters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.question}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label={fr ? "Fournisseur" : "Provider"}
+              value={provider}
+              onChange={(e) => setProvider(e.target.value)}
+            >
+              <option value="">{fr ? "Fournisseurs" : "Providers"}</option>
+              {[...new Set(stats.map((s) => s.provider))].map((p) => (
+                <option key={p}>{p}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Type"
+              value={kind}
+              onChange={(e) => setKind(e.target.value)}
+            >
+              <option value="">Types</option>
+              {[...new Set(stats.map((s) => s.kind))].map((k) => (
+                <option key={k} value={k}>
+                  {kindLabel(k, fr)}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
-        <Chart stats={results.flatMap((c) => c.stats)} fr={fr} />
-        {results.map((c) => (
-          <section key={c.id} className="pt-20 md:pt-28">
-            <h2 className="max-w-[25ch] text-balance text-4xl font-bold leading-none tracking-[-.045em] md:text-6xl">
-              {c.question}
-            </h2>
-            <p className="mt-5 mb-10 max-w-[65ch] text-lg text-muted-foreground">{c.description}</p>
-            {c.stats.map((s) => (
-              <article
-                key={s.id}
-                id={s.id}
-                className="grid scroll-mt-52 gap-5 border-t border-border py-9 md:grid-cols-[1fr_2fr] lg:grid-cols-[1fr_1.3fr_1.5fr] lg:gap-10"
+          <div className="dh-row">
+            <span role="status">
+              {results.length}
+              {fr ? " sur " : " of "}
+              {stats.length}
+              {fr ? " tarifs affichés" : " prices shown"}
+            </span>
+            {(chapter || provider || kind || query) && (
+              <button
+                className="underline"
+                onClick={() => {
+                  setChapter("");
+                  setKind("");
+                  setProvider("");
+                  setQuery("");
+                }}
               >
-                <div>
-                  <div className={mono}>
-                    <BrandSquare />
-                    {s.provider} · {kinds[s.kind]}
-                  </div>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-tight">{s.model}</h3>
+                {fr ? "Réinitialiser" : "Reset"}
+              </button>
+            )}
+            <div>
+              {["table", "cards"].map((v, i) => (
+                <button
+                  key={v}
+                  data-mode={v}
+                  className="dh-button"
+                  onClick={() => setView(v)}
+                >
+                  {(fr ? ["Tableau", "Cartes"] : ["Table", "Cards"])[i]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="dh-rail">
+        <div className="dh-table overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{fr ? "Épingler" : "Pin"}</th>
+                {(Object.keys(columns) as Key[]).map((k) => (
+                  <th
+                    scope="col"
+                    key={k}
+                    aria-sort={
+                      sort === k ? (desc ? "descending" : "ascending") : "none"
+                    }
+                  >
+                    <button
+                      onClick={() => {
+                        setSort(k);
+                        setDesc(sort === k && !desc);
+                      }}
+                    >
+                      {columns[k]} {sort === k ? (desc ? "↓" : "↑") : "↕"}
+                    </button>
+                  </th>
+                ))}
+                <th scope="col">{fr ? "Citer" : "Cite"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {results.map((s) => (
+                <Fragment key={s.id}>
+                  <tr id={s.id} className="scroll-mt-60 hover:bg-card">
+                    <td>
+                      <Pin stat={s} />
+                    </td>
+                    <td>
+                      <button
+                        className="text-left"
+                        aria-expanded={expanded === s.id}
+                        onClick={() => expand(expanded === s.id ? "" : s.id)}
+                      >
+                        {expanded === s.id ? "⌄" : "›"} {s.model}{" "}
+                        <span
+                          style={{ color: providerStyle(s.provider).paper }}
+                        >
+                          · {s.provider}
+                        </span>
+                      </button>
+                      {s.valueInput === null && <div>{s.figure}</div>}
+                    </td>
+                    <td>{kindLabel(s.kind, fr)}</td>
+                    <td>{amount(s, s.valueInput, fr)}</td>
+                    <td>{amount(s, s.valueOutput, fr)}</td>
+                    <td>{formatUnit(s.unit, locale)}</td>
+                    <td>
+                      <a href={s.url}>{s.source} ↗</a>
+                    </td>
+                    <td>
+                      <CopyButton
+                        label={fr ? "Citer" : "Cite"}
+                        value={s.citationText}
+                        fr={fr}
+                      />
+                    </td>
+                  </tr>
+                  {expanded === s.id && (
+                    <tr>
+                      <td colSpan={8}>{details(s)}</td>
+                    </tr>
+                  )}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="dh-cards grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {results.map((s) => (
+            <article
+              key={s.id}
+              className="bg-card border border-border p-4 text-sm"
+            >
+              <div className="dh-row">
+                <span style={{ color: providerStyle(s.provider).paper }}>
+                  {s.provider} · {kindLabel(s.kind, fr)}
+                </span>
+                <Pin stat={s} />
+              </div>
+              <h3 className="text-xl">{s.model}</h3>
+              {details(s)}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Explorer({ data }: { data: PublicDataset }) {
+  const fr = data.locale === "fr";
+  const stats = data.chapters.flatMap<Stat>((c) => c.stats);
+  const [selected, set] = useState<Stat[]>([]);
+  function toggle(s: Stat) {
+    set((prev) =>
+      prev.some((item) => item.id === s.id)
+        ? prev.filter((item) => item.id !== s.id)
+        : prev.length < 4
+          ? [...prev, s]
+          : prev,
+    );
+  }
+  return (
+    <Selection.Provider value={{ ids: selected.map((s) => s.id), toggle, fr }}>
+      <div className="dh-rail">
+        <h2 className="dh-caption">{fr ? "Chiffres clés" : "Key figures"}</h2>
+        <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+          {data.top6.map((id) => {
+            const s = stats.find((s) => s.id === id)!;
+            return (
+              <article className="border border-border bg-card p-4" key={id}>
+                <div className="flex flex-wrap justify-between items-baseline gap-1">
+                  <h3 className="text-lg">{s.model}</h3>
+                  <span
+                    className="font-mono text-xs"
+                    style={{ color: providerStyle(s.provider).ink }}
+                  >
+                    {s.provider}
+                  </span>
                 </div>
-                <div>
-                  <p className="text-2xl leading-tight tracking-tight tabular-nums">{s.figure}</p>
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    <a href={s.url} className="underline underline-offset-4">
-                      Source · {s.source} ↗
-                    </a>{" "}
-                    · {fr ? "Vérifié le" : "Checked"} <time>{s.checkedAt}</time>
-                  </p>
-                </div>
-                <div className="md:col-start-2 lg:col-start-auto">
-                  <p>{s.label}</p>
-                  <p className="mb-5 mt-2 text-sm leading-relaxed text-muted-foreground">{s.note}</p>
-                  <Citation stat={s} fr={fr} />
+                <p className="my-2 text-sm text-soft-foreground">
+                  {s.figure
+                    .split(/(\$?\d+(?:[.,]\d+)?(?: \$)?)/g)
+                    .map((v, i) =>
+                      i % 2 ? (
+                        <span
+                          key={i}
+                          className="text-2xl tracking-tight text-foreground whitespace-nowrap"
+                        >
+                          {v}
+                        </span>
+                      ) : (
+                        v
+                      ),
+                    )}
+                </p>
+                <div className="flex justify-between text-sm">
+                  <a href={s.url}>Source ↗</a>
+                  <Pin stat={s} />
                 </div>
               </article>
-            ))}
-          </section>
-        ))}
+            );
+          })}
+        </div>
+        <Studio stats={stats} fr={fr} />
+        <SubscriptionTierMatrix stats={stats} fr={fr} />
       </div>
-    </div>
+      <Reference stats={stats} data={data} fr={fr} />
+      <Comparison selected={selected} clear={() => set([])} fr={fr} />
+    </Selection.Provider>
   );
 }

@@ -132,10 +132,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...LOCALES.flatMap((locale) => {
-      const { hub, pricing } = dataFor(locale);
-      return [hub, pricing].map((page) => {
+      const { hub, datasets } = dataFor(locale);
+      const latest = datasets.map((data) => data.version).sort().at(-1)!;
+      return [hub, ...datasets].map((page) => {
         const { canonical, languages } = dataAlternates(page);
-        return { url: canonical, alternates: { languages }, lastModified: lastmodDate(pricing.version) };
+        return { url: canonical, alternates: { languages }, lastModified: lastmodDate("version" in page ? page.version : latest) };
       });
     }),
     ...splitPathRoutes,
