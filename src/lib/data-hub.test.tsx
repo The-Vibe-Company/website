@@ -8,7 +8,7 @@ import { dataFor, dataSchemas, dataMetadata, highlights, downloadUrl, type Stat 
 for (const locale of ["fr", "en"]) {
   const { hub, pricing } = dataFor(locale);
   const stats = pricing.chapters.flatMap<Stat>((c) => c.stats);
-  test(locale + " catalogue and raw download agree with the versioned data", async () => {
+  test(locale + " catalogue agrees with the versioned data", () => {
     expect(hub.pages).toHaveLength(8);
     expect(hub.pages.filter((p) => p.status === "live")).toMatchObject([
       { url: pricing.slug, checkedAt: pricing.version },
@@ -16,12 +16,23 @@ for (const locale of ["fr", "en"]) {
     expect(stats).toHaveLength(pricing.statsCount);
     expect(new Set(stats.map((s) => s.id)).size).toBe(stats.length);
     expect(highlights(pricing).map((s) => s.id)).toEqual(pricing.top6);
+  });
+  test(`/api/data/${locale} returns public pricing data without internal links`, async () => {
     const res = await GET(new Request(absoluteUrl(downloadUrl(pricing))), {
       params: Promise.resolve({ locale }),
     });
     expect(res.status).toBe(200);
-    expect(res.headers.get("Content-Type")).toBe("application/json");
-    expect(await res.text()).toBe(await Bun.file("content/data/prix-modeles-ia/" + locale + ".json").text());
+    expect(res.headers.get("Content-Type")).toBe("application/json; charset=utf-8");
+    const body = await res.text();
+    expect(body).not.toContain("internalLinks");
+    const data = JSON.parse(body);
+    expect(data).not.toHaveProperty("internalLinks");
+    expect(data).toMatchObject({
+      top6: pricing.top6,
+      chapters: pricing.chapters,
+      methodology: pricing.methodology,
+      faq: pricing.faq,
+    });
   });
   test(locale + " renders every price and only plots API figures", () => {
     const html = renderToStaticMarkup(<Explorer locale={locale} chapters={pricing.chapters} />);

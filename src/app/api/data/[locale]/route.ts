@@ -10,10 +10,12 @@ export function generateStaticParams() {
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (locale !== "fr" && locale !== "en") return new Response(null, { status: 404 });
-  const bytes = await readFile(join(process.cwd(), "content/data/prix-modeles-ia", locale + ".json"));
-  return new Response(new Uint8Array(bytes), {
+  const path = join(process.cwd(), "content/data/prix-modeles-ia", locale + ".json");
+  const publicData = JSON.parse(await readFile(path, "utf8"));
+  delete publicData.internalLinks;
+  return Response.json(publicData, {
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "application/json; charset=utf-8",
       "Content-Disposition": `attachment; filename="tvc-pricing-${locale}.json"`,
     },
   });
