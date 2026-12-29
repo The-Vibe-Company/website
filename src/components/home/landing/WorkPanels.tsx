@@ -4,21 +4,23 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/design-system";
+import { ProjectBlocks, type ProjectBlocksKey } from "./ProjectBlocks";
 
 /**
  * "What we've built": five ink panels side by side, one per kind of product.
  * One is always open and shows every project of its kind, as a list and as
  * their real captures; the others wait as narrow strips with their title set
  * vertically, and open on a click. On a phone the panels stack and the open
- * one unfolds under its title. A project with nothing we can show is stood in
- * for by its client's logo. Copy and pictures come from the server
- * (Built.tsx), so this component reads no messages.
+ * one unfolds under its title. A project we can't show a capture of is drawn
+ * in blocks, like the offers above (ProjectBlocks.tsx), in the same window as
+ * the captures. Copy and pictures come from the server (Built.tsx), so this
+ * component reads no messages.
  */
 
 export type WorkVisual =
   | { kind: "phone"; src: string; width: number; height: number; framed: boolean }
   | { kind: "window"; src: string; width: number; height: number }
-  | { kind: "logo"; src: string };
+  | { kind: "blocks"; project: ProjectBlocksKey; logo: string };
 
 export type WorkProject = {
   key: string;
@@ -39,23 +41,30 @@ const PLACES: Record<string, string> = {
   monkaApp: "left-[7%] top-[9%] w-[42%]",
   ensemble: "left-[52%] top-[20%] w-[42%]",
   lifeline: "-bottom-[6%] left-[6%] -right-[45%] top-[14%]",
-  catalogue: "left-[6%] -right-[22%] top-[10%] h-[56%]",
-  afp: "bottom-[11%] left-[7%] h-[13%] w-[36%]",
-  zapa: "bottom-[12%] right-[10%] h-[10%] w-[34%]",
-  theodo: "inset-x-[9%] top-[34%] h-[28%]",
+  catalogue: "left-[6%] -right-[8%] top-[8%] h-[38%]",
+  afp: "bottom-[8%] left-[6%] h-[44%] w-[43.5%]",
+  zapa: "bottom-[8%] right-[5%] h-[44%] w-[43.5%]",
+  theodo: "bottom-[12%] left-[6%] right-[6%] top-[12%]",
   skillpack: "left-[10%] right-[4%] top-[7%] z-[1] h-[46%]",
   aeom: "left-[28%] -right-[22%] top-[25%] z-[2] h-[46%]",
   quivr: "-bottom-[4%] left-[5%] -right-[8%] top-[47%] z-[3]",
 };
 
-/** The capture a closed strip lets through, by kind (none for the logos). */
-const PEEKS: Record<string, string> = { mobile: "ensemble", business: "lifeline", ai: "catalogue", saas: "quivr" };
+/** The picture a closed strip lets through, by kind. */
+const PEEKS: Record<string, string> = { mobile: "ensemble", business: "lifeline", ai: "catalogue", skills: "theodo", saas: "quivr" };
 
 function Picture({ visual, eager }: { visual: WorkVisual; eager: boolean }) {
   const loading = eager ? "eager" : "lazy";
-  if (visual.kind === "logo") {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={visual.src} alt="" loading={loading} decoding="async" className="h-full w-full object-contain brightness-0 invert" />;
+  if (visual.kind === "blocks") {
+    return (
+      <>
+        <span className="absolute inset-x-[3%] bottom-[14%] top-[4%] block">
+          <ProjectBlocks project={visual.project} />
+        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={visual.logo} alt="" loading={loading} decoding="async" className="absolute bottom-[5%] left-[5%] h-[clamp(0.8rem,7%,1.5rem)] w-auto brightness-0" />
+      </>
+    );
   }
   return (
     <Image
@@ -131,7 +140,7 @@ export function WorkPanels({ kinds }: { kinds: WorkKind[] }) {
                 )}
                 style={{ background: "radial-gradient(80% 60% at 70% 105%, rgb(242 115 19 / 0.5), rgb(242 115 19 / 0.12) 55%, transparent 85%)" }}
               />
-              {peek && peek.kind !== "logo" ? (
+              {peek ? (
                 <div
                   aria-hidden="true"
                   className={cn(
@@ -139,7 +148,13 @@ export function WorkPanels({ kinds }: { kinds: WorkKind[] }) {
                     on ? "opacity-0" : "opacity-25 group-hover/panel:opacity-45",
                   )}
                 >
-                  <Image src={peek.src} alt="" fill sizes="600px" className="object-cover object-center grayscale" />
+                  {peek.kind === "blocks" ? (
+                    <div className="absolute inset-0 bg-[#e8e5dd] grayscale [&_g]:animate-none!">
+                      <ProjectBlocks project={peek.project} cover />
+                    </div>
+                  ) : (
+                    <Image src={peek.src} alt="" fill sizes="600px" className="object-cover object-center grayscale" />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/40 to-transparent" />
                 </div>
               ) : null}
@@ -221,10 +236,7 @@ export function WorkPanels({ kinds }: { kinds: WorkKind[] }) {
                     target for the pointer, nothing more for a screen reader. */}
                 <div
                   aria-hidden="true"
-                  className={cn(
-                    "relative overflow-hidden md:max-lg:h-[24rem] lg:absolute lg:inset-y-0 lg:left-[31cqw] lg:h-auto lg:w-[36.5cqw] lg:overflow-visible",
-                    kind.projects.every((p) => p.visual.kind === "logo") ? "h-[13rem]" : "h-[21rem]",
-                  )}
+                  className="relative h-[21rem] overflow-hidden md:max-lg:h-[24rem] lg:absolute lg:inset-y-0 lg:left-[31cqw] lg:h-auto lg:w-[36.5cqw] lg:overflow-visible"
                 >
                   {kind.projects.map(({ key, href, visual }) => (
                     <Link
@@ -238,6 +250,7 @@ export function WorkPanels({ kinds }: { kinds: WorkKind[] }) {
                         on && "lg:pointer-events-auto",
                         pointed && pointed !== key && "brightness-[0.45]",
                         visual.kind === "window" && WINDOW,
+                        visual.kind === "blocks" && "rounded-[8px] bg-[#e8e5dd]",
                         visual.kind === "phone" && visual.framed && "rounded-[34px] border-[6px] border-[#2a2a2c] bg-black",
                         PLACES[key],
                       )}

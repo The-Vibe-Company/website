@@ -11,11 +11,11 @@
 
 export type OfferKey = "build" | "maintain" | "train";
 
-const UNIT = 30;
-const DX = 0.866 * UNIT;
-const DY = 0.5 * UNIT;
+export const UNIT = 30;
+export const DX = 0.866 * UNIT;
+export const DY = 0.5 * UNIT;
 /** Faces lit from above, then the left, the right in shadow. */
-const FACES = {
+export const FACES = {
   paper: ["#ffffff", "#d8d1c4", "#bfb7a8"],
   ink: ["#3a3937", "#0c0c0d", "#1d1c1b"],
   orange: ["#ff9d55", "#f27313", "#c4560a"],
@@ -23,10 +23,10 @@ const FACES = {
 
 type Tone = keyof typeof FACES;
 type Cube = { x: number; y: number; z: number; tone: Tone; h?: number };
-type Point = readonly [number, number];
+export type Point = readonly [number, number];
 type Origin = Point;
 
-const path = (points: Point[]) => `M${points.map(([a, b]) => `${a.toFixed(2)} ${b.toFixed(2)}`).join("L")}Z`;
+export const facePath = (points: Point[]) => `M${points.map(([a, b]) => `${a.toFixed(2)} ${b.toFixed(2)}`).join("L")}Z`;
 
 function CubeFaces({ cube, origin }: { cube: Cube; origin: Origin }) {
   const { x, y, z, tone, h = 1 } = cube;
@@ -40,7 +40,7 @@ function CubeFaces({ cube, origin }: { cube: Cube; origin: Origin }) {
     [top, [[cx, cy - e], [cx + DX, cy + DY - e], [cx, cy + 2 * DY - e], [cx - DX, cy + DY - e]]],
   ];
   // The hair of stroke closes the seams between neighbouring faces.
-  return faces.map(([fill, points]) => <path key={fill} d={path(points)} fill={fill} stroke={fill} strokeWidth={0.5} strokeLinejoin="round" />);
+  return faces.map(([fill, points]) => <path key={fill} d={facePath(points)} fill={fill} stroke={fill} strokeWidth={0.5} strokeLinejoin="round" />);
 }
 
 function Cubes({ cubes, origin }: { cubes: Cube[]; origin: Origin }) {
@@ -88,7 +88,7 @@ function Maintain() {
     <>
       <Cubes cubes={[...slab, ...cubes]} origin={origin} />
       {/* The opening it leaves in the wall. */}
-      <path d={path([[cx + DX, cy + DY - UNIT], [cx, cy + 2 * DY - UNIT], [cx, cy + 2 * DY], [cx + DX, cy + DY]])} fill="#4a2408" />
+      <path d={facePath([[cx + DX, cy + DY - UNIT], [cx, cy + 2 * DY - UNIT], [cx, cy + 2 * DY], [cx + DX, cy + DY]])} fill="#4a2408" />
       <g className="offer-block-slide">
         <CubeFaces cube={{ x: 3.6, y: gone.y, z: gone.z, tone: "orange" }} origin={origin} />
       </g>

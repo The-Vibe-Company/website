@@ -7,7 +7,8 @@ import { WorkPanels, type WorkKind, type WorkProject, type WorkVisual } from "./
 /**
  * "What we've built": the kinds of product we make, each with its real
  * projects (WorkPanels.tsx). Pictures are real captures only; a project we
- * can't show (AFP, Zapa, Theodo) is stood in for by its client's logo. Our
+ * can't show (AFP, Zapa, Theodo) is drawn in blocks like the offers, signed
+ * with its client's logo (ProjectBlocks.tsx), so no panel is left empty. Our
  * own products come last, as the SaaS we build and run ourselves.
  */
 
@@ -49,20 +50,20 @@ const CLIENT_PROJECTS: ProjectDef[] = [
     key: "afp",
     type: "ai",
     href: "/case-studies/afp",
-    visual: { kind: "logo", src: "/images/clients/afp.svg" },
+    visual: { kind: "blocks", project: "afp", logo: "/images/clients/afp.svg" },
   },
   {
     // Same AI-drafted support replies as LocService; no Zapa case page yet.
     key: "zapa",
     type: "ai",
     href: "/case-studies",
-    visual: { kind: "logo", src: "/images/clients/zapa.svg" },
+    visual: { kind: "blocks", project: "zapa", logo: "/images/clients/zapa.svg" },
   },
   {
     key: "theodo",
     type: "skills",
     href: "/case-studies/theodo",
-    visual: { kind: "logo", src: "/images/clients/theodo.svg" },
+    visual: { kind: "blocks", project: "theodo", logo: "/images/clients/theodo.svg" },
   },
 ];
 
