@@ -6,7 +6,11 @@ import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 
 // The locale-aware Link needs Next's router; a plain anchor is enough here.
+// Bun keeps a module mock for the files that run after this one, so the rest
+// of the module stays real.
+const navigation = { ...(await import("@/i18n/navigation")) };
 mock.module("@/i18n/navigation", () => ({
+  ...navigation,
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>{children}</a>
   ),
@@ -35,3 +39,17 @@ describe("footer Google favorites button", () => {
     });
   }
 });
+
+for (const locale of ["fr", "en"] as const) {
+  test(`footer links to the Data Hub and live datasets (${locale})`, async () => {
+    const html = render(locale);
+    const pages = locale === "fr"
+      ? (await import("../../content/data/hub.fr.json")).default.pages
+      : (await import("../../content/data/hub.en.json")).default.pages;
+    expect(pages).toHaveLength(9);
+    expect(html).toContain('href="/data"');
+    for (const page of pages)
+      expect(html).toContain(`href="${page.url.slice(3)}"`);
+    expect(html).not.toMatch(/[\u2013\u2014]/);
+  });
+}

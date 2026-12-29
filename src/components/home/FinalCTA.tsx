@@ -12,9 +12,11 @@ import { CaptureLink } from "@/components/CaptureLink";
  * hydrated.
  */
 export function FinalCTA({
+  action,
   rail = "wide",
   namespace = "finalCta",
 }: {
+  action?: { text: string; label: string; url: string };
   /** The page's own content width, so the copy lines up with it. */
   rail?: "wide" | "narrow";
   /** A landing can bring its own closing line; same keys as `finalCta`,
@@ -45,32 +47,34 @@ export function FinalCTA({
             <br />
             {t("titleLine2")}
           </h2>
-          {t.has("text") ? (
-            <p className="m-0 mt-7 max-w-[34rem] text-[17px] leading-[1.6] text-soft-foreground md:text-[19px]">{t("text")}</p>
+          {action || t.has("text") ? (
+            <p className="m-0 mt-7 max-w-[34rem] text-[17px] leading-[1.6] text-soft-foreground md:text-[19px]">{action?.text ?? t("text")}</p>
           ) : null}
         </div>
         <div className="flex flex-col items-start gap-6 lg:items-end lg:pb-2">
           <CaptureLink
-            href={BOOKING_URL}
+            href={action?.url ?? BOOKING_URL}
             {...bookingLocation("cta_final")}
             event="contact_cta_clicked"
             properties={{ location: "final_cta" }}
             className="group inline-flex h-[60px] items-center gap-3 rounded-[2px] bg-foreground px-7 text-[17px] font-medium text-background shadow-[0_18px_70px_-14px_rgba(242,115,19,0.75)] transition-colors hover:bg-soft-foreground"
           >
-            {t("bookCall")}
+            {action?.label ?? t("bookCall")}
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
           </CaptureLink>
-          <CaptureLink
-            href={`mailto:${CONTACT_EMAIL}`}
-            event="get_in_touch_clicked"
-            properties={{ location: "final_cta" }}
-            aria-label={`${t("emailLabel")} ${CONTACT_EMAIL}`}
-            className="font-mono text-[13px] tracking-[0.03em] text-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-brand"
-          >
-            {CONTACT_EMAIL}
-          </CaptureLink>
+          {action ? null : (
+            <CaptureLink
+              href={`mailto:${CONTACT_EMAIL}`}
+              event="get_in_touch_clicked"
+              properties={{ location: "final_cta" }}
+              aria-label={`${t("emailLabel")} ${CONTACT_EMAIL}`}
+              className="font-mono text-[13px] tracking-[0.03em] text-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-brand"
+            >
+              {CONTACT_EMAIL}
+            </CaptureLink>
+          )}
         </div>
       </div>
     </section>

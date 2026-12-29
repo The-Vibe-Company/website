@@ -53,7 +53,7 @@ Record the baseline on the current process, before the AI touches it. Three numb
 
 Record them over a few representative weeks, with the people who do the work. Write down, at the same time, the number that triggers what comes next: the level above which to widen the scope, and the one below which to stop.
 
-Take the measurement with a stopwatch, before you touch anything. A test time recorded before and after, like [tests that went from 4h27 to 4 min 30](/en/resources/articles/ai-software-factory-fast-tests), gives a time per case. It isn't an ROI yet: the full cost still has to be counted.
+Take the measurement with a stopwatch, before you touch anything. A test time recorded before and after, like [tests that went from 4h27 to 4 min 30](/en/resources/articles/ai-software-factory-fast-tests), gives a time per case. It isn't an ROI yet: the [full cost](/en/resources/articles/ai-project-cost) still has to be counted.
 
 This step fits on one page. It carries a lot of weight when you defend the budget for the second project.
 

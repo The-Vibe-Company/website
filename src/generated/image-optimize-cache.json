@@ -241,6 +241,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/claude-desktop/cover.webp": {
+      "sourceHash": "f956055af7f26a687b6841e03b82212ec406220b078cc2d5d38cbe361773bb93",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/claude-opus-5-6/cover.webp": {
       "sourceHash": "15ec11763bdb3b62bda2954fee64753619b3624250adc72976fbc8fd83b7d86a",
       "targetUrl": null,
@@ -273,6 +278,11 @@
     },
     "content:/images/resources/context-engineering-agents-ia/cover.webp": {
       "sourceHash": "bd83b731c478ecddf9cb85c44c2f1e63a5cf483e2257b0543791d904ee95654e",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/cout-projet-ia/cover.webp": {
+      "sourceHash": "d37273b2560abb2c49525aff1a5a93da1076f02cc408b34a88b5211e62957caf",
       "targetUrl": null,
       "targetHash": null
     },
@@ -350,6 +360,11 @@
       "sourceHash": "5809540d1defac024144c7489d5aeb692f377bd336baf119806a12d70deb231f",
       "targetUrl": "/images/_optimized/resources/focus-skill-logo-svg/stack-logo.webp",
       "targetHash": "909dd86c07cecf2a32a4af2823aaf14f519cfe980966bceb636f5dea89f43a41"
+    },
+    "content:/images/resources/formation-claude-code/cover.webp": {
+      "sourceHash": "eb7789995299278b33ada60e194f8d3282c7ba7af14872856e99bca60fa0553a",
+      "targetUrl": null,
+      "targetHash": null
     },
     "content:/images/resources/fund-ai-project-france-cir-cii/decision-tree-fund-ai-project-france.png": {
       "sourceHash": "95f83a8cffec98172644e7a3ca6423162cc56801b0e39efd4d9160dcb53c84bf",
@@ -450,6 +465,11 @@
       "sourceHash": "27a9c0a152f7e6f22fa14d3fc00a72baf1533869da56f8befe49e1667ca328ea",
       "targetUrl": "/images/_optimized/resources/je-mappelle-victor/cover.webp",
       "targetHash": "7dba470ed704e6e5105188dc924ec62297011f90e75395822515ec932c03c81f"
+    },
+    "content:/images/resources/kimi-k3-2-flash/cover.webp": {
+      "sourceHash": "3bc39ead6cdd0a8ecf80e08270f320a5314cc9bcdc4abb6fdc610ecfe4b15a23",
+      "targetUrl": null,
+      "targetHash": null
     },
     "content:/images/resources/l-outil-qui-me-fait-gagner-du-temps/cover.png": {
       "sourceHash": "714c369f2443bc6bbc620828954b5b0f97d645ff37888a3b9ac2868c01dc10d9",
@@ -881,6 +901,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "og:/images/resources/claude-desktop/cover.webp": {
+      "sourceHash": "f956055af7f26a687b6841e03b82212ec406220b078cc2d5d38cbe361773bb93",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "og:/images/resources/claude-opus-5-6/cover.webp": {
       "sourceHash": "15ec11763bdb3b62bda2954fee64753619b3624250adc72976fbc8fd83b7d86a",
       "targetUrl": null,
@@ -903,6 +928,11 @@
     },
     "og:/images/resources/context-engineering-agents-ia/cover.webp": {
       "sourceHash": "bd83b731c478ecddf9cb85c44c2f1e63a5cf483e2257b0543791d904ee95654e",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/cout-projet-ia/cover.webp": {
+      "sourceHash": "d37273b2560abb2c49525aff1a5a93da1076f02cc408b34a88b5211e62957caf",
       "targetUrl": null,
       "targetHash": null
     },
@@ -933,6 +963,11 @@
     },
     "og:/images/resources/focus-skill-logo-svg/cover.png": {
       "sourceHash": "b1694317fee204d685d06b90d6510fcaf1e9546093262e6e77830df3a71a0154",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/formation-claude-code/cover.webp": {
+      "sourceHash": "eb7789995299278b33ada60e194f8d3282c7ba7af14872856e99bca60fa0553a",
       "targetUrl": null,
       "targetHash": null
     },
@@ -978,6 +1013,11 @@
     },
     "og:/images/resources/je-mappelle-victor/cover-mascotte.webp": {
       "sourceHash": "45ebcbefd168157d9f07df956976c9def463be1894f7e85427ddb169660598de",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/kimi-k3-2-flash/cover.webp": {
+      "sourceHash": "3bc39ead6cdd0a8ecf80e08270f320a5314cc9bcdc4abb6fdc610ecfe4b15a23",
       "targetUrl": null,
       "targetHash": null
     },

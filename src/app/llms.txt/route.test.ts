@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
+import { dataFor, downloadUrl, extensions } from "@/lib/data-hub";
 import { getAllContent } from "@/lib/content-source";
 import { getCustomers } from "@/lib/customers";
 import { PROJECT_SLUGS } from "@/lib/projects";
@@ -13,6 +14,16 @@ const french = text.split("## French canonical URLs")[1].split("## English canon
 const english = text.split("## English canonical URLs")[1];
 
 describe("llms.txt localized discovery", () => {
+  test.each(["fr", "en"])("%s lists nine datasets with all public exports", (locale) => {
+    const section = locale === "fr" ? french : english;
+    const { datasets } = dataFor(locale);
+    expect(datasets).toHaveLength(9);
+    for (const dataset of datasets) {
+      expect(section).toContain(dataset.slug);
+      for (const ext of extensions) expect(section).toContain(downloadUrl(dataset, ext));
+    }
+  });
+
   test("French core pages use their existing page metadata", () => {
     const expected = [
       ["/", fr.meta.homeTitle, fr.meta.description],

@@ -1,6 +1,7 @@
 import { describe, expect, setSystemTime, test } from "bun:test";
 import { contentPath, getAllContent } from "@/lib/content-source";
 import { CUSTOMER_SLUGS, getCustomer } from "@/lib/customers";
+import { dataFor } from "@/lib/data-hub";
 import { PROJECT_SLUGS } from "@/lib/projects";
 import { localizedAlternates } from "@/lib/site";
 import {
@@ -172,21 +173,46 @@ describe("sitemap", () => {
     // The /resources listing itself carries `latestContentDate` (sitemap.ts),
     // so it inherits that same exemption and the match must not require a
     // trailing slash.
-    setSystemTime(new Date("2026-12-22T00:00:00.000Z"));
-    const today = new Date("2026-12-22T23:59:59.999Z");
+    const today = new Date();
+    today.setUTCHours(23, 59, 59, 999);
     const futures = sitemap().filter(
       (entry) =>
         !/\/resources(\/|$)/.test(entry.url) &&
         (entry.lastModified as Date).getTime() > today.getTime(),
     );
-    setSystemTime();
 
     expect(futures).toEqual([]);
   });
 
-  test("the sitemap keeps its 188 URLs and every entry still declares x-default", () => {
+  test("lists only live Data pages with their verification dates and reciprocal alternates", () => {
+    const entries = sitemap().filter(({ url }) => /\/(fr|en)\/data(\/|$)/.test(url));
+    expect(entries).toHaveLength(20);
+    for (const [fr, en] of [
+      ["/fr/data", "/en/data"],
+      ["/fr/data/benchmarks-modeles-ia", "/en/data/ai-model-benchmarks"],
+      ["/fr/data/coding-agents", "/en/data/coding-agents"],
+      ["/fr/data/prix-modeles-ia", "/en/data/ai-model-pricing"],
+      ["/fr/data/prix-intelligence-ia", "/en/data/ai-price-vs-intelligence"],
+      ["/fr/data/sorties-modeles-ia", "/en/data/ai-model-releases"],
+      ["/fr/data/modeles-open-weight", "/en/data/open-weight-models"],
+      ["/fr/data/adoption-ia-entreprise", "/en/data/enterprise-ai-adoption"],
+      ["/fr/data/ia-souveraine", "/en/data/sovereign-ai"],
+      ["/fr/data/cout-projet-ia", "/en/data/ai-project-cost"],
+    ]) {
+      for (const path of [fr, en]) {
+        const { datasets } = dataFor(path === fr ? "fr" : "en");
+        const date = datasets.find((d) => d.slug === path)?.version ?? datasets.map((d) => d.version).sort().at(-1)!;
+        expect(entries.find(({ url }) => url === SITE + path)).toMatchObject({
+          lastModified: new Date(date),
+          alternates: { languages: { fr: SITE + fr, en: SITE + en, "x-default": SITE + fr } },
+        });
+      }
+    }
+  });
+
+  test("the sitemap keeps its 216 URLs and every entry still declares x-default", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(188);
+    expect(entries).toHaveLength(216);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");
@@ -263,20 +289,21 @@ describe("sitemap", () => {
   });
 
   test("lists the contact page and the privacy policy in both languages, with x-default", () => {
-    const urls = sitemap().map((entry) => entry.url);
+    const entries = sitemap();
+    const urls = entries.map((entry) => entry.url);
     for (const url of ["/fr/contact", "/en/contact", "/fr/confidentialite", "/en/privacy"]) {
       expect(urls).toContain(`${SITE}${url}`);
     }
     expect(urls).not.toContain(`${SITE}/fr/privacy`);
     expect(urls).not.toContain(`${SITE}/en/confidentialite`);
 
-    const privacy = sitemap().find((entry) => entry.url === `${SITE}/en/privacy`);
+    const privacy = entries.find((entry) => entry.url === `${SITE}/en/privacy`);
     expect(privacy?.alternates?.languages).toEqual({
       fr: `${SITE}/fr/confidentialite`,
       en: `${SITE}/en/privacy`,
       "x-default": `${SITE}/fr/confidentialite`,
     });
-    const contact = sitemap().find((entry) => entry.url === `${SITE}/fr/contact`);
+    const contact = entries.find((entry) => entry.url === `${SITE}/fr/contact`);
     expect(contact?.alternates?.languages).toEqual({
       fr: `${SITE}/fr/contact`,
       en: `${SITE}/en/contact`,

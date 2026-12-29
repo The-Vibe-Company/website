@@ -99,6 +99,10 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/resources/claude-desktop/cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
   "/images/resources/claude-opus-5-6/cover.webp": {
     "width": 1536,
     "height": 1024
@@ -118,6 +122,10 @@
   "/images/resources/context-engineering-agents-ia/cover.webp": {
     "width": 1280,
     "height": 720
+  },
+  "/images/resources/cout-projet-ia/cover.webp": {
+    "width": 1536,
+    "height": 1024
   },
   "/images/resources/deployer-claude-code-entreprise/cover-mascotte-v3.webp": {
     "width": 1536,
@@ -140,6 +148,10 @@
     "height": 864
   },
   "/images/resources/focus-skill-logo-svg/cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/resources/formation-claude-code/cover.webp": {
     "width": 1536,
     "height": 1024
   },
@@ -176,6 +188,10 @@
     "height": 1024
   },
   "/images/resources/je-mappelle-victor/cover-mascotte.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/resources/kimi-k3-2-flash/cover.webp": {
     "width": 1536,
     "height": 1024
   },
