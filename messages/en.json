@@ -249,32 +249,32 @@
       "slides": {
         "monkaApp": {
           "name": "Monka",
-          "title": "The app that helps people who care for a loved one",
+          "title": "The app that supports caregivers every day",
           "caption": "Healthcare"
         },
         "ensemble": {
           "name": "Coup de Pâtes",
-          "title": "The employee app, with walking challenges between teams",
+          "title": "The internal app that brings employees together",
           "caption": "Food"
         },
         "lifeline": {
           "name": "Monka",
-          "title": "The software nurses work in: case files, calendar, messages",
+          "title": "The nurses' software, with all their caregiver follow-up in one place",
           "caption": "Healthcare"
         },
         "catalogue": {
           "name": "Coup de Pâtes",
-          "title": "An AI that proofreads the catalogue and checks every correction was made",
+          "title": "The AI that keeps mistakes out of the catalogue",
           "caption": "Food"
         },
         "afp": {
           "name": "AFP",
-          "title": "An AI to help journalists follow the news and search the archives",
+          "title": "An AI to look for information, where journalists keep the final say",
           "caption": "News · a €4M France 2030 project"
         },
         "zapa": {
           "name": "Zapa",
-          "title": "An AI that prepares customer service replies",
+          "title": "The AI that takes the load off customer service by preparing its replies",
           "caption": "Fashion"
         },
         "theodo": {

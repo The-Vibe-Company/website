@@ -249,32 +249,32 @@
       "slides": {
         "monkaApp": {
           "name": "Monka",
-          "title": "L’appli qui aide les personnes qui prennent soin d’un proche",
+          "title": "L’appli qui accompagne les aidants au quotidien",
           "caption": "Santé"
         },
         "ensemble": {
           "name": "Coup de Pâtes",
-          "title": "L’appli des salariés, avec des défis de marche entre équipes",
+          "title": "L’appli interne qui rassemble les collaborateurs",
           "caption": "Agroalimentaire"
         },
         "lifeline": {
           "name": "Monka",
-          "title": "Le logiciel des infirmières : suivi des dossiers, agenda, messages",
+          "title": "Le logiciel des infirmières, avec tout le suivi des aidants au même endroit",
           "caption": "Santé"
         },
         "catalogue": {
           "name": "Coup de Pâtes",
-          "title": "Une IA qui relit le catalogue et vérifie que chaque correction est faite",
+          "title": "L’IA qui évite que le catalogue parte avec des erreurs",
           "caption": "Agroalimentaire"
         },
         "afp": {
           "name": "AFP",
-          "title": "Une IA pour aider les journalistes à suivre l’actualité et à chercher dans les archives",
+          "title": "Une IA pour chercher l’info, où les journalistes gardent le dernier mot",
           "caption": "Presse · projet France 2030 de 4 M€"
         },
         "zapa": {
           "name": "Zapa",
-          "title": "Une IA qui prépare les réponses du service client",
+          "title": "L’IA qui soulage le service client en préparant ses réponses",
           "caption": "Mode"
         },
         "theodo": {
