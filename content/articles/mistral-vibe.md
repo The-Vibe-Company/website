@@ -19,7 +19,7 @@ ogImage: /images/resources/mistral-vibe/cover.webp
 
 *Mis à jour le 29 décembre 2026.*
 
-Stan Girard n'utilise pas Mistral Vibe. Cette analyse croise la documentation de Mistral, les articles de presse et les témoignages publics de développeurs.
+Cette analyse croise la documentation de Mistral, les articles de presse et les témoignages publics de développeurs.
 
 ## Que comprend Mistral Vibe et combien coûte chaque offre ?
 

@@ -19,7 +19,7 @@ At $14.99 a month, Mistral Vibe Pro is worth trying for debugging and code revie
 
 *Updated December 29, 2026.*
 
-Stan Girard doesn't use Mistral Vibe. This review draws on Mistral's documentation, press coverage and developers' public accounts.
+This review draws on Mistral's documentation, press coverage and developers' public accounts.
 
 ## What does Mistral Vibe include and what does each plan cost?
 
