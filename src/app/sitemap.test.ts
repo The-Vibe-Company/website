@@ -210,9 +210,9 @@ describe("sitemap", () => {
     }
   });
 
-  test("the sitemap keeps its 212 URLs and every entry still declares x-default", () => {
+  test("the sitemap keeps its 214 URLs and every entry still declares x-default", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(212);
+    expect(entries).toHaveLength(214);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");

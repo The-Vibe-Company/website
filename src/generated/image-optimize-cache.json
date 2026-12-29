@@ -241,6 +241,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/claude-desktop/cover.webp": {
+      "sourceHash": "f956055af7f26a687b6841e03b82212ec406220b078cc2d5d38cbe361773bb93",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/claude-opus-5-6/cover.webp": {
       "sourceHash": "15ec11763bdb3b62bda2954fee64753619b3624250adc72976fbc8fd83b7d86a",
       "targetUrl": null,
@@ -893,6 +898,11 @@
     },
     "og:/images/resources/claude-code-prix/cover-mascotte.webp": {
       "sourceHash": "79b4f256f9d4937f9f465e2cb838d0bf346562a585a785a60c67fa22793274b4",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/claude-desktop/cover.webp": {
+      "sourceHash": "f956055af7f26a687b6841e03b82212ec406220b078cc2d5d38cbe361773bb93",
       "targetUrl": null,
       "targetHash": null
     },
