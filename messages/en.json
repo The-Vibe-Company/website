@@ -209,8 +209,8 @@
       }
     },
     "journey": {
-      "kicker": "Method",
-      "title": "How we work.",
+      "kicker": "How we work",
+      "title": "With you from start to finish.",
       "stepsLabel": "The project's steps",
       "optional": "Optional",
       "steps": {

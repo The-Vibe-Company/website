@@ -6,8 +6,8 @@ import { splitPath, TEAM_PATHS } from "@/lib/site";
 import { TEAM_MEMBERS, teamAvatar } from "@/lib/team";
 
 /**
- * How a project runs, between the offers and the work. The title only names
- * the section, it promises nothing: under it, the steps as one short line
+ * How a project runs, between the offers and the work. A one-line
+ * title, and what it means right under it: the steps as one short line
  * (an optional audit first, drawn with an empty square), then the faces
  * of that team, leading to their page. An ink band in the orange light, like the client quote.
  */
@@ -35,7 +35,7 @@ export function Journey() {
         </span>
         <h2
           id="parcours-title"
-          className="m-0 mt-6 text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-foreground"
+          className="m-0 mt-6 text-balance text-[clamp(1.9rem,4.6vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-foreground"
         >
           {t("title")}
         </h2>

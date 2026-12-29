@@ -209,8 +209,8 @@
       }
     },
     "journey": {
-      "kicker": "Méthode",
-      "title": "Comment on travaille.",
+      "kicker": "Comment on travaille",
+      "title": "Un accompagnement de bout en bout.",
       "stepsLabel": "Les étapes du projet",
       "optional": "Facultatif",
       "steps": {
