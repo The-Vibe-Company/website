@@ -21,6 +21,8 @@ Yet a test run on December 3, 2026 on a clean Linux environment gave two results
 
 This guide gives the commands per system and the real output of that test. It then covers what makes every machine identical: the update channel (the stream of versions a machine receives), the account, the repository files and managed settings, the ones the organization enforces.
 
+If you prefer to use Claude without a terminal, read about [installing Claude Desktop on a PC](/en/resources/articles/claude-desktop-guide).
+
 *Updated December 3, 2026.*
 
 ## Claude Code installation: which command for each system?

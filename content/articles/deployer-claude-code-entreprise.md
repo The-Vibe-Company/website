@@ -21,6 +21,8 @@ Pour déployer Claude Code sur 50 à 500 postes, imposez vos règles via les ré
 
 [Installer Claude Code sur un poste](/fr/resources/articles/claude-code-installation) prend quelques minutes. Le déployer à l'échelle d'une DSI avec des règles validées par la sécurité demande une méthode claire. Tout ce qui concerne le produit vient de la [documentation officielle de Claude Code](https://code.claude.com/docs/en/settings). Relisez-la avant de déployer, car les réglages évoluent vite.
 
+Si une partie de vos équipes utilise surtout le chat, le guide [Claude Desktop pour les équipes](/fr/resources/articles/claude-desktop) présente les fonctions gratuites et les contrôles disponibles.
+
 :::summary{title="En bref"}
 - Les réglages gérés côté serveur demandent Claude for Teams ou Enterprise ; un parc équipé d'un MDM peut déployer les règles au niveau de l'OS.
 - Les règles managées priment sur les fichiers utilisateur et projet : un développeur peut les durcir, sans les assouplir.

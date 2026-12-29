@@ -21,6 +21,8 @@ Un test mené le 3 décembre 2026 sur un environnement Linux vierge a pourtant d
 
 Ce guide donne les commandes par système et la sortie réelle de ce test. Il détaille ensuite ce qui rend chaque poste identique : le canal de mise à jour (la file de versions qu'un poste reçoit), le compte, les fichiers du dépôt et les réglages managés, ceux que l'organisation impose.
 
+Pour utiliser Claude sans terminal, consultez le guide sur [Claude Desktop et son installation sur PC](/fr/resources/articles/claude-desktop).
+
 *Mis à jour le 3 décembre 2026.*
 
 ## Claude Code installation : quelle commande selon le système ?

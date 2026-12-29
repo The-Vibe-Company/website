@@ -21,6 +21,8 @@ Claude vs ChatGPT vs Copilot en entreprise : choisissez ChatGPT Enterprise si le
 
 Prenons une entreprise de 50 personnes, équipée de Microsoft 365, qui veut un assistant IA pour tout le monde. Elle servira de fil rouge. Son premier test dépend de ce qu'elle exige d'abord.
 
+Pour essayer l'assistant d'Anthropic sur un ordinateur, voyez [ce que permet Claude Desktop gratuitement](/fr/resources/articles/claude-desktop).
+
 - **Vous voulez une administration avancée à prix affiché : testez Claude.** Claude Team couvre de 2 à 150 personnes, et Claude Enterprise ajoute la gestion automatisée des comptes et les journaux d'audit, à partir de 20 sièges, en libre-service.
 - **Vous devez garder stockage et inférence en Europe : testez ChatGPT Enterprise ou Copilot.** OpenAI documente les deux pour ses clients Enterprise éligibles, sur devis. Microsoft garde le trafic Copilot dans l'EU Data Boundary, sauf les modèles d'Anthropic et la recherche web.
 - **Vos équipes vivent dans Word, Excel, Outlook et Teams : testez Microsoft 365 Copilot.** Copilot Chat est déjà inclus sans frais supplémentaires avec un abonnement Microsoft 365 éligible, et la licence payante vient ensuite.

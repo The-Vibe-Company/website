@@ -21,6 +21,8 @@ To roll out Claude Code across 50 to 500 developers, enforce organization rules 
 
 [Installing Claude Code on one laptop](/en/resources/articles/claude-code-installation-teams) takes minutes. Rolling it out across an engineering organization under rules your security team accepts takes a structured plan. Every product detail below comes from the [official Claude Code documentation](https://code.claude.com/docs/en/settings). Check it again before you deploy, because settings evolve quickly.
 
+For employees who mainly use chat, see [Claude Desktop's free and paid features](/en/resources/articles/claude-desktop-guide).
+
 :::summary{title="In short"}
 - Server-managed settings require Claude for Teams or Enterprise; organizations with an MDM can deploy OS-level endpoint policies instead.
 - Managed rules override user and project files, so developers can tighten permissions without loosening them.
