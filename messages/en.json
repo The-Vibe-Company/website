@@ -209,9 +209,8 @@
       }
     },
     "journey": {
-      "kicker": "How we work",
-      "title": "Your project in six steps.",
-      "lede": "The same team works with you from scoping to training.",
+      "kicker": "Method",
+      "title": "How we work.",
       "stepsLabel": "The project's steps",
       "optional": "Optional",
       "steps": {
