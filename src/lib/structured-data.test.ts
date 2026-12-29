@@ -623,6 +623,31 @@ describe("articles", () => {
     ]);
   });
 
+  test("a FAQ answer keeps code lines without the fences or language label", () => {
+    const markdown = [
+      "## FAQ",
+      "",
+      "### How do I install it?",
+      "",
+      "Run these commands.",
+      "",
+      "```bash",
+      "sudo apt update",
+      "sudo apt install ./claude-desktop.deb",
+      "```",
+      "",
+      "Then open **Claude**.",
+      "",
+      "## Next steps",
+    ].join("\n");
+    expect(extractMarkdownFaq(markdown)).toEqual([
+      {
+        question: "How do I install it?",
+        answer: "Run these commands.\nsudo apt update\nsudo apt install ./claude-desktop.deb\nThen open Claude.",
+      },
+    ]);
+  });
+
   test("an article without a FAQ section gets no FAQPage", () => {
     expect(extractMarkdownFaq("## Intro\n\nText.\n\n## Next\n\n**Not a question**\nBody.")).toEqual([]);
     expect(faqPageSchema([])).toBeNull();

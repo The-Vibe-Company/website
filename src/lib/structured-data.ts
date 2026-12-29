@@ -391,7 +391,7 @@ export function extractMarkdownFaq(markdown: string): FaqItem[] {
       answer: item.answer
         .join("\n")
         .split(/\n\s*\n/)
-        .map((paragraph) => markdownToText(paragraph))
+        .map((paragraph) => fencedCodeText(paragraph) ?? markdownToText(paragraph))
         .filter(Boolean)
         .join("\n"),
     }))
@@ -411,6 +411,12 @@ function firstBlock(lines: string[]): string[] {
     block.push(line);
   }
   return block;
+}
+
+/** The text of a fenced code block, its fences and language dropped; null for any other paragraph. */
+function fencedCodeText(paragraph: string): string | null {
+  const code = paragraph.trim().match(/^```\w*\s*\n([\s\S]*?)\n```$/);
+  return code ? code[1] : null;
 }
 
 /** Inline Markdown to the text it renders: links, emphasis and code marks dropped. */
