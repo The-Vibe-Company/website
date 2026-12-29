@@ -23,6 +23,8 @@ Claude Opus 5.6, sorti le 21 décembre 2026 par Anthropic, coûte 4 $ par millio
 
 Anthropic a lancé Claude Opus 5.6 et Claude Sonnet 5.6 le même jour, d'après [son annonce officielle](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) (lue le 22 décembre 2026). La [fiche technique du modèle](https://platform.claude.com/docs/en/models/opus-5-6/overview) (lue le 22 décembre 2026) indique une fenêtre de contexte de 1 000 000 tokens et une sortie maximale de 128 000 tokens. Le prix par token reste celui d'Opus 5.5.
 
+La [chronologie des sorties de modèles IA](/fr/data/sorties-modeles-ia) situe ce lancement par rapport aux annonces concurrentes.
+
 Anthropic vise le code agentique de longue durée et le travail documentaire dense, en finance ou en droit. L'identifiant API est `claude-opus-5-6` ; Amazon Bedrock utilise `global.anthropic.claude-opus-5-6`. Le [guide des prix et de l'accès entreprise à l'API Claude](/fr/resources/articles/claude-api-prix-acces-entreprise) détaille les modalités d'accès.
 
 ## Que valent les benchmarks de Claude Opus 5.6 face à GPT-6.3 Astra et Gemini 4 Neon ?
@@ -40,6 +42,8 @@ Gemini 4 Neon garde la tête sur AutomationBench 1.5 (workflows métier), avec 7
 | Gemini 4 Neon | 46,2 % (effort High) | 65,2 % | 71,0 % | 1719 | n.c. |
 
 Sauf mention contraire, scores au niveau d'effort le plus élevé publié pour chaque modèle. « n.c. » signale une valeur absente des sources Anthropic citées, et l'éditeur publie lui-même ces scores. Pour des [agents IA en production](/fr/agents-ia-production) qui enchaînent des tâches métier, l'écart sur AutomationBench justifie un essai comparatif.
+
+Les [données sur les modèles IA](/fr/data) permettent de comparer ces scores aux prix des API.
 
 ## Combien coûte Claude Opus 5.6 sur une charge réelle ?
 

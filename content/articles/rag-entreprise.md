@@ -118,6 +118,8 @@ Si vos documents sont dans Microsoft 365 ou Google Workspace et que les question
 
 Le sur-mesure se justifie quand la bonne réponse dépend de vos systèmes internes, de règles métier ou de droits fins. Ou quand les données ne doivent pas quitter votre infrastructure. Pour les données de santé, l'hébergement doit être certifié HDS. On explique ce cadre dans [IA et données de santé : ce que l'HDS impose vraiment](/fr/resources/articles/ia-donnees-de-sante-hds).
 
+Pour budgéter le sur-mesure, distinguez les [postes de coût d’un projet IA](/fr/data/cout-projet-ia).
+
 Pour l'auto-hébergement, notre moteur de recherche open source [Quivr](/fr/portfolio/quivr) combine recherche par mots-clés et par vecteurs, montre le passage exact et s'expose aux agents via MCP. Il tourne sur vos serveurs. Il est encore en phase d'évaluation, avec une API qui peut changer.
 
 ## Par où commencer un RAG documentaire en entreprise ?

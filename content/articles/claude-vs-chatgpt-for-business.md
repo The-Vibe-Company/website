@@ -21,6 +21,8 @@ Claude vs ChatGPT vs Copilot for business: pick ChatGPT Enterprise if storage an
 
 Take a 50-person company that runs on Microsoft 365 and wants an AI assistant for everyone. It will serve as the running example, and its first trial depends on what it needs most.
 
+[Enterprise AI adoption](/en/data/enterprise-ai-adoption) also varies by headcount.
+
 To try Anthropic's assistant on a computer first, see [what you can do with Claude Desktop](/en/resources/articles/claude-desktop-guide).
 
 - **You want advanced administration at a listed price: try Claude.** Claude Team covers 2 to 150 people, and Claude Enterprise adds automated account management and audit logs, from 20 seats, self-serve.
@@ -93,6 +95,8 @@ The default setting can move. On November 10, 2026, [The Register ran the headli
 ## On your data, Europe separates the three vendors
 
 Your security lead and your data protection officer will ask three questions. Does your content train the models? Where is it stored? Where does inference run, meaning the computing of each answer?
+
+The [sovereign AI dataset](/en/data/sovereign-ai) tracks European computing capacity.
 
 **Claude.** Anthropic's pricing page states, for Team and for Enterprise, that your content is not used for model training by default. On location, [the API documentation](https://platform.claude.com/docs/en/manage-claude/data-residency) offers global, the default, or the United States for inference, and the United States alone for storage. For Europe, [Anthropic points to AWS Bedrock and GCP Vertex](https://claude.com/regional-compliance), whose regional endpoints keep storage and processing in the chosen region. Those are cloud platforms, and the pages read describe no European option for the Claude Team app.
 

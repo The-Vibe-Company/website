@@ -90,6 +90,8 @@ Comme le centre d'aide ne décrit aucune migration d'un espace existant, une ETI
 
 Claude Team affiche les mêmes prix que ChatGPT Business. Microsoft 365 Copilot Business coûte 18 $ par mois avec engagement annuel jusqu’au 31 décembre 2026.
 
+Les [comparatifs IA](/fr/data) couvrent aussi les tarifs des API et des agents de code.
+
 Ces prix en dollars proviennent des pages américaines consultées le 11 novembre 2026. Les tarifs français ne figurent pas dans ce relevé.
 
 | Au 11 novembre 2026 (USD) | Taille d'équipe | Prix par siège et par mois | SCIM | Minimum |
@@ -131,6 +133,8 @@ Le 29 octobre 2026, OpenAI a augmenté l'usage Work et Codex inclus dans les si�
 Recensez les usages et fixez les règles d’accès avant d’inviter les équipes. Procédez en quatre étapes.
 
 **1. Faire l'inventaire.** Listez qui utilise déjà quoi, avec quels comptes et sur quelles données. Un sondage interne court suffit souvent à mesurer l'étendue du shadow IA.
+
+Les [taux d’adoption de l’IA par secteur](/fr/data/adoption-ia-entreprise) donnent un point de comparaison externe.
 
 **2. Poser les règles avant d'inviter.** Pour Enterprise, OpenAI recommande de configurer le SSO et le SCIM avant d'ouvrir l'accès largement, et de désactiver la création automatique de comptes si vous gérez les accès par l'annuaire ([quickstart Enterprise](https://help.openai.com/en/articles/20001264-chatgpt-enterprise-admin-quickstart)). Signez le DPA et écrivez une charte courte, qui dit ce qui peut entrer dans ChatGPT, ce qui n'y entre jamais, et qui peut accéder aux conversations.
 

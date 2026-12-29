@@ -33,6 +33,8 @@ Le ROI et le délai de retour se calculent à partir de ces cinq chiffres.
 
 Faute de chiffre relevé avant le lancement, un gain ne se compare à rien. Les enquêtes ci-dessous mesurent l'écart entre l'usage de l'IA et le retour prouvé.
 
+Les [chiffres de l’adoption de l’IA en entreprise](/fr/data/adoption-ia-entreprise) distinguent les usages selon la taille des entreprises.
+
 Le [Global AI Pulse de KPMG](https://kpmg.com/fr/fr/media/press-releases/2026/05/ai-pulse-survey-2026.html), édition T1 2026, a été mené du 19 février au 17 mars 2026 auprès de 2 110 dirigeants dans 20 pays. Seules 8 % des entreprises interrogées y affichent un retour sur investissement mesurable. Pourtant, 95 % ont une stratégie IA, et 64 % disent en tirer des bénéfices réels.
 
 D'autres enquêtes vont dans le même sens. Dans l'[étude CEO 2025 d'IBM](https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles), menée auprès de 2 000 dirigeants, seules 25 % des initiatives IA ont atteint le ROI attendu, et 16 % ont été déployées à l'échelle de l'entreprise. Dans [l'enquête State of AI 2025 de McKinsey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025), 39 % des répondants attribuent à l'IA un effet sur le résultat opérationnel (EBIT). Pour la plupart, cet effet reste sous 5 % de l'EBIT.
@@ -121,6 +123,8 @@ Certains gains se chiffrent mal. C'est le cas de la satisfaction des clients, d'
 ## Quelle formule donne le ROI et le délai de retour ?
 
 Le ROI divise le gain net par le coût complet. Le délai de retour divise l'investissement de départ par le gain net mensuel.
+
+Comparez ce délai aux [délais de retour observés sur les projets IA](/fr/data/cout-projet-ia).
 
 Les cinq chiffres suffisent pour calculer le ROI et le délai de retour :
 

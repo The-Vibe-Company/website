@@ -118,6 +118,8 @@ If your documents live in Microsoft 365 or Google Workspace and the questions ar
 
 Custom work pays off when the right answer depends on internal systems, business rules or fine-grained permissions. Or when the data can't leave your infrastructure. In France, health data has to sit with an [HDS-certified host](/en/resources/articles/hds-hosting-for-ai), which we cover in [AI and health data: what HDS really requires](/en/resources/articles/ai-health-data-hds-france).
 
+For a custom build, budget separately for each [AI project cost category](/en/data/ai-project-cost).
+
 If you want to self-host, our open-source search engine [Quivr](/en/portfolio/quivr) combines keyword and vector search, shows the exact passage, and plugs into agents through MCP. It runs on your own servers. It's still in evaluation, with an API that may change.
 
 ## Where to start a document RAG in a company?

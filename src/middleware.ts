@@ -35,6 +35,13 @@ function withoutLocalePrefix(pathname: string): string {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Global trailing slash redirects are disabled for legacy routes.
+  if (/^\/(fr|en)\/data(?:\/[^/]+)?\/$/.test(pathname)) {
+    const url = new URL(request.url);
+    url.pathname = pathname.slice(0, -1);
+    return NextResponse.redirect(url, 308);
+  }
+
   // Separate route/cache entry for Markdown. Leave HTML, RSC navigation and
   // Server Actions on their existing next-intl/SSG paths.
   if (

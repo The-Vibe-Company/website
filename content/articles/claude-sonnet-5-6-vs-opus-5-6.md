@@ -23,6 +23,8 @@ Claude Sonnet 5.6, released on December 21, 2026, targets well-scoped tasks and 
 
 Anthropic launched Sonnet 5.6 on December 21, 2026, per [its official announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) (read 2026-12-22). The [model overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) (read 2026-12-22) sets no retirement before December 21, 2027.
 
+The [AI model timeline](/en/data/ai-model-releases) tracks successive Claude releases.
+
 Sonnet 5.6 becomes the default model on the claude.ai Free plan, on web and on mobile (iOS, Android). Opus 5.6 stays on paid plans only. Sonnet 5.6 combines speed and intelligence for well-scoped coding, agent, and enterprise workloads. Anthropic describes it as more dependable on high-volume work. According to early testers, its everyday responses are clearer and easier to read than those of Sonnet 5.5.
 
 The spec sheet fits in four lines:
@@ -51,6 +53,8 @@ Unless noted, scores use each model's highest reported effort setting. Anthropic
 Two results outside the table stand out. On BenchCAD 2.1 (visual reasoning with tools), Sonnet 5.6 reaches 82.0%, versus 60.9% for Sonnet 5.5. On HealthBench Professional, it scores 76.1%.
 
 Not everything improves: Sonnet 5.6 slips slightly on Terminal-Bench 4.1 against Sonnet 5.5, and Gemini 4 Neon stays well ahead on AutomationBench 1.5.
+
+To weigh cost against performance, check the [AI model comparisons](/en/data).
 
 ## What does Claude Sonnet 5.6 cost on the API, and which limits apply?
 

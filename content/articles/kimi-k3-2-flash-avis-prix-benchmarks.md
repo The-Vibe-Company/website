@@ -25,6 +25,8 @@ Kimi K3.2 Flash est le premier modèle Flash de Moonshot AI : plus petit, pensé
 
 [L'annonce officielle de Moonshot AI](https://www.kimi.ai/blog/kimi-k3-2-flash) date du 22 décembre 2026, avec un déploiement progressif étalé sur douze heures. La fiche technique est courte. Fenêtre de contexte d'un million de tokens. Entrée texte, image et vidéo native, sortie en texte seul. Moonshot dit aussi avoir adapté le modèle à plusieurs puces, dont la Huawei Ascend 950DT et la T-Head Zhenwu M890.
 
+La [chronologie des sorties de modèles IA](/fr/data/sorties-modeles-ia) permet de comparer le rythme des annonces par éditeur.
+
 Côté accès, la situation est moins confortable. Au 24 décembre 2026, le modèle tourne dans Kimi.ai, dans l'application mobile (iOS, Android, HarmonyOS), dans Kimi Work sur Windows et macOS, et dans Kimi Code via la commande `/model`. L'API et les poids ouverts sont annoncés « dans les prochaines semaines ». Aucune date précise.
 
 Moonshot admet lui-même qu'un écart subsiste avec d'autres modèles frontier. J'apprécie cette franchise. L'éditeur recommande d'ailleurs une architecture à deux étages : K3.1 Pro planifie, découpe et relit le code, pendant que K3.2 Flash travaille en sous-agents parallèles sur l'exploration, l'implémentation et les tests. Le rôle est donc fixé dès l'annonce.
@@ -81,6 +83,8 @@ Ces défauts se gèrent. Le dernier relève d'ailleurs du [context engineering p
 Les manques pratiques, eux, ne se contournent pas. Pas d'API publique, et aucune date d'ouverture. Pas de poids ni de licence, qui seront annoncés ensemble selon Artificial Analysis. Pas de taille de modèle, donc pas d'exigences VRAM connues. Sur sa [fiche modèle](https://artificialanalysis.ai/models/kimi-k3-2-flash), Artificial Analysis affiche d'ailleurs « No publicly available API » et aucune mesure de temps d'inférence par tâche (N/A).
 
 Je ne mettrais pas ce modèle dans une feuille de route ferme avant ces annonces.
+
+Pour les alternatives déjà documentées, comparez les [licences des modèles open-weight](/fr/data/modeles-open-weight).
 
 ## Où placer Kimi K3.2 Flash dans une stack d'agents IA ?
 

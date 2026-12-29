@@ -42,13 +42,15 @@ export type Chapter = Omit<BaseChapter, "stats"> & { stats: Stat[] };
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
 export type Hub = typeof DATA_HUBS.fr;
 
+export const DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/";
+
 export type PublicDataset = Omit<Dataset, "internalLinks">;
 export function toPublicDataset({
   internalLinks: _private,
   ...data
-}: Dataset): PublicDataset {
+}: Dataset): PublicDataset & { license: typeof DATA_LICENSE } {
   void _private;
-  return data;
+  return { ...data, license: DATA_LICENSE };
 }
 
 export const DATASETS: Record<string, Record<Locale, Dataset>> = {
@@ -167,6 +169,7 @@ export function datasetToMarkdown(data: PublicDataset) {
       ),
     ].join(", "),
     license: data.jsonLd.datasetLicense,
+    dataLicense: DATA_LICENSE,
   };
   const pricing = data.chapters.some((c) =>
     c.stats.some((s) => s.kind === "api"),
@@ -300,8 +303,29 @@ export function dataAlternates({
   };
 }
 
+function dataImage(page: Hub | PublicDataset) {
+  const path = `/og${page.slug}.jpg`;
+  if ("chapters" in page) {
+    const { label, figure } = highlights(page)[0];
+    return { path, alt: `${label} · ${figure}` };
+  }
+  const count = publicDataFor(page.locale).datasets.reduce(
+    (sum, dataset) => sum + dataset.statsCount, 0,
+  );
+  const unit = page.locale === "fr" ? "données vérifiées" : "verified data points";
+  return { path, alt: `${page.title} · ${count} ${unit}` };
+}
+
 export function dataMetadata(page: Hub | PublicDataset): Metadata {
   const { locale, seoTitle: title, seoDescription: description } = page;
+  const image = dataImage(page);
+  const social = localizedSocialMetadata({
+    locale,
+    path: page.slug.slice(locale.length + 1),
+    title,
+    description,
+    image: { ...image, width: 1200, height: 630, type: "image/jpeg" },
+  });
   return {
     title: { absolute: title },
     description,
@@ -319,12 +343,11 @@ export function dataMetadata(page: Hub | PublicDataset): Metadata {
         ]),
       ),
     },
-    ...localizedSocialMetadata({
-      locale,
-      path: page.slug.slice(locale.length + 1),
-      title,
-      description,
-    }),
+    ...social,
+    twitter: {
+      ...social.twitter,
+      images: [{ url: absoluteUrl(image.path), alt: image.alt }],
+    },
   };
 }
 
@@ -340,16 +363,19 @@ export function dataSchemas(page: Hub | PublicDataset) {
   if (!detail)
     return [
       crumbs,
-      collectionPageSchema({
-        url,
-        name,
-        description,
-        language: locale,
-        items: publicDataFor(locale).datasets.map((p) => ({
-          name: p.title,
-          url: absoluteUrl(p.slug),
-        })),
-      }),
+      {
+        ...collectionPageSchema({
+          url,
+          name,
+          description,
+          language: locale,
+          items: publicDataFor(locale).datasets.map((p) => ({
+            name: p.title,
+            url: absoluteUrl(p.slug),
+          })),
+        }),
+        image: absoluteUrl(dataImage(page).path),
+      },
       ...publicDataFor(locale).datasets.map(datasetSchema),
     ];
   return [
@@ -364,6 +390,7 @@ export function dataSchemas(page: Hub | PublicDataset) {
       title: name,
       summary: description,
       language: locale,
+      imageUrl: absoluteUrl(dataImage(page).path),
       publishedAt: page.methodology.changelog.map((c) => c.date).sort()[0],
       dateModified: page.version,
     }),
@@ -376,6 +403,8 @@ function datasetSchema(page: PublicDataset) {
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
+    license: DATA_LICENSE,
+    image: absoluteUrl(dataImage(page).path),
     name,
     description,
     url,

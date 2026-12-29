@@ -106,6 +106,8 @@ Legitimate red teaming and penetration testing go through Mistral's Cyber Progra
 
 The [LICENSE.md file](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md) (read 2026-12-23) defines the Mistral 5 Ecosystem Open-Weight License. It is a modified MIT license. Use is free, commercial or not.
 
+[Open-weight model licenses](/en/data/open-weight-models) vary by publisher.
+
 Section 2 sets two exceptions, covering the model and its derivative works.
 
 - The licensee, or any affiliate, operates a Model-as-a-Service (MaaS) business.

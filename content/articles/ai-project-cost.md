@@ -38,6 +38,8 @@ Give each supplier the same scenario. The CRM saves a quote. The connection drop
 
 The **build** pays for data preparation, integrations, business rules and the initial test suite. The **run budget** covers API usage, hosting, connector maintenance and staff time spent reviewing quotes.
 
+The [AI project cost breakdown](/en/data/ai-project-cost) helps estimate each budget item.
+
 Follow one quote through approval. The agent reads the request, searches the catalogue and feeds the results back into the model. A product code is missing. The agent searches again. Each pass adds input and output tokens. Providers can also bill reasoning tokens as output, even if the rep sees a short reply.
 
 December 2026 API prices are in dollars per million tokens. To reconcile conflicting contract terms with [Claude Opus 5.6](https://platform.claude.com/docs/en/about-claude/pricing), budget $4 for input and $20 for output. Drafting a proposal with Claude Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens.

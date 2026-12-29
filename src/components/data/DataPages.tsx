@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { TopNav } from "@/components/TopNav";
@@ -5,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { JsonLd } from "@/components/JsonLd";
 import {
+  DATA_LICENSE,
   extensions,
   datasetToMarkdown,
   toPublicDataset,
@@ -432,7 +434,23 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
               </li>
             ))}
           </ul>
+          {(slug === "/fr/data/cout-projet-ia" || slug === "/en/data/ai-project-cost") && (
+            <p className="mb-6">
+              {fr ? (
+                <>Le guide du <Link className={link} href="/fr/resources/articles/cout-projet-ia">coût d’un projet IA</Link> détaille les budgets par étape.</>
+              ) : (
+                <>The <Link className={link} href="/en/resources/articles/ai-project-cost">AI project cost guide</Link> breaks down budgets by stage.</>
+              )}
+            </p>
+          )}
           <DeveloperAccess detail data={data} />
+          <p className="mt-4 text-sm text-soft-foreground">
+            {fr ? "Données sous licence " : "Data licensed under "}
+            <a className={link} href={DATA_LICENSE}>CC BY 4.0</a>
+            {fr
+              ? " : réutilisation libre et gratuite avec citation de la source (The Vibe Company)"
+              : ": free reuse with attribution to the source (The Vibe Company)"}
+          </p>
         </div>
         <div className="min-w-0">
           <h3 className={mono}>Sources</h3>
