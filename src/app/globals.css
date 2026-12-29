@@ -169,6 +169,15 @@
     @apply bg-background text-foreground font-sans antialiased leading-normal min-h-full overflow-x-hidden;
   }
 
+  /* Tailwind leaves buttons on the plain arrow: anything clickable shows the
+     hand. A cursor-* utility still wins. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
   /* Selection style */
   ::selection {
     @apply bg-brand text-background;
