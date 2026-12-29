@@ -48,9 +48,9 @@ export type PublicDataset = Omit<Dataset, "internalLinks">;
 export function toPublicDataset({
   internalLinks: _private,
   ...data
-}: Dataset): PublicDataset {
+}: Dataset): PublicDataset & { license: typeof DATA_LICENSE } {
   void _private;
-  return { ...data, jsonLd: { ...data.jsonLd, datasetLicense: DATA_LICENSE } };
+  return { ...data, license: DATA_LICENSE };
 }
 
 export const DATASETS: Record<string, Record<Locale, Dataset>> = {
@@ -168,7 +168,8 @@ export function datasetToMarkdown(data: PublicDataset) {
         ),
       ),
     ].join(", "),
-    license: DATA_LICENSE,
+    license: data.jsonLd.datasetLicense,
+    dataLicense: DATA_LICENSE,
   };
   const pricing = data.chapters.some((c) =>
     c.stats.some((s) => s.kind === "api"),

@@ -319,8 +319,20 @@ for (const locale of ["fr", "en"]) {
           const body = await response.text();
           expect(body).not.toMatch(privateKeys);
           expect(body).not.toMatch(dashes);
-          if (ext !== "csv") expect(body).toContain(DATA_LICENSE);
-          if (ext === "json") expect(JSON.parse(body)).toEqual(data);
+          if (ext === "json") {
+            expect(JSON.parse(body)).toEqual({
+              ...data,
+              jsonLd: dataset.jsonLd,
+              license: DATA_LICENSE,
+            });
+          }
+          if (ext === "md") {
+            const header = body.split("\n---\n")[0].split("\n");
+            expect(header).toContain(
+              "license: " + JSON.stringify(dataset.jsonLd.datasetLicense),
+            );
+            expect(header).toContain("dataLicense: " + JSON.stringify(DATA_LICENSE));
+          }
         }
         if (stats.every((s) => "blendedPrice" in s)) {
           expect(stats).toHaveLength(18);
