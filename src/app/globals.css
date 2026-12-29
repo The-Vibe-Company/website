@@ -1165,6 +1165,53 @@
   .offer-block-spread-4 { animation: none; }
 }
 
+/* The projects drawn in blocks (ProjectBlocks.tsx). The catalogue: a bar reads
+   the two pages, along the isometric axis, and each correction is ticked as it
+   passes. The newspaper: the piece lands in its slot. The conversation: the
+   dots of a reply being written. At rest, everything shows. */
+@keyframes project-scan {
+  0%, 8% { transform: translate(-119px, -69px); }
+  58%, 84% { transform: translate(127px, 73.3px); }
+  96%, 100% { transform: translate(-119px, -69px); }
+}
+
+@keyframes project-tick-1 { 0%, 17% { opacity: 0; } 20%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes project-tick-2 { 0%, 28% { opacity: 0; } 31%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes project-tick-3 { 0%, 43% { opacity: 0; } 46%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes project-tick-4 { 0%, 54% { opacity: 0; } 57%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+
+@keyframes project-land {
+  0%, 18%, 100% { transform: translateY(0); }
+  45%, 78% { transform: translateY(42px); }
+}
+
+@keyframes project-dot {
+  0%, 60%, 100% { opacity: 1; }
+  30% { opacity: 0.15; }
+}
+
+.project-scan { animation: project-scan 7s linear infinite; }
+.project-tick-1 { animation: project-tick-1 7s linear infinite; }
+.project-tick-2 { animation: project-tick-2 7s linear infinite; }
+.project-tick-3 { animation: project-tick-3 7s linear infinite; }
+.project-tick-4 { animation: project-tick-4 7s linear infinite; }
+.project-land { animation: project-land 5s ease-in-out infinite; }
+.project-dot-1 { animation: project-dot 1.6s ease-in-out infinite; }
+.project-dot-2 { animation: project-dot 1.6s ease-in-out 0.25s infinite; }
+.project-dot-3 { animation: project-dot 1.6s ease-in-out 0.5s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-scan,
+  .project-tick-1,
+  .project-tick-2,
+  .project-tick-3,
+  .project-tick-4,
+  .project-land,
+  .project-dot-1,
+  .project-dot-2,
+  .project-dot-3 { animation: none; }
+}
+
 /* The team's map (TeamMap.tsx): a short light runs along the shared orange
    line. The path declares a length of 100. */
 @keyframes team-map-spark {

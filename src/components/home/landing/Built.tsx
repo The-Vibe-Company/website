@@ -6,9 +6,10 @@ import { WorkPanels, type WorkKind, type WorkProject, type WorkVisual } from "./
 
 /**
  * "What we've built": the kinds of product we make, each with its real
- * projects (WorkPanels.tsx). Pictures are real captures only; a project we
- * can't show (AFP, Zapa, Theodo) is drawn in blocks like the offers, signed
- * with its client's logo (ProjectBlocks.tsx), so no panel is left empty. Our
+ * projects (WorkPanels.tsx), told in one sentence a stranger understands.
+ * Apps, software and our own products are real captures; the AI work, which
+ * has no screen to show, is drawn in blocks like the offers and signed with
+ * its client's logo (ProjectBlocks.tsx). Pictures never mix in a panel. Our
  * own products come last, as the SaaS we build and run ourselves.
  */
 
@@ -44,7 +45,7 @@ const CLIENT_PROJECTS: ProjectDef[] = [
     key: "catalogue",
     type: "ai",
     href: "/case-studies/coup-de-pates",
-    visual: { kind: "window", src: "/images/clients/coup-de-pates/relecture-catalogue.webp", width: 1600, height: 1003 },
+    visual: { kind: "blocks", project: "catalogue", logo: "/images/clients/coup-de-pates.svg" },
   },
   {
     key: "afp",
@@ -89,7 +90,7 @@ export function Built() {
         key: slug,
         name: p.name,
         title: t(`products.${slug}.title`),
-        caption: t("productCaption", { tag: p.tag }),
+        caption: t("productCaption"),
         href: `/portfolio/${p.slug}`,
         visual: { kind: "window" as const, src, width, height },
       },

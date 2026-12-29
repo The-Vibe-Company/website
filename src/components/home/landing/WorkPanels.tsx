@@ -11,8 +11,8 @@ import { ProjectBlocks, type ProjectBlocksKey } from "./ProjectBlocks";
  * One is always open and shows every project of its kind, as a list and as
  * their real captures; the others wait as narrow strips with their title set
  * vertically, and open on a click. On a phone the panels stack and the open
- * one unfolds under its title. A project we can't show a capture of is drawn
- * in blocks, like the offers above (ProjectBlocks.tsx), in the same window as
+ * one unfolds under its title. The AI work has no screen to show: it is drawn
+ * in blocks, like the offers above (ProjectBlocks.tsx), on tiles as large as
  * the captures. Copy and pictures come from the server (Built.tsx), so this
  * component reads no messages.
  */
@@ -41,7 +41,7 @@ const PLACES: Record<string, string> = {
   monkaApp: "left-[7%] top-[9%] w-[42%]",
   ensemble: "left-[52%] top-[20%] w-[42%]",
   lifeline: "-bottom-[6%] left-[6%] -right-[45%] top-[14%]",
-  catalogue: "left-[6%] -right-[8%] top-[8%] h-[38%]",
+  catalogue: "left-[6%] right-[5%] top-[8%] h-[38%]",
   afp: "bottom-[8%] left-[6%] h-[44%] w-[43.5%]",
   zapa: "bottom-[8%] right-[5%] h-[44%] w-[43.5%]",
   theodo: "bottom-[12%] left-[6%] right-[6%] top-[12%]",
@@ -58,7 +58,7 @@ function Picture({ visual, eager }: { visual: WorkVisual; eager: boolean }) {
   if (visual.kind === "blocks") {
     return (
       <>
-        <span className="absolute inset-x-[3%] bottom-[14%] top-[4%] block">
+        <span className={cn("absolute inset-x-[3%] top-[4%] block", visual.project === "catalogue" ? "bottom-[4%]" : "bottom-[14%]")}>
           <ProjectBlocks project={visual.project} />
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element */}

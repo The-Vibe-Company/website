@@ -228,7 +228,7 @@
       "kicker": "Réalisations",
       "title": "Ce qu’on a construit.",
       "seeAll": "Voir tous les cas clients",
-      "productCaption": "Notre produit · {tag}",
+      "productCaption": "Notre produit, en open source",
       "kinds": {
         "mobile": {
           "title": "Applications mobiles"
@@ -249,49 +249,49 @@
       "slides": {
         "monkaApp": {
           "name": "Monka",
-          "title": "L’appli qui accompagne les aidants au quotidien",
+          "title": "L’appli qui aide les personnes qui prennent soin d’un proche",
           "caption": "Santé"
         },
         "ensemble": {
           "name": "Coup de Pâtes",
-          "title": "L’appli interne qui rassemble les collaborateurs",
+          "title": "L’appli des salariés, avec des défis de marche entre équipes",
           "caption": "Agroalimentaire"
         },
         "lifeline": {
           "name": "Monka",
-          "title": "Le CRM des infirmières qui suivent les aidants",
+          "title": "Le logiciel des infirmières : suivi des dossiers, agenda, messages",
           "caption": "Santé"
         },
         "catalogue": {
           "name": "Coup de Pâtes",
-          "title": "Un skill IA qui relit le catalogue produit",
+          "title": "Une IA qui relit le catalogue et vérifie que chaque correction est faite",
           "caption": "Agroalimentaire"
         },
         "afp": {
           "name": "AFP",
-          "title": "Des outils d’IA générative pour les journalistes de l’AFP",
-          "caption": "Presse · MediaGen, projet France 2030 de 4 M€"
+          "title": "Une IA pour aider les journalistes à suivre l’actualité et à chercher dans les archives",
+          "caption": "Presse · projet France 2030 de 4 M€"
         },
         "zapa": {
           "name": "Zapa",
-          "title": "Les réponses du support, pré-rédigées par l’IA",
+          "title": "Une IA qui prépare les réponses du service client",
           "caption": "Mode"
         },
         "theodo": {
           "name": "Theodo",
-          "title": "Outiller et former des centaines de développeurs à l’IA",
-          "caption": "Expertise technique"
+          "title": "Des centaines de développeurs équipés et formés pour coder avec l’IA",
+          "caption": "Développement logiciel"
         }
       },
       "products": {
         "quivr": {
-          "title": "Notre moteur de recherche et de veille, en open source"
+          "title": "Un outil de veille : il suit l’actualité et vous prévient sur vos sujets"
         },
         "skillpack": {
-          "title": "La bibliothèque de skills de toute une équipe"
+          "title": "Un outil pour partager en équipe ses meilleures consignes à l’IA"
         },
         "aeom": {
-          "title": "Le designer d’un produit codé par des agents"
+          "title": "Une IA qui parcourt votre appli, juge les écrans et corrige ce qui gêne"
         }
       }
     },

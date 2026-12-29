@@ -1,11 +1,13 @@
 import { DX, DY, FACES, UNIT, facePath, type Point } from "./OfferBlocks";
 
 /**
- * The projects we can't show a capture of, drawn in the same blocks as the
- * three offers (OfferBlocks.tsx), one idea each: a newspaper page with a piece
- * coming down into place (AFP), a conversation whose last reply is being
- * written (Zapa), a keyboard with its orange key (Theodo). They stand for the
- * work, never for a screen. The orange block moves, still with reduced motion.
+ * The AI work, which has no screen to show, drawn in the same blocks as the
+ * three offers (OfferBlocks.tsx), one idea each: an open catalogue read by an
+ * orange bar that ticks each correction as it passes (Coup de Pâtes), a
+ * newspaper page with a piece coming down into place (AFP), a conversation
+ * whose last reply is being written (Zapa), a keyboard with its orange key
+ * (Theodo). They stand for the work, never for a screen. The orange parts
+ * move (globals.css), still with reduced motion.
  */
 
 const TONES = { ...FACES, stone: ["#cdc6b8", "#b1a999", "#a0988a"] } as const;
@@ -33,6 +35,50 @@ const Blocks = ({ boxes }: { boxes: Box[] }) => boxes.map((box, i) => <Block key
 /** Lines of text: thin bars, the last one shorter. */
 const lines = (count: number, { x, y, z, w, step, tone }: { x: number; y: number; z: number; w: number; step: number; tone: Box["tone"] }): Box[] =>
   Array.from({ length: count }, (_, i) => ({ x, y: y + i * step, z, w: i === count - 1 ? w * 0.6 : w, d: step * 0.42, h: 0.08, tone }));
+
+function Catalogue() {
+  const right = 4.9;
+  const product = (x: number, y: number, tone: Box["tone"]): Box[] => [
+    { x, y, z: 0.28, w: 1.5, d: 1.5, h: 0.3, tone },
+    ...lines(2, { x, y: y + 1.68, z: 0.28, w: 1.5, step: 0.32, tone: "stone" }),
+  ];
+  const page = (x: number): Box[] => [
+    { x, y: 0, w: 4.6, d: 6.6, h: 0.28, tone: "paper" },
+    { x: x + 0.5, y: 0.45, z: 0.28, w: 2.4, d: 0.4, h: 0.1, tone: "ink" },
+    ...product(x + 0.5, 1.25, "ink"),
+    ...product(x + 2.6, 1.25, "stone"),
+    ...product(x + 0.5, 3.95, "stone"),
+    ...product(x + 2.6, 3.95, "ink"),
+  ];
+  // Ticked in the order the bar reaches them, one keyframe each.
+  const ticks = [
+    [0.5, 3.95],
+    [2.6, 1.25],
+    [right + 0.5, 1.25],
+    [right + 2.6, 3.95],
+  ];
+  const bar = 4.6;
+  return (
+    <>
+      <Blocks boxes={[...page(0), ...page(right)]} />
+      {ticks.map(([x, y], i) => (
+        <g key={i} className={`project-tick-${i + 1}`}>
+          <Block x={x} y={y} z={0.58} w={1.5} d={1.5} h={0.14} tone="orange" />
+          <path
+            d={facePath([at(x + 0.32, y + 0.72, 0.72), at(x + 0.62, y + 1.08, 0.72), at(x + 1.2, y + 0.42, 0.72)]).replace("Z", "")}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth={5}
+          />
+        </g>
+      ))}
+      <g className="project-scan">
+        <path d={facePath([at(bar, -0.3, 1.5), at(bar, 6.9, 1.5), at(bar, 6.9, 0.3), at(bar, -0.3, 0.3)])} fill={FACES.orange[1]} opacity={0.22} />
+        <Block x={bar - 0.15} y={-0.3} z={1.5} w={0.3} d={7.2} h={0.3} tone="orange" />
+      </g>
+    </>
+  );
+}
 
 function Newspaper() {
   const slot = { x: 3.2, y: 5.3, w: 2.3, d: 2.2 };
@@ -63,7 +109,7 @@ function Newspaper() {
         strokeWidth={1.8}
         strokeDasharray="3 5"
       />
-      <g className="offer-block-drop">
+      <g className="project-land">
         <Blocks
           boxes={[
             { ...slot, z: 1.7, h: 0.5, tone: "orange" },
@@ -97,7 +143,12 @@ function Conversation() {
         ]}
       />
       <g className="offer-block-lift">
-        <Blocks boxes={[...reply(7.05), ...[3.35, 4.1, 4.85].map((x) => ({ x, y: 7.6, z: 0.78, w: 0.4, d: 0.4, h: 0.16, tone: "paper" as const }))]} />
+        <Blocks boxes={reply(7.05)} />
+        {[3.35, 4.1, 4.85].map((x, i) => (
+          <g key={x} className={`project-dot-${i + 1}`}>
+            <Block x={x} y={7.6} z={0.78} w={0.4} d={0.4} h={0.16} tone="paper" />
+          </g>
+        ))}
       </g>
     </>
   );
@@ -141,6 +192,7 @@ function Keyboard() {
 }
 
 const DRAWINGS = {
+  catalogue: { Drawing: Catalogue, viewBox: "-188 -60 444 304" },
   afp: { Drawing: Newspaper, viewBox: "-226 -34 408 266" },
   zapa: { Drawing: Conversation, viewBox: "-247 -26 434 288" },
   theodo: { Drawing: Keyboard, viewBox: "-146 -34 448 300" },

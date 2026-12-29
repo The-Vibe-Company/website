@@ -228,7 +228,7 @@
       "kicker": "Work",
       "title": "What we've built.",
       "seeAll": "See all case studies",
-      "productCaption": "Our product · {tag}",
+      "productCaption": "Our product, open source",
       "kinds": {
         "mobile": {
           "title": "Mobile apps"
@@ -249,49 +249,49 @@
       "slides": {
         "monkaApp": {
           "name": "Monka",
-          "title": "The app that supports caregivers every day",
+          "title": "The app that helps people who care for a loved one",
           "caption": "Healthcare"
         },
         "ensemble": {
           "name": "Coup de Pâtes",
-          "title": "The internal app that brings employees together",
+          "title": "The employee app, with walking challenges between teams",
           "caption": "Food"
         },
         "lifeline": {
           "name": "Monka",
-          "title": "The CRM for the nurses who follow caregivers",
+          "title": "The software nurses work in: case files, calendar, messages",
           "caption": "Healthcare"
         },
         "catalogue": {
           "name": "Coup de Pâtes",
-          "title": "An AI skill that proofreads the product catalogue",
+          "title": "An AI that proofreads the catalogue and checks every correction was made",
           "caption": "Food"
         },
         "afp": {
           "name": "AFP",
-          "title": "Generative AI tools for AFP journalists",
-          "caption": "News · MediaGen, a €4M France 2030 project"
+          "title": "An AI to help journalists follow the news and search the archives",
+          "caption": "News · a €4M France 2030 project"
         },
         "zapa": {
           "name": "Zapa",
-          "title": "Support replies, drafted by AI",
+          "title": "An AI that prepares customer service replies",
           "caption": "Fashion"
         },
         "theodo": {
           "name": "Theodo",
-          "title": "Equipping and training hundreds of developers in AI",
-          "caption": "Technical expertise"
+          "title": "Hundreds of developers equipped and trained to code with AI",
+          "caption": "Software development"
         }
       },
       "products": {
         "quivr": {
-          "title": "Our search and monitoring engine, open source"
+          "title": "A monitoring tool: it follows the news and alerts you on your topics"
         },
         "skillpack": {
-          "title": "A whole team's library of skills"
+          "title": "A tool for teams to share their best instructions for AI"
         },
         "aeom": {
-          "title": "The designer for a product coded by agents"
+          "title": "An AI that walks through your app, judges the screens and fixes what's off"
         }
       }
     },
