@@ -228,10 +228,6 @@
       "kicker": "Réalisations",
       "title": "Ce qu’on a construit.",
       "seeAll": "Voir tous les cas clients",
-      "read": "Voir le projet",
-      "prev": "Projet précédent",
-      "next": "Projet suivant",
-      "carousel": "Nos réalisations",
       "productCaption": "Notre produit · {tag}",
       "kinds": {
         "mobile": {
@@ -274,7 +270,7 @@
         "afp": {
           "name": "AFP",
           "title": "Des outils d’IA générative pour les journalistes de l’AFP",
-          "caption": "Presse · MediaGen, projet France 2030 de 4 M€"
+          "caption": "Presse · MediaGen, projet France 2030 de 4 M€"
         },
         "zapa": {
           "name": "Zapa",

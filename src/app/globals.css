@@ -1182,24 +1182,20 @@
   .team-map-spark { display: none; }
 }
 
-/* The homepage showcase (Showcase.tsx): the bar under the active kind of
-   product fills while its project is on stage, then the next one comes. */
-@keyframes showcase-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+/* The homepage's work panels (WorkPanels.tsx): a panel's title comes back in
+   its new shape, vertical or large, once the panel has started to move. */
+@keyframes work-panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.showcase-progress {
-  transform-origin: left;
-  animation: showcase-progress 7s linear forwards;
-}
-
-.showcase-paused .showcase-progress {
-  animation-play-state: paused;
+.work-panel-in {
+  animation: work-panel-in 0.45s ease-out 0.15s backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .landing-float,
+  .work-panel-in,
   .landing-rise,
   .landing-mascot-enter,
   .nav-enter,

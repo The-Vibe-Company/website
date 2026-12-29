@@ -228,10 +228,6 @@
       "kicker": "Work",
       "title": "What we've built.",
       "seeAll": "See all case studies",
-      "read": "See the project",
-      "prev": "Previous project",
-      "next": "Next project",
-      "carousel": "Our work",
       "productCaption": "Our product · {tag}",
       "kinds": {
         "mobile": {

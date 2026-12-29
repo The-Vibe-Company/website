@@ -2,80 +2,72 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandSquare } from "@/components/BrandSquare";
 import { getProjects } from "@/lib/projects";
-import { Showcase, type ShowcaseKind, type ShowcaseSlide, type ShowcaseVisual } from "./Showcase";
+import { WorkPanels, type WorkKind, type WorkProject, type WorkVisual } from "./WorkPanels";
 
 /**
- * "What we've built": the kinds of product we make, each shown by a real
- * project (Showcase.tsx). Pictures are real captures only; a project we
+ * "What we've built": the kinds of product we make, each with its real
+ * projects (WorkPanels.tsx). Pictures are real captures only; a project we
  * can't show (AFP, Zapa, Theodo) is stood in for by its client's logo. Our
- * own products close the list as the SaaS we build and run ourselves.
+ * own products come last, as the SaaS we build and run ourselves.
  */
 
 const KINDS = ["mobile", "business", "ai", "skills", "saas"] as const;
 
-type SlideDef = {
+type ProjectDef = {
   key: string;
   type: (typeof KINDS)[number];
-  logo: string;
   href: string;
-  visual: ShowcaseVisual;
+  visual: WorkVisual;
 };
 
-const CLIENT_SLIDES: SlideDef[] = [
+const CLIENT_PROJECTS: ProjectDef[] = [
   {
     key: "monkaApp",
     type: "mobile",
-    logo: "/images/clients/monka.webp",
     href: "/case-studies/monka",
     visual: { kind: "phone", src: "/images/clients/monka/monka-mobile.png", width: 1320, height: 2868, framed: true },
   },
   {
     key: "ensemble",
     type: "mobile",
-    logo: "/images/clients/coup-de-pates.svg",
     href: "/coup-de-pates-ensemble",
     visual: { kind: "phone", src: "/images/coup-de-pates-ensemble/app-mobile.webp", width: 445, height: 899, framed: false },
   },
   {
     key: "lifeline",
     type: "business",
-    logo: "/images/clients/monka.webp",
     href: "/case-studies/monka",
     visual: { kind: "window", src: "/images/clients/monka/lifeline.png", width: 3016, height: 1650 },
   },
   {
     key: "catalogue",
     type: "ai",
-    logo: "/images/clients/coup-de-pates.svg",
     href: "/case-studies/coup-de-pates",
     visual: { kind: "window", src: "/images/clients/coup-de-pates/relecture-catalogue.webp", width: 1600, height: 1003 },
   },
   {
     key: "afp",
     type: "ai",
-    logo: "/images/clients/afp.svg",
     href: "/case-studies/afp",
-    visual: { kind: "logo", logo: "/images/clients/afp.svg" },
+    visual: { kind: "logo", src: "/images/clients/afp.svg" },
   },
   {
     // Same AI-drafted support replies as LocService; no Zapa case page yet.
     key: "zapa",
     type: "ai",
-    logo: "/images/clients/zapa.svg",
     href: "/case-studies",
-    visual: { kind: "logo", logo: "/images/clients/zapa.svg" },
+    visual: { kind: "logo", src: "/images/clients/zapa.svg" },
   },
   {
     key: "theodo",
     type: "skills",
-    logo: "/images/clients/theodo.svg",
     href: "/case-studies/theodo",
-    visual: { kind: "logo", logo: "/images/clients/theodo.svg" },
+    visual: { kind: "logo", src: "/images/clients/theodo.svg" },
   },
 ];
 
 /** Our own products, with the screens their project pages already use. */
-const PRODUCT_SLIDES: ReadonlyArray<{ slug: string; width: number; height: number }> = [
+const PRODUCTS: ReadonlyArray<{ slug: string; width: number; height: number }> = [
   { slug: "quivr", width: 1200, height: 630 },
   { slug: "skillpack", width: 1280, height: 772 },
   { slug: "aeom", width: 1600, height: 1000 },
@@ -86,41 +78,38 @@ export function Built() {
   const locale = useLocale() === "en" ? "en" : "fr";
   const projects = getProjects(locale);
 
-  const kinds: ShowcaseKind[] = KINDS.map((key) => ({
-    key,
-    title: t(`kinds.${key}.title`),
-  }));
+  const products: WorkProject[] = PRODUCTS.flatMap(({ slug, width, height }) => {
+    const p = projects.find((project) => project.slug === slug);
+    if (!p) return [];
+    // Quivr's page draws its app in code; its social card is the capture.
+    const src = p.cover ?? `/projects/quivr-og-${locale}.jpg`;
+    return [
+      {
+        key: slug,
+        name: p.name,
+        title: t(`products.${slug}.title`),
+        caption: t("productCaption", { tag: p.tag }),
+        href: `/portfolio/${p.slug}`,
+        visual: { kind: "window" as const, src, width, height },
+      },
+    ];
+  });
 
-  const slides: ShowcaseSlide[] = [
-    ...CLIENT_SLIDES.map(({ key, type, logo, href, visual }) => ({
-      type,
-      name: t(`slides.${key}.name`),
-      title: t(`slides.${key}.title`),
-      caption: t(`slides.${key}.caption`),
-      logo,
-      tone: true,
-      href,
-      visual,
-    })),
-    ...PRODUCT_SLIDES.flatMap(({ slug, width, height }) => {
-      const p = projects.find((project) => project.slug === slug);
-      if (!p) return [];
-      // Quivr's page draws its app in code; its social card is the capture.
-      const src = p.cover ?? `/projects/quivr-og-${locale}.jpg`;
-      return [
-        {
-          type: "saas",
-          name: p.name,
-          title: t(`products.${slug}.title`),
-          caption: t("productCaption", { tag: p.tag }),
-          logo: p.logo,
-          tone: false,
-          href: `/portfolio/${p.slug}`,
-          visual: { kind: "window" as const, src, width, height },
-        },
-      ];
-    }),
-  ];
+  const kinds: WorkKind[] = KINDS.map((kind) => ({
+    key: kind,
+    title: t(`kinds.${kind}.title`),
+    projects:
+      kind === "saas"
+        ? products
+        : CLIENT_PROJECTS.filter((p) => p.type === kind).map(({ key, href, visual }) => ({
+            key,
+            name: t(`slides.${key}.name`),
+            title: t(`slides.${key}.title`),
+            caption: t(`slides.${key}.caption`),
+            href,
+            visual,
+          })),
+  }));
 
   return (
     <section id="realisations" aria-labelledby="realisations-title" className="scroll-mt-20 bg-background">
@@ -145,11 +134,7 @@ export function Built() {
         </div>
 
         <div className="mt-9">
-          <Showcase
-            kinds={kinds}
-            slides={slides}
-            labels={{ read: t("read"), prev: t("prev"), next: t("next"), carousel: t("carousel") }}
-          />
+          <WorkPanels kinds={kinds} />
         </div>
       </div>
     </section>
