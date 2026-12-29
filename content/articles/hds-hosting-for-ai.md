@@ -27,6 +27,8 @@ This guide is about buying and architecture: **how to choose and configure HDS h
 
 Inside the HDS perimeter, or behind pseudonymization done before the call. Three setups work. Each one moves what you have to check.
 
+For self-hosting, check the [GPU requirements for open-weight models](/en/data/open-weight-models).
+
 | Option | Where prompts and answers go | What to check | When to pick it | Limit |
 |---|---|---|---|---|
 | Open-source model, self-hosted inside the HDS perimeter (GPU at the certified host, or the client's existing HDS environment) | They stay inside the HDS perimeter. | Are the GPU and the services around it (Kubernetes, object storage, registry) all in the certified perimeter? Who administers the model (activity 5)? | The prompt or context holds clear-text health data, and you want to keep control of the model. | If you (or your vendor) administer the model, a cloud certified for 1 to 4 doesn't cover activity 5. |
@@ -65,6 +67,8 @@ These aren't stacked "levels". Each host picks the activities it gets certified 
 ## What changes with the 2024 HDS référentiel when you host AI?
 
 It adds four sovereignty requirements, including storage of health data in the EEA and a public map of transfers outside the EEA. When you buy, require v2.
+
+The [sovereign AI figures](/en/data/sovereign-ai) also cover SecNumCloud-qualified services.
 
 The revised référentiel was published in the Official Journal on May 16, 2024 ([ANS release](https://esante.gouv.fr/espace-presse/publication-au-journal-officiel-du-referentiel-de-certification-hds-souverainete-des-donnees-et-ameliorations-du-referentiel)):
 

@@ -23,6 +23,8 @@ Claude Sonnet 5.6, sorti le 21 décembre 2026, vise les tâches bien cadrées et
 
 Anthropic a lancé Sonnet 5.6 le 21 décembre 2026, d'après [son annonce officielle](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) (lue le 22 décembre 2026). La [fiche technique du modèle](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) (lue le 22 décembre 2026) exclut tout retrait avant le 21 décembre 2027.
 
+La [chronologie des modèles IA](/fr/data/sorties-modeles-ia) retrace les lancements successifs de la gamme Claude.
+
 Sonnet 5.6 devient le modèle par défaut de l'offre Free sur claude.ai, sur le web comme sur mobile (iOS, Android). Opus 5.6 reste réservé aux offres payantes. Sonnet 5.6 associe vitesse et intelligence pour des tâches bien cadrées de code, d'agents et d'entreprise. Anthropic le décrit comme plus fiable sur les gros volumes. D'après les premiers testeurs, ses réponses du quotidien sont plus claires et plus faciles à lire que celles de Sonnet 5.5.
 
 La fiche technique tient en quatre lignes :
@@ -51,6 +53,8 @@ Sauf mention contraire, scores au niveau d'effort le plus élevé publié pour c
 Deux résultats hors tableau se distinguent. Sur BenchCAD 2.1 (raisonnement visuel avec outils), Sonnet 5.6 atteint 82,0 %, contre 60,9 % pour Sonnet 5.5. Sur HealthBench Professional, il obtient 76,1 %.
 
 Tout ne progresse pas : Sonnet 5.6 recule légèrement sur Terminal-Bench 4.1 face à Sonnet 5.5, et Gemini 4 Neon reste loin devant sur AutomationBench 1.5.
+
+Pour arbitrer entre prix et performance, consultez les [comparatifs de modèles IA](/fr/data).
 
 ## Combien coûte Claude Sonnet 5.6 en API et quels quotas s'appliquent ?
 

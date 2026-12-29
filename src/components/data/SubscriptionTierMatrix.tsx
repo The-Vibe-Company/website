@@ -15,7 +15,7 @@ function Plan({ s, fr }: { s: Stat; fr: boolean }) {
       className="dh-plan"
       style={{ borderColor: providerStyle(s.provider).ink }}
     >
-      <a href={s.url} title={s.figure} className="block hover:underline">
+      <a href={s.url} title={s.figure} className="block min-h-6 hover:underline">
         {s.model.split(" (")[0]} ↗
       </a>
       <span style={{ color: providerStyle(s.provider).ink }}>

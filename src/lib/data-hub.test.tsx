@@ -1,3 +1,5 @@
+import { NextRequest } from "next/server";
+import { middleware } from "@/middleware";
 import {
   GET as fileGET,
   generateStaticParams,
@@ -17,6 +19,7 @@ import {
   presets,
 } from "./data-viz";
 import {
+  DATA_LICENSE,
   formats,
   toPublicDataset,
   extensions,
@@ -144,6 +147,14 @@ for (const locale of ["fr", "en"]) {
       );
     }
   });
+  test(locale + " strips the trailing slash without losing query parameters", () => {
+    for (const { slug } of [hub, ...datasets]) {
+      const req = new NextRequest(absoluteUrl(slug + "/?source=test"));
+      const res = middleware(req);
+      expect(res.status).toBe(308);
+      expect(res.headers.get("location")).toBe(absoluteUrl(slug + "?source=test"));
+    }
+  });
   test(locale + " publishes reciprocal metadata and structured sources", () => {
     for (const page of [hub, ...datasets]) {
       const meta = dataMetadata(page);
@@ -157,7 +168,7 @@ for (const locale of ["fr", "en"]) {
     expect(dataSchemas(hub)).toMatchObject([
       { "@type": "BreadcrumbList" },
       { "@type": "CollectionPage" },
-      ...datasets.map(() => ({ "@type": "Dataset" })),
+      ...datasets.map(() => ({ "@type": "Dataset", license: DATA_LICENSE })),
     ]);
     expect(dataSchemas(pricing)).toMatchObject([
       { "@type": "BreadcrumbList" },
@@ -288,6 +299,8 @@ for (const locale of ["fr", "en"]) {
           { "@type": "BreadcrumbList" },
           {
             "@type": "Dataset",
+            license: DATA_LICENSE,
+            image: absoluteUrl(`/og${data.slug}.jpg`),
             distribution: extensions.map((ext) => ({
               "@type": "DataDownload",
               contentUrl: absoluteUrl(downloadUrl(data, ext)),
@@ -306,6 +319,7 @@ for (const locale of ["fr", "en"]) {
           const body = await response.text();
           expect(body).not.toMatch(privateKeys);
           expect(body).not.toMatch(dashes);
+          if (ext !== "csv") expect(body).toContain(DATA_LICENSE);
           if (ext === "json") expect(JSON.parse(body)).toEqual(data);
         }
         if (stats.every((s) => "blendedPrice" in s)) {

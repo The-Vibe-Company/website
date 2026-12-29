@@ -90,6 +90,8 @@ Since the Help Center describes no migration of an existing workspace, a mid-siz
 
 Claude Team matches ChatGPT Business on price. Microsoft 365 Copilot Business costs $18 a month with an annual commitment through December 31, 2026.
 
+The [AI comparisons](/en/data) also cover API and coding agent prices.
+
 The figures come from pricing pages for the United States read on November 11, 2026. This comparison excludes French prices.
 
 | As of November 11, 2026 (USD) | Team size | Price per seat per month | SCIM | Minimum |
@@ -129,6 +131,8 @@ On October 29, 2026, OpenAI increased the Work and Codex usage included in Busin
 Start by checking existing accounts and setting access rules before inviting teams. Use these four steps.
 
 **1. Take inventory.** List who already uses what, on which accounts and with which data. A short internal survey is often enough to measure how far shadow AI has spread.
+
+[AI adoption rates by industry](/en/data/enterprise-ai-adoption) provide an external benchmark.
 
 **2. Set the rules before inviting people.** For Enterprise, OpenAI recommends configuring SSO and SCIM before broad onboarding, and turning off automatic account creation if you manage access through your directory ([Enterprise admin quickstart](https://help.openai.com/en/articles/20001264-chatgpt-enterprise-admin-quickstart)). Sign the DPA and write a short usage policy that says what can go into ChatGPT, what never does, and who can access conversations.
 

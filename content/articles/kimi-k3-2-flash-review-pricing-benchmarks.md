@@ -25,6 +25,8 @@ Kimi K3.2 Flash is Moonshot AI's first Flash model: smaller, built for speed and
 
 [Moonshot AI's announcement](https://www.kimi.ai/blog/kimi-k3-2-flash) landed on December 22, 2026, with a rollout spread over twelve hours. The spec sheet is short. A context window of one million tokens. Native text, image, and video input, with text output only. Moonshot also says the model has been adapted to several chips, including the Huawei Ascend 950DT and the T-Head Zhenwu M890.
 
+The [AI model release timeline](/en/data/ai-model-releases) shows how often each provider announces new models.
+
 Access is the weak spot. As of December 24, 2026, the model runs in Kimi.ai, in the mobile app (iOS, Android, HarmonyOS), in Kimi Work on Windows and macOS, and in Kimi Code through the `/model` command. API access and open weights are promised "in the coming weeks". No date.
 
 Moonshot itself admits a gap remains with other frontier models. I respect that candor. The company even recommends a two-tier setup: K3.1 Pro plans, decomposes, and reviews code, while K3.2 Flash runs as parallel subagents for codebase exploration, implementation, and testing. The job description came with the launch.
@@ -81,6 +83,8 @@ These flaws are manageable. The last one is a matter of [context engineering for
 The practical gaps have no workaround. No public API, and no opening date. No weights and no license, which will be announced together according to Artificial Analysis. No model size, so no known VRAM requirements. On its [model page](https://artificialanalysis.ai/models/kimi-k3-2-flash), Artificial Analysis displays "No publicly available API" and no inference time per task measurement (N/A).
 
 I would not put this model on a firm roadmap before those announcements.
+
+For alternatives with published terms, compare [open-weight model licenses](/en/data/open-weight-models).
 
 ## Where does Kimi K3.2 Flash fit in an AI agent stack?
 

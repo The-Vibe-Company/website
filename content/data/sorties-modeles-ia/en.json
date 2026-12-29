@@ -706,7 +706,7 @@
         {
           "id": "rel-28",
           "provider": "Google DeepMind",
-          "model": "Gemini 3 à Gemini 4 Neon",
+          "model": "Gemini 3 to Gemini 4 Neon",
           "kind": "cadence",
           "figure": "365 days (21 days from Carbon to Neon)",
           "valueInput": 365,
@@ -721,12 +721,12 @@
           "country": "United States / international",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
           "citationText": "Exactly one year from Gemini 3 to Gemini 4 Neon, but only 21 days from Gemini 4 Carbon to Neon : 365 days (21 days from Carbon to Neon) (Google Blog, checked December 28, 2026). Source : https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Gemini 3 à Gemini 4 Neon : 365 days (21 days from Carbon to Neon)](https://www.thevibecompany.co/en/data/ai-model-releases) (Google Blog, December 28, 2026)"
+          "citationMarkdown": "[Gemini 3 to Gemini 4 Neon : 365 days (21 days from Carbon to Neon)](https://www.thevibecompany.co/en/data/ai-model-releases) (Google Blog, December 28, 2026)"
         },
         {
           "id": "rel-29",
           "provider": "Anthropic",
-          "model": "Claude Opus 5 à Opus 5.6",
+          "model": "Claude Opus 5 to Opus 5.6",
           "kind": "cadence",
           "figure": "150 days",
           "valueInput": 150,
@@ -741,12 +741,12 @@
           "country": "United States / international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "citationText": "Interval between Claude Opus 5 (July 24, 2026) and Claude Opus 5.6 (December 21, 2026) : 150 days (Anthropic, checked December 28, 2026). Source : https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Claude Opus 5 à Opus 5.6 : 150 days](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
+          "citationMarkdown": "[Claude Opus 5 to Opus 5.6 : 150 days](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
         },
         {
           "id": "rel-30",
           "provider": "Mistral AI",
-          "model": "Mistral Large 4 à Mistral 5",
+          "model": "Mistral Large 4 to Mistral 5",
           "kind": "cadence",
           "figure": "72 days",
           "valueInput": 72,
@@ -761,7 +761,7 @@
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
           "citationText": "Interval between Mistral Large 4 preview (October 6, 2026) and Mistral 5 Nano/Flash (December 17, 2026) : 72 days (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
-          "citationMarkdown": "[Mistral Large 4 à Mistral 5 : 72 days](https://www.thevibecompany.co/en/data/ai-model-releases) (Mistral AI, December 28, 2026)"
+          "citationMarkdown": "[Mistral Large 4 to Mistral 5 : 72 days](https://www.thevibecompany.co/en/data/ai-model-releases) (Mistral AI, December 28, 2026)"
         }
       ]
     },
