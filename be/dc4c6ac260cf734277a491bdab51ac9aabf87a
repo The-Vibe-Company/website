@@ -1,0 +1,34 @@
+src/components/home/landing/WorkPanels.tsx
+  s_1f5e2b4fa879a8::t_c348267dd263b5 14-15,44
+  s_1f5e2b4fa879a8::t_1ca8436cc78930 61
+CLAUDE.md
+  s_1f5e2b4fa879a8::t_0380b39bddec28 57
+DESIGN.md
+  s_1f5e2b4fa879a8::t_0380b39bddec28 544
+src/components/home/landing/Built.tsx
+  s_1f5e2b4fa879a8::t_c348267dd263b5 9-12,48,93
+messages/fr.json
+  s_1f5e2b4fa879a8::t_c348267dd263b5 231,252,257,262,267,272-273,277,282-283,288,291,294
+messages/en.json
+  s_1f5e2b4fa879a8::t_c348267dd263b5 231,252,257,262,267,272-273,277,282-283,288,291,294
+src/app/globals.css
+  s_1f5e2b4fa879a8::t_c348267dd263b5 1168-1214
+src/components/home/landing/ProjectBlocks.tsx
+  s_1f5e2b4fa879a8::t_c348267dd263b5 4-10,39-82,112,146-151,195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bedc4c6ac260cf734277a491bdab51ac9aabf87a",
+  "prompts": {},
+  "sessions": {
+    "s_1f5e2b4fa879a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e47ca0b-ae1f-4d4f-81fa-d2909f1408f0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Zewed <dewez.antoine2@gmail.com>"
+    }
+  }
+}
