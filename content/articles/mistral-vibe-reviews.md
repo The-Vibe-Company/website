@@ -85,7 +85,7 @@ In a December 29, 2026 post on X, [@justcarlod](https://x.com/justcarlod/status/
 
 ## What went wrong with shell permissions and cloud sandboxes?
 
-Mistral assigned a high severity rating to flaws in shell permission checks in its [September 14, 2026 advisory MAI-2026-003](https://docs.mistral.ai/fr/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities). Six vulnerabilities (CVE-2026-87983 through CVE-2026-87988) could let commands run without your approval. Those commands could read or overwrite files outside your workspace. Mistral shipped the fix in Vibe 2.25.4 on September 12.
+Mistral assigned a high severity rating to flaws in shell permission checks in its [September 14, 2026 advisory MAI-2026-003](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities). Six vulnerabilities (CVE-2026-87983 through CVE-2026-87988) could let commands run without your approval. Those commands could read or overwrite files outside your workspace. Mistral shipped the fix in Vibe 2.25.4 on September 12.
 
 November's breach was a separate incident involving sandboxes, the isolated environments where Vibe Code and Vibe Work run remote tasks. In an email quoted by [BleepingComputer](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/), Mistral confirmed that an unidentified party gained unauthorized access to a limited number of sandboxes. The affected environments date from November 3 and 4, 2026.
 
@@ -122,7 +122,7 @@ Mistral Vibe is the new name for Le Chat, the assistant from [Mistral AI](https:
 
 ### Does Mistral Vibe replace Claude Code?
 
-Mistral Vibe can replace Claude Code for reviews and debugging, according to [a developer on Reddit](https://www.reddit.com/r/MistralAI/comments/1ys4hr0/experiences_with_vibe_in_remote_mode/). A commenter in the [September 11 thread](https://www.reddit.com/r/MistralAI/comments/1wdd02i/currently_using_claude_code_is_it_worth_switching/) needed more iterations with Vibe than with Claude Code. You can also use both. Ask Claude to make the changes and Mistral 5 Flash to review them.
+For reviews and debugging, [a developer on Reddit](https://www.reddit.com/r/MistralAI/comments/1ys4hr0/experiences_with_vibe_in_remote_mode/) thinks Mistral Vibe can replace Claude Code, but that view is an outlier. A commenter in the [September 11 thread](https://www.reddit.com/r/MistralAI/comments/1wdd02i/currently_using_claude_code_is_it_worth_switching/) needed more iterations with Vibe than with Claude Code. You can also use both. Ask Claude to make the changes and Mistral 5 Flash to review them.
 
 ### Is the Mistral Vibe CLI open source?
 
@@ -132,4 +132,4 @@ Yes, Mistral releases its terminal agent Mistral Vibe CLI under the Apache 2.0 l
 
 A Mistral Vibe sandbox isolates your machine, but an intruder could still access code and keys inside the session. After the [November intrusion](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/), Mistral couldn't confirm what the intruder copied. If you received a notice from Mistral, revoke or rotate the affected credentials and secrets.
 
-To scope and harden AI agent rollouts for your engineering team: https://cal.com/stangirard/thevibecompany
+[Book a call to scope and harden AI agent rollouts for your engineering team](https://cal.com/stangirard/thevibecompany).

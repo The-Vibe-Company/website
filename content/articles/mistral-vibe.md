@@ -62,7 +62,7 @@ Les versions se succèdent vite. Le 28 décembre, [@SimonLM_Dev](https://x.com/S
 
 La version du harness compte aussi. Le 25 décembre, une discussion sur [Hacker News](https://news.ycombinator.com/item?id=51050546) porte sur la hausse des scores de Mistral 5 après une mise à jour du logiciel. Sur X, [@OkbaSoufli49365](https://x.com/OkbaSoufli49365/status/2136537463493370090) rapporte un gain de plusieurs points en une semaine chez Artificial Analysis. Vérifiez donc quelle version accompagne le modèle quand vous consultez les [données comparatives sur les agents de code](/fr/data/coding-agents).
 
-Vous pouvez examiner le code du [CLI sous licence Apache 2.0](https://raw.githubusercontent.com/mistralai/mistral-vibe/main/README.md). Dans son essai du 10 juillet, [TechRadar](https://www.techradar.com/pro/mistral-vibe-review) salue le mode No Telemetry et la garantie contractuelle que propose Mistral avec Pro. Mistral s'engage à exclure les données de l'entraînement de ses modèles.
+Vous pouvez examiner le code du [CLI sous licence Apache 2.0](https://raw.githubusercontent.com/mistralai/mistral-vibe/main/README.md). Dans son essai du 10 juillet, [TechRadar](https://www.techradar.com/pro/mistral-vibe-review) salue le mode No Telemetry et la garantie contractuelle que propose Mistral avec Pro. Pour les abonnés Pro, Mistral s'engage à exclure leurs données de l'entraînement de ses modèles.
 
 ## Quelles limites reviennent dans les avis sur Mistral Vibe ?
 
@@ -122,7 +122,7 @@ Mistral Vibe est le nouveau nom de l'assistant Le Chat de [Mistral AI](https://m
 
 ### Mistral Vibe remplace-t-il Claude Code ?
 
-Pour la revue de code et le débogage, Mistral Vibe peut remplacer Claude Code selon [un développeur sur Reddit](https://www.reddit.com/r/MistralAI/comments/1ys4hr0/experiences_with_vibe_in_remote_mode/). Dans le [fil du 11 septembre](https://www.reddit.com/r/MistralAI/comments/1wdd02i/currently_using_claude_code_is_it_worth_switching/), un autre utilisateur dit avoir besoin de plus d'itérations avec Vibe qu'avec Claude Code. Vous pouvez aussi combiner les deux. Confiez les modifications à Claude et la relecture à Mistral 5 Flash.
+Pour la revue de code et le débogage, [un développeur sur Reddit](https://www.reddit.com/r/MistralAI/comments/1ys4hr0/experiences_with_vibe_in_remote_mode/) estime que Mistral Vibe peut remplacer Claude Code, mais cet avis reste isolé. Dans le [fil du 11 septembre](https://www.reddit.com/r/MistralAI/comments/1wdd02i/currently_using_claude_code_is_it_worth_switching/), un autre utilisateur dit avoir besoin de plus d'itérations avec Vibe qu'avec Claude Code. Vous pouvez aussi combiner les deux. Confiez les modifications à Claude et la relecture à Mistral 5 Flash.
 
 ### Le CLI Mistral Vibe est-il open source ?
 
@@ -132,4 +132,4 @@ Oui, Mistral publie son agent de terminal Mistral Vibe CLI sous licence Apache 2
 
 Une sandbox de Mistral Vibe isole votre poste, mais une intrusion peut exposer le code et les clés de la session. Après [l'intrusion de novembre](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/), Mistral ignorait quelles données avaient pu sortir des environnements touchés. Si vous avez reçu un avis de Mistral, révoquez ou renouvelez les secrets et identifiants concernés.
 
-Pour cadrer et sécuriser le déploiement d'agents IA dans votre équipe : https://cal.com/stangirard/thevibecompany
+[Prenez rendez-vous pour cadrer et sécuriser le déploiement d'agents IA dans votre équipe](https://cal.com/stangirard/thevibecompany).
