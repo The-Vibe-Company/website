@@ -6,7 +6,7 @@
   "title": "Sorties de modèles IA 2025-2026 : chronologie et cadence",
   "seoTitle": "Sorties de modèles IA 2025-2026 : chronologie vérifiée",
   "seoDescription": "Chronologie vérifiée des sorties de modèles IA en 2025 et 2026 : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
-  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre janvier 2025 et décembre 2026, vérifiées le 28 décembre 2026 sur les annonces primaires des laboratoires.",
+  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre janvier 2025 et décembre 2026, vérifiées les 28 et 30 décembre 2026 sur les annonces primaires des laboratoires.",
   "verifiedBadge": "Vérifié le 28 décembre 2026, 33 jalons sur 28 sources primaires",
   "top6": [
     "rel-19",
@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque date de sortie provient du billet officiel du laboratoire, de sa documentation API ou de sa carte modèle Hugging Face, jamais d'un agrégateur secondaire.",
-      "Chaque URL d'origine a été ouverte le 28 décembre 2026 pour vérifier la date exacte, le nom du modèle, la fenêtre de contexte et les modalités annoncées.",
+      "Chaque URL d'origine a été ouverte le 28 ou le 30 décembre 2026 pour vérifier la date exacte, le nom du modèle, la fenêtre de contexte et les modalités annoncées.",
       "Les écarts de cadence en jours sont calculés exclusivement à partir de dates de publication officiellement constatées sur les pages sources.",
       "Les modèles dont la date de sortie exacte au jour près n'apparaît pas sur la source primaire sont écartés ou limités aux jalons datés, et consignés dans rejected.md.",
       "La page est mise à jour à chaque sortie majeure et revérifiée chaque mois sur la même URL."

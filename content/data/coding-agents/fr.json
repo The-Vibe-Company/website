@@ -6,7 +6,7 @@
   "title": "Coding agents IA : prix, benchmarks et adoption",
   "seoTitle": "Coding agents IA en 2026 : prix, benchmarks, adoption",
   "seoDescription": "Données 2026 sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",
-  "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées le 28 décembre 2026 : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
+  "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées les 28 et 30 décembre 2026 : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
   "verifiedBadge": "Vérifié le 28 décembre 2026, 17 sources primaires",
   "top6": [
     "coding-06",
@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque chiffre vient d'une page officielle : page tarifaire de l'éditeur, dépôt GitHub, classement de benchmark ou publication de l'organisme qui a mené l'étude.",
-      "Chaque URL d'origine a été rouverte le 28 décembre 2026, et le chiffre, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte le 28 ou le 30 décembre 2026, et le chiffre, l'unité et les conditions ont été comparés mot pour mot.",
       "Un chiffre absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix sont ceux affichés par chaque éditeur, en dollars US ou en euros, sans conversion.",
       "Les scores de benchmark dépendent de l'agent utilisé autant que du modèle : chaque score cite le couple modèle et agent.",
@@ -83,7 +83,7 @@
     },
     {
       "q": "Pourquoi Cursor et Windsurf ne figurent-ils pas dans les prix ?",
-      "a": "Le 28 décembre 2026, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine et sont écartés."
+      "a": "Le 28 décembre 2026, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine. Grok Build (ex-Cursor) figure maintenant sous The X Subscription, et les prix de Windsurf restent écartés."
     }
   ],
   "cta": {
@@ -256,7 +256,7 @@
           "valueOutput": null,
           "unit": "EUR / mois",
           "label": "Prix affichés en France des trois paliers ChatGPT Pro (Pro 100, Pro 200, Pro 500) incluant Codex sur un quota hebdomadaire partagé sans limite de 5 heures",
-          "note": "Offres Pro à 100 $, 200 $ ou 500 $ par mois.",
+          "note": "Offres Pro à 100 $, 200 $ ou 500 $ par mois aux États-Unis.",
           "source": "OpenAI",
           "year": "2026",
           "checkedAt": "2026-12-30",

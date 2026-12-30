@@ -6,7 +6,7 @@
   "title": "AI model pricing: API and subscription prices compared",
   "seoTitle": "AI Model Pricing 2026: API and Subscriptions Compared",
   "seoDescription": "Official AI model prices in December 2026: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
-  "intro": "This page gathers the public prices of the main AI models, checked on December 28, 2026 on the official pricing pages of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, excluding taxes, as the providers display them.",
+  "intro": "This page gathers the public prices of the main AI models, checked on December 28 and 30, 2026 on the official pricing pages of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, MiniMax, Mistral AI, Perplexity and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, excluding taxes, as the providers display them.",
   "verifiedBadge": "Checked on December 28, 2026, 12 official pricing pages",
   "top6": [
     "prix-01",
@@ -20,7 +20,7 @@
     "title": "Verification method",
     "points": [
       "Each price comes from the provider's official pricing page, never from a third-party article.",
-      "Each origin URL was reopened on December 28, 2026, and the price, unit and conditions were compared word for word.",
+      "Each origin URL was reopened on December 28 or 30, 2026, and the price, unit and conditions were compared word for word.",
       "A price missing from the origin page, or whose page redirects elsewhere, is dropped and logged.",
       "API prices are Standard rates per million tokens, unless stated otherwise (Batch, off-peak, Short rate).",
       "Prices are in US dollars, with no currency conversion.",

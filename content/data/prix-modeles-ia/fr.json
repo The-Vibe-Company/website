@@ -6,7 +6,7 @@
   "title": "Prix des modèles IA : API et abonnements comparés",
   "seoTitle": "Prix des modèles IA en 2026 : API et abonnements comparés",
   "seoDescription": "Prix officiels des modèles IA en décembre 2026 : API par million de tokens, abonnements ChatGPT, Claude, Gemini, offres équipe et coding. Sources vérifiées.",
-  "intro": "Cette page réunit les prix publics des principaux modèles d'IA, relevés le 28 décembre 2026 sur les pages tarifaires officielles d'OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI et GitHub. Chaque prix indique sa source, et chaque source a été rouverte et vérifiée avant publication. Les prix sont en dollars US, hors taxes, tels que les fournisseurs les affichent.",
+  "intro": "Cette page réunit les prix publics des principaux modèles d'IA, relevés les 28 et 30 décembre 2026 sur les pages tarifaires officielles d'OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, MiniMax, Mistral AI, Perplexity et GitHub. Chaque prix indique sa source, et chaque source a été rouverte et vérifiée avant publication. Les prix sont en dollars US ou en euros, hors taxes sauf mention contraire, tels que les fournisseurs les affichent.",
   "verifiedBadge": "Vérifié le 28 décembre 2026, 12 pages tarifaires officielles",
   "top6": [
     "prix-01",
@@ -20,10 +20,10 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque prix vient de la page tarifaire officielle du fournisseur, jamais d'un article tiers.",
-      "Chaque URL d'origine a été rouverte le 28 décembre 2026, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte le 28 ou le 30 décembre 2026, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
       "Un prix absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix API sont des tarifs Standard par million de tokens, sauf mention contraire (Batch, heures creuses, tarif Short).",
-      "Les prix sont en dollars US. La conversion en euros dépend du taux de change et de la TVA appliquée par chaque fournisseur.",
+      "Les prix sont ceux affichés par chaque fournisseur, en dollars US ou en euros, sans conversion.",
       "La page est revérifiée chaque mois, et à chaque sortie de modèle, sur la même URL."
     ],
     "sources": [
@@ -80,7 +80,7 @@
     },
     {
       "q": "Les prix sont-ils en euros ?",
-      "a": "Non. Les fournisseurs publient leurs tarifs en dollars US. Les montants affichés reprennent ces prix officiels, sans conversion."
+      "a": "Trois le sont : ChatGPT Pro, Google AI Pro et Mistral Max. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
     }
   ],
   "cta": {
@@ -632,7 +632,7 @@
     {
       "id": "abonnements",
       "question": "Combien coûtent les abonnements ChatGPT, Claude, Gemini et Mistral ?",
-      "description": "Prix mensuels publics des offres individuelles, en dollars US.",
+      "description": "Prix mensuels publics des offres individuelles, en dollars US ou en euros.",
       "stats": [
         {
           "id": "prix-21",
