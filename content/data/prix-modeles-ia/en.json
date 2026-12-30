@@ -6,7 +6,7 @@
   "title": "AI model pricing: API and subscription prices compared",
   "seoTitle": "AI Model Pricing 2026: API and Subscriptions Compared",
   "seoDescription": "Official AI model prices in December 2026: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
-  "intro": "This page gathers the public prices of the main AI models, checked between December 28 and 30, 2026 on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. They exclude taxes when the source says so; otherwise, the source does not say whether taxes are included.",
+  "intro": "This page gathers the public prices of the main AI models, checked between December 28 and 30, 2026 on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. Consumer prices in euros, shown on the French page, include taxes, and other prices exclude taxes when the source says so.",
   "verifiedBadge": "Checked on December 28 and 30, 2026, 18 official pages",
   "top6": [
     "prix-01",
@@ -865,7 +865,7 @@
           "valueOutput": null,
           "unit": "USD / mois",
           "label": "Annual-billed monthly equivalent of Perplexity Pro ($17/month) and Perplexity Max ($167/month, 10,000 monthly credits)",
-          "note": "Tax treatment not specified by the source.",
+          "note": "",
           "source": "Perplexity",
           "year": "2026",
           "checkedAt": "2026-12-30",
