@@ -262,6 +262,7 @@
   stroke-width: 4;
 }
 .dh-orb-core {
+  container-type: inline-size;
   position: absolute;
   inset: 0;
   display: grid;
@@ -321,6 +322,52 @@
 }
 .dh-orb-core a {
   color: var(--muted-foreground);
+}
+/* A reading stays inside the core, off the rays: lines of even length, and on a
+   small dial smaller words. */
+.dh-orb-core > div:not([data-total]) {
+  gap: 0.4rem;
+}
+.dh-orb-core :is(b, span) {
+  text-wrap: balance;
+}
+/* The longer the figure, the fewer lines are left for its label. */
+.dh-orb-core b + span {
+  -webkit-line-clamp: 7;
+}
+@container (max-width: 640px) {
+  .dh-orb-core > div:not([data-total]) {
+    gap: 0.3rem;
+  }
+  .dh-orb-core > div:not([data-total]) :is(span, a) {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+  .dh-orb .dh-orb-core b {
+    font-size: 2.1rem;
+  }
+  .dh-orb .dh-orb-core b[data-size="m"] {
+    font-size: 1.1rem;
+  }
+  .dh-orb .dh-orb-core b[data-size="s"] {
+    font-size: 0.875rem;
+  }
+}
+@container (max-width: 560px) {
+  .dh-orb-core b + span {
+    -webkit-line-clamp: 6;
+  }
+  .dh-orb-core b[data-size="s"] + span {
+    -webkit-line-clamp: 5;
+  }
+}
+@container (max-width: 500px) {
+  .dh-orb-core b[data-size="m"] + span {
+    -webkit-line-clamp: 5;
+  }
+  .dh-orb-core b[data-size="s"] + span {
+    -webkit-line-clamp: 4;
+  }
 }
 .dh-orb > .dh-btn {
   display: flex;

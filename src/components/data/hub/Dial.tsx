@@ -10,8 +10,8 @@ import {
 import { ArrowUpRight, Shuffle } from "lucide-react";
 import { useHub, type Ray } from "./state";
 
-/** Radii of the dial, in a 1000 x 1000 drawing. */
-const CORE = 205;
+/** Radii of the dial, in a 1000 x 1000 drawing. The core holds a whole reading. */
+const CORE = 250;
 const RIM = 428;
 /** Feet of the two lines of a name, over the dial and under it. */
 const OVER = [480, 452];

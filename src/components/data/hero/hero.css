@@ -326,6 +326,10 @@
   }
 }
 @container (max-height: 9.4rem) {
+  /* Names a line apart: the plate of one must not cut the tail of the last. */
+  .dh-flag-tags span {
+    padding-block: 0;
+  }
   .dh-flag-tags span[data-minor] {
     display: none;
   }
