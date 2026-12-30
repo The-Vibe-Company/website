@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BrandSquare } from "@/components/BrandSquare";
-import { magnitude } from "@/lib/data-format";
+import { calendarDate, magnitude } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
 
 /** A chapter band of a story, and its entry in the rail. */
@@ -11,6 +11,11 @@ export type Section = {
   body: ReactNode;
 };
 export type Kpi = { id: string; value: ReactNode; label: ReactNode };
+
+/** A day, for the reader and for machines, from the same ISO string. */
+export function Day({ iso, fr }: { iso: string; fr: boolean }) {
+  return <time dateTime={iso}>{calendarDate(iso, fr)}</time>;
+}
 
 /** A figure inside a sentence. */
 export function N({ children }: { children: ReactNode }) {
@@ -205,7 +210,7 @@ export function Fig({
         <Sources r={r} ids={rows} />
         <span>
           {r.t("Relevé du ", "As of ")}
-          {r.date(r.data.version)}
+          <Day iso={r.data.version} fr={r.fr} />
         </span>
         {note && <span>{note}</span>}
       </figcaption>

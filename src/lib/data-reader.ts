@@ -1,5 +1,6 @@
 import { DATASETS, type PublicDataset, type Stat } from "./data-hub";
 import {
+  calendarDate,
   magnitude,
   num,
   percent,
@@ -68,11 +69,7 @@ export function reader(data: PublicDataset) {
     sum: (v: number, sign: Currency, scale: "M" | "B", max = 1) =>
       price(v, fr, { min: 0, max, sign, suffix: magnitude(scale, fr) }),
     pct: (v: number, min = 0, max?: number) => percent(v, fr, min, max),
-    date: (iso: string) =>
-      new Date(iso).toLocaleDateString(data.locale, {
-        dateStyle: "medium",
-        timeZone: "UTC",
-      }),
+    date: (iso: string) => calendarDate(iso, fr),
     shape: providerShape,
   };
 }

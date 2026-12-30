@@ -18,7 +18,7 @@ import { Dial } from "./hub/Dial";
 import { Preview } from "./hub/previews";
 import { Search } from "./hub/Search";
 import { HubState } from "./hub/state";
-import { Big, Head, Kpis } from "./parts";
+import { Big, Day, Head, Kpis } from "./parts";
 import { Cue, License, Shell } from "./Shell";
 import { spectrum } from "./spectra";
 import "./hub/hub.css";
@@ -66,9 +66,7 @@ export function DataHub({ locale }: { locale: string }) {
     [t("Sources primaires", "Primary sources"), sources],
     [
       t("Dernière vérification", "Last checked"),
-      <time key="date" dateTime={checked}>
-        {entries[0].r.date(checked)}
-      </time>,
+      <Day key="date" iso={checked} fr={fr} />,
     ],
   ];
 
@@ -192,7 +190,8 @@ export function DataHub({ locale }: { locale: string }) {
               <div>
                 <p className="dh-kick">
                   <BrandSquare />
-                  The Vibe Company / Data
+                  The Vibe Company / Data{t(" · Vérifié le ", " · Verified ")}
+                  <Day iso={checked} fr={fr} />
                 </p>
                 <h1>{hub.title}</h1>
                 <p className="dh-hero-lede">{hub.seoDescription}</p>

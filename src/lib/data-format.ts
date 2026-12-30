@@ -68,3 +68,22 @@ export function price(
 export function percent(value: number, fr: boolean, min = 0, max = 1) {
   return num(value, fr, min, max) + (fr ? NBSP : "") + "%";
 }
+
+const MONTHS = {
+  fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+
+/**
+ * "28 déc. 2026" in French, "Dec 28, 2026" in English. Day, month and year are
+ * read off the ISO string as the file writes them. No Date and no Intl: neither
+ * a time zone, nor a week-based year, nor the runtime can print another year.
+ */
+export function calendarDate(iso: string, fr: boolean) {
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) ?? [];
+  const name = MONTHS[fr ? "fr" : "en"][Number(month) - 1];
+  if (!name) throw new Error(`Not a calendar date: ${iso}`);
+  return fr
+    ? `${Number(day)} ${name} ${year}`
+    : `${name} ${Number(day)}, ${year}`;
+}

@@ -18,7 +18,7 @@ import { Explorer } from "./live";
 import { Rail } from "./Rail";
 import { Spectrum } from "./Spectrum";
 import { spectrum } from "./spectra";
-import { Band, Head, Kpis, type Kpi, type Section } from "./parts";
+import { Band, Day, Head, Kpis, type Kpi, type Section } from "./parts";
 import { Cue, License, Shell } from "./Shell";
 import { STORIES } from "./stories";
 import "./pages.css";
@@ -41,7 +41,7 @@ function Hero({ r, kpis }: { r: Reader; kpis: Kpi[] }) {
           <BrandSquare />
           <a href={data.hub}>Data</a>
           {t(" · Vérifié le ", " · Verified ")}
-          {r.date(data.version)} · {data.sourcesCount} sources
+          <Day iso={data.version} fr={fr} /> · {data.sourcesCount} sources
         </p>
         <h1 data-long={title.length > 24 || undefined}>{title}</h1>
         <div className="dh-hero-copy">
