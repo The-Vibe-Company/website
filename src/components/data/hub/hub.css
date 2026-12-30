@@ -531,6 +531,7 @@
   align-items: center;
   gap: 0.4rem;
   padding-left: var(--pad);
+  white-space: normal;
 }
 @media (min-width: 400px) {
   .dh-card-links > * {

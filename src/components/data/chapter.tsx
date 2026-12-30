@@ -35,6 +35,15 @@ export function Comb({
   );
 }
 
+/** Room a few characters take, in ems of their own size. */
+const ems = (text: string) =>
+  [...text].reduce(
+    (sum, c) =>
+      sum +
+      (/[.,\s]/.test(c) ? 0.17 : /[M%]/.test(c) ? 0.83 : /[\da-zé]/.test(c) ? 0.56 : 0.7),
+    0,
+  );
+
 /**
  * How a chapter opens: its question, then the figure that answers it as large
  * as the page allows, with the words of its row. The rule above the figure is
@@ -71,7 +80,9 @@ export function ChapterHead({
         style={
           {
             // Units are set at about a third of the figure.
-            "--len": +(number.length + (before + after).length / 2.6).toFixed(2),
+            "--len": +(
+              ems(number) + (before || after ? 0.08 + 0.36 * ems(before + after) : 0)
+            ).toFixed(2),
             "--share": moment.share ?? 0,
           } as CSSProperties
         }

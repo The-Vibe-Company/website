@@ -3,7 +3,7 @@
 
 .dh-open {
   --cap: 9rem;
-  --fill: 100cqi;
+  --fill: 97cqi;
   container-type: inline-size;
 }
 .dh-moment {
@@ -26,7 +26,7 @@
   transform-origin: left;
 }
 .dh-moment b {
-  font-size: min(var(--cap), calc(var(--fill) / (var(--len) * 0.55)));
+  font-size: min(var(--cap), calc(var(--fill) / var(--len)));
   font-weight: 700;
   line-height: 0.76;
   letter-spacing: -0.075em;
@@ -92,7 +92,7 @@
 @media (min-width: 1024px) {
   .dh-open {
     --cap: 16rem;
-    --fill: 64cqi;
+    --fill: 59cqi;
   }
   .dh-moment {
     grid-template-columns: auto minmax(15rem, 22rem);

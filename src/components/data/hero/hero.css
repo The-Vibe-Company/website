@@ -192,7 +192,7 @@
 }
 .dh-lead b {
   display: block;
-  font-size: clamp(3.9rem, 18vw, 5.4rem);
+  font-size: clamp(3.5rem, 18vw, 5.4rem);
   font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.075em;
@@ -242,6 +242,7 @@
   text-align: right;
 }
 .dh-flag[data-side="left"] .dh-lead p {
+  max-width: min(21rem, 72vw);
   margin-left: auto;
 }
 /* Above its column: the line goes down to it. */

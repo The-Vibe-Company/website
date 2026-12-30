@@ -29,12 +29,13 @@ export function markdownRow(values: (string | number | null)[]) {
 }
 
 const NBSP = "\u00a0";
-const THIN = "\u202f";
 
 /**
  * Numbers are formatted by hand rather than with Intl: Node and the browser do
  * not always ship the same French separators, and one different space is a
- * hydration mismatch on every chart of the page.
+ * hydration mismatch on every chart of the page. Thousands take a full space:
+ * the thin one (U+202F) also belongs to Mongolian, a joined script, and browsers
+ * drop the letter spacing of any figure that holds it.
  */
 export function num(value: number, fr: boolean, min = 0, max = Math.max(min, 2)) {
   const [int, raw = ""] = Math.abs(value).toFixed(max).split(".");
@@ -42,7 +43,7 @@ export function num(value: number, fr: boolean, min = 0, max = Math.max(min, 2))
   while (dec.length > min && dec.endsWith("0")) dec = dec.slice(0, -1);
   return (
     (value < 0 ? "-" : "") +
-    int.replace(/\B(?=(\d{3})+$)/g, fr ? THIN : ",") +
+    int.replace(/\B(?=(\d{3})+$)/g, fr ? NBSP : ",") +
     (dec && (fr ? "," : ".") + dec)
   );
 }
