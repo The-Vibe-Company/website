@@ -1,0 +1,847 @@
+# TVC Data Hub source registry (v3.0). Read by daily_watch.py, documented in
+# docs/data-hub-watch/METHODOLOGY.md. Counts are checked by the tests.
+#
+# trust_tier: tier1 = the vendor or the institution itself, tier2 = independent benchmark,
+#             tier3 = aggregator, only used to trigger a check on a tier1 or tier2 page.
+# must_match: landmarks that must appear in what was read, otherwise the reading is refused.
+# keep:       only the lines matching this pattern are compared.
+# alert_on:   changelogs; an added line raises an alert only if it belongs to these routing
+#             categories, the others wait for the weekly digest.
+# paged:      WordPress feed; ?paged=2 and following are read until a known title is reached.
+# proof_url:  human page to cite when the watched address is a machine export.
+
+version: "3.0"
+updated_at: "2026-12-30"
+
+# Categories are tried in order on feed titles and changelog lines (whole words, any case).
+# "with GPT-6.3", "using Claude Opus 5"... are customer stories, not releases. "Opus" alone counts
+# only without "Claude" before it, otherwise it would bring those stories back.
+routing:
+  pricing:
+    priority: P1
+    words:
+      - 'pric(?:e|es|ed|ing)'
+      - '\$\d[\d.,]*(?![\d.,]| ?(?:[KMB]|bn|million|billion|trillion)\b)'  # not "a $50 million fund"
+      - 'subscriptions?'
+      - 'quotas?'
+      - 'usage limits?'
+      - 'allowances?'
+      - 'api credits?'
+      - '(?:new|paid|student) plans?'
+      - 'plans? now includes?'
+      - 'free tier'
+      - 'discounts?'
+  offers:
+    priority: P1
+    words: ['(?:chatgpt|codex|claude(?: code)?|gemini|google ai|grok|copilot|vibe|devin|kiro|kimi|muse) (?:go|plus|pro|max|ultra|business|team|enterprise|edu|education|free|student)']
+  models:
+    priority: P1
+    words:
+      - '(?<!with )(?<!using )(?<!used )(?<!by )(?<!on )(?<!in )(?<!and )(?<!how )(?<!claude )(?:gpt|claude|opus|sonnet|haiku|fable|mythos|gemini|gemma|grok|llama|muse|mistral|ministral|magistral|devstral|codestral|deepseek|qwen|kimi|glm|minimax|nemotron|ergo)(?:[ -](?:[a-z]+[ -])?[a-z]?)?\d[\d.]*o?'
+      - '(?:introducing|announcing|welcome|meet) (?:the )?(?:new )?(?:open )?(?:gpt|claude|gemini|gemma|grok|llama|muse|mistral|deepseek|qwen|kimi|glm|minimax|nemotron)'
+      - 'welcome'  # Hugging Face greets every notable open model this way
+      - 'open[- ]weights?'
+      - 'open models?'
+      - 'deprecat\w+'
+      - 'retir(?:e|es|ed|ing|ement)'
+  benchmarks:
+    priority: P2
+    words: ['leaderboards?', 'swe-bench', 'terminal-bench', 'arc-agi', 'hle', 'state of the art']
+  studies:
+    priority: P2
+    words: ['survey', 'study', 'reports?', 'index', 'adoption', 'ai use', 'use ai', 'ai interactions', 'state of']
+
+apis:
+  - id: openrouter_models
+    type: openrouter
+    actor: OpenRouter
+    datasets: [prix-modeles-ia, prix-intelligence-ia, sorties-modeles-ia, modeles-open-weight]
+    url: "https://openrouter.ai/api/v1/models"
+    frequency: daily
+    trust_tier: tier3
+    min_change_pct: 5  # measured from the last price reported, so small moves add up
+    providers:  # any other provider goes to the weekly digest
+      openai: OpenAI
+      anthropic: Anthropic
+      google: Google
+      x-ai: xAI
+      mistralai: Mistral AI
+      deepseek: DeepSeek
+      qwen: Alibaba (Qwen)
+      moonshotai: Moonshot AI (Kimi)
+      minimax: MiniMax
+      z-ai: Z.ai (GLM)
+      meta-llama: Meta
+      meta: Meta
+      amazon: Amazon
+      perplexity: Perplexity
+      nvidia: NVIDIA
+      cohere: Cohere
+      tencent: Tencent
+      thinkingmachines: Thinking Machines
+
+  - id: hf_open_weight_radar
+    type: open_weights
+    actor: Hugging Face
+    datasets: [modeles-open-weight, sorties-modeles-ia]
+    url: "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=60"
+    proof_url: "https://huggingface.co/models?sort=trending"
+    frequency: daily
+    trust_tier: tier3
+    publishers:  # their 200 newest models are listed, trending or not
+      deepseek-ai: DeepSeek
+      mistralai: Mistral AI
+      Qwen: Alibaba (Qwen)
+      meta-models: Meta
+      meta-llama: Meta
+      moonshotai: Moonshot AI (Kimi)
+      zai-org: Z.ai (GLM)
+      google: Google
+      openai: OpenAI
+      nvidia: NVIDIA
+      MiniMaxAI: MiniMax
+      Amazon-FMR: Amazon
+      thinkingmachines: Thinking Machines
+      Aleph-Alpha: Aleph Alpha
+      tencent: Tencent
+      inclusionAI: InclusionAI
+      swiss-ai: Swiss AI
+      ibm-granite: IBM
+      allenai: Ai2
+      LiquidAI: Liquid AI
+      stepfun-ai: StepFun
+      baidu: Baidu
+      FermionResearch: Fermion Research
+      microsoft: Microsoft
+      XiaomiMiMo: Xiaomi
+      PrimeIntellect: Prime Intellect
+      lightonai: LightOn
+    rules:
+      pipeline_tags: [text-generation, image-text-to-text, any-to-any]
+      max_age_days: 60
+      min_likes: 500  # alert
+      min_trending: 200  # alert
+      top_trending: 5  # alert
+      digest_likes: 50  # weekly digest until it breaks out
+      variant_suffixes: [GGUF, AWQ, GPTQ, EXL2, MLX, FP8, BF16, INT4, INT8, NVFP4, Q4_K_M, Q8_0, assistant, ExecuTorch]
+      ignored_publishers: [unsloth, bartowski, lmstudio-community, mlx-community, ISTA-DASLab, AtomicChat, MaziyarPanahi, QuantFactory]
+      ignored_words: [uncensored, abliterated]
+
+feeds:
+  - id: openai_news_rss
+    actor: OpenAI
+    datasets: [sorties-modeles-ia, prix-modeles-ia, coding-agents, adoption-ia-entreprise]
+    url: "https://openai.com/news/rss.xml"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: openai_codex_changelog_rss
+    actor: OpenAI
+    datasets: [coding-agents, prix-modeles-ia]
+    url: "https://learn.chatgpt.com/docs/changelog/rss.xml"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: anthropic_changelog_rss
+    actor: Anthropic
+    datasets: [sorties-modeles-ia, prix-modeles-ia, coding-agents]
+    url: "https://claude.com/changelog/rss.xml"
+    frequency: daily
+    trust_tier: tier1
+    notes: "50 titles for about one week of news: a longer stop raises a feed_gap alert."
+
+  - id: mistral_news_rss
+    actor: Mistral AI
+    datasets: [sorties-modeles-ia, modeles-open-weight, prix-modeles-ia, ia-souveraine]
+    url: "https://mistral.ai/news/rss"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: meta_news_rss
+    actor: Meta
+    datasets: [sorties-modeles-ia, modeles-open-weight]
+    url: "https://about.fb.com/news/feed/"
+    paged: true
+    frequency: daily
+    trust_tier: tier1
+
+  - id: deepmind_blog_rss
+    actor: Google
+    datasets: [sorties-modeles-ia, benchmarks-modeles-ia, modeles-open-weight]
+    url: "https://deepmind.google/blog/rss.xml"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: google_ai_blog_rss
+    actor: Google
+    datasets: [sorties-modeles-ia, prix-modeles-ia, adoption-ia-entreprise]
+    url: "https://blog.google/innovation-and-ai/technology/ai/rss/"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: antigravity_blog_rss
+    actor: Google
+    datasets: [coding-agents]
+    url: "https://antigravity.google/blog/rss.xml"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: hf_blog_rss
+    actor: Hugging Face
+    datasets: [modeles-open-weight, sorties-modeles-ia]
+    url: "https://huggingface.co/blog/feed.xml"
+    frequency: daily
+    trust_tier: tier1
+
+  - id: github_changelog_rss
+    actor: GitHub
+    datasets: [coding-agents]
+    url: "https://blog.github.com/changelog/feed/"
+    paged: true
+    frequency: daily
+    trust_tier: tier1
+    notes: "10 titles only, up to 31 published in one day: older ones are read page by page."
+
+  - id: insee_publications_rss
+    actor: INSEE
+    datasets: [adoption-ia-entreprise, cout-projet-ia]
+    url: "https://www.insee.fr/fr/flux/1"
+    frequency: weekly
+    trust_tier: tier1
+    match: "(?i)intelligence artificielle|\\bl.IA\\b|\\bTIC\\b|technologies de l.information"
+    notes: "Replaces a page that could only be checked by hand. Titles outside the filter are dropped."
+
+pages:
+  # --- OpenAI ---
+  - id: openai_api_pricing
+    actor: OpenAI
+    datasets: [prix-modeles-ia, prix-intelligence-ia]
+    url: "https://developers.openai.com/api/docs/pricing.md"
+    proof_url: "https://developers.openai.com/api/docs/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['gpt-\d', 'Standard']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: openai_chatgpt_pricing_fr
+    actor: OpenAI
+    datasets: [prix-modeles-ia]
+    url: "https://chatgpt.com/fr-FR/pricing/"
+    extractor: prices
+    expected_currency: EUR
+    must_match: ['Plus', 'Pro']
+    frequency: daily
+    trust_tier: tier1
+    notes: "Currency follows the IP address, not the /fr-FR/ path: needs a French IP."
+
+  - id: openai_pro_tiers_help_fr
+    actor: OpenAI
+    datasets: [prix-modeles-ia, coding-agents]
+    url: "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers"
+    extractor: prices
+    expected_currency: EUR
+    must_match: ['Pro 100', 'Pro 200', 'Pro 500']
+    frequency: daily
+    trust_tier: tier1
+    notes: "Serves US dollars, in French, outside the euro area."
+
+  - id: openai_codex_pricing
+    actor: OpenAI
+    datasets: [coding-agents, prix-modeles-ia]
+    url: "https://learn.chatgpt.com/docs/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Plus', 'Pro', 'Business']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: openai_business_pricing
+    actor: OpenAI
+    datasets: [prix-modeles-ia]
+    url: "https://openai.com/business/pricing/"
+    extractor: prices
+    expected_currency: EUR
+    must_match: ['Standard seat', 'Premium seat']
+    frequency: weekly
+    trust_tier: tier1
+
+  - id: openai_chatgpt_release_notes
+    actor: OpenAI
+    datasets: [prix-modeles-ia, coding-agents, sorties-modeles-ia]
+    url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    extractor: lines
+    must_match: ['ChatGPT release notes']
+    alert_on: [pricing]
+    frequency: daily
+    trust_tier: tier1
+
+  - id: openai_api_changelog
+    actor: OpenAI
+    datasets: [sorties-modeles-ia, prix-modeles-ia]
+    url: "https://developers.openai.com/api/docs/changelog.md"
+    proof_url: "https://developers.openai.com/api/docs/changelog"
+    extractor: lines
+    alert_on: [pricing]
+    frequency: daily
+    trust_tier: tier1
+
+  - id: openai_deprecations
+    actor: OpenAI
+    datasets: [prix-modeles-ia, sorties-modeles-ia]
+    url: "https://developers.openai.com/api/docs/deprecations.md"
+    proof_url: "https://developers.openai.com/api/docs/deprecations"
+    extractor: lines
+    frequency: weekly
+    trust_tier: tier1
+
+  - id: openai_edu_pricing
+    actor: OpenAI
+    datasets: [prix-modeles-ia]
+    url: "https://chatgpt.com/business/education/"
+    extractor: lines
+    must_match: ['ChatGPT Edu']
+    frequency: monthly
+    trust_tier: tier1
+    notes: "No public price as of 2026-12-30."
+
+  # --- Anthropic ---
+  - id: anthropic_api_pricing
+    actor: Anthropic
+    datasets: [prix-modeles-ia, prix-intelligence-ia]
+    url: "https://platform.claude.com/docs/en/about-claude/pricing.md"
+    proof_url: "https://platform.claude.com/docs/en/about-claude/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Opus', 'Sonnet', 'Haiku']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: anthropic_claude_pricing
+    actor: Anthropic
+    datasets: [prix-modeles-ia, coding-agents]
+    url: "https://claude.com/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['\[Pro\]', '\[Max\]', '\[Ultra\]', 'Team', 'Enterprise']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: anthropic_ultra_help
+    actor: Anthropic
+    datasets: [prix-modeles-ia, coding-agents]
+    url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Ultra']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: anthropic_api_release_notes
+    actor: Anthropic
+    datasets: [sorties-modeles-ia, prix-modeles-ia]
+    url: "https://platform.claude.com/docs/en/release-notes/overview.md"
+    proof_url: "https://platform.claude.com/docs/en/release-notes/overview"
+    extractor: lines
+    alert_on: [pricing]
+    frequency: daily
+    trust_tier: tier1
+
+  - id: anthropic_model_deprecations
+    actor: Anthropic
+    datasets: [prix-modeles-ia, sorties-modeles-ia]
+    url: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
+    proof_url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    extractor: lines
+    frequency: weekly
+    trust_tier: tier1
+
+  - id: anthropic_newsroom
+    actor: Anthropic
+    datasets: [sorties-modeles-ia, prix-modeles-ia, adoption-ia-entreprise]
+    url: "https://www.anthropic.com/news"
+    extractor: lines
+    must_match: ['Announcements', 'Claude']
+    alert_on: [pricing, offers, models, benchmarks, studies]
+    frequency: daily
+    trust_tier: tier1
+
+  # --- Google ---
+  - id: google_gemini_api_pricing
+    actor: Google
+    datasets: [prix-modeles-ia, prix-intelligence-ia]
+    url: "https://aistudio.google.com/docs/pricing.md"
+    proof_url: "https://ai.google.dev/gemini-api/docs/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Gemini', 'Output price']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: google_gemini_changelog
+    actor: Google
+    datasets: [sorties-modeles-ia, prix-modeles-ia]
+    url: "https://aistudio.google.com/docs/changelog.md"
+    proof_url: "https://aistudio.google.com/docs/changelog"
+    extractor: lines
+    alert_on: [pricing]
+    frequency: daily
+    trust_tier: tier1
+
+  - id: google_gemini_deprecations
+    actor: Google
+    datasets: [prix-modeles-ia, sorties-modeles-ia]
+    url: "https://aistudio.google.com/docs/deprecations.md"
+    proof_url: "https://aistudio.google.com/docs/deprecations"
+    extractor: lines
+    frequency: weekly
+    trust_tier: tier1
+
+  - id: google_ai_subscriptions_fr
+    actor: Google
+    datasets: [prix-modeles-ia]
+    url: "https://gemini.google/fr/subscriptions/?hl=fr"
+    extractor: prices
+    expected_currency: EUR
+    must_match: ['Google AI Plus', 'Google AI Pro']
+    frequency: daily
+    trust_tier: tier1
+    notes: "This address serves euros from any country, unlike /subscriptions/."
+
+  - id: google_ai_subscriptions_us
+    actor: Google
+    datasets: [prix-modeles-ia]
+    url: "https://gemini.google/us/subscriptions/?hl=en"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Google AI Plus', 'Google AI Pro']
+    frequency: daily
+    trust_tier: tier1
+    notes: "Two versions served at random as of 2026-12-30: same prices, one never names Ultra."
+
+  - id: google_antigravity_pricing
+    actor: Google
+    datasets: [coding-agents, prix-modeles-ia]
+    url: "https://antigravity.google/pricing/"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Google AI Pro', 'Google AI Ultra']
+    frequency: daily
+    trust_tier: tier1
+
+  # --- xAI and Grok Build (formerly Cursor) ---
+  - id: xai_api_pricing
+    actor: xAI
+    datasets: [prix-modeles-ia, prix-intelligence-ia]
+    url: "https://docs.grok.com/developers/pricing.md"
+    proof_url: "https://docs.grok.com/developers/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['grok-\d']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: xai_subscription_pricing
+    actor: xAI
+    datasets: [prix-modeles-ia, coding-agents]
+    url: "https://docs.grok.com/x-subscription/pricing.md"
+    proof_url: "https://docs.grok.com/x-subscription/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Plus', 'Premium', 'Ultra']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: grok_build_pricing
+    actor: xAI
+    datasets: [coding-agents, prix-modeles-ia]
+    url: "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing.md"
+    proof_url: "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Ultra', 'Teams']
+    frequency: daily
+    trust_tier: tier1
+    notes: "Former cursor.com pricing page, legacy plans included."
+
+  - id: xai_release_notes
+    actor: xAI
+    datasets: [sorties-modeles-ia, prix-modeles-ia]
+    url: "https://docs.grok.com/developers/release-notes.md"
+    proof_url: "https://docs.grok.com/developers/release-notes"
+    extractor: lines
+    alert_on: [pricing, models]
+    frequency: daily
+    trust_tier: tier1
+
+  # --- Mistral AI ---
+  - id: mistral_pricing
+    actor: Mistral AI
+    datasets: [prix-modeles-ia, ia-souveraine]
+    url: "https://mistral.ai/pricing/"
+    extractor: prices
+    expected_currency: EUR
+    must_match: ['Pro', 'Team', '\d EUR']
+    frequency: daily
+    trust_tier: tier1
+    notes: "Euros come from the data-prices attribute; the page says excluding taxes."
+
+  - id: mistral_api_pricing
+    actor: Mistral AI
+    datasets: [prix-modeles-ia, prix-intelligence-ia, modeles-open-weight]
+    url: "https://docs.mistral.ai/inference/pricing.md"
+    proof_url: "https://docs.mistral.ai/inference/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Mistral']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: mistral_model_lifecycle
+    actor: Mistral AI
+    datasets: [prix-modeles-ia, sorties-modeles-ia, modeles-open-weight]
+    url: "https://docs.mistral.ai/inference/model-lifecycle.md"
+    proof_url: "https://docs.mistral.ai/inference/model-lifecycle"
+    extractor: lines
+    frequency: weekly
+    trust_tier: tier1
+
+  # --- DeepSeek, Kimi, MiniMax, Meta, Qwen, Z.ai ---
+  - id: deepseek_api_pricing
+    actor: DeepSeek
+    datasets: [prix-modeles-ia, prix-intelligence-ia, modeles-open-weight]
+    url: "https://api-docs.deepseek.com/quick_start/pricing.md"
+    proof_url: "https://api-docs.deepseek.com/quick_start/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['deepseek-', 'OUTPUT TOKENS']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: deepseek_updates
+    actor: DeepSeek
+    datasets: [sorties-modeles-ia, prix-modeles-ia, modeles-open-weight]
+    url: "https://api-docs.deepseek.com/updates.md"
+    proof_url: "https://api-docs.deepseek.com/updates"
+    extractor: lines
+    alert_on: [pricing, models]
+    frequency: daily
+    trust_tier: tier1
+
+  - id: kimi_api_pricing
+    actor: Moonshot AI (Kimi)
+    datasets: [prix-modeles-ia, prix-intelligence-ia, modeles-open-weight]
+    url: "https://platform.kimi.ai/docs/pricing/chat"
+    extractor: kimi
+    expected_currency: USD
+    must_match: ['kimi-k']
+    frequency: daily
+    trust_tier: tier1
+    notes: "The Markdown export of this page has an empty table."
+
+  - id: minimax_api_pricing
+    actor: MiniMax
+    datasets: [prix-modeles-ia, prix-intelligence-ia]
+    url: "https://platform.minimax.io/docs/pricing/overview.md"
+    proof_url: "https://platform.minimax.io/docs/pricing/overview"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['MiniMax-M']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: minimax_release_notes
+    actor: MiniMax
+    datasets: [sorties-modeles-ia, prix-modeles-ia]
+    url: "https://platform.minimax.io/docs/release-notes/models.md"
+    proof_url: "https://platform.minimax.io/docs/release-notes/models"
+    extractor: lines
+    alert_on: [pricing, models]
+    frequency: daily
+    trust_tier: tier1
+
+  - id: meta_api_pricing
+    actor: Meta
+    datasets: [prix-modeles-ia, prix-intelligence-ia, sorties-modeles-ia]
+    url: "https://dev.meta.ai/docs/pricing-rate-limits.md"
+    proof_url: "https://dev.meta.ai/docs/pricing-rate-limits"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Muse', 'Output']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: qwen_api_pricing
+    actor: Alibaba (Qwen)
+    datasets: [prix-modeles-ia, prix-intelligence-ia, modeles-open-weight]
+    url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing.md"
+    proof_url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['qwen\d', 'Singapore']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: zai_api_pricing
+    actor: Z.ai (GLM)
+    datasets: [prix-modeles-ia, prix-intelligence-ia, modeles-open-weight]
+    url: "https://docs.z.ai/guides/overview/pricing.md"
+    proof_url: "https://docs.z.ai/guides/overview/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['GLM-\d']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: zai_release_notes
+    actor: Z.ai (GLM)
+    datasets: [sorties-modeles-ia, modeles-open-weight]
+    url: "https://docs.z.ai/release-notes/new-released.md"
+    proof_url: "https://docs.z.ai/release-notes/new-released"
+    extractor: lines
+    alert_on: [pricing, models]
+    frequency: daily
+    trust_tier: tier1
+
+  # --- Coding agents and assistants ---
+  - id: github_copilot_plans
+    actor: GitHub
+    datasets: [coding-agents, prix-modeles-ia]
+    url: "https://github.com/features/copilot/plans"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['> Pro\]', '> Pro\+\]', '> Max\]']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: github_copilot_business_plans
+    actor: GitHub
+    datasets: [coding-agents]
+    url: "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+    proof_url: "https://docs.github.com/en/copilot/get-started/plans"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Business', 'Enterprise']
+    frequency: daily
+    trust_tier: tier1
+
+  - id: devin_pricing
+    actor: Cognition (Devin)
+    datasets: [coding-agents]
+    url: "https://devin.ai/pricing"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Pro', 'Max', 'Teams']
+    frequency: daily
+    trust_tier: tier1
+    notes: "windsurf.com/pricing now redirects here."
+
+  - id: kiro_pricing
+    actor: AWS
+    datasets: [coding-agents]
+    url: "https://kiro.dev/pricing/"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['KIRO PRO']
+    frequency: weekly
+    trust_tier: tier1
+    notes: "Offer not published on the Data Hub yet: inclusion to be decided at the next inventory."
+
+  - id: amazon_q_developer_pricing
+    actor: AWS
+    datasets: [coding-agents]
+    url: "https://aws.amazon.com/q/developer/pricing/"
+    extractor: prices
+    expected_currency: USD
+    must_match: ['Pro Tier']
+    frequency: weekly
+    trust_tier: tier1
+
+  - id: jetbrains_ai_pricing
+    actor: JetBrains
+    datasets: [coding-agents]
+    url: "https://www.jetbrains.com/store/ai/?section=personal&billing=yearly"
+    render: true
+    extractor: prices
+    expected_currency: EUR
+    frequency: weekly
+    trust_tier: tier1
+    notes: "Prices drawn by JavaScript, currency from the IP address: needs Chrome and a French IP."
+
+  - id: perplexity_pricing
+    actor: Perplexity
+    datasets: [prix-modeles-ia]
+    url: "https://www.perplexity.ai/pro"
+    render: true
+    extractor: prices
+    expected_currency: USD
+    keep: '(?:^|> )\+?\$\d[\d.,]*(?:\s*(?:/|per|USD|bonus)\b.*)?$'
+    frequency: weekly
+    trust_tier: tier1
+    notes: "HTTP 403 without a browser. keep: the page also quotes amounts from rotating articles."
+
+  - id: github_stars
+    actor: GitHub
+    datasets: [coding-agents]
+    url: "https://github.com/openai/codex"
+    extractor: github_stars
+    repositories: [openai/codex, anomalyco/opencode, cline/cline, Aider-AI/aider]
+    frequency: monthly
+    trust_tier: tier1
+    notes: "Exact star counts are published: the monthly alert carries the new values."
+
+  # --- Benchmarks ---
+  - id: artificial_analysis_index
+    actor: Artificial Analysis
+    datasets: [benchmarks-modeles-ia, prix-intelligence-ia, modeles-open-weight]
+    url: "https://artificialanalysis.ai/leaderboards/models"
+    extractor: table
+    columns: [0, 1]  # model and Intelligence Index; speed and latency move every day
+    max_rows: 40
+    must_match: ['Claude', 'GPT-\d', 'Gemini']
+    frequency: weekly
+    trust_tier: tier2
+
+  - id: artificial_analysis_changelog
+    actor: Artificial Analysis
+    datasets: [benchmarks-modeles-ia, prix-intelligence-ia]
+    url: "https://artificialanalysis.ai/changelog"
+    extractor: lines
+    keep: 'Index v\d|[Mm]ethodology|v\d+\.\d+|[Bb]enchmarks?\b'
+    frequency: weekly
+    trust_tier: tier2
+    notes: "A new index version makes every published score obsolete."
+
+  - id: terminal_bench_leaderboard
+    actor: Terminal-Bench
+    datasets: [benchmarks-modeles-ia, coding-agents]
+    url: "https://www.tbench.ai/"
+    extractor: terminal_bench
+    max_rows: 10
+    frequency: weekly
+    trust_tier: tier2
+
+  - id: hle_diamond_leaderboard
+    actor: Scale AI
+    datasets: [benchmarks-modeles-ia]
+    url: "https://labs.scale.com/leaderboard/hle-diamond?tab=full"
+    extractor: lines
+    must_match: ['HLE-Diamond', '±']
+    frequency: weekly
+    trust_tier: tier2
+
+  - id: arc_prize_leaderboard
+    actor: ARC Prize
+    datasets: [benchmarks-modeles-ia]
+    url: "https://arcprize.org/leaderboard"
+    extractor: table
+    caption: true
+    columns: [1, 2, 3, 4, 5]
+    max_rows: 40
+    must_match: ['Claude', 'GPT-\d']
+    frequency: weekly
+    trust_tier: tier2
+
+  - id: swebench_leaderboard
+    actor: SWE-bench
+    datasets: [benchmarks-modeles-ia, coding-agents]
+    url: "https://www.swebench.com/"
+    extractor: swebench
+    max_rows: 5
+    frequency: weekly
+    trust_tier: tier2
+    notes: "Best entries have not moved for months: check the date before citing."
+
+  - id: lmarena_leaderboard
+    actor: LMArena
+    datasets: [benchmarks-modeles-ia, modeles-open-weight]
+    url: "https://datasets-server.huggingface.co/filter?dataset=lmarena-ai/leaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27&orderby=%22rank%22&length=15"
+    proof_url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    extractor: lmarena
+    frequency: weekly
+    trust_tier: tier2
+
+  - id: livebench_leaderboard
+    actor: LiveBench
+    datasets: [benchmarks-modeles-ia]
+    url: "https://livebench.ai/"
+    extractor: livebench
+    frequency: weekly
+    trust_tier: tier2
+
+  - id: epoch_notable_models
+    actor: Epoch AI
+    datasets: [sorties-modeles-ia, benchmarks-modeles-ia]
+    url: "https://epoch.ai/data/notable_ai_models.csv"
+    proof_url: "https://epoch.ai/data/ai-models"
+    extractor: epoch
+    max_rows: 40
+    frequency: weekly
+    trust_tier: tier2
+
+  # --- Institutions ---
+  - id: eurostat_ai_enterprise
+    actor: Eurostat
+    datasets: [adoption-ia-entreprise]
+    url: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?format=JSON&geo=EU27_2020"
+    proof_url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en"
+    extractor: eurostat
+    frequency: weekly
+    trust_tier: tier1
+
+  - id: anssi_secnumcloud
+    actor: ANSSI
+    datasets: [ia-souveraine]
+    url: "https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf"
+    extractor: pdf_date
+    frequency: weekly
+    trust_tier: tier1
+    notes: "Alerts when a new catalogue is out; the qualification list itself is behind an anti-bot."
+
+  - id: eu_ai_act_portal
+    actor: European Commission
+    datasets: [ia-souveraine]
+    url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+    extractor: lines
+    must_match: ['AI Act']
+    frequency: monthly
+    trust_tier: tier1
+
+  - id: eu_ai_factories
+    actor: European Commission
+    datasets: [ia-souveraine]
+    url: "https://digital-strategy.ec.europa.eu/en/policies/ai-factories"
+    extractor: lines
+    must_match: ['\d+ AI Factories']
+    frequency: monthly
+    trust_tier: tier1
+    notes: "Counts that keep growing, cited by four published figures."
+
+  - id: stanford_hai_index
+    actor: Stanford HAI
+    datasets: [adoption-ia-entreprise, cout-projet-ia, ia-souveraine]
+    url: "https://hai.stanford.edu/ai-index"
+    extractor: lines
+    must_match: ['AI Index']
+    frequency: monthly
+    trust_tier: tier1
+
+# Sources no script can read, or without any feed. Read by a human or an agent with a browser
+# during the monthly inventory. Not counted as watched.
+manual:
+  - {id: anssi_secnumcloud_ongoing, datasets: [ia-souveraine], url: "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/", reason: "anti-bot page served in HTTP 200"}
+  - {id: oecd_digital_outlook, datasets: [adoption-ia-entreprise, cout-projet-ia], url: "https://www.oecd.org/en/about/news/press-releases.html", reason: "HTTP 403 for scripts"}
+  - {id: gartner_newsroom, datasets: [cout-projet-ia], url: "https://www.gartner.com/en/newsroom", reason: "HTTP 403 for scripts"}
+  - {id: deloitte_ai_studies, datasets: [cout-projet-ia, adoption-ia-entreprise], url: "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html", reason: "no feed, irregular studies"}
+  - {id: bpifrance_press, datasets: [adoption-ia-entreprise, cout-projet-ia, ia-souveraine], url: "https://presse.bpifrance.fr/", reason: "no feed found"}
+  - {id: xai_news, datasets: [sorties-modeles-ia], url: "https://x.ai/news", reason: "HTTP 403 for scripts, release notes watched instead"}
+
+# Dated reminders. They stay open until --done <id>, even if the watch was off that day.
+scheduled_events:
+  - {id: gemini4_cache_write_price, date: 2027-01-12, text: "Google facture les écritures de cache Gemini 4 à 1,25x l'entrée depuis ce jour : relire les prix publiés"}
+  - {id: cnil_sanctions_2026, date: 2027-02-15, text: "bilan CNIL des sanctions 2026 paru ? (ia-souveraine, édition 2025 : 9 février 2026)"}
+  - {id: bpifrance_ia_2027, date: 2027-02-15, text: "nouveau bilan IA de Bpifrance paru ? (précédent : 10 février 2026)"}
+  - {id: stackoverflow_survey_2027, date: 2027-08-02, text: "enquête Stack Overflow 2027 parue ? (coding-agents, 3 chiffres)"}
+  - {id: france_num_2027, date: 2027-10-04, text: "baromètre France Num 2027 paru ? (édition 2026 : 28 septembre)"}
+  - {id: octoverse_2027, date: 2027-11-02, text: "Octoverse 2027 paru ? (édition 2026 : 28 octobre)"}
+  - {id: jetbrains_ecosystem_2027, date: 2027-11-15, text: "JetBrains State of Developer Ecosystem 2027 paru ? (édition 2026 : 10 novembre)"}

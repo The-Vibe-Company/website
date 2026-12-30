@@ -82,6 +82,10 @@ export function currencyOf(...words: string[]): Currency {
   return currency;
 }
 
+/** A currency as a caption says it: "en euros", "in dollars". */
+export const inWords = (currency: Currency, fr: boolean) =>
+  (fr ? "en " : "in ") + (currency === "EUR" ? "euros" : "dollars");
+
 /**
  * How a `unit` counts the first value of its row, when that value is an amount:
  * "milliards d'euros" is euros by the billion, "millions MAU / millions $" is

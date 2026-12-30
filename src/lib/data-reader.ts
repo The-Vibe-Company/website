@@ -77,13 +77,19 @@ export function reader(data: PublicDataset) {
       return v;
     },
     /**
-     * Figures written in a sentence of a row, read in the French file. An amount is
-     * then shown in the currency of its row: a sentence in another one stops here.
+     * Figures written in a sentence of a row, read in the French file. A plan whose
+     * price changes with the language also gives its English wording: each page then
+     * reads its own file. An amount is shown in the currency of its row: a sentence
+     * in another one stops here.
      */
-    read: (id: string, field: Prose, template: string) => {
-      const { unit } = row(id);
-      if (moneyOf(unit) && /[$€]/.test(template)) currencyOf(unit, template);
-      return pick(find(french, id)[field], template);
+    read: (id: string, field: Prose, template: string, english?: string) => {
+      const own = row(id);
+      const translated = !fr && english !== undefined;
+      const wording = translated ? english : template;
+      if (moneyOf(own.unit) && /[$€]/.test(wording)) currencyOf(own.unit, wording);
+      return translated
+        ? pick(own[field], wording, "en")
+        : pick(find(french, id)[field], wording);
     },
     /** Figures written in the introduction, read in the French file. */
     readIntro: (template: string) => pick(DATASETS[key].fr.intro, template),

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Fragment } from "react";
 
+import { FLAGSHIPS } from "@/components/data/hero/flagships";
 import { Hero } from "@/components/data/hero/Hero";
 import { Explorer } from "@/components/data/live";
 import { STORIES } from "@/components/data/stories";
@@ -8,7 +9,7 @@ import { body, decoded, locales, render } from "./data-test-kit";
 import { explorerProps } from "./data-explorer";
 import { currencyOf, moneyOf, price, type Money } from "./data-format";
 import { publicDataFor, type PublicDataset, type Stat } from "./data-hub";
-import { reader } from "./data-reader";
+import { reader, type Reader } from "./data-reader";
 
 /*
  * An amount is shown in the currency its file gives it, written the way the
@@ -98,6 +99,14 @@ describe("a currency", () => {
     expect(() => french.read("coding-05", "note", "à # $, # $ ou # $ par mois")).toThrow(
       "Not one currency",
     );
+    // Each page reads the wording of its own file, held to the currency of its row.
+    const tiers = ["# €, # € ou # € TTC par mois", "$#, $#, or $# per month"] as const;
+    for (const r of [french, english])
+      expect(r.read("coding-05", "figure", ...tiers)[0]).toBe(r.value("coding-05"));
+    for (const [locale, unit] of [["fr", "USD / mois"], ["en", "EUR / month"]] as const)
+      expect(() => sold(locale, unit).read("coding-05", "figure", ...tiers)).toThrow(
+        "Not one currency",
+      );
   });
 
   test("is never guessed, nor shared by two", () => {
@@ -211,6 +220,18 @@ describe("the pages", () => {
       expect(drawn(other, reader(data))).toEqual(drawn(data).map(swapped));
     },
   );
+
+  test.each(locales)("the coding agents caption names the currency its plans share (%s)", (locale) => {
+    const data = agents(locale);
+    const other: PublicDataset = JSON.parse(swapped(JSON.stringify(data)));
+    const { read, readIntro } = reader(data);
+    const named = (r: Reader) => {
+      const { label, caption } = FLAGSHIPS[r.key](r);
+      return [label, caption].map((text) => /\b(?:euros|dollars)\b/.exec(text)?.[0]);
+    };
+    expect(named(reader(data))).toEqual(["dollars", "dollars"]);
+    expect(named({ ...reader(other), read, readIntro })).toEqual(["euros", "euros"]);
+  });
 
   test.each([
     ["prix-01", "8,00 $", "$8.00"],

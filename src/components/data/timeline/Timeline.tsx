@@ -92,11 +92,14 @@ export function Timeline({
     }),
   );
 
+  /** Days the last card runs past the last year, its neighbours pushing it down. */
+  const over = Math.max(0, ...items.map((item) => item.day + shift.get(item)! + ROOM - span));
+
   const kind = (s: Stat): Kind => (isOpen(s) ? "open" : "closed");
   const total = (list: Stat[], k: Kind) => list.filter((s) => kind(s) === k).length;
 
   return (
-    <div className="dh-tl">
+    <div className="dh-tl" style={vars({ "--over": over })}>
       <Filters
         fr={fr}
         next={next}

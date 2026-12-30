@@ -115,7 +115,7 @@ for (const locale of ["fr", "en"]) {
     expect(marks(html, "studio").sort()).toEqual(
       stats.filter(apiPrice).map((s) => s.id).sort(),
     );
-    expect(marks(html, "studio")).toHaveLength(17);
+    expect(marks(html, "studio")).toHaveLength(apiRows(locale).length);
     expect(html).not.toMatch(privateKeys);
     expect(html).not.toMatch(dashes);
     expect(html.match(/<table[\s\S]*?<\/table>/)?.[0]).not.toMatch(
@@ -130,7 +130,7 @@ for (const locale of ["fr", "en"]) {
       md = datasetToMarkdown(data);
     expect(csv.trim().split("\r\n")).toHaveLength(stats.length + 1);
     expect(md).toContain('verified_at: "' + pricing.version + '"');
-    expect(md).toContain("stats_count: 37");
+    expect(md).toContain("\nstats_count: " + stats.length + "\n");
     if (locale === "en") expect(md).not.toContain("USD / mois");
     for (const ext of extensions) {
       const file = fileName(data, ext);
@@ -219,6 +219,12 @@ function checkHeaders(
   );
   expect(res.headers.get("X-Robots-Tag")).toBe("noindex, follow");
 }
+// API prices by chapter, so the tests do not reuse the rule inside apiPrice.
+function apiRows(locale: string) {
+  return dataFor(locale)
+    .pricing.chapters.filter((c) => c.id.startsWith("api-"))
+    .flatMap<Stat>((c) => c.stats);
+}
 const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
 test("all static routes, localized units and CSV escaping", () => {
   expect(generateStaticParams()).toHaveLength(54);
@@ -232,7 +238,7 @@ test("all static routes, localized units and CSV escaping", () => {
 });
 test("standard rates, bounded scales and monthly USD only", () => {
   const api = stats.filter(apiPrice);
-  expect(api).toHaveLength(17);
+  expect(api.map((s) => s.id)).toEqual(apiRows("fr").map((s) => s.id));
   const bill = (model: string) => {
     const s = api.find((row) => row.model === model)!;
     return monthlyCost({ input: s.valueInput, output: s.valueOutput }, presets[1]);
@@ -240,7 +246,9 @@ test("standard rates, bounded scales and monthly USD only", () => {
   expect(bill("GPT-6.3 Astra")).toBe(1000);
   expect(bill("GPT-6 Luna")).toBe(12.5);
   const plans = stats.filter(monthlyUsd);
-  expect(plans).toHaveLength(17);
+  // Paid plans shown in dollars per month, read from the displayed price only.
+  const shown = stats.filter((s) => /^(?!0 \$)[^€]+\$.*mois/.test(s.figure));
+  expect(plans.map((s) => s.id)).toEqual(shown.map((s) => s.id));
   for (const unit of ["EUR / an", "USD / year", "EUR / mois"])
     expect(monthlyUsd({ ...plans[0], unit })).toBeFalse();
   for (const log of [true, false]) {
@@ -359,19 +367,19 @@ for (const locale of ["fr", "en"]) {
           return;
         }
         if (data.slug.endsWith("/coding-agents")) {
-          const euros = stats.filter((s) => s.unit === "EUR / an");
-          expect(euros).toHaveLength(2);
+          const yearly = stats.filter((s) => s.unit === "EUR / an");
+          expect(yearly).toHaveLength(2);
           const off = html
             .split(locale === "fr" ? "Hors échelle" : "Off scale")[1]
             .split("</section>")[0];
-          // Euros a year never share an axis with dollars a month.
+          // A yearly price and a free plan have no place on a scale of paid months.
           const drawn = marks(html, "prix-individuels");
           const plans = data.chapters.find((c) => c.id === "prix-individuels")!;
-          for (const s of plans.stats) {
-            const inEuros = euros.some(({ id }) => id === s.id);
-            expect(monthlyUsd(s)).toBe(!inEuros);
-            expect(drawn.some((id) => id.startsWith(s.id))).toBe(!inEuros);
-            expect(off.includes(s.figure)).toBe(inEuros);
+          for (const s of plans.stats as Stat[]) {
+            const apart = yearly.includes(s) || !/[1-9]/.test(s.figure);
+            expect(monthlyUsd(s)).toBe(s.unit === "USD / mois" && s.valueInput! > 0);
+            expect(drawn.some((id) => id.startsWith(s.id))).toBe(!apart);
+            expect(off.includes(s.figure)).toBe(apart);
           }
         }
       },

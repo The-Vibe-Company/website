@@ -6,8 +6,8 @@
   "title": "Sorties de modèles IA 2025-2026 : chronologie et cadence",
   "seoTitle": "Sorties de modèles IA 2025-2026 : chronologie vérifiée",
   "seoDescription": "Chronologie vérifiée des sorties de modèles IA en 2025 et 2026 : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
-  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre janvier 2025 et décembre 2026, vérifiées le 28 décembre 2026 sur les annonces primaires des laboratoires.",
-  "verifiedBadge": "Vérifié le 28 décembre 2026, 33 jalons sur 28 sources primaires",
+  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre janvier 2025 et décembre 2026, vérifiées entre le 28 et le 30 décembre 2026 sur les annonces primaires des laboratoires.",
+  "verifiedBadge": "Vérifié les 28 et 30 décembre 2026, 36 jalons sur 31 sources primaires",
   "top6": [
     "rel-19",
     "rel-18",
@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque date de sortie provient du billet officiel du laboratoire, de sa documentation API ou de sa carte modèle Hugging Face, jamais d'un agrégateur secondaire.",
-      "Chaque URL d'origine a été ouverte le 28 décembre 2026 pour vérifier la date exacte, le nom du modèle, la fenêtre de contexte et les modalités annoncées.",
+      "Chaque URL d'origine a été ouverte le 28 ou le 30 décembre 2026 pour vérifier la date exacte, le nom du modèle, la fenêtre de contexte et les modalités annoncées.",
       "Les écarts de cadence en jours sont calculés exclusivement à partir de dates de publication officiellement constatées sur les pages sources.",
       "Les modèles dont la date de sortie exacte au jour près n'apparaît pas sur la source primaire sont écartés ou limités aux jalons datés, et consignés dans rejected.md.",
       "La page est mise à jour à chaque sortie majeure et revérifiée chaque mois sur la même URL."
@@ -43,6 +43,9 @@
       "https://openai.com/index/introducing-gpt-5/",
       "https://openai.com/index/introducing-gpt-oss/",
       "https://qwenlm.github.io/blog/qwen3/",
+      "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "https://www.aboutamazon.com/amazon-ergo",
       "https://www.anthropic.com/claude-haiku-5-5",
       "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "https://www.anthropic.com/news/claude-3-7-sonnet",
@@ -56,6 +59,10 @@
       "https://z.ai/blog/glm-5.4"
     ],
     "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "3 sorties ajoutées (Amazon Ergo, Inkling 2 Mini, Muse Glimmer 1.5)."
+      },
       {
         "date": "2026-12-28",
         "change": "Première publication : 33 jalons et mesures de cadence vérifiés sur 28 sources primaires."
@@ -637,6 +644,26 @@
           "citationMarkdown": "[Kimi K3.1 Pro : 24 octobre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Moonshot AI (Kimi), 28 décembre 2026)"
         },
         {
+          "id": "rel-36",
+          "provider": "Thinking Machines",
+          "model": "Inkling 2 Mini",
+          "kind": "release",
+          "figure": "20 novembre 2026",
+          "valueInput": 20261120,
+          "valueOutput": null,
+          "unit": "date de sortie",
+          "label": "Annonce d'Inkling 2 Mini par Thinking Machines (Apache 2.0, image-text-to-text, plus de 5 000 likes sur Hugging Face)",
+          "note": "",
+          "source": "Thinking Machines",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "annonce officielle",
+          "country": "international",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "citationText": "Annonce d'Inkling 2 Mini par Thinking Machines (Apache 2.0, image-text-to-text, plus de 5 000 likes sur Hugging Face) : 20 novembre 2026 (Thinking Machines, relevé du 30 décembre 2026). Source : https://thinkingmachines.ai/news/inkling-2-mini/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
+          "citationMarkdown": "[Inkling 2 Mini : 20 novembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Thinking Machines, 30 décembre 2026)"
+        },
+        {
           "id": "rel-25",
           "provider": "Z.ai",
           "model": "GLM-5.4",
@@ -657,6 +684,26 @@
           "citationMarkdown": "[GLM-5.4 : 23 novembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Z.ai, 28 décembre 2026)"
         },
         {
+          "id": "rel-35",
+          "provider": "Amazon",
+          "model": "Amazon Ergo",
+          "kind": "release",
+          "figure": "1er décembre 2026",
+          "valueInput": 20261201,
+          "valueOutput": null,
+          "unit": "date de sortie",
+          "label": "Annonce officielle d'Amazon Ergo (Amazon-FMR/Ergo), modèle open-weight text-generation dépassant 3 470 likes sur Hugging Face",
+          "note": "",
+          "source": "Amazon",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "annonce officielle",
+          "country": "international",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "citationText": "Annonce officielle d'Amazon Ergo (Amazon-FMR/Ergo), modèle open-weight text-generation dépassant 3 470 likes sur Hugging Face : 1er décembre 2026 (Amazon, relevé du 30 décembre 2026). Source : https://www.aboutamazon.com/amazon-ergo via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
+          "citationMarkdown": "[Amazon Ergo : 1er décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Amazon, 30 décembre 2026)"
+        },
+        {
           "id": "rel-26",
           "provider": "Mistral AI",
           "model": "Mistral 5 Nano et Flash",
@@ -675,6 +722,26 @@
           "url": "https://mistral.ai/news/mistral-5/",
           "citationText": "Sortie de Mistral 5 Nano (95B / 7B actifs) et Mistral 5 Flash (422B / 24B actifs), co-développés avec NVIDIA : 17 décembre 2026 (Mistral AI, relevé du 28 décembre 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral 5 Nano et Flash : 17 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 28 décembre 2026)"
+        },
+        {
+          "id": "rel-34",
+          "provider": "Meta",
+          "model": "Muse Glimmer 1.5",
+          "kind": "release",
+          "figure": "18 décembre 2026",
+          "valueInput": 20261218,
+          "valueOutput": null,
+          "unit": "date de sortie",
+          "label": "Annonce officielle de Meta Muse Glimmer 1.5 (30B, Apache 2.0), modèle multimodal agentique open-weight conçu pour l'exécution locale",
+          "note": "",
+          "source": "Meta AI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "annonce officielle",
+          "country": "international",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "citationText": "Annonce officielle de Meta Muse Glimmer 1.5 (30B, Apache 2.0), modèle multimodal agentique open-weight conçu pour l'exécution locale : 18 décembre 2026 (Meta AI, relevé du 30 décembre 2026). Source : https://research.meta.ai/blog/muse-glimmer-1-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
+          "citationMarkdown": "[Muse Glimmer 1.5 : 18 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 30 décembre 2026)"
         }
       ]
     },
@@ -833,8 +900,8 @@
       ]
     }
   ],
-  "statsCount": 33,
-  "sourcesCount": 28,
+  "statsCount": 36,
+  "sourcesCount": 31,
   "jsonLd": {
     "types": [
       "Dataset",

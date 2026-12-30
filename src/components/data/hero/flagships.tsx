@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { inWords } from "@/lib/data-format";
 import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { frame, project, shuffled, type Domain } from "@/lib/data-scale";
@@ -304,11 +305,12 @@ function benchmarks(r: Reader): Flagship {
   };
 }
 
-/** Coding agents: a branch per plan, as long as its monthly price is high. */
+/** Coding agents: a branch per plan in one currency, as long as its starting price is high. */
 function codingAgents(r: Reader): Flagship {
   const lead = leadOf(r);
   // One axis, one currency: the plans sold in that of the lead.
   const { currency } = r.money(lead.id);
+  const named = inWords(currency, r.fr);
   const plans = stats(r)
     .filter((s) => monthly(s, currency))
     .sort((a, b) => a.valueInput - b.valueInput);
@@ -326,12 +328,12 @@ function codingAgents(r: Reader): Flagship {
     lead,
     at: { x: end(plans[at].valueInput), y: lane(at) },
     label: r.t(
-      "Formules des coding agents : une branche par formule, du moins cher au plus cher",
-      "Coding agent plans: one branch per plan, from the cheapest to the dearest",
+      `Formules des coding agents : une branche par formule ${named}, à son prix de départ, du moins cher au plus cher`,
+      `Coding agent plans: one branch per plan ${named}, at its starting price, from the cheapest to the dearest`,
     ),
     caption: r.t(
-      "Une branche par formule : plus elle va loin, plus le mois coûte cher. Échelle log.",
-      "One branch per plan: the further it runs, the dearer the month. Log scale.",
+      `Une branche par formule ${named}, à son prix de départ : plus elle va loin, plus le mois coûte cher. Échelle log.`,
+      `One branch per plan ${named}, at its starting price: the further it runs, the dearer the month. Log scale.`,
     ),
     art: plans
       .map((s, i) => ({ s, i }))

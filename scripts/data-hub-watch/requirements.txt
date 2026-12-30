@@ -1,0 +1,5 @@
+# Python 3.11 or later: python3 -m pip install -r scripts/data-hub-watch/requirements.txt
+requests>=2.31,<3
+PyYAML>=6.0,<7
+# Only for the two sources marked "render: true". Uses the Google Chrome already installed.
+playwright>=1.40,<2

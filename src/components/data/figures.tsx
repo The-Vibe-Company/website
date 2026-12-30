@@ -40,18 +40,26 @@ export function parameters(r: Reader): Size[] {
   const { t, row } = r;
   const billions = (v: number) => inBillions(r, v);
   const [dense, moe, moeOn] = r.read("ow-11", "figure", "#B denses / #B MoE (#B actifs)");
-  const size = (id: string, name: string, total: number, part: number, text?: string): Size => ({
+  // A row may give the total alone: no active part is drawn then, and the text says why.
+  const size = (id: string, name: string, total: number, part: number | null, text?: string): Size => ({
     id,
     name,
     total,
-    part,
-    text: text ?? `${billions(total)} / ${billions(part)}`,
+    part: part ?? 0,
+    text:
+      text ??
+      (part === null
+        ? t(`${billions(total)}, actifs non renseignés`, `${billions(total)}, active count not listed`)
+        : `${billions(total)} / ${billions(part)}`),
     tip: {
       title: name,
       group: row(id.slice(0, 5)).provider,
       rows: [
         [t("Au total", "Total"), billions(total)],
-        [t("Actifs par token", "Active per token"), billions(part)],
+        [
+          t("Actifs par token", "Active per token"),
+          part === null ? t("non renseignés", "not listed") : billions(part),
+        ],
       ],
       note: row(id.slice(0, 5)).note,
     },
@@ -60,7 +68,7 @@ export function parameters(r: Reader): Size[] {
     ...r
       .rows("parametres-architecture")
       .filter((s) => s.id !== "ow-11")
-      .map((s) => size(s.id, short(s.model), s.valueInput!, s.valueOutput!)),
+      .map((s) => size(s.id, short(s.model), s.valueInput!, s.valueOutput)),
     size(
       "ow-11",
       "Gemma 4 31B",
