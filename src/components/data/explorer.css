@@ -1,0 +1,540 @@
+/* The data explorer, then the bands that close a dataset page. */
+
+.dh-explorer > * + * {
+  margin-top: 0.9rem;
+}
+.dh-explorer-bar {
+  display: grid;
+  gap: 0.6rem;
+}
+.dh-explorer-bar > * {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+}
+@media (min-width: 768px) {
+  .dh-explorer-bar {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+}
+.dh-explorer-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  min-height: 2rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.dh-explorer .dh-scroll {
+  background: var(--raise);
+}
+.dh-table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.dh-table :is(th, td) {
+  padding: 0.85rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.dh-table time {
+  white-space: nowrap;
+}
+.dh-table thead th {
+  padding-block: 0.4rem;
+  vertical-align: middle;
+  font: 500 0.75rem/1.3 var(--mono);
+  color: var(--soft-foreground);
+  white-space: nowrap;
+  background: var(--raise);
+}
+.dh-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+}
+.dh-table thead button:hover {
+  color: var(--foreground);
+}
+.dh-table thead [data-on] {
+  color: var(--focus-text);
+}
+.dh-table [data-number] {
+  text-align: right;
+  white-space: nowrap;
+}
+.dh-table td[data-number] {
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+.dh-table td[data-number] small {
+  max-width: 11rem;
+  margin-left: auto;
+  font-family: var(--font-geist-sans), sans-serif;
+  letter-spacing: 0;
+  white-space: normal;
+}
+.dh-table td[data-number] i {
+  display: block;
+  width: 5.5rem;
+  height: 3px;
+  margin: 0.45rem 0 0.35rem auto;
+  background:
+    linear-gradient(var(--focus) 0 0) 0 0 / calc(var(--w) * 100%) 100% no-repeat,
+    var(--line);
+}
+.dh-table[data-dense] td[data-number] i {
+  width: 4.25rem;
+}
+.dh-table tbody > tr:not(.dh-table-group) > th {
+  width: 12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.dh-table small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.dh-table-figure {
+  min-width: 19rem;
+}
+.dh-table[data-dense] .dh-table-figure {
+  min-width: 15rem;
+}
+.dh-table-figure > p {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.dh-table-figure details {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--soft-foreground);
+}
+.dh-table-figure summary {
+  width: max-content;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.dh-table-figure details p {
+  margin-block: 0.4rem 0.6rem;
+  max-width: 60ch;
+}
+.dh-table a {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.dh-table a:hover {
+  text-decoration-color: var(--focus);
+}
+.dh-table-keep {
+  width: 1%;
+}
+.dh-table-keep .dh-btn {
+  width: 100%;
+}
+.dh-table-keep .dh-copy {
+  display: block;
+  margin-top: 0.35rem;
+}
+.dh-table-keep [aria-pressed="true"] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+.dh-table tbody tr:not(.dh-table-group) > * {
+  background: var(--tint, none);
+}
+.dh-table tbody tr:not(.dh-table-group):hover {
+  --tint: rgb(242 115 19 / 0.05);
+}
+.dh-table tbody tr[data-pinned] {
+  --tint: rgb(242 115 19 / 0.1);
+}
+.dh-table tbody tr:target {
+  --tint: rgb(242 115 19 / 0.16);
+}
+.dh-table tbody tr:target > th {
+  box-shadow: inset 3px 0 var(--focus);
+}
+.dh-table-group th {
+  padding-block: 1.9rem 0.7rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.dh-table-group span {
+  position: sticky;
+  left: 0.9rem;
+  display: inline-block;
+  max-width: min(46rem, calc(100vw - 5rem));
+}
+.dh-table-none {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+/* On a phone the subject stays put while the values scroll under a thumb. */
+@media (max-width: 767px) {
+  .dh-table :is(thead th:first-child, tbody tr:not(.dh-table-group) > th) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 8.5rem;
+    min-width: 8.5rem;
+    background: linear-gradient(var(--tint, transparent) 0 0) var(--raise);
+    box-shadow: 1px 0 var(--line);
+  }
+}
+.dh-tray {
+  position: sticky;
+  z-index: 30;
+  bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 0.8rem;
+  background: #0c0c0d;
+  color: #f4f3ef;
+  box-shadow: 0 16px 50px rgb(0 0 0 / 0.35);
+}
+.dh-tray > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dh .dh-tray .dh-chip {
+  border-color: rgb(244 243 239 / 0.34);
+  color: #f4f3ef;
+}
+.dh .dh-tray .dh-btn-main {
+  background: #f27313;
+  border-color: #f27313;
+  color: #0c0c0d;
+}
+.dh .dh-tray .dh-btn-main:disabled {
+  background: none;
+  border-color: rgb(244 243 239 / 0.34);
+  color: #c9c7c1;
+}
+.dh-dialog {
+  width: min(72rem, 94vw);
+  max-height: 88vh;
+  margin: auto;
+  background: var(--raise);
+  color: var(--foreground);
+}
+.dh-dialog::backdrop {
+  background: rgb(12 12 13 / 0.78);
+}
+.dh-dialog > div {
+  padding: 1.25rem;
+}
+.dh-dialog header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.dh-dialog h3 {
+  flex: 1;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.dh-dialog table {
+  width: 100%;
+  min-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.dh-dialog :is(th, td) {
+  padding: 0.7rem 0.8rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.dh-dialog thead th {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.dh-dialog thead small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+@media (max-width: 767px) {
+  .dh-dialog h3 {
+    flex-basis: 50%;
+  }
+  .dh-dialog .dh-copy {
+    order: 1;
+  }
+  .dh-dialog :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+  .dh-dialog table {
+    min-width: 30rem;
+  }
+}
+.dh-dialog tbody th {
+  width: clamp(5.5rem, 20vw, 9rem);
+  font: 0.75rem/1.6 var(--mono);
+  color: var(--muted-foreground);
+}
+
+/* Closing: method, exports, questions, next dataset */
+.dh-method {
+  display: grid;
+  gap: 2.5rem 3.5rem;
+}
+@media (min-width: 1024px) {
+  .dh-method {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.dh-points {
+  display: grid;
+  gap: 0.9rem;
+}
+.dh-points li {
+  display: flex;
+  line-height: 1.5;
+  color: var(--soft-foreground);
+}
+.dh-points li > span:first-child {
+  margin-top: 0.5em;
+}
+.dh-article {
+  margin-top: 1.5rem;
+}
+.dh-sources {
+  margin-top: 0.9rem;
+}
+.dh-points ~ .dh-kick {
+  margin-top: 2.5rem;
+}
+.dh-sources a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+  font: 0.75rem/1.45 var(--mono);
+  color: var(--soft-foreground);
+  overflow-wrap: anywhere;
+}
+.dh-sources a > svg {
+  flex: none;
+}
+.dh-sources a:hover {
+  color: var(--focus-text);
+}
+.dh-changes li {
+  margin-top: 0.8rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--soft-foreground);
+}
+.dh-changes time {
+  display: block;
+  font: 0.75rem/1.5 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-exports {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding: 1.5rem 1.1rem;
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgb(242 115 19 / 0.16), transparent 70%),
+    var(--raise);
+}
+.dh-exports h3:not(.dh-kick) {
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.dh-exports ul {
+  margin-top: 1.25rem;
+}
+.dh-exports li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.dh-exports li > a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+}
+.dh-exports li > a > span:first-child {
+  font: 500 1.25rem/1.4 var(--mono);
+  letter-spacing: -0.04em;
+}
+.dh-exports li > a:hover > span:first-child {
+  color: var(--focus-text);
+}
+.dh-exports li small {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.dh-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: #0c0c0d;
+}
+.dh-code code {
+  flex: 1 1 14rem;
+  font: 0.8125rem/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .dh-exports {
+    padding: 2.25rem;
+  }
+}
+@media (min-width: 1024px) {
+  .dh-exports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.dh-faq {
+  display: grid;
+  gap: 1.5rem 4rem;
+}
+.dh-faq h2 {
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+.dh-faq details {
+  border-top: 1px solid var(--line);
+}
+.dh-faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  list-style: none;
+}
+.dh-faq summary::-webkit-details-marker {
+  display: none;
+}
+.dh-faq summary:hover {
+  color: var(--focus-text);
+}
+.dh-faq summary svg {
+  flex: none;
+  transition: transform 200ms;
+}
+.dh-faq [open] summary svg {
+  transform: rotate(45deg);
+}
+.dh-faq details p {
+  max-width: 66ch;
+  padding-bottom: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--soft-foreground);
+}
+@media (min-width: 1024px) {
+  .dh-faq {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  }
+}
+.dh-others a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.dh-others li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+.dh-others span {
+  font-size: clamp(1.4rem, 2.7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  transition: color 160ms, transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-others small {
+  font: 0.75rem/1.4 var(--mono);
+  color: var(--muted-foreground);
+  text-align: right;
+}
+.dh-others i {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 2.75rem;
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.dh-others s {
+  flex: 1;
+  max-width: 5px;
+  height: calc(var(--h) * 1%);
+  border-left: 1px solid rgb(244 243 239 / 0.4);
+}
+.dh-others s[data-top] {
+  border-left: 2px solid var(--focus);
+}
+.dh-others a:hover span {
+  color: var(--focus-text);
+  transform: translateX(0.5rem);
+}
+@media (min-width: 1024px) {
+  .dh-others a {
+    grid-template-columns: minmax(0, 1fr) 16rem 10rem;
+    align-items: center;
+  }
+  .dh-others i {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

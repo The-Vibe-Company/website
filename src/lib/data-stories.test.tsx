@@ -1,0 +1,230 @@
+import { describe, expect, test } from "bun:test";
+import { isValidElement } from "react";
+
+import { STORIES } from "@/components/data/stories";
+import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
+import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
+import { reader } from "./data-reader";
+import { providerShape } from "./data-viz";
+import { absoluteUrl } from "./site";
+
+/*
+ * The promise of the Data Hub: a figure on the page is a figure of the JSON.
+ * Two readings of every page hold it to that. One takes the HTML a reader gets,
+ * the other everything the charts receive, tabs and tooltips included. Only the
+ * simulators, which say so and carry `data-simulated`, may compute.
+ */
+
+const NUMBER = {
+  fr: /\d{1,3}(?:[\u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g,
+  en: /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g,
+};
+/** The files also group thousands with plain spaces: "272 000 tokens". */
+const SPACED = /\d{1,3}(?: \d{3})+(?:,\d+)?/g;
+type Locale = keyof typeof NUMBER;
+
+const numbers = (text: string, locale: Locale, pattern = NUMBER[locale]) =>
+  [...text.matchAll(pattern)].map(([written]) => ({
+    written,
+    value: Number(
+      locale === "fr"
+        ? written.replace(/\s/g, "").replace(",", ".")
+        : written.replaceAll(",", ""),
+    ),
+  }));
+
+/** Every number of a dataset, in its fields and in its sentences. */
+function held(data: unknown) {
+  const found = new Set<number>();
+  JSON.stringify(data, (_, value) => {
+    if (typeof value === "number") found.add(value);
+    if (typeof value === "string")
+      for (const { value: number } of [
+        ...numbers(value, "fr"),
+        ...numbers(value, "fr", SPACED),
+        ...numbers(value, "en"),
+      ])
+        found.add(number);
+    return value;
+  });
+  return found;
+}
+
+/** Texts and spoken labels of a page, its simulators left out. */
+async function texts(html: string) {
+  const measured = await new HTMLRewriter()
+    .on("[data-simulated]", { element: (e) => void e.remove() })
+    .transform(new Response(html))
+    .text();
+  const found: string[] = [];
+  let text = "";
+  await new HTMLRewriter()
+    .on("*", {
+      element(e) {
+        for (const name of ["aria-label", "aria-valuetext", "title", "alt"])
+          found.push(e.getAttribute(name) ?? "");
+      },
+    })
+    .onDocument({
+      text(chunk) {
+        text += chunk.text;
+        if (!chunk.lastInTextNode) return;
+        found.push(decoded(text));
+        text = "";
+      },
+    })
+    .transform(new Response(measured))
+    .text();
+  return found;
+}
+
+/** Strings handed to the charts of a story, minus addresses and drawing props. */
+const DRAWING = new Set(["id", "key", "href", "url", "className", "style", "shape", "d"]);
+function props(node: unknown, found: string[] = []) {
+  if (typeof node === "string") found.push(node);
+  else if (Array.isArray(node)) for (const child of node) props(child, found);
+  else if (node && typeof node === "object")
+    for (const [name, value] of Object.entries(isValidElement(node) ? node.props! : node))
+      if (!DRAWING.has(name)) props(value, found);
+  return found;
+}
+
+for (const locale of locales) {
+  const { hub, datasets } = publicDataFor(locale);
+  describe(`data stories (${locale})`, () => {
+    for (const data of datasets) {
+      const key = hub.pages.find((page) => page.url === data.slug)!.id;
+      const stats = data.chapters.flatMap<Stat>((chapter) => chapter.stats);
+
+      test(`${data.slug} shows no figure its file does not hold`, async () => {
+        const page = render(body(data.slug, locale), locale);
+        const sections = STORIES[key](reader(data));
+        const known = held(data);
+        const read = [
+          // The other datasets, announced at the foot, count their own rows.
+          ...(await texts(page.replace(band(page, "related"), ""))),
+          ...props(sections.map((section) => section.body)),
+        ].flatMap((text) => numbers(text, locale));
+        expect(read.length).toBeGreaterThan(200);
+        const foreign = read
+          .filter(({ value }) => !known.has(value))
+          .map(({ written }) => written);
+        expect([...new Set(foreign)]).toEqual([]);
+
+        const others = datasets.filter((other) => other !== data);
+        const announced = (await texts(band(page, "related").replace(/^[^>]*>/, "")))
+          .flatMap((text) => numbers(text, locale))
+          .map(({ value }) => value);
+        expect(announced).toEqual(expect.arrayContaining(others.map((d) => d.statsCount)));
+      });
+
+      test(`${data.slug} gives every row its line, its table entry and its anchor`, () => {
+        const html = render(body(data.slug, locale), locale);
+        const hero = html.split("</header>")[0];
+        expect(marks(hero)).toEqual(stats.map((s) => s.id));
+        for (const s of stats) expect(html.split(`id="${s.id}"`)).toHaveLength(2);
+        const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+        expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+        // Every link inside the page leads somewhere.
+        for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) expect(ids).toContain(id);
+      });
+
+      test(`${data.slug} keeps its title, questions, exports and license`, () => {
+        const html = decoded(render(body(data.slug, locale), locale));
+        const entry = hub.pages.find((page) => page.url === data.slug)!;
+        expect(html.match(/<h1[^>]*>([^<]*)</)![1]).toBe(entry.title);
+        expect(html).toContain(entry.description);
+        expect(html).toContain(data.signature);
+        for (const { question, description } of data.chapters) {
+          expect(html).toContain(question);
+          expect(html).toContain(description);
+        }
+        for (const { q, a } of data.faq) {
+          expect(html).toContain(q);
+          expect(html).toContain(a);
+        }
+        for (const point of [...data.methodology.points, ...data.methodology.sources])
+          expect(html).toContain(point);
+        for (const ext of extensions) {
+          expect(html).toContain(`href="${downloadUrl(data, ext)}"`);
+          expect(html).toContain(`href="${absoluteUrl(downloadUrl(data, ext))}"`);
+        }
+        expect(html).toContain('href="/llms.txt"');
+        expect(html).toContain(`href="${DATA_LICENSE}" rel="license"`);
+      });
+    }
+
+    test("the hub shows the nine datasets, their exports and the license", () => {
+      const html = decoded(render(body(hub.slug, locale), locale));
+      expect(html.match(/<h1[^>]*>([^<]*)</)![1]).toBe(hub.title);
+      expect(html).toContain(hub.seoDescription);
+      expect(html.match(/<article/g)).toHaveLength(9);
+      for (const data of datasets) {
+        const entry = hub.pages.find((page) => page.url === data.slug)!;
+        expect(html).toContain(`<a href="${entry.url}">${entry.title}</a>`);
+        expect(html).toContain(entry.description);
+        for (const ext of extensions) expect(html).toContain(`href="${downloadUrl(data, ext)}"`);
+      }
+      expect(html).toContain(`href="/api/data/${locale}"`);
+      expect(html).toContain('href="/llms.txt"');
+      expect(html).toContain(`href="${DATA_LICENSE}" rel="license"`);
+      expect(html).not.toMatch(/internalLinks|toThisPage|impressions|clicks|[\u2013\u2014]/i);
+      const total = datasets.reduce((sum, data) => sum + data.statsCount, 0);
+      expect(html).toContain(`aria-valuemax="${total}"`);
+    });
+
+    test("the hub shows no figure the files do not hold", async () => {
+      const known = held(datasets);
+      const html = render(body(hub.slug, locale), locale);
+      const counts = new Set([
+        datasets.reduce((sum, data) => sum + data.statsCount, 0),
+        new Set(datasets.flatMap((data) => data.methodology.sources)).size,
+      ]);
+      const foreign = (await texts(html))
+        .flatMap((text) => numbers(text, locale))
+        .filter(({ value }) => !known.has(value) && !counts.has(value));
+      expect(foreign).toEqual([]);
+    });
+  });
+}
+
+test("pages are sent whole and in order, to be read without scripts", async () => {
+  for (const locale of locales) {
+    const { hub, datasets } = publicDataFor(locale);
+    for (const { slug } of [hub, ...datasets]) {
+      // A large Suspense boundary would be sent last, hidden, and moved by a script.
+      const html = await stream(body(slug, locale), locale);
+      expect(html).not.toContain("<template");
+      expect(html).not.toContain("<div hidden");
+    }
+  }
+});
+
+test("both languages publish the same rows and the same values", () => {
+  const [fr, en] = locales.map((locale) =>
+    dataFor(locale).datasets.map((data) =>
+      data.chapters.map((chapter) =>
+        chapter.stats.map(({ id, valueInput, valueOutput }) => ({ id, valueInput, valueOutput })),
+      ),
+    ),
+  );
+  expect(fr).toEqual(en);
+});
+
+test("a story stops on a missing row or a reworded sentence", () => {
+  const r = reader(publicDataFor("en").datasets[0]);
+  expect(r.value("prix-01", "valueOutput")).toBe(40);
+  expect(() => r.row("prix-99")).toThrow("Unknown row");
+  expect(() => r.rows("nowhere")).toThrow("Unknown chapter");
+  expect(() => r.read("prix-01", "figure", "costs # euros")).toThrow();
+});
+
+test("providers drawn together never share a marker", () => {
+  for (const data of publicDataFor("fr").datasets) {
+    const priced = data.chapters
+      .flatMap<Stat>((chapter) => chapter.stats)
+      .filter((s) => ["api", "pareto", "index"].includes(s.kind) || "blendedPrice" in s);
+    const names = [...new Set(priced.map((s) => s.provider))];
+    expect(new Set(names.map(providerShape)).size).toBe(names.length);
+  }
+});

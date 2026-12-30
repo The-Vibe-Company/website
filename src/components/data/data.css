@@ -1,195 +1,1024 @@
+/* =============================================================================
+   Data Hub: an observatory in TVC's ink, paper and one orange.
+   This file is the base: tokens, page furniture, controls, motion. Two sheets
+   build on it, one per route, so that no page downloads what it does not show:
+   hub/hub.css for the hub, pages.css (charts, table) for the datasets.
+   Every rule is scoped to .dh, the <main> of the Data pages.
+   ========================================================================== */
+
+/* Tokens ------------------------------------------------------------------- */
+.dh,
+.dh [data-variant="hybrid"] {
+  --line: rgb(244 243 239 / 0.14);
+  --grid: rgb(244 243 239 / 0.055);
+  --tick: rgb(244 243 239 / 0.44);
+  --peer: #8b8983;
+  --focus: #f27313;
+  --focus-text: #f27313;
+  --twin: #4f8fe8;
+  --twin-text: #7fb0f5;
+  --raise: #141415;
+  --veil: rgb(12 12 13 / 0.62);
+}
 .dh {
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  --nav: 64px;
   font-variant-numeric: tabular-nums;
+  overflow-x: clip;
 }
 .dh [data-surface="paper"] {
   --background: #f4f3ef;
+  --line: rgb(12 12 13 / 0.12);
+  --grid: rgb(12 12 13 / 0.055);
+  --tick: rgb(12 12 13 / 0.42);
+  --peer: #807b71;
+  --focus: #dd5c05;
+  --focus-text: #b44700;
+  --twin: #2f6fd6;
+  --twin-text: #2a63c4;
+  --raise: #fbfaf7;
+  --veil: rgb(251 250 247 / 0.7);
+}
+@media (min-width: 1024px) {
+  .dh {
+    --nav: 84px;
+  }
+}
+/* The part a mark plays in its chart. */
+.dh [data-tone="focus"] {
+  --tone: var(--focus);
+}
+.dh [data-tone="twin"] {
+  --tone: var(--twin);
+}
+.dh [data-tone="peer"] {
+  --tone: var(--peer);
+}
+.dh p {
+  text-wrap: pretty;
 }
 .dh :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-.dh :is(button, [role="button"], select) {
+.dh :is(button, summary, select, [role="button"]) {
   cursor: pointer;
 }
 .dh button:disabled {
-  opacity: 0.55;
   cursor: default;
 }
-.dh :is(button, a, [role="button"], svg g) {
-  transition:
-    color 180ms ease-out,
-    background-color 180ms ease-out,
-    border-color 180ms ease-out,
-    opacity 180ms ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  .dh * {
-    transition: none !important;
-  }
-}
-.dh-rail {
+
+/* Page furniture ----------------------------------------------------------- */
+.dh-in {
+  position: relative;
   max-width: 90rem;
-  margin: auto;
+  margin-inline: auto;
   padding-inline: 1.5rem;
 }
-.dh-panel {
-  margin-block: 2rem;
-  padding: 1rem;
-  background: #141415;
-  border: 1px solid var(--border);
-  font-size: 0.875rem;
-}
-.dh-panel h2,
-h2.dh-rail {
-  font-size: clamp(1.7rem, 3vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
-}
-.dh-button,
-.dh-primary,
-.dh select,
-.dh input:is([type="number"], [type="search"]) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-width: 0;
-  max-width: 100%;
-  border: 1px solid var(--border-strong);
-  border-radius: 2px;
-  padding: 0.45rem 0.75rem;
-  background: var(--card);
-  color: var(--foreground);
-  font-size: 0.875rem;
-}
-.dh-primary,
-.dh-button[aria-pressed="true"],
-[data-view="cards"] [data-mode="cards"],
-[data-view="table"] [data-mode="table"] {
-  background: var(--foreground);
-  color: var(--background);
-}
-.dh-primary {
-  padding: 0.8rem 1rem;
-  font-weight: 500;
-}
-.dh-button:hover,
-.dh-primary:hover {
-  border-color: var(--brand);
-}
-.dh-pin {
-  font-size: 0.8rem;
-  white-space: nowrap;
-  padding: 0.2rem;
-}
-.dh-pin:hover,
-.dh a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.dh-pin[aria-pressed="true"] {
-  background: var(--brand);
-  color: #0c0c0d;
-}
-.dh-row {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-block: 0.65rem;
-  font-size: 0.875rem;
-}
-.dh-caption {
-  font:
-    0.78rem/1.5 var(--font-geist-mono),
-    monospace;
-  color: var(--soft-foreground);
-  margin-block: 1rem;
-}
-.dh-rank {
-  display: grid;
-  align-items: center;
-  gap: 0.5rem;
-  padding-block: 0.6rem;
-  border-top: 1px solid var(--border);
-}
-.dh-rank small {
-  color: var(--soft-foreground);
-  font-size: 0.8rem;
-}
-.dh-plan {
-  background: #0c0c0d;
-  padding: 0.45rem 0.6rem;
-  border-left: 2px solid;
-  font-size: 0.8rem;
-}
-.dh table {
-  width: 100%;
-  font-size: 0.84rem;
-  text-align: left;
-}
-.dh :is(th, td) {
-  padding: 0.2rem 0.35rem;
-  border-bottom: 1px solid var(--border);
-  font-weight: 400;
-  text-align: left;
-}
-.dh th {
-  padding-block: 1rem;
-}
-.dh td .dh-button {
-  padding: 0.12rem 0.45rem;
-  font-size: 0.8rem;
-}
-.dh td:nth-child(4),
-.dh td:nth-child(5) {
-  white-space: nowrap;
-}
-[data-view="table"] .dh-cards,
-[data-view="cards"] .dh-table {
-  display: none;
-}
 @media (min-width: 768px) {
-  .dh-rail {
+  .dh-in {
     padding-inline: 2.5rem;
-  }
-  .dh-panel {
-    padding: 1.5rem;
-  }
-  .dh-rank {
-    grid-template-columns: 11rem 1fr minmax(14rem, auto) auto;
   }
 }
 @media (min-width: 1024px) {
-  .dh-rail {
+  .dh-in {
     padding-inline: 4rem;
   }
-  [data-view="auto"] .dh-cards {
-    display: none;
-  }
-  [data-view="auto"] [data-mode="table"] {
-    background: var(--foreground);
-    color: var(--background);
-  }
 }
-@media (max-width: 1023px) {
-  [data-view="auto"] .dh-table {
-    display: none;
-  }
-  [data-view="auto"] [data-mode="cards"] {
-    background: var(--foreground);
-    color: var(--background);
-  }
-  .dh :is(input, select) {
-    font-size: 1rem;
+/* The left margin carries the chapter rail on wide screens. */
+@media (min-width: 1280px) {
+  .dh-body .dh-in {
+    padding-left: calc(4rem + 13.5rem);
   }
 }
 
+.dh-kick {
+  font: 500 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.dh-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms;
+}
+.dh-link:hover {
+  text-decoration-color: var(--focus);
+}
+.dh-n {
+  font-family: var(--mono);
+  font-size: 0.94em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+  color: var(--focus-text);
+}
+
+/* Chart paper: a fine grid that fades out before it reaches the copy. */
+.dh-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 -1px / 100% 48px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 100%;
+  mask-image: radial-gradient(120% 90% at 70% 30%, #000 20%, transparent 78%);
+}
+.dh-lamp {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(242 115 19 / 0.26),
+    rgb(242 115 19 / 0.07) 52%,
+    transparent
+  );
+}
+/* A ruler along the top edge of a band. */
+.dh-ruler {
+  height: 12px;
+  background:
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 80px) 0 0 /
+      100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 8px) 0 0 /
+      100% 6px no-repeat;
+}
+/* Instrument corners on a framed panel. */
+.dh-frame {
+  position: relative;
+  border: 1px solid var(--line);
+}
+.dh-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --i: linear-gradient(var(--tick) 0 0);
+  background:
+    var(--i) 0 0 / 14px 1px, var(--i) 0 0 / 1px 14px,
+    var(--i) 100% 0 / 14px 1px, var(--i) 100% 0 / 1px 14px,
+    var(--i) 0 100% / 14px 1px, var(--i) 0 100% / 1px 14px,
+    var(--i) 100% 100% / 14px 1px, var(--i) 100% 100% / 1px 14px;
+  background-repeat: no-repeat;
+}
+
+/* Hero */
+.dh-hero {
+  position: relative;
+  overflow: hidden;
+}
+.dh-hero .dh-in {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav));
+  padding-block: 2.25rem 0;
+}
+.dh-hero h1 {
+  margin-top: 1.5rem;
+  font-size: clamp(3rem, 8.6vw, 8.25rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+  max-width: 11ch;
+}
+.dh-hero h1[data-long] {
+  max-width: 14ch;
+}
+.dh-hero-copy {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+.dh-hero-lede {
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--soft-foreground);
+  max-width: 34ch;
+}
+.dh-sign {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.dh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .dh-hero-copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    margin-top: 2.5rem;
+  }
+}
+
+/* Telemetry tiles: a large reading behind one orange bar. */
+.dh-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  margin-top: auto;
+  padding-top: 2.75rem;
+}
+.dh-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--focus);
+}
+.dh-kpi b {
+  font: 500 clamp(1.75rem, 4.1vw, 3.9rem) / 1 var(--mono);
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+.dh-kpi b small {
+  font-size: 0.52em;
+  letter-spacing: -0.03em;
+  color: var(--soft-foreground);
+  margin-inline: 0.4em 0.12em;
+}
+.dh-kpi b small[data-pre] {
+  margin-inline: 0 0.12em;
+}
+.dh-kpi b small[data-mid] {
+  margin-inline: 0.4em;
+}
+.dh-kpi b small[data-tight] {
+  margin-left: 0.12em;
+}
+.dh-kpi p {
+  margin-top: 0.7rem;
+  text-wrap: balance;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--soft-foreground);
+}
+.dh-kpi a {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font: 0.6875rem/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+.dh-kpi time {
+  white-space: nowrap;
+}
+.dh-kpi a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dh-kpi a:hover {
+  color: var(--foreground);
+}
+@media (min-width: 1024px) {
+  .dh-kpis {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .dh-kpi {
+    padding-left: 1.1rem;
+  }
+}
+
+/* The spectrum of a dataset: one line per verified figure. */
+.dh-spectrum {
+  position: relative;
+  margin-top: 2.5rem;
+}
+.dh-spectrum-lines {
+  display: flex;
+  align-items: flex-end;
+  height: 7.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.dh-spectrum-lines button {
+  position: relative;
+  flex: 1;
+  height: 100%;
+}
+.dh-spectrum-lines i {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: calc(var(--h) * 1%);
+  background: linear-gradient(var(--foreground), rgb(244 243 239 / 0.22));
+  transform-origin: bottom;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms;
+  opacity: 0.6;
+}
+.dh-spectrum-lines [data-top] i {
+  width: 2px;
+  background: linear-gradient(var(--focus), rgb(242 115 19 / 0.25));
+  box-shadow: 0 0 18px rgb(242 115 19 / 0.55);
+  opacity: 1;
+}
+.dh-spectrum-lines button:is(:hover, :focus-visible, [data-active]) i {
+  opacity: 1;
+  transform: scaleX(3) scaleY(1.06);
+}
+.dh-spectrum-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 0.7rem 1.4rem;
+  font: 0.6875rem/1.5 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-spectrum .dh-tip {
+  bottom: 100%;
+  top: auto;
+  left: clamp(0px, calc(var(--x) * 1% - 8rem), calc(100% - 16rem));
+}
+
+/* Bands */
+.dh-body {
+  position: relative;
+  isolation: isolate;
+}
+.dh-band {
+  position: relative;
+  padding-block: clamp(4rem, 8.5vw, 8rem);
+  background: var(--background);
+  color: var(--foreground);
+  scroll-margin-top: calc(var(--nav) + 2.75rem);
+}
+/* The flagship stage: chart paper, and the lamp of the brand on the plate. */
+.dh-stage {
+  background:
+    radial-gradient(52rem 34rem at 70% 26rem, rgb(242 115 19 / 0.19), transparent 72%),
+    var(--background);
+}
+.dh-stage .dh-fig {
+  background:
+    radial-gradient(62% 22rem at 50% 0, rgb(242 115 19 / 0.13), transparent 78%),
+    var(--raise);
+}
+.dh-band > .dh-ruler {
+  position: absolute;
+  inset: 0 0 auto;
+}
+@media (min-width: 1280px) {
+  .dh-band {
+    scroll-margin-top: var(--nav);
+  }
+}
+.dh-head {
+  display: grid;
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.dh-head h2 {
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 3.35vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.dh-head-lede {
+  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--soft-foreground);
+  max-width: 46ch;
+}
+.dh-head[data-stage] h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+@media (min-width: 1024px) {
+  .dh-head {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* A plate: one chart, its title, its takeaway, its sources. */
+.dh-fig {
+  background: var(--raise);
+  min-width: 0;
+}
+.dh-fig + .dh-fig,
+.dh-pair + .dh-fig,
+.dh-fig + .dh-pair {
+  margin-top: 1.25rem;
+}
+.dh-pair {
+  display: grid;
+  gap: 1.25rem;
+}
+.dh-pair > .dh-fig {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dh-pair > .dh-fig > .dh-fig-body {
+  flex: 1;
+}
+@media (min-width: 1024px) {
+  .dh-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dh-pair[data-split="wide"] {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .dh-pair[data-split="narrow"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
+.dh-fig-head {
+  padding: 1.25rem 1.1rem 0;
+}
+.dh-fig-head h3 {
+  margin-top: 0.65rem;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.dh-fig-head > p:last-child:not(.dh-kick) {
+  margin-top: 0.65rem;
+  line-height: 1.5;
+  color: var(--soft-foreground);
+  max-width: 62ch;
+}
+.dh-fig-body {
+  padding: 1.5rem 1.1rem;
+}
+.dh-fig figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--line);
+  font: 0.6875rem/1.6 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-fig figcaption a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.dh-fig figcaption a:hover {
+  color: var(--foreground);
+  text-decoration-color: var(--focus);
+}
+@media (min-width: 768px) {
+  .dh-fig-head {
+    padding: 1.75rem 1.75rem 0;
+  }
+  .dh-fig-body {
+    padding: 1.75rem;
+  }
+  .dh-fig figcaption {
+    padding-inline: 1.75rem;
+  }
+}
+
+/* Readings: what to take away, right under the instrument. */
+.dh-reads {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+.dh-reads > div {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.dh-reads h3 {
+  font: 500 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.dh-reads p {
+  margin-top: 0.75rem;
+  font-size: clamp(1.125rem, 1.45vw, 1.35rem);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 768px) {
+  .dh-reads {
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  }
+}
+/* One finding, set large, between two chapters. */
+.dh-pull {
+  font-size: clamp(1.75rem, 3.9vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+.dh-pull .dh-n {
+  font-weight: 500;
+  letter-spacing: -0.075em;
+}
+
+/* Chapter rail: a pill bar under the site header, a labelled margin rail on
+   wide screens. */
+.dh-rail {
+  position: sticky;
+  z-index: 40;
+  top: var(--nav);
+  background: #0c0c0d;
+  color: #f4f3ef;
+  border-block: 1px solid rgb(244 243 239 / 0.14);
+}
+.dh-rail ol {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.4rem 1.5rem;
+  scrollbar-width: none;
+}
+.dh-rail ol::-webkit-scrollbar {
+  display: none;
+}
+.dh-rail a {
+  display: block;
+  white-space: nowrap;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: #c9c7c1;
+  transition: color 160ms, background-color 160ms, border-color 160ms;
+}
+.dh-rail a:hover {
+  color: #f4f3ef;
+  border-color: rgb(244 243 239 / 0.3);
+}
+.dh-rail a[aria-current] {
+  background: #f4f3ef;
+  color: #0c0c0d;
+}
+.dh-needle {
+  position: sticky;
+  z-index: 41;
+  top: calc(var(--nav) + 2.8rem);
+  height: 0;
+  pointer-events: none;
+}
+.dh-needle span {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 100%;
+  height: 2px;
+  background: #f27313;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+@media (min-width: 768px) {
+  .dh-rail ol {
+    padding-inline: 2.1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .dh-rail ol {
+    padding-inline: 3.6rem;
+  }
+}
+@media (min-width: 1280px) {
+  /* The labels invert whatever band they pass over. */
+  .dh-rail {
+    top: calc(var(--nav) - 2.5rem);
+    height: 0;
+    border: 0;
+    background: none;
+    mix-blend-mode: difference;
+  }
+  .dh-rail ol {
+    position: absolute;
+    top: 5.5rem;
+    left: max(4rem, calc(50vw - 41rem));
+    width: 11.5rem;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .dh-rail ol::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: #6f6e6b;
+  }
+  .dh-rail a {
+    padding: 0.42rem 0 0.42rem 1rem;
+    border: 0;
+    white-space: normal;
+    color: #a3a29e;
+  }
+  .dh-rail a:hover {
+    color: #fff;
+  }
+  .dh-rail a[aria-current] {
+    background: none;
+    color: #fff;
+    font-weight: 600;
+  }
+  .dh-needle {
+    top: calc(var(--nav) - 2.5rem);
+  }
+  .dh-needle span {
+    top: 5.5rem;
+    left: max(4rem, calc(50vw - 41rem));
+    width: 2px;
+    height: var(--rail, 0);
+    transform: scaleY(var(--p, 0));
+    transform-origin: top;
+  }
+}
+
+/* Controls ----------------------------------------------------------------- */
+.dh-btn,
+.dh-btn-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  background: transparent;
+  color: var(--foreground);
+  transition: border-color 160ms, background-color 160ms, color 160ms;
+}
+.dh-btn:hover {
+  border-color: var(--focus);
+}
+.dh-btn-main {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+  font-weight: 500;
+}
+.dh-btn-main:hover {
+  background: var(--soft-foreground);
+}
+.dh-btn[data-small],
+.dh-btn-main[data-small] {
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8125rem;
+}
+.dh-tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.dh-tool > * + * {
+  margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  .dh-seg[data-end] {
+    margin-left: auto;
+  }
+}
+.dh-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  max-width: 100%;
+  padding: 1px;
+  background: var(--line);
+}
+.dh-seg button {
+  flex: 1 0 auto;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  background: var(--raise);
+  color: var(--soft-foreground);
+  transition: background-color 160ms, color 160ms;
+}
+.dh-seg button:hover {
+  color: var(--foreground);
+  box-shadow: inset 0 -2px var(--focus);
+}
+.dh-seg button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: none;
+  font-weight: 500;
+}
+.dh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  color: var(--soft-foreground);
+  transition: border-color 160ms, background-color 160ms, color 160ms;
+}
+.dh-chip:hover {
+  border-color: var(--tick);
+  color: var(--foreground);
+}
+.dh-chip[aria-pressed="true"] {
+  border-color: var(--focus);
+  background: rgb(242 115 19 / 0.14);
+  color: var(--foreground);
+}
+.dh-chip small {
+  font: 0.6875rem/1 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-chip .dh-glyph {
+  width: 12px;
+  height: 12px;
+  margin-inline: -2px;
+}
+.dh-chip-reset {
+  border-style: dashed;
+}
+.dh-dial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--soft-foreground);
+}
+.dh-dial output {
+  font: 500 1.35rem/1 var(--mono);
+  letter-spacing: -0.05em;
+  color: var(--foreground);
+}
+.dh-dial input {
+  grid-column: 1 / -1;
+}
+.dh input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 2.25rem;
+  background: none;
+  cursor: grab;
+}
+.dh input[type="range"]:active {
+  cursor: grabbing;
+}
+.dh input[type="range"]::-webkit-slider-runnable-track {
+  height: 14px;
+  background:
+    linear-gradient(var(--focus) 0 0) 0 50% / var(--fill, 0%) 2px no-repeat,
+    linear-gradient(var(--tick) 0 0) 0 50% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%);
+}
+.dh input[type="range"]::-moz-range-track {
+  height: 14px;
+  background:
+    linear-gradient(var(--focus) 0 0) 0 50% / var(--fill, 0%) 2px no-repeat,
+    linear-gradient(var(--tick) 0 0) 0 50% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%);
+}
+.dh input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 26px;
+  margin-top: -6px;
+  background: var(--focus);
+  border: 2px solid var(--raise);
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.dh input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 26px;
+  background: var(--focus);
+  border: 2px solid var(--raise);
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.dh-hint {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.dh-glyph {
+  flex: none;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  overflow: visible;
+}
+.dh-glyph[data-outline] {
+  fill: none;
+  stroke-width: 2.2;
+}
+/* Fields: 16px at least, so that a phone does not zoom in. */
+.dh input[type="search"] {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--raise);
+  color: var(--foreground);
+  font-size: 1.0625rem;
+}
+.dh input[type="search"]::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+.dh input[type="search"]::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+.dh select {
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--raise);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+/* Figures in mono: the space between thousands is a full character wide. */
+.dh :is(.dh-tick-x, .dh-tick-y, .dh-cross b, .dh-value, .dh-tip dd, .dh-kpi b, .dh-stairs strong, .dh-compare dd, .dh-blend b, .dh-formula, .dh-budget span) {
+  word-spacing: -0.25em;
+}
+/* Links to the exports, copy buttons, license. */
+.dh-files {
+  display: inline-flex;
+  gap: 1rem;
+  padding-inline: 0.4rem;
+  font: 0.875rem/2.75rem var(--mono);
+}
+.dh-copy {
+  display: inline-block;
+  max-width: 100%;
+}
+.dh-copy textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+  font-size: 1rem;
+}
+.dh-license {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--soft-foreground);
+}
+.dh-license > a {
+  flex: none;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--focus);
+  font: 500 0.75rem/1 var(--mono);
+  color: var(--focus-text);
+}
+
+/* Motion ------------------------------------------------------------------- */
+/* The way down, in the page margin. */
+.dh-cue {
+  display: none;
+}
+@media (min-width: 1240px) {
+  .dh-cue {
+    position: absolute;
+    z-index: 1;
+    right: 1.35rem;
+    top: calc(100svh - var(--nav) - 15.5rem);
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    font: 0.6875rem/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .dh-cue span {
+    writing-mode: vertical-rl;
+  }
+  .dh-cue i {
+    position: relative;
+    width: 1px;
+    height: 7rem;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .dh-cue i::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2.5rem;
+    background: var(--focus);
+  }
+  .dh-cue:hover {
+    color: var(--foreground);
+  }
+}
+/* One gesture: an instrument sweeps each plate, once, from left to right.
+   The charts are whole without it, and a figure never counts up. */
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.dh) {
-    scroll-behavior: smooth;
+  .dh-cue i::after {
+    animation: dh-fall 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.6s 3 backwards;
+  }
+  [data-entered],
+  .dh-spectrum-lines {
+    animation: dh-sweep 1.1s cubic-bezier(0.35, 0.1, 0.25, 1) 0.15s backwards;
+  }
+  [data-entered] {
+    position: relative;
+  }
+  [data-entered]::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    margin-left: -2px;
+    pointer-events: none;
+    background: var(--focus);
+    opacity: 0;
+    animation: dh-scan 1.1s cubic-bezier(0.35, 0.1, 0.25, 1) 0.15s backwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .dh-orb-dial svg[data-sweep] {
+    mask-image: conic-gradient(#000 var(--sweep), transparent calc(var(--sweep) + 14deg));
+    animation: dh-radar 1.6s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+  }
+}
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+@keyframes dh-radar {
+  from {
+    --sweep: -14deg;
+  }
+}
+@keyframes dh-sweep {
+  from {
+    clip-path: inset(-3rem 100% -3rem -3rem);
+  }
+  99% {
+    clip-path: inset(-3rem 0 -3rem -3rem);
+  }
+  to {
+    clip-path: inset(-3rem);
+  }
+}
+@keyframes dh-scan {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  99% {
+    left: 100%;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dh-fall {
+  from {
+    transform: translateY(-7rem);
+  }
+  70%,
+  to {
+    transform: none;
   }
 }

@@ -1,523 +1,395 @@
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
-import { TopNav } from "@/components/TopNav";
-import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { JsonLd } from "@/components/JsonLd";
 import {
-  DATA_LICENSE,
-  extensions,
-  datasetToMarkdown,
-  toPublicDataset,
-  type PublicDataset,
-  dataSchemas,
-  downloadUrl,
-  incomingDataLinks,
-  type Hub,
   dataFor,
-  publicDataFor,
+  downloadUrl,
+  extensions,
+  incomingDataLinks,
+  toPublicDataset,
 } from "@/lib/data-hub";
+import { explorerProps } from "@/lib/data-explorer";
+import { reader, type Reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
-import {
-  isPareto,
-  money,
-  providerStyle,
-  previewStats,
-  metric,
-  barFraction,
-  topicFractions,
-} from "@/lib/data-viz";
-import { CopyButton } from "./Controls";
-import "./data.css";
-import { ParetoPlot } from "./Pareto";
-import { Explorer } from "./Explorer";
+import { CopyButton } from "./CopyButton";
+import { KPIS } from "./figures";
+import { Explorer } from "./live";
+import { Rail } from "./Rail";
+import { Spectrum } from "./Spectrum";
+import { spectrum } from "./spectra";
+import { Band, Head, Kpis, type Kpi, type Section } from "./parts";
+import { Cue, License, Shell } from "./Shell";
+import { STORIES } from "./stories";
+import "./pages.css";
 
-const rail = "mx-auto max-w-[90rem] px-6 md:px-10 lg:px-16";
-const mono =
-  "font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground";
-const heading =
-  "text-4xl font-bold tracking-[-.045em] leading-none md:text-6xl";
-const link =
-  "underline decoration-border-strong underline-offset-4 hover:decoration-brand";
-
-function Shell({
-  page,
-  children,
-}: {
-  page: Hub | PublicDataset;
-  children: React.ReactNode;
-}) {
+function Hero({ r, kpis }: { r: Reader; kpis: Kpi[] }) {
+  const { data, fr, t } = r;
+  const entry = dataFor(data.locale).hub.pages.find((p) => p.url === data.slug);
+  const title = entry?.title ?? data.title;
+  const { lines, scale } = spectrum(data);
   return (
-    <div
-      data-variant="hybrid"
-      className="flex min-h-screen flex-col bg-background text-foreground"
-    >
-      {dataSchemas(page).map((schema, i) => (
-        <JsonLd key={i} data={schema} />
-      ))}
-      <TopNav />
-      <main className="dh" id="main-content" tabIndex={-1}>
-        {children}
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-function Hero({
-  page,
-  children,
-}: {
-  page: Hub | PublicDataset;
-  children?: React.ReactNode;
-}) {
-  const detail = "chapters" in page;
-  const fr = page.locale === "fr";
-  const { hub, datasets } = publicDataFor(page.locale);
-  const entry = hub.pages.find((p) => p.url === page.slug);
-  const fractions = topicFractions(datasets);
-  return (
-    <header className="relative overflow-hidden">
+    <header className="dh-hero dh-paper">
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-72 -right-48 h-[900px] w-[1100px]"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgb(242 115 19 / .2), transparent)",
-        }}
+        className="dh-lamp"
+        style={{ width: 1100, height: 900, right: -320, bottom: -420 }}
       />
-      <div
-        className={
-          rail +
-          " relative grid items-center gap-8 py-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-14"
-        }
-      >
-        <div className="min-w-0">
-          <div className="font-mono text-[clamp(9px,2.55vw,12px)] whitespace-nowrap uppercase text-soft-foreground">
-            <BrandSquare />
-            {detail ? (
-              <>
-                <a className="hover:text-foreground" href={page.hub}>
-                  Data
+      <Cue fr={fr} href="#studio" />
+      <div className="dh-in">
+        <p className="dh-kick">
+          <BrandSquare />
+          <a href={data.hub}>Data</a>
+          {t(" · Vérifié le ", " · Verified ")}
+          {r.date(data.version)} · {data.sourcesCount} sources
+        </p>
+        <h1 data-long={title.length > 24 || undefined}>{title}</h1>
+        <div className="dh-hero-copy">
+          <div>
+            <p className="dh-hero-lede">
+              {entry?.description ?? data.seoDescription}
+            </p>
+            <p className="dh-sign">{data.signature}</p>
+          </div>
+          <div className="dh-actions">
+            <a href="#studio" className="dh-btn-main">
+              {t("Explorer les graphes", "Explore charts")}
+              <ArrowDown size={16} aria-hidden />
+            </a>
+            <CopyButton
+              fr={fr}
+              url={downloadUrl(data, "md")}
+              label={t(
+                "Copier pour un LLM (Markdown)",
+                "Copy for an LLM (Markdown)",
+              )}
+            />
+            <span className="dh-files">
+              {extensions.map((ext) => (
+                <a key={ext} className="dh-link" href={downloadUrl(data, ext)}>
+                  {ext.toUpperCase()}
                 </a>
-                {fr ? " · Vérifié le " : " · Verified "}
-                {new Date(page.version).toLocaleDateString(page.locale, {
-                  dateStyle: "medium",
-                  timeZone: "UTC",
-                })}
-                {" · "}
-                {page.sourcesCount} sources
-              </>
-            ) : (
-              "The Vibe Company / Data"
-            )}
+              ))}
+            </span>
           </div>
-          <h1 className="mt-5 text-balance font-bold leading-[.98] tracking-[-.055em] text-[clamp(2.5rem,5.3vw,5rem)]">
-            {entry?.title ?? page.title}
-          </h1>
-          <p className="mt-5 text-soft-foreground md:text-lg">
-            {entry?.description ?? page.seoDescription}
-          </p>
-          {detail && (
-            <>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {page.signature}
-              </p>
-              <LlmExportBar data={page} />
-            </>
-          )}
-          {children}
         </div>
-        {detail ? (
-          <a
-            href="#studio"
-            className="block min-w-0 border border-border-strong bg-card p-5 md:p-7 hover:border-brand"
-          >
-            <Preview data={page} ink />
-          </a>
-        ) : (
-          <div className="border border-border-strong bg-card p-5 md:p-7">
-            <p className={mono}>{fr ? "Données par thème" : "Data by topic"}</p>
-            {datasets.map((d, i) => (
-              <a key={d.slug} href={d.slug} className="block pt-3 text-sm">
-                <div className="flex flex-col items-baseline justify-between gap-x-2 gap-y-1 mb-2 sm:flex-row">
-                  <span>
-                    {hub.pages.find((p) => p.url === d.slug)?.title} ↗
-                  </span>
-                  <span className="whitespace-nowrap text-xs text-soft-foreground">
-                    <span className="font-mono text-sm text-foreground">
-                      {d.statsCount}
-                    </span>{" "}
-                    {fr ? "chiffres sourcés" : "sourced figures"}
-                  </span>
-                </div>
-                <Meter fraction={fractions[i]} />
-              </a>
-            ))}
-          </div>
-        )}
+        <Kpis
+          items={kpis.map((kpi) => ({
+            ...kpi,
+            href: "#" + kpi.id,
+            source: r.row(kpi.id).source.replaceAll(" ; ", ", "),
+            date: r.row(kpi.id).checkedAt,
+          }))}
+        />
+        <div className="dh-spectrum">
+          <Spectrum
+            label={t(
+              "Spectre du jeu de données : une raie par chiffre, flèches pour parcourir",
+              "Spectrum of the dataset: one line per figure, arrow keys to browse",
+            )}
+            lines={lines}
+          />
+          <p className="dh-spectrum-cap">
+            <span>
+              {t(
+                "Une raie par chiffre vérifié, en orange les chiffres clés. ",
+                "One line per verified figure, key figures in orange. ",
+              )}
+              {scale === "share"
+                ? t(
+                    "Hauteur : part du maximum de sa série.",
+                    "Height: share of the largest in its series.",
+                  )
+                : t(
+                    "Hauteur : ordre de grandeur du nombre.",
+                    "Height: order of magnitude of the number.",
+                  )}
+            </span>
+            <span>
+              {data.statsCount} {t("raies", "lines")}
+            </span>
+          </p>
+        </div>
       </div>
     </header>
   );
 }
 
-function Meter({
-  fraction,
-  color = "var(--brand)",
-}: {
-  fraction: number;
-  color?: string;
-}) {
-  return (
-    <svg aria-hidden width="100%" height="6" className="bg-border">
-      <rect width={100 * fraction + "%"} height="6" fill={color} />
-    </svg>
-  );
-}
-
-function ExportLinks({ data }: { data: PublicDataset }) {
-  return (
+const ARTICLES: Record<string, React.ReactNode> = {
+  "/fr/data/cout-projet-ia": (
     <>
-      {extensions.map((ext) => (
-        <a
-          key={ext}
-          className={link + " font-mono text-sm"}
-          href={downloadUrl(data, ext)}
-        >
-          {ext.toUpperCase()}
-        </a>
-      ))}
+      Le guide du{" "}
+      <Link
+        className="dh-link"
+        href="/fr/resources/articles/cout-projet-ia"
+      >
+        coût d’un projet IA
+      </Link>{" "}
+      détaille les budgets par étape.
     </>
-  );
-}
-function LlmExportBar({ data }: { data: PublicDataset }) {
-  const fr = data.locale === "fr";
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-3 [&_.dh-button]:py-[.8rem]">
-      <a href="#studio" className="dh-primary">
-        {fr ? "Explorer les graphes" : "Explore charts"} ↓
-      </a>
-      <CopyButton
-        fr={fr}
-        value={datasetToMarkdown(data)}
-        label={
-          fr ? "Copier pour un LLM (Markdown)" : "Copy for an LLM (Markdown)"
-        }
-        success={
-          fr
-            ? `Copié (${data.statsCount} données)`
-            : `Copied (${data.statsCount} data points)`
-        }
-      />
-      <div className="flex flex-nowrap shrink-0 gap-3">
-        <ExportLinks data={data} />
-      </div>
-    </div>
-  );
-}
-function DeveloperAccess({
-  data,
-  detail = false,
-}: {
-  data: PublicDataset;
-  detail?: boolean;
-}) {
-  const fr = data.locale === "fr";
-  const command = "curl -fsSL " + absoluteUrl(downloadUrl(data, "md"));
-  return (
-    <div className="min-w-0">
-      <h3 className={mono + " mb-4"}>
-        <BrandSquare />
-        {detail
-          ? "Exports LLM"
-          : fr
-            ? "Accès développeurs & LLMs"
-            : "Developer & LLM access"}
-      </h3>
-      {detail &&
-        extensions.map((ext) => {
-          const url = absoluteUrl(downloadUrl(data, ext));
-          return (
-            <div className="dh-row" key={ext}>
-              <a className="break-all text-xs font-mono" href={url}>
-                {url}
-              </a>
-              <CopyButton fr={fr} value={url} label={ext.toUpperCase()} />
-            </div>
-          );
-        })}
-      <div className="dh-row bg-card border border-border p-3">
-        <code className="break-all">{command}</code>
-        <CopyButton fr={fr} value={command} label={fr ? "Copier" : "Copy"} />
-      </div>
-      <a className={link} href="/llms.txt">
-        /llms.txt ↗
-      </a>
-    </div>
-  );
-}
-
-function Preview({
-  data,
-  ink = false,
-}: {
-  data: PublicDataset;
-  ink?: boolean;
-}) {
-  const all = data.chapters.flatMap((c) => c.stats);
-  const fr = data.locale === "fr";
-  if (all.every(isPareto)) {
-    // Only pass coordinates and labels across the client boundary for previews.
-    const points = all.map(
-      ({ id, model, blendedPrice, intelligenceIndex, paretoFrontierWeak }) => ({
-        id,
-        model,
-        blendedPrice,
-        intelligenceIndex,
-        paretoFrontierWeak,
-      }),
-    );
-    return <ParetoPlot stats={points} fr={fr} />;
-  }
-  const stats = previewStats(all);
-  if (!stats.length) return null;
-  const api = stats[0].kind === "api";
-  return (
+  ),
+  "/en/data/ai-project-cost": (
     <>
-      <div className={mono + " flex justify-between gap-2"}>
-        {api
-          ? fr
-            ? "Sortie API · $ / 1M tokens"
-            : "API output · $ / 1M tokens"
-          : metric(stats[0])}
-        {ink && <span>↓</span>}
-      </div>
-      {stats.map((s) => (
-        <div key={s.id} className="mt-4">
-          <div className="mb-1.5 flex justify-between gap-2 text-xs sm:text-sm">
-            <span className="text-xs truncate sm:text-sm" title={s.model}>
-              {s.model}
-            </span>
-            <span className="font-mono whitespace-nowrap">
-              {api
-                ? money(s.valueOutput, fr)
-                : s.valueInput?.toLocaleString(data.locale)}
-            </span>
-          </div>
-          <Meter
-            fraction={barFraction(s, stats)}
-            color={
-              s.provider === "Terminal-Bench"
-                ? "var(--brand)"
-                : providerStyle(s.provider)[ink ? "ink" : "paper"]
-            }
-          />
-        </div>
-      ))}
+      The{" "}
+      <Link
+        className="dh-link"
+        href="/en/resources/articles/ai-project-cost"
+      >
+        AI project cost guide
+      </Link>{" "}
+      breaks down budgets by stage.
     </>
-  );
-}
-export function DataHub({ locale }: { locale: string }) {
-  const { hub, datasets: live } = publicDataFor(locale);
-  const fr = hub.locale === "fr";
-  const topics = [
-    { id: "models", label: fr ? "Modèles & agents IA" : "AI models & agents" },
-    {
-      id: "enterprise",
-      label: fr ? "IA en entreprise & B2B" : "Enterprise & B2B AI",
-    },
-  ];
-  const latest = live
-    .map((d) => d.version)
-    .sort()
-    .at(-1)!;
-  const counters = [
-    [
-      live.reduce((n, d) => n + d.statsCount, 0),
-      fr ? "Données vérifiées" : "Verified data points",
-    ],
-    [
-      new Set(live.flatMap((d) => d.methodology.sources)).size,
-      fr ? "Sources primaires" : "Primary sources",
-    ],
-    [
-      new Date(latest).toLocaleDateString(hub.locale, {
-        dateStyle: "medium",
-        timeZone: "UTC",
-      }),
-      fr ? "Dernière vérification" : "Last checked",
-    ],
-  ];
-  return (
-    <Shell page={hub}>
-      <Hero page={hub}>
-        <dl className="grid gap-4 sm:grid-cols-3 mt-7">
-          {counters.map(([v, label]) => (
-            <div key={label} className="border-t border-border pt-4">
-              <dt className="font-mono uppercase text-xs text-muted-foreground">
-                {label}
-              </dt>
-              <dd className="mt-2 text-2xl tracking-tight">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </Hero>
-      {topics.map((topic) => {
-        const entries = hub.pages.filter((p) => p.topic === topic.id);
-        return (
-          <section
-            key={topic.id}
-            data-surface="paper"
-            className="bg-background text-foreground"
-          >
-            <div className={rail + " grid gap-5 py-10"}>
-              <h2 className={heading}>
-                {topic.label} <span className={mono}>[{entries.length}]</span>
-              </h2>
-              {entries.map((entry) => {
-                const d = live.find((d) => d.slug === entry.url)!;
-                return (
-                  <article
-                    key={d.slug}
-                    className="grid min-w-0 md:grid-cols-2 items-center border border-border bg-card p-5 md:p-9 gap-8"
-                  >
-                    <div>
-                      <p className={mono}>
-                        <BrandSquare />
-                        {fr ? "En ligne" : "Live"} · {d.version}
-                      </p>
-                      <h3 className="my-5 text-3xl font-semibold tracking-tight md:text-4xl">
-                        <a href={d.slug}>{entry.title} ↗</a>
-                      </h3>
-                      <p>{entry.description}</p>
-                      <div className="mt-6 flex gap-4 items-center flex-wrap">
-                        <a className="dh-primary" href={d.slug}>
-                          {fr ? "Explorer" : "Explore"} ↗
-                        </a>
-                        <ExportLinks data={d} />
-                      </div>
-                    </div>
-                    <figure className="min-w-0">
-                      <Preview data={d} />
-                    </figure>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
-      <div className={rail + " py-16"}>
-        <DeveloperAccess data={live[0]} />
-      </div>
-    </Shell>
-  );
-}
-export function DataPage({ locale, slug }: { locale: string; slug: string }) {
-  const source = dataFor(locale).datasets.find((d) => d.slug === slug)!;
-  const data = toPublicDataset(source);
-  const fr = data.locale === "fr";
+  ),
+};
+
+function Method({ r }: { r: Reader }) {
+  const { t, data } = r;
   const { methodology: m } = data;
   return (
-    <Shell page={data}>
-      <Hero page={data} />
-      <Explorer data={data} />
-      <section className={rail + " grid gap-14 py-9 lg:grid-cols-2"}>
+    <>
+      <Head
+        id="method"
+        kicker={t("Méthode et sources", "Method and sources")}
+        title={m.title}
+      />
+      <div className="dh-method">
         <div>
-          <h2 className={heading}>{m.title}</h2>
-          <ul className="my-6 space-y-3 text-soft-foreground">
-            {m.points.map((p) => (
-              <li className="flex items-baseline" key={p}>
+          <ul className="dh-points">
+            {m.points.map((point) => (
+              <li key={point}>
                 <BrandSquare />
-                {p}
+                <span>{point}</span>
               </li>
             ))}
           </ul>
-          {(slug === "/fr/data/cout-projet-ia" || slug === "/en/data/ai-project-cost") && (
-            <p className="mb-6">
-              {fr ? (
-                <>Le guide du <Link className={link} href="/fr/resources/articles/cout-projet-ia">coût d’un projet IA</Link> détaille les budgets par étape.</>
-              ) : (
-                <>The <Link className={link} href="/en/resources/articles/ai-project-cost">AI project cost guide</Link> breaks down budgets by stage.</>
-              )}
-            </p>
+          {ARTICLES[data.slug] && (
+            <p className="dh-article">{ARTICLES[data.slug]}</p>
           )}
-          <DeveloperAccess detail data={data} />
-          <p className="mt-4 text-sm text-soft-foreground">
-            {fr ? "Données sous licence " : "Data licensed under "}
-            <a className={link} href={DATA_LICENSE}>CC BY 4.0</a>
-            {fr
-              ? " : réutilisation libre et gratuite avec citation de la source (The Vibe Company)"
-              : ": free reuse with attribution to the source (The Vibe Company)"}
-          </p>
+          <h3 className="dh-kick">
+            {t("Journal des modifications", "Changelog")}
+          </h3>
+          <ul className="dh-changes">
+            {m.changelog.map(({ date, change }) => (
+              <li key={date + change}>
+                <time dateTime={date}>{date}</time>
+                {change}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="min-w-0">
-          <h3 className={mono}>Sources</h3>
-          <ul className="my-7">
+        <div>
+          <h3 className="dh-kick">Sources</h3>
+          <ul className="dh-sources">
             {m.sources.map((url) => (
               <li key={url}>
-                <a
-                  className="flex items-center justify-between gap-2 border-b border-border py-2 font-mono text-xs [overflow-wrap:anywhere] hover:text-brand"
-                  href={url}
-                >
+                <a href={url}>
                   {url.replace("https://", "")}
-                  <ArrowUpRight className="shrink-0" size={16} />
+                  <ArrowUpRight size={14} aria-hidden />
                 </a>
               </li>
             ))}
           </ul>
-          <h3 className={mono}>
-            {fr ? "Journal des modifications" : "Changelog"}
-          </h3>
-          {m.changelog.map(({ date, change }) => (
-            <p className="mt-4" key={date + change}>
-              <time className="mr-4 font-mono text-sm text-muted-foreground">
-                {date}
-              </time>
-              {change}
-            </p>
-          ))}
         </div>
-      </section>
-      <div className="border-t border-border">
-        <div className={rail + " grid gap-8 py-9 lg:grid-cols-[1fr_2fr]"}>
-          <h2 className={heading}>FAQ</h2>
-          <div>
-            {data.faq.map(({ q, a }) => (
-              <details
-                key={q}
-                className="group border-t border-border last:border-b"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-medium tracking-tight">
-                  {q}
-                  <Plus className="shrink-0 group-open:rotate-45" />
-                </summary>
-                <p className="max-w-[65ch] pb-7 text-lg leading-relaxed text-muted-foreground">
-                  {a}
-                </p>
-              </details>
+      </div>
+      <Exports r={r} />
+    </>
+  );
+}
+
+function Exports({ r }: { r: Reader }) {
+  const { t, fr, data } = r;
+  const command = "curl -fsSL " + absoluteUrl(downloadUrl(data, "md"));
+  const about = {
+    json: t("Toutes les lignes et leurs champs", "Every row and field"),
+    csv: t("Pour un tableur", "For a spreadsheet"),
+    md: t("Pour un LLM ou une note", "For an LLM or a note"),
+  };
+  return (
+    <div className="dh-exports dh-frame">
+      <div>
+        <h3>{t("Repartez avec les données", "Take the data with you")}</h3>
+        <ul>
+          {extensions.map((ext) => {
+            // Absolute, so that the page can be handed to an LLM as it is.
+            const url = absoluteUrl(downloadUrl(data, ext));
+            return (
+              <li key={ext}>
+                <a href={url}>
+                  <span>{ext.toUpperCase()}</span>
+                  <small>{about[ext]}</small>
+                </a>
+                <CopyButton
+                  small
+                  fr={fr}
+                  value={url}
+                  label={t("Copier le lien", "Copy link")}
+                  name={t("Copier le lien ", "Copy link ") + ext.toUpperCase()}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div>
+        <h3 className="dh-kick">
+          {t("Accès développeurs et LLM", "Developer and LLM access")}
+        </h3>
+        <div className="dh-code">
+          <code>{command}</code>
+          <CopyButton
+            small
+            fr={fr}
+            value={command}
+            label={t("Copier", "Copy")}
+          />
+        </div>
+        <a className="dh-link" href="/llms.txt">
+          /llms.txt
+        </a>
+        <License fr={fr} />
+      </div>
+    </div>
+  );
+}
+
+function Faq({ r }: { r: Reader }) {
+  return (
+    <div className="dh-faq">
+      <h2 id="faq-title">FAQ</h2>
+      <div>
+        {r.data.faq.map(({ q, a }) => (
+          <details key={q}>
+            <summary>
+              {q}
+              <Plus size={20} aria-hidden />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Related({ r, slug }: { r: Reader; slug: string }) {
+  const { t, data } = r;
+  const { hub, datasets } = dataFor(data.locale);
+  const source = datasets.find((d) => d.slug === slug)!;
+  const links = [
+    ...new Map(
+      [
+        ...source.internalLinks.fromThisPage,
+        ...incomingDataLinks(data.locale, slug),
+      ].map((link) => [link.url, link]),
+    ).values(),
+  ];
+  const at = datasets.indexOf(source);
+  // Start from the next dataset, so following the first link tours them all.
+  const others = datasets.map((_, i) => datasets[(at + 1 + i) % datasets.length]).slice(0, -1);
+  return (
+    <>
+      <Head
+        id="related"
+        kicker={t("À lire aussi", "Further reading")}
+        title={t("Les autres spectres", "The other spectra")}
+        lede={
+          <>
+            {links.map(({ url, anchor }, i) => (
+              <span key={url}>
+                {i > 0 && ", "}
+                <a className="dh-link" href={url}>
+                  {anchor}
+                </a>
+              </span>
             ))}
-          </div>
-          <h2 className={mono}>
-            <BrandSquare />
-            {fr ? "À lire aussi" : "Further reading"}
-          </h2>
-          <div className="flex flex-wrap gap-x-6 gap-y-4">
-            {Array.from(
-              new Map(
-                [
-                  ...source.internalLinks.fromThisPage,
-                  ...incomingDataLinks(locale, slug),
-                ].map((link) => [link.url, link]),
-              ).values(),
-            ).map(({ url, anchor }) => (
-              <a key={url} className={link} href={url}>
-                {anchor}
+          </>
+        }
+      />
+      <ul className="dh-others">
+        {others.map((d) => {
+          const page = hub.pages.find((p) => p.url === d.slug)!;
+          return (
+            <li key={d.slug}>
+              <a href={d.slug}>
+                <span>{page.title}</span>
+                <i aria-hidden>
+                  {spectrum(toPublicDataset(d)).lines.map((line) => (
+                    <s
+                      key={line.id}
+                      data-top={line.top || undefined}
+                      style={{ "--h": line.h } as React.CSSProperties}
+                    />
+                  ))}
+                </i>
+                <small>
+                  {d.statsCount} {t("chiffres sourcés", "sourced figures")}
+                </small>
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+export function DataPage({ locale, slug }: { locale: string; slug: string }) {
+  const { hub, datasets } = dataFor(locale);
+  const data = toPublicDataset(datasets.find((d) => d.slug === slug)!);
+  const r = reader(data);
+  const { t } = r;
+  const key = hub.pages.find((p) => p.url === slug)!.id;
+  const sections = STORIES[key](r).map((s) => ({ ...s, id: r.anchor(s.id) }));
+  const names = Object.fromEntries(sections.map((s) => [s.id, s.nav]));
+  const bands: Section[] = [
+    ...sections,
+    {
+      id: "explorer",
+      nav: t("Tous les chiffres", "All the figures"),
+      surface: "paper",
+      body: (
+        <>
+          <Head
+            id="explorer"
+            kicker={t("Explorateur de données", "Data explorer")}
+            title={t("Tous les chiffres, un par un", "Every figure, one by one")}
+            lede={t(
+              "Cherchez, filtrez, triez sur plusieurs colonnes, comparez deux ou trois lignes. Chaque chiffre renvoie à sa source.",
+              "Search, filter, sort on several columns, compare two or three rows. Every figure links to its source.",
+            )}
+          />
+          <Explorer {...explorerProps(data, names)} />
+        </>
+      ),
+    },
+    {
+      id: "method",
+      nav: t("Méthode et exports", "Method and exports"),
+      body: <Method r={r} />,
+    },
+    {
+      id: "faq",
+      nav: "FAQ",
+      surface: "paper",
+      body: <Faq r={r} />,
+    },
+    {
+      id: "related",
+      nav: t("À lire aussi", "Further reading"),
+      body: <Related r={r} slug={slug} />,
+    },
+  ];
+  return (
+    <Shell page={data}>
+      <Hero r={r} kpis={KPIS[key](r)} />
+      <div className="dh-body">
+        <Rail
+          label={t("Chapitres de la page", "Chapters of the page")}
+          items={bands.map(({ id, nav }) => ({ id, nav }))}
+        />
+        {bands.map((section) => (
+          <Band key={section.id} section={section} />
+        ))}
       </div>
       <FinalCTA action={data.cta} />
     </Shell>

@@ -1,0 +1,68 @@
+"use client";
+import { Activity, lazy, type ComponentType } from "react";
+
+/*
+ * The interactive parts of a dataset page. Each one is drawn in the HTML; its
+ * code waits until the page is idle, or for the first gesture of the reader, so
+ * twenty charts never compete with the first screen.
+ */
+
+const GESTURES = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"];
+
+const awake =
+  typeof window === "undefined"
+    ? undefined
+    : new Promise<void>((wake) => {
+        const rest = () =>
+          "requestIdleCallback" in window
+            ? requestIdleCallback(() => wake())
+            : setTimeout(wake, 200);
+        for (const gesture of GESTURES)
+          addEventListener(gesture, () => wake(), { once: true, passive: true, capture: true });
+        if (document.readyState === "complete") rest();
+        else addEventListener("load", rest, { once: true });
+        // A slow third party must not hold the charts back.
+        setTimeout(wake, 3000);
+      });
+
+/**
+ * A component whose code comes later. `Activity` lets React wake each one on its
+ * own. It keeps the markup in its place, where a large `Suspense` boundary is
+ * sent after the footer and needs a script to be seen.
+ */
+function later<Props extends object>(load: () => Promise<ComponentType<Props>>) {
+  const Part = lazy(async () => {
+    await awake;
+    // Without its code a chart stays as drawn: no error, no hole in the page.
+    const part = await load().catch(() => new Promise<never>(() => {}));
+    return { default: part as ComponentType<object> };
+  });
+  return function Later(props: Props) {
+    return (
+      <Activity>
+        <Part {...props} />
+      </Activity>
+    );
+  };
+}
+
+export const Explorer = later(() => import("./Explorer").then((m) => m.Explorer));
+export const Areas = later(() => import("./kit/Areas").then((m) => m.Areas));
+export const Bill = later(() => import("./kit/Bill").then((m) => m.Bill));
+export const Blend = later(() => import("./kit/Blend").then((m) => m.Blend));
+export const Blocks = later(() => import("./kit/Blocks").then((m) => m.Blocks));
+export const Calendar = later(() => import("./kit/Calendar").then((m) => m.Calendar));
+export const Cloud = later(() => import("./kit/Cloud").then((m) => m.Cloud));
+export const Facades = later(() => import("./kit/Facades").then((m) => m.Facades));
+export const Frontier = later(() => import("./kit/Frontier").then((m) => m.Frontier));
+export const Gates = later(() => import("./kit/Gates").then((m) => m.Gates));
+export const Lanes = later(() => import("./kit/Lanes").then((m) => m.Lanes));
+export const Matrix = later(() => import("./kit/Matrix").then((m) => m.Matrix));
+export const Paths = later(() => import("./kit/Paths").then((m) => m.Paths));
+export const Ranges = later(() => import("./kit/Ranges").then((m) => m.Ranges));
+export const Rows = later(() => import("./kit/Rows").then((m) => m.Rows));
+export const Scenario = later(() => import("./kit/Scenario").then((m) => m.Scenario));
+export const Shares = later(() => import("./kit/Shares").then((m) => m.Shares));
+export const Sizes = later(() => import("./kit/Sizes").then((m) => m.Sizes));
+export const Slopes = later(() => import("./kit/Slopes").then((m) => m.Slopes));
+export const Units = later(() => import("./kit/Units").then((m) => m.Units));

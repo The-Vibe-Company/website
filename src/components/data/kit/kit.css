@@ -1,0 +1,3001 @@
+/* Charts of the dataset pages, one block per kind. The tokens are in data.css. */
+
+.dh-axis-name {
+  font: 0.6875rem/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-axis-name[data-end] {
+  text-align: right;
+}
+
+/* Tooltip */
+.dh-tip {
+  position: absolute;
+  z-index: 20;
+  width: 16rem;
+  max-width: 100%;
+  padding: 0.75rem 0.85rem;
+  background: #f4f3ef;
+  color: #0c0c0d;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+  animation: dh-tip 140ms ease-out;
+}
+.dh [data-surface="paper"] .dh-tip {
+  background: #0c0c0d;
+  color: #f4f3ef;
+}
+@keyframes dh-tip {
+  from {
+    opacity: 0;
+  }
+}
+.dh-tip-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.dh-tip-group,
+.dh-tip-note {
+  opacity: 0.74;
+}
+.dh-tip dl {
+  margin-top: 0.5rem;
+}
+.dh-tip dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.2rem;
+  border-top: 1px solid rgb(128 126 122 / 0.35);
+}
+.dh-tip dt {
+  opacity: 0.8;
+}
+.dh-tip dd {
+  font-family: var(--mono);
+  font-weight: 500;
+  text-align: right;
+  letter-spacing: -0.03em;
+}
+.dh-tip-note {
+  margin-top: 0.4rem;
+}
+
+/* Plot: scatter, frontier, bubbles, lines */
+.dh-plot {
+  container-type: inline-size;
+}
+.dh-plot-box {
+  position: relative;
+  height: 24rem;
+  margin: 0.5rem 0.5rem 1.9rem 3.1rem;
+  border-left: 1px solid var(--tick);
+  border-bottom: 1px solid var(--tick);
+  touch-action: pan-y;
+}
+.dh-plot-tall .dh-plot-box {
+  height: clamp(25rem, 62vh, 36rem);
+}
+.dh-tick-x,
+.dh-tick-y {
+  position: absolute;
+  font: 0.6875rem/1 var(--mono);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dh-tick-y {
+  right: calc(100% + 0.55rem);
+  bottom: calc(var(--at) * 1%);
+  transform: translateY(50%);
+}
+.dh-tick-x {
+  top: calc(100% + 0.6rem);
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+}
+.dh-tick-x::before,
+.dh-tick-y::before {
+  content: "";
+  position: absolute;
+  background: var(--tick);
+}
+.dh-tick-x::before {
+  width: 1px;
+  height: 5px;
+  left: 50%;
+  bottom: calc(100% + 0.25rem);
+}
+.dh-tick-y::before {
+  width: 5px;
+  height: 1px;
+  top: 50%;
+  left: calc(100% + 0.2rem);
+}
+.dh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.dh-canvas > * {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+.dh-line {
+  stroke: var(--focus);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+[data-surface="paper"] .dh-line-area {
+  fill: rgb(221 92 5 / 0.07);
+}
+.dh-line-area {
+  fill: rgb(242 115 19 / 0.08);
+}
+.dh-tie {
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+.dh-dot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  bottom: calc(var(--y) * 1%);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  /* A bubble larger than its target overflows it evenly. */
+  place-content: center;
+  transform: translate(-50%, 50%);
+  color: var(--peer);
+  z-index: 1;
+  transition: opacity 220ms;
+}
+.dh-dot .dh-glyph {
+  paint-order: stroke;
+  filter: drop-shadow(0 0 0 var(--raise));
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-dot[data-tone="focus"] {
+  color: var(--focus);
+  z-index: 2;
+}
+.dh-dot[data-tone="twin"] {
+  color: var(--twin);
+}
+.dh-dot[data-active] {
+  z-index: 5;
+}
+.dh-dot[data-active] .dh-glyph {
+  transform: scale(1.45);
+}
+.dh-dot[data-active] .dh-bubble {
+  background: color-mix(in srgb, currentColor 50%, transparent);
+}
+.dh-dot:not([data-tone])[data-active] {
+  color: var(--foreground);
+}
+.dh-dot[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 50%;
+}
+.dh-dot[data-faded] {
+  opacity: 0.4;
+}
+.dh-dot[data-off] {
+  opacity: 0;
+  pointer-events: none;
+}
+.dh-dot > span {
+  position: absolute;
+  text-shadow: 0 0 3px var(--raise), 0 0 3px var(--raise), 0 0 5px var(--raise);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--soft-foreground);
+  pointer-events: none;
+}
+.dh-dot[data-tone] > span,
+.dh-dot[data-active] > span {
+  color: var(--foreground);
+}
+.dh-dot[data-tone="focus"] > span {
+  font-weight: 500;
+}
+.dh-dot[data-side="none"] > span {
+  display: none;
+}
+.dh-dot {
+  --size: var(--wide, 0px);
+  /* From the centre of the 28px target to the name. */
+  --out: calc(14px + max(10px, var(--size) / 2 + 3px));
+  --corner: calc(14px + max(5px, var(--size) * 0.36));
+}
+.dh-dot[data-side="e"] > span {
+  left: var(--out);
+}
+.dh-dot[data-side="w"] > span {
+  right: var(--out);
+}
+.dh-dot[data-side="n"] > span {
+  bottom: var(--out);
+}
+.dh-dot[data-side="s"] > span {
+  top: var(--out);
+}
+.dh-dot[data-side="se"] > span {
+  left: var(--corner);
+  top: var(--corner);
+}
+.dh-dot[data-side="nw"] > span {
+  right: var(--corner);
+  bottom: var(--corner);
+}
+@container (max-width: 700px) {
+  .dh-plot-box {
+    margin-left: 2.9rem;
+  }
+  .dh-dot[data-side] > span {
+    inset: auto;
+    font-size: 0.75rem;
+  }
+  .dh-dot[data-narrow="none"] > span {
+    display: none;
+  }
+  .dh-dot[data-narrow]:not([data-narrow="none"]) > span {
+    display: block;
+  }
+  .dh-dot[data-narrow="e"] > span {
+    left: var(--out);
+  }
+  .dh-dot[data-narrow="w"] > span {
+    right: var(--out);
+  }
+  .dh-dot[data-narrow="n"] > span {
+    bottom: var(--out);
+  }
+  .dh-dot[data-narrow="s"] > span {
+    top: var(--out);
+  }
+  .dh-dot[data-narrow="se"] > span {
+    left: var(--corner);
+    top: var(--corner);
+  }
+  .dh-dot[data-narrow="nw"] > span {
+    right: var(--corner);
+    bottom: var(--corner);
+  }
+  .dh-dot {
+    --size: calc(var(--wide, 0px) * 0.6);
+  }
+  .dh-tick-x[data-minor],
+  .dh-tick-y[data-minor] {
+    display: none;
+  }
+}
+.dh-bubble {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.dh-cross {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dh-cross i {
+  position: absolute;
+  background: var(--foreground);
+  opacity: 0.5;
+}
+.dh-cross i:first-child {
+  left: calc(var(--x) * 1%);
+  bottom: 0;
+  width: 1px;
+  height: calc(var(--y) * 1%);
+}
+.dh-cross i:nth-child(2) {
+  left: 0;
+  bottom: calc(var(--y) * 1%);
+  width: calc(var(--x) * 1%);
+  height: 1px;
+}
+.dh-cross b {
+  position: absolute;
+  padding: 0.22rem 0.35rem;
+  background: var(--foreground);
+  color: var(--background);
+  font: 500 0.6875rem/1 var(--mono);
+  white-space: nowrap;
+}
+.dh-cross b:nth-of-type(1) {
+  top: calc(100% + 0.35rem);
+  left: calc(var(--x) * 1%);
+  transform: translateX(-50%);
+}
+.dh-cross b:nth-of-type(2) {
+  right: calc(100% + 0.3rem);
+  bottom: calc(var(--y) * 1%);
+  transform: translateY(50%);
+}
+.dh-plot .dh-tip[data-h="right"] {
+  left: calc(var(--x) * 1% + 1.4rem);
+}
+.dh-plot .dh-tip[data-h="left"] {
+  right: calc(100% - var(--x) * 1% + 1.4rem);
+}
+.dh-plot .dh-tip[data-v="below"] {
+  top: calc(100% - var(--y) * 1% + 1rem);
+}
+.dh-plot .dh-tip[data-v="above"] {
+  bottom: calc(var(--y) * 1% + 1rem);
+}
+/* On a narrow plot the tooltip docks to the edge away from the mark. */
+@container (max-width: 620px) {
+  .dh-plot .dh-tip,
+  .dh-plot .dh-tip[data-h] {
+    left: -2.4rem;
+    right: 0;
+    width: auto;
+    max-width: none;
+  }
+  .dh-plot .dh-tip[data-v="below"] {
+    top: auto;
+    bottom: 0;
+  }
+  .dh-plot .dh-tip[data-v="above"] {
+    bottom: auto;
+    top: 0;
+  }
+}
+
+/* Budget handle on the price axis */
+.dh-veil {
+  position: absolute;
+  inset: 0 0 0 calc(var(--x) * 1%);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--grid) 0 1px,
+      transparent 1px 7px
+    ),
+    var(--veil);
+}
+.dh-budget {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.dh-budget::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--x) * 1%);
+  border-left: 1.5px dashed var(--focus);
+}
+.dh-budget span {
+  position: absolute;
+  bottom: calc(100% - 1.4rem);
+  right: calc(100% - var(--x) * 1%);
+  padding: 0.3rem 0.45rem;
+  background: var(--focus);
+  color: #0c0c0d;
+  font: 500 0.75rem/1 var(--mono);
+  white-space: nowrap;
+}
+.dh-budget span[data-flip] {
+  right: auto;
+  left: calc(var(--x) * 1%);
+}
+/* The native range sits on the axis, so its thumb is the handle itself. */
+.dh .dh-budget input {
+  position: absolute;
+  left: -7px;
+  bottom: -1.125rem;
+  width: calc(100% + 14px);
+  pointer-events: none;
+}
+.dh .dh-budget input::-webkit-slider-runnable-track {
+  background: none;
+}
+.dh .dh-budget input::-moz-range-track {
+  background: none;
+}
+.dh .dh-budget input::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+.dh .dh-budget input::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+.dh .dh-budget input:focus-visible {
+  outline: none;
+}
+.dh .dh-budget input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--foreground), 0 0 0 4px var(--focus);
+}
+.dh .dh-budget input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--foreground), 0 0 0 4px var(--focus);
+}
+.dh-tool-split {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .dh-tool-split {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+}
+.dh-readout {
+  align-self: start;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--focus);
+}
+.dh-readout strong {
+  display: block;
+  margin-top: 0.75rem;
+  font: 500 clamp(2.9rem, 4.1vw, 3.6rem) / 1 var(--mono);
+  letter-spacing: -0.08em;
+  word-spacing: -0.4em;
+  white-space: nowrap;
+}
+.dh-readout > p:not(.dh-kick) {
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.dh-readout > p > span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.dh-readout small {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+/* Side by side */
+.dh-compare {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.dh-compare article {
+  padding: 1rem;
+  background: var(--raise);
+  min-width: 0;
+}
+.dh-compare header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.dh-compare h4 {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dh-compare header button {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+.dh-compare header button:hover {
+  color: var(--foreground);
+}
+.dh-compare article > p {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-compare dl {
+  margin-top: 0.75rem;
+}
+.dh-compare dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  padding-block: 0.4rem;
+  font-size: 0.875rem;
+}
+.dh-compare dt {
+  color: var(--soft-foreground);
+}
+.dh-compare dd {
+  font-family: var(--mono);
+  letter-spacing: -0.03em;
+}
+.dh-compare dl i {
+  flex-basis: 100%;
+  height: 3px;
+  margin-top: 0.3rem;
+  background:
+    linear-gradient(var(--focus) 0 0) 0 0 / calc(var(--w) * 100%) 100% no-repeat,
+    var(--line);
+}
+@media (min-width: 640px) {
+  .dh-compare {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+}
+
+/* Rows sharing one axis: pairs, rankings, ranges */
+.dh-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--soft-foreground);
+}
+.dh-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dh-key > span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--tone, var(--peer));
+}
+.dh-rows {
+  --rh: 3.5rem;
+  position: relative;
+}
+.dh-rows[data-sub] {
+  --rh: 4.4rem;
+}
+.dh-rows-axis > p {
+  font: 0.6875rem/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-rows-axis .dh-track {
+  height: 1.5rem;
+}
+.dh-rows-axis .dh-track > span {
+  position: absolute;
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+  font: 0.6875rem/1.5rem var(--mono);
+  word-spacing: -0.25em;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.dh-rows-axis .dh-track > span[data-edge="start"] {
+  transform: none;
+  margin-left: -2px;
+}
+.dh-rows-axis .dh-track > span[data-edge="end"] {
+  transform: translateX(-100%);
+  margin-left: 2px;
+}
+/* Minor graduations show when the axis itself is wide enough for them. */
+.dh-rows-axis .dh-track,
+.dh-strip-axis,
+.dh-ranges-ticks > div {
+  container-type: inline-size;
+}
+@container (max-width: 500px) {
+  :is(.dh-rows-axis .dh-track, .dh-strip-axis, .dh-ranges-ticks > div)
+    > span[data-minor] {
+    display: none;
+  }
+}
+.dh-rows-list {
+  position: relative;
+  height: calc(var(--n) * var(--rh));
+  border-bottom: 1px solid var(--line);
+  transition: height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-rows-grid {
+  position: absolute;
+  inset: 0;
+}
+.dh-rows-grid > div {
+  position: relative;
+  height: 100%;
+}
+.dh-rows-grid s {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--at) * 1%);
+  width: 1px;
+  background: var(--grid);
+  transition: left 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-row {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 0.15rem 1rem;
+  height: var(--rh);
+  border-top: 1px solid var(--line);
+  transform: translateY(calc(var(--i) * var(--rh)));
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 260ms;
+}
+.dh-row[data-off] {
+  opacity: 0;
+  visibility: hidden;
+}
+.dh-row > button {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.dh-row > p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.dh-row > p > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dh-row > p .dh-glyph {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--peer);
+}
+.dh-row small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+@media (max-width: 479px) {
+  .dh-row {
+    column-gap: 0.6rem;
+  }
+  .dh-row > p:not(.dh-value) {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    letter-spacing: -0.025em;
+  }
+  .dh-row small {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .dh-rows[data-long] {
+    --rh: 4.5rem;
+  }
+  .dh-rows[data-long][data-sub] {
+    --rh: 5.4rem;
+  }
+  .dh-rows[data-long] .dh-row > p > span {
+    white-space: normal;
+  }
+}
+.dh-row > .dh-value {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: -0.04em;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.dh-row > .dh-value {
+  grid-area: 1 / 2;
+}
+.dh-value b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.dh-track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1.25rem;
+}
+.dh-track i {
+  transition: left 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 160ms;
+}
+.dh-bar {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(var(--v) * 1%);
+  height: 12px;
+  margin-top: -6px;
+  background: var(--tone);
+  transform-origin: left;
+}
+.dh-stem {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--lo) * 1%);
+  width: calc((var(--hi) - var(--lo)) * 1%);
+  height: 2px;
+  margin-top: -1px;
+  background: color-mix(in srgb, var(--tone) 60%, var(--raise));
+}
+.dh-stem[data-margin]::before,
+.dh-stem[data-margin]::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 1.5px;
+  height: 12px;
+  background: var(--tone);
+}
+.dh-stem[data-margin]::after {
+  right: 0;
+}
+[data-mark-kind="span"] .dh-stem {
+  height: 14px;
+  margin-top: -7px;
+  background: var(--tone);
+}
+:is(.dh-end, .dh-start) {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--v) * 1%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--tone);
+  box-shadow: 0 0 0 2px var(--raise);
+}
+.dh-start {
+  left: calc(var(--w) * 1%);
+  border-radius: 50%;
+  background: var(--peer);
+}
+.dh-row[data-active] {
+  z-index: 6;
+}
+.dh-row[data-active]::before,
+.dh-row:has([aria-pressed="true"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5rem;
+  background: rgb(242 115 19 / 0.09);
+}
+.dh-row:has([aria-pressed="true"])::before {
+  border-left: 2px solid var(--focus);
+}
+.dh-row[data-active] :is(.dh-end, .dh-start) {
+  transform: scale(1.25);
+}
+.dh-row .dh-tip {
+  top: calc(100% + 0.1rem);
+  right: 0;
+}
+.dh-row[data-up] .dh-tip {
+  top: auto;
+  bottom: calc(100% + 0.1rem);
+}
+@media (min-width: 768px) {
+  .dh-rows,
+  .dh-rows[data-sub] {
+    --rh: 2.75rem;
+    --cols: var(--name, 12.5rem) minmax(0, 1fr) var(--value, 11rem);
+  }
+  .dh-rows[data-sub] {
+    --rh: 3.25rem;
+  }
+  .dh-rows[data-few] {
+    --rh: 4.25rem;
+  }
+  :is(.dh-row, .dh-rows-axis, .dh-rows-grid) {
+    display: grid;
+    grid-template-columns: var(--cols);
+    gap: 1.25rem;
+  }
+  .dh-rows-grid > div {
+    grid-column: 2;
+  }
+  .dh-track {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .dh-row > .dh-value {
+    grid-area: 1 / 3;
+  }
+}
+
+/* Heatmap table */
+.dh-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+/* What scrolls sideways fades out until its end is reached. */
+@property --fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes dh-edge {
+  from,
+  80% {
+    --fade: 3.5rem;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .dh-scroll {
+    mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
+    animation: dh-edge linear;
+    animation-timeline: scroll(self inline);
+  }
+}
+.dh-swipe {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+@media (max-width: 959px) {
+  .dh-swipe {
+    display: flex;
+  }
+}
+.dh-matrix {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 0.9375rem;
+}
+.dh-matrix thead th {
+  padding: 0 0.6rem 0.6rem;
+  font: 500 0.75rem/1.3 var(--mono);
+  text-align: right;
+  color: var(--soft-foreground);
+  vertical-align: bottom;
+}
+.dh-matrix thead th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.dh-matrix thead button {
+  display: inline-flex;
+  gap: 0.4rem;
+  min-height: 2rem;
+  align-items: center;
+  text-align: right;
+}
+.dh-matrix thead [aria-sort] {
+  color: var(--foreground);
+}
+.dh-matrix thead [aria-sort] span {
+  color: var(--focus-text);
+}
+.dh-matrix tbody th {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.75rem 0.3rem 0;
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dh-matrix tbody th .dh-glyph {
+  color: var(--peer);
+}
+.dh-matrix tbody small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.dh-matrix td {
+  padding: 0.45rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+  text-align: right;
+  background: color-mix(
+    in srgb,
+    var(--heat-tone, #f27313) calc(3% + var(--heat) * 48%),
+    var(--raise)
+  );
+}
+.dh-matrix td[data-best] {
+  background: var(--heat-tone, #f27313);
+  color: #0c0c0d;
+  font-weight: 600;
+}
+.dh-matrix td[data-empty] {
+  background: none;
+  color: var(--muted-foreground);
+}
+.dh-matrix tr:hover :is(td, th) {
+  box-shadow: inset 0 -1px var(--tick), inset 0 1px var(--tick);
+}
+
+/* Blended price */
+.dh-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--soft-foreground);
+}
+.dh-blend {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  height: 14rem;
+}
+.dh-blend > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.dh-blend i {
+  order: 0;
+  height: calc((100% - 3.2rem) * var(--h));
+  min-height: 2px;
+  background: var(--peer);
+  opacity: 0.55;
+  transition: height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-blend [data-out] i {
+  background: var(--focus);
+  opacity: 1;
+}
+.dh-blend b {
+  order: 1;
+  padding-top: 0.5rem;
+  font: 500 clamp(0.875rem, 1.6vw, 1.25rem) / 1.2 var(--mono);
+  letter-spacing: -0.05em;
+}
+.dh-blend span {
+  order: 2;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-blend > p {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(3.2rem + (100% - 3.2rem) * var(--level));
+  border-top: 1.5px dashed var(--foreground);
+  transition: bottom 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-formula {
+  font: 400 clamp(0.9375rem, 2vw, 1.5rem) / 1.35 var(--mono);
+  letter-spacing: -0.05em;
+  color: var(--soft-foreground);
+}
+.dh-formula b {
+  font-weight: 600;
+  color: var(--focus-text);
+}
+
+/* Steps of the frontier */
+.dh-stairs {
+  display: grid;
+}
+.dh-stairs a {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.dh-stairs b {
+  font: 500 1.75rem/1 var(--mono);
+  letter-spacing: -0.08em;
+  grid-row: 1 / 3;
+}
+.dh-stairs strong {
+  grid-column: 3;
+  grid-row: 1;
+  font: 500 1rem/1.2 var(--mono);
+  letter-spacing: -0.04em;
+}
+.dh-stairs span {
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.dh-stairs small {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-stairs i {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  height: 4px;
+  width: calc(var(--h) * 100%);
+  margin-top: 0.4rem;
+  background: var(--focus);
+}
+.dh-stairs a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 1024px) {
+  .dh-stairs {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: end;
+  }
+  .dh-stairs a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dh-stairs b {
+    font-size: clamp(2.25rem, 3.6vw, 3.4rem);
+    padding-bottom: 0.6rem;
+  }
+  .dh-stairs i {
+    width: 100%;
+    height: calc(17rem * var(--h));
+    margin: 0;
+    border-top: 3px solid var(--focus);
+    background: linear-gradient(rgb(221 92 5 / 0.24), rgb(221 92 5 / 0.03));
+    transition: background-color 200ms;
+  }
+  .dh-stairs a:hover i {
+    background-color: rgb(221 92 5 / 0.16);
+  }
+  .dh-stairs strong {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+  .dh-stairs span {
+    min-height: 2.4em;
+    margin-top: 0.35rem;
+    padding-right: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+  .dh-stairs small {
+    margin-top: 0.15rem;
+  }
+}
+
+/* Lanes: releases over time, plans by price */
+.dh-lanes {
+  --name: 8.5rem;
+  min-width: 56rem;
+}
+.dh-lanes-scroll {
+  padding-bottom: 0.5rem;
+}
+.dh-lanes-axis,
+.dh-lane {
+  display: grid;
+  grid-template-columns: var(--name) minmax(0, 1fr);
+}
+.dh-lanes-axis {
+  font: 0.6875rem/1.4 var(--mono);
+  word-spacing: -0.2em;
+  color: var(--muted-foreground);
+}
+.dh-lanes-axis > div {
+  position: relative;
+  height: 2.75rem;
+}
+.dh-lanes-axis > div > span {
+  position: absolute;
+  bottom: 0.4rem;
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dh-lanes-axis > div > span[data-edge="start"] {
+  transform: none;
+}
+.dh-lanes-axis > div > span[data-edge="end"] {
+  transform: translateX(-100%);
+}
+/* The date cursor covers the graduation it stands on. */
+.dh-lanes-axis > div > span[data-under] {
+  visibility: hidden;
+}
+.dh-lane {
+  border-top: 1px solid var(--line);
+}
+.dh-lane:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-lane > p {
+  position: sticky;
+  z-index: 3;
+  left: 0;
+  padding: 0.8rem 0.75rem 0.8rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  background: var(--raise);
+}
+.dh-lane > p small {
+  display: block;
+  margin-top: 0.15rem;
+  font: 0.6875rem/1.4 var(--mono);
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.dh-lane > div {
+  position: relative;
+  height: calc(var(--levels) * 1.75rem + 0.9rem);
+  min-height: 3.1rem;
+}
+.dh-lane s {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--at) * 1%);
+  width: 1px;
+  background: var(--grid);
+}
+.dh-now {
+  position: absolute;
+  inset-block: -1px;
+  left: calc(var(--at) * 1%);
+  border-left: 1.5px dashed var(--focus);
+}
+.dh-lane-mark {
+  position: absolute;
+  left: calc(var(--at) * 1%);
+  top: calc(0.45rem + var(--level) * 1.75rem);
+  height: 1.75rem;
+  color: var(--peer);
+  transition: left 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms;
+}
+.dh-lane-mark button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  margin-left: -8px;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  letter-spacing: -0.015em;
+}
+.dh-lane-mark[data-flip] button {
+  flex-direction: row-reverse;
+  position: absolute;
+  right: -8px;
+  margin: 0;
+}
+.dh-lane-mark button > span {
+  background: var(--raise);
+  color: var(--soft-foreground);
+}
+.dh-lane-mark[data-tone] {
+  color: var(--tone);
+  z-index: 2;
+}
+.dh-lane-mark[data-tone="focus"] button > span {
+  font-weight: 600;
+  color: var(--foreground);
+}
+/* Still to come at the date shown: an empty mark, a quieter name. */
+.dh-lane-mark[data-later] {
+  color: var(--muted-foreground);
+}
+.dh-lane-mark[data-later] .dh-glyph {
+  fill: var(--raise);
+  color: var(--tick);
+}
+.dh-lane-mark[data-off] {
+  opacity: 0;
+  visibility: hidden;
+}
+.dh-lane-mark[data-active] {
+  z-index: 8;
+  opacity: 1;
+}
+.dh-lane-mark[data-active] .dh-glyph {
+  transform: scale(1.35);
+}
+.dh-lane-mark[data-active] button > span {
+  color: var(--foreground);
+}
+.dh-lanes-box {
+  position: relative;
+}
+.dh-lanes-tip {
+  position: absolute;
+  z-index: 20;
+  width: min(16rem, 100%);
+  pointer-events: none;
+}
+.dh-lanes-tip .dh-tip {
+  position: static;
+  width: auto;
+}
+@media (max-width: 640px) {
+  .dh-lanes-tip {
+    width: 100%;
+  }
+}
+.dh-scrub {
+  position: absolute;
+  inset: 0;
+}
+.dh-scrub > span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * 1%);
+  transform: translateX(-50%);
+  padding: 0.3rem 0.45rem;
+  background: var(--focus);
+  color: #0c0c0d;
+  font: 500 0.75rem/1 var(--mono);
+  white-space: nowrap;
+}
+.dh-scrub > span[data-flip="right"] {
+  transform: none;
+}
+.dh-scrub > span[data-flip="left"] {
+  transform: translateX(-100%);
+}
+.dh .dh-scrub input {
+  position: absolute;
+  left: -7px;
+  bottom: -1.1rem;
+  width: calc(100% + 14px);
+  z-index: 9;
+}
+.dh .dh-scrub input::-webkit-slider-runnable-track {
+  background: none;
+}
+.dh .dh-scrub input::-moz-range-track {
+  background: none;
+}
+.dh-latest {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--focus);
+}
+.dh-latest dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.75rem;
+}
+.dh-latest dt {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-latest dd {
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* Scenario dials */
+.dh-dials {
+  display: grid;
+  gap: 1rem 2.5rem;
+}
+@media (min-width: 768px) {
+  .dh-dials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.dh-bill .dh-value {
+  font-size: 0.8125rem;
+}
+.dh-bill .dh-value b {
+  font-size: 0.9375rem;
+}
+.dh-bill .dh-rows-list {
+  transition: none;
+}
+
+/* Figures set large inside a plate */
+.dh-bigs {
+  display: grid;
+  gap: 1.25rem;
+}
+.dh-bigs > div {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.dh-bigs dt {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-bigs dd {
+  margin-top: 0.35rem;
+  font: 500 clamp(2.75rem, 5.4vw, 4.75rem) / 0.95 var(--mono);
+  letter-spacing: -0.08em;
+}
+.dh-bigs dd small {
+  font-size: 0.5em;
+  letter-spacing: -0.02em;
+  margin-inline: 0.15em;
+  color: var(--focus-text);
+}
+
+/* Parallel coordinates: upright axes, lying down on a narrow screen */
+.dh-paths {
+  container-type: inline-size;
+}
+.dh-paths-box {
+  --flip: 0;
+  position: relative;
+  height: clamp(24rem, 54vh, 32rem);
+  margin: 4.75rem 4.75rem 2rem 1.25rem;
+  touch-action: pan-y;
+}
+.dh-paths-box > [data-flip] {
+  display: none;
+}
+.dh-paths-axis {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--x) * 1%);
+  border-left: 1px solid var(--tick);
+}
+.dh-paths-axis > p {
+  position: absolute;
+  bottom: calc(100% + 1.7rem);
+  left: 0;
+  transform: translateX(-50%);
+  width: 8.5rem;
+  text-align: center;
+  line-height: 1.2;
+}
+.dh-paths-axis b {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dh-paths-axis small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.dh-paths-axis[data-edge="start"] > p {
+  left: -1.25rem;
+  transform: none;
+  text-align: left;
+}
+.dh-paths-axis[data-edge="end"] > p {
+  left: auto;
+  right: -4.5rem;
+  transform: none;
+  text-align: right;
+}
+.dh-paths-axis > span {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  font: 0.6875rem/1 var(--mono);
+  word-spacing: -0.25em;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.dh-paths-axis > span[data-end="high"] {
+  bottom: calc(100% + 0.45rem);
+}
+.dh-paths-axis > span[data-end="low"] {
+  top: calc(100% + 0.5rem);
+}
+.dh-paths .dh-canvas path {
+  fill: none;
+  stroke: var(--peer);
+  stroke-width: 1.25;
+  opacity: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.dh-paths .dh-canvas path[data-gap] {
+  stroke-dasharray: 2 5;
+}
+.dh-paths .dh-canvas [data-lit] path {
+  stroke: var(--tone, var(--foreground));
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.dh-paths .dh-canvas [data-lit] path[data-gap] {
+  stroke-width: 2;
+}
+.dh-paths-mark {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  bottom: calc(var(--y) * 1%);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, 50%);
+  color: var(--peer);
+  z-index: 1;
+}
+.dh-paths-mark .dh-glyph {
+  background: var(--raise);
+  border-radius: 50%;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-paths-mark[data-tone] {
+  z-index: 3;
+  color: var(--tone, var(--foreground));
+}
+.dh-paths-mark[data-tone="focus"] {
+  z-index: 4;
+}
+.dh-paths-mark[data-active] {
+  z-index: 5;
+}
+.dh-paths-mark[data-active] .dh-glyph {
+  transform: scale(1.4);
+}
+.dh-paths-mark > span {
+  position: absolute;
+  bottom: 25px;
+  font: 600 0.8125rem/1 var(--mono);
+  letter-spacing: -0.04em;
+  word-spacing: -0.25em;
+  white-space: nowrap;
+  color: var(--foreground);
+  text-shadow: 0 0 3px var(--raise), 0 0 3px var(--raise), 0 0 6px var(--raise);
+}
+.dh-paths-mark[data-side="s"] > span {
+  bottom: auto;
+  top: 25px;
+}
+.dh-paths-mark[data-side="e"] > span {
+  bottom: auto;
+  left: 25px;
+}
+.dh-paths-mark[data-tone="over"] > span {
+  color: var(--soft-foreground);
+}
+.dh-paths .dh-tip {
+  top: auto;
+}
+.dh-paths-tip[data-h="right"] .dh-tip {
+  left: calc(var(--x) * 1% + 1.4rem);
+}
+.dh-paths-tip[data-h="left"] .dh-tip {
+  right: calc(100% - var(--x) * 1% + 1.4rem);
+}
+.dh-paths-tip[data-v="below"] .dh-tip {
+  top: calc(100% - var(--y) * 1% + 1rem);
+}
+.dh-paths-tip[data-v="above"] .dh-tip {
+  bottom: calc(var(--y) * 1% + 1rem);
+}
+.dh-chip[data-tone] {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--foreground);
+}
+.dh-chip[data-tone] .dh-glyph {
+  color: var(--tone);
+}
+@container (max-width: 640px) {
+  .dh-paths-box {
+    --flip: 1;
+    height: 39rem;
+    margin: 3.5rem 1.6rem 2.5rem 0.75rem;
+  }
+  .dh-paths-box > [data-flip] {
+    display: block;
+  }
+  .dh-paths-box > .dh-canvas:not([data-flip]) {
+    display: none;
+  }
+  .dh-paths-axis,
+  .dh-paths-axis[data-edge] {
+    inset: calc(var(--x) * 1%) 0 auto;
+    border: 0;
+    border-top: 1px solid var(--tick);
+  }
+  .dh-paths-axis > p,
+  .dh-paths-axis[data-edge] > p {
+    inset: auto auto 1.15rem -0.75rem;
+    width: auto;
+    transform: none;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .dh-paths-axis small {
+    display: none;
+  }
+  .dh-paths-axis > span[data-end] {
+    top: 0.95rem;
+    bottom: auto;
+    left: auto;
+    right: -1.4rem;
+    transform: none;
+  }
+  .dh-paths-axis > span[data-end="low"] {
+    right: auto;
+    left: -0.75rem;
+  }
+  .dh-paths-mark {
+    left: calc(var(--y) * 1%);
+    bottom: auto;
+    top: calc(var(--x) * 1%);
+    transform: translate(-50%, -50%);
+  }
+  .dh-paths-mark > span,
+  .dh-paths-mark[data-side="e"] > span {
+    left: auto;
+    bottom: 23px;
+  }
+  .dh-paths-mark[data-side="s"] > span {
+    bottom: auto;
+    top: 23px;
+  }
+  .dh-paths-tip .dh-tip,
+  .dh-paths-tip[data-h][data-v] .dh-tip {
+    left: 0;
+    right: 0;
+    top: calc(var(--x) * 1% + 1.4rem);
+    bottom: auto;
+    width: auto;
+  }
+  .dh-paths-tip[data-low][data-h][data-v] .dh-tip {
+    top: auto;
+    bottom: calc(100% - var(--x) * 1% + 2.4rem);
+  }
+}
+
+/* Slopes: the same things at two or three moments */
+.dh-slopes {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 17rem) 1.25rem minmax(0, 1fr) 0.75rem auto;
+  height: clamp(15rem, calc(var(--n) * 3.1rem + 7rem), 30rem);
+  padding-top: 2rem;
+}
+.dh-slopes-names,
+.dh-slopes-ends {
+  position: relative;
+}
+.dh-slopes-ends {
+  width: 4.6rem;
+}
+.dh-slopes-names button {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% - var(--y) * 1%);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.6rem;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-align: left;
+  color: var(--soft-foreground);
+}
+.dh-slopes-names button > span {
+  flex: 1;
+  min-width: 0;
+}
+.dh-slopes-names .dh-glyph {
+  width: 13px;
+  height: 13px;
+  color: var(--tone, var(--peer));
+}
+.dh-slopes :is(button, .dh-slopes-ends) b {
+  font: 500 0.8125rem/1 var(--mono);
+  letter-spacing: -0.04em;
+  word-spacing: -0.25em;
+  white-space: nowrap;
+  color: var(--soft-foreground);
+}
+.dh-slopes-ends > b {
+  position: absolute;
+  left: 0.35rem;
+  top: calc(100% - var(--y) * 1%);
+  transform: translateY(-50%);
+}
+.dh-slopes :is(button, b)[data-tone],
+.dh-slopes button[data-tone] b,
+.dh-slopes :is(button, b)[data-active],
+.dh-slopes button[data-active] b {
+  color: var(--foreground);
+}
+.dh-slopes :is(button, b)[data-tone] {
+  font-weight: 600;
+}
+.dh-slopes-leads {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dh-slopes-leads line {
+  stroke: var(--tick);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.dh-slopes-plot {
+  position: relative;
+  border-inline: 1px solid var(--tick);
+  touch-action: pan-y;
+}
+.dh-slopes-plot > p {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: calc(var(--x) * 1%);
+  transform: translateX(-50%);
+  font: 0.75rem/1.2 var(--mono);
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.dh-slopes-plot > p[data-edge="start"] {
+  transform: none;
+}
+.dh-slopes-plot > p[data-edge="end"] {
+  transform: translateX(-100%);
+}
+.dh-slopes-plot polyline {
+  stroke: var(--tone, var(--peer));
+  stroke-width: 1.5;
+}
+.dh-slopes-plot polyline[data-tone] {
+  stroke-width: 2.5;
+}
+.dh-slopes-plot polyline[data-active] {
+  stroke: var(--tone, var(--foreground));
+  stroke-width: 3.5;
+}
+.dh-slopes-plot > i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(100% - var(--y) * 1%);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--tone, var(--peer));
+  box-shadow: 0 0 0 2px var(--raise);
+  pointer-events: none;
+}
+.dh-slopes-plot > i > span {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 0.8125rem/1 var(--mono);
+  font-style: normal;
+  letter-spacing: -0.04em;
+  word-spacing: -0.25em;
+  white-space: nowrap;
+  background: var(--raise);
+}
+.dh-slopes-plot > i > span[data-low] {
+  bottom: auto;
+  top: 14px;
+}
+.dh-slopes-tip .dh-tip {
+  left: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+}
+.dh-slopes-tip[data-v="below"] .dh-tip {
+  top: calc(100% - var(--y) * 1% + 1.25rem);
+}
+.dh-slopes-tip[data-v="above"] .dh-tip {
+  bottom: calc(var(--y) * 1% + 1.25rem);
+}
+.dh-slopes-leads[data-narrow] {
+  display: none;
+}
+@media (max-width: 639px) {
+  .dh-slopes {
+    grid-template-columns: 7.9rem 0.9rem minmax(0, 1fr) 0.6rem auto;
+    padding-top: 2.75rem;
+  }
+  .dh-slopes-plot > p {
+    bottom: calc(100% + 1.4rem);
+  }
+  .dh-slopes-plot > p[data-edge] {
+    transform: translateX(-50%);
+  }
+  .dh-slopes-names button > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dh-slopes[data-roomy] .dh-slopes-names button > span {
+    white-space: normal;
+  }
+  .dh-slopes-names button {
+    top: calc(100% - var(--m) * 1%);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.2rem 0.4rem;
+    font-size: 0.8125rem;
+  }
+  .dh-slopes-names button b {
+    grid-column: 2;
+  }
+  .dh-slopes-names button > span:first-child,
+  .dh-slopes-names button > span:first-child + b {
+    grid-column: 1 / -1;
+  }
+  .dh-slopes-leads[data-wide] {
+    display: none;
+  }
+  .dh-slopes-leads[data-narrow] {
+    display: block;
+  }
+  .dh-slopes-ends {
+    width: 3.7rem;
+  }
+  .dh-slopes-tip .dh-tip {
+    left: auto;
+    right: -4rem;
+    width: 15rem;
+    max-width: none;
+  }
+}
+
+/* Names that make up a whole */
+.dh-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.dh-parts li {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-parts li[data-on] {
+  border-color: var(--focus);
+  color: var(--foreground);
+}
+.dh-parts a:hover {
+  color: var(--focus-text);
+}
+
+/* One square per unit: tasks, sites, people out of a hundred */
+.dh-units {
+  display: grid;
+  gap: 2rem 2.5rem;
+}
+.dh-units svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.dh-units rect[data-off] {
+  fill: var(--unit-off, rgb(128 126 122 / 0.26));
+}
+.dh-units rect[data-on] {
+  fill: var(--tone, var(--focus));
+}
+.dh-units rect[data-half] {
+  fill: color-mix(in srgb, var(--peer) 72%, var(--raise));
+}
+.dh-units dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.dh-units dt b {
+  font: 500 clamp(2.4rem, 4.4vw, 3.9rem) / 0.95 var(--mono);
+  letter-spacing: -0.08em;
+}
+.dh-units dt small {
+  font-size: 0.5em;
+  letter-spacing: -0.02em;
+  margin-inline: 0.12em;
+  color: var(--focus-text);
+}
+.dh-units dt span {
+  flex: 1 1 12rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-units dd > p {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+/* On a phone a square grid sits next to its figure. */
+@media (max-width: 767px) {
+  .dh-units[data-square] > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 1.1rem;
+  }
+  .dh-units[data-square] dt {
+    order: 2;
+    flex-direction: column;
+    margin: 0;
+  }
+  .dh-units[data-square] dt span {
+    flex: none;
+  }
+}
+@media (min-width: 768px) {
+  .dh-units {
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  }
+}
+
+/* What the shared axis cannot hold: another currency, another period */
+.dh-off {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.dh-off > p {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.dh-off dl {
+  display: grid;
+  gap: 1rem 2rem;
+  margin-top: 1rem;
+}
+.dh-off dt {
+  font-size: 0.9375rem;
+  color: var(--soft-foreground);
+}
+.dh-off dd {
+  margin-top: 0.15rem;
+  font: 500 1.125rem/1.3 var(--mono);
+  letter-spacing: -0.04em;
+}
+@media (min-width: 640px) {
+  .dh-off dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The margin of the active row, cast over the others */
+.dh-rows-cast {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--lo) * 1%);
+  width: calc((var(--hi) - var(--lo)) * 1%);
+  background: linear-gradient(90deg, rgb(242 115 19 / 0.2), rgb(242 115 19 / 0.07) 50%, rgb(242 115 19 / 0.2));
+  border-inline: 1px solid var(--focus);
+  transition: left 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dh-rows[data-cast] {
+  --rh: 5.5rem;
+}
+.dh-rows[data-cast] .dh-stem {
+  height: 10px;
+  margin-top: -5px;
+}
+.dh-rows[data-cast] .dh-stem::before,
+.dh-rows[data-cast] .dh-stem::after {
+  top: -5px;
+  height: 20px;
+}
+.dh-rows[data-cast] .dh-end {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+}
+
+/* A year of days */
+.dh-year {
+  container-type: inline-size;
+  --flag: 1.6rem;
+}
+.dh-year-box {
+  position: relative;
+  margin-top: calc(var(--levels) * var(--flag) + 0.9rem);
+  touch-action: pan-y;
+}
+.dh-year-box > svg {
+  display: block;
+  width: 100%;
+}
+.dh-year-box pattern rect {
+  fill: rgb(128 126 122 / 0.2);
+}
+/* No stacking context of its own, so every pole passes under every name. */
+.dh-day {
+  position: absolute;
+  left: calc(var(--x) * 1% - 50cqw / var(--cols));
+  bottom: calc(var(--y) * 1% - 50cqw / var(--cols));
+  width: calc(100cqw / var(--cols));
+  height: calc(100cqw / var(--cols));
+}
+.dh-day > i {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--tone);
+}
+.dh-day[data-active] > i {
+  outline: 2px solid var(--foreground);
+  outline-offset: 1px;
+}
+/* The flag: a pole from the day to its name above the grid. */
+.dh-day::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 100%;
+  height: calc((100cqw / var(--cols)) * 7 * (100 - var(--y)) / 100 + var(--level) * var(--flag) + 0.9rem - 50cqw / var(--cols));
+  border-left: 1px solid color-mix(in srgb, var(--tone) 65%, transparent);
+}
+.dh-day > span {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(100% + (100cqw / var(--cols)) * 7 * (100 - var(--y)) / 100 + var(--level) * var(--flag) + 0.9rem - 50cqw / var(--cols));
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.35rem;
+  padding-inline: 0.4rem;
+  background: var(--raise);
+  border-left: 2px solid var(--tone);
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: var(--soft-foreground);
+}
+.dh-day[data-flip] > span {
+  left: auto;
+  right: 50%;
+  border-left: 0;
+  border-right: 2px solid var(--tone);
+}
+.dh-day > span .dh-glyph {
+  width: 11px;
+  height: 11px;
+}
+.dh-day:is([data-tone="focus"], [data-tone="twin"], [data-active]) > span {
+  color: var(--foreground);
+}
+.dh-day[data-active] > span {
+  background: var(--foreground);
+  color: var(--background);
+}
+.dh-year-months {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.5rem;
+  font: 0.6875rem/1.5rem var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-year-months > span {
+  position: absolute;
+  left: calc(var(--at) * 1%);
+}
+.dh-year-tip .dh-tip {
+  top: calc(100% + 0.6rem);
+}
+.dh-year-tip[data-h="right"] .dh-tip {
+  left: calc(var(--x) * 1%);
+}
+.dh-year-tip[data-h="left"] .dh-tip {
+  right: calc(100% - var(--x) * 1%);
+}
+@container (max-width: 720px) {
+  .dh-year-box {
+    margin-top: 0.5rem;
+  }
+  .dh-day::before,
+  .dh-day > span {
+    display: none;
+  }
+  .dh-year-months > span[data-minor] {
+    display: none;
+  }
+  .dh-year-tip .dh-tip,
+  .dh-year-tip[data-h] .dh-tip {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+}
+
+/* A dated list, one entry per line */
+.dh-log {
+  display: grid;
+  gap: 0 2.5rem;
+}
+.dh-log li {
+  display: grid;
+  grid-template-columns: 6.4rem minmax(0, 1fr);
+  gap: 0.15rem 1rem;
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+.dh-log time {
+  font: 0.75rem/1.7 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-log b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.dh-log p {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--soft-foreground);
+}
+.dh-fig-body > * + .dh-log {
+  margin-top: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .dh-log {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Amounts as areas: squares sharing a corner, or packed circles */
+.dh-areas {
+  --fs: clamp(1.25rem, 2vw, 1.75rem);
+  display: grid;
+  gap: 1.75rem 3rem;
+  align-items: end;
+}
+.dh-areas-box {
+  position: relative;
+  width: min(100%, 30rem);
+}
+.dh-areas-box[data-round] {
+  width: 100%;
+}
+.dh-areas-box i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  bottom: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tone) 14%, var(--raise));
+  border: 1.5px solid var(--tone);
+  font-style: normal;
+  transition: background-color 180ms;
+}
+.dh-areas-box[data-round] i {
+  border-radius: 50%;
+}
+.dh-areas-box i[data-active] {
+  background: color-mix(in srgb, var(--tone) 46%, var(--raise));
+}
+.dh-areas-box b {
+  font: 500 clamp(0.6875rem, calc(var(--w) * 0.05rem), 2.6rem) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+.dh-areas li {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.dh-areas li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-areas li button {
+  display: grid;
+  grid-template-columns: calc(var(--fs) * 1.1 * var(--chars) + 1.2rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.8rem 0;
+  text-align: left;
+}
+.dh-areas li b {
+  font: 500 var(--fs) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+.dh-areas li b::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.6rem;
+  vertical-align: 0.18em;
+  background: var(--tone);
+}
+.dh-areas li span {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.dh-areas li small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-areas li[data-active] {
+  background: rgb(242 115 19 / 0.08);
+}
+.dh-areas li .dh-tip {
+  bottom: calc(100% + 0.25rem);
+  right: 0;
+}
+@media (min-width: 900px) {
+  .dh-areas {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  }
+  .dh-pair .dh-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dh-pair .dh-areas-box {
+    width: min(100%, 22rem);
+  }
+  .dh-areas:has([data-round]) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* One whole and its parts */
+.dh-shares-bar {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 5.5rem;
+}
+.dh-shares-bar button {
+  flex: var(--v) 1 0;
+  min-width: 3px;
+  background: color-mix(in srgb, var(--peer) calc(100% - var(--i) * 20%), var(--raise));
+  transition: background-color 180ms;
+}
+.dh-shares-bar button:first-child {
+  background: var(--focus);
+}
+.dh-shares-bar button[data-active] {
+  background: var(--foreground);
+}
+.dh-shares-bar .dh-tip {
+  top: calc(100% + 0.4rem);
+}
+.dh-shares-bar [data-h="right"] .dh-tip {
+  left: calc(var(--x) * 1%);
+}
+.dh-shares-bar [data-h="left"] .dh-tip {
+  right: 0;
+}
+.dh-shares ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1.1rem 1.5rem;
+  margin-top: 1.25rem;
+}
+.dh-shares li {
+  padding-left: 0.8rem;
+  border-left: 6px solid color-mix(in srgb, var(--peer) calc(100% - var(--i) * 20%), var(--raise));
+}
+.dh-shares li:first-child {
+  border-color: var(--focus);
+}
+.dh-shares li b {
+  display: block;
+  font: 500 clamp(1.3rem, 2.2vw, 1.9rem) / 1.05 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+}
+.dh-shares li span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-shares li[data-active] span {
+  color: var(--foreground);
+}
+
+/* Counted things, one mark each */
+.dh-tally li {
+  display: grid;
+  gap: 0.6rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.dh-tally li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-tally p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  line-height: 1.25;
+}
+.dh-tally p b {
+  min-width: 2.2ch;
+  font: 500 2rem/1 var(--mono);
+  letter-spacing: -0.08em;
+}
+.dh-tally p small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-tally div {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 5px;
+}
+.dh-tally i {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--focus);
+}
+.dh-tally [data-state="done"] i {
+  background: var(--focus);
+}
+.dh-tally [data-state="doing"] i {
+  background: repeating-linear-gradient(135deg, var(--focus) 0 1.5px, transparent 1.5px 5px);
+}
+@media (min-width: 768px) {
+  .dh-tally li {
+    grid-template-columns: 21rem minmax(0, 1fr);
+  }
+}
+
+/* Whole and working part, square in square */
+.dh-sizes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.75rem 1rem;
+}
+.dh-sizes > div {
+  position: relative;
+}
+.dh-sizes button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.dh-sizes button > span {
+  display: block;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--tick);
+}
+.dh-sizes i {
+  position: relative;
+  display: block;
+  width: calc(var(--total) * 1%);
+  aspect-ratio: 1;
+  border: 1.5px solid var(--peer);
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--peer) 12%, var(--raise));
+  transition: width 620ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms;
+}
+.dh-sizes i::after {
+  content: "";
+  position: absolute;
+  left: -1.5px;
+  bottom: 0;
+  width: calc(var(--part) * 1%);
+  aspect-ratio: 1;
+  background: var(--focus);
+}
+.dh-sizes [data-active] i {
+  border-color: var(--foreground);
+}
+.dh-sizes b {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.dh-sizes small {
+  display: block;
+  margin-top: 0.25rem;
+  font: 0.75rem/1.4 var(--mono);
+  letter-spacing: -0.02em;
+  color: var(--muted-foreground);
+}
+.dh-sizes .dh-tip {
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+}
+.dh-sizes > div:nth-child(2n) .dh-tip {
+  left: auto;
+  right: 0;
+}
+@media (min-width: 640px) {
+  .dh-sizes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+}
+
+/* Licences along an audience axis */
+.dh-gates li {
+  display: grid;
+  gap: 0.35rem 1.25rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.dh-gates li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-gates p {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.dh-gates p:last-child {
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.dh-gates b {
+  display: block;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dh-gates small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.dh-gates .dh-glyph {
+  width: 13px;
+  height: 13px;
+  margin-top: 0.2rem;
+  color: var(--peer);
+}
+.dh-gates .dh-track {
+  grid-area: auto;
+  height: 2.4rem;
+  align-self: center;
+  background:
+    repeating-linear-gradient(135deg, var(--focus) 0 1px, transparent 1px 6px)
+      0 1.2rem / 100% 14px no-repeat;
+}
+.dh-gates .dh-track::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.55rem -0.35rem;
+  left: calc(var(--x) * 1%);
+  border-left: 1.5px dashed var(--foreground);
+}
+.dh-gates .dh-track > i {
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  width: calc(var(--to) * 1%);
+  height: 14px;
+  background: var(--peer);
+}
+.dh-gates .dh-track > s {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * 1%);
+  height: calc(1.2rem + 14px);
+  padding-left: 0.4rem;
+  border-left: 2px solid var(--focus);
+  font: 500 0.75rem/1 var(--mono);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dh-gates .dh-track > s[data-flip] {
+  left: auto;
+  right: calc(100% - var(--at) * 1%);
+  padding: 0 0.4rem 0 0;
+  border: 0;
+  border-right: 2px solid var(--focus);
+}
+.dh-gates [data-other] .dh-track {
+  background: none;
+}
+.dh-gates [data-met] p:last-child b {
+  color: var(--focus-text);
+}
+.dh-gates [data-other] .dh-track > i {
+  background: repeating-linear-gradient(90deg, var(--peer) 0 6px, transparent 6px 10px);
+}
+@media (min-width: 900px) {
+  .dh-gates li {
+    grid-template-columns: 16.5rem minmax(0, 1fr) 17rem;
+  }
+  .dh-gates .dh-track {
+    grid-area: 1 / 2;
+  }
+  .dh-gates .dh-track::after {
+    inset-block: -0.85rem;
+  }
+}
+.dh-bigs dd.dh-bigs-note {
+  margin-top: 0.4rem;
+  font: 0.8125rem/1.4 var(--mono);
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+
+/* Two buildings at night, a hundred windows each */
+.dh-facades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1rem, 4vw, 3.5rem);
+}
+.dh-facades article {
+  display: flex;
+  flex-direction: column;
+}
+.dh-facades header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.dh-facades h4 {
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.dh-facades header b {
+  font: 500 clamp(1.75rem, 4.4vw, 3.6rem) / 1 var(--mono);
+  letter-spacing: -0.08em;
+  word-spacing: -0.4em;
+  white-space: nowrap;
+}
+.dh-facade {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(3px, 0.75vw, 9px);
+  padding: clamp(0.5rem, 1.6vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--tone);
+  background: linear-gradient(rgb(12 12 13 / 0.2), rgb(12 12 13 / 0.75));
+}
+.dh-facade i {
+  position: relative;
+  aspect-ratio: 1.45;
+  background: rgb(244 243 239 / 0.055);
+}
+.dh-facade i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tone) 55%, transparent);
+  opacity: var(--on);
+  transition: opacity 420ms ease calc(var(--r) * 7ms);
+}
+.dh-facades article > p {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.dh-strip-axis {
+  position: relative;
+  height: 3.1rem;
+  margin-inline: 1rem;
+}
+.dh-strip-axis::before {
+  content: "";
+  position: absolute;
+  inset: 1.15rem -1rem auto;
+  border-top: 1px solid var(--tick);
+}
+.dh-strip-axis > span {
+  position: absolute;
+  top: 2rem;
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+  font: 0.6875rem/1 var(--mono);
+  word-spacing: -0.25em;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.dh-strip-axis > i {
+  position: absolute;
+  top: 0.85rem;
+  left: calc(var(--at) * 1%);
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: var(--tone, var(--peer));
+  box-shadow: 0 0 0 2px var(--raise);
+}
+.dh-strip-axis > i[data-tone] {
+  z-index: 1;
+  top: 0.65rem;
+  width: 17px;
+  height: 17px;
+  margin-left: -8.5px;
+}
+.dh-strip > .dh-hint {
+  margin-bottom: 0.75rem;
+}
+.dh-parts[data-pending] li {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+.dh-field {
+  display: block;
+  width: 100%;
+  fill: var(--foreground);
+}
+
+.dh-shares-bar i {
+  flex: var(--v) 1 0;
+  background: repeating-linear-gradient(135deg, var(--tick) 0 1px, transparent 1px 6px);
+}
+.dh-shares li[data-rest] {
+  border-left-style: dotted;
+  border-color: var(--tick);
+}
+
+/* One whole cut into blocks, period after period */
+.dh-blocks {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+}
+.dh-blocks-total {
+  font: 500 clamp(1.5rem, 2.8vw, 2.5rem) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+}
+.dh-blocks-frame {
+  position: relative;
+  aspect-ratio: 1.05;
+  background: repeating-linear-gradient(135deg, var(--grid) 0 1px, transparent 1px 7px);
+}
+.dh-blocks-box {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(var(--k) * 1%);
+  height: calc(var(--k) * 1%);
+  background: var(--raise);
+}
+.dh-blocks-box i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  border: solid var(--raise);
+  border-width: 0 2px 2px 0;
+  background: color-mix(in srgb, var(--tone) 34%, var(--raise));
+  font-style: normal;
+  overflow: hidden;
+  transition: background-color 180ms;
+}
+.dh-blocks-box i[data-tone="focus"] {
+  background: var(--focus);
+}
+.dh-blocks-box i[data-active] {
+  background: color-mix(in srgb, var(--tone) 78%, var(--raise));
+}
+.dh-blocks-box i[data-tone="focus"][data-active] {
+  background: var(--foreground);
+}
+.dh-blocks-box span {
+  display: block;
+  padding: 0.7rem 0.8rem;
+  font-size: clamp(0.8125rem, 1.2vw, 1.0625rem);
+  line-height: 1.2;
+  color: var(--foreground);
+}
+.dh-blocks-box b {
+  display: block;
+  margin-top: 0.3rem;
+  font: 500 clamp(1rem, 2.4vw, 2.1rem) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+.dh-blocks li {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.dh-blocks li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-blocks li button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.7rem 0;
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.dh-blocks li button::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: color-mix(in srgb, var(--tone) 60%, var(--raise));
+}
+.dh-blocks li[data-tone="focus"] button::before {
+  background: var(--focus);
+}
+.dh-blocks li button > span {
+  flex: 1;
+  margin-left: -0.35rem;
+}
+.dh-blocks li small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dh-blocks li b {
+  font: 500 1rem/1.2 var(--mono);
+  letter-spacing: -0.04em;
+  word-spacing: -0.25em;
+  white-space: nowrap;
+}
+.dh-blocks li[data-active] {
+  background: rgb(242 115 19 / 0.08);
+}
+.dh-blocks li .dh-tip {
+  bottom: calc(100% + 0.25rem);
+  right: 0;
+}
+@media (min-width: 900px) {
+  .dh-blocks {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .dh-blocks-frame {
+    aspect-ratio: 1.45;
+  }
+}
+
+/* Published windows on one axis, and a cursor to try a position */
+.dh-ranges {
+  --name: minmax(0, 13rem);
+  --state: minmax(0, 11rem);
+}
+.dh-ranges-axis > div {
+  position: relative;
+  height: 3rem;
+}
+.dh-ranges-axis span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+  padding: 0.35rem 0.5rem;
+  background: var(--focus);
+  color: #0c0c0d;
+  font: 500 0.875rem/1 var(--mono);
+  letter-spacing: -0.04em;
+  word-spacing: -0.2em;
+  white-space: nowrap;
+}
+.dh-ranges-axis span[data-flip="right"] {
+  transform: translateX(-0.5rem);
+}
+.dh-ranges-axis span[data-flip="left"] {
+  transform: translateX(calc(-100% + 0.5rem));
+}
+.dh .dh-ranges-axis input {
+  position: absolute;
+  z-index: 5;
+  left: -7px;
+  bottom: -1.1rem;
+  width: calc(100% + 14px);
+}
+.dh .dh-ranges-axis input::-webkit-slider-runnable-track {
+  background: none;
+}
+.dh .dh-ranges-axis input::-moz-range-track {
+  background: none;
+}
+.dh-ranges li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  padding-block: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+.dh-ranges li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.dh-ranges li > p {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.dh-ranges li > p + div + p {
+  grid-area: 1 / 2;
+  max-width: 9.5rem;
+  font-weight: 400;
+  text-align: right;
+  color: var(--muted-foreground);
+}
+.dh-ranges li[data-state="1"] > p + div + p {
+  color: var(--focus-text);
+}
+.dh-ranges li small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.dh-ranges li > div {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 4rem;
+}
+.dh-ranges li > div::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--x) * 1%);
+  border-left: 1.5px dashed var(--focus);
+  pointer-events: none;
+}
+.dh-ranges s {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--at) * 1%);
+  border-left: 1px solid var(--grid);
+}
+.dh-ranges li i {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--lo) * 1%);
+  width: calc((var(--hi) - var(--lo)) * 1%);
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  border: 1.5px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, var(--raise));
+  font-style: normal;
+  transition: background-color 180ms;
+}
+.dh-ranges li i + i {
+  border-left: 0;
+  background: color-mix(in srgb, var(--tone) 7%, var(--raise));
+}
+.dh-ranges li i[data-on] {
+  background: color-mix(in srgb, var(--tone) 44%, var(--raise));
+}
+.dh-ranges li i span {
+  padding-inline: 0.6rem;
+  font: 500 0.875rem/1.15 var(--mono);
+  letter-spacing: -0.04em;
+  word-spacing: -0.2em;
+  color: var(--foreground);
+}
+/* A name outside its bar covers the cursor line. */
+.dh-ranges li i[data-out] {
+  z-index: 1;
+}
+.dh-ranges li i[data-out] span {
+  position: absolute;
+  left: 100%;
+  margin-left: 0.35rem;
+  padding: 0.2rem 0.3rem;
+  white-space: nowrap;
+  background: var(--raise);
+}
+.dh-ranges-ticks > div {
+  position: relative;
+  height: 1.6rem;
+  font: 0.6875rem/1 var(--mono);
+  word-spacing: -0.2em;
+  color: var(--muted-foreground);
+}
+.dh-ranges-ticks span {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--at) * 1%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dh-ranges-ticks span[data-edge="start"] {
+  transform: none;
+}
+.dh-ranges-ticks span[data-edge="end"] {
+  transform: translateX(-100%);
+}
+@media (min-width: 768px) {
+  .dh-ranges-axis,
+  .dh-ranges li,
+  .dh-ranges-ticks {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr) var(--state);
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 0;
+  }
+  .dh-ranges-axis > div,
+  .dh-ranges-ticks > div,
+  .dh-ranges li > div {
+    grid-column: 2;
+  }
+  .dh-ranges li > div {
+    height: 5rem;
+  }
+  .dh-ranges li > p + div + p {
+    grid-area: auto;
+    max-width: none;
+    text-align: left;
+  }
+}
+
+/* One whole and the part taken off it */
+.dh-cut {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(6.5rem, 1fr) auto auto;
+  grid-template-columns: minmax(min-content, calc((100 - var(--off)) * 1%)) minmax(0, 1fr);
+  row-gap: 0;
+}
+.dh-cut > div:first-child {
+  margin-bottom: 0.9rem;
+}
+.dh-cut > div::before {
+  content: "";
+  display: block;
+}
+.dh-cut > div:first-child {
+  grid-column: 1 / -1;
+}
+.dh-cut > div:first-child::before {
+  order: 2;
+  height: 10px;
+  margin-top: 0.9rem;
+  border: 1px solid var(--tick);
+  border-bottom: 0;
+}
+.dh-cut > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+/* Next to a taller plate the bar takes the height left. */
+.dh-cut > div:not(:first-child) {
+  grid-row: 2 / span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+.dh-cut > div:not(:first-child)::before {
+  grid-row: 1;
+  background: var(--focus);
+}
+.dh-cut > div:not(:first-child) dt {
+  margin-top: 0.8rem;
+}
+.dh-cut > div:last-child::before {
+  background:
+    repeating-linear-gradient(135deg, var(--tick) 0 1px, transparent 1px 7px);
+  border: 1px solid var(--tick);
+  border-left: 0;
+}
+.dh-cut > div:last-child {
+  text-align: right;
+}
+.dh-cut dt {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-cut dd {
+  margin-top: 0.3rem;
+  font: 500 clamp(1.4rem, 2.6vw, 2.25rem) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+.dh-cut > div:first-child dd {
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+}
+
+/* Minutes on a dial */
+.dh-clocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1rem, 2.5vw, 2.25rem);
+}
+.dh-clocks svg {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  fill: none;
+}
+.dh-clocks circle {
+  stroke: var(--line);
+  stroke-width: 13;
+}
+.dh-clocks path {
+  stroke: var(--tick);
+  stroke-width: 0.7;
+}
+.dh-clocks path[data-hour] {
+  stroke: var(--foreground);
+  stroke-width: 1.2;
+}
+.dh-clocks path[data-arc] {
+  stroke: var(--focus);
+  stroke-width: 13;
+}
+.dh-clocks path[data-arc="up-to"] {
+  stroke-dasharray: 1.6 2.2;
+}
+.dh-clocks b {
+  display: block;
+  margin-top: 1.1rem;
+  font: 500 clamp(1.25rem, 2.1vw, 1.9rem) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+.dh-clocks span {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-fig-body > .dh-tool + .dh-pull {
+  margin-top: 2.5rem;
+  max-width: 18ch;
+}
