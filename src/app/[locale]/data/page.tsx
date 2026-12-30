@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { DataHub } from "@/components/data/DataPages";
+import { DataHub } from "@/components/data/Hub";
 import { publicDataFor, dataMetadata } from "@/lib/data-hub";
 
 type Props = { params: Promise<{ locale: string }> };

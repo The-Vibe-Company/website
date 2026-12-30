@@ -1,0 +1,651 @@
+/* Two years of releases, a day at a time. The list reads top to bottom on a
+   phone; a wide screen gives every day the same height, so a pause is a pause
+   and a rush is a rush. */
+
+.dh-tl {
+  --day: 0.5rem;
+  --arm: 5.5rem;
+  --months: clamp(8.5rem, 14.5vw, 13.5rem);
+  position: relative;
+  max-width: 90rem;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  padding: 0 1.5rem;
+  overflow: clip;
+}
+/* The last card ends above the bar. */
+.dh-tl::after {
+  content: "";
+  display: block;
+  height: 6rem;
+}
+@media (min-width: 768px) {
+  .dh-tl {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* The filters float at the foot of the screen for as long as the timeline runs. */
+.dh-tl-bar {
+  position: sticky;
+  z-index: 3;
+  top: calc(100svh - 4.25rem);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: fit-content;
+  max-width: 100%;
+  height: 3.25rem;
+  margin: 0 auto -3.25rem;
+  padding-inline: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid rgb(244 243 239 / 0.24);
+  border-radius: 2px;
+  background: var(--raise);
+  box-shadow: 0 0 2.5rem 1.5rem #0c0c0d;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dh-tl-bar fieldset {
+  display: flex;
+  flex: none;
+}
+.dh-tl-bar :is(legend, a > span) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.dh-tl-bar label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--soft-foreground);
+  cursor: pointer;
+  transition: color 160ms;
+}
+.dh-tl-bar :is(label:hover, label:has(:checked)) {
+  color: var(--foreground);
+}
+.dh-tl-bar small {
+  font: 0.6875rem/1 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-tl-bar [name="kind"] {
+  appearance: none;
+  display: grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid var(--tone);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.dh-tl-bar [name="kind"]:checked {
+  background: var(--tone);
+}
+.dh-tl-bar [name="kind"]:checked::after {
+  content: "";
+  width: 0.62rem;
+  height: 0.32rem;
+  margin: 0.24rem auto 0;
+  border: solid #0c0c0d;
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+}
+/* A lab is singled out; with none picked, all of them show. */
+.dh-tl-labs {
+  padding-inline: 0.45rem;
+  border-inline: 1px solid var(--line);
+}
+.dh-tl-bar [name="lab"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.dh-tl-labs label:has(:checked) {
+  background: rgb(242 115 19 / 0.16);
+  box-shadow: inset 0 -2px var(--focus);
+}
+.dh-tl-labs label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+.dh-tl-bar .dh-glyph {
+  width: 13px;
+  height: 13px;
+}
+.dh-tl-bar output {
+  min-width: 5.4rem;
+  color: var(--soft-foreground);
+}
+.dh-tl-bar output b {
+  font: 500 1rem/1 var(--mono);
+  color: var(--foreground);
+}
+.dh-tl-bar :is(button, a) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--soft-foreground);
+}
+.dh-tl-bar a {
+  margin-left: auto;
+  border-left: 1px solid var(--line);
+}
+.dh-tl-bar button {
+  text-decoration: underline;
+  text-decoration-color: var(--focus);
+  text-underline-offset: 4px;
+}
+.dh-tl-bar :is(button, a):hover {
+  color: var(--foreground);
+}
+.dh-tl-bar:not(:has([name="lab"]:checked, [name="kind"]:not(:checked))) button {
+  display: none;
+}
+
+/* A year: its name and the day being read stay at the top of the margin. */
+.dh-tl-year {
+  position: relative;
+}
+/* A phone reads the year in the count below; the title is there for the outline. */
+.dh-tl-now {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.dh-tl-sum {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-block: 3.5rem 1.5rem;
+}
+.dh-tl-sum b {
+  font-size: clamp(7rem, 34vw, 11rem);
+  font-weight: 700;
+  line-height: 0.74;
+  letter-spacing: -0.08em;
+  padding-right: 0.06em;
+  /* The fill hides the inner half of the stroke, and the joints of the font. */
+  color: #0c0c0d;
+  -webkit-text-stroke: 3px #a3a29e;
+  paint-order: stroke fill;
+}
+.dh-tl-sum > span {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+.dh-tl-sum small {
+  display: block;
+  margin-top: 0.4rem;
+  font: 0.75rem/1.3 var(--mono);
+  color: var(--soft-foreground);
+}
+.dh-tl-sum small::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.dh-tl-months {
+  display: none;
+}
+
+/* The spine, and what is already behind the reader. */
+.dh-tl-year::before,
+.dh-tl-year::after {
+  content: "";
+  position: absolute;
+  left: 1.2rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(244 243 239 / 0.24);
+}
+.dh-tl-year::after {
+  width: 2px;
+  margin-left: -0.5px;
+  background: var(--focus);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.dh-tl-list > li {
+  position: relative;
+  padding: calc(min(var(--w, 0), 40) * 0.055rem + 1.4rem) 0 0 3.6rem;
+}
+.dh-tl-dot {
+  position: absolute;
+  z-index: 1;
+  left: 1.2rem;
+  top: calc(min(var(--w, 0), 40) * 0.055rem + 1.4rem);
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: -0.45rem 0 0 -1.2rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: #0c0c0d;
+  box-shadow: 0 0 0 5px #0c0c0d;
+}
+.dh-tl-dot .dh-glyph {
+  width: 17px;
+  height: 17px;
+}
+.dh-tl-item > svg {
+  display: none;
+}
+.dh-tl-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  font: 500 0.75rem/1.5 var(--mono);
+  color: var(--soft-foreground);
+}
+.dh-tl-when time {
+  color: var(--foreground);
+}
+.dh-tl-card h4 {
+  margin-top: 0.3rem;
+  font-size: clamp(1.3rem, 1.75vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.dh-tl-card > p:not([class]) {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--soft-foreground);
+}
+.dh-tl-card > a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font: 0.6875rem/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-tl-card > a:hover {
+  color: var(--foreground);
+}
+.dh-tl-aside {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.dh-tl-aside svg {
+  position: absolute;
+  left: 1.9rem;
+  top: 1.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: var(--soft-foreground);
+  stroke-width: 3;
+}
+.dh-tl-aside .dh-kick + p {
+  margin-top: 0.35rem;
+}
+
+/* Out of the selection: the card goes, a small dot keeps the date. The boxes are
+   looked for in the bar alone, so a page being read never checks them again. */
+.dh-tl-bar:has([value="closed"]:not(:checked)) ~ .dh-tl-year [data-kind="closed"],
+.dh-tl-bar:has([value="open"]:not(:checked)) ~ .dh-tl-year [data-kind="open"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="0"]:checked)) ~ .dh-tl-year [data-lab="0"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="1"]:checked)) ~ .dh-tl-year [data-lab="1"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="2"]:checked)) ~ .dh-tl-year [data-lab="2"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="3"]:checked)) ~ .dh-tl-year [data-lab="3"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="4"]:checked)) ~ .dh-tl-year [data-lab="4"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="5"]:checked)) ~ .dh-tl-year [data-lab="5"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="6"]:checked)) ~ .dh-tl-year [data-lab="6"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="7"]:checked)) ~ .dh-tl-year [data-lab="7"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="8"]:checked)) ~ .dh-tl-year [data-lab="8"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="9"]:checked)) ~ .dh-tl-year [data-lab="9"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="10"]:checked)) ~ .dh-tl-year [data-lab="10"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="11"]:checked)) ~ .dh-tl-year [data-lab="11"] {
+  .dh-tl-card,
+  > svg {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .dh-tl-dot {
+    scale: 0.28;
+    background: var(--peer);
+    box-shadow: 0 0 0 14px #0c0c0d;
+  }
+  .dh-glyph {
+    opacity: 0;
+  }
+  @media (max-width: 1023px) {
+    padding-top: 1rem;
+    .dh-tl-card {
+      height: 0;
+      overflow: hidden;
+    }
+    .dh-tl-dot {
+      top: 0;
+    }
+  }
+}
+/* A word about one release says nothing once some are gone. */
+.dh-tl-bar:has([name="lab"]:checked, [name="kind"]:not(:checked)) ~ .dh-tl-year .dh-tl-aside {
+  visibility: hidden;
+  @media (max-width: 1023px) {
+    display: none;
+  }
+}
+
+/* On a phone a year far from the screen waits to be drawn, at about its height.
+   Filters change that height: once used, both years stay laid out. */
+@media (max-width: 1023px) {
+  @supports (overflow-anchor: auto) {
+    .dh-tl-year {
+      /* Room for the dark ring of the markers. */
+      margin-inline: -0.4rem;
+      padding-inline: 0.4rem;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(13rem + var(--k) * 11rem);
+    }
+    .dh-tl-year::before,
+    .dh-tl-year::after {
+      left: 1.6rem;
+    }
+    .dh-tl-bar:is([data-used], :has([name="lab"]:checked, [name="kind"]:not(:checked))) ~ .dh-tl-year {
+      content-visibility: visible;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .dh-tl {
+    padding-inline: 4rem;
+  }
+  .dh-tl::after {
+    height: 15rem;
+  }
+  /* Two rows on a laptop, one from there on. */
+  .dh-tl-bar {
+    top: calc(100svh - 7.5rem);
+    flex-wrap: wrap;
+    width: 100%;
+    height: 5.75rem;
+    margin-bottom: -5.75rem;
+    gap: 0 0.8rem;
+    overflow: hidden;
+  }
+  .dh-tl-bar .dh-tl-labs {
+    order: 1;
+    flex-basis: 100%;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .dh-tl-year {
+    height: calc(var(--n) * var(--day));
+  }
+  /* Room for the first count, above the first of January. */
+  .dh-tl-bar + .dh-tl-year {
+    margin-top: 17rem;
+  }
+  .dh-tl-now {
+    position: sticky;
+    z-index: 2;
+    top: calc(var(--nav) + 2.75rem);
+    width: var(--months);
+    height: 9.5rem;
+    overflow: visible;
+    clip-path: none;
+    margin-bottom: -9.5rem;
+    padding-top: 1.5rem;
+    background: linear-gradient(#0c0c0d 78%, transparent);
+  }
+  .dh-tl-now h3 {
+    font-size: clamp(3.2rem, 5.6vw, 5.2rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.07em;
+  }
+  .dh-tl-now span {
+    display: block;
+    min-height: 1.2rem;
+    margin-top: 0.8rem;
+    font: 500 0.8125rem/1.2 var(--mono);
+    color: var(--focus-text);
+  }
+  .dh-tl-sum {
+    position: absolute;
+    left: var(--months);
+    right: 0;
+    top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
+    padding: 0;
+  }
+  .dh-tl-bar + .dh-tl-year .dh-tl-sum {
+    top: -15rem;
+  }
+  .dh-tl-sum b {
+    justify-self: end;
+    margin-right: 0.18em;
+    font-size: clamp(12rem, 19vw, 17rem);
+  }
+  .dh-tl-sum > span {
+    margin-left: var(--arm);
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
+  }
+  .dh-tl-sum small {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+  .dh-tl-sum small:first-of-type {
+    margin-top: 0.9rem;
+  }
+
+  /* The months, large and grey, each with its rule. */
+  .dh-tl-months {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .dh-tl-months li {
+    position: absolute;
+    top: calc(var(--d) * var(--day));
+    inset-inline: 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgb(244 243 239 / 0.09);
+    font-size: clamp(2rem, 3.1vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #77756f;
+  }
+  .dh-tl-months li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 1.6rem;
+    height: 1px;
+    background: rgb(244 243 239 / 0.6);
+  }
+
+  .dh-tl-year::before,
+  .dh-tl-year::after {
+    left: calc(50% + var(--months) / 2);
+  }
+  /* A tick per day. */
+  .dh-tl-year::before {
+    width: 7px;
+    margin-left: -3px;
+    background:
+      linear-gradient(rgb(244 243 239 / 0.3) 0 0) 50% / 1px 100% no-repeat,
+      repeating-linear-gradient(rgb(244 243 239 / 0.34) 0 1px, transparent 1px var(--day));
+  }
+  .dh-tl-list > li {
+    position: absolute;
+    top: calc(var(--d) * var(--day));
+    left: var(--months);
+    width: calc(50% - var(--months) / 2);
+    padding: 0;
+  }
+  .dh-tl-list > li[data-side="right"] {
+    left: calc(50% + var(--months) / 2);
+  }
+  .dh-tl-dot {
+    top: 0;
+    left: auto;
+    right: 0;
+    width: 2.9rem;
+    height: 2.9rem;
+    margin: -1.45rem 0.45rem 0 0;
+    transition: scale 260ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms;
+  }
+  [data-side="right"] > .dh-tl-dot {
+    left: 0;
+    right: auto;
+    margin: -1.45rem 0 0 0.45rem;
+  }
+  .dh-tl-dot .dh-glyph {
+    width: 20px;
+    height: 20px;
+  }
+  .dh-tl-item:is(:hover, :focus-within) > .dh-tl-dot {
+    scale: 1.14;
+  }
+  .dh-tl-item:is(:hover, :focus-within) > svg path {
+    stroke-width: 3px;
+  }
+  /* The arm: straight to its card, or round a neighbour. */
+  .dh-tl-item > svg {
+    position: absolute;
+    display: block;
+    top: -6rem;
+    right: 0;
+    width: var(--arm);
+    height: 12rem;
+    fill: none;
+    stroke: var(--tone);
+    pointer-events: none;
+    scale: -1 1;
+    transition: opacity 200ms, visibility 200ms;
+  }
+  .dh-tl-item > svg path {
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+  [data-side="right"] > svg {
+    left: 0;
+    right: auto;
+    scale: 1;
+  }
+  .dh-tl-card {
+    position: relative;
+    top: calc(var(--s) * var(--day));
+    margin-right: var(--arm);
+    padding-top: 0.6rem;
+    border-top: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
+    transition: opacity 200ms, visibility 200ms;
+  }
+  [data-side="right"] > .dh-tl-card {
+    margin: 0 0 0 var(--arm);
+  }
+  .dh-tl-when {
+    justify-content: space-between;
+  }
+  .dh-tl-aside {
+    padding-top: calc(var(--s) * var(--day)) !important;
+  }
+  .dh-tl-aside > p {
+    max-width: 23rem;
+    margin-left: auto;
+    margin-right: 6.5rem;
+  }
+  .dh-tl-aside[data-side="right"] > p {
+    margin-inline: 6.5rem auto;
+  }
+  .dh-tl-aside svg {
+    left: auto;
+    right: 2.6rem;
+    top: calc(var(--s) * var(--day) - 0.4rem);
+    width: 3rem;
+    height: 3rem;
+    stroke-width: 1.6;
+    rotate: 180deg;
+  }
+  .dh-tl-aside[data-side="right"] svg {
+    left: 2.6rem;
+    right: auto;
+  }
+}
+@media (min-width: 1440px) {
+  .dh-tl-bar {
+    top: calc(100svh - 5rem);
+    flex-wrap: nowrap;
+    height: 3.25rem;
+    margin-bottom: -3.25rem;
+  }
+  .dh-tl-bar .dh-tl-labs {
+    order: 0;
+    flex-basis: auto;
+    padding-inline: 0.3rem;
+    border: solid var(--line);
+    border-width: 0 1px;
+  }
+}
+@media (min-width: 1280px) {
+  .dh-tl-now {
+    top: var(--nav);
+  }
+  /* The chapter rail passes under. */
+  .dh-tl {
+    z-index: 42;
+    background: linear-gradient(transparent, #0c0c0d 9rem);
+  }
+}
+
+/* The timeline is inked as it is read. It is whole without it. */
+@keyframes dh-tl-ink {
+  to {
+    transform: none;
+  }
+}
+@keyframes dh-tl-come {
+  from {
+    opacity: 0.12;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dh-tl-year::after {
+      animation: dh-tl-ink linear both;
+      animation-timeline: view(60svh 40svh);
+    }
+  }
+  /* Each of these is a layer to draw: too many for a phone. */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .dh-tl-card,
+    .dh-tl-aside {
+      animation: dh-tl-come linear both;
+      animation-timeline: view(0px 8svh);
+      animation-range: cover 0% cover 26%;
+    }
+  }
+}
