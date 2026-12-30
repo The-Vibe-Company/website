@@ -380,56 +380,99 @@
   letter-spacing: 0;
   color: var(--muted-foreground);
 }
+/* One wall of equal modules. They share their hairlines, and each line of a
+   module sits level with the same line of its neighbours. */
 .dh-sets ul {
+  --seam: #38383a;
   display: grid;
-  gap: 1.25rem;
+  gap: 1px;
+}
+.dh-sets li {
+  position: relative;
+  display: grid;
+  grid-row: span 6;
+  grid-template: subgrid / minmax(0, 1fr);
+  outline: 1px solid var(--seam);
 }
 .dh-sets li[hidden],
 .dh-sets section[hidden] {
   display: none;
 }
+/* Registration marks where the modules meet. */
+.dh-sets li::after {
+  --h: linear-gradient(#8b8983 0 0);
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -7px;
+  pointer-events: none;
+  background:
+    var(--h) 0 6px / 13px 1px,
+    var(--h) 6px 0 / 1px 13px,
+    var(--h) 100% 6px / 13px 1px,
+    var(--h) calc(100% - 6px) 0 / 1px 13px,
+    var(--h) 0 calc(100% - 6px) / 13px 1px,
+    var(--h) 6px 100% / 1px 13px,
+    var(--h) 100% calc(100% - 6px) / 13px 1px,
+    var(--h) calc(100% - 6px) 100% / 1px 13px;
+  background-repeat: no-repeat;
+}
+@media (min-width: 720px) {
+  .dh-sets ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (min-width: 1024px) {
   .dh-sets > header {
     grid-template-columns: minmax(0, 1.4fr) auto;
   }
+}
+@media (min-width: 1180px) {
   .dh-sets ul {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .dh-sets li {
-    grid-column: span var(--span, 6);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .dh-card {
-  container-type: inline-size;
+  --pad: 1.25rem;
   position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #2c2c2d;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template: subgrid / minmax(0, 1fr);
   color: var(--foreground);
-  transition: border-color 200ms;
 }
 .dh-card:is(:hover, :focus-within) {
-  border-color: rgb(242 115 19 / 0.6);
+  outline: 1px solid var(--focus);
+  z-index: 2;
 }
+/* The name of the file, hooked to the corner of its module. */
 .dh-card-top {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem 0;
+  padding: 0.95rem var(--pad) 0 1.9rem;
   font: 0.6875rem/1.4 var(--mono);
   color: var(--muted-foreground);
 }
-.dh-card-body {
-  position: static;
-  display: grid;
-  flex: 1;
-  gap: 0.6rem;
-  align-content: end;
-  padding: 1.1rem 1.25rem 1.25rem;
+.dh-card-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 29px;
+  height: 1px;
+  background: var(--tick);
+  transform-origin: 0 0;
+  rotate: 42deg;
+}
+.dh-card-top span {
+  color: var(--soft-foreground);
+  overflow-wrap: anywhere;
 }
 .dh-card h3 {
-  font-size: clamp(1.6rem, 2.7vw, 2.35rem);
+  align-self: end;
+  padding: 1.35rem var(--pad) 0;
+  font-size: clamp(1.6rem, 2.35vw, 2.15rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.05em;
@@ -440,18 +483,17 @@
   position: absolute;
   inset: 0;
 }
-.dh-card h3 + p {
+.dh-card-about {
+  padding: 0.7rem var(--pad) 1.35rem;
   color: var(--soft-foreground);
   line-height: 1.45;
-  max-width: 44ch;
 }
 .dh-card-kpi {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.4rem 0.9rem;
-  margin-top: 0.5rem;
-  padding-top: 0.9rem;
+  gap: 0.4rem 1rem;
+  padding: 0.95rem var(--pad);
   border-top: 1px solid var(--line);
 }
 .dh-card-kpi b {
@@ -469,7 +511,6 @@
   margin-inline: 0.05em;
 }
 .dh-card-kpi span {
-  flex: 1 1 10rem;
   text-wrap: balance;
   font-size: 0.875rem;
   line-height: 1.3;
@@ -477,131 +518,109 @@
 }
 .dh-card-links {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.9375rem;
+  border-top: 1px solid var(--line);
+  font: 0.75rem/1.25 var(--mono);
 }
-.dh-card-links > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: 500;
+.dh-card-links > * {
+  padding: 0.95rem 0.55rem;
+  white-space: nowrap;
 }
-.dh-card-links .dh-files {
+.dh-card-links > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-left: var(--pad);
+}
+@media (min-width: 400px) {
+  .dh-card-links > * {
+    padding-inline: 0.85rem;
+  }
+  .dh-card-links > span {
+    padding-left: var(--pad);
+  }
+}
+.dh-card-links > a {
   position: relative;
   z-index: 1;
-  padding: 0;
+  border-left: 1px solid var(--line);
+  color: var(--soft-foreground);
+  transition:
+    color 160ms,
+    background-color 160ms;
 }
-.dh-card:hover .dh-card-links > span:first-child {
+.dh-card-links > a:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+.dh-card:hover .dh-card-links > span {
   color: var(--focus);
 }
+/* A drawing in wire, on squared paper. */
 .dh-pre {
   position: relative;
-  padding: 1.1rem 1.25rem 0;
+  padding: 1rem var(--pad) 0.95rem;
+  border-bottom: 1px solid var(--line);
 }
 .dh-pre svg {
   display: block;
   width: 100%;
   height: auto;
-  fill: var(--peer);
-  stroke: none;
-}
-.dh-pre svg :is(path, [data-hollow]) {
+  overflow: visible;
+  fill: none;
   stroke: var(--peer);
+  background: radial-gradient(rgb(244 243 239 / 0.17) 0.75px, transparent 1px) 50%
+    50% / 14px 14px;
 }
-.dh-pre svg path {
-  fill: none !important;
-}
-.dh-pre svg [data-hollow] {
-  fill: #141415;
+.dh-pre svg :is(rect, [data-hollow]) {
+  fill: #101011;
   stroke-width: 1.2;
 }
 .dh-pre svg [data-axis] {
-  fill: none;
   stroke: var(--line);
   stroke-width: 1;
 }
 .dh-pre svg [data-off] {
-  fill: rgb(244 243 239 / 0.09);
+  stroke: rgb(244 243 239 / 0.2);
 }
-.dh-pre svg rect:not([data-off], [data-hollow], [data-tone]) {
-  fill: #474643;
+.dh-pre svg circle:not([data-soft]) {
+  fill: #101011;
+  stroke-width: 1.4;
 }
-.dh-pre svg :is([data-tone="focus"], [data-tone="focus"] :is(circle, rect):not([data-off], [data-hollow])) {
+.dh-pre
+  svg
+  :is([data-tone="focus"], [data-tone="focus"] *):not([data-off], text) {
+  stroke: var(--focus);
+}
+.dh-pre
+  svg
+  :is(
+    rect[data-tone="focus"],
+    circle[data-tone="focus"],
+    [data-tone="focus"] :is(rect, circle)
+  ):not([data-off], [data-hollow], [data-soft]) {
   fill: var(--focus);
 }
-.dh-pre svg :is(path[data-tone="focus"], [data-tone="focus"] path) {
-  fill: none;
-  stroke: var(--focus);
-}
-.dh-pre svg [data-tone="focus"] [data-hollow] {
-  stroke: var(--focus);
-}
 .dh-pre svg [data-soft] {
-  fill: rgb(139 137 131 / 0.2);
-  stroke: var(--peer);
+  fill: rgb(139 137 131 / 0.12);
   stroke-width: 1.5;
 }
 .dh-pre svg [data-soft][data-tone="focus"] {
   fill: rgb(242 115 19 / 0.26);
-  stroke: var(--focus);
 }
 .dh-pre svg [data-soft][data-tone="twin"] {
-  fill: rgb(79 143 232 / 0.24);
+  fill: rgb(79 143 232 / 0.2);
   stroke: var(--twin);
 }
 .dh-pre svg text {
   font: 13px var(--mono);
   fill: var(--soft-foreground);
+  stroke: none;
 }
 .dh-pre figcaption {
-  margin-top: 0.8rem;
+  margin-top: 0.9rem;
   font: 0.6875rem/1.45 var(--mono);
   color: var(--muted-foreground);
-}
-/* A wide plate sets its text in two columns, a full one beside its drawing. */
-@container (min-width: 640px) {
-  .dh-card-body {
-    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 2.5rem;
-    align-content: start;
-  }
-  .dh-card h3 + p {
-    grid-area: 2 / 1;
-  }
-  .dh-card-kpi {
-    grid-area: 1 / 2;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    align-self: end;
-  }
-  .dh-card-links {
-    grid-area: 2 / 2;
-    align-self: end;
-  }
-}
-@container (min-width: 1000px) {
-  .dh-pre {
-    width: 60%;
-    padding-bottom: 1.25rem;
-  }
-  .dh-card-body {
-    position: absolute;
-    inset: 2.4rem 0 0 60%;
-    padding-left: 0.75rem;
-    grid-template: none / minmax(0, 1fr);
-    align-content: end;
-  }
-  .dh-card-body > * {
-    grid-area: auto !important;
-  }
-  .dh-card-kpi {
-    margin-top: 0.5rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
-  }
 }
 
 /* Two figures on the same measure */

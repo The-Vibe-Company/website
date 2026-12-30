@@ -245,41 +245,34 @@ export function DataHub({ locale }: { locale: string }) {
                           node: (
                             <article className="dh-card lamp-card" data-variant="hybrid">
                               <p className="dh-card-top">
-                                <span>
-                                  {data.statsCount}{" "}
-                                  {t("chiffres sourcés", "sourced figures")}
-                                </span>
+                                <span>{entry.url.split("/").pop()}.json</span>
                                 <time dateTime={data.version}>{data.version}</time>
                               </p>
                               <Preview id={entry.id} r={r} />
-                              <div className="dh-card-body">
-                                <h3>
-                                  <a href={entry.url}>{entry.title}</a>
-                                </h3>
-                                <p>{entry.description}</p>
-                                <p className="dh-card-kpi">
-                                  <b>{kpis[0].value}</b>
-                                  <span>{kpis[0].label}</span>
-                                </p>
-                                <p className="dh-card-links">
-                                  <span aria-hidden>
-                                    {t("Explorer", "Explore")}
-                                    <ArrowUpRight size={16} />
-                                  </span>
-                                  <span className="dh-files">
-                                    {extensions.map((ext) => (
-                                      <a
-                                        key={ext}
-                                        className="dh-link"
-                                        href={downloadUrl(data, ext)}
-                                        aria-label={`${entry.title}, ${ext.toUpperCase()}`}
-                                      >
-                                        {ext.toUpperCase()}
-                                      </a>
-                                    ))}
-                                  </span>
-                                </p>
-                              </div>
+                              <h3>
+                                <a href={entry.url}>{entry.title}</a>
+                              </h3>
+                              <p className="dh-card-about">{entry.description}</p>
+                              <p className="dh-card-kpi">
+                                <b>{kpis[0].value}</b>
+                                <span>{kpis[0].label}</span>
+                              </p>
+                              <p className="dh-card-links">
+                                <span>
+                                  {data.statsCount}{" "}
+                                  {t("chiffres sourcés", "sourced figures")}
+                                  <ArrowUpRight size={16} aria-hidden />
+                                </span>
+                                {extensions.map((ext) => (
+                                  <a
+                                    key={ext}
+                                    href={downloadUrl(data, ext)}
+                                    aria-label={`${entry.title}, ${ext.toUpperCase()}`}
+                                  >
+                                    {ext.toUpperCase()}
+                                  </a>
+                                ))}
+                              </p>
                             </article>
                           ),
                         },

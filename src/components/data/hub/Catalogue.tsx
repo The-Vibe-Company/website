@@ -1,17 +1,7 @@
 "use client";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Themes } from "./Search";
 import { useHub } from "./state";
-
-/** Columns of twelve each card takes, by number of cards on show. */
-const SPANS: Record<number, number[]> = {
-  1: [12],
-  2: [7, 5],
-  3: [7, 5, 12],
-  4: [7, 5, 5, 7],
-  5: [7, 5, 4, 4, 4],
-  6: [7, 5, 5, 7, 7, 5],
-};
 
 /** The datasets, by theme. The search of the hero narrows them as well. */
 export function Catalogue({
@@ -50,20 +40,11 @@ export function Catalogue({
             {group.label} <small>{open[i].length}</small>
           </h2>
           <ul>
-            {group.cards.map(({ set, node }) => {
-              const place = open[i].findIndex((card) => card.set === set);
-              return (
-                <li
-                  key={set}
-                  hidden={place < 0}
-                  style={
-                    { "--span": SPANS[open[i].length]?.[place] ?? 12 } as CSSProperties
-                  }
-                >
-                  {node}
-                </li>
-              );
-            })}
+            {group.cards.map(({ set, node }) => (
+              <li key={set} hidden={!shown[set]}>
+                {node}
+              </li>
+            ))}
           </ul>
         </section>
       ))}
