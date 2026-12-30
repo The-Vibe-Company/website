@@ -43,6 +43,8 @@
       "https://openai.com/index/introducing-gpt-5/",
       "https://openai.com/index/introducing-gpt-oss/",
       "https://qwenlm.github.io/blog/qwen3/",
+      "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "https://www.aboutamazon.com/amazon-ergo",
       "https://www.anthropic.com/claude-haiku-5-5",
       "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "https://www.anthropic.com/news/claude-3-7-sonnet",
@@ -56,6 +58,10 @@
       "https://z.ai/blog/glm-5.4"
     ],
     "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "2 releases added (Amazon Ergo, Inkling 2 Mini)."
+      },
       {
         "date": "2026-12-28",
         "change": "First publication: 33 verified release milestones and cadence metrics from 28 primary sources."
@@ -637,6 +643,26 @@
           "citationMarkdown": "[Kimi K3.1 Pro : October 24, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Moonshot AI (Kimi), December 28, 2026)"
         },
         {
+          "id": "rel-36",
+          "provider": "Thinking Machines",
+          "model": "Inkling 2 Mini",
+          "kind": "release",
+          "figure": "November 20, 2026",
+          "valueInput": 20261120,
+          "valueOutput": null,
+          "unit": "release date",
+          "label": "Release of Inkling 2 Mini by Thinking Machines (Apache 2.0, image-text-to-text, over 5,000 likes on Hugging Face)",
+          "note": "",
+          "source": "Thinking Machines",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "official announcement",
+          "country": "international",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "citationText": "Release of Inkling 2 Mini by Thinking Machines (Apache 2.0, image-text-to-text, over 5,000 likes on Hugging Face) : November 20, 2026 (Thinking Machines, checked December 30, 2026). Source : https://thinkingmachines.ai/news/inkling-2-mini/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
+          "citationMarkdown": "[Inkling 2 Mini : November 20, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Thinking Machines, December 30, 2026)"
+        },
+        {
           "id": "rel-25",
           "provider": "Z.ai",
           "model": "GLM-5.4",
@@ -655,6 +681,26 @@
           "url": "https://z.ai/blog/glm-5.4",
           "citationText": "Release of GLM-5.4, first flagship open-weight model built on a Loop Transformer architecture (754B / 40B active) : November 23, 2026 (Z.ai, checked December 28, 2026). Source : https://z.ai/blog/glm-5.4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
           "citationMarkdown": "[GLM-5.4 : November 23, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Z.ai, December 28, 2026)"
+        },
+        {
+          "id": "rel-35",
+          "provider": "Amazon",
+          "model": "Amazon Ergo",
+          "kind": "release",
+          "figure": "December 1, 2026",
+          "valueInput": 20261201,
+          "valueOutput": null,
+          "unit": "release date",
+          "label": "Official announcement of Amazon Ergo (Amazon-FMR/Ergo), an open-weight text-generation model with over 3,470 likes on Hugging Face",
+          "note": "",
+          "source": "Amazon",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "official announcement",
+          "country": "international",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "citationText": "Official announcement of Amazon Ergo (Amazon-FMR/Ergo), an open-weight text-generation model with over 3,470 likes on Hugging Face : December 1, 2026 (Amazon, checked December 30, 2026). Source : https://www.aboutamazon.com/amazon-ergo via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
+          "citationMarkdown": "[Amazon Ergo : December 1, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Amazon, December 30, 2026)"
         },
         {
           "id": "rel-26",
@@ -833,8 +879,8 @@
       ]
     }
   ],
-  "statsCount": 33,
-  "sourcesCount": 28,
+  "statsCount": 35,
+  "sourcesCount": 30,
   "jsonLd": {
     "types": [
       "Dataset",

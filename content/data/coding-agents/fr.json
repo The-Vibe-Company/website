@@ -27,10 +27,12 @@
       "La page est revérifiée chaque mois, et à chaque sortie d'agent ou changement de prix, sur la même URL."
     ],
     "sources": [
+      "https://antigravity.google/pricing/",
       "https://aws.amazon.com/q/developer/pricing/",
       "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
       "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
       "https://claude.com/pricing",
+      "https://cursor.com/help/account-and-billing/pricing",
       "https://developers.openai.com/codex/pricing",
       "https://devin.ai/pricing",
       "https://docs.github.com/en/copilot/get-started/plans",
@@ -39,6 +41,7 @@
       "https://github.com/cline/cline",
       "https://github.com/features/copilot/plans",
       "https://github.com/openai/codex",
+      "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
       "https://survey.stackoverflow.co/2026/ai",
       "https://www.anthropic.com/research/claude-code-expertise",
       "https://www.jetbrains.com/store/ai/",
@@ -46,6 +49,10 @@
       "https://www.tbench.ai/leaderboard"
     ],
     "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "4 prix ajoutés (The X Subscription et Google Antigravity, offres individuelles et équipe) et 1 prix mis à jour (ChatGPT Pro)."
+      },
       {
         "date": "2026-12-28",
         "change": "Première publication : 35 chiffres vérifiés sur 17 sources primaires."
@@ -244,20 +251,20 @@
           "provider": "OpenAI",
           "model": "ChatGPT Pro (Codex inclus)",
           "kind": "abonnement",
-          "figure": "à partir de 100 $ par mois",
-          "valueInput": 100,
+          "figure": "103 €, 229 € ou 510 € TTC par mois",
+          "valueInput": 103,
           "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Prix d'entrée de ChatGPT Pro, qui inclut Codex",
+          "unit": "EUR / mois",
+          "label": "Prix affichés en France des trois paliers ChatGPT Pro (Pro 100, Pro 200, Pro 500) incluant Codex sur un quota hebdomadaire partagé sans limite de 5 heures",
           "note": "Offres Pro à 100 $, 200 $ ou 500 $ par mois.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
-          "url": "https://developers.openai.com/codex/pricing",
-          "citationText": "ChatGPT Pro (Codex inclus) : à partir de 100 $ par mois (OpenAI, relevé du 28 décembre 2026). Source : https://developers.openai.com/codex/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Pro (Codex inclus) : à partir de 100 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 28 décembre 2026)"
+          "country": "France (EUR)",
+          "url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
+          "citationText": "ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
         },
         {
           "id": "coding-06",
@@ -418,6 +425,46 @@
           "url": "https://www.jetbrains.com/store/ai/",
           "citationText": "JetBrains AI Ultimate : 300 € par utilisateur et par an (JetBrains, relevé du 28 décembre 2026). Source : https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
           "citationMarkdown": "[JetBrains AI Ultimate : 300 € par utilisateur et par an](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 28 décembre 2026)"
+        },
+        {
+          "id": "coding-36",
+          "provider": "xAI",
+          "model": "The X Subscription (Grok Build inclus)",
+          "kind": "abonnement",
+          "figure": "8 $, 30 $, 100 $ ou 200 $ HT par mois",
+          "valueInput": 8,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Prix des paliers individuels de The X Subscription donnant accès à Grok Build (ex-Cursor) : Plus, Premium (4x), Super (15x), Ultra (50x)",
+          "note": "",
+          "source": "xAI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "sans objet (tarif public)",
+          "country": "international (USD)",
+          "url": "https://cursor.com/help/account-and-billing/pricing",
+          "citationText": "The X Subscription (Grok Build inclus) : 8 $, 30 $, 100 $ ou 200 $ HT par mois (xAI, relevé du 30 décembre 2026). Source : https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[The X Subscription (Grok Build inclus) : 8 $, 30 $, 100 $ ou 200 $ HT par mois](https://www.thevibecompany.co/fr/data/coding-agents) (xAI, 30 décembre 2026)"
+        },
+        {
+          "id": "coding-38",
+          "provider": "Google",
+          "model": "Google Antigravity",
+          "kind": "coding",
+          "figure": "0 $, 19,99 $ ou dès 99,99 $ par mois",
+          "valueInput": 0,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Prix individuels de Google Antigravity (Individual gratuit, Google AI Pro à 19,99 $, Google AI Ultra dès 99,99 $ par mois)",
+          "note": "Hors taxes.",
+          "source": "Google",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "sans objet (tarif public)",
+          "country": "international (USD)",
+          "url": "https://antigravity.google/pricing/",
+          "citationText": "Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois (Google, relevé du 30 décembre 2026). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 30 décembre 2026)"
         }
       ]
     },
@@ -525,6 +572,46 @@
           "url": "https://devin.ai/pricing",
           "citationText": "Devin Teams : 80 $ par mois pour jusqu'à 100 membres (Cognition, relevé du 28 décembre 2026). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
           "citationMarkdown": "[Devin Teams : 80 $ par mois pour jusqu'à 100 membres](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 28 décembre 2026)"
+        },
+        {
+          "id": "coding-37",
+          "provider": "xAI",
+          "model": "The X Subscription, siège Teams",
+          "kind": "entreprise",
+          "figure": "30 $, 100 $ ou 200 $ HT par siège et par mois",
+          "valueInput": 30,
+          "valueOutput": null,
+          "unit": "USD / siège / mois",
+          "label": "Prix des sièges Teams de The X Subscription pour Grok Build (ex-Cursor)",
+          "note": "",
+          "source": "xAI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "sans objet (tarif public)",
+          "country": "international (USD)",
+          "url": "https://cursor.com/help/account-and-billing/pricing",
+          "citationText": "The X Subscription, siège Teams : 30 $, 100 $ ou 200 $ HT par siège et par mois (xAI, relevé du 30 décembre 2026). Source : https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[The X Subscription, siège Teams : 30 $, 100 $ ou 200 $ HT par siège et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (xAI, 30 décembre 2026)"
+        },
+        {
+          "id": "coding-39",
+          "provider": "Google",
+          "model": "Google Antigravity, siège Gemini Team",
+          "kind": "entreprise",
+          "figure": "20 $ ou 100 $ par siège et par mois (annuel)",
+          "valueInput": 20,
+          "valueOutput": null,
+          "unit": "USD / siège / mois",
+          "label": "Prix équipe de Google Antigravity : Gemini Team Standard (20 $/siège annuel ou 25 $ mensuel), Team Premium (100 $/siège annuel ou 125 $ mensuel) et Enterprise dès 30 $/siège",
+          "note": "Hors taxes.",
+          "source": "Google",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "sans objet (tarif public)",
+          "country": "international (USD)",
+          "url": "https://antigravity.google/pricing/",
+          "citationText": "Google Antigravity, siège Gemini Team : 20 $ ou 100 $ par siège et par mois (annuel) (Google, relevé du 30 décembre 2026). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Google Antigravity, siège Gemini Team : 20 $ ou 100 $ par siège et par mois (annuel)](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 30 décembre 2026)"
         }
       ]
     },
@@ -890,8 +977,8 @@
       ]
     }
   ],
-  "statsCount": 35,
-  "sourcesCount": 17,
+  "statsCount": 39,
+  "sourcesCount": 20,
   "jsonLd": {
     "types": [
       "Dataset",
