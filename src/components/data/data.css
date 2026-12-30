@@ -269,7 +269,7 @@
   letter-spacing: 0.02em;
   color: var(--muted-foreground);
 }
-.dh-kpi time {
+:is(.dh-kpi time, .dh-whole) {
   white-space: nowrap;
 }
 .dh-kpi a::after {

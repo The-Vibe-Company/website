@@ -1,5 +1,5 @@
 "use client";
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { Tip, useMarks } from "./kit/core";
 
 export type Line = {
@@ -22,6 +22,15 @@ export function Spectrum({ label, lines }: { label: string; lines: Line[] }) {
   );
   const at = lines.findIndex((line) => line.id === marks.active);
   const active = lines[at];
+  // The drawing above holds the same rows: the one in hand lights up there too.
+  useEffect(() => {
+    if (!marks.active) return;
+    const same = document.querySelectorAll(
+      `.dh-flag [data-row~="${marks.active}"]`,
+    );
+    same.forEach((mark) => mark.setAttribute("data-lit", ""));
+    return () => same.forEach((mark) => mark.removeAttribute("data-lit"));
+  }, [marks.active]);
   return (
     <div {...marks.group} role="group" aria-label={label}>
       <div className="dh-spectrum-lines">
@@ -38,7 +47,9 @@ export function Spectrum({ label, lines }: { label: string; lines: Line[] }) {
         ))}
       </div>
       {active && (
-        <div style={{ "--x": (100 * (at + 0.5)) / lines.length } as CSSProperties}>
+        <div
+          style={{ "--x": (100 * (at + 0.5)) / lines.length } as CSSProperties}
+        >
           <Tip
             tip={{
               title: active.name,

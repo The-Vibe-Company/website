@@ -54,11 +54,28 @@ export function Big({
   );
 }
 
+/** A name such as GPT-6.3, or a colon and its word, stay on one line. */
+export function Whole({ children }: { children: ReactNode }) {
+  if (typeof children !== "string") return children;
+  return children
+    .replaceAll(" :", "\u00a0:")
+    .split(/(\S*-\d\S*)/)
+    .map((part, i) =>
+      i % 2 ? (
+        <span key={i} className="dh-whole">
+          {part}
+        </span>
+      ) : (
+        part
+      ),
+    );
+}
+
 /** Telemetry strip: large readings, each linked to its row. */
 export function Kpis({
   items,
 }: {
-  items: (Kpi & { href: string; source: string; date: string })[];
+  items: (Kpi & { href: string; source: string; date?: string })[];
 }) {
   return (
     <div
@@ -68,9 +85,11 @@ export function Kpis({
       {items.map(({ href, value, label, source, date }) => (
         <div key={href + String(label)} className="dh-kpi">
           <b>{value}</b>
-          <p>{label}</p>
+          <p>
+            <Whole>{label}</Whole>
+          </p>
           <a href={href}>
-            {source} <time dateTime={date}>{date}</time>
+            {source} {date && <time dateTime={date}>{date}</time>}
           </a>
         </div>
       ))}
@@ -219,7 +238,11 @@ export function Fig({
 }
 
 /** What the plate says, in two or three short readings. */
-export function Reads({ items }: { items: [title: string, text: ReactNode][] }) {
+export function Reads({
+  items,
+}: {
+  items: [title: string, text: ReactNode][];
+}) {
   return (
     <div
       className="dh-reads"
@@ -236,7 +259,15 @@ export function Reads({ items }: { items: [title: string, text: ReactNode][] }) 
 }
 
 /** Rows a shared axis cannot hold, given apart and as published. */
-export function Off({ r, why, ids }: { r: Reader; why: ReactNode; ids: string[] }) {
+export function Off({
+  r,
+  why,
+  ids,
+}: {
+  r: Reader;
+  why: ReactNode;
+  ids: string[];
+}) {
   return (
     <section className="dh-off">
       <h4 className="dh-kick">{r.t("Hors échelle", "Off scale")}</h4>

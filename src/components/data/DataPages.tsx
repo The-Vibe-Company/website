@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import {
@@ -13,116 +13,20 @@ import { explorerProps } from "@/lib/data-explorer";
 import { reader, type Reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
 import { CopyButton } from "./CopyButton";
-import { KPIS } from "./figures";
+import { Hero } from "./hero/Hero";
 import { Explorer } from "./live";
 import { Rail } from "./Rail";
-import { Spectrum } from "./Spectrum";
 import { spectrum } from "./spectra";
-import { Band, Day, Head, Kpis, type Kpi, type Section } from "./parts";
-import { Cue, License, Shell } from "./Shell";
+import { Band, Head, type Section } from "./parts";
+import { License, Shell } from "./Shell";
 import { STORIES } from "./stories";
 import "./pages.css";
-
-function Hero({ r, kpis }: { r: Reader; kpis: Kpi[] }) {
-  const { data, fr, t } = r;
-  const entry = dataFor(data.locale).hub.pages.find((p) => p.url === data.slug);
-  const title = entry?.title ?? data.title;
-  const { lines, scale } = spectrum(data);
-  return (
-    <header className="dh-hero dh-paper">
-      <div
-        aria-hidden
-        className="dh-lamp"
-        style={{ width: 1100, height: 900, right: -320, bottom: -420 }}
-      />
-      <Cue fr={fr} href="#studio" />
-      <div className="dh-in">
-        <p className="dh-kick">
-          <BrandSquare />
-          <a href={data.hub}>Data</a>
-          {t(" · Vérifié le ", " · Verified ")}
-          <Day iso={data.version} fr={fr} /> · {data.sourcesCount} sources
-        </p>
-        <h1 data-long={title.length > 24 || undefined}>{title}</h1>
-        <div className="dh-hero-copy">
-          <div>
-            <p className="dh-hero-lede">
-              {entry?.description ?? data.seoDescription}
-            </p>
-            <p className="dh-sign">{data.signature}</p>
-          </div>
-          <div className="dh-actions">
-            <a href="#studio" className="dh-btn-main">
-              {t("Explorer les graphes", "Explore charts")}
-              <ArrowDown size={16} aria-hidden />
-            </a>
-            <CopyButton
-              fr={fr}
-              url={downloadUrl(data, "md")}
-              label={t(
-                "Copier pour un LLM (Markdown)",
-                "Copy for an LLM (Markdown)",
-              )}
-            />
-            <span className="dh-files">
-              {extensions.map((ext) => (
-                <a key={ext} className="dh-link" href={downloadUrl(data, ext)}>
-                  {ext.toUpperCase()}
-                </a>
-              ))}
-            </span>
-          </div>
-        </div>
-        <Kpis
-          items={kpis.map((kpi) => ({
-            ...kpi,
-            href: "#" + kpi.id,
-            source: r.row(kpi.id).source.replaceAll(" ; ", ", "),
-            date: r.row(kpi.id).checkedAt,
-          }))}
-        />
-        <div className="dh-spectrum">
-          <Spectrum
-            label={t(
-              "Spectre du jeu de données : une raie par chiffre, flèches pour parcourir",
-              "Spectrum of the dataset: one line per figure, arrow keys to browse",
-            )}
-            lines={lines}
-          />
-          <p className="dh-spectrum-cap">
-            <span>
-              {t(
-                "Une raie par chiffre vérifié, en orange les chiffres clés. ",
-                "One line per verified figure, key figures in orange. ",
-              )}
-              {scale === "share"
-                ? t(
-                    "Hauteur : part du maximum de sa série.",
-                    "Height: share of the largest in its series.",
-                  )
-                : t(
-                    "Hauteur : ordre de grandeur du nombre.",
-                    "Height: order of magnitude of the number.",
-                  )}
-            </span>
-            <span>
-              {data.statsCount} {t("raies", "lines")}
-            </span>
-          </p>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 const ARTICLES: Record<string, React.ReactNode> = {
   "/fr/data/cout-projet-ia": (
     <>
       Le guide du{" "}
-      <Link
-        className="dh-link"
-        href="/fr/resources/articles/cout-projet-ia"
-      >
+      <Link className="dh-link" href="/fr/resources/articles/cout-projet-ia">
         coût d’un projet IA
       </Link>{" "}
       détaille les budgets par étape.
@@ -131,10 +35,7 @@ const ARTICLES: Record<string, React.ReactNode> = {
   "/en/data/ai-project-cost": (
     <>
       The{" "}
-      <Link
-        className="dh-link"
-        href="/en/resources/articles/ai-project-cost"
-      >
+      <Link className="dh-link" href="/en/resources/articles/ai-project-cost">
         AI project cost guide
       </Link>{" "}
       breaks down budgets by stage.
@@ -285,7 +186,9 @@ function Related({ r, slug }: { r: Reader; slug: string }) {
   ];
   const at = datasets.indexOf(source);
   // Start from the next dataset, so following the first link tours them all.
-  const others = datasets.map((_, i) => datasets[(at + 1 + i) % datasets.length]).slice(0, -1);
+  const others = datasets
+    .map((_, i) => datasets[(at + 1 + i) % datasets.length])
+    .slice(0, -1);
   return (
     <>
       <Head
@@ -352,7 +255,10 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
           <Head
             id="explorer"
             kicker={t("Explorateur de données", "Data explorer")}
-            title={t("Tous les chiffres, un par un", "Every figure, one by one")}
+            title={t(
+              "Tous les chiffres, un par un",
+              "Every figure, one by one",
+            )}
             lede={t(
               "Cherchez, filtrez, triez sur plusieurs colonnes, comparez deux ou trois lignes. Chaque chiffre renvoie à sa source.",
               "Search, filter, sort on several columns, compare two or three rows. Every figure links to its source.",
@@ -381,7 +287,7 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
   ];
   return (
     <Shell page={data}>
-      <Hero r={r} kpis={KPIS[key](r)} />
+      <Hero r={r} id={key} />
       <div className="dh-body">
         <Rail
           label={t("Chapitres de la page", "Chapters of the page")}
