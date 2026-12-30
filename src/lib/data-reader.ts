@@ -2,11 +2,12 @@ import { explorerRows } from "./data-explorer";
 import { DATASETS, type PublicDataset, type Stat } from "./data-hub";
 import {
   calendarDate,
-  magnitude,
+  currencyOf,
+  moneyOf,
   num,
   percent,
   price,
-  type Currency,
+  type Money,
 } from "./data-format";
 import { pick } from "./data-prose";
 import { providerShape } from "./data-viz";
@@ -70,12 +71,25 @@ export function reader(data: PublicDataset) {
     /** Figures written in the introduction, read in the French file. */
     readIntro: (template: string) => pick(DATASETS[key].fr.intro, template),
     n: (v: number, min = 0, max?: number) => num(v, fr, min, max),
-    usd: (v: number, min = 2, max?: number) => price(v, fr, { min, max }),
-    eur: (v: number, min = 0, max?: number) =>
-      price(v, fr, { min, max, sign: "€" }),
-    /** An amount in millions or billions: "200 Md€", "€200B". */
-    sum: (v: number, sign: Currency, scale: "M" | "B", max = 1) =>
-      price(v, fr, { min: 0, max, sign, suffix: magnitude(scale, fr) }),
+    /**
+     * The currency of the rows, as their `unit` names it. Those of one chart must
+     * share it; with no id, all the amounts of the dataset.
+     */
+    currency: (...ids: (string | Stat)[]) => {
+      const units = ids.length
+        ? ids.map((id) => (typeof id === "string" ? row(id) : id).unit)
+        : [...local.values()].map(({ unit }) => unit).filter(moneyOf);
+      return currencyOf(...units);
+    },
+    /** How a row counts its amount: its currency, by the million or the billion. */
+    money: (id: string): Money => {
+      const money = moneyOf(row(id).unit);
+      if (!money) throw new Error(`No amount on ${id}`);
+      return money;
+    },
+    /** "8,00 $" in French, "$8.00" in English; "200 Md€", "€200B" by the billion. */
+    price: (v: number, money: Money, min = 2, max?: number) =>
+      price(v, fr, { ...money, min, max }),
     pct: (v: number, min = 0, max?: number) => percent(v, fr, min, max),
     date: (iso: string) => calendarDate(iso, fr),
     shape: providerShape,

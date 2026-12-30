@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { apiPrice, isPareto } from "@/lib/data-viz";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
@@ -12,7 +12,9 @@ const f = (v: number) => v.toFixed(1);
 const px = (p: number, pad = 8) => f(pad + (p / 100) * (W - 2 * pad));
 const py = (p: number, pad = 10) => f(H - pad - (p / 100) * (H - 2 * pad));
 
-type Preview = { caption: string; art: ReactNode };
+/** Words over a drawing: outside of its scale, they keep the size of a legend. */
+type Name = { x: number; y: number; text: string };
+type Preview = { caption: string; art: ReactNode; names?: Name[] };
 
 /** Each API model from what it reads to what it writes, dearest first. */
 function pricing(r: Reader): Preview {
@@ -144,11 +146,9 @@ function codingAgents(r: Reader): Preview {
       "Part des tâches de Terminal-Bench 4.1 résolues",
       "Share of Terminal-Bench 4.1 tasks resolved",
     ),
+    names: rows.map((row, i) => ({ x: 8, y: i * step + 24, text: row.name })),
     art: rows.map((row, i) => (
       <g key={row.id} data-tone={i ? undefined : "focus"}>
-        <text x="8" y={f(i * step + 20)}>
-          {row.name}
-        </text>
         {Array.from({ length: cells }, (_, k) => (
           <rect
             key={k}
@@ -294,28 +294,37 @@ function projectCost(r: Reader): Preview {
     ],
     W / H,
   );
+  /** Edges of a tile, in the units of the drawing. */
+  const box = (tile: (typeof tiles)[number]) => ({
+    x: (tile.x / 100) * W + 1,
+    y: (tile.y / 100) * H + 1,
+    w: Math.max(0.5, (tile.w / 100) * W - 2),
+    h: Math.max(0.5, (tile.h / 100) * H - 2),
+  });
   return {
     caption: r.t(
       "Dépenses mondiales en IA par poste, les modèles en orange",
       "Worldwide AI spending by line, the models in orange",
     ),
+    // The largest tiles have room for their name.
+    names: tiles
+      .filter((tile) => tile.w > 25)
+      .map((tile) => ({
+        x: box(tile).x + 10,
+        y: box(tile).y + 30,
+        text: lines.find((line) => line.id === tile.id)!.name,
+      })),
     art: tiles.map((tile) => {
-      const name = lines.find((line) => line.id === tile.id)?.name;
+      const { x, y, w, h } = box(tile);
       return (
-        <g key={tile.id}>
-          <rect
-            x={f((tile.x / 100) * W + 1)}
-            y={f((tile.y / 100) * H + 1)}
-            width={f(Math.max(0.5, (tile.w / 100) * W - 2))}
-            height={f(Math.max(0.5, (tile.h / 100) * H - 2))}
-            data-tone={tile.id === "cout-13" ? "focus" : undefined}
-          />
-          {tile.w > 25 && (
-            <text x={f((tile.x / 100) * W + 11)} y={f((tile.y / 100) * H + 22)}>
-              {name}
-            </text>
-          )}
-        </g>
+        <rect
+          key={tile.id}
+          x={f(x)}
+          y={f(y)}
+          width={f(w)}
+          height={f(h)}
+          data-tone={tile.id === "cout-13" ? "focus" : undefined}
+        />
       );
     }),
   };
@@ -335,12 +344,22 @@ const PREVIEWS: Record<string, (r: Reader) => Preview> = {
 
 /** The flagship chart of a dataset in miniature, drawn from the same rows. */
 export function Preview({ id, r }: { id: string; r: Reader }) {
-  const { caption, art } = PREVIEWS[id](r);
+  const { caption, art, names = [] } = PREVIEWS[id](r);
   return (
     <figure className="dh-pre">
-      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden>
-        {art}
-      </svg>
+      <div aria-hidden>
+        <svg viewBox={`0 0 ${W} ${H}`}>{art}</svg>
+        {names.map(({ x, y, text }) => (
+          <span
+            key={text}
+            style={
+              { "--x": f((100 * x) / W), "--y": f((100 * y) / H) } as CSSProperties
+            }
+          >
+            {text}
+          </span>
+        ))}
+      </div>
       <figcaption>{caption}</figcaption>
     </figure>
   );

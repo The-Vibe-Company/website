@@ -1,7 +1,7 @@
 /* Charts of the dataset pages, one block per kind. The tokens are in data.css. */
 
 .dh-axis-name {
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-axis-name[data-end] {
@@ -88,7 +88,7 @@
 .dh-tick-x,
 .dh-tick-y {
   position: absolute;
-  font: 0.6875rem/1 var(--mono);
+  font: var(--small)/1 var(--mono);
   color: var(--muted-foreground);
   white-space: nowrap;
   pointer-events: none;
@@ -326,7 +326,7 @@
   padding: 0.22rem 0.35rem;
   background: var(--foreground);
   color: var(--background);
-  font: 500 0.6875rem/1 var(--mono);
+  font: 500 var(--small)/1 var(--mono);
   white-space: nowrap;
 }
 .dh-cross b:nth-of-type(1) {
@@ -578,7 +578,8 @@
   --rh: 4.4rem;
 }
 .dh-rows-axis > p {
-  font: 0.6875rem/1.4 var(--mono);
+  padding-bottom: 0.3rem;
+  font: var(--small)/1.4 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-rows-axis .dh-track {
@@ -588,7 +589,7 @@
   position: absolute;
   left: calc(var(--at) * 1%);
   transform: translateX(-50%);
-  font: 0.6875rem/1.5rem var(--mono);
+  font: var(--small)/1.5rem var(--mono);
   word-spacing: -0.25em;
   color: var(--muted-foreground);
   white-space: nowrap;
@@ -950,7 +951,7 @@
 }
 
 /* Blended price */
-.dh-field {
+.dh-pick {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -1110,13 +1111,18 @@
 .dh-lanes-scroll {
   padding-bottom: 0.5rem;
 }
+/* Half the handle of the cursor hangs over the end of the axis: without this
+   room it would scroll the chart, and cut the first letter of its legend. */
+.dh-lanes:has(.dh-scrub) {
+  padding-right: 7px;
+}
 .dh-lanes-axis,
 .dh-lane {
   display: grid;
   grid-template-columns: var(--name) minmax(0, 1fr);
 }
 .dh-lanes-axis {
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   word-spacing: -0.2em;
   color: var(--muted-foreground);
 }
@@ -1161,7 +1167,7 @@
 .dh-lane > p small {
   display: block;
   margin-top: 0.15rem;
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   letter-spacing: 0;
   color: var(--muted-foreground);
 }
@@ -1360,8 +1366,12 @@
 .dh-bigs dd small {
   font-size: 0.5em;
   letter-spacing: -0.02em;
-  margin-inline: 0.15em;
+  word-spacing: -0.43em;
+  margin-right: 0.15em;
   color: var(--focus-text);
+}
+.dh-bigs dd small[data-tight] {
+  margin-left: 0.15em;
 }
 
 /* Parallel coordinates: upright axes, lying down on a narrow screen */
@@ -1420,7 +1430,7 @@
   position: absolute;
   left: 0;
   transform: translateX(-50%);
-  font: 0.6875rem/1 var(--mono);
+  font: var(--small)/1 var(--mono);
   word-spacing: -0.25em;
   white-space: nowrap;
   color: var(--muted-foreground);
@@ -1615,6 +1625,8 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 1.6rem;
+  /* The line to the axis starts clear of the value. */
+  padding-right: 0.3rem;
   font-size: 0.875rem;
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -1757,6 +1769,7 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0.2rem 0.4rem;
+    padding-right: 0;
     font-size: 0.8125rem;
   }
   .dh-slopes-names button b {
@@ -1834,8 +1847,12 @@
 .dh-units dt small {
   font-size: 0.5em;
   letter-spacing: -0.02em;
-  margin-inline: 0.12em;
+  word-spacing: -0.46em;
+  margin-right: 0.12em;
   color: var(--focus-text);
+}
+.dh-units dt small[data-tight] {
+  margin-left: 0.12em;
 }
 .dh-units dt span {
   flex: 1 1 12rem;
@@ -2015,7 +2032,7 @@
   position: relative;
   height: 1.5rem;
   margin-top: 0.5rem;
-  font: 0.6875rem/1.5rem var(--mono);
+  font: var(--small)/1.5rem var(--mono);
   color: var(--muted-foreground);
 }
 .dh-year-months > span {
@@ -2079,12 +2096,15 @@
 }
 .dh-areas-box[data-round] i {
   border-radius: 50%;
+  container-type: inline-size;
 }
 .dh-areas-box i[data-active] {
   background: color-mix(in srgb, var(--tone) 46%, var(--raise));
 }
+/* An amount grows with its circle and stays inside it, however long it is. */
 .dh-areas-box b {
-  font: 500 clamp(0.6875rem, calc(var(--w) * 0.05rem), 2.6rem) / 1 var(--mono);
+  --fit: min(calc(var(--w) * 0.05rem), calc(78cqi / var(--chars)), 2.6rem);
+  font: 500 max(var(--small), var(--fit)) / 1 var(--mono);
   letter-spacing: -0.07em;
   word-spacing: -0.3em;
   white-space: nowrap;
@@ -2509,7 +2529,7 @@
   top: 2rem;
   left: calc(var(--at) * 1%);
   transform: translateX(-50%);
-  font: 0.6875rem/1 var(--mono);
+  font: var(--small)/1 var(--mono);
   word-spacing: -0.25em;
   white-space: nowrap;
   color: var(--muted-foreground);
@@ -2805,7 +2825,7 @@
 .dh-ranges-ticks > div {
   position: relative;
   height: 1.6rem;
-  font: 0.6875rem/1 var(--mono);
+  font: var(--small)/1 var(--mono);
   word-spacing: -0.2em;
   color: var(--muted-foreground);
 }
@@ -2822,7 +2842,7 @@
 .dh-ranges-ticks span[data-edge="end"] {
   transform: translateX(-100%);
 }
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .dh-ranges-axis,
   .dh-ranges li,
   .dh-ranges-ticks {

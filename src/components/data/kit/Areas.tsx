@@ -75,7 +75,9 @@ export function Areas({
                 } as CSSProperties
               }
             >
-              {round && w > 13 && <b>{s.text}</b>}
+              {round && w > 13 && (
+                <b style={{ "--chars": room([s.text]) } as CSSProperties}>{s.text}</b>
+              )}
             </i>
           );
         })}

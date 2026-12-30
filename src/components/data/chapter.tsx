@@ -3,7 +3,7 @@ import { BrandSquare } from "@/components/BrandSquare";
 import type { PublicDataset } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { MOMENTS } from "./moments";
-import { Parts } from "./parts";
+import { Parts, room } from "./parts";
 import { spectrum } from "./spectra";
 import type { Line } from "./Spectrum";
 
@@ -34,15 +34,6 @@ export function Comb({
     </svg>
   );
 }
-
-/** Room a few characters take, in ems of their own size. */
-const ems = (text: string) =>
-  [...text].reduce(
-    (sum, c) =>
-      sum +
-      (/[.,\s]/.test(c) ? 0.17 : /[M%]/.test(c) ? 0.83 : /[\da-zé]/.test(c) ? 0.56 : 0.7),
-    0,
-  );
 
 /**
  * How a chapter opens: its question, then the figure that answers it as large
@@ -79,10 +70,7 @@ export function ChapterHead({
         className="dh-moment"
         style={
           {
-            // Units are set at about a third of the figure.
-            "--len": +(
-              ems(number) + (before || after ? 0.08 + 0.36 * ems(before + after) : 0)
-            ).toFixed(2),
+            "--len": room(moment),
             "--share": moment.share ?? 0,
           } as CSSProperties
         }

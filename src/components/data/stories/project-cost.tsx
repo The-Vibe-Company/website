@@ -1,4 +1,5 @@
 import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
+import { currencyOf } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
 import { ChapterHead } from "../chapter";
 import { spending } from "../figures";
@@ -10,12 +11,15 @@ import type { Row, RowsView } from "../kit/Rows";
 import { Areas, Blocks, Ranges, Rows, Scenario, Shares, Slopes, Units } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
+/** What a custom build costs, as the introduction gives it. */
+const RANGE = "s'échelonnent de # à #-# €";
+
 export function projectCost(r: Reader): Section[] {
   const { t } = r;
   const one = (id: string, field: "figure" | "label" | "note", template: string) =>
     r.read(id, field, template)[0];
-  /** Gartner counts in billions of dollars. */
-  const usd = (billions: number) => r.sum(billions, "$", "B");
+  /** Worldwide spending, counted as its total is. */
+  const billions = (v: number) => r.price(v, r.money("cout-01"), 0, 1);
   const pct = (v: number) => r.pct(v);
 
   const { total, lines, dataLine, platforms, rest } = spending(r);
@@ -24,7 +28,7 @@ export function projectCost(r: Reader): Section[] {
     name: string,
     years: number[],
     row: string,
-    { sub, tone, texts = years.map(usd) }: { sub?: string; tone?: "focus"; texts?: string[] } = {},
+    { sub, tone, texts = years.map(billions) }: { sub?: string; tone?: "focus"; texts?: string[] } = {},
   ): Block => ({
     id,
     name,
@@ -56,8 +60,8 @@ export function projectCost(r: Reader): Section[] {
       {
         texts: [
           t(
-            `${r.n(platforms[0])} et ${usd(platforms[1])}`,
-            `${usd(platforms[0])} and ${usd(platforms[1])}`,
+            `${r.n(platforms[0])} et ${billions(platforms[1])}`,
+            `${billions(platforms[0])} and ${billions(platforms[1])}`,
           ),
           t("non détaillé", "not detailed"),
         ],
@@ -74,13 +78,13 @@ export function projectCost(r: Reader): Section[] {
         : line.id === "cout-12"
           ? ("twin" as const)
           : undefined,
-    cells: line.years.map((v) => ({ v, text: usd(v) })),
+    cells: line.years.map((v) => ({ v, text: billions(v) })),
     tip: {
       title: line.name,
       group: "Gartner",
       rows: [
-        ["2026", usd(line.years[0])],
-        ["2027", usd(line.years[1])],
+        ["2026", billions(line.years[0])],
+        ["2027", billions(line.years[1])],
       ] as [string, string][],
       note: r.row(line.id === "data" ? "cout-14" : line.id).label,
     },
@@ -89,13 +93,14 @@ export function projectCost(r: Reader): Section[] {
   // What a project costs, from the public check-up to a full build.
   const [ceiling, net] = [r.value("cout-07"), r.value("cout-07", "valueOutput")];
   const grant = one("cout-07", "figure", "après subvention # %");
-  const [low, high, higher] = r.readIntro("s'échelonnent de # à #-# €");
-  const eur = (v: number) => r.eur(v);
+  const [low, high, higher] = r.readIntro(RANGE);
+  const currency = currencyOf(r.row("cout-07").unit, RANGE);
+  const flat = (v: number) => r.price(v, { currency }, 0);
   const builds = t(
-    `${r.n(low)} à ${r.n(high)}-${eur(higher)}`,
-    `${eur(low)} to ${eur(high)}-${r.n(higher)}`,
+    `${r.n(low)} à ${r.n(high)}-${flat(higher)}`,
+    `${flat(low)} to ${flat(high)}-${r.n(higher)}`,
   );
-  const budget = axis([net, ceiling, high, higher], eur, {
+  const budget = axis([net, ceiling, high, higher], flat, {
     min: net * 0.7,
     max: higher * 1.5,
     log: true,
@@ -325,7 +330,7 @@ export function projectCost(r: Reader): Section[] {
                 key: year,
                 label: year,
                 total: total[i],
-                text: usd(total[i]),
+                text: billions(total[i]),
               }))}
               items={blocks}
             />
@@ -336,12 +341,12 @@ export function projectCost(r: Reader): Section[] {
                 t("Le modèle", "The model"),
                 t(
                   <>
-                    <N>{usd(r.value("cout-13"))}</N> en 2026, soit environ{" "}
+                    <N>{billions(r.value("cout-13"))}</N> en 2026, soit environ{" "}
                     <N>{pct(one("cout-13", "label", "(environ # % du total IA)"))}</N> de la
                     dépense mondiale en IA.
                   </>,
                   <>
-                    <N>{usd(r.value("cout-13"))}</N> in 2026, about{" "}
+                    <N>{billions(r.value("cout-13"))}</N> in 2026, about{" "}
                     <N>{pct(one("cout-13", "label", "(environ # % du total IA)"))}</N> of
                     worldwide AI spending.
                   </>,
@@ -351,11 +356,11 @@ export function projectCost(r: Reader): Section[] {
                 t("Les serveurs", "The servers"),
                 t(
                   <>
-                    De <N>{usd(servers[0])}</N> à <N>{usd(servers[1])}</N> en un an pour les
+                    De <N>{billions(servers[0])}</N> à <N>{billions(servers[1])}</N> en un an pour les
                     serveurs optimisés IA, dans l’infrastructure.
                   </>,
                   <>
-                    From <N>{usd(servers[0])}</N> to <N>{usd(servers[1])}</N> in one year for
+                    From <N>{billions(servers[0])}</N> to <N>{billions(servers[1])}</N> in one year for
                     AI-optimized servers, within infrastructure.
                   </>,
                 ),
@@ -415,7 +420,7 @@ export function projectCost(r: Reader): Section[] {
               axis={budget}
               cursor={{
                 label: t("Votre budget", "Your budget"),
-                unit: "€",
+                unit: currency,
                 start: 60_000,
                 step: 100,
               }}
@@ -428,7 +433,7 @@ export function projectCost(r: Reader): Section[] {
                     {
                       from: net,
                       to: ceiling,
-                      text: t(`${r.n(net)} à ${eur(ceiling)}`, `${eur(net)} to ${eur(ceiling)}`),
+                      text: t(`${r.n(net)} à ${flat(ceiling)}`, `${flat(net)} to ${flat(ceiling)}`),
                     },
                   ],
                   states: [
@@ -464,13 +469,13 @@ export function projectCost(r: Reader): Section[] {
               )}
             >
               <Cut
-                whole={{ text: eur(ceiling), label: t("plafond, hors taxes", "ceiling, excluding VAT") }}
+                whole={{ text: flat(ceiling), label: t("plafond, hors taxes", "ceiling, excluding VAT") }}
                 off={{
                   share: grant,
                   text: pct(grant),
                   label: t("payés par France 2030", "paid by France 2030"),
                 }}
-                left={{ text: eur(net), label: t("à votre charge", "left for you to pay") }}
+                left={{ text: flat(net), label: t("à votre charge", "left for you to pay") }}
               />
             </Fig>
             <Fig
@@ -486,8 +491,8 @@ export function projectCost(r: Reader): Section[] {
               <Areas
                 label={t("Capital-risque", "Venture capital")}
                 items={[
-                  square("vc-2025", r.value("cout-05"), usd(r.value("cout-05")), "2025", t("capital-risque", "venture capital"), "cout-05", "focus"),
-                  square("vc-2024", r.value("cout-05", "valueOutput"), usd(r.value("cout-05", "valueOutput")), "2024", t("capital-risque", "venture capital"), "cout-05"),
+                  square("vc-2025", r.value("cout-05"), billions(r.value("cout-05")), "2025", t("capital-risque", "venture capital"), "cout-05", "focus"),
+                  square("vc-2024", r.value("cout-05", "valueOutput"), billions(r.value("cout-05", "valueOutput")), "2024", t("capital-risque", "venture capital"), "cout-05"),
                 ]}
               />
             </Fig>
@@ -562,7 +567,7 @@ export function projectCost(r: Reader): Section[] {
               fr={r.fr}
               label={t("Dépenses par poste", "Spending by line")}
               columns={["2026", "2027"]}
-              scales={logAndLinear(slopes.flatMap((s) => s.cells.map((c) => c.v)), usd)}
+              scales={logAndLinear(slopes.flatMap((s) => s.cells.map((c) => c.v)), billions)}
               lines={slopes}
             />
           </Fig>
@@ -580,8 +585,8 @@ export function projectCost(r: Reader): Section[] {
               <Areas
                 label={t("Prix d’un million de tokens", "Price of a million tokens")}
                 items={[
-                  square("t-2022", tokensBefore, r.usd(tokensBefore, 0), before, t("par million de tokens", "per million tokens"), "cout-15"),
-                  square("t-2024", tokensNow, r.usd(tokensNow), now, t("par million de tokens", "per million tokens"), "cout-15", "focus"),
+                  square("t-2022", tokensBefore, r.price(tokensBefore, r.money("cout-15"), 0), before, t("par million de tokens", "per million tokens"), "cout-15"),
+                  square("t-2024", tokensNow, r.price(tokensNow, r.money("cout-15")), now, t("par million de tokens", "per million tokens"), "cout-15", "focus"),
                 ]}
               />
             </Fig>
@@ -601,7 +606,7 @@ export function projectCost(r: Reader): Section[] {
             >
               <Scenario
                 fr={r.fr}
-                unit="$"
+                unit={r.money("cout-15")}
                 after={t("par mois", "per month")}
                 focus="t-2024"
                 dial={{
@@ -873,10 +878,10 @@ export function projectCost(r: Reader): Section[] {
               rows={["cout-25"]}
               title={t(
                 <>
-                  Une tâche à <N>{r.usd(r.value("cout-25"), 0)}</N>
+                  Une tâche à <N>{r.price(r.value("cout-25"), r.money("cout-25"), 0)}</N>
                 </>,
                 <>
-                  A <N>{r.usd(r.value("cout-25"), 0)}</N> task
+                  A <N>{r.price(r.value("cout-25"), r.money("cout-25"), 0)}</N> task
                 </>,
               )}
               lede={t(

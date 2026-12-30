@@ -1,6 +1,6 @@
 "use client";
 import { useState, type CSSProperties } from "react";
-import { num, price } from "@/lib/data-format";
+import { num, price, type Currency } from "@/lib/data-format";
 import { closest, monthlyCost, readings } from "@/lib/data-viz";
 import { Dial, Glyph, Segments, Tip, describe, useMarks, type TipData } from "./core";
 
@@ -29,11 +29,14 @@ const DIAL = { input: volumes(1, 1000), output: volumes(0.5, 250) };
  */
 export function Bill({
   fr,
+  currency,
   models,
   presets,
   caveat,
 }: {
   fr: boolean;
+  /** Of the published rates, hence of the bill. */
+  currency: Currency;
   models: Model[];
   presets: Preset[];
   caveat: React.ReactNode;
@@ -41,7 +44,7 @@ export function Bill({
   const [use, setUse] = useState({ input: presets[1].input, output: presets[1].output });
   const [followed, setFollowed] = useState(models[0].id);
   const cost = (m: Model) => monthlyCost(m, use);
-  const usd = (v: number) => price(v, fr, { min: 2 });
+  const money = (v: number) => price(v, fr, { currency });
   const sorted = [...models].sort((a, b) => cost(a) - cost(b));
   const order = sorted.map((m) => m.id);
   const most = cost(sorted[sorted.length - 1]);
@@ -55,9 +58,9 @@ export function Bill({
     title: m.name,
     group: m.provider,
     rows: [
-      [fr ? "Lecture" : "Reading", usd(use.input * m.input)],
-      [fr ? "Écriture" : "Writing", usd(use.output * m.output)],
-      [fr ? "Total simulé" : "Simulated total", usd(cost(m))],
+      [fr ? "Lecture" : "Reading", money(use.input * m.input)],
+      [fr ? "Écriture" : "Writing", money(use.output * m.output)],
+      [fr ? "Total simulé" : "Simulated total", money(cost(m))],
     ],
   });
   return (
@@ -135,7 +138,7 @@ export function Bill({
                   <i className="dh-bar" />
                 </div>
                 <p className="dh-value">
-                  <b>{usd(cost(m))}</b> {month}
+                  <b>{money(cost(m))}</b> {month}
                 </p>
                 {active && <Tip tip={tip(m)} />}
               </div>

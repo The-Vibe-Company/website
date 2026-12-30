@@ -1,7 +1,19 @@
-/* The first screen of a dataset: a drawing fills it, the title stands on it,
-   and one reading hangs from one point of the data by an orange line. */
+/* The first screen of a dataset: the title, the drawing of its data, and one
+   reading that hangs from one point of the drawing by an orange line. Each has
+   its own room: no line runs behind the title, none under the reading. */
 
 .dh-cover {
+  /* `--w` is the longest line of the title, in em: two lines at most. */
+  --edge: 1.5rem;
+  --name: min(
+    clamp(2.6rem, 6.4svh, 3.7rem),
+    13.6vw,
+    (100vw - 2 * var(--edge)) / var(--w)
+  );
+  --num: clamp(3rem, min(18vw, 8.4svh), 5.4rem);
+  /* A short phone gives its height to the drawing, not to the gaps. */
+  --air: clamp(0.6rem, 4.6svh - 1.3rem, 1.15rem);
+  --touch: clamp(2.4rem, 5.3svh, 2.75rem);
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - var(--nav));
@@ -12,29 +24,31 @@
   padding-block: 0;
   width: 100%;
 }
+/* On a phone the drawing takes what the words leave of the first screen. */
 .dh-cover-top {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav));
 }
 .dh-cover-top > .dh-in {
-  padding-top: 1.5rem;
+  padding-top: calc(var(--air) * 1.3);
 }
 .dh-cover h1 {
-  margin-top: 1.1rem;
-  font-size: clamp(2.9rem, 13.6vw, 3.7rem);
+  margin-top: var(--air);
+  max-width: calc(var(--w) * 1em);
+  font-size: var(--name);
   line-height: 0.88;
   letter-spacing: -0.065em;
 }
-.dh-cover h1[data-long] {
-  font-size: clamp(2.7rem, 12.3vw, 3.5rem);
-}
 .dh-cover .dh-hero-lede {
-  margin-top: 1.4rem;
+  margin-top: var(--air);
 }
 .dh-cover .dh-sign {
-  margin-top: 0.5rem;
+  margin-top: calc(var(--air) * 0.45);
 }
 .dh-cover .dh-actions {
-  margin-top: 1.4rem;
+  margin-top: var(--air);
 }
 .dh-cover .dh-btn {
   background: #0c0c0d;
@@ -42,34 +56,41 @@
 
 /* The drawing. Thin chalk lines, one of them orange. */
 .dh-flag {
+  container-type: inline-size;
   position: relative;
-  margin-top: 1.25rem;
-  overflow: hidden;
-  overflow: clip;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* The names over the drawing stand in the first line of this. */
+  padding: clamp(1.6rem, var(--air) * 1.7, 2rem) var(--edge) 0;
 }
-/* On a phone the part that runs behind the title is left out of the frame. */
-.dh-flag-in {
-  --foot: 1rem;
+/* Lines that cross the whole screen: only the words keep to the margins. */
+.dh-flag[data-bleed] {
+  padding-inline: 0;
+}
+.dh-flag-plot {
+  container-type: size;
   position: relative;
-  height: clamp(20rem, 48svh, 25rem);
-  margin-left: -42.857%;
+  flex: 1 0 clamp(6rem, 14.5svh, 8rem);
 }
-/* The lamp of the brand, low, under the point the page is about. */
-.dh-flag-in::before {
+/* Chart paper and the lamp of the brand, inside the room of the drawing. */
+.dh-flag-plot::before {
   content: "";
   position: absolute;
-  left: calc(var(--fx) * 1%);
-  top: 62%;
-  width: 46rem;
-  height: 34rem;
-  translate: -50% -50%;
-  background: radial-gradient(closest-side, rgb(242 115 19 / 0.15), transparent);
+  inset: 0 0 -115%;
+  background:
+    radial-gradient(closest-side at 50% 58%, rgb(242 115 19 / 0.2), transparent),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 100%;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  pointer-events: none;
 }
-.dh-flag-in > svg {
+.dh-flag-plot > svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 .dh-flag path {
   fill: none;
@@ -126,16 +147,12 @@
 /* A stack of dashes: the dash is the width of the column. */
 .dh-flag path[data-dash] {
   stroke: rgb(244 243 239 / 0.62);
-  stroke-width: 2.1vw;
+  stroke-width: 2.7cqi;
   stroke-dasharray: 2 5;
 }
 .dh-flag path[data-dash][data-tone="focus"] {
   stroke: var(--focus);
-  stroke-width: 2.1vw;
   stroke-dasharray: 4 3;
-}
-.dh-flag [data-rings] {
-  scale: 0.62;
 }
 /* The line under the reader's hand, in the spectrum below. */
 .dh-flag:has([data-lit]) svg path {
@@ -149,76 +166,80 @@
   stroke-width: 3;
 }
 
-/* Names and values at the end of a line. */
+/* Names and values at the end of a line. Centred ones stop at the edges. */
 .dh-flag-tags span {
+  --tx: clamp(var(--x) * -1cqi, -50%, (100 - var(--x)) * 1cqi - 100%);
   position: absolute;
   left: calc(var(--x) * 1%);
   top: calc(var(--y) * 1%);
-  translate: -50% -50%;
+  translate: var(--tx) -50%;
   padding: 0.15rem 0.35rem;
-  font: 500 0.6875rem/1.2 var(--mono);
+  font: 500 var(--small)/1.2 var(--mono);
   white-space: nowrap;
   color: #c9c7c1;
   background: #0c0c0d;
 }
-.dh-flag-tags span[data-end] {
-  translate: -100% -50%;
+.dh-flag-tags span[data-align="start"] {
+  --tx: 0%;
+}
+.dh-flag-tags span[data-align="end"] {
+  --tx: -100%;
 }
 .dh-flag-tags span[data-over] {
-  translate: -50% calc(-100% - 5px);
-}
-.dh-flag-tags span[data-end][data-over] {
-  translate: -100% calc(-100% - 5px);
+  translate: var(--tx) calc(-100% - 5px);
 }
 .dh-flag-tags span[data-tone="twin"] {
   color: var(--twin-text);
 }
 
-/* The reading, and the line it hangs from. */
-.dh-flag-drop {
+/* The line from the point of the drawing, then the reading beside it. */
+.dh-flag-drop,
+.dh-lead::before {
+  content: "";
   position: absolute;
-  left: calc(var(--fx) * 1%);
-  top: calc(var(--fy) * 1%);
-  bottom: var(--foot);
+  bottom: 0;
   width: 2px;
   margin-left: -1px;
   background: var(--focus);
 }
-.dh-lead {
-  position: absolute;
+.dh-flag-drop {
   left: calc(var(--fx) * 1%);
-  right: 1.25rem;
-  bottom: var(--foot);
-  padding-left: 0.9rem;
+  top: calc(var(--fy) * 1%);
 }
+.dh-lead {
+  --room: calc(1cqi * (100 - var(--fx)) - 2.4rem);
+  position: relative;
+  margin-left: calc(var(--fx) * 1%);
+  padding: calc(var(--air) * 1.15) 1.25rem 0 0.9rem;
+}
+.dh-lead::before {
+  left: 0;
+  top: 0;
+}
+/* As large as the screen allows, or as its characters hold in their room. */
 .dh-lead b {
   display: block;
-  font-size: clamp(3.5rem, 18vw, 5.4rem);
+  font-size: min(var(--num), var(--room) / var(--len));
   font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.075em;
   white-space: nowrap;
-  /* Lines pass behind the reading, never through it. */
-  text-shadow: 0 0 1.2rem #0c0c0d, 0 0 0.5rem #0c0c0d;
 }
 .dh-lead b small {
-  margin-left: 0.28em;
   font-size: 0.34em;
   font-weight: 500;
   letter-spacing: -0.04em;
+  word-spacing: 0.077em;
   color: var(--soft-foreground);
 }
 .dh-lead b small[data-pre] {
-  margin: 0 0.06em 0 0;
+  margin-right: 0.06em;
 }
 .dh-lead b small[data-tight] {
   margin-left: 0.08em;
 }
-.dh-lead :is(p, a) {
-  text-shadow: 0 0 0.6rem #0c0c0d, 0 0 0.3rem #0c0c0d;
-}
 .dh-lead p {
-  margin-top: 1rem;
+  margin-top: calc(var(--air) * 0.87);
   max-width: 21rem;
   font-size: 0.9375rem;
   line-height: 1.35;
@@ -227,7 +248,7 @@
 .dh-lead a {
   display: inline-block;
   margin-top: 0.35rem;
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-lead a:hover {
@@ -236,85 +257,77 @@
 .dh-lead time {
   white-space: nowrap;
 }
-.dh-flag[data-side="left"] .dh-lead {
-  left: auto;
-  right: calc(100% - var(--fx) * 1%);
-  padding: 0 0.9rem 0 0;
+.dh-flag[data-left] .dh-lead {
+  --room: calc(1cqi * var(--fx) - 2.4rem);
+  margin: 0 calc(100% - var(--fx) * 1%) 0 0;
+  padding-inline: 1.25rem 0.9rem;
   text-align: right;
 }
-.dh-flag[data-side="left"] .dh-lead p {
-  max-width: min(21rem, 72vw);
+.dh-flag[data-left] .dh-lead::before {
+  left: auto;
+  right: 0;
+  margin-right: -1px;
+}
+.dh-flag[data-left] .dh-lead p {
   margin-left: auto;
-}
-/* Above its column: the line goes down to it. */
-.dh-flag[data-side="above"] .dh-flag-drop {
-  top: auto;
-  bottom: calc(100% - var(--fy) * 1%);
-  height: 7rem;
-}
-.dh-flag[data-side="above"] .dh-lead {
-  bottom: calc(100% - var(--fy) * 1% + 1.75rem);
-}
-@media (max-width: 1023px) {
-  .dh-cover .dh-actions {
-    gap: 0.6rem;
-  }
-  .dh-cover .dh-files {
-    gap: 0.9rem;
-  }
-  .dh-flag-tags [data-wide] {
-    display: none;
-  }
-  .dh-flag[data-fit="whole"] .dh-flag-in > svg {
-    height: 70%;
-  }
-  .dh-flag[data-side="above"] .dh-lead p {
-    max-width: 10rem;
-  }
-}
-/* At the centre of the rings. */
-.dh-flag[data-side="around"] .dh-flag-drop {
-  display: none;
-}
-.dh-flag[data-side="around"] .dh-lead {
-  top: calc(var(--fy) * 1%);
-  right: auto;
-  bottom: auto;
-  padding: 0;
-  translate: -50% -36%;
-  text-align: center;
-}
-.dh-flag:is([data-side="around"], [data-fit="whole"]) .dh-lead :is(p, a) {
-  width: fit-content;
-  padding: 0.1rem 0.5rem;
-  background: #0c0c0d;
-}
-.dh-flag[data-fit="whole"] .dh-lead :is(p, a) {
-  display: block;
-  max-width: 17.5rem;
-  margin-left: -0.5rem;
-}
-.dh-flag[data-fit="whole"] .dh-lead a {
-  margin-top: 0;
-}
-.dh-flag[data-side="around"] .dh-lead :is(p, a) {
-  margin-inline: auto;
-}
-.dh-flag[data-side="around"] .dh-lead a {
-  display: block;
-  margin-top: 0;
 }
 .dh-flag figcaption {
   position: relative;
-  margin-inline: 1.5rem;
-  padding-block: 0.55rem;
+  margin-top: calc(var(--air) * 0.9);
+  padding-block: 0.5rem;
   border-top: 1px solid var(--line);
-  font: 0.6875rem/1.45 var(--mono);
+  font: var(--small)/1.45 var(--mono);
   color: var(--muted-foreground);
 }
+.dh-flag[data-bleed] figcaption {
+  margin-inline: var(--edge);
+}
+@media (max-width: 1023px) {
+  .dh-cover .dh-hero-lede {
+    font-size: clamp(1rem, 2.15svh, 1.125rem);
+  }
+  .dh-cover .dh-actions {
+    gap: 0.6rem;
+  }
+  .dh-cover :is(.dh-btn, .dh-btn-main) {
+    min-height: var(--touch);
+    padding-block: 0.4rem;
+  }
+  .dh-cover .dh-files {
+    gap: 0.9rem;
+    line-height: var(--touch);
+  }
+}
+/* The button and the files share a line from 360px. */
+@media (max-width: 639px) {
+  .dh-cover .dh-actions {
+    gap: 0.5rem;
+  }
+  .dh-cover .dh-btn-main {
+    padding-inline: 0.8rem;
+  }
+  .dh-cover .dh-files {
+    gap: 0.7rem;
+    padding-inline: 0.25rem 0;
+  }
+}
 @media (min-width: 768px) {
-  .dh-flag figcaption {
-    margin-inline: 2.5rem;
+  .dh-cover {
+    --edge: 2.5rem;
+  }
+}
+/* A narrow drawing: names side by side would meet, every other one steps up. */
+@container (max-width: 31rem) {
+  .dh-flag-plot:has([data-step]) {
+    margin-top: 1.25rem;
+  }
+  .dh-flag-tags span[data-over][data-step] {
+    translate: var(--tx) calc(-200% - 6px);
+  }
+}
+@container (max-height: 9.4rem) {
+  .dh-flag-tags span[data-minor] {
+    display: none;
   }
 }
 
@@ -334,40 +347,36 @@
 }
 
 @media (min-width: 640px) {
-  .dh-cover :is(h1, h1[data-long]) {
-    font-size: clamp(3.7rem, 10vw, 6rem);
+  .dh-cover {
+    --name: min(6rem, 10vw, (100vw - 2 * var(--edge)) / var(--w));
   }
 }
 @media (min-width: 1024px) {
+  /* Side by side: the drawing starts where the longest line of the title ends,
+     or where the buttons do, and runs to the edge of the screen. */
   .dh-cover {
-    --name: clamp(3.7rem, min(8.9vw, 17svh), 9.2rem);
-    --num: clamp(5rem, min(11.4vw, 19svh), 12rem);
-  }
-  .dh-cover:has(h1[data-long]) {
-    --name: clamp(3.7rem, min(8.4vw, 16.5svh), 8.7rem);
+    --edge: max(4rem, 50vw - 41rem);
+    --name: clamp(3.7rem, min(8.9vw, 17svh, 56vw / var(--w)), 9.2rem);
+    --num: min(11.4vw, 19svh, 12rem);
+    --words: max(var(--w) * var(--name), 30rem);
   }
   .dh-cover-top {
-    display: flex;
     flex: 1;
-    /* A line of title, then the reading: the two never meet. */
-    min-height: calc(var(--name) + 0.8 * var(--num) + 7svh + 9.5rem);
+    display: grid;
+    grid-template-columns: calc(var(--edge) + var(--words)) minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 3vw, 4rem);
+    min-height: 0;
+    padding-bottom: 2rem;
   }
   .dh-cover-top > .dh-in {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
-    padding-top: clamp(1rem, 2.7svh, 2.25rem);
-    padding-bottom: 3.1rem;
-    pointer-events: none;
+    max-width: none;
+    margin: 0;
+    padding: clamp(1rem, 2.7svh, 2.25rem) 0 1.1rem var(--edge);
   }
-  .dh-cover-top > .dh-in > * {
-    pointer-events: auto;
-    width: fit-content;
-  }
-  .dh-cover :is(h1, h1[data-long]) {
+  .dh-cover h1 {
     margin-top: clamp(0.75rem, 1.9svh, 1.4rem);
-    font-size: var(--name);
     line-height: 0.86;
   }
   .dh-cover .dh-hero-lede {
@@ -377,65 +386,34 @@
   .dh-cover .dh-actions {
     margin-top: auto;
     padding-top: 1rem;
-    max-width: 30rem;
   }
   .dh-flag {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    pointer-events: none;
-  }
-  .dh-flag-in {
-    --foot: clamp(1rem, 2.4svh, 1.6rem);
-    position: absolute;
-    inset: 0 0 2rem;
-    height: auto;
-    margin: 0;
-  }
-  .dh-flag-in > svg {
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.26) 34%, #000 60%);
-  }
-  .dh-flag[data-fit="whole"] .dh-flag-in > svg {
-    width: calc(100% - max(4rem, 50vw - 41rem));
-    mask-image: none;
-  }
-  .dh-flag [data-rings] {
-    scale: 1;
-  }
-  .dh-flag path[data-dash],
-  .dh-flag path[data-dash][data-tone="focus"] {
-    stroke-width: 1.35vw;
+    position: static;
+    padding: clamp(1.75rem, 3.6svh, 2.75rem) 4rem 1.1rem 0;
   }
   .dh-lead {
-    right: 2rem;
-    padding-left: 1.4rem;
+    padding: 1.6rem 1rem 0 1.4rem;
   }
-  .dh-lead a {
-    pointer-events: auto;
-  }
-  .dh-lead b {
-    font-size: var(--num);
+  .dh-flag[data-left] .dh-lead {
+    padding-inline: 0 1.4rem;
   }
   .dh-lead p {
     margin-top: 1.35rem;
     max-width: 25rem;
     font-size: 1rem;
   }
-  .dh-flag[data-side="left"] .dh-lead {
-    padding-right: 1.4rem;
+  .dh-flag-plot {
+    flex-basis: 9rem;
   }
-  .dh-flag[data-side="above"] .dh-lead p {
-    max-width: 19rem;
-  }
-  .dh-flag figcaption {
+  .dh-flag:is(*, [data-bleed]) figcaption {
     position: absolute;
-    inset: auto max(4rem, 50vw - 41rem) 0;
+    inset: auto var(--edge) 0;
     margin: 0;
   }
 }
 @media (min-width: 1280px) {
-  .dh-cover .dh-actions {
-    max-width: none;
+  .dh-cover {
+    --words: max(var(--w) * var(--name), 40rem);
   }
 }
 /* A laptop: the strip and the spectrum keep to what is left of the screen. */
@@ -460,13 +438,18 @@
 
 /* The drawing is plotted once, from left to right. It is whole without it. */
 @media (prefers-reduced-motion: no-preference) {
-  .dh-flag-in > svg,
+  .dh-flag-plot > svg,
   .dh-flag-tags {
     animation: dh-plot 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
   }
-  .dh-flag-drop {
-    animation: dh-drop 0.7s cubic-bezier(0.3, 0.1, 0.2, 1) 0.75s backwards;
+  .dh-flag-drop,
+  .dh-lead::before {
+    animation: dh-drop 0.35s ease-in 0.75s backwards;
     transform-origin: top;
+  }
+  .dh-lead::before {
+    animation-timing-function: ease-out;
+    animation-delay: 1.1s;
   }
   .dh-flag path {
     transition: stroke 160ms, opacity 160ms;
@@ -474,7 +457,10 @@
 }
 @keyframes dh-plot {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-3rem 100% -3rem 0);
+  }
+  to {
+    clip-path: inset(-3rem 0);
   }
 }
 @keyframes dh-drop {

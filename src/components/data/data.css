@@ -22,6 +22,8 @@
 }
 .dh {
   --mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Legends, sources and marks of the charts: 11px on a phone, 12px beyond. */
+  --small: 0.6875rem;
   --nav: 64px;
   font-variant-numeric: tabular-nums;
   overflow-x: clip;
@@ -38,6 +40,11 @@
   --twin-text: #2a63c4;
   --raise: #fbfaf7;
   --veil: rgb(251 250 247 / 0.7);
+}
+@media (min-width: 768px) {
+  .dh {
+    --small: 0.75rem;
+  }
 }
 @media (min-width: 1024px) {
   .dh {
@@ -188,9 +195,6 @@
   text-wrap: balance;
   max-width: 11ch;
 }
-.dh-hero h1[data-long] {
-  max-width: 14ch;
-}
 .dh-hero-lede {
   font-size: clamp(1.125rem, 1.5vw, 1.4rem);
   line-height: 1.45;
@@ -226,21 +230,29 @@
   border-left: 2px solid var(--focus);
 }
 .dh-kpi b {
-  font: 500 clamp(1.75rem, 4.1vw, 3.9rem) / 1 var(--mono);
+  --size: clamp(min(1.75rem, 7.2vw), 4.1vw, 3.9rem);
+  font: 500 var(--size) / 1 var(--mono);
   letter-spacing: -0.075em;
   white-space: nowrap;
 }
 .dh-kpi b small {
   font-size: 0.52em;
   letter-spacing: -0.03em;
+  word-spacing: -0.17em;
   color: var(--soft-foreground);
-  margin-inline: 0.4em 0.12em;
+  margin-right: 0.12em;
 }
-.dh-kpi b small[data-pre] {
-  margin-inline: 0 0.12em;
+/* The longest reading of the strip keeps to its tile, level with the others. */
+.dh-kpi b:has(> small[data-year]) {
+  font-size: calc(var(--size) * 0.9);
+  line-height: calc(1 / 0.9);
+}
+/* In mono a full stop has a cell of its own: it is brought back to its word. */
+.dh-mark {
+  margin-inline: -0.17em -0.1em;
 }
 .dh-kpi b small[data-mid] {
-  margin-inline: 0.4em;
+  margin-right: 0;
 }
 .dh-kpi b small[data-tight] {
   margin-left: 0.12em;
@@ -255,7 +267,7 @@
 .dh-kpi a {
   margin-top: auto;
   padding-top: 0.6rem;
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   letter-spacing: 0.02em;
   color: var(--muted-foreground);
 }
@@ -323,7 +335,7 @@
   justify-content: space-between;
   gap: 0.25rem 2rem;
   padding-block: 0.7rem 1.4rem;
-  font: 0.6875rem/1.5 var(--mono);
+  font: var(--small)/1.5 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-spectrum .dh-tip {
@@ -510,7 +522,7 @@
   gap: 0.2rem 1.25rem;
   padding: 0.75rem 1.1rem;
   border-top: 1px solid var(--line);
-  font: 0.6875rem/1.6 var(--mono);
+  font: var(--small)/1.6 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-fig figcaption a {
@@ -580,7 +592,7 @@
   border-top: 1px solid var(--line);
 }
 .dh-data thead th {
-  font: 0.6875rem/1.5 var(--mono);
+  font: var(--small)/1.5 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-data td:nth-child(2) {
@@ -886,7 +898,7 @@
   color: var(--foreground);
 }
 .dh-chip small {
-  font: 0.6875rem/1 var(--mono);
+  font: var(--small)/1 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-chip[aria-pressed="true"] small {
@@ -1065,7 +1077,7 @@
     display: grid;
     justify-items: center;
     gap: 0.9rem;
-    font: 0.6875rem/1 var(--mono);
+    font: var(--small)/1 var(--mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted-foreground);

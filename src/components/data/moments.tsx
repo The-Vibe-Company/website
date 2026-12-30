@@ -27,7 +27,7 @@ const kit = (r: Reader) => {
       ...amount(id, { unit: "%", max: 1 }),
       share: r.value(id),
     }),
-    price: (id: string, min = 2) => amount(id, { unit: "$", min }),
+    price: (id: string, min = 2) => amount(id, { ...r.money(id), min }),
     /** A figure the row only gives in its sentence. */
     said: (id: string, template: string, unit: Unit): Moment => {
       const [v] = r.read(id, "figure", template);
@@ -64,7 +64,7 @@ export const MOMENTS: Record<string, (r: Reader) => Record<string, Moment>> = {
   },
   "prix-intelligence-ia": (r) => {
     const blended = (id: string) =>
-      kit(r).said(id, "# $ blendé 3:1", { unit: "$", min: 2 });
+      kit(r).said(id, "# $ blendé 3:1", { ...r.money(id), min: 2 });
     return {
       "frontiere-pareto": blended("pareto-01"),
       "hors-frontiere-haut-indice": blended("pareto-02"),
@@ -129,17 +129,11 @@ export const MOMENTS: Record<string, (r: Reader) => Record<string, Moment>> = {
     };
   },
   "ia-souveraine": (r) => {
-    const { amount } = kit(r);
+    const { amount, price } = kit(r);
     return {
       "supercalculateurs-calcul": amount("souv-04"),
-      "investissements-publics-prives": amount("souv-11", {
-        unit: "€",
-        scale: "B",
-      }),
-      "ai-act-calendrier-sanctions": amount("souv-22", {
-        unit: "€",
-        scale: "M",
-      }),
+      "investissements-publics-prives": price("souv-11", 0),
+      "ai-act-calendrier-sanctions": price("souv-22", 0),
       "cloud-secnumcloud-cnil": amount("souv-25"),
     };
   },

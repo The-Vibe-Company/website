@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
+import { iso } from "@/components/data/figures";
 import { calendarDate } from "./data-format";
 import { dataFor } from "./data-hub";
+import { reader } from "./data-reader";
 import { body, decoded, locales, render } from "./data-test-kit";
 
 /*
@@ -73,3 +75,20 @@ describe("verified date", () => {
       });
   }
 });
+
+for (const locale of locales)
+  test(`${locale}: the last release is set large, its full stop beside its month`, () => {
+    const { hub, datasets } = dataFor(locale);
+    const releases = datasets.find((data) =>
+      data.chapters.some(({ stats }) => stats.some(({ id }) => id === "rel-19")),
+    )!;
+    const expected = calendarDate(iso(reader(releases).row("rel-19")), locale === "fr");
+    for (const { slug } of [hub, releases]) {
+      // In mono a full stop takes a cell of its own: it carries a mark to close up.
+      const large = render(body(slug, locale), locale)
+        .split("<b>")
+        .map((part) => part.split("</b>")[0])
+        .filter((part) => part.includes('class="dh-mark"'));
+      expect(large.map((part) => decoded(part.replace(/<[^>]*>/g, "")))).toEqual([expected]);
+    }
+  });

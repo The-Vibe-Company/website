@@ -3,9 +3,10 @@ import { ArrowDown } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { dataFor, downloadUrl, extensions } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
+import { titleWidth } from "@/lib/em-width";
 import { CopyButton } from "../CopyButton";
 import { KPIS } from "../figures";
-import { Day, Kpis, Whole } from "../parts";
+import { Day, Kpis, Parts, room, Whole } from "../parts";
 import { Cue } from "../Shell";
 import { Spectrum } from "../Spectrum";
 import { spectrum } from "../spectra";
@@ -13,26 +14,30 @@ import { FLAGSHIPS, type Flagship } from "./flagships";
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
 const names = (source: string) => source.replaceAll(" ; ", ", ");
+/** `letter-spacing` of the title, in em, as hero.css sets it. */
+const TRACKING = -0.065;
 
 /** The drawing of the page, and the one reading that hangs from it. */
 function Flag({ r, flag }: { r: Reader; flag: Flagship }) {
-  const { lead, at, fit, side, tags = [] } = flag;
+  const { lead, at, tags = [] } = flag;
   const { source, checkedAt } = r.row(lead.id);
   return (
     <figure
       className="dh-flag"
-      data-fit={fit}
-      data-side={side}
-      style={vars({ "--fx": at.x / 10, "--fy": at.y / 10 })}
+      data-bleed={flag.bleed || undefined}
+      data-left={flag.left || undefined}
+      style={vars({
+        "--fx": at.x / 10,
+        "--fy": at.y / 10,
+        "--len": room(lead.value),
+      })}
     >
-      <div className="dh-flag-in">
+      <div className="dh-flag-plot">
         <svg
           role="img"
           aria-label={flag.label}
-          {...(!fit && {
-            viewBox: "0 0 1000 1000",
-            preserveAspectRatio: "none",
-          })}
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
         >
           {flag.art}
         </svg>
@@ -40,9 +45,10 @@ function Flag({ r, flag }: { r: Reader; flag: Flagship }) {
           {tags.map((tag, i) => (
             <span
               key={i}
-              data-end={tag.end || undefined}
+              data-align={tag.align}
               data-over={tag.over || undefined}
-              data-wide={tag.wide || undefined}
+              data-step={tag.step || undefined}
+              data-minor={tag.minor || undefined}
               data-tone={tag.tone}
               style={vars({ "--x": tag.x / 10, "--y": tag.y / 10 })}
             >
@@ -51,15 +57,17 @@ function Flag({ r, flag }: { r: Reader; flag: Flagship }) {
           ))}
         </div>
         <i aria-hidden className="dh-flag-drop" />
-        <div className="dh-lead">
-          <b>{lead.value}</b>
-          <p>
-            <Whole>{lead.label}</Whole>
-          </p>
-          <a href={"#" + lead.id}>
-            {names(source)} <time dateTime={checkedAt}>{checkedAt}</time>
-          </a>
-        </div>
+      </div>
+      <div className="dh-lead">
+        <b>
+          <Parts {...lead.value} />
+        </b>
+        <p>
+          <Whole>{lead.label}</Whole>
+        </p>
+        <a href={"#" + lead.id}>
+          {names(source)} <time dateTime={checkedAt}>{checkedAt}</time>
+        </a>
       </div>
       <figcaption>{flag.caption}</figcaption>
     </figure>
@@ -77,7 +85,11 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
     .filter((kpi) => kpi.id !== flag.lead.id)
     .slice(0, 3);
   return (
-    <header className="dh-hero dh-cover dh-paper">
+    <header
+      className="dh-hero dh-cover"
+      // The drawing starts where the title ends, whatever the title says.
+      style={vars({ "--w": +titleWidth(title, TRACKING).toFixed(3) })}
+    >
       <Cue fr={fr} href="#studio" />
       <div className="dh-cover-top">
         <div className="dh-in">
@@ -87,7 +99,7 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
             {t(" · Vérifié le ", " · Verified ")}
             <Day iso={data.version} fr={fr} />
           </p>
-          <h1 data-long={title.length > 24 || undefined}>{title}</h1>
+          <h1>{title}</h1>
           <p className="dh-hero-lede">
             {entry?.description ?? data.seoDescription}
           </p>

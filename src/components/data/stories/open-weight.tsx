@@ -1,4 +1,5 @@
 import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
+import { currencyOf, type Scale } from "@/lib/data-format";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import { ChapterHead } from "../chapter";
@@ -12,7 +13,6 @@ import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 export function openWeight(r: Reader): Section[] {
   const { t } = r;
   const billions = (v: number) => inBillions(r, v);
-  const usd = (v: number) => r.usd(v, 2, 3);
   const row = (id: string) => r.row(id);
 
   // Index, speed, cost of a task and size, for the seven models tested.
@@ -25,6 +25,12 @@ export function openWeight(r: Reader): Section[] {
     "ow-25": ["ow-03", "Coût moyen de # $ par tâche"],
     "ow-26": ["ow-10", "et # $ par tâche"],
   };
+  // A task gives its currency in a note, an API in its unit.
+  const currency = currencyOf(
+    ...Object.values(cost).map(([, template]) => template),
+    ...r.rows("couts-api-serverless").map(({ unit }) => unit),
+  );
+  const price = (v: number) => r.price(v, { currency }, 2, 3);
   const tested = Object.entries(cost).map(([id, [size, template]]) => {
     const s = row(id);
     return {
@@ -53,7 +59,7 @@ export function openWeight(r: Reader): Section[] {
       cells: [
         { value: m.index, text: r.n(m.index) },
         { value: m.speed, text: speed(m.speed) },
-        { value: m.cost, text: usd(m.cost) },
+        { value: m.cost, text: price(m.cost) },
         { value: m.total, text: billions(m.total) },
       ],
     }),
@@ -68,6 +74,8 @@ export function openWeight(r: Reader): Section[] {
   const [revenue] = r.read("ow-17", "label", "dépassant # milliard $ sur 12 mois");
   const [kimiUsers, kimiSales] = r.read("ow-18", "label", "au-delà de #M MAU ou #M $ mensuels");
   const [llamaUsers] = r.read("ow-19", "label", "au-delà de # millions d'utilisateurs");
+  const sales = (id: string, v: number, scale: Scale) =>
+    r.price(v, { currency: r.currency(id), scale }, 0);
   const gate = (id: string, text: string, extra: Partial<Gate> = {}): Gate => ({
     id,
     name: short(row(id).model),
@@ -93,16 +101,16 @@ export function openWeight(r: Reader): Section[] {
     gate(
       "ow-17",
       t(
-        `Revue de sécurité pour une activité MaaS au-delà de ${r.n(revenue)} milliard $ sur douze mois`,
-        `Safety review for a MaaS business beyond $${r.n(revenue)} billion over twelve months`,
+        `Revue de sécurité pour une activité MaaS au-delà de ${sales("ow-17", revenue, "B")} sur douze mois`,
+        `Safety review for a MaaS business beyond ${sales("ow-17", revenue, "B")} over twelve months`,
       ),
       { other: true },
     ),
     gate(
       "ow-18",
       t(
-        `Attribution visible, aussi exigée au-delà de ${r.n(kimiSales)} M$ par mois`,
-        `Visible attribution, also required beyond $${r.n(kimiSales)}M a month`,
+        `Attribution visible, aussi exigée au-delà de ${sales("ow-18", kimiSales, "M")} par mois`,
+        `Visible attribution, also required beyond ${sales("ow-18", kimiSales, "M")} a month`,
       ),
       { from: kimiUsers },
     ),
@@ -140,7 +148,7 @@ export function openWeight(r: Reader): Section[] {
           rows: [
             [POINTS, r.n(m.index)],
             [SPEED, speed(m.speed)],
-            [COST, usd(m.cost)],
+            [COST, price(m.cost)],
           ],
           note: m.note,
         },
@@ -172,15 +180,15 @@ export function openWeight(r: Reader): Section[] {
     sub,
     shape: r.shape(provider),
     w: input,
-    wText: usd(input),
+    wText: price(input),
     v: output,
-    text: usd(output),
+    text: price(output),
     tip: {
       title: name,
       group: sub,
       rows: [
-        [t("Entrée", "Input"), usd(input)],
-        [t("Sortie", "Output"), usd(output)],
+        [t("Entrée", "Input"), price(input)],
+        [t("Sortie", "Output"), price(output)],
       ],
       note: row(id).note,
     },
@@ -270,7 +278,7 @@ export function openWeight(r: Reader): Section[] {
                   scales: [true, false].map((log) =>
                     axis(
                       tested.map((m) => m.cost),
-                      usd,
+                      price,
                       frame(tested.map((m) => m.cost), log, 0.12),
                       9,
                     ),
@@ -312,11 +320,11 @@ export function openWeight(r: Reader): Section[] {
                 t(
                   <>
                     Mistral 5 Nano file à <N>{speed(nano.speed)}</N>, avec{" "}
-                    <N>{r.n(nano.index)}</N> points et <N>{usd(nano.cost)}</N> par tâche.
+                    <N>{r.n(nano.index)}</N> points et <N>{price(nano.cost)}</N> par tâche.
                   </>,
                   <>
                     Mistral 5 Nano runs at <N>{speed(nano.speed)}</N>, with{" "}
-                    <N>{r.n(nano.index)}</N> points and <N>{usd(nano.cost)}</N> per task.
+                    <N>{r.n(nano.index)}</N> points and <N>{price(nano.cost)}</N> per task.
                   </>,
                 ),
               ],
@@ -432,13 +440,13 @@ export function openWeight(r: Reader): Section[] {
             lede={t(
               <>
                 Mistral 5 Flash et GLM-5.4 ont tous deux <N>{r.n(glm.index)}</N> points.
-                L’un coûte <N>{usd(tested.find((m) => m.id === "ow-22")!.cost)}</N> par
-                tâche, l’autre <N>{usd(glm.cost)}</N>.
+                L’un coûte <N>{price(tested.find((m) => m.id === "ow-22")!.cost)}</N> par
+                tâche, l’autre <N>{price(glm.cost)}</N>.
               </>,
               <>
                 Mistral 5 Flash and GLM-5.4 both score <N>{r.n(glm.index)}</N> points.
-                One costs <N>{usd(tested.find((m) => m.id === "ow-22")!.cost)}</N> per
-                task, the other <N>{usd(glm.cost)}</N>.
+                One costs <N>{price(tested.find((m) => m.id === "ow-22")!.cost)}</N> per
+                task, the other <N>{price(glm.cost)}</N>.
               </>,
             )}
           >
@@ -447,7 +455,7 @@ export function openWeight(r: Reader): Section[] {
               label={t("Classement des modèles à poids ouverts", "Ranking of the open-weight models")}
               tabs={t("Mesure", "Measure")}
               views={[
-                board("cost", COST, t("Coût moyen par tâche", "Average cost per task"), usd),
+                board("cost", COST, t("Coût moyen par tâche", "Average cost per task"), price),
                 board("index", POINTS, "Points", (v) => r.n(v)),
                 board("speed", SPEED, t("Tokens par seconde", "Tokens per second"), (v) => r.n(v)),
               ]}
@@ -488,7 +496,7 @@ export function openWeight(r: Reader): Section[] {
                   rows: rates,
                   scales: logAndLinear(
                     rates.flatMap((x) => [x.v, x.w!]),
-                    usd,
+                    price,
                   ),
                   legend: [
                     { tone: "peer", label: t("Lire (entrée)", "Read (input)") },

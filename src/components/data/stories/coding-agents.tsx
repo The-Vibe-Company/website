@@ -1,5 +1,6 @@
 import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
+import { monthlyUsd } from "@/lib/data-viz";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
 import { ChapterHead } from "../chapter";
@@ -10,7 +11,11 @@ import { Big, Fig, Head, N, Off, Reads, type Section } from "../parts";
 
 export function codingAgents(r: Reader): Section[] {
   const { t } = r;
-  const flat = (v: number) => r.usd(v, 0, 2);
+  // The plans billed in one currency share the charts, the others stay off scale.
+  const currency = r.currency(
+    ...r.data.chapters.flatMap((c) => c.stats as Stat[]).filter(monthlyUsd),
+  );
+  const flat = (v: number) => r.price(v, { currency }, 0, 2);
   const pct = (v: number) => r.pct(v);
   const first = (id: string, field: "figure" | "label" | "note", template: string) =>
     r.read(id, field, template)[0];
@@ -361,7 +366,7 @@ export function codingAgents(r: Reader): Section[] {
           >
             <Scenario
               fr={r.fr}
-              unit="$"
+              unit={{ currency }}
               after={t("/ mois", "/ month")}
               dial={{
                 label: t("Personnes à équiper", "People to equip"),

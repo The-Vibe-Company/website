@@ -73,7 +73,7 @@
   color: var(--foreground);
 }
 .dh-tl-bar small {
-  font: 0.6875rem/1 var(--mono);
+  font: var(--small)/1 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-tl-bar [name="kind"] {
@@ -275,7 +275,7 @@
 .dh-tl-card > a {
   display: inline-block;
   padding-block: 0.35rem;
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-tl-card > a:hover {

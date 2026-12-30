@@ -6,14 +6,14 @@ import { apiPrice, monthlyUsd } from "@/lib/data-viz";
 import {
   compared,
   inBillions,
-  inEuros,
+  inMillions,
   iso,
   KPIS,
   short,
   spending,
   TESTS,
 } from "../figures";
-import type { Kpi } from "../parts";
+import { isSplit, type Kpi, type Split } from "../parts";
 
 /*
  * The first screen of each dataset: one drawing, nine subjects. Every line
@@ -21,9 +21,11 @@ import type { Kpi } from "../parts";
  * the reading of the page hangs from it. All of it is plain SVG in the HTML: no
  * script draws it, delays it or is needed to see it.
  *
- * Stretched drawings live in a box of 1000 by 1000, whatever the screen. Their
- * strokes keep their width (`vector-effect`), and a dot is a line of no length
- * with round ends, so nothing is ever distorted.
+ * Drawings live in a box of 1000 by 1000 stretched to the room they are given,
+ * beside the title or under it, and hold in it whole: nothing of them runs
+ * behind a text or out of the screen. Their strokes keep their width
+ * (`vector-effect`), and a dot is a line of no length with round ends, so
+ * nothing is ever distorted.
  */
 
 /** A name or a value beside a point of the drawing, in thousandths of it. */
@@ -31,24 +33,27 @@ type Tag = {
   x: number;
   y: number;
   text: ReactNode;
-  /** The text ends at the point instead of being centred on it. */
-  end?: boolean;
+  /** The text starts or ends at the point instead of being centred on it. */
+  align?: "start" | "end";
   /** The text stands over the point instead of being level with it. */
   over?: boolean;
-  /** Left out on a narrow screen, where it would not stand clear. */
-  wide?: boolean;
+  /** On a narrow drawing the text steps up a line, clear of its neighbours. */
+  step?: boolean;
+  /** A low drawing has no room for the text between its neighbours. */
+  minor?: boolean;
   tone?: "twin";
 };
 
+type Lead = Omit<Kpi, "value"> & { value: Split };
 export type Flagship = {
-  /** How the drawing meets its box: stretched to it, or whole inside it. */
-  fit?: "whole" | "centre";
   art: ReactNode;
+  /** Its lines run from one edge of the room to the other, past the margins. */
+  bleed?: boolean;
   /** The dominant reading, and the point it hangs from. */
-  lead: Kpi;
+  lead: Lead;
   at: { x: number; y: number };
-  /** Side of the orange line the reading stands on. */
-  side?: "left" | "around" | "above";
+  /** The point is far right: the reading stands on the left of its line. */
+  left?: boolean;
   /** What the drawing shows, for those who do not see it. */
   label: string;
   /** How to read it. */
@@ -56,19 +61,39 @@ export type Flagship = {
   tags?: Tag[];
 };
 
-/** Baseline and height of the drawings: what is under holds the reading. */
-const [TOP, BASE] = [60, 540];
+/** Foot of the drawing: the reading is under it. */
+const BASE = 1000;
 const f = (v: number) => +v.toFixed(1);
-/** Height of a value between the baseline and the top. */
-const up = (v: number, domain: Domain) =>
-  f(BASE - (project(v, domain) / 100) * (BASE - TOP));
+/** Height of a value, from the foot of the drawing up to its top. */
+const up = (v: number, domain: Domain, base = BASE) =>
+  f(base * (1 - project(v, domain) / 100));
 /** From one height to another, without a corner. */
 const bend = (from: number, y1: number, to: number, y2: number) =>
   `C${f((from + to) / 2)} ${y1} ${f((from + to) / 2)} ${y2} ${f(to)} ${y2}`;
 
+/** Of points sorted from the top, those a name can stand beside without a clash. */
+function apart<T>(points: T[], y: (point: T) => number) {
+  const clear = (from: T[], gap: number) =>
+    from.reduce<T[]>((kept, point) => {
+      const last = kept[kept.length - 1];
+      return !kept.length || y(point) - y(last) > gap ? [...kept, point] : kept;
+    }, []);
+  const named = clear(points, 110);
+  const major = clear(named, 140);
+  return named.map((point) => ({
+    point,
+    y: y(point),
+    minor: !major.includes(point),
+  }));
+}
+
 const stats = (r: Reader) => r.data.chapters.flatMap((c) => c.stats as Stat[]);
-const kpi = (r: Reader, key: string, id: string) =>
-  KPIS[key](r).find((k) => k.id === id)!;
+/** The key figure that hangs from the drawing: a number, sized to its room. */
+const leadOf = (r: Reader, id = KPIS[r.key](r)[0].id) => {
+  const lead = KPIS[r.key](r).find((kpi) => kpi.id === id);
+  if (!lead || !isSplit(lead.value)) throw new Error(`No figure to hang: ${id}`);
+  return lead as Lead;
+};
 
 /** API prices: each model climbs from what it reads to what it writes. */
 function pricing(r: Reader): Flagship {
@@ -80,16 +105,16 @@ function pricing(r: Reader): Flagship {
   const domain = frame(
     models.flatMap((m) => [m.valueInput, m.valueOutput]),
     true,
-    0.01,
+    0,
   );
-  const lead = kpi(r, "prix-modeles-ia", "prix-01");
+  const lead = leadOf(r, "prix-01");
   const steps = [...new Set(models.map((m) => m.valueOutput))];
-  const shown = steps.filter(
-    (v, i) => !i || up(v, domain) - up(steps[i - 1], domain) > 34,
-  );
+  const [from, to] = [40, 690];
   return {
+    bleed: true,
     lead,
-    at: { x: 575, y: up(models[0].valueOutput, domain) },
+    left: true,
+    at: { x: to, y: up(models[0].valueOutput, domain) },
     label: r.t(
       "Prix API : une courbe par modèle, du prix lu au prix écrit",
       "API prices: one curve per model, from the price read to the price written",
@@ -103,23 +128,24 @@ function pricing(r: Reader): Flagship {
       .reverse()
       .map(({ m, i }) => {
         const [a, b] = [up(m.valueInput, domain), up(m.valueOutput, domain)];
-        const [from, to] = [250 + 9 * i, 575 + 9 * i];
+        const [start, end] = [from + 13 * i, to + 9 * i];
         return (
           <g
             key={m.id}
             data-row={m.id}
             data-tone={m.id === lead.id ? "focus" : undefined}
           >
-            <path d={`M0 ${a}H${from}${bend(from, a, to, b)}H1000`} />
-            <path data-dot d={`M${to} ${b}h0`} />
+            <path d={`M0 ${a}H${start}${bend(start, a, end, b)}H1000`} />
+            <path data-dot d={`M${end} ${b}h0`} />
           </g>
         );
       }),
-    tags: shown.map((v) => ({
-      x: 955,
-      y: up(v, domain),
-      text: r.usd(v),
-      end: true,
+    tags: apart(steps, (v) => up(v, domain)).map(({ point, y, minor }) => ({
+      x: 975,
+      y,
+      text: r.price(point, r.money(lead.id)),
+      align: "end",
+      minor,
     })),
   };
 }
@@ -138,13 +164,15 @@ function priceIntelligence(r: Reader): Flagship {
     0.02,
   );
   const place = (m: (typeof models)[number]) => ({
-    x: f(330 + 4.6 * project(m.blendedPrice, xs)),
+    x: f(30 + 8.6 * project(m.blendedPrice, xs)),
     y: up(m.intelligenceIndex, ys),
   });
   const best = frontier[frontier.length - 1];
   const edge = frontier.map(place);
   return {
-    lead: kpi(r, "prix-intelligence-ia", best.id),
+    bleed: true,
+    lead: leadOf(r, best.id),
+    left: true,
     at: place(best),
     label: r.t(
       "Prix et score des modèles : la frontière de Pareto en orange",
@@ -177,21 +205,28 @@ function priceIntelligence(r: Reader): Flagship {
         />
       </>
     ),
-    tags: frontier.slice(-3).map((m) => {
-      const { x, y } = place(m);
-      return { x: x - 6, y, text: m.model, end: true, over: true };
-    }),
+    // From the best down: the cheapest are too close to the edge for a name.
+    tags: apart([...frontier].reverse(), (m) => place(m).y)
+      .slice(0, 3)
+      .map(({ point, y, minor }) => ({
+        x: place(point).x - 8,
+        y,
+        text: point.model,
+        align: "end",
+        over: true,
+        minor,
+      })),
   };
 }
 
 /** Benchmarks: every model threads its way through the tests it sat. */
 function benchmarks(r: Reader): Flagship {
   const tests = [
-    { name: "HLE-Diamond", ids: TESTS.hle, x: 400 },
-    { name: "Terminal-Bench 4.1", ids: TESTS.terminal, x: 545 },
-    { name: r.t("Indice AA", "AA index"), ids: TESTS.index, x: 690 },
-    { name: "ARC-AGI-2", ids: TESTS.arc2, x: 818 },
-    { name: "ARC-AGI-3", ids: TESTS.arc3, x: 945 },
+    { name: r.t("Indice AA", "AA index"), ids: TESTS.index, x: 90 },
+    { name: "HLE-Diamond", ids: TESTS.hle, x: 285 },
+    { name: "Terminal-Bench 4.1", ids: TESTS.terminal, x: 510 },
+    { name: "ARC-AGI-2", ids: TESTS.arc2, x: 725 },
+    { name: "ARC-AGI-3", ids: TESTS.arc3, x: 900 },
   ].map((test) => {
     const rows = test.ids.map(r.row);
     return {
@@ -211,8 +246,9 @@ function benchmarks(r: Reader): Flagship {
     // The leader last, over the others.
     .sort((a, b) => Number(a === leader.model) - Number(b === leader.model));
   return {
-    lead: kpi(r, "benchmarks-modeles-ia", leader.id),
-    at: { x: tests[2].x, y: up(leader.valueInput!, tests[2].domain) },
+    bleed: true,
+    lead: leadOf(r, leader.id),
+    at: { x: tests[0].x, y: up(leader.valueInput!, tests[0].domain) },
     label: r.t(
       `Scores par test : un fil par modèle, ${leader.model} en orange`,
       `Scores by test: one thread per model, ${leader.model} in orange`,
@@ -224,7 +260,7 @@ function benchmarks(r: Reader): Flagship {
     art: (
       <>
         {tests.map(({ x }) => (
-          <path key={x} data-axis d={`M${x} ${TOP - 20}V${BASE}`} />
+          <path key={x} data-axis d={`M${x} 0V${BASE}`} />
         ))}
         {names.map((name) => {
           const points = tests.flatMap(({ rows, domain, x }) => {
@@ -258,7 +294,13 @@ function benchmarks(r: Reader): Flagship {
         })}
       </>
     ),
-    tags: tests.map(({ name, x }) => ({ x, y: 26, text: name, wide: true })),
+    tags: tests.map(({ name, x }, i) => ({
+      x,
+      y: 0,
+      text: name,
+      over: true,
+      step: i % 2 === 1,
+    })),
   };
 }
 
@@ -272,11 +314,11 @@ function codingAgents(r: Reader): Flagship {
     true,
     0,
   );
-  const lead = kpi(r, "coding-agents", "coding-06");
-  const step = (BASE - TOP) / (plans.length - 1);
-  const lane = (i: number) => f(BASE - i * step);
-  const end = (v: number) => f(705 + 2.6 * project(v, domain));
-  const trunk = 905;
+  const lead = leadOf(r);
+  // The branches leave the foot of the drawing, the cheapest first.
+  const step = 890 / (plans.length - 1);
+  const lane = (i: number) => f(890 - i * step);
+  const end = (v: number) => f(350 + 6.1 * project(v, domain));
   const at = plans.findIndex((s) => s.id === lead.id);
   return {
     lead,
@@ -293,8 +335,7 @@ function codingAgents(r: Reader): Flagship {
       .map((s, i) => ({ s, i }))
       .reverse()
       .map(({ s, i }) => {
-        const [from, y] = [250 + 11 * i, lane(i)];
-        const x = end(s.valueInput);
+        const [from, y, x] = [10 + 11 * i, lane(i), end(s.valueInput)];
         return (
           <g
             key={s.id}
@@ -302,17 +343,17 @@ function codingAgents(r: Reader): Flagship {
             data-tone={s.id === lead.id ? "focus" : undefined}
           >
             <path
-              d={`M0 ${trunk}H${from}${bend(from, trunk, from + 250, y)}H${x}`}
+              d={`M0 ${BASE}H${from}${bend(from, BASE, from + 280, y)}H${x}`}
             />
             <path data-dot d={`M${x} ${y}h0`} />
           </g>
         );
       }),
     tags: [plans[plans.length - 1]].map((s) => ({
-      x: end(s.valueInput) - 12,
+      x: end(s.valueInput) - 25,
       y: lane(plans.indexOf(s)),
       text: s.model,
-      end: true,
+      align: "end",
     })),
   };
 }
@@ -324,7 +365,7 @@ function releases(r: Reader): Flagship {
   );
   const day = (s: Stat) => Date.parse(iso(s));
   const span = { min: Date.UTC(2025, 0, 1), max: Date.UTC(2027, 0, 1) };
-  const x = (s: Stat) => f(40 + 9.1 * project(day(s), span));
+  const x = (s: Stat) => f(20 + 9.4 * project(day(s), span));
   const waits = [...new Set(all.map((s) => s.provider))].flatMap((lab) => {
     const own = all
       .filter((s) => s.provider === lab)
@@ -332,19 +373,24 @@ function releases(r: Reader): Flagship {
     return own.slice(1).map((s, i) => [own[i], s] as const);
   });
   const widest = Math.max(...waits.map(([a, b]) => x(b) - x(a)));
-  const lead = kpi(r, "sorties-modeles-ia", "rel-28");
+  const lead = leadOf(r, "rel-28");
   const months = Array.from({ length: 25 }, (_, i) =>
-    f(40 + 9.1 * project(Date.UTC(2025, i, 1), span)),
+    f(20 + 9.4 * project(Date.UTC(2025, i, 1), span)),
   );
   const [from, to] = [r.row("rel-16"), r.row("rel-17")];
+  // The line of time, its months and its years stand over the reading.
+  const line = 870;
   const arc = (a: number, b: number, k = 1) => {
-    const [rx, ry] = [(b - a) / 2, ((b - a) / widest) * (BASE - TOP) * k];
-    return `M${a} ${BASE}A${f(rx)} ${f(ry)} 0 0 1 ${b} ${BASE}`;
+    const [rx, ry] = [(b - a) / 2, ((b - a) / widest) * line * k];
+    return `M${a} ${line}A${f(rx)} ${f(ry)} 0 0 1 ${b} ${line}`;
   };
   return {
     lead,
-    side: "left",
-    at: { x: f((x(from) + x(to)) / 2), y: BASE - 26 },
+    left: true,
+    at: {
+      x: f((x(from) + x(to)) / 2),
+      y: f(line * (1 - (x(to) - x(from)) / widest)),
+    },
     label: r.t(
       "Sorties de 2025 et 2026 : un arc entre deux sorties d’un même laboratoire",
       "Releases of 2025 and 2026: an arc between two releases of the same lab",
@@ -355,10 +401,10 @@ function releases(r: Reader): Flagship {
     ),
     art: (
       <>
-        <path data-axis d={`M0 ${BASE}H1000`} />
+        <path data-axis d={`M0 ${line}H1000`} />
         <path
           data-axis
-          d={months.map((m, i) => `M${m} ${BASE}v${i % 12 ? 10 : 26}`).join("")}
+          d={months.map((m, i) => `M${m} ${line}v${i % 12 ? 28 : 110}`).join("")}
         />
         {waits.map(([a, b]) => {
           const lit = a === from && b === to;
@@ -383,19 +429,16 @@ function releases(r: Reader): Flagship {
             data-dot
             data-row={s.id}
             data-tone={s === from || s === to ? "focus" : undefined}
-            d={`M${x(s)} ${BASE}h0`}
+            d={`M${x(s)} ${line}h0`}
           />
         ))}
       </>
     ),
-    tags: [
-      {
-        x: f((months[23] + months[24]) / 2),
-        y: BASE + 60,
-        text: r.t("déc. 2026", "Dec 2026"),
-        wide: true,
-      },
-    ],
+    tags: [2025, 2026].map((year, i) => ({
+      x: f((months[12 * i] + months[12 * i + 12]) / 2),
+      y: 950,
+      text: year,
+    })),
   };
 }
 
@@ -403,34 +446,36 @@ function releases(r: Reader): Flagship {
 function openWeight(r: Reader): Flagship {
   const kimi = r.row("ow-01");
   const [total, on] = [r.value("ow-01"), r.value("ow-01", "valueOutput")];
-  const side = 10;
-  const sheets = total / side ** 2;
-  // Two axes of a sheet seen from above, and the gap between two sheets.
-  const [ax, ay, gap] = [27, 7.4, 14.4];
+  const side = 20;
+  const sheets = Math.ceil(total / side ** 2);
+  // Half a sheet seen from the side, in width and in height, then the gap that
+  // leaves the stack as high as the drawing.
+  const [w, h] = [500, 235];
+  const gap = (BASE - 2 * h) / Math.max(1, sheets - 1);
+  const [ax, ay] = [w / side, h / side];
+  const top = (sheet: number) => (sheets - 1 - sheet) * gap;
   const spot = (n: number) => {
     const [i, j] = [n % side, Math.floor(n / side) % side];
-    const sheet = Math.floor(n / side ** 2);
     return [
-      f(280 + (i - j) * ax),
-      f(6 + (i + j + 1) * ay + (sheets - 1 - sheet) * gap),
+      f(w + (i - j) * ax),
+      f(top(Math.floor(n / side ** 2)) + (i + j + 1) * ay),
     ];
   };
   const rank = shuffled(total);
   const lit = Array.from({ length: total }, (_, n) => n).filter(
     (n) => rank[n] < on,
   );
-  const [w, h] = [side * ax, side * ay];
   return {
-    fit: "whole",
     lead: {
       id: kimi.id,
-      value: inBillions(r, on),
+      value: { number: inBillions(r, on) },
       label: r.t(
         `paramètres actifs par token dans ${kimi.model}, sur ${inBillions(r, total)} au total`,
         `active parameters per token in ${kimi.model}, out of ${inBillions(r, total)} in all`,
       ),
     },
-    at: { x: 556, y: BASE },
+    // The left corner of the lowest sheet.
+    at: { x: 0, y: BASE - h },
     label: r.t(
       `${kimi.model} en couches de points : en orange, la part active pour un token`,
       `${kimi.model} as layers of dots: in orange, the part active for one token`,
@@ -440,22 +485,22 @@ function openWeight(r: Reader): Flagship {
       "One dot per billion parameters. In orange, the ones a single token puts to work.",
     ),
     art: (
-      <svg viewBox="0 0 560 560" preserveAspectRatio="xMaxYMid meet">
+      <>
         <pattern
           id="dh-params"
           width="1"
           height="1"
           patternUnits="userSpaceOnUse"
-          patternTransform={`matrix(${ax} ${ay} ${-ax} ${ay} 280 6)`}
+          patternTransform={`matrix(${ax} ${ay} ${-ax} ${ay} ${w} 0)`}
         >
-          <circle cx="0.5" cy="0.5" r="0.07" />
+          <circle cx="0.5" cy="0.5" r="0.08" />
         </pattern>
         {Array.from({ length: sheets }, (_, s) => (
           <path
             key={s}
             data-sheet
-            transform={`translate(0 ${f((sheets - 1 - s) * gap)})`}
-            d={`M280 6l${w} ${h}l${-w} ${h}l${-w} ${-h}z`}
+            transform={`translate(0 ${f(top(s))})`}
+            d={`M${w} 0l${w} ${h}l${-w} ${h}l${-w} ${-h}z`}
           />
         ))}
         <path
@@ -464,7 +509,7 @@ function openWeight(r: Reader): Flagship {
           data-tone="focus"
           d={lit.map((n) => `M${spot(n).join(" ")}h0`).join("")}
         />
-      </svg>
+      </>
     ),
   };
 }
@@ -504,14 +549,13 @@ function adoption(r: Reader): Flagship {
     ["adopt-02", v("adopt-02")],
     ...others,
   ] as const;
-  const step = 408 / columns.length;
-  const x = (i: number) => f(592 + (i + 0.5) * step + (i > 1 ? 6 : 0));
+  const step = 985 / columns.length;
+  const x = (i: number) => f((i + 0.5) * step + (i > 1 ? 15 : 0));
   // Percentages keep their own scale: the full height would be everyone.
-  const y = (share: number) => f(1000 - share * 9.4);
+  const y = (share: number) => f(BASE - share * 10);
   return {
-    lead: kpi(r, "adoption-ia-entreprise", "adopt-01"),
-    side: "above",
-    at: { x: x(0), y: y(v("adopt-01")) },
+    lead: leadOf(r, "adopt-01"),
+    at: { x: x(0), y: BASE },
     label: r.t(
       "Part des entreprises qui utilisent l’IA, population par population, la moyenne de l’Union européenne en orange",
       "Share of companies using AI, population by population, the European Union average in orange",
@@ -526,75 +570,69 @@ function adoption(r: Reader): Flagship {
         data-row={id}
         data-dash
         data-tone={i ? undefined : "focus"}
-        d={`M${x(i)} 1000V${y(share)}`}
+        d={`M${x(i)} ${BASE}V${y(share)}`}
       />
     )),
     tags: [
-      { x: x(1), y: y(v("adopt-02")), text: "France", over: true, wide: true },
       {
-        x: 990,
+        x: x(1) - step / 2,
+        y: y(v("adopt-02")),
+        text: "France",
+        align: "start",
+        over: true,
+      },
+      {
+        x: 1000,
         y: y(highest[1]),
         text: r.pct(highest[1]),
-        end: true,
+        align: "end",
         over: true,
       },
     ],
   };
 }
 
-/** Sovereign AI: rings of equal area, so a billion always weighs the same. */
+/** Sovereign AI: half rings of equal area, so a billion always weighs the same. */
 function sovereign(r: Reader): Flagship {
   const [europe, france] = [r.value("souv-09"), r.value("souv-11")];
-  const R = 560;
-  const every = 2;
+  const every = 5;
+  // The widest of them, and the middle they share.
+  const [rx, ry, middle] = [500, BASE, 500];
   const ring = (billions: number) => {
-    const q = f(R * Math.sqrt(billions / europe));
-    return `M${-q} 0a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0`;
+    const k = Math.sqrt(billions / europe);
+    const [a, b] = [f(rx * k), f(ry * k)];
+    return `M${f(middle - a)} ${BASE}a${a} ${b} 0 0 1 ${f(2 * a)} 0`;
   };
-  const euros = inEuros(r);
+  const amount = inMillions(r);
   return {
-    fit: "centre",
-    side: "around",
-    lead: kpi(r, "ia-souveraine", "souv-09"),
-    at: { x: 735, y: 600 },
+    lead: leadOf(r, "souv-09"),
+    at: { x: middle - rx, y: BASE },
     label: r.t(
-      "Investissements annoncés pour l’IA : des anneaux de même surface, un pour deux milliards d’euros",
-      "Investment announced for AI: rings of equal area, one for every two billion euros",
+      "Investissements annoncés pour l’IA : des demi-anneaux de même surface, un pour cinq milliards d’euros",
+      "Investment announced for AI: half rings of equal area, one for every five billion euros",
     ),
     caption: r.t(
-      "Un anneau pour deux milliards d’euros, tous de même surface. En orange le plan européen, en bleu l’annonce française.",
-      "One ring for every two billion euros, all of equal area. The European plan in orange, the French announcement in blue.",
+      "Un demi-anneau pour cinq milliards d’euros, tous de même surface. En orange le plan européen, en bleu l’annonce française.",
+      "Half a ring for every five billion euros, all of equal area. The European plan in orange, the French announcement in blue.",
     ),
     art: (
-      <svg x="73.5%" y="60%" overflow="visible">
-        <g data-rings>
-          <path
-            data-row="souv-09"
-            d={Array.from({ length: europe / every - 1 }, (_, i) =>
-              ring((i + 1) * every),
-            ).join("")}
-          />
-          <path
-            data-row="souv-11"
-            data-tone="twin"
-            data-line
-            d={ring(france)}
-          />
-          <path
-            data-row="souv-09"
-            data-tone="focus"
-            data-line
-            d={ring(europe)}
-          />
-        </g>
-      </svg>
+      <>
+        <path data-axis d={`M0 ${BASE}H1000`} />
+        <path
+          data-row="souv-09"
+          d={Array.from({ length: europe / every - 1 }, (_, i) =>
+            ring((i + 1) * every),
+          ).join("")}
+        />
+        <path data-row="souv-11" data-tone="twin" data-line d={ring(france)} />
+        <path data-row="souv-09" data-tone="focus" data-line d={ring(europe)} />
+      </>
     ),
     tags: [
       {
-        x: 975,
-        y: 60,
-        text: r.t("France : ", "France: ") + euros(france * 1000),
-        end: true,
+        x: middle,
+        y: f(BASE - ry * Math.sqrt(france / europe)),
+        text: r.t("France : ", "France: ") + amount(france * 1000),
         tone: "twin",
       },
     ],
@@ -619,9 +657,9 @@ function projectCost(r: Reader): Flagship {
       tone: undefined,
     },
   ].sort((a, b) => a.years[0] - b.years[0]);
-  const [left, right] = [548, 860];
-  const k = (BASE - TOP) / total[1];
-  const tops = [BASE - total[0] * k, TOP];
+  const [left, right] = [20, 700];
+  const k = BASE / total[1];
+  const tops = [BASE - total[0] * k, 0];
   const strands = bands.flatMap((band) => {
     const n = Math.max(1, Math.round(band.years[0] / perLine));
     const from = [...tops];
@@ -635,13 +673,14 @@ function projectCost(r: Reader): Flagship {
           const [a, b] = band.years.map((v, i) =>
             f(from[i] + ((j + 0.5) / n) * v * k),
           );
-          return `M0 ${a}H${left}${bend(left, a, right, b)}H1000`;
+          return `M${left} ${a}${bend(left, a, right, b)}H1000`;
         }),
       },
     ];
   });
   return {
-    lead: kpi(r, "cout-projet-ia", "cout-01"),
+    bleed: true,
+    lead: leadOf(r, "cout-01"),
     at: { x: left, y: f(BASE - total[0] * k) },
     label: r.t(
       "Dépenses mondiales en IA, poste par poste, de 2026 à 2027 : les modèles en orange",
@@ -653,26 +692,30 @@ function projectCost(r: Reader): Flagship {
     ),
     art: (
       <>
-        {strands.map(({ id, tone, paths }) => (
-          <path key={id} data-row={id} data-tone={tone} d={paths.join("")} />
+        {/* One row of the file details two of the items: their names differ. */}
+        {strands.map(({ id, name, tone, paths }) => (
+          <path key={id + name} data-row={id} data-tone={tone} d={paths.join("")} />
         ))}
-        <path data-gauge d={`M${right} ${TOP}V${BASE}`} />
+        <path data-gauge d={`M${right} 0V${BASE}`} />
       </>
     ),
     tags: [
       {
         x: right,
-        y: 26,
-        text: r.sum(total[1], "$", "B") + r.t(" en 2027", " in 2027"),
+        y: 0,
+        text: r.price(total[1], r.money("cout-01"), 0) + r.t(" en 2027", " in 2027"),
+        over: true,
       },
       ...strands
         .filter(({ paths, name }) => paths.length > 4 && name)
-        .map(({ name, middle }) => ({
-          x: 985,
-          y: middle,
-          text: short(name),
-          end: true,
-        })),
+        .map(
+          ({ name, middle }): Tag => ({
+            x: 985,
+            y: middle,
+            text: short(name),
+            align: "end",
+          }),
+        ),
     ],
   };
 }

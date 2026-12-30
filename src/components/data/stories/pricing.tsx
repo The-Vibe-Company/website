@@ -10,11 +10,13 @@ import { Bill, Lanes, Rows } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
 export function pricing(r: Reader): Section[] {
-  const { t, usd } = r;
+  const { t } = r;
   const all = r.data.chapters.flatMap((c) => c.stats as Stat[]);
   const api = all.filter(apiPrice);
-  const cents = (v: number) => r.usd(v, 2, 3);
-  const flat = (v: number) => r.usd(v, 0, 2);
+  const currency = r.currency();
+  const rate = (v: number) => r.price(v, { currency });
+  const cents = (v: number) => r.price(v, { currency }, 2, 3);
+  const flat = (v: number) => r.price(v, { currency }, 0, 2);
   const [IN, OUT] = [t("Entrée", "Input"), t("Sortie", "Output")];
   const byOutput = [...api].sort(
     (a, b) => b.valueOutput - a.valueOutput || b.valueInput - a.valueInput,
@@ -23,8 +25,8 @@ export function pricing(r: Reader): Section[] {
     title: m.model,
     group: m.provider,
     rows: [
-      [IN, usd(m.valueInput)],
-      [OUT, usd(m.valueOutput)],
+      [IN, rate(m.valueInput)],
+      [OUT, rate(m.valueOutput)],
     ],
     note: m.note,
   });
@@ -84,15 +86,15 @@ export function pricing(r: Reader): Section[] {
         name: r.row(id).model,
         sub: why,
         w: base,
-        wText: usd(base),
+        wText: rate(base),
         v: top,
-        text: usd(top),
+        text: rate(top),
         tip: {
           title: r.row(id).model,
           group: why,
           rows: [
-            [t("Tarif de base", "Base rate"), usd(base)],
-            [t("Tarif majoré", "Raised rate"), usd(top)],
+            [t("Tarif de base", "Base rate"), rate(base)],
+            [t("Tarif majoré", "Raised rate"), rate(top)],
           ],
         },
       };
@@ -103,7 +105,7 @@ export function pricing(r: Reader): Section[] {
       axis: t("Par million de tokens", "Per million tokens"),
       mark: "dot",
       rows,
-      scales: logAndLinear(rows.flatMap((row) => [row.v, row.w!]), usd),
+      scales: logAndLinear(rows.flatMap((row) => [row.v, row.w!]), rate),
       legend: [
         { tone: "peer", label: t("Tarif de base", "Base rate") },
         { tone: "focus", label: t("Tarif majoré", "Raised rate") },
@@ -122,14 +124,14 @@ export function pricing(r: Reader): Section[] {
       name: r.row(id).model,
       sub: r.row(id).provider,
       w: r.value(id),
-      wText: usd(r.value(id)),
+      wText: rate(r.value(id)),
       v,
       text: cents(v),
       tip: {
         title: r.row(id).model,
         group: r.row(id).provider,
         rows: [
-          [t("Entrée", "Input"), usd(r.value(id))],
+          [t("Entrée", "Input"), rate(r.value(id))],
           [t("Lecture du cache", "Cache read"), cents(v)],
         ],
       },
@@ -149,11 +151,11 @@ export function pricing(r: Reader): Section[] {
         name: m.model,
         shape: r.shape(m.provider),
         v: m[key],
-        text: usd(m[key]),
+        text: rate(m[key]),
         tone: m[key] === Math.min(...cheap.map((c) => c[key])) ? "focus" : "peer",
         tip: tip(m),
       })),
-    scales: [fromZero(cheap.map((m) => m[key]), usd)],
+    scales: [fromZero(cheap.map((m) => m[key]), rate)],
   });
 
   const batch = r.row("prix-18");
@@ -167,14 +169,14 @@ export function pricing(r: Reader): Section[] {
     id: name,
     name,
     w: from,
-    wText: usd(from),
+    wText: rate(from),
     v: to,
-    text: usd(to),
+    text: rate(to),
     tip: {
       title: `GPT-6.3 Astra, ${name.toLowerCase()}`,
       rows: [
-        ["Standard", usd(from)],
-        ["Batch", usd(to)],
+        ["Standard", rate(from)],
+        ["Batch", rate(to)],
       ],
     },
   }));
@@ -348,7 +350,7 @@ export function pricing(r: Reader): Section[] {
                   ],
                   scales: logAndLinear(
                     api.flatMap((m) => [m.valueInput, m.valueOutput]),
-                    usd,
+                    rate,
                   ),
                   rows: byOutput.map((m) => ({
                     id: m.id,
@@ -356,13 +358,13 @@ export function pricing(r: Reader): Section[] {
                     group: m.provider,
                     shape: r.shape(m.provider),
                     w: m.valueInput,
-                    wText: usd(m.valueInput),
+                    wText: rate(m.valueInput),
                     v: m.valueOutput,
-                    text: usd(m.valueOutput),
+                    text: rate(m.valueOutput),
                     tip: tip(m),
                     compare: [
-                      { value: m.valueInput, text: usd(m.valueInput) },
-                      { value: m.valueOutput, text: usd(m.valueOutput) },
+                      { value: m.valueInput, text: rate(m.valueInput) },
+                      { value: m.valueOutput, text: rate(m.valueOutput) },
                     ],
                   })),
                 },
@@ -376,13 +378,13 @@ export function pricing(r: Reader): Section[] {
                 t(
                   <>
                     GPT-6.3 Astra et Claude Fable 5.2 affichent le même tarif :{" "}
-                    <N>{usd(r.value("prix-04"))}</N> en entrée,{" "}
-                    <N>{usd(r.value("prix-04", "valueOutput"))}</N> en sortie.
+                    <N>{rate(r.value("prix-04"))}</N> en entrée,{" "}
+                    <N>{rate(r.value("prix-04", "valueOutput"))}</N> en sortie.
                   </>,
                   <>
                     GPT-6.3 Astra and Claude Fable 5.2 share the same rate:{" "}
-                    <N>{usd(r.value("prix-04"))}</N> in,{" "}
-                    <N>{usd(r.value("prix-04", "valueOutput"))}</N> out.
+                    <N>{rate(r.value("prix-04"))}</N> in,{" "}
+                    <N>{rate(r.value("prix-04", "valueOutput"))}</N> out.
                   </>,
                 ),
               ],
@@ -391,13 +393,13 @@ export function pricing(r: Reader): Section[] {
                 t(
                   <>
                     GPT-6 Luna et Claude Haiku 5.5 descendent à{" "}
-                    <N>{usd(luna.valueInput!)}</N> en entrée et{" "}
-                    <N>{usd(luna.valueOutput!)}</N> en sortie.
+                    <N>{rate(luna.valueInput!)}</N> en entrée et{" "}
+                    <N>{rate(luna.valueOutput!)}</N> en sortie.
                   </>,
                   <>
                     GPT-6 Luna and Claude Haiku 5.5 go down to{" "}
-                    <N>{usd(luna.valueInput!)}</N> in and{" "}
-                    <N>{usd(luna.valueOutput!)}</N> out.
+                    <N>{rate(luna.valueInput!)}</N> in and{" "}
+                    <N>{rate(luna.valueOutput!)}</N> out.
                   </>,
                 ),
               ],
@@ -406,15 +408,15 @@ export function pricing(r: Reader): Section[] {
                 t(
                   <>
                     Grok 4.7 lit au même prix que Claude Sonnet 5.6,{" "}
-                    <N>{usd(grok.valueInput!)}</N>. Il écrit pour{" "}
-                    <N>{usd(grok.valueOutput!)}</N>, contre{" "}
-                    <N>{usd(r.value("prix-11", "valueOutput"))}</N>.
+                    <N>{rate(grok.valueInput!)}</N>. Il écrit pour{" "}
+                    <N>{rate(grok.valueOutput!)}</N>, contre{" "}
+                    <N>{rate(r.value("prix-11", "valueOutput"))}</N>.
                   </>,
                   <>
                     Grok 4.7 reads at the same price as Claude Sonnet 5.6,{" "}
-                    <N>{usd(grok.valueInput!)}</N>. It writes for{" "}
-                    <N>{usd(grok.valueOutput!)}</N>, against{" "}
-                    <N>{usd(r.value("prix-11", "valueOutput"))}</N>.
+                    <N>{rate(grok.valueInput!)}</N>. It writes for{" "}
+                    <N>{rate(grok.valueOutput!)}</N>, against{" "}
+                    <N>{rate(r.value("prix-11", "valueOutput"))}</N>.
                   </>,
                 ),
               ],
@@ -549,6 +551,7 @@ export function pricing(r: Reader): Section[] {
           >
             <Bill
               fr={r.fr}
+              currency={currency}
               presets={presets.map((p) => ({
                 label: r.fr ? p.fr : p.en,
                 input: p.input,
@@ -604,7 +607,7 @@ export function pricing(r: Reader): Section[] {
                     scales: [
                       fromZero(
                         batchRows.flatMap((row) => [row.v, row.w!]),
-                        usd,
+                        rate,
                         standardOut,
                         16,
                       ),

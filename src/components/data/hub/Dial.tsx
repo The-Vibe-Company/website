@@ -1,5 +1,6 @@
 "use client";
 import {
+  Fragment,
   useMemo,
   useState,
   type CSSProperties,
@@ -12,7 +13,9 @@ import { useHub, type Ray } from "./state";
 /** Radii of the dial, in a 1000 x 1000 drawing. */
 const CORE = 205;
 const RIM = 428;
-const NAMES = 462;
+/** Feet of the two lines of a name, over the dial and under it. */
+const OVER = [480, 452];
+const UNDER = [471, 499];
 /** Degrees left empty between two datasets. */
 const GAP = 4;
 
@@ -26,6 +29,16 @@ const arc = (from: number, to: number, radius: number) =>
   to > from
     ? `M${at(from, radius)}A${radius} ${radius} 0 0 1 ${at(to, radius)}`
     : `M${at(from, radius)}A${radius} ${radius} 0 0 0 ${at(to, radius)}`;
+
+/** A name on two lines, cut where the longest is the shortest. */
+function halves(name: string) {
+  const words = name.split(" ");
+  const cuts = words
+    .slice(1)
+    .map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
+  const longest = (lines: string[]) => Math.max(...lines.map((line) => line.length));
+  return cuts.sort((a, b) => longest(a) - longest(b))[0] ?? [name];
+}
 
 /** Angle of every ray: equal sectors, one per dataset, clockwise from the top. */
 function layout(rays: Ray[], sets: { count: number }[]) {
@@ -181,16 +194,20 @@ export function Dial() {
             return (
               <g key={set.url} data-on={current?.set === i || undefined}>
                 <path className="dh-orb-arc" d={arc(from, to, RIM + 11)} />
-                <path
-                  id={"dh-arc-" + i}
-                  fill="none"
-                  d={under ? arc(to, from, NAMES + 11) : arc(from, to, NAMES)}
-                />
-                <text>
-                  <textPath href={"#dh-arc-" + i} startOffset="50%">
-                    {set.title}
-                  </textPath>
-                </text>
+                {halves(set.title).map((line, k) => (
+                  <Fragment key={k}>
+                    <path
+                      id={`dh-arc-${i}-${k}`}
+                      fill="none"
+                      d={under ? arc(to, from, UNDER[k]) : arc(from, to, OVER[k])}
+                    />
+                    <text>
+                      <textPath href={`#dh-arc-${i}-${k}`} startOffset="50%">
+                        {line}
+                      </textPath>
+                    </text>
+                  </Fragment>
+                ))}
               </g>
             );
           })}
