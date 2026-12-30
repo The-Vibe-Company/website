@@ -46,7 +46,7 @@ export function codingAgents(r: Reader): Section[] {
   const proTiers = r.read(
     "coding-05",
     "figure",
-    "# €, # € ou # € par mois",
+    "# €, # € ou # € TTC par mois",
     "$#, $#, or $# per month",
   );
   const xTiers = r.read("coding-36", "figure", "# $, # $, # $ ou # $ HT par mois");

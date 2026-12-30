@@ -189,14 +189,14 @@ export function pricing(r: Reader): Section[] {
   /** Rows that publish several prices, and the plan behind each when it has a name. */
   const several: Record<string, [prices: number[], names?: string[]]> = {
     "prix-23": [
-      r.read("prix-23", "figure", "# €, # € ou # € par mois", "$#, $#, or $# per month"),
+      r.read("prix-23", "figure", "# €, # € ou # € TTC par mois", "$#, $#, or $# per month"),
     ],
     "prix-24": [r.read("prix-24", "figure", "# $ par mois en annuel, # $ en mensuel")],
     "prix-29": [
       r.read(
         "prix-29",
         "figure",
-        "# € (5x) ou # € (20x) par mois",
+        "# € (5x) ou # € (20x) TTC par mois",
         "$# per month (5x) or $# per month (20x)",
       ),
     ],

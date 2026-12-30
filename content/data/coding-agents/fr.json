@@ -68,7 +68,7 @@
     },
     {
       "q": "Combien coûte Codex ?",
-      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. Aux États-Unis, sur la page tarifaire Codex consultée le 28 décembre 2026, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. ChatGPT Business coûte 20 $ par utilisateur et par mois en annuel, 25 $ en mensuel."
+      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. Aux États-Unis, sur la page tarifaire Codex consultée le 28 décembre 2026, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. ChatGPT Business coûte 20 $ par utilisateur et par mois en annuel, 25 $ en mensuel."
     },
     {
       "q": "Combien coûte GitHub Copilot ?",
@@ -252,7 +252,7 @@
           "provider": "OpenAI",
           "model": "ChatGPT Go (Codex inclus)",
           "kind": "abonnement",
-          "figure": "8 € par mois",
+          "figure": "8 € TTC par mois",
           "valueInput": 8,
           "valueOutput": null,
           "unit": "EUR / mois",
@@ -264,8 +264,8 @@
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://chatgpt.com/fr-FR/pricing/",
-          "citationText": "ChatGPT Go (Codex inclus) : 8 € par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Go (Codex inclus) : 8 € par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+          "citationText": "ChatGPT Go (Codex inclus) : 8 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Go (Codex inclus) : 8 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
         },
         {
           "id": "coding-04",
@@ -292,7 +292,7 @@
           "provider": "OpenAI",
           "model": "ChatGPT Pro (Codex inclus)",
           "kind": "abonnement",
-          "figure": "103 €, 229 € ou 510 € par mois",
+          "figure": "103 €, 229 € ou 510 € TTC par mois",
           "valueInput": 103,
           "valueOutput": null,
           "unit": "EUR / mois",
@@ -304,8 +304,8 @@
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
-          "citationText": "ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € par mois (OpenAI, relevé du 30 décembre 2026). Source : https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+          "citationText": "ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
         },
         {
           "id": "coding-06",
