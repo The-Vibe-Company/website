@@ -19,7 +19,7 @@
   "methodology": {
     "title": "Méthode de vérification",
     "points": [
-      "Chaque prix vient de la page tarifaire officielle du fournisseur, jamais d'un article tiers.",
+      "Chaque prix vient d'une page officielle du fournisseur, jamais d'un article tiers.",
       "Chaque URL d'origine a été rouverte le 28 ou le 30 décembre 2026, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
       "Un prix absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix API sont des tarifs Standard par million de tokens, sauf mention contraire (Batch, heures creuses, tarif Short).",
@@ -68,7 +68,7 @@
     },
     {
       "q": "Combien coûte ChatGPT Plus ?",
-      "a": "ChatGPT Plus coûte 20 $ par mois sur la page des tarifs ChatGPT consultée le 28 décembre 2026. ChatGPT Go coûte 8 $ par mois et ChatGPT Pro démarre à 100 $ par mois."
+      "a": "ChatGPT Plus coûte 20 $ par mois sur la page des tarifs ChatGPT consultée le 28 décembre 2026. ChatGPT Go coûte 8 $ par mois et ChatGPT Pro démarre à 100 $ par mois aux États-Unis (103 € TTC en France)."
     },
     {
       "q": "Combien coûte Claude Pro ?",
@@ -80,7 +80,7 @@
     },
     {
       "q": "Les prix sont-ils en euros ?",
-      "a": "Trois le sont : ChatGPT Pro, Google AI Pro et Mistral Max. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
+      "a": "Oui, pour trois offres : ChatGPT Pro, Google AI Pro et Mistral Max. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
     }
   ],
   "cta": {
@@ -338,7 +338,7 @@
     {
       "id": "api-economiques",
       "question": "Quels modèles coûtent le moins cher en API ?",
-      "description": "Modèles plus légers ou économiques des mêmes fournisseurs, et modèles DeepSeek et Kimi à bas prix.",
+      "description": "Modèles plus légers ou économiques des mêmes fournisseurs, et modèles DeepSeek, Kimi, MiniMax et Mistral à bas prix.",
       "stats": [
         {
           "id": "prix-09",
