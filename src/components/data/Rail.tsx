@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /**
  * Chapter navigation with the reading position. The needle advances along the
@@ -18,7 +18,9 @@ export function Rail({
   const needle = useRef<HTMLSpanElement>(null);
   const [current, setCurrent] = useState(items[0].id);
 
-  useEffect(() => {
+  // With the commit: switching language changes the bands and their ids, and the
+  // observer of the former ones must be gone before the next frame.
+  useLayoutEffect(() => {
     const bar = needle.current!;
     const body = bar.closest<HTMLElement>(".dh-body")!;
     let starts: number[] = [];

@@ -369,18 +369,47 @@
 .dh-band > :last-child {
   padding-bottom: var(--air);
 }
-/* Off screen, a band costs the page its height and nothing else. The height is a
-   guess until then: only for browsers that hold the page still around it. */
+/* Off screen, a band costs the page its height and nothing else. Until it comes
+   near, that height is what its kind usually takes: only for browsers that hold
+   the page still when the real one differs. */
+.dh-band {
+  --tall: 130rem;
+}
+#explorer > .dh-in {
+  --tall: 15rem;
+}
+#explorer > .dh-wide {
+  --tall: calc(45rem + var(--rows) * 7.1rem);
+}
+#method {
+  --tall: 240rem;
+}
+#faq {
+  --tall: 40rem;
+}
+#related {
+  --tall: 85rem;
+}
+@media (min-width: 768px) {
+  .dh-band {
+    --tall: 110rem;
+  }
+  #explorer > .dh-wide {
+    --tall: calc(31rem + var(--rows) * 6.6rem);
+  }
+  #method {
+    --tall: 138rem;
+  }
+  #related {
+    --tall: 64rem;
+  }
+}
 @supports (overflow-anchor: auto) {
   .dh-band > :is(.dh-in, .dh-wide),
   .dh-body + *,
   .dh + footer {
     content-visibility: auto;
-    contain-intrinsic-block-size: auto 100rem;
-  }
-  .dh-body + *,
-  .dh + footer {
-    contain-intrinsic-block-size: auto 50rem;
+    contain-intrinsic-block-size: auto var(--tall, 55rem);
   }
 }
 @media (min-width: 1280px) {
@@ -851,6 +880,9 @@
 .dh-chip small {
   font: 0.6875rem/1 var(--mono);
   color: var(--muted-foreground);
+}
+.dh-chip[aria-pressed="true"] small {
+  color: var(--soft-foreground);
 }
 .dh-chip .dh-glyph {
   width: 12px;

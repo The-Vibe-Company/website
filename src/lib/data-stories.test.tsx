@@ -164,8 +164,8 @@ for (const locale of locales) {
         const html = decoded(render(body(data.slug, locale), locale));
         const entry = hub.pages.find((page) => page.url === data.slug)!;
         expect(html.match(/<h1[^>]*>([^<]*)</)![1]).toBe(entry.title);
-        expect(html).toContain(entry.description);
-        expect(html).toContain(data.signature);
+        for (const words of [entry.description, data.intro, data.signature])
+          expect(html).toContain(words);
         for (const { question, description } of data.chapters) {
           expect(html).toContain(question);
           expect(html).toContain(description);

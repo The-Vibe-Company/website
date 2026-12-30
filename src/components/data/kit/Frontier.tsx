@@ -295,7 +295,7 @@ export function Frontier({
             </div>
           </Plot>
         </div>
-        <aside className="dh-readout" aria-live="polite">
+        <div className="dh-readout" aria-live="polite">
           <p className="dh-kick">
             {fr ? "Meilleur score jusqu’à" : "Best score up to"} {usd(budget)}
           </p>
@@ -313,7 +313,7 @@ export function Frontier({
               ? "Déplacez la poignée orange sur l’axe des prix."
               : "Move the orange handle along the price axis."}
           </small>
-        </aside>
+        </div>
       </div>
       {missing.length > 0 && (
         <p className="dh-hint">

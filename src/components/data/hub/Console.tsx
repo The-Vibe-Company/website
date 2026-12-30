@@ -82,6 +82,7 @@ export function Console({
         <CopyButton small fr={fr} value={command} label={fr ? "Copier" : "Copy"} />
       </div>
       <pre
+        role="region"
         tabIndex={0}
         aria-label={fr ? "Aperçu du fichier" : "File preview"}
         data-loading={body.path !== path || undefined}

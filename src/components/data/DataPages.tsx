@@ -113,7 +113,10 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
         />
       ),
       wide: (
-        <div className="dh-wide">
+        <div
+          className="dh-wide"
+          style={{ "--rows": data.statsCount } as React.CSSProperties}
+        >
           <Explorer {...explorerProps(data, names, [...r.sent.values()])} />
         </div>
       ),

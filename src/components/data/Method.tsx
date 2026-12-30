@@ -50,6 +50,7 @@ export function Method({ r }: { r: Reader }) {
         title={m.title}
         lede={data.verifiedBadge}
       />
+      <p className="dh-abstract">{data.intro}</p>
       <dl className="dh-facts">
         {facts.map(([name, value]) => (
           <div key={name}>

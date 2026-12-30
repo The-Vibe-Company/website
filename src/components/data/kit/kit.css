@@ -195,7 +195,7 @@
   border: 1.5px solid var(--foreground);
   border-radius: 50%;
 }
-.dh-dot[data-faded] {
+.dh-dot[data-faded] :is(.dh-glyph, .dh-bubble) {
   opacity: 0.4;
 }
 .dh-dot[data-off] {
@@ -217,6 +217,9 @@
 }
 .dh-dot[data-tone="focus"] > span {
   font-weight: 500;
+}
+.dh-dot[data-faded] > span {
+  color: var(--muted-foreground);
 }
 .dh-dot[data-side="none"] > span {
   display: none;
