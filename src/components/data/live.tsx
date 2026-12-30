@@ -66,3 +66,4 @@ export const Shares = later(() => import("./kit/Shares").then((m) => m.Shares));
 export const Sizes = later(() => import("./kit/Sizes").then((m) => m.Sizes));
 export const Slopes = later(() => import("./kit/Slopes").then((m) => m.Slopes));
 export const Units = later(() => import("./kit/Units").then((m) => m.Units));
+export const Filters = later(() => import("./timeline/Filters").then((m) => m.Filters));

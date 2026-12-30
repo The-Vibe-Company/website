@@ -9,6 +9,8 @@ export type Section = {
   nav: string;
   surface?: "paper";
   body: ReactNode;
+  /** What needs the whole screen: it slides over the rail. */
+  wide?: ReactNode;
 };
 export type Kpi = { id: string; value: ReactNode; label: ReactNode };
 
@@ -109,6 +111,7 @@ export function Band({ section }: { section: Section }) {
     >
       <div aria-hidden className="dh-ruler" />
       <div className="dh-in">{section.body}</div>
+      {section.wide}
     </section>
   );
 }

@@ -2046,44 +2046,6 @@
   }
 }
 
-/* A dated list, one entry per line */
-.dh-log {
-  display: grid;
-  gap: 0 2.5rem;
-}
-.dh-log li {
-  display: grid;
-  grid-template-columns: 6.4rem minmax(0, 1fr);
-  gap: 0.15rem 1rem;
-  padding-block: 0.95rem;
-  border-top: 1px solid var(--line);
-}
-.dh-log time {
-  font: 0.75rem/1.7 var(--mono);
-  color: var(--muted-foreground);
-}
-.dh-log b {
-  display: block;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-.dh-log p {
-  margin-top: 0.25rem;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--soft-foreground);
-}
-.dh-fig-body > * + .dh-log {
-  margin-top: 1.5rem;
-}
-@media (min-width: 1024px) {
-  .dh-log {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* Amounts as areas: squares sharing a corner, or packed circles */
 .dh-areas {
   --fs: clamp(1.25rem, 2vw, 1.75rem);

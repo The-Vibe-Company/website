@@ -74,6 +74,9 @@ const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 };
 
+/** The twelve months, as short as the dates write them. */
+export const monthNames = (fr: boolean) => MONTHS[fr ? "fr" : "en"];
+
 /**
  * "28 déc. 2026" in French, "Dec 28, 2026" in English. Day, month and year are
  * read off the ISO string as the file writes them. No Date and no Intl: neither

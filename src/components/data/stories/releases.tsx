@@ -7,7 +7,8 @@ import type { TipData } from "../kit/core";
 import type { Lane } from "../kit/Lanes";
 import type { Row } from "../kit/Rows";
 import { Areas, Calendar, Lanes, Rows } from "../live";
-import { ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { ChapterHead, Fig, Head, N, type Section } from "../parts";
+import { Timeline } from "../timeline/Timeline";
 
 /** Released with open weights in 2025; in 2026 they have their own chapter. */
 const OPEN_2025 = ["rel-01", "rel-03", "rel-04", "rel-07"];
@@ -103,17 +104,6 @@ export function releases(r: Reader): Section[] {
           {stats.some((s) => !isOpen(s)) && <span data-tone="focus">{CLOSED}</span>}
           {stats.some(isOpen) && <span data-tone="twin">{OPEN}</span>}
         </p>
-        <ol className="dh-log">
-          {stats.map((s) => (
-            <li key={s.id}>
-              <time dateTime={iso(s)}>{date(s)}</time>
-              <div>
-                <b>{s.model}</b>
-                <p>{s.label}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </Fig>
     );
   };
@@ -238,103 +228,69 @@ export function releases(r: Reader): Section[] {
       id: "studio",
       nav: t("La frise", "The timeline"),
       body: (
-        <>
-          <Head
-            stage
-            id="studio"
-            kicker={t("Pièce maîtresse", "Centerpiece")}
-            title={t("Deux ans de sorties, jour par jour", "Two years of releases, day by day")}
-            lede={t(
-              "Une ligne par laboratoire. Faites glisser le curseur : le dernier modèle de chacun s’allume, ceux qui ne sont pas encore sortis s’effacent.",
-              "One lane per lab. Drag the cursor: each lab’s latest model lights up, and those not yet released fade out.",
-            )}
-          />
-          <Fig
-            r={r}
-            plate="A"
-            rows={all.map((s) => s.id)}
-            title={t(
-              "Dix laboratoires sur la même ligne de temps",
-              "Ten labs on the same time axis",
-            )}
-            note={t(
-              "Un cercle plein : modèle propriétaire. Un anneau : poids ouverts.",
-              "A solid circle: proprietary model. A ring: open weights.",
-            )}
-          >
-            <Lanes
-              fr={r.fr}
-              label={t("Sorties par laboratoire", "Releases by lab")}
-              axis={t("Date de sortie", "Release date")}
-              lanes={lanes}
-              scales={[{ domain, ticks: quarters }]}
-              filters={[
-                {
-                  key: "closed",
-                  label: CLOSED,
-                  shape: "circle",
-                  count: all.filter((s) => !isOpen(s)).length,
-                },
-                {
-                  key: "open",
-                  label: OPEN,
-                  shape: "ring",
-                  count: all.filter(isOpen).length,
-                },
-              ]}
-              scrub={{
-                label: t("Date affichée", "Date shown"),
-                lead: t("Le dernier modèle de chacun, au", "Each lab’s latest model, on"),
-                none: t("rien encore", "nothing yet"),
-                stops,
-                start: stops.length - 1,
-              }}
-            />
-          </Fig>
-          <Reads
-            items={[
-              [
-                t("Le premier trait", "The first mark"),
-                t(
-                  <>
-                    Tout commence ici le <N>{date(r.row("rel-01"))}</N>, avec
-                    DeepSeek-R1 et ses poids ouverts.
-                  </>,
-                  <>
-                    It starts here on <N>{date(r.row("rel-01"))}</N>, with
-                    DeepSeek-R1 and its open weights.
-                  </>,
-                ),
-              ],
-              [
-                t("Deux jours d’écart", "Two days apart"),
-                t(
-                  <>
-                    OpenAI publie gpt-oss le <N>{date(r.row("rel-07"))}</N>, puis GPT-5
-                    le <N>{date(r.row("rel-08"))}</N>.
-                  </>,
-                  <>
-                    OpenAI ships gpt-oss on <N>{date(r.row("rel-07"))}</N>, then GPT-5
-                    on <N>{date(r.row("rel-08"))}</N>.
-                  </>,
-                ),
-              ],
-              [
-                t("Un an jour pour jour", "A year to the day"),
-                t(
-                  <>
-                    Gemini 3 sort le <N>{date(r.row("rel-09"))}</N>, Gemini 4 Neon le{" "}
-                    <N>{date(r.row("rel-17"))}</N>.
-                  </>,
-                  <>
-                    Gemini 3 comes out on <N>{date(r.row("rel-09"))}</N>, Gemini 4 Neon
-                    on <N>{date(r.row("rel-17"))}</N>.
-                  </>,
-                ),
-              ],
-            ]}
-          />
-        </>
+        <Head
+          stage
+          id="studio"
+          kicker={t("Pièce maîtresse", "Centerpiece")}
+          title={t("Deux ans de sorties, jour par jour", "Two years of releases, day by day")}
+          lede={t(
+            "Chaque point est une sortie, posée à sa date. En orange les modèles propriétaires, en bleu les poids ouverts ; le signe dans le rond désigne le laboratoire.",
+            "Every dot is a release, set at its date. Proprietary models in orange, open weights in blue; the sign in the circle stands for the lab.",
+          )}
+        />
+      ),
+      wide: (
+        <Timeline
+          r={r}
+          releases={all}
+          isOpen={isOpen}
+          next={r.anchor("vague-2025")}
+          asides={[
+            {
+              at: "rel-01",
+              title: t("Le premier trait", "The first mark"),
+              text: t(
+                <>
+                  Tout commence ici le <N>{date(r.row("rel-01"))}</N>, avec DeepSeek-R1
+                  et ses poids ouverts.
+                </>,
+                <>
+                  It starts here on <N>{date(r.row("rel-01"))}</N>, with DeepSeek-R1 and
+                  its open weights.
+                </>,
+              ),
+            },
+            {
+              at: "rel-07",
+              after: 22,
+              title: t("Deux jours d’écart", "Two days apart"),
+              text: t(
+                <>
+                  OpenAI publie gpt-oss le <N>{date(r.row("rel-07"))}</N>, puis GPT-5 le{" "}
+                  <N>{date(r.row("rel-08"))}</N>.
+                </>,
+                <>
+                  OpenAI ships gpt-oss on <N>{date(r.row("rel-07"))}</N>, then GPT-5 on{" "}
+                  <N>{date(r.row("rel-08"))}</N>.
+                </>,
+              ),
+            },
+            {
+              at: "rel-09",
+              title: t("Un an jour pour jour", "A year to the day"),
+              text: t(
+                <>
+                  Gemini 3 sort le <N>{date(r.row("rel-09"))}</N>, Gemini 4 Neon le{" "}
+                  <N>{date(r.row("rel-17"))}</N>.
+                </>,
+                <>
+                  Gemini 3 comes out on <N>{date(r.row("rel-09"))}</N>, Gemini 4 Neon on{" "}
+                  <N>{date(r.row("rel-17"))}</N>.
+                </>,
+              ),
+            },
+          ]}
+        />
       ),
     },
     {
@@ -347,7 +303,7 @@ export function releases(r: Reader): Section[] {
           {year(
             "vague-2025",
             2025,
-            "B",
+            "A",
             t("Un carré par jour, un drapeau par sortie", "One square per day, one flag per release"),
           )}
         </>
@@ -367,7 +323,7 @@ export function releases(r: Reader): Section[] {
           {year(
             "frontiere-2026",
             2026,
-            "C",
+            "B",
             t("De juin à décembre, dix lancements", "From June to December, ten launches"),
             t(
               <>
@@ -397,12 +353,12 @@ export function releases(r: Reader): Section[] {
           {year(
             "open-weight-2026",
             2026,
-            "D",
+            "C",
             t("Deux sorties au printemps, cinq à partir de septembre", "Two in spring, five from September on"),
           )}
           <Fig
             r={r}
-            plate="E"
+            plate="D"
             rows={["rel-21", "rel-23", "rel-24", "rel-25", "rel-26"]}
             title={t(
               "Ce que le modèle contient, ce qu’il allume",
@@ -453,6 +409,48 @@ export function releases(r: Reader): Section[] {
             id="cadence-generations"
             kicker={t("Jours entre deux versions", "Days between two versions")}
           />
+          <Fig
+            r={r}
+            plate="E"
+            rows={all.map((s) => s.id)}
+            title={t(
+              "Dix laboratoires sur la même ligne de temps",
+              "Ten labs on the same time axis",
+            )}
+            note={t(
+              "Un cercle plein : modèle propriétaire. Un anneau : poids ouverts.",
+              "A solid circle: proprietary model. A ring: open weights.",
+            )}
+          >
+            <Lanes
+              fr={r.fr}
+              label={t("Sorties par laboratoire", "Releases by lab")}
+              axis={t("Date de sortie", "Release date")}
+              lanes={lanes}
+              scales={[{ domain, ticks: quarters }]}
+              filters={[
+                {
+                  key: "closed",
+                  label: CLOSED,
+                  shape: "circle",
+                  count: all.filter((s) => !isOpen(s)).length,
+                },
+                {
+                  key: "open",
+                  label: OPEN,
+                  shape: "ring",
+                  count: all.filter(isOpen).length,
+                },
+              ]}
+              scrub={{
+                label: t("Date affichée", "Date shown"),
+                lead: t("Le dernier modèle de chacun, au", "Each lab’s latest model, on"),
+                none: t("rien encore", "nothing yet"),
+                stops,
+                start: stops.length - 1,
+              }}
+            />
+          </Fig>
           <Fig
             r={r}
             plate="F"
