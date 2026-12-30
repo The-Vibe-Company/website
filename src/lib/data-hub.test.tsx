@@ -367,19 +367,19 @@ for (const locale of ["fr", "en"]) {
           return;
         }
         if (data.slug.endsWith("/coding-agents")) {
-          const euros = stats.filter((s) => s.unit === "EUR / an");
-          expect(euros).toHaveLength(2);
+          const yearly = stats.filter((s) => s.unit === "EUR / an");
+          expect(yearly).toHaveLength(2);
           const off = html
             .split(locale === "fr" ? "Hors échelle" : "Off scale")[1]
             .split("</section>")[0];
-          // Euros a year never share an axis with dollars a month.
+          // A yearly price and a free plan have no place on a scale of paid months.
           const drawn = marks(html, "prix-individuels");
           const plans = data.chapters.find((c) => c.id === "prix-individuels")!;
-          for (const s of plans.stats) {
-            const inEuros = euros.some(({ id }) => id === s.id);
-            expect(monthlyUsd(s)).toBe(!inEuros);
-            expect(drawn.some((id) => id.startsWith(s.id))).toBe(!inEuros);
-            expect(off.includes(s.figure)).toBe(inEuros);
+          for (const s of plans.stats as Stat[]) {
+            const apart = yearly.includes(s) || !/[1-9]/.test(s.figure);
+            expect(monthlyUsd(s)).toBe(s.unit === "USD / mois" && s.valueInput! > 0);
+            expect(drawn.some((id) => id.startsWith(s.id))).toBe(!apart);
+            expect(off.includes(s.figure)).toBe(apart);
           }
         }
       },

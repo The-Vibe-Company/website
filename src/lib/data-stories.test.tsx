@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { isValidElement, type ComponentProps, type ReactElement } from "react";
+import { isValidElement, type ComponentProps, type ElementType, type ReactElement } from "react";
 
 import type { TipData } from "@/components/data/kit/core";
+import { Lanes } from "@/components/data/live";
+import { parameters } from "@/components/data/figures";
 import { MOMENTS } from "@/components/data/moments";
 import { Fig } from "@/components/data/parts";
 import { STORIES } from "@/components/data/stories";
@@ -53,12 +55,27 @@ function held(data: unknown) {
   return found;
 }
 
-/** Texts and spoken labels of a page, its simulators left out. */
-async function texts(html: string) {
-  const measured = await new HTMLRewriter()
+/** Amounts of a text, each with its currency: "23 €" gives "23 €", "$20" gives "20 $". */
+const AMOUNT = {
+  fr: /(?<![\d,])(?:\d{1,3}(?:\s\d{3})+|\d+)(?:,\d+)?\s?[$€]/g,
+  en: /[$€](?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g,
+};
+const amounts = (text: string, locale: Locale) =>
+  (text.match(AMOUNT[locale]) ?? []).map(
+    (written) =>
+      numbers(written.replace(/(\d) (?=\d)/g, "$1\u00a0"), locale)[0].value +
+      (written.includes("€") ? " €" : " $"),
+  );
+
+/** A page without its simulators, which compute. */
+const measured = (html: string) =>
+  new HTMLRewriter()
     .on("[data-simulated]", { element: (e) => void e.remove() })
     .transform(new Response(html))
     .text();
+
+/** Texts and spoken labels of a page, its simulators left out. */
+async function texts(html: string) {
   const found: string[] = [];
   let text = "";
   await new HTMLRewriter()
@@ -76,7 +93,7 @@ async function texts(html: string) {
         text = "";
       },
     })
-    .transform(new Response(measured))
+    .transform(new Response(await measured(html)))
     .text();
   return found;
 }
@@ -95,11 +112,17 @@ function props(node: unknown): string[] {
   return entries(node).flatMap(([name, value]) => (SILENT.has(name) ? [] : props(value)));
 }
 
-type Plate = ReactElement<ComponentProps<typeof Fig>>;
-function plates(node: unknown): Plate[] {
+/** Every element of one type in a story, with its props. */
+function elements<T extends ElementType>(
+  node: unknown,
+  type: T,
+): ReactElement<ComponentProps<T>>[] {
   if (!node || typeof node !== "object") return [];
-  if (isValidElement(node) && node.type === Fig) return [node as Plate];
-  return entries(node).flatMap(([name, value]) => (SILENT.has(name) ? [] : plates(value)));
+  if (isValidElement(node) && node.type === type)
+    return [node as ReactElement<ComponentProps<T>>];
+  return entries(node).flatMap(([name, value]) =>
+    SILENT.has(name) ? [] : elements(value, type),
+  );
 }
 
 /** Lines of every tooltip: what is measured, then its figure. */
@@ -152,7 +175,10 @@ for (const locale of locales) {
 
       test(`${data.slug} can be read without its drawings`, async () => {
         const html = render(body(data.slug, locale), locale);
-        const all = plates(STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]));
+        const all = elements(
+          STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]),
+          Fig,
+        );
         expect(all.length).toBeGreaterThan(4);
         expect(html.split('<figure class="dh-fig')).toHaveLength(all.length + 1);
         for (const plate of all) {
@@ -183,6 +209,40 @@ for (const locale of locales) {
             .map(([label]) => label)
             .filter((label) => stats.some((s) => s.model === label));
           expect(rows.map((s) => s.model)).toEqual(expect.arrayContaining(compared));
+        }
+      });
+
+      test(`${data.slug} writes each price in the currency of its file`, async () => {
+        const page = render(body(data.slug, locale), locale).replace(/<\/?small[^>]*>/g, "");
+        const sections = STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]);
+        const priced = new Set(
+          amounts(JSON.stringify(data).replaceAll("\\u00a0", "\u00a0"), locale),
+        );
+        const shown = [
+          ...(await texts(page.replace(band(page, "related"), ""))),
+          ...props(sections),
+        ].flatMap((text) => amounts(text, locale));
+        expect(shown.length).toBeGreaterThan(0);
+        const swapped = (amount: string) =>
+          amount.replace(/[$€]/, (sign) => (sign === "$" ? "€" : "$"));
+        const wrong = shown.filter(
+          (amount) => !priced.has(amount) && priced.has(swapped(amount)),
+        );
+        expect([...new Set(wrong)]).toEqual([]);
+
+        // An axis holds one currency, and every mark on it is priced in its own.
+        for (const { props: chart } of elements(sections, Lanes)) {
+          const marks = chart.lanes.flatMap((lane) => lane.marks);
+          const drawn = [
+            ...chart.scales.flatMap((scale) => scale.ticks.map((tick) => tick.text)),
+            ...marks.flatMap((mark) => [mark.text, ...mark.tip.rows.flat()]),
+          ];
+          const signs = new Set(drawn.join(" ").match(/[$€]/g));
+          expect(signs.size).toBeLessThanOrEqual(1);
+          for (const mark of marks) {
+            const { unit } = stats.find((s) => mark.id.startsWith(s.id))!;
+            expect([...signs]).toEqual(/^USD/.test(unit) ? ["$"] : /^EUR/.test(unit) ? ["€"] : []);
+          }
         }
       });
 
@@ -282,12 +342,54 @@ test("pages are sent whole and in order, to be read without scripts", async () =
 test("both languages publish the same rows and the same values", () => {
   const [fr, en] = locales.map((locale) =>
     dataFor(locale).datasets.map((data) =>
-      data.chapters.map((chapter) =>
-        chapter.stats.map(({ id, valueInput, valueOutput }) => ({ id, valueInput, valueOutput })),
-      ),
+      data.chapters.map((chapter) => chapter.stats as Stat[]),
     ),
   );
-  expect(fr).toEqual(en);
+  // Only a plan sold in euros in France has another price, in dollars, in English.
+  const euros = fr.flat(2).filter((s) => s.unit === "EUR / mois");
+  const local = new Set(euros.map((s) => s.id));
+  const shared = (datasets: typeof fr) =>
+    datasets.map((chapters) =>
+      chapters.map((stats) =>
+        stats.map(({ id, valueInput, valueOutput }) =>
+          local.has(id) ? { id } : { id, valueInput, valueOutput },
+        ),
+      ),
+    );
+  expect(shared(fr)).toEqual(shared(en));
+  for (const s of en.flat(2)) {
+    expect(s.unit).not.toBe("EUR / mois");
+    if (local.has(s.id)) expect(s.unit).toBe("USD / mois");
+  }
+});
+
+test("the chart of plans draws every published price, and says which are billed yearly", () => {
+  for (const locale of locales) {
+    const r = reader(publicDataFor(locale).datasets[0]);
+    const marks = elements(STORIES[r.key](r).map(({ body }) => body), Lanes).flatMap(
+      ({ props: chart }) => chart.lanes.flatMap((lane) => lane.marks),
+    );
+    for (const { id, figure } of r.rows("abonnements")) {
+      const own = marks.filter((mark) => mark.id.startsWith(id)).map((mark) => mark.text);
+      expect(own.flatMap((text) => amounts(text, locale))).toEqual(amounts(figure, locale));
+      const yearly = /\((facturé annuellement|billed annually)\)/.test(figure);
+      for (const text of own)
+        expect(/, (facturation annuelle|billed annually)$/.test(text)).toBe(yearly);
+    }
+  }
+});
+
+test("an active part the file does not give is neither drawn nor written", () => {
+  for (const locale of locales) {
+    const r = publicDataFor(locale).datasets.map(reader).find((r) => r.key === "modeles-open-weight")!;
+    const sizes = new Map(parameters(r).map((size) => [size.id, size]));
+    for (const { id, valueOutput } of r.rows("parametres-architecture")) {
+      if (valueOutput !== null) continue;
+      const { part, text, tip } = sizes.get(id)!;
+      expect({ part, lines: tip.rows.length }).toEqual({ part: 0, lines: 1 });
+      expect(text).not.toContain("/");
+    }
+  }
 });
 
 test("a story stops on a missing row or a reworded sentence", () => {
@@ -299,10 +401,11 @@ test("a story stops on a missing row or a reworded sentence", () => {
 });
 
 test("providers drawn together never share a marker", () => {
+  const drawn = ["api", "pareto", "index", "release", "subscription", "abonnement", "coding"];
   for (const data of publicDataFor("fr").datasets) {
     const priced = data.chapters
       .flatMap<Stat>((chapter) => chapter.stats)
-      .filter((s) => ["api", "pareto", "index"].includes(s.kind) || "blendedPrice" in s);
+      .filter((s) => drawn.includes(s.kind) || "blendedPrice" in s);
     const names = [...new Set(priced.map((s) => s.provider))];
     expect(new Set(names.map(providerShape)).size).toBe(names.length);
   }

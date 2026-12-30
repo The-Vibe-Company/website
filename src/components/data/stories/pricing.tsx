@@ -6,8 +6,9 @@ import { ChapterHead } from "../chapter";
 import type { TipData } from "../kit/core";
 import type { Lane } from "../kit/Lanes";
 import type { Row, RowsView } from "../kit/Rows";
-import { Bill, Lanes, Rows } from "../live";
+import { Bill, Rows } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
+import { planCharts } from "./plans";
 
 export function pricing(r: Reader): Section[] {
   const { t, usd } = r;
@@ -181,38 +182,58 @@ export function pricing(r: Reader): Section[] {
   const [claudeOff] = r.read("prix-19", "figure", "# % de remise");
   const [geminiOff] = r.read("prix-20", "figure", "# % de réduction");
 
-  // Plans, one lane per publisher, on one price axis.
+  // Plans, one lane per publisher, each price in the currency of its row.
   const plans = r.rows("abonnements");
   const short = (name: string) =>
     name.replace(/^(ChatGPT|Claude|Google AI|Mistral) /, "");
-  const [, claudeMonthly] = r.read("prix-24", "figure", "# $ par mois en annuel, # $ en mensuel");
-  const [, ultraTop] = r.read("prix-29", "figure", "# $ par mois (5x) ou # $ par mois (20x)");
-  const planMark = (s: Stat, v: number, extra = "") => ({
-    id: s.id + extra,
-    x: v,
-    text: `${short(s.model)} ${flat(v)}`,
-    shape: r.shape(s.provider),
-    tip: {
-      title: s.model,
-      group: s.provider,
-      rows: [[t("Par mois", "Per month"), flat(v)]] as [string, string][],
-      note: s.figure,
-    },
-  });
+  /** Rows that publish several prices, and the plan behind each when it has a name. */
+  const several: Record<string, [prices: number[], names?: string[]]> = {
+    "prix-23": [
+      r.read("prix-23", "figure", "# €, # € ou # € par mois", "$#, $#, or $# per month"),
+    ],
+    "prix-24": [r.read("prix-24", "figure", "# $ par mois en annuel, # $ en mensuel")],
+    "prix-29": [
+      r.read(
+        "prix-29",
+        "figure",
+        "# € (5x) ou # € (20x) par mois",
+        "$# per month (5x) or $# per month (20x)",
+      ),
+    ],
+    "prix-39": [
+      r.read("prix-39", "figure", "# $ ou # $ par mois (facturé annuellement)"),
+      ["Pro", "Max"],
+    ],
+    "prix-40": [
+      r.read("prix-40", "figure", "# $, # $, # $ ou # $ HT par mois"),
+      ["Plus", "Premium", "Super", "Ultra"],
+    ],
+  };
+  /** Published by the month, but only sold by the year. */
+  const yearly = (s: Stat) =>
+    s.id === "prix-39" ? t(", facturation annuelle", ", billed annually") : "";
+  const planMarks = (s: Stat) => {
+    const [prices, names] = several[s.id] ?? [[s.valueInput!]];
+    return prices.map((v, i) => ({
+      id: s.id + (i ? "-" + i : ""),
+      x: v,
+      text: `${names?.[i] ?? short(s.model)} ${r.paid(s.id, v)}${yearly(s)}`,
+      shape: r.shape(s.provider),
+      tip: {
+        title: s.model,
+        group: s.provider,
+        rows: [[t("Par mois", "Per month"), r.paid(s.id, v)]] as [string, string][],
+        note: s.figure,
+      },
+    }));
+  };
   const planLanes: Lane[] = [...new Set(plans.map((s) => s.provider))].map(
     (provider) => ({
       key: provider,
       name: provider,
-      marks: plans
-        .filter((s) => s.provider === provider)
-        .flatMap((s) => [
-          planMark(s, s.valueInput!),
-          ...(s.id === "prix-24" ? [planMark(s, claudeMonthly, "-monthly")] : []),
-          ...(s.id === "prix-29" ? [planMark(s, ultraTop, "-top")] : []),
-        ]),
+      marks: plans.filter((s) => s.provider === provider).flatMap(planMarks),
     }),
   );
-  const planPrices = planLanes.flatMap((lane) => lane.marks.map((m) => m.x));
 
   // Seats: yearly commitment against month to month.
   const seat = (
@@ -312,8 +333,8 @@ export function pricing(r: Reader): Section[] {
             plate="A"
             rows={api.map((m) => m.id)}
             title={t(
-              "Dix-sept modèles sur la même échelle",
-              "Seventeen models on the same ladder",
+              "Dix-neuf modèles sur la même échelle",
+              "Nineteen models on the same ladder",
             )}
             note={t(
               "Tarifs Standard par million de tokens. Les graduations sont des prix réels du jeu de données.",
@@ -539,8 +560,8 @@ export function pricing(r: Reader): Section[] {
             plate="E"
             rows={api.map((m) => m.id)}
             title={t(
-              "Dix-sept factures pour le même travail",
-              "Seventeen bills for the same work",
+              "Dix-neuf factures pour le même travail",
+              "Nineteen bills for the same work",
             )}
             note={t(
               "Montants simulés : tarif publié x volume choisi.",
@@ -657,35 +678,29 @@ export function pricing(r: Reader): Section[] {
             plate="H"
             rows={plans.map((s) => s.id)}
             title={t(
-              "Quatre éditeurs, presque les mêmes marches",
-              "Four publishers, almost the same steps",
+              "Six éditeurs, presque les mêmes marches",
+              "Six publishers, almost the same steps",
             )}
             lede={t(
               <>
                 ChatGPT Pro, Claude Max et Google AI Ultra commencent
-                à <N>{flat(r.value("prix-23"))}</N>,{" "}
-                <N>{flat(r.value("prix-25"))}</N> et{" "}
-                <N>{flat(r.value("prix-29"))}</N>.
+                à <N>{r.paid("prix-23", r.value("prix-23"))}</N>,{" "}
+                <N>{r.paid("prix-25", r.value("prix-25"))}</N> et{" "}
+                <N>{r.paid("prix-29", r.value("prix-29"))}</N>.
               </>,
               <>
                 ChatGPT Pro, Claude Max and Google AI Ultra start at{" "}
-                <N>{flat(r.value("prix-23"))}</N>,{" "}
-                <N>{flat(r.value("prix-25"))}</N> and{" "}
-                <N>{flat(r.value("prix-29"))}</N>.
+                <N>{r.paid("prix-23", r.value("prix-23"))}</N>,{" "}
+                <N>{r.paid("prix-25", r.value("prix-25"))}</N> and{" "}
+                <N>{r.paid("prix-29", r.value("prix-29"))}</N>.
               </>,
             )}
             note={t(
-              "Claude Pro apparaît deux fois, en annuel et en mensuel. Mistral affiche ses prix hors taxes.",
-              "Claude Pro appears twice, yearly and monthly. Mistral lists its prices before tax.",
+              "Claude Pro apparaît deux fois, en annuel et en mensuel. Mistral et The X Subscription affichent leurs prix hors taxes.",
+              "Claude Pro appears twice, yearly and monthly. Mistral and The X Subscription list their prices before tax.",
             )}
           >
-            <Lanes
-              fr={r.fr}
-              label={t("Abonnements par éditeur", "Plans by publisher")}
-              axis={t("Par mois", "Per month")}
-              lanes={planLanes}
-              scales={logAndLinear(planPrices, flat, 8)}
-            />
+            {planCharts(r, t("Abonnements par éditeur", "Plans by publisher"), planLanes)}
           </Fig>
         </>
       ),

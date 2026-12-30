@@ -13,6 +13,9 @@ import { providerShape } from "./data-viz";
 
 type Prose = "figure" | "label" | "note";
 
+const currencyOf = ({ unit }: Stat): Currency =>
+  unit.startsWith("EUR") ? "€" : "$";
+
 /**
  * What a story reads a dataset with. Copy and charts ask for a row by id and
  * never hold a figure themselves: a missing row or a reworded sentence stops
@@ -64,15 +67,26 @@ export function reader(data: PublicDataset) {
       if (typeof v !== "number") throw new Error(`No ${field} on ${id}`);
       return v;
     },
-    /** Figures written in a sentence of a row, read in the French file. */
-    read: (id: string, field: Prose, template: string) =>
-      pick(find(french, id)[field], template),
+    /**
+     * Figures written in a sentence of a row, read in the French file. A plan
+     * whose price changes with the language also gives its English wording: each
+     * page then reads its own file.
+     */
+    read: (id: string, field: Prose, template: string, english?: string) =>
+      english && !fr
+        ? pick(row(id)[field], english, "en")
+        : pick(find(french, id)[field], template),
     /** Figures written in the introduction, read in the French file. */
     readIntro: (template: string) => pick(DATASETS[key].fr.intro, template),
     n: (v: number, min = 0, max?: number) => num(v, fr, min, max),
     usd: (v: number, min = 2, max?: number) => price(v, fr, { min, max }),
     eur: (v: number, min = 0, max?: number) =>
       price(v, fr, { min, max, sign: "€" }),
+    /** The currency a row is priced in, as its unit says. */
+    sign: (id: string) => currencyOf(row(id)),
+    /** A price of a row, in the currency of that row: "23 €", "$20". */
+    paid: (id: string, v: number) =>
+      price(v, fr, { min: 0, max: 2, sign: currencyOf(row(id)) }),
     /** An amount in millions or billions: "200 Md€", "€200B". */
     sum: (v: number, sign: Currency, scale: "M" | "B", max = 1) =>
       price(v, fr, { min: 0, max, sign, suffix: magnitude(scale, fr) }),

@@ -21,7 +21,11 @@ const SHAPES: Record<string, string> = {
   "Z.ai": "cross",
   Meta: "outline-up",
   JetBrains: "outline-up",
+  Perplexity: "outline-up",
+  Amazon: "outline-diamond",
   Cognition: "outline-down",
+  MiniMax: "outline-down",
+  "Thinking Machines": "outline-down",
 };
 export function providerShape(name: string) {
   return Object.hasOwn(SHAPES, name) ? SHAPES[name] : "circle";

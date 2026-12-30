@@ -352,7 +352,7 @@ export function releases(r: Reader): Section[] {
             "open-weight-2026",
             2026,
             "C",
-            t("Deux sorties au printemps, cinq à partir de septembre", "Two in spring, five from September on"),
+            t("Deux sorties au printemps, huit à partir de septembre", "Two in spring, eight from September on"),
           )}
           <Fig
             r={r}
@@ -412,8 +412,8 @@ export function releases(r: Reader): Section[] {
             plate="E"
             rows={all.map((s) => s.id)}
             title={t(
-              "Dix laboratoires sur la même ligne de temps",
-              "Ten labs on the same time axis",
+              "Douze laboratoires sur la même ligne de temps",
+              "Twelve labs on the same time axis",
             )}
             note={t(
               "Un cercle plein : modèle propriétaire. Un anneau : poids ouverts.",

@@ -70,6 +70,15 @@ for (const locale of locales) {
       }
     });
 
+    test("keeps room under the last card, however far its neighbours push it", () => {
+      const day = (date: string) => Date.parse(date) / 86_400_000;
+      const last = Math.max(...list.map(({ date, shift }) => day(date) + shift));
+      const end = day(Number(list.at(-1)!.date.slice(0, 4)) + 1 + "-01-01");
+      const over = Number(html.match(/class="dh-tl" style="--over:([\d.]+)"/)![1]);
+      expect(over).toBeCloseTo(Math.max(0, last + 20 - end), 2);
+      expect(css).toContain("height: calc(var(--over) * var(--day) + 10.5rem)");
+    });
+
     test("filters with boxes the stylesheet knows, before any script", async () => {
       const sent = await stream(body(data.slug, locale), locale);
       const boxes = [...sent.matchAll(/<input type="checkbox"[^>]*>/g)].map(([box]) => box);

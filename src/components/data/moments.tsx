@@ -27,7 +27,7 @@ const kit = (r: Reader) => {
       ...amount(id, { unit: "%", max: 1 }),
       share: r.value(id),
     }),
-    price: (id: string, min = 2) => amount(id, { unit: "$", min }),
+    price: (id: string, min = 2) => amount(id, { unit: r.sign(id), min }),
     /** A figure the row only gives in its sentence. */
     said: (id: string, template: string, unit: Unit): Moment => {
       const [v] = r.read(id, "figure", template);

@@ -40,18 +40,21 @@ export function parameters(r: Reader): Size[] {
   const { t, row } = r;
   const billions = (v: number) => inBillions(r, v);
   const [dense, moe, moeOn] = r.read("ow-11", "figure", "#B denses / #B MoE (#B actifs)");
-  const size = (id: string, name: string, total: number, part: number, text?: string): Size => ({
+  // A row may give the total alone: no active part is drawn or written then.
+  const size = (id: string, name: string, total: number, part: number | null, text?: string): Size => ({
     id,
     name,
     total,
-    part,
-    text: text ?? `${billions(total)} / ${billions(part)}`,
+    part: part ?? 0,
+    text: text ?? [total, ...(part === null ? [] : [part])].map(billions).join(" / "),
     tip: {
       title: name,
       group: row(id.slice(0, 5)).provider,
       rows: [
         [t("Au total", "Total"), billions(total)],
-        [t("Actifs par token", "Active per token"), billions(part)],
+        ...(part === null
+          ? []
+          : ([[t("Actifs par token", "Active per token"), billions(part)]] as [string, string][])),
       ],
       note: row(id.slice(0, 5)).note,
     },
@@ -60,7 +63,7 @@ export function parameters(r: Reader): Size[] {
     ...r
       .rows("parametres-architecture")
       .filter((s) => s.id !== "ow-11")
-      .map((s) => size(s.id, short(s.model), s.valueInput!, s.valueOutput!)),
+      .map((s) => size(s.id, short(s.model), s.valueInput!, s.valueOutput)),
     size(
       "ow-11",
       "Gemma 4 31B",
@@ -204,7 +207,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "prix-22",
-        value: <Big r={r} v={r.value("prix-22")} unit="$" />,
+        value: <Big r={r} v={r.value("prix-22")} unit={r.sign("prix-22")} />,
         label: t("ChatGPT Plus, par mois", "ChatGPT Plus, per month"),
       },
       {

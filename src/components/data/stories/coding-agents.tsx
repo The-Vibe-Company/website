@@ -1,12 +1,13 @@
-import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
+import { axis, fromZero } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
 import { ChapterHead } from "../chapter";
 import type { Lane } from "../kit/Lanes";
 import type { Row } from "../kit/Rows";
-import { Lanes, Rows, Scenario, Slopes, Units } from "../live";
+import { Rows, Scenario, Slopes, Units } from "../live";
 import { Big, Fig, Head, N, Off, Reads, type Section } from "../parts";
+import { planCharts } from "./plans";
 
 export function codingAgents(r: Reader): Section[] {
   const { t } = r;
@@ -40,9 +41,16 @@ export function codingAgents(r: Reader): Section[] {
     },
   );
 
-  // Individual plans in dollars, one lane per publisher.
+  // Individual plans, one lane per publisher, each price in the currency of its row.
   const [, proMonthly] = r.read("coding-01", "figure", "# $ par mois en annuel, # $ en mensuel");
-  const proTiers = r.read("coding-05", "note", "Offres Pro à # $, # $ ou # $ par mois");
+  const proTiers = r.read(
+    "coding-05",
+    "figure",
+    "# €, # € ou # € par mois",
+    "$#, $#, or $# per month",
+  );
+  const xTiers = r.read("coding-36", "figure", "# $, # $, # $ ou # $ HT par mois");
+  const [, googlePro, googleUltra] = r.read("coding-38", "figure", "# $, # $ ou dès # $ par mois");
   const plans: Record<string, [id: string, price: number, name: string][]> = {
     Anthropic: [
       ["coding-01", r.value("coding-01"), "Pro"],
@@ -51,6 +59,7 @@ export function codingAgents(r: Reader): Section[] {
       ["coding-03", r.value("coding-03"), "Ultra"],
     ],
     OpenAI: [
+      ["coding-41", r.value("coding-41"), "Go"],
       ["coding-04", r.value("coding-04"), "Plus"],
       ...proTiers.map((v): [string, number, string] => ["coding-05", v, "Pro"]),
     ],
@@ -66,25 +75,32 @@ export function codingAgents(r: Reader): Section[] {
     "Amazon Web Services": [
       ["coding-11", r.value("coding-11"), "Q Developer Pro"],
     ],
+    xAI: ["Plus", "Premium", "Super", "Ultra"].map((name, i) => ["coding-36", xTiers[i], name]),
+    Google: [
+      ["coding-38", googlePro, "Google AI Pro"],
+      ["coding-38", googleUltra, t("Google AI Ultra, dès", "Google AI Ultra, from")],
+    ],
   };
+  /** The two plans the scale opens on. */
+  const opens = (id: string, v: number) =>
+    ["coding-41", "coding-36"].includes(id) && v === r.value(id);
   const lanes: Lane[] = Object.entries(plans).map(([name, marks]) => ({
     key: name,
     name,
     marks: marks.map(([id, v, plan], i) => ({
       id: id + "-" + i,
       x: v,
-      text: `${plan} ${flat(v)}`,
+      text: `${plan} ${r.paid(id, v)}`,
       shape: r.shape(r.row(id).provider),
-      tone: id === "coding-06" ? "focus" : undefined,
+      tone: opens(id, v) ? "focus" : undefined,
       tip: {
         title: r.row(id).model,
         group: name,
-        rows: [[t("Par mois", "Per month"), flat(v)]],
+        rows: [[t("Par mois", "Per month"), r.paid(id, v)]],
         note: r.row(id).note,
       },
     })),
   }));
-  const prices = lanes.flatMap((lane) => lane.marks.map((m) => m.x));
 
   const credits = (
     [
@@ -254,41 +270,43 @@ export function codingAgents(r: Reader): Section[] {
             plate="B"
             rows={[
               ...Object.values(plans).flat().map(([id]) => id),
+              "coding-40",
               "coding-12",
               "coding-13",
             ]}
             title={t(
-              "Cinq éditeurs, de l’entrée de gamme au plus cher",
-              "Five publishers, from entry level to top tier",
+              "Sept éditeurs, de l’entrée de gamme au plus cher",
+              "Seven publishers, from entry level to top tier",
             )}
             lede={t(
               <>
-                Copilot Pro ouvre l’échelle à <N>{flat(r.value("coding-06"))}</N>. Le
-                haut est tenu par ChatGPT Pro, à <N>{flat(proTiers[2])}</N>.
+                ChatGPT Go et The X Subscription ouvrent l’échelle, à{" "}
+                <N>{r.paid("coding-41", r.value("coding-41"))}</N> et{" "}
+                <N>{r.paid("coding-36", xTiers[0])}</N>. Le haut est tenu par ChatGPT Pro,
+                à <N>{r.paid("coding-05", proTiers[2])}</N>.
               </>,
               <>
-                Copilot Pro opens the scale at <N>{flat(r.value("coding-06"))}</N>. The
-                top belongs to ChatGPT Pro, at <N>{flat(proTiers[2])}</N>.
+                ChatGPT Go and The X Subscription open the scale at{" "}
+                <N>{r.paid("coding-36", xTiers[0])}</N>. The top belongs to ChatGPT Pro, at{" "}
+                <N>{r.paid("coding-05", proTiers[2])}</N>.
               </>,
             )}
             note={t(
-              "Claude Pro apparaît deux fois, en annuel et en mensuel.",
-              "Claude Pro appears twice, yearly and monthly.",
+              "Claude Pro apparaît deux fois, en annuel et en mensuel. The X Subscription affiche ses prix hors taxes.",
+              "Claude Pro appears twice, yearly and monthly. The X Subscription lists its prices before tax.",
             )}
           >
-            <Lanes
-              fr={r.fr}
-              label={t("Offres individuelles par éditeur", "Individual plans by publisher")}
-              axis={t("Par mois", "Per month")}
-              lanes={lanes}
-              scales={logAndLinear(prices, flat, 8)}
-            />
+            {planCharts(
+              r,
+              t("Offres individuelles par éditeur", "Individual plans by publisher"),
+              lanes,
+            )}
             <Off
               r={r}
-              ids={["coding-12", "coding-13"]}
+              ids={["coding-40", "coding-12", "coding-13"]}
               why={t(
-                "JetBrains facture à l’année et en euros : ses prix ne se placent pas sur cet axe.",
-                "JetBrains bills by the year and in euros: its prices have no place on this axis.",
+                "ChatGPT Free et la première offre de Google Antigravity sont gratuits, et JetBrains facture à l’année : ces prix ne se placent pas sur une échelle d’offres payantes au mois.",
+                "ChatGPT Free and the first tier of Google Antigravity cost nothing, and JetBrains bills by the year and in euros: these prices have no place on a scale of paid monthly plans.",
               )}
             />
           </Fig>
