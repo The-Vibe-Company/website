@@ -49,7 +49,7 @@ Le protocole est bien pensé sur le papier (source primaire, tiers de confiance,
 2. Fixer une règle explicite : prix de référence = grille USD officielle, lue sur une URL qui l'affiche en USD (pour OpenAI : `learn.chatgpt.com/docs/pricing` ; pour Google : `gemini.google/us/subscriptions/?hl=en`). Si la page FR officielle affiche un prix local en euros, le publier comme prix local distinct (« 229 € en France ») et jamais comme conversion.
 3. Ajouter au registre un champ `expected_currency` par page ; le script alerte si les symboles de devise observés changent.
 4. Corriger `gap-audit.md` §1.1 et la ligne 5 de `methodology/studies.csv` avant toute publication. Les correctifs proposés (« 100 $, 200 $ ou 500 $ par mois ») restent défendables s'ils sont sourcés sur la page Codex en USD, mais il faut le dire et décider avec Stan s'il faut aussi afficher les prix France en euros.
-5. Trancher HT/TTC : quand la source ne le dit pas, écrire « taxes non précisées par la source » plutôt que de supposer.
+5. Décision de Stan : garder TTC pour les prix grand public français et HT pour les prix sourcés HT.
 
 ### ÉLEVÉ 3. Pages anti-bot : Perplexity est lisible en headless, LMArena non
 

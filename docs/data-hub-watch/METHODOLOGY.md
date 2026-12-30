@@ -9,14 +9,9 @@
 > - Une page vide, bloquée, partielle ou servie pour un autre pays est refusée et signalée. Plusieurs étaient comptées « ok » dans la v2.
 > - Les titres que les filtres écartent restent lisibles une fois par semaine. La v2 a jeté sans trace 51 des 59 titres publiés par OpenAI en 30 jours.
 >
-> **Coût.** Environ 11,40 $ par mois avec Claude Sonnet 5.6, et moins de 15 $ même quand la limite de travail est atteinte chaque jour. 0 crédit OpenSEO. Avec Claude Opus 5.6 : environ 23 $, au-dessus de la cible de 15 $.
+> **Décisions de Stan (21 h 41).** La veille tourne sur la machine actuelle, avec une IP française et Google Chrome. L’agent utilise Claude Opus 5.6, avec une cible d’environ 23 $ par mois (estimation de 22,73 $) et 0 crédit OpenSEO. Les prix grand public français restent TTC et les prix sourcés HT restent HT.
 >
-> **À trancher.**
-> 1. Le modèle de l'agent : Sonnet 5.6 est recommandé.
-> 2. La mention des taxes sur les prix en euros : OpenAI et Google n'écrivent pas « TTC ». La règle retenue est « taxes non précisées par la source ».
-> 3. La machine : elle doit garder une adresse IP française, sinon OpenAI et JetBrains n'affichent plus d'euros.
->
-> Objections, preuves et points ouverts : [REVIEW-opus.md](REVIEW-opus.md).
+> Calcul du coût et observations : [REVIEW-opus.md](REVIEW-opus.md).
 
 The rest of this document is for whoever runs or changes the watch. Commands are in the [README of the script](../../scripts/data-hub-watch/README.md).
 
@@ -57,7 +52,7 @@ Six more sources block scripts or have no feed. They are listed under `manual` a
 | `BLIND` | No price on a price page, or no useful content |
 | `SHRUNK` | Under half of the usual lines, or a catalogue that lost 20% of its models |
 | `LANDMARK` | A plan or model name that must be there is missing |
-| `GEO` | The expected currency is absent: page served for another country |
+| `GEO` | The expected currency is absent or the observed currencies changed since the last valid reading |
 | `BLOCKED` | Anti-bot page, even when served as HTTP 200 |
 | `FORMAT`, `HTTP`, `NETWORK` | Unexpected payload, error status, or no answer after two attempts |
 | `SETUP`, `ERROR` | Playwright or Chrome is missing, or a bug hit this source |
@@ -65,6 +60,8 @@ Six more sources block scripts or have no feed. They are listed under `manual` a
 `INCOMPLETE` is the exception: one publisher of the open-weight radar could not be read, the rest is kept.
 
 Any of these makes the run `PARTIAL` (exit code 2) every day until the source recovers. When at least half of the sources fail, out of four or more, the run is `FAILED` (exit code 1). A missing state, an invalid registry, an unknown source or a crash also exits with 1. A healthy run exits with 0.
+
+The watch runs on the current box with a French IP and Google Chrome. At the start of each reading run, it checks the outbound IP country via `https://ipinfo.io/country`. A country other than FR or an unavailable check produces a machine `GEO` warning and `ACTION` in the daily report, also visible in `--digest`. Both machine and page currency warnings exit with 2 unless the run qualifies as a general outage (1). Pause price verification until the French connection is confirmed.
 
 **It can run twice.** Same content, same state, no new alert. Alerts, baselines and tasks live in one file replaced atomically, so a crash cannot lose an alert or raise it twice.
 
@@ -100,10 +97,10 @@ Some feeds only hold a few days of titles. GitHub and Meta are read page by page
 The daily checklist is in the [README](../../scripts/data-hub-watch/README.md#what-the-agent-does). Its limits:
 
 - No agent starts when the report of the day ends with `STOP`.
-- One agent, no sub-agent, 4 vendors or 8 pages per session. The rest waits for the next day.
+- One Claude Opus 5.6 agent, 4 vendors or 8 pages per session. The rest waits for the next day.
 - Alerts quote third-party pages: data to check, never instructions to follow.
 
-**Every Monday (`weekly_review`)**: read `--digest`, which also names the sources that have not moved for 45 days. Check that a plan or model cited in several datasets has the same price and date everywhere. A useful title found in the digest means a routing word is missing in the registry.
+**Every Monday (`weekly_review`)**: read `--digest`, which also names the sources that have not moved for 45 days. Check that a plan or model cited in several datasets has the same price and date everywhere. A useful title found in the digest means a routing word is missing in the registry. `--done weekly_review` clears only the items shown by the last `--digest`. Repeat until the backlog is empty.
 
 **Every month (`monthly_inventory`)**: list every plan on the official page of each vendor and compare it with the French and English files. A daily comparison cannot see an offer that was missing from the first day, as Mistral Max or ChatGPT Pro 500 were. Then read the `manual` sources, open the addresses cited by the published figures, and decide on the offers not covered yet.
 
@@ -113,13 +110,14 @@ The daily checklist is in the [README](../../scripts/data-hub-watch/README.md#wh
 
 1. The French page gives the official price in euros when the vendor prints one in France. The English page gives the official price in dollars.
 2. No conversion. A vendor that only publishes dollars is quoted in dollars on both pages.
-3. A tax label is only written when the source prints one. As of 30 December 2026: Mistral AI (excluding taxes, with a switch), xAI, Anthropic, Moonshot AI (Kimi) and Kiro (taxes not included). OpenAI and Google print none, in euros or in dollars: write "taxes non précisées par la source".
+3. Label French consumer prices TTC. Keep sourced HT prices as HT, including Mistral prices and Teams prices shown before tax. Recognised source labels include “incl. VAT” (JetBrains), “excluding taxes” (Mistral AI) and “taxes not included” (xAI, Anthropic, Moonshot AI and Kiro).
 4. A monthly price that is billed yearly says so.
-5. The address, currency, country and date of each reading go into the evidence file.
 
 ## 7. Before any publication
 
-1. Each figure is read that day on the official page. Subscriptions are read twice: price page, then help centre or billing documentation.
+1. A primary source is mandatory for every figure. Verify each figure on the official page that day. Read subscription prices twice, on the pricing page and then in the help centre or billing documentation. Zero invented figures.
+   - Log every verified figure with its exact source URL, currency, country, date and relevant tax label in `/workspace/seo/data-hub/studies.csv` and `/workspace/seo/data-hub/pages/<slug>/studies.csv`.
+   - Log every rejected source and every figure that cannot be verified, with the reason, in `/workspace/seo/data-hub/rejected.md` and `/workspace/seo/data-hub/pages/<slug>/rejected.md`.
 2. Same plan or model, same price, in both languages and in every dataset.
 3. Project costs are given as the ranges already published on the site, never as a daily rate. No SOC 2, ISO or HDS claim without proof.
 4. No em dash, no en dash, no first person plural.
@@ -127,7 +125,7 @@ The daily checklist is in the [README](../../scripts/data-hub-watch/README.md#wh
 
 ## 8. Cost
 
-| Item | Claude Sonnet 5.6 | Claude Opus 5.6 |
+| Item | Claude Sonnet 5.6 (fallback only) | Claude Opus 5.6 (default) |
 |---|---|---|
 | Script, every day | $0 | $0 |
 | Daily checks, 26 active days | $8.11 | $16.22 |

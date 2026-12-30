@@ -10,7 +10,7 @@ La v2 pose les bons principes : un script gratuit d'abord, un agent ensuite, une
 | Page vide, de maintenance ou anti-bot | souvent comptée « ok » | refusée, code de sortie 2 |
 | Alertes issues des flux sur 30 jours réels | au moins 261 | 40 |
 | Titres écartés par les filtres | perdus | lisibles chaque semaine |
-| Coût mensuel estimé, même méthode de calcul | 15,24 $ (Sonnet 5.6) | 11,37 $ (Sonnet 5.6) |
+| Coût mensuel estimé, même méthode de calcul | 30,48 $ (Opus 5.6) | 22,73 $ (Opus 5.6) |
 
 ## 2. Méthode
 
@@ -87,7 +87,7 @@ Sauf mention contraire, chaque objection est corrigée dans la v3. Celles qui po
 | E1 | **La devise dépend de l'adresse IP, pas de l'adresse de la page.** Depuis le Japon, la v2 enregistre comme « ok » trois sources « France, euros » servies dans une autre devise | Lecture refusée (`GEO`). Pour Google, une adresse sert les euros depuis n'importe quel pays : `gemini.google/fr/subscriptions/?hl=fr` |
 | E2 | L'alerte de devise a toujours le même identifiant : une fois close, elle ne revient jamais | Sortie 2 chaque jour jusqu'au retour de la bonne devise |
 | E3 | JetBrains attendu en dollars, alors que les relevés français sont en euros | Euros attendus |
-| E4 | **« TTC » est une déduction.** OpenAI et Google n'affichent aucune mention de taxe, ni en euros ni en dollars. Mistral AI, xAI, Anthropic, Moonshot AI (Kimi) et Kiro en affichent une | Règle « taxes non précisées par la source ». Colonne corrigée dans [studies.csv](studies.csv) |
+| E4 | **« TTC » est une déduction.** OpenAI et Google n'affichent aucune mention de taxe, ni en euros ni en dollars. Mistral AI, xAI, Anthropic, Moonshot AI (Kimi) et Kiro en affichent une | Décision de Stan à 21 h 41 : TTC pour les prix grand public français, HT pour les prix sourcés HT. JetBrains indique « incl. VAT » |
 
 ### F. JavaScript et protections anti-bot
 
@@ -104,8 +104,8 @@ Sauf mention contraire, chaque objection est corrigée dans la v3. Celles qui po
 |---|---|---|
 | G1 | **Le budget de 5,40 à 13,90 $ ne nomme aucun modèle et suppose 10 jours actifs par mois.** Mesure : 26 jours actifs sur 30, même après tri | Budget refait, section 5 |
 | G2 | Le contexte de base de l'agent (environ 25 000 tokens) n'est pas compté | Compté |
-| G3 | Démarrer un agent pour lire « STOP » coûte 0,07 $ (Sonnet 5.6) à 0,14 $ (Opus 5.6) par jour | La première ligne est lue par la tâche planifiée, sans agent |
-| G4 | Avec le volume d'alertes de la v2, le mois coûterait 15,24 $ (Sonnet 5.6) ou 30,48 $ (Opus 5.6) | Tri, regroupement par éditeur, 4 éditeurs ou 8 pages par session |
+| G3 | Démarrer un agent pour lire « STOP » coûte 0,14 $ (Opus 5.6) par jour | La première ligne est lue par la tâche planifiée, sans agent |
+| G4 | Avec le volume d'alertes de la v2, le mois coûterait 30,48 $ (Opus 5.6) | Tri, regroupement par éditeur, 4 éditeurs ou 8 pages par session |
 
 ### H. Méthode et documentation
 
@@ -136,7 +136,7 @@ Sauf mention contraire, chaque objection est corrigée dans la v3. Celles qui po
 
 Prix d'Anthropic au 30 décembre 2026, par million de tokens (entrée, cache lu, sortie) : Sonnet 5.6 à 2 $, 0,10 $ et 10 $ ; Opus 5.6 à 4 $, 0,20 $ et 20 $.
 
-| Poste | Sonnet 5.6 | Opus 5.6 |
+| Poste | Sonnet 5.6 (secours) | Opus 5.6 (par défaut) |
 |---|---|---|
 | Script quotidien | 0 $ | 0 $ |
 | Vérifications quotidiennes (26 jours, 80 groupes d'alertes) | 8,11 $ | 16,22 $ |
@@ -155,22 +155,22 @@ Prix d'Anthropic au 30 décembre 2026, par million de tokens (entrée, cache lu,
 - Chaque texte lu entre une fois en cache (1,25 fois le prix d'entrée), puis est relu au prix du cache.
 - Hors budget : machine, relecture humaine, prévisualisations du site.
 
-**Lecture.** La cible de 15 $ tient avec Sonnet 5.6, même si la limite de session est atteinte tous les jours : c'est elle qui fixe le plafond. Elle ne tient pas avec Opus 5.6, même avec deux sessions par semaine au lieu d'une par jour (22,29 $). Ces montants sont à remplacer par la facture réelle après deux semaines.
+**Lecture.** La cible est d’environ 23 $ par mois avec Opus 5.6. L’estimation est de 22,73 $ et sera à vérifier sur la facture après deux semaines.
 
-## 6. Ce qui reste ouvert
+## 6. Décisions et limites
 
-**À trancher par Stan**
-1. Le modèle de l'agent. Sonnet 5.6 est recommandé.
-2. La mention des taxes sur les prix en euros d'OpenAI et de Google.
+**Décisions de Stan à 21 h 41**
+1. Claude Opus 5.6 est le modèle par défaut de l’agent.
+2. Prix grand public français TTC et prix sourcés HT conservés HT.
 
 **Avant la première exécution**
-3. Machine avec une adresse IP française et Google Chrome. Depuis un autre pays, quatre sources restent en échec : trois d'OpenAI et JetBrains.
+3. Veille sur la machine actuelle avec son adresse IP française et Google Chrome. Depuis un autre pays, quatre sources restent en échec : trois d'OpenAI et JetBrains.
 4. L'état de la v2 n'est pas repris : lancer `--init` une fois, puis faire l'inventaire complet.
 5. Une tâche planifiée arrêtée ne peut pas prévenir qu'elle est arrêtée. Il faut une surveillance externe de la date de `latest.md`.
 
 **Limites connues**
 6. Un quota ou une offre sans prix n'est vu que par les journaux de versions, les actualités et l'inventaire mensuel.
-7. Le contrôle de devise vérifie que la devise attendue est présente, pas qu'elle est seule : Grok Build affiche aussi des roupies, la page de l'API Mistral aussi des euros.
+7. Le contrôle de devise vérifie la présence de la devise attendue et la stabilité des devises observées. Plusieurs devises peuvent coexister : Grok Build affiche aussi des roupies, la page de l’API Mistral aussi des euros.
 8. Quand deux versions d'une page sont servies en parallèle, la première alerte donne les deux prix. Celle qui reste n'est confirmée qu'à la onzième lecture, soit onze jours, ou onze semaines pour une page hebdomadaire.
 9. Une page refondue à moins de la moitié de ses lignes reste en échec jusqu'à `--init --source ID`, après vérification humaine.
 10. Le prix des longs contextes sur OpenRouter n'est pas comparé. Il l'est sur les pages officielles.
@@ -181,7 +181,7 @@ Prix d'Anthropic au 30 décembre 2026, par million de tokens (entrée, cache lu,
 13. Un script qui vérifie que chaque chiffre publié figure dans sa source. Un premier essai retrouve 215 chiffres sur 287, mais presque tous les autres sont de fausses alertes (chiffres calculés, formats, pages en JavaScript). Il n'est donc pas livré.
 14. Un script mensuel de contrôle des liens. Au 30 décembre 2026 : 109 adresses citées, aucune morte, 6 refusent les scripts.
 15. Les tests Python ne sont pas lancés par la CI du dépôt.
-16. Correctifs de données : ils sont dans une autre PR (#483). Les fichiers proposés avec la v2 ne sont pas à reprendre tels quels : ils écrivent « TTC », et `sourceUrl` au lieu de `url`.
+16. Correctifs de données : ils sont dans une autre PR (#483). Les fichiers proposés avec la v2 ne sont pas à reprendre tels quels : ils écrivent `sourceUrl` au lieu de `url`.
 
 ## 7. Contrôles de la v3
 
@@ -198,8 +198,8 @@ Prix d'Anthropic au 30 décembre 2026, par million de tokens (entrée, cache lu,
 [gap-audit.md](gap-audit.md) et les trois relectures ([coût](reviews/cost-ops.md), [couverture](reviews/coverage.md), [fiabilité](reviews/reliability.md)) décrivent la v1 et la v2. Elles sont conservées comme historique, avec ces seules retouches :
 - fournisseur d'accès, chemins internes, nom d'un agent interne et citations d'une demande interne retirés, car le dépôt est public ;
 - quelques tournures adaptées aux règles de rédaction du site ;
-- une mention « TTC » remplacée par « taxes non précisées par la source ».
+- les prix grand public français gardent la mention TTC.
 
-[studies.csv](studies.csv) et [rejected.md](rejected.md) sont à jour pour la v3 : colonne des taxes alignée sur ce que les sources écrivent, et solutions retenues pour chaque source bloquée.
+[studies.csv](studies.csv) et [rejected.md](rejected.md) sont à jour pour la v3 : colonne des taxes alignée sur la décision de Stan, et solutions retenues pour chaque source bloquée.
 
 Les correctifs de données proposés, les états d'exécution et les copies de pages ne sont pas versionnés.

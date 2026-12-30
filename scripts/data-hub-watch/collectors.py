@@ -174,6 +174,9 @@ def read_signals(source: dict[str, Any], page: Page, known: list[list[str]], con
     if expected and expected not in seen:
         observed = ", ".join(seen) or "aucune devise"
         raise SourceFailure("GEO", f"{expected} attendu, {observed} servi (IP hors zone ?)")
+    if expected and known and all(seen != currencies(lines) for lines in known):
+        previous = ", ".join(currencies(known[0]))
+        raise SourceFailure("GEO", f"devises modifiées : {previous} → {', '.join(seen)}")
     everything = "\n".join(found.signals)
     missing = [mark for mark in source.get("must_match", []) if not re.search(mark, everything)]
     if missing:

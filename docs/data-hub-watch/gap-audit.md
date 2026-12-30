@@ -11,12 +11,12 @@ Aucune donnée publiée (`fr.json` / `en.json`) n'a été modifiée. Les correct
 ## 0. Correction critique de la v1 : double devise officielle (EUR France vs USD)
 
 La v1 affirmait à tort qu'OpenAI publiait ses tarifs uniquement en USD même en France (parce que l'audit v1 avait lu les pages depuis une IP américaine). Une vérification directe depuis une IP française (30 décembre 2026) confirme l'affichage en euros :
-- **OpenAI ChatGPT (France, EUR)** : `https://chatgpt.com/fr-FR/pricing/` et `https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers` affichent **0 €** (Free), **8 €** (Go), **23 €** (Plus), **103 €** (Pro 100), **229 €** (Pro 200) et **510 €** (Pro 500) par mois (tarifs grand public France en euros, taxes non précisées par la source ; Business affiché à 21 € / 26 € Standard et 105 € / 130 € Premium sur `https://openai.com/business/pricing/`).
+- **OpenAI ChatGPT (France, EUR)** : `https://chatgpt.com/fr-FR/pricing/` et `https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers` affichent **0 €** (Free), **8 €** (Go), **23 €** (Plus), **103 €** (Pro 100), **229 €** (Pro 200) et **510 €** (Pro 500) par mois (tarifs grand public France en euros TTC ; Business affiché à 21 € / 26 € Standard et 105 € / 130 € Premium sur `https://openai.com/business/pricing/`).
 - **OpenAI Codex / US (USD)** : `https://developers.openai.com/codex/pricing/` (redirigé vers `https://learn.chatgpt.com/docs/pricing`) et les pages OpenAI vues depuis les États-Unis affichent **0 $**, **8 $**, **20 $**, **100 $** (Pro 100), **200 $** (Pro 200) et **500 $** (Pro 500) USD par mois.
 - **Google AI Subscriptions (France EUR vs US USD)** : `https://gemini.google/subscriptions/` (servi en France) affiche AI Plus **4,99 €**, AI Pro **21,99 €**, AI Ultra **99,99 €** (5x) et **219,99 €** (20x) par mois ; la page US `https://gemini.google/us/subscriptions/?hl=en` affiche **$4.99**, **$19.99**, **$99.99** et **$199.99** par mois.
 - **Mistral AI (EUR et USD HT)** : `https://mistral.ai/pricing/` expose dans son attribut `data-prices` les deux devises officielles hors taxes (TVA France 20 % activable) : Pro **14,99 € / $14.99**, Max **74,99 € / $74.99**, Team **24,99 € / $24.99** par utilisateur et par mois HT.
 
-**Règle v2 appliquée aux patches :** la page FR publie le prix officiel affiché en France en EUR (avec mention TTC ou HT selon la source), la page EN publie le prix officiel en USD, et les deux URL primaires sont consignées dans `studies.csv`. Aucune conversion inventée.
+**Règle v2 appliquée aux patches :** la page FR publie le prix officiel affiché en France en EUR (TTC pour le grand public français et HT pour les prix sourcés HT), la page EN publie le prix officiel en USD, et les deux URL primaires sont consignées dans `studies.csv`. Aucune conversion inventée.
 
 ---
 

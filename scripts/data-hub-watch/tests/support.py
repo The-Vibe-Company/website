@@ -44,6 +44,7 @@ class FakeWeb:
         self.answers: dict[str, list[Any]] = {}
         self.calls: Counter[str] = Counter()
         self.languages: dict[str, str] = {}
+        self.serve(daily_watch.GEO_URL, "FR")
 
     def serve(self, url: str, *bodies: str | bytes | BaseException, **fields: Any) -> None:
         self.answers[url] = [

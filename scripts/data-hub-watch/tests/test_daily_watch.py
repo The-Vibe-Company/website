@@ -36,6 +36,39 @@ class ExitCodes(WatchCase):
         self.assertEqual(self.watch(), 0)
         self.assertRegex(self.output, r"^2027-01-05 08:00 Paris \| OK \| 4/4 .*\| STOP\n$")
 
+    def test_non_french_ip_alerts_even_when_all_sources_are_read(self) -> None:
+        self.web.serve(daily_watch.GEO_URL, "DE")
+        self.assertEqual(self.watch(), 2)
+        self.assertIn("PARTIAL | 4/4", self.latest)
+        self.assertIn("| ACTION", self.latest)
+        self.watch("--digest")
+        self.assertIn("GEO (machine) : IP hors de France (DE)", self.output)
+        self.web.serve(daily_watch.GEO_URL, "FR")
+        self.assertEqual(self.watch(), 0)
+        self.assertNotIn("GEO", self.latest)
+
+    def test_country_check_alerts_even_with_no_sources_due(self) -> None:
+        self.register(pages=[source("a", frequency="weekly")])
+        self.web.serve(daily_watch.GEO_URL, "DE")
+        self.assertEqual(self.watch(), 2)
+        self.assertIn("PARTIAL | 0/0", self.latest)
+        self.assertIn("GEO (machine)", self.latest)
+
+    def test_unavailable_country_check_alerts(self) -> None:
+        self.web.serve(daily_watch.GEO_URL, down())
+        self.assertEqual(self.watch(), 2)
+        self.assertIn("GEO (machine) : pays de l’IP invérifiable", self.latest)
+
+    def test_page_currency_change_alerts_even_on_a_french_ip(self) -> None:
+        self.register(pages=[source("a", expected_currency="USD")])
+        before = self.state["sources"]["a"]["baseline"]
+        self.web.serve("https://vendor.test/a", price_page(Plus="$20", Pro="103 €"))
+        self.assertEqual(self.watch(), 2)
+        self.assertEqual(self.state["sources"]["a"]["baseline"], before)
+        self.watch("--digest")
+        self.assertIn("a (GEO)", self.output)
+        self.assertIn("devises modifiées", self.output)
+
     def test_first_line_tells_whether_an_agent_must_start(self) -> None:
         def verdict(*arguments: str) -> tuple[str, str]:
             self.watch(*arguments)
@@ -409,6 +442,29 @@ class Report(WatchCase):
         self.watch("--digest")
         self.assertIn("+40 autre(s)", self.output)
         self.assertIn("Toujours en échec : plans (BLIND)", self.output)
+
+
+    def test_weekly_done_preserves_overflow_and_items_added_after_display(self) -> None:
+        self.register(feeds=[source("news")])
+        self.start(news=feed("Company update"))
+        titles = [f"Story {n:03}" for n in range(100)]
+        self.web.serve("https://vendor.test/news", feed("Company update", *titles))
+        self.watch()
+        self.watch("--digest", "--dry-run")
+        self.assertNotIn("digest_shown", self.state)
+        self.watch("--digest")
+        shown = {item["title"] for item in self.state["digest"].values() if item["title"] in self.output}
+        self.assertEqual(len(shown), 60)
+        self.web.serve("https://vendor.test/news", feed("A new office in Lyon", *titles))
+        self.watch()
+        self.watch("--done", "weekly_review")
+        remaining = {item["title"] for item in self.state["digest"].values()}
+        self.assertEqual(remaining, (set(titles) - shown) | {"A new office in Lyon"})
+        self.watch("--done", "weekly_review")
+        self.assertEqual(len(self.state["digest"]), 41)
+        self.watch("--digest")
+        self.watch("--done", "weekly_review")
+        self.assertEqual(self.state["digest"], {})
 
 
 class CadenceAndTasks(WatchCase):

@@ -4,7 +4,7 @@ and keeps a queue of alerts. Deterministic, no LLM call, no paid API.
 
 Exit codes
   0  every source is healthy
-  2  PARTIAL: at least one source is blind, blocked, served for another country or down
+  2  PARTIAL: a source failed or the French IP check failed
   1  FAILED: general outage, crash, unusable state or registry, wrong arguments
 
 Two rules hold everywhere:
@@ -49,6 +49,7 @@ SCHEMA = 3
 PARIS = ZoneInfo("Europe/Paris")
 SCRIPT_DIR = Path(__file__).resolve().parent
 RUNTIME_ENV = "DATA_HUB_WATCH_RUNTIME"
+GEO_URL = "https://ipinfo.io/country"
 
 OUTAGE_MIN_SOURCES = 4
 MAX_RUN_SECONDS = 600  # then no new request: what was read is saved, the rest is a failure
@@ -391,13 +392,16 @@ def render_report(state: dict[str, Any], registry: dict[str, Any], now: datetime
     checking a single source by hand must not hide what is wrong elsewhere."""
     run, failing, pending = state["last_run"], failing_sources(state), pending_alerts(state)
     tasks = due_tasks(registry, state, now.date())
-    status = "FAILED" if run["outage"] else "PARTIAL" if failing else "OK"
-    verdict = "ACTION" if run["outage"] or pending or tasks else "STOP"
+    geo = state.get("geo_issue")
+    status = "FAILED" if run["outage"] else "PARTIAL" if failing or geo else "OK"
+    verdict = "ACTION" if run["outage"] or pending or tasks or geo else "STOP"
     lines = [
         f"{datetime.fromisoformat(run['at']):%Y-%m-%d %H:%M} Paris | {status}"
         f" | {run['ok']}/{run['read']} sources lues | {len(failing)} en échec"
         f" | {len(pending)} alerte(s) | {len(tasks)} tâche(s) | {verdict}"
     ]
+    if geo:
+        lines.append(f"GEO (machine) : {geo}")
     if failing:
         lines.append("ÉCHECS (dernière lecture valide conservée) :")
         for name, failure in sorted(failing.items()):
@@ -452,19 +456,28 @@ def _focus(line: str, other: str) -> str:
     return ("…" if start else "") + line[start : start + MAX_WIDTH] + "…"
 
 
-def render_digest(state: dict[str, Any], registry: dict[str, Any], now: datetime) -> str:
-    """What the filters left out, so that a wrong filter is noticed within a week."""
+def render_digest(
+    state: dict[str, Any], registry: dict[str, Any], now: datetime
+) -> tuple[str, list[str]]:
+    """Show skipped items and return the keys covered by this review."""
     pages = {source["id"]: source.get("proof_url") or source["url"] for source in registry["sources"]}
-    groups = defaultdict(list)
-    for item in state["digest"].values():
-        groups[item["source"]].append(f"  - {item['title'][:MAX_DIGEST_WIDTH]} {item['url']}".rstrip())
+    groups: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    for key, item in state["digest"].items():
+        groups[item["source"]].append((key, item))
+    shown = []
     lines = [f"{len(state['digest'])} ligne(s) non retenue(s) depuis la dernière revue"]
-    for name, titles in sorted(groups.items()):
-        lines += [f"{name} ({len(titles)}) {pages.get(name, '')}".rstrip(), *titles[:MAX_DIGEST_LINES]]
-        if len(titles) > MAX_DIGEST_LINES:
-            lines.append(f"  +{len(titles) - MAX_DIGEST_LINES} autre(s) : ouvrir la page")
+    for name, items in sorted(groups.items()):
+        lines.append(f"{name} ({len(items)}) {pages.get(name, '')}".rstrip())
+        for key, item in items[:MAX_DIGEST_LINES]:
+            lines.append(f"  - {item['title'][:MAX_DIGEST_WIDTH]} {item['url']}".rstrip())
+            shown.append(key)
+        if len(items) > MAX_DIGEST_LINES:
+            lines.append(f"  +{len(items) - MAX_DIGEST_LINES} autre(s) : relancer --digest après --done weekly_review")
+    if geo := state.get("geo_issue"):
+        lines.append(f"GEO (machine) : {geo}")
     if failing := failing_sources(state):
         lines.append("Toujours en échec : " + ", ".join(f"{k} ({v['code']})" for k, v in failing.items()))
+        lines.extend(f"  - {k} : {v['message']}" for k, v in failing.items() if v["code"] == "GEO")
     limit = (now - timedelta(days=SILENT_DAYS)).isoformat()
     silent = [
         source["id"]
@@ -473,7 +486,7 @@ def render_digest(state: dict[str, Any], registry: dict[str, Any], now: datetime
     ]
     if silent:
         lines.append(f"Sans changement depuis {SILENT_DAYS} jours, à contrôler : {', '.join(silent)}")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n", shown
 
 
 def write_run_report(
@@ -511,7 +524,7 @@ def select_sources(
         sources = [source for source in sources if source["frequency"] == args.frequency]
     if not (args.filtered or args.force or args.init):
         sources = [s for s in sources if is_due(s, state["sources"].get(s["id"], {}), today)]
-    if not sources:
+    if not sources and (args.filtered or args.force or args.init):
         raise RefusedCommand("aucune source à lire avec ces filtres")
     return sources
 
@@ -528,6 +541,17 @@ def read_source(
         return SourceFailure("ERROR", f"{type(exc).__name__} : {exc}"[:200])
 
 
+def check_country(web: Web) -> str:
+    try:
+        page = web.get(GEO_URL)
+    except SourceFailure as failure:
+        return f"pays de l’IP invérifiable ({failure.code})"
+    country = page.text.strip()
+    if page.status != 200 or not re.fullmatch(r"[A-Z]{2}", country):
+        return f"pays de l’IP invérifiable (HTTP {page.status})"
+    return "" if country == "FR" else f"IP hors de France ({country})"
+
+
 def watch(args: argparse.Namespace, runtime: Runtime, web: Web, now: datetime) -> int:
     registry = load_registry(args.registry)
     state = load_state(runtime)
@@ -542,6 +566,10 @@ def watch(args: argparse.Namespace, runtime: Runtime, web: Web, now: datetime) -
             raise RefusedCommand("la première initialisation porte sur toutes les sources")
         state = new_state(now)
     selected = select_sources(args, registry, state, now.date())
+    geo_issue = check_country(web)
+    if not selected and not (geo_issue or state.get("geo_issue")):
+        raise RefusedCommand("aucune source à lire avec ces filtres")
+    state["geo_issue"] = geo_issue
     if not args.dry_run:  # if the run is killed, yesterday's "OK | STOP" must not stay the last word
         write_atomically(runtime.latest, status_line(now, "EN COURS", "exécution non terminée") + "\n")
     context = Context(web, now, registry["routing"], time.monotonic() + MAX_RUN_SECONDS)
@@ -564,7 +592,7 @@ def watch(args: argparse.Namespace, runtime: Runtime, web: Web, now: datetime) -
             apply_failure(state, source, result, now)
         else:
             apply_reading(state, source, result, now, args.init, archive)
-    run = {"at": now.isoformat(), "read": len(selected), "ok": ok, "outage": outage}
+    run = {"at": now.isoformat(), "read": len(selected), "ok": ok, "outage": outage, "geo_issue": state["geo_issue"]}
     if not args.filtered or not state["last_run"]:
         state["last_run"] = run
     forget_old_entries(state, registry, now)
@@ -577,7 +605,9 @@ def watch(args: argparse.Namespace, runtime: Runtime, web: Web, now: datetime) -
     if args.filtered:
         print(f"Lecture demandée : {ok}/{len(selected)} source(s) lue(s)")
     sys.stdout.write(report)
-    return EXIT_FAILED if outage else EXIT_PARTIAL if failing_sources(state) else EXIT_OK
+    if outage:
+        return EXIT_FAILED
+    return EXIT_PARTIAL if failing_sources(state) or state["geo_issue"] else EXIT_OK
 
 
 def close(args: argparse.Namespace, runtime: Runtime, now: datetime) -> int:
@@ -593,9 +623,12 @@ def close(args: argparse.Namespace, runtime: Runtime, now: datetime) -> int:
     for key in args.ack:
         state["alerts"][key].update(status=args.status, closed=now.isoformat())
     for task in args.done:
-        state["done"][task] = now.date().isoformat()
         if task == WEEKLY_TASK:
-            state["digest"] = {}
+            for key in state.pop("digest_shown", []):
+                state["digest"].pop(key, None)
+            if state["digest"]:
+                continue
+        state["done"][task] = now.date().isoformat()
     report = render_report(state, registry, now)
     save_state(runtime, state)
     write_atomically(runtime.latest, report)
@@ -604,12 +637,17 @@ def close(args: argparse.Namespace, runtime: Runtime, now: datetime) -> int:
 
 
 def show(args: argparse.Namespace, runtime: Runtime, now: datetime) -> int:
-    """--show, --list and --digest: read only."""
+    """Display state and remember the digest items shown for weekly review."""
     registry, state = load_registry(args.registry), load_state(runtime)
     if state is None:
         raise WatchError("aucun état : rien à afficher")
     if args.digest:
-        sys.stdout.write(render_digest(state, registry, now))
+        report, shown = render_digest(state, registry, now)
+        sys.stdout.write(report)
+        sys.stdout.flush()
+        if not args.dry_run and shown != state.get("digest_shown", []):
+            state["digest_shown"] = shown
+            save_state(runtime, state)
     if args.list:
         for key, alert in pending_alerts(state):
             title = alert["title"][:140]
@@ -657,6 +695,9 @@ def main(argv: list[str] | None = None, web: Web | None = None, now: datetime | 
     args = parse_arguments(argv)
     runtime, now = Runtime(args.runtime_dir), now or datetime.now(PARIS)
     try:
+        if args.digest and not args.dry_run:
+            with exclusive(runtime):
+                return show(args, runtime, now)
         if args.show or args.list or args.digest:
             return show(args, runtime, now)
         if args.dry_run:
