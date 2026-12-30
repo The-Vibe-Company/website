@@ -40,6 +40,12 @@ function halves(name: string) {
   return cuts.sort((a, b) => longest(a) - longest(b))[0] ?? [name];
 }
 
+/** A number keeps its sign, and a word its colon, at the end of a line. */
+const bound = (text: string) =>
+  text
+    .replace(/(\d) (?=\d{3}\b|[%$€]|Md?[$€])/g, "$1\u00a0")
+    .replaceAll(" :", "\u00a0:");
+
 /** Angle of every ray: equal sectors, one per dataset, clockwise from the top. */
 function layout(rays: Ray[], sets: { count: number }[]) {
   const sector = 360 / sets.length;
@@ -129,9 +135,9 @@ export function Dial() {
     <>
       <small>{sets[current.set].title}</small>
       <b data-size={current.figure.length > 34 ? "s" : current.figure.length > 9 ? "m" : "l"}>
-        {current.figure}
+        {bound(current.figure)}
       </b>
-      <span>{current.label}</span>
+      <span>{bound(current.label)}</span>
       <a href={link}>
         {fr ? "Voir la ligne" : "See the row"}
         <ArrowUpRight size={14} aria-hidden />
