@@ -1,23 +1,33 @@
 "use client";
 import {
   Fragment,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
 import { ArrowUpRight, Shuffle } from "lucide-react";
+import { ARROW } from "@/lib/data-disc";
+import { Reading, ruler, type Room } from "./Reading";
 import { useHub, type Ray } from "./state";
 
-/** Radii of the dial, in a 1000 x 1000 drawing. The core holds a whole reading. */
-const CORE = 250;
+/**
+ * Radii of the dial, in a 1000 x 1000 drawing. The core holds a whole reading on
+ * the smallest phone, inside a ring that keeps it off the rays.
+ */
+const CORE = 300;
+const RING = CORE - 12;
 const RIM = 428;
 /** Feet of the two lines of a name, over the dial and under it. */
 const OVER = [480, 452];
 const UNDER = [471, 499];
 /** Degrees left empty between two datasets. */
 const GAP = 4;
+/** Pixels left between a reading and the ring. */
+const CLEAR = 2;
 
 const at = (angle: number, radius: number) => {
   const a = (angle * Math.PI) / 180;
@@ -39,12 +49,6 @@ function halves(name: string) {
   const longest = (lines: string[]) => Math.max(...lines.map((line) => line.length));
   return cuts.sort((a, b) => longest(a) - longest(b))[0] ?? [name];
 }
-
-/** A number keeps its sign, and a word its colon, at the end of a line. */
-const bound = (text: string) =>
-  text
-    .replace(/(\d) (?=\d{3}\b|[%$€]|Md?[$€])/g, "$1\u00a0")
-    .replaceAll(" :", "\u00a0:");
 
 /** Angle of every ray: equal sectors, one per dataset, clockwise from the top. */
 function layout(rays: Ray[], sets: { count: number }[]) {
@@ -68,6 +72,26 @@ export function Dial() {
   const [active, setActive] = useState<number | null>(null);
   /** The sweep on arrival is over: its mask can go. */
   const [swept, setSwept] = useState(false);
+  const dial = useRef<HTMLDivElement>(null);
+  const ring = useRef<SVGCircleElement>(null);
+  const caption = useRef<HTMLDivElement>(null);
+  /** The disc as the screen shows it, and whether the link has its place there. */
+  const [room, setRoom] = useState<(Room & { linked: boolean }) | null>(null);
+  useEffect(() => {
+    const look = () =>
+      setRoom({
+        radius: ring.current!.getBoundingClientRect().width / 2 - CLEAR,
+        measure: ruler(caption.current!),
+        linked: getComputedStyle(caption.current!).display === "none",
+      });
+    const observer = new ResizeObserver(look);
+    observer.observe(dial.current!);
+    document.fonts.addEventListener("loadingdone", look);
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", look);
+    };
+  }, []);
   const angles = useMemo(() => layout(rays, sets), [rays, sets]);
   const sector = 360 / sets.length;
   const kept = useMemo(() => rays.flatMap((_, i) => (lit[i] ? [i] : [])), [rays, lit]);
@@ -86,11 +110,11 @@ export function Dial() {
   const link = current && `${sets[current.set].url}#${current.id}`;
 
   function nearest(e: PointerEvent<HTMLElement>) {
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - box.left) / box.width - 0.5;
-    const y = (e.clientY - box.top) / box.height - 0.5;
-    const radius = Math.hypot(x, y) * 1000;
-    if (radius < CORE - 12 || radius > 500 || !kept.length) return null;
+    const box = ring.current!.getBoundingClientRect();
+    const x = e.clientX - box.left - box.width / 2;
+    const y = e.clientY - box.top - box.height / 2;
+    const radius = (Math.hypot(x, y) / box.width) * 2 * RING;
+    if (radius < RING || radius > 500 || !kept.length) return null;
     const angle = ((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360;
     const away = (i: number) => {
       const d = Math.abs(angles[i] - angle);
@@ -131,23 +155,20 @@ export function Dial() {
 
   const total = rays.length;
   const figures = fr ? "chiffres vérifiés" : "verified figures";
-  const reading = current && (
-    <>
-      <small>{sets[current.set].title}</small>
-      <b data-size={current.figure.length > 34 ? "s" : current.figure.length > 9 ? "m" : "l"}>
-        {bound(current.figure)}
-      </b>
-      <span>{bound(current.label)}</span>
+  const more = {
+    text: fr ? "Voir la ligne" : "See the row",
+    draw: (text: string) => (
       <a href={link}>
-        {fr ? "Voir la ligne" : "See the row"}
-        <ArrowUpRight size={14} aria-hidden />
+        {text}
+        <ArrowUpRight size={ARROW.size} aria-hidden />
       </a>
-    </>
-  );
+    ),
+  };
 
   return (
     <div className="dh-orb" data-live={current ? "" : undefined}>
       <div
+        ref={dial}
         className="dh-orb-dial"
         role="slider"
         tabIndex={0}
@@ -181,7 +202,7 @@ export function Dial() {
           data-sweep={swept ? undefined : ""}
           onAnimationEnd={() => setSwept(true)}
         >
-          <circle className="dh-orb-ring" cx="500" cy="500" r={CORE - 14} />
+          <circle ref={ring} className="dh-orb-ring" cx="500" cy="500" r={RING} />
           {[1 / 3, 2 / 3, 1].map((k) => (
             <circle
               key={k}
@@ -226,7 +247,7 @@ export function Dial() {
               className="dh-orb-needle"
               style={{ transform: `rotate(${angles[shown].toFixed(2)}deg)` } as CSSProperties}
             >
-              <path d={`M500 ${500 - CORE + 14}V${500 - RIM - 18}`} />
+              <path d={`M500 ${500 - RING}V${500 - RIM - 18}`} />
               <circle
                 cx="500"
                 cy={(500 - CORE - (current.h / 100) * (RIM - CORE)).toFixed(1)}
@@ -241,10 +262,23 @@ export function Dial() {
           <strong>{total}</strong>
           <span>{figures}</span>
         </div>
-        {reading && <div>{reading}</div>}
+        {current && room && (
+          <Reading
+            figure={current.figure}
+            label={current.label}
+            link={room.linked ? more : undefined}
+            room={room}
+          />
+        )}
       </div>
-      <div className="dh-orb-read">
-        {reading ?? (
+      {/* A small dial names nothing on its rim: what the reading is about goes here. */}
+      <div ref={caption} className="dh-orb-read">
+        {current ? (
+          <>
+            <small>{sets[current.set].title}</small>
+            {more.draw(more.text)}
+          </>
+        ) : (
           <p>
             {fr
               ? "Touchez une raie, ou tirez un chiffre au hasard."
