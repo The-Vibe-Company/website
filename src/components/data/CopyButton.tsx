@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Check, Copy } from "lucide-react";
 
 /** Copies a text, or the body of one of our own export URLs. */
 export function CopyButton({
@@ -60,7 +59,8 @@ export function CopyButton({
         aria-label={name}
         onClick={copy}
       >
-        {status === "ok" ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
+        {/* Drawn by the stylesheet: an explorer holds two of these per row. */}
+        <i aria-hidden data-done={status === "ok" || undefined} />
         <span aria-live="polite">
           {status === "ok" ? (fr ? "Copié" : "Copied") : label}
         </span>

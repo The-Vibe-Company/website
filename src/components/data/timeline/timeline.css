@@ -156,8 +156,13 @@
 .dh-tl-year {
   position: relative;
 }
+/* A phone reads the year in the count below; the title is there for the outline. */
 .dh-tl-now {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .dh-tl-sum {
   display: flex;
@@ -294,21 +299,22 @@
   margin-top: 0.35rem;
 }
 
-/* Out of the selection: the card goes, a small dot keeps the date. */
-.dh-tl:has([value="closed"]:not(:checked)) [data-kind="closed"],
-.dh-tl:has([value="open"]:not(:checked)) [data-kind="open"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="0"]:checked)) [data-lab="0"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="1"]:checked)) [data-lab="1"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="2"]:checked)) [data-lab="2"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="3"]:checked)) [data-lab="3"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="4"]:checked)) [data-lab="4"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="5"]:checked)) [data-lab="5"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="6"]:checked)) [data-lab="6"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="7"]:checked)) [data-lab="7"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="8"]:checked)) [data-lab="8"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="9"]:checked)) [data-lab="9"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="10"]:checked)) [data-lab="10"],
-.dh-tl:has([name="lab"]:checked):not(:has([value="11"]:checked)) [data-lab="11"] {
+/* Out of the selection: the card goes, a small dot keeps the date. The boxes are
+   looked for in the bar alone, so a page being read never checks them again. */
+.dh-tl-bar:has([value="closed"]:not(:checked)) ~ .dh-tl-year [data-kind="closed"],
+.dh-tl-bar:has([value="open"]:not(:checked)) ~ .dh-tl-year [data-kind="open"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="0"]:checked)) ~ .dh-tl-year [data-lab="0"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="1"]:checked)) ~ .dh-tl-year [data-lab="1"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="2"]:checked)) ~ .dh-tl-year [data-lab="2"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="3"]:checked)) ~ .dh-tl-year [data-lab="3"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="4"]:checked)) ~ .dh-tl-year [data-lab="4"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="5"]:checked)) ~ .dh-tl-year [data-lab="5"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="6"]:checked)) ~ .dh-tl-year [data-lab="6"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="7"]:checked)) ~ .dh-tl-year [data-lab="7"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="8"]:checked)) ~ .dh-tl-year [data-lab="8"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="9"]:checked)) ~ .dh-tl-year [data-lab="9"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="10"]:checked)) ~ .dh-tl-year [data-lab="10"],
+.dh-tl-bar:has([name="lab"]:checked):not(:has([value="11"]:checked)) ~ .dh-tl-year [data-lab="11"] {
   .dh-tl-card,
   > svg {
     visibility: hidden;
@@ -334,10 +340,31 @@
   }
 }
 /* A word about one release says nothing once some are gone. */
-.dh-tl:has([name="lab"]:checked, [name="kind"]:not(:checked)) .dh-tl-aside {
+.dh-tl-bar:has([name="lab"]:checked, [name="kind"]:not(:checked)) ~ .dh-tl-year .dh-tl-aside {
   visibility: hidden;
   @media (max-width: 1023px) {
     display: none;
+  }
+}
+
+/* On a phone a year far from the screen waits to be drawn, at about its height.
+   Filters change that height: once used, both years stay laid out. */
+@media (max-width: 1023px) {
+  @supports (overflow-anchor: auto) {
+    .dh-tl-year {
+      /* Room for the dark ring of the markers. */
+      margin-inline: -0.4rem;
+      padding-inline: 0.4rem;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(13rem + var(--k) * 11rem);
+    }
+    .dh-tl-year::before,
+    .dh-tl-year::after {
+      left: 1.6rem;
+    }
+    .dh-tl-bar:is([data-used], :has([name="lab"]:checked, [name="kind"]:not(:checked))) ~ .dh-tl-year {
+      content-visibility: visible;
+    }
   }
 }
 
@@ -376,9 +403,10 @@
     position: sticky;
     z-index: 2;
     top: calc(var(--nav) + 2.75rem);
-    display: block;
     width: var(--months);
     height: 9.5rem;
+    overflow: visible;
+    clip-path: none;
     margin-bottom: -9.5rem;
     padding-top: 1.5rem;
     background: linear-gradient(#0c0c0d 78%, transparent);
@@ -610,7 +638,10 @@
       animation: dh-tl-ink linear both;
       animation-timeline: view(60svh 40svh);
     }
-    .dh-tl-item > *,
+  }
+  /* Each of these is a layer to draw: too many for a phone. */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .dh-tl-card,
     .dh-tl-aside {
       animation: dh-tl-come linear both;
       animation-timeline: view(0px 8svh);

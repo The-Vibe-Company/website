@@ -1,17 +1,25 @@
 import type { CSSProperties, ReactNode } from "react";
 import { BrandSquare } from "@/components/BrandSquare";
+import type { PublicDataset } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { MOMENTS } from "./moments";
 import { Parts } from "./parts";
 import { spectrum } from "./spectra";
+import type { Line } from "./Spectrum";
 
-/** The spectrum of the first screen, with the lines of one chapter lit. */
-function Comb({ r, ids }: { r: Reader; ids: Set<string> }) {
-  const { lines } = spectrum(r.data);
-  const path = (lit: boolean) =>
+/** The spectrum of a dataset in two strokes, some of its lines lit. */
+export function Comb({
+  data,
+  lit,
+}: {
+  data: PublicDataset;
+  lit: (line: Line) => boolean;
+}) {
+  const { lines } = spectrum(data);
+  const path = (on: boolean) =>
     lines
-      .map(({ id, h }, i) =>
-        ids.has(id) === lit ? `M${i + 0.5} 100V${100 - h}` : "",
+      .map((line, i) =>
+        lit(line) === on ? `M${i + 0.5} 100V${100 - line.h}` : "",
       )
       .join("");
   return (
@@ -46,6 +54,7 @@ export function ChapterHead({
   const moment = MOMENTS[r.key](r)[id];
   const { before = "", number, after = "" } = moment;
   const { figure, label, source, checkedAt } = r.row(moment.id);
+  const own = new Set(chapter.stats.map((s) => s.id));
   const bare = (text: string) => text.replace(/\s/g, "");
   return (
     <header className="dh-head dh-open">
@@ -81,7 +90,7 @@ export function ChapterHead({
           </a>
         </div>
       </div>
-      <Comb r={r} ids={new Set(chapter.stats.map((s) => s.id))} />
+      <Comb data={r.data} lit={({ id }) => own.has(id)} />
     </header>
   );
 }

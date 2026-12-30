@@ -189,11 +189,6 @@
 .dh-hero h1[data-long] {
   max-width: 14ch;
 }
-.dh-hero-copy {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 2rem;
-}
 .dh-hero-lede {
   font-size: clamp(1.125rem, 1.5vw, 1.4rem);
   line-height: 1.45;
@@ -210,13 +205,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-}
-@media (min-width: 1024px) {
-  .dh-hero-copy {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    margin-top: 2.5rem;
-  }
 }
 
 /* Telemetry tiles: a large reading behind one orange bar. */
@@ -353,8 +341,8 @@
   isolation: isolate;
 }
 .dh-band {
+  --air: clamp(4rem, 8.5vw, 8rem);
   position: relative;
-  padding-block: clamp(4rem, 8.5vw, 8rem);
   background: var(--background);
   color: var(--foreground);
   scroll-margin-top: calc(var(--nav) + 2.75rem);
@@ -373,6 +361,27 @@
 .dh-band > .dh-ruler {
   position: absolute;
   inset: 0 0 auto;
+}
+/* The air of a band sits inside its content, so a tooltip at the edge shows. */
+.dh-band > .dh-in {
+  padding-top: var(--air);
+}
+.dh-band > :last-child {
+  padding-bottom: var(--air);
+}
+/* Off screen, a band costs the page its height and nothing else. The height is a
+   guess until then: only for browsers that hold the page still around it. */
+@supports (overflow-anchor: auto) {
+  .dh-band > :is(.dh-in, .dh-wide),
+  .dh-body + *,
+  .dh + footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 100rem;
+  }
+  .dh-body + *,
+  .dh + footer {
+    contain-intrinsic-block-size: auto 50rem;
+  }
 }
 @media (min-width: 1280px) {
   .dh-band {
@@ -964,6 +973,16 @@
 .dh-copy {
   display: inline-block;
   max-width: 100%;
+}
+.dh-copy i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E");
+}
+.dh-copy i[data-done] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 .dh-copy textarea {
   display: block;

@@ -29,7 +29,7 @@ export function Shell({
       <main className="dh" id="main-content" tabIndex={-1}>
         {children}
       </main>
-      <Footer />
+      <Footer favoritesOnView />
       <Entrances />
     </div>
   );

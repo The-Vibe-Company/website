@@ -4,35 +4,21 @@ import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { spread } from "@/lib/data-scale";
 import { iso, short } from "../figures";
-import { Glyph } from "../kit/Glyph";
-import { Filters } from "../live";
+import { Entries, Filters } from "../live";
+import type { Entry } from "./Entries";
 import type { Kind } from "./Filters";
 
-/** A word in the margin, beside a release. */
+/** A word in the margin, beside a release or some days after it. */
 export type Aside = { at: string; after?: number; title: string; text: ReactNode };
 
 const DAY = 86_400_000;
-/** Height of a day on a wide screen, in rem. The stylesheet has the same. */
-const REM = 0.5;
-/** Days a card takes up on that scale. */
+/** Days a card takes up on a wide screen. */
 const ROOM = 20;
-/** Width of the arm between a marker and its card, in rem. */
-const ARM = 5.5;
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
 /** What people call a lab, where room is short: Google, Mistral, Qwen. */
 const brand = (name: string) => name.replace(/^Alibaba | (DeepMind|AI)$/g, "");
 const time = (date: string) => Date.parse(date) / DAY;
-
-/** From the marker, at its date, to a card its neighbours may have moved. */
-function Arm({ shift }: { shift: number }) {
-  const y = +(shift * REM).toFixed(2);
-  return (
-    <svg aria-hidden viewBox={`0 -6 ${ARM} 12`}>
-      <path d={`M0 0H3.2C4.4 0 4.2 ${y} ${ARM} ${y}`} />
-    </svg>
-  );
-}
 
 /**
  * Every release at its own date, on a scale of a day: closed models on one side
@@ -73,35 +59,41 @@ export function Timeline({
       count: sorted.filter((s) => s.provider === name).length,
     }))
     .sort((a, b) => b.count - a.count);
+  const labOf = (s: Stat) => labs.findIndex((lab) => lab.provider === s.provider);
 
+  // Days are counted from the first year here, then from each year.
   const items = [
-    ...sorted.map((s) => ({
-      s,
-      aside: undefined as Aside | undefined,
+    ...sorted.map((s, i) => ({
       right: isOpen(s),
       day: time(iso(s)) - begin,
+      entry: {
+        row: r.sent.get(s.id)!,
+        date: iso(s),
+        open: isOpen(s),
+        lab: labOf(s),
+        wait: time(iso(s)) - (i ? time(iso(sorted[i - 1])) : begin),
+      },
     })),
-    ...asides.map((aside) => {
-      const s = r.row(aside.at);
+    ...asides.map(({ at, after = 0, title, text }) => {
+      // Beside its release, or further down on the side of its release.
+      const right = isOpen(r.row(at)) === Boolean(after);
       return {
-        s,
-        aside,
-        // Beside its release, or further down on the side of its release.
-        right: isOpen(s) === Boolean(aside.after),
-        day: time(iso(s)) - begin + (aside.after ?? 0),
+        right,
+        day: time(iso(r.row(at))) - begin + after,
+        entry: { title, text, right, below: Boolean(after) },
       };
     }),
-  ].sort((a, b) => a.day - b.day || Number(Boolean(a.aside)) - Number(Boolean(b.aside)));
-  const placed = [false, true].flatMap((side) => {
-    const own = items.filter((item) => item.right === side);
-    const at = spread(own.map(({ day }) => day), ROOM, 0, span + ROOM);
-    return own.map((item, i) => [item, at[i] - item.day] as const);
-  });
-  const shift = new Map(placed);
+  ].sort((a, b) => a.day - b.day || Number("title" in a.entry) - Number("title" in b.entry));
+  const shift = new Map(
+    [false, true].flatMap((side) => {
+      const own = items.filter((item) => item.right === side);
+      const at = spread(own.map(({ day }) => day), ROOM, 0, span + ROOM);
+      return own.map((item, i) => [item, at[i] - item.day] as const);
+    }),
+  );
 
   const kind = (s: Stat): Kind => (isOpen(s) ? "open" : "closed");
   const total = (list: Stat[], k: Kind) => list.filter((s) => kind(s) === k).length;
-  let previous = begin;
 
   return (
     <div className="dh-tl">
@@ -113,10 +105,7 @@ export function Timeline({
           { key: "open", label: t("Poids ouverts", "Open weights"), count: total(sorted, "open") },
         ]}
         labs={labs.map(({ name, shape }) => ({ name: brand(name), shape }))}
-        releases={sorted.map((s) => [
-          kind(s),
-          labs.findIndex((lab) => lab.provider === s.provider),
-        ])}
+        releases={sorted.map((s) => [kind(s), labOf(s)])}
       />
       {years.map(({ year, start, days }) => {
         const own = sorted.filter((s) => iso(s).startsWith(year));
@@ -127,7 +116,7 @@ export function Timeline({
             className="dh-tl-year"
             data-start={`${year}-01-01`}
             data-days={days}
-            style={vars({ "--n": days })}
+            style={vars({ "--n": days, "--k": own.length })}
           >
             <div className="dh-tl-now">
               <h3>{year}</h3>
@@ -155,64 +144,17 @@ export function Timeline({
                 </li>
               ))}
             </ol>
-            <ol className="dh-tl-list">
-              {items
+            <Entries
+              fr={fr}
+              labs={labs.map(({ name, shape }) => ({ name, shape }))}
+              entries={items
                 .filter(({ day }) => day >= from && day < from + days)
-                .map((item) => {
-                  const { s, aside, right, day } = item;
-                  const side = right ? "right" : "left";
-                  if (aside)
-                    return (
-                      <li
-                        key={aside.title}
-                        className="dh-tl-aside"
-                        data-side={side}
-                        data-below={aside.after ? "" : undefined}
-                        style={vars({ "--d": day - from, "--s": shift.get(item)! })}
-                      >
-                        <svg aria-hidden viewBox="0 0 60 60">
-                          <path d="M54 6C30 4 10 20 10 50M3 41l7 10 8-9" />
-                        </svg>
-                        <p className="dh-kick">{aside.title}</p>
-                        <p>{aside.text}</p>
-                      </li>
-                    );
-                  const date = iso(s);
-                  const wait = day + begin - previous;
-                  previous = day + begin;
-                  return (
-                    <li
-                      key={s.id}
-                      className="dh-tl-item"
-                      data-side={side}
-                      data-kind={kind(s)}
-                      data-tone={right ? "twin" : "focus"}
-                      data-lab={labs.findIndex((lab) => lab.provider === s.provider)}
-                      style={vars({
-                        "--d": day - from,
-                        "--s": shift.get(item)!,
-                        "--w": Math.min(60, wait),
-                      })}
-                    >
-                      <a className="dh-tl-dot" href={"#" + s.id} tabIndex={-1} aria-hidden>
-                        <Glyph shape={r.shape(s.provider)} />
-                      </a>
-                      <Arm shift={shift.get(item)!} />
-                      <div className="dh-tl-card">
-                        <p className="dh-tl-when">
-                          <time dateTime={date}>{r.date(date)}</time>
-                          <span>{short(s.provider)}</span>
-                        </p>
-                        <h4>{s.model}</h4>
-                        <p>{s.label}</p>
-                        <a href={"#" + s.id}>
-                          {s.source} <time dateTime={s.checkedAt}>{s.checkedAt}</time>
-                        </a>
-                      </div>
-                    </li>
-                  );
-                })}
-            </ol>
+                .map((item): Entry => ({
+                  ...item.entry,
+                  day: item.day - from,
+                  shift: shift.get(item)!,
+                }))}
+            />
           </section>
         );
       })}

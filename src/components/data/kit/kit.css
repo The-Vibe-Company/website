@@ -1284,6 +1284,10 @@
   width: calc(100% + 14px);
   z-index: 9;
 }
+/* The cursor hangs over the first line: its lane starts lower. */
+.dh-lanes-axis:has(.dh-scrub) + .dh-lane {
+  padding-top: 0.65rem;
+}
 .dh .dh-scrub input::-webkit-slider-runnable-track {
   background: none;
 }
@@ -1812,9 +1816,6 @@
 }
 .dh-units rect[data-on] {
   fill: var(--tone, var(--focus));
-}
-.dh-units rect[data-half] {
-  fill: color-mix(in srgb, var(--peer) 72%, var(--raise));
 }
 .dh-units dt {
   display: flex;

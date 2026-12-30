@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { Plus } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { calendarDate, magnitude } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
+import { Table, Wake } from "./live";
 
 /** A chapter band of a story, and its entry in the rail. */
 export type Section = {
@@ -123,8 +123,10 @@ export function Band({ section, paper }: { section: Section; paper: boolean }) {
       aria-labelledby={section.id + "-title"}
     >
       <div aria-hidden className="dh-ruler" />
-      <div className="dh-in">{section.body}</div>
-      {section.wide}
+      <Wake>
+        <div className="dh-in">{section.body}</div>
+        {section.wide}
+      </Wake>
     </section>
   );
 }
@@ -191,45 +193,6 @@ function Sources({ r, ids }: { r: Reader; ids: string[] }) {
   );
 }
 
-/** The plate without its drawing: the rows it is made of, as published. */
-function Data({ r, ids }: { r: Reader; ids: string[] }) {
-  const digits = (text: string): string[] => text.match(/\d[\d.,]*/g) ?? [];
-  return (
-    <details className="dh-data">
-      <summary>
-        {r.t("Lire la planche en tableau", "Read this plate as a table")}
-        <Plus size={16} aria-hidden />
-      </summary>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{r.t("Mesure", "Measure")}</th>
-            <th scope="col">{r.t("Chiffre publié", "Published figure")}</th>
-            <th scope="col">Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[...new Set(ids)]
-            .map(r.row)
-            .map(({ id, label, figure, note, source }) => (
-              <tr key={id}>
-                <th scope="row">
-                  <a href={"#" + id}>{label}</a>
-                  {/* Some charts draw figures only the note gives. */}
-                  {digits(note).some(
-                    (n) => !digits(label + " " + figure).includes(n),
-                  ) && <small>{note}</small>}
-                </th>
-                <td>{figure}</td>
-                <td>{source}</td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
-    </details>
-  );
-}
-
 export function Fig({
   r,
   plate,
@@ -259,7 +222,10 @@ export function Fig({
         {lede && <p>{lede}</p>}
       </div>
       <div className="dh-fig-body">{children}</div>
-      <Data r={r} ids={rows} />
+      <Table
+        fr={r.fr}
+        rows={[...new Set(rows)].map((id) => r.sent.get(id)!)}
+      />
       <figcaption>
         <Sources r={r} ids={rows} />
         <span>

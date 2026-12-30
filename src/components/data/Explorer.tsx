@@ -6,6 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
 import { formatUnit, markdownRow, num, percent } from "@/lib/data-format";
 import { fold, matcher } from "@/lib/data-search";
@@ -371,7 +372,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                           <CopyButton
                             small
                             fr={fr}
-                            value={row.citationMarkdown}
+                            value={citation(row.quoteMarkdown, row)}
                             label={t("Citer en Markdown", "Cite as Markdown")}
                           />
                         </details>
@@ -398,7 +399,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                         <CopyButton
                           small
                           fr={fr}
-                          value={row.citationText}
+                          value={citation(row.quote, row)}
                           label={t("Citer", "Cite")}
                           name={t("Citer ", "Cite ") + row.model}
                         />

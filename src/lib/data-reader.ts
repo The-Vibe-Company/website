@@ -1,3 +1,4 @@
+import { explorerRows } from "./data-explorer";
 import { DATASETS, type PublicDataset, type Stat } from "./data-hub";
 import {
   calendarDate,
@@ -48,6 +49,11 @@ export function reader(data: PublicDataset) {
     data,
     t: <T,>(french: T, english: T) => (fr ? french : english),
     row,
+    /**
+     * The rows as the browser gets them, by id. The tables of a page share these
+     * very objects, so React writes each one into the page once.
+     */
+    sent: new Map(explorerRows(data).map((row) => [row.id, row])),
     chapter,
     /** Anchor of a band: a chapter goes by its id in the language of the page. */
     anchor: (id: string) => (chapterAt(id) < 0 ? id : chapter(id).id),

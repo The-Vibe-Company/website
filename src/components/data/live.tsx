@@ -1,5 +1,5 @@
 "use client";
-import { Activity, lazy, type ComponentType } from "react";
+import { Activity, lazy, type ComponentType, type ReactNode } from "react";
 
 /*
  * The interactive parts of a dataset page. Each one is drawn in the HTML; its
@@ -46,6 +46,11 @@ function later<Props extends object>(load: () => Promise<ComponentType<Props>>) 
   };
 }
 
+/** React wakes the bands of a page one by one, not the whole page at once. */
+export function Wake({ children }: { children: ReactNode }) {
+  return <Activity>{children}</Activity>;
+}
+
 export const Explorer = later(() => import("./Explorer").then((m) => m.Explorer));
 export const Areas = later(() => import("./kit/Areas").then((m) => m.Areas));
 export const Bill = later(() => import("./kit/Bill").then((m) => m.Bill));
@@ -65,5 +70,7 @@ export const Scenario = later(() => import("./kit/Scenario").then((m) => m.Scena
 export const Shares = later(() => import("./kit/Shares").then((m) => m.Shares));
 export const Sizes = later(() => import("./kit/Sizes").then((m) => m.Sizes));
 export const Slopes = later(() => import("./kit/Slopes").then((m) => m.Slopes));
+export const Table = later(() => import("./kit/Table").then((m) => m.Table));
 export const Units = later(() => import("./kit/Units").then((m) => m.Units));
+export const Entries = later(() => import("./timeline/Entries").then((m) => m.Entries));
 export const Filters = later(() => import("./timeline/Filters").then((m) => m.Filters));

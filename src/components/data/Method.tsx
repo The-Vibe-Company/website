@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { downloadUrl, extensions } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
@@ -12,7 +12,7 @@ const ARTICLES: Record<string, ReactNode> = {
   "/fr/data/cout-projet-ia": (
     <>
       Le guide du{" "}
-      <Link className="dh-link" href="/fr/resources/articles/cout-projet-ia">
+      <Link className="dh-link" href="/resources/articles/cout-projet-ia">
         coût d’un projet IA
       </Link>{" "}
       détaille les budgets par étape.
@@ -21,7 +21,7 @@ const ARTICLES: Record<string, ReactNode> = {
   "/en/data/ai-project-cost": (
     <>
       The{" "}
-      <Link className="dh-link" href="/en/resources/articles/ai-project-cost">
+      <Link className="dh-link" href="/resources/articles/ai-project-cost">
         AI project cost guide
       </Link>{" "}
       breaks down budgets by stage.

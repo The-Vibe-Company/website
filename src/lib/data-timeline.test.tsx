@@ -81,9 +81,13 @@ for (const locale of locales) {
       expect(labs).toHaveLength(new Set(dated.map((s) => s.provider)).size);
       expect(labs.length).toBeLessThanOrEqual(LABS);
       for (const kind of new Set(list.map((item) => item.kind)))
-        expect(css).toContain(`[value="${kind}"]:not(:checked)) [data-kind="${kind}"]`);
+        expect(css).toContain(
+          `[value="${kind}"]:not(:checked)) ~ .dh-tl-year [data-kind="${kind}"]`,
+        );
       for (let lab = 0; lab < LABS; lab++)
-        expect(css).toContain(`[value="${lab}"]:checked)) [data-lab="${lab}"]`);
+        expect(css).toContain(
+          `[value="${lab}"]:checked)) ~ .dh-tl-year [data-lab="${lab}"]`,
+        );
       for (const { lab } of list) expect(lab).toBeWithin(0, labs.length);
     });
   });

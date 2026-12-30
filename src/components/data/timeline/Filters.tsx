@@ -33,6 +33,8 @@ export function Filters({
   /** The release being read, and where it stood on the screen. */
   const reading = useRef<{ item: Element; top: number }>(null);
   const [shown, setShown] = useState(releases.length);
+  /** Filtered once: from then on the whole timeline stays laid out. */
+  const [used, setUsed] = useState(false);
 
   function count() {
     // On a phone the list has just shortened: the reader stays where they were.
@@ -43,6 +45,7 @@ export function Filters({
     }
     const picked = new FormData(form.current!);
     const [kind, lab] = [picked.getAll("kind"), picked.getAll("lab")];
+    if (kind.length < kinds.length || lab.length) setUsed(true);
     setShown(
       releases.filter(
         ([k, l]) => kind.includes(k) && (!lab.length || lab.includes(String(l))),
@@ -95,6 +98,7 @@ export function Filters({
     <form
       ref={form}
       className="dh-tl-bar"
+      data-used={used || undefined}
       aria-label={fr ? "Filtrer la frise" : "Filter the timeline"}
       onChange={count}
       onReset={() => setTimeout(count)}

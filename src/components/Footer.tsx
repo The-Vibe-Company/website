@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { FOOTER_OFFERINGS } from "@/lib/footer-offerings";
@@ -43,7 +43,20 @@ const GOOGLE_FAVORITES_MIN_WIDTH = {
 type PreferredSourceApi = { init: () => void };
 type PreferredSourceQueue = { push: (cb: (api: PreferredSourceApi) => void) => unknown };
 
-function GoogleFavoritesButton({ locale }: { locale: "fr" | "en" }) {
+function GoogleFavoritesButton({ locale, onView }: { locale: "fr" | "en"; onView: boolean }) {
+  // `onView` holds Google's script back until the button is about to show.
+  const slot = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(!onView);
+  useEffect(() => {
+    if (near) return;
+    const seen = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setNear(true),
+      { rootMargin: "400px" },
+    );
+    seen.observe(slot.current!);
+    return () => seen.disconnect();
+  }, [near]);
+
   // publisher.js inflates the buttons present when it loads. The footer
   // remounts on client-side navigations, so ask the library (through its
   // documented PREFERRED_SOURCE queue) to inflate new ones too; init() skips
@@ -55,9 +68,9 @@ function GoogleFavoritesButton({ locale }: { locale: "fr" | "en" }) {
   }, [locale]);
 
   return (
-    <div className={`flex h-10 items-center normal-case tracking-normal ${GOOGLE_FAVORITES_MIN_WIDTH[locale]}`}>
+    <div ref={slot} className={`flex h-10 items-center normal-case tracking-normal ${GOOGLE_FAVORITES_MIN_WIDTH[locale]}`}>
       <div key={locale} google-add-preferred-source-btn="" data-theme="dark" data-lang={locale} />
-      <Script id="google-favorites" src={GOOGLE_FAVORITES_SCRIPT} strategy="lazyOnload" />
+      {near && <Script id="google-favorites" src={GOOGLE_FAVORITES_SCRIPT} strategy="lazyOnload" />}
     </div>
   );
 }
@@ -87,7 +100,14 @@ function FooterLink({ link }: { link: NavLink }) {
   );
 }
 
-export function Footer({ showPriorityArticles = false }: { showPriorityArticles?: boolean }) {
+export function Footer({
+  showPriorityArticles = false,
+  favoritesOnView = false,
+}: {
+  showPriorityArticles?: boolean;
+  /** Load Google's favorites script when the button nears the screen, not with the page. */
+  favoritesOnView?: boolean;
+}) {
   const locale = useLocale();
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
@@ -207,7 +227,7 @@ export function Footer({ showPriorityArticles = false }: { showPriorityArticles?
           </Link>
           <span>YC W24 · {t("madeInFrance")}</span>
           <span>{t("builtWithAi")} · {t("openToProjects")}</span>
-          <GoogleFavoritesButton locale={locale === "fr" ? "fr" : "en"} />
+          <GoogleFavoritesButton locale={locale === "fr" ? "fr" : "en"} onView={favoritesOnView} />
         </div>
       </div>
     </footer>

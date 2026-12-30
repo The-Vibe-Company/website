@@ -35,7 +35,8 @@ import {
   downloadUrl,
   type Stat,
 } from "./data-hub";
-import { explorerProps } from "./data-explorer";
+import { citation } from "./data-citation";
+import { explorerProps, explorerRows } from "./data-explorer";
 import { band, body, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
 
@@ -61,6 +62,16 @@ for (const locale of ["fr", "en"]) {
     }
     for (const s of rows.filter((s) => s.unit.startsWith("%")))
       expect(barFraction(s, rows)).toBeCloseTo(s.valueInput! / 100);
+  });
+  test(locale + " citations reach the browser word for word", () => {
+    for (const data of datasets) {
+      const rows = new Map(explorerRows(toPublicDataset(data)).map((row) => [row.id, row]));
+      for (const s of data.chapters.flatMap<Stat>((c) => c.stats)) {
+        const row = rows.get(s.id)!;
+        expect(citation(row.quote, row)).toBe(s.citationText);
+        expect(citation(row.quoteMarkdown, row)).toBe(s.citationMarkdown);
+      }
+    }
   });
   test(locale + " catalogue agrees with the versioned data", () => {
     expect(hub.pages).toHaveLength(9);

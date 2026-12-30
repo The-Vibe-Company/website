@@ -3,11 +3,11 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { dataFor, incomingDataLinks, toPublicDataset } from "@/lib/data-hub";
 import { explorerProps } from "@/lib/data-explorer";
 import { reader, type Reader } from "@/lib/data-reader";
+import { Comb } from "./chapter";
 import { Hero } from "./hero/Hero";
 import { Explorer } from "./live";
 import { Method } from "./Method";
 import { Rail } from "./Rail";
-import { spectrum } from "./spectra";
 import { Band, Head, type Section } from "./parts";
 import { Shell } from "./Shell";
 import { STORIES } from "./stories";
@@ -75,15 +75,7 @@ function Related({ r, slug }: { r: Reader; slug: string }) {
             <li key={d.slug}>
               <a href={d.slug}>
                 <span>{page.title}</span>
-                <i aria-hidden>
-                  {spectrum(toPublicDataset(d)).lines.map((line) => (
-                    <s
-                      key={line.id}
-                      data-top={line.top || undefined}
-                      style={{ "--h": line.h } as React.CSSProperties}
-                    />
-                  ))}
-                </i>
+                <Comb data={toPublicDataset(d)} lit={(line) => line.top} />
                 <small>
                   {d.statsCount} {t("chiffres sourcés", "sourced figures")}
                 </small>
@@ -122,7 +114,7 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
       ),
       wide: (
         <div className="dh-wide">
-          <Explorer {...explorerProps(data, names)} />
+          <Explorer {...explorerProps(data, names, [...r.sent.values()])} />
         </div>
       ),
     },

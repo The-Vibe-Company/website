@@ -1,3 +1,4 @@
+import { packCitation } from "./data-citation";
 import type { ParetoStat, PublicDataset, Stat } from "./data-hub";
 import { barFraction, isDated, isPareto } from "./data-viz";
 
@@ -15,8 +16,6 @@ const FIELDS = [
   "unit",
   "valueInput",
   "valueOutput",
-  "citationText",
-  "citationMarkdown",
 ] as const;
 const PARETO_FIELDS = [
   "blendedPrice",
@@ -29,6 +28,9 @@ const PARETO_FIELDS = [
 export type ExplorerRow = Pick<Stat, (typeof FIELDS)[number]> &
   Partial<Pick<ParetoStat, (typeof PARETO_FIELDS)[number]>> & {
     chapter: string;
+    /** Both citations, packed: `citation` gives them back. */
+    quote: string;
+    quoteMarkdown: string;
     /** Share of the largest comparable value; none for a date or a lone unit. */
     share: number | null;
     dated: boolean;
@@ -39,10 +41,34 @@ export type ExplorerProps = {
   rows: ExplorerRow[];
 };
 
-/** Only what the table shows crosses to the browser. */
+/** The rows of a dataset, cut down to what the tables show. */
+export function explorerRows(data: PublicDataset): ExplorerRow[] {
+  return data.chapters.flatMap((chapter) =>
+    (chapter.stats as Stat[]).map((stat, _, stats) => {
+      const fields = [...FIELDS, ...(isPareto(stat) ? PARETO_FIELDS : [])];
+      const dated = isDated(stat);
+      const comparable =
+        stat.unit.startsWith("%") ||
+        stats.filter((peer) => peer.unit === stat.unit).length > 1;
+      return {
+        ...Object.fromEntries(
+          fields.map((key) => [key, stat[key as keyof Stat]]),
+        ),
+        chapter: chapter.id,
+        quote: packCitation(stat.citationText, stat),
+        quoteMarkdown: packCitation(stat.citationMarkdown, stat),
+        dated,
+        share:
+          dated || !comparable ? null : +barFraction(stat, stats).toFixed(3),
+      } as ExplorerRow;
+    }),
+  );
+}
+
 export function explorerProps(
   data: PublicDataset,
   names: Record<string, string> = {},
+  rows = explorerRows(data),
 ): ExplorerProps {
   return {
     fr: data.locale === "fr",
@@ -51,23 +77,6 @@ export function explorerProps(
       question,
       name: names[id] ?? question,
     })),
-    rows: data.chapters.flatMap((chapter) =>
-      (chapter.stats as Stat[]).map((stat, _, stats) => {
-        const fields = [...FIELDS, ...(isPareto(stat) ? PARETO_FIELDS : [])];
-        const dated = isDated(stat);
-        const comparable =
-          stat.unit.startsWith("%") ||
-          stats.filter((peer) => peer.unit === stat.unit).length > 1;
-        return {
-          ...Object.fromEntries(
-            fields.map((key) => [key, stat[key as keyof Stat]]),
-          ),
-          chapter: chapter.id,
-          dated,
-          share:
-            dated || !comparable ? null : +barFraction(stat, stats).toFixed(3),
-        } as ExplorerRow;
-      }),
-    ),
+    rows,
   };
 }
