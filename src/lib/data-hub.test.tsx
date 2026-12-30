@@ -222,6 +222,15 @@ function apiRows(locale: string) {
     .pricing.chapters.filter((c) => c.id.startsWith("api-"))
     .flatMap<Stat>((c) => c.stats);
 }
+// Plans by chapter and displayed currency, not by the unit that monthlyUsd reads.
+function dollarPlans(locale: string) {
+  return dataFor(locale)
+    .pricing.chapters.filter((c) =>
+      ["abonnements", "entreprise", "coding"].includes(c.id),
+    )
+    .flatMap<Stat>((c) => c.stats)
+    .filter((s) => s.figure.includes("$"));
+}
 const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
 test("all static routes, localized units and CSV escaping", () => {
   expect(generateStaticParams()).toHaveLength(54);
@@ -252,7 +261,7 @@ test("standard rates, bounded scales and monthly USD only", () => {
     ),
   ).toBe(12.5);
   const plans = stats.filter(monthlyUsd);
-  expect(plans).toHaveLength(17);
+  expect(plans.map((s) => s.id)).toEqual(dollarPlans("fr").map((s) => s.id));
   for (const unit of ["EUR / an", "USD / year", "EUR / mois"])
     expect(monthlyUsd({ ...plans[0], unit })).toBeFalse();
   for (const value of [null, 0, -1, NaN, Infinity])

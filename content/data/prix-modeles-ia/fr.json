@@ -29,7 +29,7 @@
     "sources": [
       "https://ai.google.dev/gemini-api/docs/pricing",
       "https://api-docs.deepseek.com/quick_start/pricing",
-      "https://chatgpt.com/pricing/",
+      "https://chatgpt.com/fr-FR/pricing/",
       "https://claude.com/pricing",
       "https://developers.openai.com/api/docs/pricing",
       "https://docs.x.ai/docs/models",
@@ -48,7 +48,7 @@
     "changelog": [
       {
         "date": "2026-12-30",
-        "change": "5 prix ajoutés (Mistral Max, Perplexity Pro et Max, The X Subscription, MiniMax-M4, Mistral 5 Flash) et 2 prix mis à jour (ChatGPT Pro, Google AI Pro)."
+        "change": "5 prix ajoutés (Mistral Max, Perplexity Pro et Max, The X Subscription, MiniMax-M4, Mistral 5 Flash) et 7 prix mis à jour, affichés en euros (ChatGPT Go, Plus et Pro, Google AI Plus, Pro et Ultra, Mistral Pro)."
       },
       {
         "date": "2026-12-28",
@@ -68,7 +68,7 @@
     },
     {
       "q": "Combien coûte ChatGPT Plus ?",
-      "a": "ChatGPT Plus coûte 20 $ par mois sur la page des tarifs ChatGPT consultée le 28 décembre 2026. ChatGPT Go coûte 8 $ par mois et ChatGPT Pro démarre à 100 $ par mois aux États-Unis (103 € TTC en France)."
+      "a": "ChatGPT Plus coûte 23 € TTC par mois en France, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. ChatGPT Go coûte 8 € TTC et ChatGPT Pro démarre à 103 € TTC par mois. Aux États-Unis, ChatGPT Plus coûte 20 $ par mois, ChatGPT Go 8 $ et ChatGPT Pro à partir de 100 $."
     },
     {
       "q": "Combien coûte Claude Pro ?",
@@ -80,7 +80,7 @@
     },
     {
       "q": "Les prix sont-ils en euros ?",
-      "a": "Oui, pour trois offres : ChatGPT Pro, Google AI Pro et Mistral Max. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
+      "a": "Oui, pour les abonnements individuels ChatGPT, Google AI et Mistral. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
     }
   ],
   "cta": {
@@ -639,40 +639,40 @@
           "provider": "OpenAI",
           "model": "ChatGPT Go",
           "kind": "subscription",
-          "figure": "8 $ par mois",
+          "figure": "8 € TTC par mois",
           "valueInput": 8.0,
           "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Prix de l'abonnement ChatGPT Go",
+          "unit": "EUR / mois",
+          "label": "Prix affiché en France de l'abonnement ChatGPT Go",
           "note": "Ce forfait peut inclure des publicités.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
-          "url": "https://chatgpt.com/pricing/",
-          "citationText": "ChatGPT Go : 8 $ par mois (OpenAI, relevé du 28 décembre 2026). Source : https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[ChatGPT Go : 8 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 28 décembre 2026)"
+          "country": "France (EUR)",
+          "url": "https://chatgpt.com/fr-FR/pricing/",
+          "citationText": "ChatGPT Go : 8 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[ChatGPT Go : 8 € TTC par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 30 décembre 2026)"
         },
         {
           "id": "prix-22",
           "provider": "OpenAI",
           "model": "ChatGPT Plus",
           "kind": "subscription",
-          "figure": "20 $ par mois",
-          "valueInput": 20.0,
+          "figure": "23 € TTC par mois",
+          "valueInput": 23.0,
           "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Prix de l'abonnement ChatGPT Plus",
+          "unit": "EUR / mois",
+          "label": "Prix affiché en France de l'abonnement ChatGPT Plus",
           "note": "Donne accès à GPT-6.3 Astra selon le tableau comparatif de la page.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
-          "url": "https://chatgpt.com/pricing/",
-          "citationText": "ChatGPT Plus : 20 $ par mois (OpenAI, relevé du 28 décembre 2026). Source : https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[ChatGPT Plus : 20 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 28 décembre 2026)"
+          "country": "France (EUR)",
+          "url": "https://chatgpt.com/fr-FR/pricing/",
+          "citationText": "ChatGPT Plus : 23 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[ChatGPT Plus : 23 € TTC par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 30 décembre 2026)"
         },
         {
           "id": "prix-23",
@@ -759,20 +759,20 @@
           "provider": "Google",
           "model": "Google AI Plus",
           "kind": "subscription",
-          "figure": "4,99 $ par mois",
+          "figure": "4,99 € TTC par mois",
           "valueInput": 4.99,
           "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Prix de l'abonnement Google AI Plus",
+          "unit": "EUR / mois",
+          "label": "Prix affiché en France de l'abonnement Google AI Plus",
           "note": "",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
+          "country": "France (EUR)",
           "url": "https://gemini.google/subscriptions/",
-          "citationText": "Google AI Plus : 4,99 $ par mois (Google, relevé du 28 décembre 2026). Source : https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[Google AI Plus : 4,99 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 28 décembre 2026)"
+          "citationText": "Google AI Plus : 4,99 € TTC par mois (Google, relevé du 30 décembre 2026). Source : https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[Google AI Plus : 4,99 € TTC par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 30 décembre 2026)"
         },
         {
           "id": "prix-28",
@@ -799,40 +799,40 @@
           "provider": "Google",
           "model": "Google AI Ultra",
           "kind": "subscription",
-          "figure": "99,99 $ par mois (5x) ou 199,99 $ par mois (20x)",
+          "figure": "99,99 € (5x) ou 219,99 € (20x) TTC par mois",
           "valueInput": 99.99,
           "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Prix des deux paliers Google AI Ultra",
+          "unit": "EUR / mois",
+          "label": "Prix affichés en France des deux paliers Google AI Ultra",
           "note": "Paliers 5x et 20x par rapport au plan Pro.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
+          "country": "France (EUR)",
           "url": "https://gemini.google/subscriptions/",
-          "citationText": "Google AI Ultra : 99,99 $ par mois (5x) ou 199,99 $ par mois (20x) (Google, relevé du 28 décembre 2026). Source : https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[Google AI Ultra : 99,99 $ par mois (5x) ou 199,99 $ par mois (20x)](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 28 décembre 2026)"
+          "citationText": "Google AI Ultra : 99,99 € (5x) ou 219,99 € (20x) TTC par mois (Google, relevé du 30 décembre 2026). Source : https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[Google AI Ultra : 99,99 € (5x) ou 219,99 € (20x) TTC par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 30 décembre 2026)"
         },
         {
           "id": "prix-30",
           "provider": "Mistral AI",
           "model": "Mistral Pro",
           "kind": "subscription",
-          "figure": "14,99 $ par mois hors taxes",
+          "figure": "14,99 € HT par mois",
           "valueInput": 14.99,
           "valueOutput": null,
-          "unit": "USD / mois",
+          "unit": "EUR / mois",
           "label": "Prix de l'abonnement Mistral Pro (Vibe)",
           "note": "Inclut Mistral 5 Flash et Nano.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
-          "url": "https://mistral.ai/pricing",
-          "citationText": "Mistral Pro : 14,99 $ par mois hors taxes (Mistral AI, relevé du 28 décembre 2026). Source : https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[Mistral Pro : 14,99 $ par mois hors taxes](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 28 décembre 2026)"
+          "country": "international (EUR)",
+          "url": "https://mistral.ai/pricing/",
+          "citationText": "Mistral Pro : 14,99 € HT par mois (Mistral AI, relevé du 30 décembre 2026). Source : https://mistral.ai/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[Mistral Pro : 14,99 € HT par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 30 décembre 2026)"
         },
         {
           "id": "prix-38",
