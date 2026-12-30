@@ -2960,6 +2960,9 @@
   line-height: 1.3;
   color: var(--soft-foreground);
 }
+.dh-fig-body > .dh-tool + .dh-tool {
+  margin-top: 2.5rem;
+}
 .dh-fig-body > .dh-tool + .dh-pull {
   margin-top: 2.5rem;
   max-width: 18ch;

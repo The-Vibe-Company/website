@@ -183,6 +183,11 @@ describe("figures read in sentences", () => {
     expect(pick("soit 12 % des 400 entreprises", "# % des # entreprises")).toEqual([12, 400]);
   });
 
+  test("an English sentence is read in its own notation", () => {
+    expect(pick("from $19.99 to $1,563.40", "from $# to $#", "en")).toEqual([19.99, 1563.4]);
+    expect(() => pick("$19.99", "$19.#9", "en")).toThrow("not found");
+  });
+
   test("a reworded sentence stops the build", () => {
     expect(() => pick("12 % des entreprises", "# % des PME")).toThrow("not found");
     // Never the tail of a longer number.

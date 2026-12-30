@@ -6,8 +6,8 @@
   "title": "AI model pricing: API and subscription prices compared",
   "seoTitle": "AI Model Pricing 2026: API and Subscriptions Compared",
   "seoDescription": "Official AI model prices in December 2026: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
-  "intro": "This page gathers the public prices of the main AI models, checked on December 28, 2026 on the official pricing pages of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, excluding taxes, as the providers display them.",
-  "verifiedBadge": "Checked on December 28, 2026, 12 official pricing pages",
+  "intro": "This page gathers the public prices of the main AI models, checked between December 28 and 30, 2026 on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. Consumer prices in euros, shown on the French page, include taxes, and other prices exclude taxes when the source says so.",
+  "verifiedBadge": "Checked on December 28 and 30, 2026, 18 official pages",
   "top6": [
     "prix-01",
     "prix-03",
@@ -19,8 +19,8 @@
   "methodology": {
     "title": "Verification method",
     "points": [
-      "Each price comes from the provider's official pricing page, never from a third-party article.",
-      "Each origin URL was reopened on December 28, 2026, and the price, unit and conditions were compared word for word.",
+      "Each price comes from an official page of the provider, never from a third-party article.",
+      "Each origin URL was reopened on December 28 or 30, 2026, and the price, unit and conditions were compared word for word.",
       "A price missing from the origin page, or whose page redirects elsewhere, is dropped and logged.",
       "API prices are Standard rates per million tokens, unless stated otherwise (Batch, off-peak, Short rate).",
       "Prices are in US dollars, with no currency conversion.",
@@ -32,15 +32,25 @@
       "https://chatgpt.com/pricing/",
       "https://claude.com/pricing",
       "https://developers.openai.com/api/docs/pricing",
+      "https://developers.openai.com/codex/pricing/",
       "https://docs.x.ai/docs/models",
+      "https://docs.x.ai/x-subscription/pricing",
       "https://gemini.google/subscriptions/",
+      "https://gemini.google/us/subscriptions/?hl=en",
       "https://github.com/features/copilot/plans",
+      "https://mistral.ai/news/mistral-5/",
       "https://mistral.ai/pricing",
       "https://openai.com/business/pricing/",
       "https://platform.claude.com/docs/en/about-claude/pricing",
-      "https://platform.moonshot.ai/docs/pricing/chat"
+      "https://platform.minimax.io/docs/pricing/overview",
+      "https://platform.moonshot.ai/docs/pricing/chat",
+      "https://www.perplexity.ai/pro"
     ],
     "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "5 prices added (Mistral Max, Perplexity Pro and Max, The X Subscription, MiniMax-M4, Mistral 5 Flash) and 2 prices updated (ChatGPT Pro, Google AI Pro)."
+      },
       {
         "date": "2026-12-28",
         "change": "First publication: 37 prices checked on 12 official pages."
@@ -329,7 +339,7 @@
     {
       "id": "api-economiques",
       "question": "Which models are the cheapest to call through an API?",
-      "description": "Lighter or cheaper models from the same providers, plus low-cost DeepSeek and Kimi models.",
+      "description": "Lighter or cheaper models from the same providers, plus low-cost DeepSeek, Kimi, MiniMax and Mistral models.",
       "stats": [
         {
           "id": "prix-09",
@@ -510,6 +520,46 @@
           "url": "https://platform.moonshot.ai/docs/pricing/chat",
           "citationText": "Kimi K3.2 Flash: $0.30 input / $1.20 output per million tokens (Moonshot AI (Kimi), checked December 28, 2026). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
           "citationMarkdown": "[Kimi K3.2 Flash: $0.30 input / $1.20 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), December 28, 2026)"
+        },
+        {
+          "id": "prix-41",
+          "provider": "MiniMax",
+          "model": "MiniMax-M4",
+          "kind": "api",
+          "figure": "$0.80 input / $3.10 output per million tokens",
+          "valueInput": 0.8,
+          "valueOutput": 3.1,
+          "unit": "USD / 1M tokens",
+          "label": "Official API price of MiniMax-M4 (prompt cache read at $0.05), per million tokens",
+          "note": "Excluding tax.",
+          "source": "MiniMax",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://platform.minimax.io/docs/pricing/overview",
+          "citationText": "MiniMax-M4: $0.80 input / $3.10 output per million tokens (MiniMax, checked December 30, 2026). Source: https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[MiniMax-M4: $0.80 input / $3.10 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, December 30, 2026)"
+        },
+        {
+          "id": "prix-42",
+          "provider": "Mistral AI",
+          "model": "Mistral 5 Flash",
+          "kind": "api",
+          "figure": "$0.21 input / $0.60 output per million tokens",
+          "valueInput": 0.21,
+          "valueOutput": 0.6,
+          "unit": "USD / 1M tokens",
+          "label": "Official API preview price of Mistral 5 Flash (cache at $0.025), per million tokens",
+          "note": "Excluding tax.",
+          "source": "Mistral AI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "citationText": "Mistral 5 Flash: $0.21 input / $0.60 output per million tokens (Mistral AI, checked December 30, 2026). Source: https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral 5 Flash: $0.21 input / $0.60 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 30, 2026)"
         }
       ]
     },
@@ -630,20 +680,20 @@
           "provider": "OpenAI",
           "model": "ChatGPT Pro",
           "kind": "subscription",
-          "figure": "from $100 per month",
+          "figure": "$100, $200, or $500 per month",
           "valueInput": 100.0,
           "valueOutput": null,
           "unit": "USD / mois",
-          "label": "Starting price of the ChatGPT Pro subscription",
-          "note": "Choice of 3 usage tiers.",
+          "label": "Official US price of the three ChatGPT Pro tiers (Pro 100, Pro 200, Pro 500), shared weekly ChatGPT and Codex allowance",
+          "note": "No 5-hour limit. Pro 200 adds Ultrafast on GPT-6.2 Sol Work (GPT-6.2 Sol in Codex); Pro 500 adds Ultrafast on up to 3 additional models.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
-          "url": "https://chatgpt.com/pricing/",
-          "citationText": "ChatGPT Pro: from $100 per month (OpenAI, checked December 28, 2026). Source: https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[ChatGPT Pro: from $100 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "url": "https://developers.openai.com/codex/pricing/",
+          "citationText": "ChatGPT Pro: $100, $200, or $500 per month (OpenAI, checked December 30, 2026). Source: https://developers.openai.com/codex/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[ChatGPT Pro: $100, $200, or $500 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 30, 2026)"
         },
         {
           "id": "prix-24",
@@ -734,16 +784,16 @@
           "valueInput": 19.99,
           "valueOutput": null,
           "unit": "USD / mois",
-          "label": "Price of the Google AI Pro subscription",
+          "label": "Official US price of Google AI Pro (AI Plus at $4.99, AI Ultra at $99.99 or $199.99 per month)",
           "note": "",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "not applicable (public price list)",
-          "country": "international (USD)",
-          "url": "https://gemini.google/subscriptions/",
-          "citationText": "Google AI Pro: $19.99 per month (Google, checked December 28, 2026). Source: https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Google AI Pro: $19.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "country": "United States (USD)",
+          "url": "https://gemini.google/us/subscriptions/?hl=en",
+          "citationText": "Google AI Pro: $19.99 per month (Google, checked December 30, 2026). Source: https://gemini.google/us/subscriptions/?hl=en via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Google AI Pro: $19.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 30, 2026)"
         },
         {
           "id": "prix-29",
@@ -784,6 +834,66 @@
           "url": "https://mistral.ai/pricing",
           "citationText": "Mistral Pro: $14.99 per month excluding taxes (Mistral AI, checked December 28, 2026). Source: https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
           "citationMarkdown": "[Mistral Pro: $14.99 per month excluding taxes](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 28, 2026)"
+        },
+        {
+          "id": "prix-38",
+          "provider": "Mistral AI",
+          "model": "Mistral Max",
+          "kind": "subscription",
+          "figure": "$74.99 per month",
+          "valueInput": 74.99,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Official price of Mistral Max (Mistral Pro at $14.99, Mistral Team at $24.99 per user per month, excluding tax)",
+          "note": "",
+          "source": "Mistral AI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://mistral.ai/pricing/",
+          "citationText": "Mistral Max: $74.99 per month (Mistral AI, checked December 30, 2026). Source: https://mistral.ai/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Max: $74.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 30, 2026)"
+        },
+        {
+          "id": "prix-39",
+          "provider": "Perplexity",
+          "model": "Perplexity Pro and Max",
+          "kind": "subscription",
+          "figure": "$17 or $167 per month (billed annually)",
+          "valueInput": 17.0,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Annual-billed monthly equivalent of Perplexity Pro ($17/month) and Perplexity Max ($167/month, 10,000 monthly credits)",
+          "note": "",
+          "source": "Perplexity",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://www.perplexity.ai/pro",
+          "citationText": "Perplexity Pro and Max: $17 or $167 per month (billed annually) (Perplexity, checked December 30, 2026). Source: https://www.perplexity.ai/pro via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Perplexity Pro and Max: $17 or $167 per month (billed annually)](https://www.thevibecompany.co/en/data/ai-model-pricing) (Perplexity, December 30, 2026)"
+        },
+        {
+          "id": "prix-40",
+          "provider": "xAI",
+          "model": "The X Subscription",
+          "kind": "subscription",
+          "figure": "$8, $30, $100, or $200 per month",
+          "valueInput": 8.0,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Price of the four paid tiers of The X Subscription (Plus, Premium, Super, Ultra) covering Grok and Grok Build (formerly Cursor), excluding tax",
+          "note": "",
+          "source": "xAI (SpaceXSI)",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://docs.x.ai/x-subscription/pricing",
+          "citationText": "The X Subscription: $8, $30, $100, or $200 per month (xAI (SpaceXSI), checked December 30, 2026). Source: https://docs.x.ai/x-subscription/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[The X Subscription: $8, $30, $100, or $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXSI), December 30, 2026)"
         }
       ]
     },
@@ -942,8 +1052,8 @@
       ]
     }
   ],
-  "statsCount": 37,
-  "sourcesCount": 12,
+  "statsCount": 42,
+  "sourcesCount": 18,
   "jsonLd": {
     "types": [
       "Dataset",
