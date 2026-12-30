@@ -11,9 +11,6 @@ import type { Row, RowsView } from "../kit/Rows";
 import { Areas, Blocks, Ranges, Rows, Scenario, Shares, Slopes, Units } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
-/** What a custom build costs, as the introduction gives it. */
-const RANGE = "s'échelonnent de # à #-# €";
-
 export function projectCost(r: Reader): Section[] {
   const { t } = r;
   const one = (id: string, field: "figure" | "label" | "note", template: string) =>
@@ -93,8 +90,8 @@ export function projectCost(r: Reader): Section[] {
   // What a project costs, from the public check-up to a full build.
   const [ceiling, net] = [r.value("cout-07"), r.value("cout-07", "valueOutput")];
   const grant = one("cout-07", "figure", "après subvention # %");
-  const [low, high, higher] = r.readIntro(RANGE);
-  const currency = currencyOf(r.row("cout-07").unit, RANGE);
+  const [low, high, higher] = r.readIntro("s'échelonnent de # à #-# €");
+  const currency = currencyOf(r.row("cout-07").unit, r.data.intro);
   const flat = (v: number) => r.price(v, { currency }, 0);
   const builds = t(
     `${r.n(low)} à ${r.n(high)}-${flat(higher)}`,
@@ -585,7 +582,7 @@ export function projectCost(r: Reader): Section[] {
               <Areas
                 label={t("Prix d’un million de tokens", "Price of a million tokens")}
                 items={[
-                  square("t-2022", tokensBefore, r.price(tokensBefore, r.money("cout-15"), 0), before, t("par million de tokens", "per million tokens"), "cout-15"),
+                  square("t-2022", tokensBefore, r.paid("cout-15", tokensBefore), before, t("par million de tokens", "per million tokens"), "cout-15"),
                   square("t-2024", tokensNow, r.price(tokensNow, r.money("cout-15")), now, t("par million de tokens", "per million tokens"), "cout-15", "focus"),
                 ]}
               />
@@ -878,10 +875,10 @@ export function projectCost(r: Reader): Section[] {
               rows={["cout-25"]}
               title={t(
                 <>
-                  Une tâche à <N>{r.price(r.value("cout-25"), r.money("cout-25"), 0)}</N>
+                  Une tâche à <N>{r.paid("cout-25", r.value("cout-25"))}</N>
                 </>,
                 <>
-                  A <N>{r.price(r.value("cout-25"), r.money("cout-25"), 0)}</N> task
+                  A <N>{r.paid("cout-25", r.value("cout-25"))}</N> task
                 </>,
               )}
               lede={t(

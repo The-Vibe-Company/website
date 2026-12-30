@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { frame, project, shuffled, type Domain } from "@/lib/data-scale";
-import { apiPrice, monthlyUsd } from "@/lib/data-viz";
+import { apiPrice, monthly } from "@/lib/data-viz";
 import {
   compared,
   inBillions,
@@ -306,15 +306,17 @@ function benchmarks(r: Reader): Flagship {
 
 /** Coding agents: a branch per plan, as long as its monthly price is high. */
 function codingAgents(r: Reader): Flagship {
+  const lead = leadOf(r);
+  // One axis, one currency: the plans sold in that of the lead.
+  const { currency } = r.money(lead.id);
   const plans = stats(r)
-    .filter(monthlyUsd)
+    .filter((s) => monthly(s, currency))
     .sort((a, b) => a.valueInput - b.valueInput);
   const domain = frame(
     plans.map((s) => s.valueInput),
     true,
     0,
   );
-  const lead = leadOf(r);
   // The branches leave the foot of the drawing, the cheapest first.
   const step = 890 / (plans.length - 1);
   const lane = (i: number) => f(890 - i * step);
@@ -608,12 +610,12 @@ function sovereign(r: Reader): Flagship {
     lead: leadOf(r, "souv-09"),
     at: { x: middle - rx, y: BASE },
     label: r.t(
-      "Investissements annoncés pour l’IA : des demi-anneaux de même surface, un pour cinq milliards d’euros",
-      "Investment announced for AI: half rings of equal area, one for every five billion euros",
+      `Investissements annoncés pour l’IA : des demi-anneaux de même surface, un pour ${amount(every * 1000)}`,
+      `Investment announced for AI: half rings of equal area, one for every ${amount(every * 1000)}`,
     ),
     caption: r.t(
-      "Un demi-anneau pour cinq milliards d’euros, tous de même surface. En orange le plan européen, en bleu l’annonce française.",
-      "Half a ring for every five billion euros, all of equal area. The European plan in orange, the French announcement in blue.",
+      `Un demi-anneau pour ${amount(every * 1000)}, tous de même surface. En orange le plan européen, en bleu l’annonce française.`,
+      `Half a ring for every ${amount(every * 1000)}, all of equal area. The European plan in orange, the French announcement in blue.`,
     ),
     art: (
       <>

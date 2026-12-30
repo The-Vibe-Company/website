@@ -525,7 +525,7 @@ Do not mix many radii in one view. If a surface is a card, square is the default
 
 ### Data Hub
 
-The Data pages are an observatory: ink, warm paper (#F4F3EF there), Geist Mono readings and one orange. A figure is never typed in a component. Copy and charts ask for a row by its id, so the page shows what the JSON holds or the build stops. An amount keeps the currency its row names in `unit`: Intl writes it for the language of the page (103 € in French, €103 in English), nothing converts it, and two currencies never share an axis.
+The Data pages are an observatory: ink, warm paper (#F4F3EF there), Geist Mono readings and one orange. A figure is never typed in a component. Copy and charts ask for a row by its id, so the page shows what the JSON holds or the build stops. An amount keeps the currency its row names in `unit`, which may differ between the French and the English file: Intl writes it for the language of the page (103 €, $100), nothing converts it, and two currencies never share an axis.
 
 Colour says what matters, never who. In any chart the mark the sentence is about is orange (#F27313 on ink, #DD5C05 on paper), what it is compared with is blue (#4F8FE8 on ink, #2F6FD6 on paper) and everything else is grey. Text keeps the text tokens; orange words use #F27313 on ink and #B44700 on paper. A provider is a marker shape, the same on every page: OpenAI a disc, Anthropic a square, Google a diamond, xAI a triangle up, Moonshot AI a triangle down, DeepSeek a ring, Mistral AI an open square, GitHub an open diamond, Meta an open triangle, Qwen a star, Z.ai a cross. A provider without one gets the disc.
 

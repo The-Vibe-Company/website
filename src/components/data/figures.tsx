@@ -313,7 +313,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     const { t } = r;
     const lead = firstKey(r);
     const [, monthly] = r.read(lead.id, "figure", "# $ par mois en annuel, # $ en mensuel");
-    const other = r.price(monthly, r.money(lead.id), 0);
+    const other = r.paid(lead.id, monthly);
     const [first] = r.read("coding-23", "figure", "# % ± # %");
     return [
       {
@@ -528,8 +528,8 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
         id: "cout-15",
         value: split(r, { v: now, ...r.money("cout-15"), min: 2 }),
         label: t(
-          `par million de tokens à performance égale, contre ${r.price(before, r.money("cout-15"), 0)} auparavant`,
-          `per million tokens at equal performance, down from ${r.price(before, r.money("cout-15"), 0)}`,
+          `par million de tokens à performance égale, contre ${r.paid("cout-15", before)} auparavant`,
+          `per million tokens at equal performance, down from ${r.paid("cout-15", before)}`,
         ),
       },
       {

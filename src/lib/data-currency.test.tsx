@@ -1,8 +1,13 @@
 import { describe, expect, test } from "bun:test";
+import { Fragment } from "react";
 
+import { Hero } from "@/components/data/hero/Hero";
+import { Explorer } from "@/components/data/live";
+import { STORIES } from "@/components/data/stories";
 import { body, decoded, locales, render } from "./data-test-kit";
+import { explorerProps } from "./data-explorer";
 import { currencyOf, moneyOf, price, type Money } from "./data-format";
-import { dataFor, publicDataFor, type PublicDataset, type Stat } from "./data-hub";
+import { publicDataFor, type PublicDataset, type Stat } from "./data-hub";
 import { reader } from "./data-reader";
 
 /*
@@ -26,10 +31,8 @@ const texts = (html: string) =>
 
 type Locale = (typeof locales)[number];
 const page = (slug: string, locale: Locale) => render(body(slug, locale), locale);
-const rows = (locale: Locale) =>
-  dataFor(locale).datasets.flatMap((data) =>
-    data.chapters.flatMap<Stat>((chapter) => chapter.stats),
-  );
+const agents = (locale: Locale) =>
+  publicDataFor(locale).datasets.find(({ slug }) => slug.endsWith("coding-agents"))!;
 
 describe("an amount", () => {
   test.each([
@@ -68,6 +71,7 @@ describe("a currency", () => {
       ["M€ / % CA mondial", { ...EUR, scale: "M" }],
       ["million USD annual MaaS revenue", { ...USD, scale: "M" }],
       ["milliards d'euros", { ...EUR, scale: "B" }],
+      ["milliards de dollars", { ...USD, scale: "B" }],
       ["billion USD", { ...USD, scale: "B" }],
       // Counts something else first, or no money at all.
       ["millions MAU / millions $ mensuels", null],
@@ -77,23 +81,33 @@ describe("a currency", () => {
     for (const [unit, money] of units) expect([unit, moneyOf(unit)]).toEqual([unit, money]);
   });
 
-  test("is the same for a row in both languages", () => {
-    const [french, english] = locales.map((locale) =>
-      rows(locale).map(({ id, unit }) => [id, moneyOf(unit)]),
+  test("is the one of the page's own file: a plan may sell in euros in France only", () => {
+    const sold = (locale: Locale, unit: string) => {
+      const data = structuredClone(agents(locale));
+      for (const { stats } of data.chapters)
+        for (const s of stats) if (s.id === "coding-05") s.unit = unit;
+      return reader(data);
+    };
+    const [french, english] = [sold("fr", "EUR / mois"), sold("en", "USD / month")];
+    expect(plain(french.paid("coding-05", 103))).toBe("103 €");
+    expect(english.paid("coding-05", 100)).toBe("$100");
+    // Its neighbours keep theirs, and no axis takes both.
+    expect(plain(french.paid("coding-04", 20))).toBe("20 $");
+    expect(() => french.paid(["coding-04", "coding-05"], 20)).toThrow("Not one currency");
+    // A price its sentence gives in dollars is not shown in euros either.
+    expect(() => french.read("coding-05", "note", "à # $, # $ ou # $ par mois")).toThrow(
+      "Not one currency",
     );
-    expect(french).toEqual(english);
-    const named = new Set(french.map(([, money]) => (money as Money | null)?.currency));
-    expect(named).toEqual(new Set([undefined, "USD", "EUR"]));
   });
 
   test("is never guessed, nor shared by two", () => {
     expect(currencyOf("USD / mois", "USD / siège / mois")).toBe("USD");
     expect(() => currencyOf("%")).toThrow("Not one currency");
     expect(() => currencyOf("USD / mois", "EUR / an")).toThrow("Not one currency");
-    const agents = reader(publicDataFor("fr").datasets.find((d) => d.slug.endsWith("coding-agents"))!);
-    expect(agents.currency("coding-01", "coding-06")).toBe("USD");
-    expect(() => agents.currency()).toThrow("Not one currency");
-    expect(() => agents.money("coding-23")).toThrow("No amount");
+    const r = reader(agents("fr"));
+    expect(r.currency("coding-01", "coding-06")).toBe("USD");
+    expect(() => r.currency()).toThrow("Not one currency");
+    expect(() => r.money("coding-23")).toThrow("No amount");
   });
 });
 
@@ -114,14 +128,21 @@ describe("the pages", () => {
   const SCALES: Record<string, number> = { k: 1e3, M: 1e6, B: 1e9, Md: 1e9 };
   const full = (value: number, scale: string | undefined, sign: string) =>
     +(value * (scale ? SCALES[scale] : 1)).toPrecision(12) + sign;
+  // Both ends of a range have the sign it gives once: "€300,000-400,000".
   const read = {
     fr: (text: string) =>
-      [...text.matchAll(/(\d[\d\s]*(?:,\d+)?)\s?(k|M|Md)?\s?([$€])/g)].map(([, v, scale, sign]) =>
-        full(Number(v.replace(/\s/g, "").replace(",", ".")), scale, sign),
+      [...text.matchAll(/(?:(\d[\d\s]*)-)?(\d[\d\s]*(?:,\d+)?)\s?(k|M|Md)?\s?([$€])/g)].flatMap(
+        ([, from, to, scale, sign]) =>
+          [from, to]
+            .filter(Boolean)
+            .map((v) => full(Number(v.replace(/\s/g, "").replace(",", ".")), scale, sign)),
       ),
     en: (text: string) =>
-      [...text.matchAll(/([$€])(\d[\d,]*(?:\.\d+)?)(k|M|B)?/g)].map(([, sign, v, scale]) =>
-        full(Number(v.replaceAll(",", "")), scale, sign),
+      [...text.matchAll(/([$€])(\d[\d,]*(?:\.\d+)?)(?:-(\d[\d,]*))?(k|M|B)?/g)].flatMap(
+        ([, sign, from, to, scale]) =>
+          [from, to]
+            .filter(Boolean)
+            .map((v) => full(Number(v.replaceAll(",", "")), scale, sign)),
       ),
   };
   const SIGNS = { USD: "$", EUR: "€" };
@@ -142,23 +163,54 @@ describe("the pages", () => {
     return found;
   };
 
-  test.each(pages)("%s and %s show no amount their files do not hold", async (fr, en) => {
-    // Both languages: a range gives its sign once, last in French, first in English.
-    const files = [french, english].flatMap(({ hub, datasets }, i) =>
-      datasets
-        .filter(({ slug }) => [hub.slug, slug].includes([fr, en][i]))
-        .flatMap((data) => held(data, locales[i])),
-    );
+  test.each(pages)("%s and %s show no amount their file does not hold", async (fr, en) => {
     for (const [i, locale] of locales.entries()) {
-      // Only the simulators compute, and they say so.
+      const slug = [fr, en][i];
+      const { hub, datasets } = [french, english][i];
+      const files = datasets
+        .filter((data) => [hub.slug, data.slug].includes(slug))
+        .flatMap((data) => held(data, locale));
+      // Only the simulators compute, and they say so. A caption gives a scale.
       const measured = await new HTMLRewriter()
-        .on("[data-simulated]", { element: (e) => void e.remove() })
-        .transform(new Response(page([fr, en][i], locale)))
+        .on("[data-simulated], .dh-flag figcaption", { element: (e) => void e.remove() })
+        .transform(new Response(page(slug, locale)))
         .text();
       const shown = texts(measured).flatMap(read[locale]);
       expect(shown.filter((amount) => !files.includes(amount))).toEqual([]);
     }
   });
+
+  /** A text, its euros in dollars and its dollars in euros. */
+  const OTHER: Record<string, string> = { $: "€", "€": "$", USD: "EUR", EUR: "USD", euros: "dollars" };
+  const swapped = (text: string) =>
+    text.replace(/[$€]|\b(?:USD|EUR|euros)\b/g, (name) => OTHER[name]);
+  /** What a dataset draws and writes, tooltips and spoken labels included. */
+  const drawn = (data: PublicDataset, { read, readIntro } = reader(data)) => {
+    const r = { ...reader(data), read, readIntro };
+    const html = render(
+      <>
+        <Hero r={r} id={r.key} />
+        {STORIES[r.key](r).map(({ id, body, wide }) => (
+          <Fragment key={id}>
+            {body}
+            {wide}
+          </Fragment>
+        ))}
+        <Explorer {...explorerProps(data, {}, [...r.sent.values()])} />
+      </>,
+      data.locale,
+    );
+    return [...html.matchAll(/[^<>"]*[$€][^<>"]*/g)].map(([text]) => text);
+  };
+
+  test.each([...french.datasets, ...english.datasets].map((data) => [data.slug, data] as const))(
+    "%s takes every sign from its file",
+    (_, data) => {
+      // The same numbers in the other currency: every sign follows, nothing else moves.
+      const other: PublicDataset = JSON.parse(swapped(JSON.stringify(data)));
+      expect(drawn(other, reader(data))).toEqual(drawn(data).map(swapped));
+    },
+  );
 
   test.each([
     ["prix-01", "8,00 $", "$8.00"],

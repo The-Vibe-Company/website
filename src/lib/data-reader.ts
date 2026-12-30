@@ -43,6 +43,17 @@ export function reader(data: PublicDataset) {
     return data.chapters[at];
   };
 
+  /**
+   * The currency some rows share, as their `unit` names it: those of a chart or,
+   * with none given, all the amounts of the dataset.
+   */
+  const currency = (...rows: (string | Stat)[]) =>
+    currencyOf(
+      ...(rows.length
+        ? rows.map((one) => (typeof one === "string" ? row(one) : one).unit)
+        : [...local.values()].map(({ unit }) => unit).filter(moneyOf)),
+    );
+
   return {
     /** The dataset, by the name it has in DATASETS. */
     key,
@@ -65,22 +76,19 @@ export function reader(data: PublicDataset) {
       if (typeof v !== "number") throw new Error(`No ${field} on ${id}`);
       return v;
     },
-    /** Figures written in a sentence of a row, read in the French file. */
-    read: (id: string, field: Prose, template: string) =>
-      pick(find(french, id)[field], template),
+    /**
+     * Figures written in a sentence of a row, read in the French file. An amount is
+     * then shown in the currency of its row: a sentence in another one stops here.
+     */
+    read: (id: string, field: Prose, template: string) => {
+      const { unit } = row(id);
+      if (moneyOf(unit) && /[$€]/.test(template)) currencyOf(unit, template);
+      return pick(find(french, id)[field], template);
+    },
     /** Figures written in the introduction, read in the French file. */
     readIntro: (template: string) => pick(DATASETS[key].fr.intro, template),
     n: (v: number, min = 0, max?: number) => num(v, fr, min, max),
-    /**
-     * The currency of the rows, as their `unit` names it. Those of one chart must
-     * share it; with no id, all the amounts of the dataset.
-     */
-    currency: (...ids: (string | Stat)[]) => {
-      const units = ids.length
-        ? ids.map((id) => (typeof id === "string" ? row(id) : id).unit)
-        : [...local.values()].map(({ unit }) => unit).filter(moneyOf);
-      return currencyOf(...units);
-    },
+    currency,
     /** How a row counts its amount: its currency, by the million or the billion. */
     money: (id: string): Money => {
       const money = moneyOf(row(id).unit);
@@ -90,6 +98,12 @@ export function reader(data: PublicDataset) {
     /** "8,00 $" in French, "$8.00" in English; "200 Md€", "€200B" by the billion. */
     price: (v: number, money: Money, min = 2, max?: number) =>
       price(v, fr, { ...money, min, max }),
+    /**
+     * A price in the currency its row names, whatever the others use: "23 €", "$20".
+     * For an axis, all the rows it holds: they must share theirs.
+     */
+    paid: (rows: string | (string | Stat)[], v: number) =>
+      price(v, fr, { currency: currency(...[rows].flat()), min: 0, max: 2 }),
     pct: (v: number, min = 0, max?: number) => percent(v, fr, min, max),
     date: (iso: string) => calendarDate(iso, fr),
     shape: providerShape,

@@ -1,6 +1,5 @@
 import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
-import { monthlyUsd } from "@/lib/data-viz";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
 import { ChapterHead } from "../chapter";
@@ -11,11 +10,6 @@ import { Big, Fig, Head, N, Off, Reads, type Section } from "../parts";
 
 export function codingAgents(r: Reader): Section[] {
   const { t } = r;
-  // The plans billed in one currency share the charts, the others stay off scale.
-  const currency = r.currency(
-    ...r.data.chapters.flatMap((c) => c.stats as Stat[]).filter(monthlyUsd),
-  );
-  const flat = (v: number) => r.price(v, { currency }, 0, 2);
   const pct = (v: number) => r.pct(v);
   const first = (id: string, field: "figure" | "label" | "note", template: string) =>
     r.read(id, field, template)[0];
@@ -45,7 +39,7 @@ export function codingAgents(r: Reader): Section[] {
     },
   );
 
-  // Individual plans in dollars, one lane per publisher.
+  // Individual plans billed by the month, one lane per publisher.
   const [, proMonthly] = r.read("coding-01", "figure", "# $ par mois en annuel, # $ en mensuel");
   const proTiers = r.read("coding-05", "note", "Offres Pro à # $, # $ ou # $ par mois");
   const plans: Record<string, [id: string, price: number, name: string][]> = {
@@ -78,18 +72,19 @@ export function codingAgents(r: Reader): Section[] {
     marks: marks.map(([id, v, plan], i) => ({
       id: id + "-" + i,
       x: v,
-      text: `${plan} ${flat(v)}`,
+      text: `${plan} ${r.paid(id, v)}`,
       shape: r.shape(r.row(id).provider),
       tone: id === "coding-06" ? "focus" : undefined,
       tip: {
         title: r.row(id).model,
         group: name,
-        rows: [[t("Par mois", "Per month"), flat(v)]],
+        rows: [[t("Par mois", "Per month"), r.paid(id, v)]],
         note: r.row(id).note,
       },
     })),
   }));
   const prices = lanes.flatMap((lane) => lane.marks.map((m) => m.x));
+  const planIds = Object.values(plans).flat().map(([id]) => id);
 
   const credits = (
     [
@@ -108,15 +103,15 @@ export function codingAgents(r: Reader): Section[] {
       sub: s.provider === "GitHub" ? t("crédits IA", "AI credits") : t("crédits API", "API credits"),
       shape: r.shape(s.provider),
       w: s.valueInput!,
-      wText: flat(s.valueInput!),
+      wText: r.paid(id, s.valueInput!),
       v: back,
-      text: flat(back),
+      text: r.paid(id, back),
       tip: {
         title: s.model,
         group: s.provider,
         rows: [
-          [t("Prix par mois", "Price per month"), flat(s.valueInput!)],
-          [t("Crédits inclus", "Credits included"), flat(back)],
+          [t("Prix par mois", "Price per month"), r.paid(id, s.valueInput!)],
+          [t("Crédits inclus", "Credits included"), r.paid(id, back)],
         ],
         note: s.note,
       },
@@ -126,7 +121,7 @@ export function codingAgents(r: Reader): Section[] {
   const seat = (id: string, rate: number, name = r.row(id).model.replace(/ \(.*\)$/, "")) => ({
     id: id + name,
     name,
-    sub: t(`${flat(rate)} par personne`, `${flat(rate)} per person`),
+    sub: t(`${r.paid(id, rate)} par personne`, `${r.paid(id, rate)} per person`),
     shape: r.shape(r.row(id).provider),
     rate,
   });
@@ -258,7 +253,7 @@ export function codingAgents(r: Reader): Section[] {
             r={r}
             plate="B"
             rows={[
-              ...Object.values(plans).flat().map(([id]) => id),
+              ...planIds,
               "coding-12",
               "coding-13",
             ]}
@@ -268,12 +263,12 @@ export function codingAgents(r: Reader): Section[] {
             )}
             lede={t(
               <>
-                Copilot Pro ouvre l’échelle à <N>{flat(r.value("coding-06"))}</N>. Le
-                haut est tenu par ChatGPT Pro, à <N>{flat(proTiers[2])}</N>.
+                Copilot Pro ouvre l’échelle à <N>{r.paid("coding-06", r.value("coding-06"))}</N>. Le
+                haut est tenu par ChatGPT Pro, à <N>{r.paid("coding-05", proTiers[2])}</N>.
               </>,
               <>
-                Copilot Pro opens the scale at <N>{flat(r.value("coding-06"))}</N>. The
-                top belongs to ChatGPT Pro, at <N>{flat(proTiers[2])}</N>.
+                Copilot Pro opens the scale at <N>{r.paid("coding-06", r.value("coding-06"))}</N>. The
+                top belongs to ChatGPT Pro, at <N>{r.paid("coding-05", proTiers[2])}</N>.
               </>,
             )}
             note={t(
@@ -286,7 +281,7 @@ export function codingAgents(r: Reader): Section[] {
               label={t("Offres individuelles par éditeur", "Individual plans by publisher")}
               axis={t("Par mois", "Per month")}
               lanes={lanes}
-              scales={logAndLinear(prices, flat, 8)}
+              scales={logAndLinear(prices, (v) => r.paid(planIds, v), 8)}
             />
             <Off
               r={r}
@@ -323,7 +318,7 @@ export function codingAgents(r: Reader): Section[] {
                   scales: [
                     fromZero(
                       credits.flatMap((row) => [row.v, row.w!]),
-                      flat,
+                      (v) => r.paid(credits.map((row) => row.id), v),
                     ),
                   ],
                   legend: [
@@ -366,7 +361,7 @@ export function codingAgents(r: Reader): Section[] {
           >
             <Scenario
               fr={r.fr}
-              unit={{ currency }}
+              unit={{ currency: r.currency(...r.rows("prix-equipes")) }}
               after={t("/ mois", "/ month")}
               dial={{
                 label: t("Personnes à équiper", "People to equip"),

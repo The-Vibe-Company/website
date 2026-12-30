@@ -59,7 +59,7 @@ export const magnitude = (scale: Scale, fr: boolean) =>
   fr && scale === "B" ? "Md" : scale;
 
 const NAMED: [Currency, RegExp][] = [
-  ["USD", /\bUSD\b|\$/],
+  ["USD", /\bUSD\b|\$|\bdollars?\b/],
   ["EUR", /\bEUR\b|€|\beuros?\b/],
 ];
 

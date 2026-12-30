@@ -13,10 +13,10 @@ export function pricing(r: Reader): Section[] {
   const { t } = r;
   const all = r.data.chapters.flatMap((c) => c.stats as Stat[]);
   const api = all.filter(apiPrice);
-  const currency = r.currency();
+  // The rates share their charts, hence their currency. A plan has its own.
+  const currency = r.currency(...api, "prix-18");
   const rate = (v: number) => r.price(v, { currency });
   const cents = (v: number) => r.price(v, { currency }, 2, 3);
-  const flat = (v: number) => r.price(v, { currency }, 0, 2);
   const [IN, OUT] = [t("Entrée", "Input"), t("Sortie", "Output")];
   const byOutput = [...api].sort(
     (a, b) => b.valueOutput - a.valueOutput || b.valueInput - a.valueInput,
@@ -192,12 +192,12 @@ export function pricing(r: Reader): Section[] {
   const planMark = (s: Stat, v: number, extra = "") => ({
     id: s.id + extra,
     x: v,
-    text: `${short(s.model)} ${flat(v)}`,
+    text: `${short(s.model)} ${r.paid(s.id, v)}`,
     shape: r.shape(s.provider),
     tip: {
       title: s.model,
       group: s.provider,
-      rows: [[t("Par mois", "Per month"), flat(v)]] as [string, string][],
+      rows: [[t("Par mois", "Per month"), r.paid(s.id, v)]] as [string, string][],
       note: s.figure,
     },
   });
@@ -228,17 +228,17 @@ export function pricing(r: Reader): Section[] {
     name: r.row(id).model.replace(/ \(.*\)$/, ""),
     sub,
     v: year,
-    text: flat(year),
+    text: r.paid(id, year),
     tone,
-    ...(month !== undefined && { w: month, wText: flat(month) }),
+    ...(month !== undefined && { w: month, wText: r.paid(id, month) }),
     tip: {
       // Two seats of one plan share its name.
       title: `${r.row(id).model.replace(/ \(.*\)$/, "")}, ${sub}`,
       group: r.row(id).provider,
       rows: [
-        [t("Par siège et par mois", "Per seat, per month"), flat(year)],
+        [t("Par siège et par mois", "Per seat, per month"), r.paid(id, year)],
         ...(month !== undefined
-          ? ([[t("Sans engagement annuel", "Without a yearly term"), flat(month)]] as [
+          ? ([[t("Sans engagement annuel", "Without a yearly term"), r.paid(id, month)]] as [
               string,
               string,
             ][])
@@ -277,15 +277,15 @@ export function pricing(r: Reader): Section[] {
       id,
       name: r.row(id).model.replace("GitHub ", ""),
       w: paid,
-      wText: flat(paid),
+      wText: r.paid(id, paid),
       v: credits,
-      text: flat(credits),
+      text: r.paid(id, credits),
       tip: {
         title: r.row(id).model,
         group: r.row(id).provider,
         rows: [
-          [t("Prix par mois", "Price per month"), flat(paid)],
-          [t("Crédits IA inclus", "AI credits included"), flat(credits)],
+          [t("Prix par mois", "Price per month"), r.paid(id, paid)],
+          [t("Crédits IA inclus", "AI credits included"), r.paid(id, credits)],
         ],
       },
     };
@@ -666,15 +666,15 @@ export function pricing(r: Reader): Section[] {
             lede={t(
               <>
                 ChatGPT Pro, Claude Max et Google AI Ultra commencent
-                à <N>{flat(r.value("prix-23"))}</N>,{" "}
-                <N>{flat(r.value("prix-25"))}</N> et{" "}
-                <N>{flat(r.value("prix-29"))}</N>.
+                à <N>{r.paid("prix-23", r.value("prix-23"))}</N>,{" "}
+                <N>{r.paid("prix-25", r.value("prix-25"))}</N> et{" "}
+                <N>{r.paid("prix-29", r.value("prix-29"))}</N>.
               </>,
               <>
                 ChatGPT Pro, Claude Max and Google AI Ultra start at{" "}
-                <N>{flat(r.value("prix-23"))}</N>,{" "}
-                <N>{flat(r.value("prix-25"))}</N> and{" "}
-                <N>{flat(r.value("prix-29"))}</N>.
+                <N>{r.paid("prix-23", r.value("prix-23"))}</N>,{" "}
+                <N>{r.paid("prix-25", r.value("prix-25"))}</N> and{" "}
+                <N>{r.paid("prix-29", r.value("prix-29"))}</N>.
               </>,
             )}
             note={t(
@@ -687,7 +687,7 @@ export function pricing(r: Reader): Section[] {
               label={t("Abonnements par éditeur", "Plans by publisher")}
               axis={t("Par mois", "Per month")}
               lanes={planLanes}
-              scales={logAndLinear(planPrices, flat, 8)}
+              scales={logAndLinear(planPrices, (v) => r.paid(plans, v), 8)}
             />
           </Fig>
         </>
@@ -724,7 +724,7 @@ export function pricing(r: Reader): Section[] {
                   rows: seatRows,
                   scales: logAndLinear(
                     seatRows.flatMap((row) => [row.v, row.w ?? row.v]),
-                    flat,
+                    (v) => r.paid(r.rows("entreprise"), v),
                     9,
                   ),
                   legend: [
@@ -770,7 +770,7 @@ export function pricing(r: Reader): Section[] {
                   scales: [
                     fromZero(
                       copilot.flatMap((row) => [row.v, row.w!]),
-                      flat,
+                      (v) => r.paid(copilot.map((row) => row.id), v),
                     ),
                   ],
                   legend: [
