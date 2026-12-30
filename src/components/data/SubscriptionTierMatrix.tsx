@@ -24,6 +24,8 @@ function Plan({ s, fr }: { s: Stat; fr: boolean }) {
         {s.id === "prix-29" && "+"}
       </span>
       {annual && (fr ? " · annuel" : " · annual")}
+      {s.id === "prix-39" &&
+        (fr ? " · facturation annuelle" : " · billed annually")}
       {s.id === "prix-33" &&
         (fr ? " · min. 20 sièges" : " · min. 20 seats")}{" "}
       <Pin stat={s} />
