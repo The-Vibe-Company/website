@@ -7,7 +7,7 @@
   "seoTitle": "AI Coding Agents 2026: Prices, Benchmarks, Adoption",
   "seoDescription": "2026 data on AI coding agents: Claude Code, Codex, Copilot and Devin prices, Terminal-Bench and SWE-bench scores, and developer adoption. Checked sources.",
   "intro": "This page gathers public data on AI coding agents, checked on December 28 and 30, 2026: individual and team plan prices, GitHub following of open-source agents, Terminal-Bench and SWE-bench scores, and developer adoption studies. Each figure shows its source, and each source was reopened and checked before publication.",
-  "verifiedBadge": "Checked on December 28, 2026, 17 primary sources",
+  "verifiedBadge": "Checked on December 28 and 30, 2026, 20 primary sources",
   "top6": [
     "coding-06",
     "coding-01",
@@ -41,6 +41,7 @@
       "https://github.com/cline/cline",
       "https://github.com/features/copilot/plans",
       "https://github.com/openai/codex",
+      "https://learn.chatgpt.com/docs/pricing",
       "https://survey.stackoverflow.co/2026/ai",
       "https://www.anthropic.com/research/claude-code-expertise",
       "https://www.jetbrains.com/store/ai/",
@@ -66,7 +67,7 @@
     },
     {
       "q": "How much does Codex cost?",
-      "a": "Codex is included in ChatGPT plans. On the Codex pricing page checked on December 28, 2026, ChatGPT Plus costs $20 per month and ChatGPT Pro starts at $100 per month. ChatGPT Business costs $20 per user per month billed annually, $25 billed monthly."
+      "a": "Codex is included in ChatGPT plans. On the Codex pricing page checked on December 30, 2026, ChatGPT Free ($0) and ChatGPT Go ($8 per month) include Codex in the desktop app, ChatGPT Plus costs $20 per month and ChatGPT Pro starts at $100 per month. ChatGPT Business costs $20 per user per month billed annually, $25 billed monthly."
     },
     {
       "q": "How much does GitHub Copilot cost?",
@@ -215,6 +216,46 @@
           "url": "https://claude.com/pricing",
           "citationText": "Claude Ultra: $200 per month (Anthropic, checked December 28, 2026). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Ultra: $200 per month](https://www.thevibecompany.co/en/data/coding-agents) (Anthropic, December 28, 2026)"
+        },
+        {
+          "id": "coding-40",
+          "provider": "OpenAI",
+          "model": "ChatGPT Free (includes Codex)",
+          "kind": "abonnement",
+          "figure": "$0 per month",
+          "valueInput": 0,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Price of ChatGPT Free, which includes Codex",
+          "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout.",
+          "source": "OpenAI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "citationText": "ChatGPT Free (includes Codex): $0 per month (OpenAI, checked December 30, 2026). Source: https://learn.chatgpt.com/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Free (includes Codex): $0 per month](https://www.thevibecompany.co/en/data/coding-agents) (OpenAI, December 30, 2026)"
+        },
+        {
+          "id": "coding-41",
+          "provider": "OpenAI",
+          "model": "ChatGPT Go (includes Codex)",
+          "kind": "abonnement",
+          "figure": "$8 per month",
+          "valueInput": 8,
+          "valueOutput": null,
+          "unit": "USD / mois",
+          "label": "Price of ChatGPT Go, which includes Codex",
+          "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout.",
+          "source": "OpenAI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "citationText": "ChatGPT Go (includes Codex): $8 per month (OpenAI, checked December 30, 2026). Source: https://learn.chatgpt.com/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Go (includes Codex): $8 per month](https://www.thevibecompany.co/en/data/coding-agents) (OpenAI, December 30, 2026)"
         },
         {
           "id": "coding-04",
@@ -455,46 +496,6 @@
           "url": "https://antigravity.google/pricing/",
           "citationText": "Google Antigravity: $0, $19.99, or from $99.99 per month (Google, checked December 30, 2026). Source: https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Google Antigravity: $0, $19.99, or from $99.99 per month](https://www.thevibecompany.co/en/data/coding-agents) (Google, December 30, 2026)"
-        },
-        {
-          "id": "coding-40",
-          "provider": "OpenAI",
-          "model": "ChatGPT Free (includes Codex)",
-          "kind": "abonnement",
-          "figure": "$0 per month",
-          "valueInput": 0,
-          "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Price of ChatGPT Free, which includes Codex",
-          "note": "",
-          "source": "OpenAI",
-          "year": "2026",
-          "checkedAt": "2026-12-30",
-          "sample": "not applicable (public price list)",
-          "country": "international (USD)",
-          "url": "https://developers.openai.com/codex/pricing/",
-          "citationText": "ChatGPT Free (includes Codex): $0 per month (OpenAI, checked December 30, 2026). Source: https://developers.openai.com/codex/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Free (includes Codex): $0 per month](https://www.thevibecompany.co/en/data/coding-agents) (OpenAI, December 30, 2026)"
-        },
-        {
-          "id": "coding-41",
-          "provider": "OpenAI",
-          "model": "ChatGPT Go (includes Codex)",
-          "kind": "abonnement",
-          "figure": "$8 per month",
-          "valueInput": 8,
-          "valueOutput": null,
-          "unit": "USD / mois",
-          "label": "Price of ChatGPT Go, which includes Codex",
-          "note": "",
-          "source": "OpenAI",
-          "year": "2026",
-          "checkedAt": "2026-12-30",
-          "sample": "not applicable (public price list)",
-          "country": "international (USD)",
-          "url": "https://developers.openai.com/codex/pricing/",
-          "citationText": "ChatGPT Go (includes Codex): $8 per month (OpenAI, checked December 30, 2026). Source: https://developers.openai.com/codex/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Go (includes Codex): $8 per month](https://www.thevibecompany.co/en/data/coding-agents) (OpenAI, December 30, 2026)"
         }
       ]
     },
@@ -1008,7 +1009,7 @@
     }
   ],
   "statsCount": 41,
-  "sourcesCount": 19,
+  "sourcesCount": 20,
   "jsonLd": {
     "types": [
       "Dataset",

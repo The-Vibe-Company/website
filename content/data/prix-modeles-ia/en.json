@@ -7,7 +7,7 @@
   "seoTitle": "AI Model Pricing 2026: API and Subscriptions Compared",
   "seoDescription": "Official AI model prices in December 2026: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
   "intro": "This page gathers the public prices of the main AI models, checked on December 28 and 30, 2026 on the official pricing pages of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, MiniMax, Mistral AI, Perplexity and GitHub. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, excluding taxes unless stated otherwise, as the providers display them.",
-  "verifiedBadge": "Checked on December 28, 2026, 12 official pricing pages",
+  "verifiedBadge": "Checked on December 28 and 30, 2026, 18 official pages",
   "top6": [
     "prix-01",
     "prix-03",
@@ -886,14 +886,14 @@
           "unit": "USD / mois",
           "label": "Price of the four paid tiers of The X Subscription (Plus, Premium, Super, Ultra) covering Grok and Grok Build (formerly Cursor), excluding tax",
           "note": "",
-          "source": "xAI (SpaceXAI)",
+          "source": "xAI (SpaceXSI)",
           "year": "2026",
           "checkedAt": "2026-12-30",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://docs.x.ai/x-subscription/pricing",
-          "citationText": "The X Subscription: $8, $30, $100, or $200 per month (xAI (SpaceXAI), checked December 30, 2026). Source: https://docs.x.ai/x-subscription/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[The X Subscription: $8, $30, $100, or $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 30, 2026)"
+          "citationText": "The X Subscription: $8, $30, $100, or $200 per month (xAI (SpaceXSI), checked December 30, 2026). Source: https://docs.x.ai/x-subscription/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[The X Subscription: $8, $30, $100, or $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXSI), December 30, 2026)"
         }
       ]
     },
