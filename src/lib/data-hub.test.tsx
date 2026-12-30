@@ -112,7 +112,7 @@ for (const locale of ["fr", "en"]) {
     }
     expect(html).toContain("<table");
     expect(html.match(/<tr id=/g)).toHaveLength(stats.length);
-    expect(html.match(/role="button"/g)).toHaveLength(17);
+    expect(html.match(/role="button"/g)).toHaveLength(apiRows(locale).length);
     expect(html).not.toMatch(privateKeys);
     expect(html).not.toMatch(dashes);
     expect(html.match(/<table[\s\S]*?<\/table>/)?.[0]).not.toMatch(
@@ -127,7 +127,7 @@ for (const locale of ["fr", "en"]) {
       md = datasetToMarkdown(data);
     expect(csv.trim().split("\r\n")).toHaveLength(stats.length + 1);
     expect(md).toContain('verified_at: "' + pricing.version + '"');
-    expect(md).toContain("stats_count: 37");
+    expect(md).toContain("\nstats_count: " + stats.length + "\n");
     if (locale === "en") expect(md).not.toContain("USD / mois");
     for (const ext of extensions) {
       const file = fileName(data, ext);
@@ -216,6 +216,12 @@ function checkHeaders(
   );
   expect(res.headers.get("X-Robots-Tag")).toBe("noindex, follow");
 }
+// API prices by chapter, so the tests do not reuse the rule inside apiPrice.
+function apiRows(locale: string) {
+  return dataFor(locale)
+    .pricing.chapters.filter((c) => c.id.startsWith("api-"))
+    .flatMap<Stat>((c) => c.stats);
+}
 const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
 test("all static routes, localized units and CSV escaping", () => {
   expect(generateStaticParams()).toHaveLength(54);
@@ -229,7 +235,7 @@ test("all static routes, localized units and CSV escaping", () => {
 });
 test("standard rates, bounded scales and monthly USD only", () => {
   const api = stats.filter(apiPrice);
-  expect(api).toHaveLength(17);
+  expect(api.map((s) => s.id)).toEqual(apiRows("fr").map((s) => s.id));
   const { input, output } = presets[1];
   expect(
     monthlyCost(
