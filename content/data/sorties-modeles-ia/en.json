@@ -43,6 +43,7 @@
       "https://openai.com/index/introducing-gpt-5/",
       "https://openai.com/index/introducing-gpt-oss/",
       "https://qwenlm.github.io/blog/qwen3/",
+      "https://research.meta.ai/blog/muse-glimmer-1-5",
       "https://thinkingmachines.ai/news/inkling-2-mini/",
       "https://www.aboutamazon.com/amazon-ergo",
       "https://www.anthropic.com/claude-haiku-5-5",
@@ -60,7 +61,7 @@
     "changelog": [
       {
         "date": "2026-12-30",
-        "change": "2 releases added (Amazon Ergo, Inkling 2 Mini)."
+        "change": "3 releases added (Amazon Ergo, Inkling 2 Mini, Muse Glimmer 1.5)."
       },
       {
         "date": "2026-12-28",
@@ -721,6 +722,26 @@
           "url": "https://mistral.ai/news/mistral-5/",
           "citationText": "Release of Mistral 5 Nano (95B / 7B active) and Mistral 5 Flash (422B / 24B active), co-developed with NVIDIA : December 17, 2026 (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
           "citationMarkdown": "[Mistral 5 Nano and Flash : December 17, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Mistral AI, December 28, 2026)"
+        },
+        {
+          "id": "rel-34",
+          "provider": "Meta",
+          "model": "Muse Glimmer 1.5",
+          "kind": "release",
+          "figure": "December 18, 2026",
+          "valueInput": 20261218,
+          "valueOutput": null,
+          "unit": "release date",
+          "label": "Official announcement of Meta Muse Glimmer 1.5 (30B, Apache 2.0), an open-weight multimodal agentic model built for local execution",
+          "note": "",
+          "source": "Meta AI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "official announcement",
+          "country": "international",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "citationText": "Official announcement of Meta Muse Glimmer 1.5 (30B, Apache 2.0), an open-weight multimodal agentic model built for local execution : December 18, 2026 (Meta AI, checked December 30, 2026). Source : https://research.meta.ai/blog/muse-glimmer-1-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
+          "citationMarkdown": "[Muse Glimmer 1.5 : December 18, 2026](https://www.thevibecompany.co/en/data/ai-model-releases) (Meta AI, December 30, 2026)"
         }
       ]
     },
@@ -879,8 +900,8 @@
       ]
     }
   ],
-  "statsCount": 35,
-  "sourcesCount": 30,
+  "statsCount": 36,
+  "sourcesCount": 31,
   "jsonLd": {
     "types": [
       "Dataset",

@@ -31,6 +31,7 @@
       "https://aws.amazon.com/q/developer/pricing/",
       "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
       "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+      "https://chatgpt.com/fr-FR/pricing/",
       "https://claude.com/pricing",
       "https://cursor.com/help/account-and-billing/pricing",
       "https://developers.openai.com/codex/pricing",
@@ -51,7 +52,7 @@
     "changelog": [
       {
         "date": "2026-12-30",
-        "change": "4 prix ajoutés (The X Subscription et Google Antigravity, offres individuelles et équipe) et 1 prix mis à jour (ChatGPT Pro)."
+        "change": "6 prix ajoutés (ChatGPT Free et Go avec Codex, The X Subscription et Google Antigravity, offres individuelles et équipe) et 1 prix mis à jour (ChatGPT Pro)."
       },
       {
         "date": "2026-12-28",
@@ -82,7 +83,7 @@
       "a": "Dans le Stack Overflow Developer Survey 2026, Claude Code (66 %) et GitHub Copilot (59 %) sont les coding agents les plus cités."
     },
     {
-      "q": "Pourquoi Cursor et Windsurf ne figurent-ils pas dans les prix ?",
+      "q": "Que sont devenus les prix de Cursor et de Windsurf (Grok Build, Devin) ?",
       "a": "Le 28 décembre 2026, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine. Grok Build (ex-Cursor) figure maintenant sous The X Subscription, et les prix de Windsurf restent écartés."
     }
   ],
@@ -465,6 +466,46 @@
           "url": "https://antigravity.google/pricing/",
           "citationText": "Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois (Google, relevé du 30 décembre 2026). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
           "citationMarkdown": "[Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 30 décembre 2026)"
+        },
+        {
+          "id": "coding-40",
+          "provider": "OpenAI",
+          "model": "ChatGPT Free (Codex inclus)",
+          "kind": "abonnement",
+          "figure": "0 € par mois",
+          "valueInput": 0,
+          "valueOutput": null,
+          "unit": "EUR / mois",
+          "label": "Prix affiché en France de ChatGPT Free, qui donne accès à Codex",
+          "note": "",
+          "source": "OpenAI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "sans objet (tarif public)",
+          "country": "France (EUR)",
+          "url": "https://chatgpt.com/fr-FR/pricing/",
+          "citationText": "ChatGPT Free (Codex inclus) : 0 € par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Free (Codex inclus) : 0 € par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+        },
+        {
+          "id": "coding-41",
+          "provider": "OpenAI",
+          "model": "ChatGPT Go (Codex inclus)",
+          "kind": "abonnement",
+          "figure": "8 € TTC par mois",
+          "valueInput": 8,
+          "valueOutput": null,
+          "unit": "EUR / mois",
+          "label": "Prix affiché en France de ChatGPT Go, qui donne accès à Codex",
+          "note": "",
+          "source": "OpenAI",
+          "year": "2026",
+          "checkedAt": "2026-12-30",
+          "sample": "sans objet (tarif public)",
+          "country": "France (EUR)",
+          "url": "https://chatgpt.com/fr-FR/pricing/",
+          "citationText": "ChatGPT Go (Codex inclus) : 8 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Go (Codex inclus) : 8 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
         }
       ]
     },
@@ -977,8 +1018,8 @@
       ]
     }
   ],
-  "statsCount": 39,
-  "sourcesCount": 20,
+  "statsCount": 41,
+  "sourcesCount": 21,
   "jsonLd": {
     "types": [
       "Dataset",
