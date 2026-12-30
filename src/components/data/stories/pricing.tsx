@@ -215,15 +215,23 @@ export function pricing(r: Reader): Section[] {
   const planPrices = planLanes.flatMap((lane) => lane.marks.map((m) => m.x));
 
   // Seats: yearly commitment against month to month.
-  const seat = (id: string, sub: string, year: number, month?: number): Row => ({
+  const seat = (
+    id: string,
+    sub: string,
+    year: number,
+    month?: number,
+    { note = r.row(id).figure, tone }: { note?: string; tone?: Row["tone"] } = {},
+  ): Row => ({
     id: `${id}-${sub}`,
     name: r.row(id).model.replace(/ \(.*\)$/, ""),
     sub,
     v: year,
     text: flat(year),
+    tone,
     ...(month !== undefined && { w: month, wText: flat(month) }),
     tip: {
-      title: r.row(id).model.replace(/ \(.*\)$/, ""),
+      // Two seats of one plan share its name.
+      title: `${r.row(id).model.replace(/ \(.*\)$/, "")}, ${sub}`,
       group: r.row(id).provider,
       rows: [
         [t("Par siège et par mois", "Per seat, per month"), flat(year)],
@@ -234,7 +242,7 @@ export function pricing(r: Reader): Section[] {
             ][])
           : []),
       ],
-      note: r.row(id).figure,
+      note,
     },
   });
   const seats = ["prix-31", "prix-32"].map((id) => ({
@@ -245,8 +253,13 @@ export function pricing(r: Reader): Section[] {
   const standard = t("siège Standard", "Standard seat");
   const premium = t("siège Premium", "Premium seat");
   const seatRows = [
-    ...seats.map((s) => seat(s.id, premium, s.premium[0], s.premium[1])),
-    seat("prix-34", t("hors taxes", "before tax"), r.value("prix-34")),
+    ...seats.map((s) =>
+      seat(s.id, premium, s.premium[0], s.premium[1], { note: r.row(s.id).note }),
+    ),
+    // Published by the month, with no word of a yearly term.
+    seat("prix-34", t("hors taxes", "before tax"), r.value("prix-34"), undefined, {
+      tone: "peer",
+    }),
     ...seats.map((s) => seat(s.id, standard, s.standard[0], s.standard[1])),
     seat(
       "prix-33",

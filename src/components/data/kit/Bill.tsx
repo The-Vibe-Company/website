@@ -1,7 +1,7 @@
 "use client";
 import { useState, type CSSProperties } from "react";
 import { num, price } from "@/lib/data-format";
-import { monthlyCost } from "@/lib/data-viz";
+import { closest, monthlyCost, readings } from "@/lib/data-viz";
 import { Dial, Glyph, Segments, Tip, describe, useMarks, type TipData } from "./core";
 
 type Model = {
@@ -15,15 +15,13 @@ type Model = {
 type Preset = { label: string; input: number; output: number };
 
 /** The dials are logarithmic: a prototype and a support desk share them. */
-const STEPS = 60;
-const RANGE = { input: [1, 1000], output: [0.5, 250] } as const;
-const volume = (step: number, [min, max]: readonly [number, number]) => {
-  const raw = min * Math.pow(max / min, step / STEPS);
-  const unit = raw < 10 ? 0.5 : raw < 50 ? 1 : raw < 200 ? 5 : 10;
-  return Math.max(min, Math.min(max, Math.round(raw / unit) * unit));
-};
-const step = (v: number, [min, max]: readonly [number, number]) =>
-  Math.round((STEPS * Math.log(v / min)) / Math.log(max / min));
+const volumes = (min: number, max: number) =>
+  readings(60, (part) => {
+    const raw = min * Math.pow(max / min, part);
+    const unit = raw < 10 ? 0.5 : raw < 50 ? 1 : raw < 200 ? 5 : 10;
+    return Math.max(min, Math.min(max, Math.round(raw / unit) * unit));
+  });
+const DIAL = { input: volumes(1, 1000), output: volumes(0.5, 250) };
 
 /**
  * A scenario, not data: published rates times the volume the reader sets.
@@ -87,11 +85,11 @@ export function Bill({
                   : "The model writes, per month"
             }
             min={0}
-            max={STEPS}
+            max={DIAL[key].length - 1}
             step={1}
-            value={step(use[key], RANGE[key])}
+            value={closest(DIAL[key], use[key])}
             text={tokens(use[key])}
-            onChange={(s) => setUse({ ...use, [key]: volume(s, RANGE[key]) })}
+            onChange={(at) => setUse({ ...use, [key]: DIAL[key][at] })}
           />
         ))}
       </div>

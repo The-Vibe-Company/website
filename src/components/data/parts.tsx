@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { calendarDate, magnitude } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
+import type { Quoted } from "./kit/Table";
 import { Table, Wake } from "./live";
 
 /** A chapter band of a story, and its entry in the rail. */
@@ -199,6 +200,7 @@ export function Fig({
   title,
   lede,
   rows,
+  quoted,
   note,
   children,
 }: {
@@ -209,6 +211,7 @@ export function Fig({
   lede?: ReactNode;
   /** Ids of the rows the chart draws, for its table and its sources. */
   rows: string[];
+  quoted?: Quoted[];
   note?: ReactNode;
   children: ReactNode;
 }) {
@@ -225,6 +228,7 @@ export function Fig({
       <Table
         fr={r.fr}
         rows={[...new Set(rows)].map((id) => r.sent.get(id)!)}
+        quoted={quoted}
       />
       <figcaption>
         <Sources r={r} ids={rows} />

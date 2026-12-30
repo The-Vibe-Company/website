@@ -35,6 +35,7 @@ export function openWeight(r: Reader): Section[] {
       index: s.valueInput!,
       speed: s.valueOutput!,
       cost: r.read(id, "note", template)[0],
+      size,
       total: r.value(size),
       note: s.note,
     };
@@ -221,7 +222,7 @@ export function openWeight(r: Reader): Section[] {
           <Fig
             r={r}
             plate="A"
-            rows={tested.map((m) => m.id)}
+            rows={tested.flatMap((m) => [m.id, m.size])}
             title={t("Sept modèles, quatre mesures", "Seven models, four measures")}
             note={t(
               "Les graduations sont des valeurs réelles du jeu de données.",

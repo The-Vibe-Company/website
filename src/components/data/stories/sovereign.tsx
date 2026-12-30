@@ -587,8 +587,8 @@ export function sovereign(r: Reader): Section[] {
             rows={["souv-22", "souv-23", "souv-24"]}
             title={t("Votre plafond d’amende", "Your maximum fine")}
             lede={t(
-              "L’article 99 retient le plus élevé des deux : un montant fixe, ou une part du chiffre d’affaires mondial.",
-              "Article 99 takes the higher of the two: a fixed amount, or a share of worldwide turnover.",
+              "L’article 99 retient le plus élevé des deux : un montant fixe, ou une part du chiffre d’affaires mondial. Pour une PME ou une startup, il retient le plus bas.",
+              "Article 99 takes the higher of the two: a fixed amount, or a share of worldwide turnover. For an SME or a startup, it takes the lower.",
             )}
             note={t(
               "Plafonds simulés, à titre indicatif. Ce n’est pas un avis juridique.",
@@ -598,6 +598,13 @@ export function sovereign(r: Reader): Section[] {
             <Scenario
               fr={r.fr}
               mode="max"
+              lower={{
+                label: t("Qui êtes-vous ?", "Who are you?"),
+                options: [
+                  t("Cas général", "General case"),
+                  t("PME ou startup", "SME or startup"),
+                ],
+              }}
               unit="M€"
               after={t("au maximum", "at most")}
               focus="souv-22"

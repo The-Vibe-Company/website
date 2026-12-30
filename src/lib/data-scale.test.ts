@@ -16,7 +16,7 @@ import {
   treemap,
 } from "./data-scale";
 import { firsts, fold, matcher } from "./data-search";
-import { isDated } from "./data-viz";
+import { closest, isDated, readings } from "./data-viz";
 
 /** A list that never changes from one run to the next: `seed` picks it. */
 function values(seed: number, n: number) {
@@ -27,6 +27,20 @@ function values(seed: number, n: number) {
 }
 const lists = Array.from({ length: 40 }, (_, i) => values(i + 1, 2 + (i % 14)));
 const steps = (sorted: number[]) => sorted.slice(1).map((v, i) => v - sorted[i]);
+
+describe("dials", () => {
+  test("a dial never reads the same value twice", () => {
+    const seats = readings(120, (part) => Math.round(2 + 18 * part));
+    expect(seats).toEqual(Array.from({ length: 19 }, (_, i) => 2 + i));
+    const volumes = readings(60, (part) => Math.round(Math.pow(1000, part)));
+    for (const step of steps(volumes)) expect(step).toBeGreaterThan(0);
+    expect([volumes[0], volumes.at(-1)]).toEqual([1, 1000]);
+  });
+
+  test("a value between two readings goes to the nearest", () => {
+    expect([1, 2, 4, 5, 90].map((v) => closest([1, 2, 5, 10], v))).toEqual([0, 1, 2, 2, 3]);
+  });
+});
 
 describe("axes", () => {
   test("a position stays inside the plot, on both scales", () => {

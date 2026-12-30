@@ -109,12 +109,13 @@ export function benchmarks(r: Reader): Section[] {
   });
 
   /** The same model on the same test, by its own lab and by a third party. */
-  const pairs = [
+  const paired = [
     ["bench-19", "bench-35"],
     ["bench-24", "bench-36"],
     ["bench-22", "bench-38"],
     ["bench-14", "bench-40"],
-  ].map(([outside, lab]): Row => {
+  ];
+  const pairs = paired.map(([outside, lab]): Row => {
     const [a, b] = [r.row(outside), r.row(lab)];
     const test = outside === "bench-14" ? "HLE-Diamond" : "Terminal-Bench 4.1";
     return {
@@ -474,7 +475,7 @@ export function benchmarks(r: Reader): Section[] {
           <Fig
             r={r}
             plate="G"
-            rows={["bench-19", "bench-14", ...pairs.map((row) => row.id)]}
+            rows={paired.flat()}
             title={t(
               "Le score du labo, à côté de celui d’un tiers",
               "The lab’s score, next to a third party’s",

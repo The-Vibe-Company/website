@@ -63,7 +63,7 @@ async function texts(html: string) {
     .on("*", {
       element(e) {
         for (const name of ["aria-label", "aria-valuetext", "title", "alt"])
-          found.push(e.getAttribute(name) ?? "");
+          found.push(decoded(e.getAttribute(name) ?? ""));
       },
     })
     .onDocument({
@@ -130,16 +130,28 @@ for (const locale of locales) {
         for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) expect(ids).toContain(id);
       });
 
-      test(`${data.slug} can be read without its drawings`, () => {
+      test(`${data.slug} can be read without its drawings`, async () => {
         const html = render(body(data.slug, locale), locale);
         const plates = html.split('<figure class="dh-fig').slice(1);
         expect(plates.length).toBeGreaterThan(4);
         for (const plate of plates) {
-          const [, table] = plate.split("</figure>")[0].split("<table>");
-          const rows = [...table.matchAll(/<th scope="row"><a href="#([^"]+)"/g)];
+          const [chart, table] = plate
+            .split("</figure>")[0]
+            .split('<div class="dh-fig-body">')[1]
+            .split("<table>");
+          const rows = [...table.matchAll(/<th scope="row"><a href="#([^"]+)"/g)].map(
+            ([, id]) => stats.find((s) => s.id === id)!,
+          );
           expect(rows.length).toBeGreaterThan(0);
-          for (const [, id] of rows)
-            expect(decoded(table)).toContain(stats.find((s) => s.id === id)!.figure);
+          for (const { figure } of rows) expect(decoded(table)).toContain(figure);
+
+          // The table writes every number of the chart, long or short: 10,000,000 or 10M.
+          const written = held([await texts(table), rows.map((s) => s.model), data.version]);
+          const counts = /<small>\d+<\/small>(?=<\/button>)/g;
+          const missing = (await texts(chart.replace(counts, "")))
+            .flatMap((text) => numbers(text, locale))
+            .filter(({ value }) => ![1, 1e3, 1e6].some((unit) => written.has(value / unit)));
+          expect(missing).toEqual([]);
         }
       });
 

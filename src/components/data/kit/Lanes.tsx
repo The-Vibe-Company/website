@@ -136,11 +136,22 @@ export function Lanes({
   // On a narrow screen the lanes scroll: open them where the cursor stands.
   const scroller = useRef<HTMLDivElement>(null);
   const opening = useRef(cut);
+  // Once it is near: measured any earlier, a chart still off screen would have to
+  // be laid out in full while the page loads.
   useEffect(() => {
     const el = scroller.current;
-    if (el && opening.current)
-      el.scrollLeft =
-        (el.scrollWidth - el.clientWidth) * Math.min(1, opening.current / 90);
+    if (!el || !opening.current) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        el.scrollLeft =
+          (el.scrollWidth - el.clientWidth) * Math.min(1, opening.current / 90);
+      },
+      { rootMargin: "50% 0px" },
+    );
+    near.observe(el);
+    return () => near.disconnect();
   }, []);
 
   return (

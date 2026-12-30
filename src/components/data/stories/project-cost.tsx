@@ -91,6 +91,10 @@ export function projectCost(r: Reader): Section[] {
   const grant = one("cout-07", "figure", "après subvention # %");
   const [low, high, higher] = r.readIntro("s'échelonnent de # à #-# €");
   const eur = (v: number) => r.eur(v);
+  const builds = t(
+    `${r.n(low)} à ${r.n(high)}-${eur(higher)}`,
+    `${eur(low)} to ${eur(high)}-${r.n(higher)}`,
+  );
   const budget = axis([net, ceiling, high, higher], eur, {
     min: net * 0.7,
     max: higher * 1.5,
@@ -388,6 +392,13 @@ export function projectCost(r: Reader): Section[] {
             r={r}
             plate="B"
             rows={["cout-07"]}
+            quoted={[
+              {
+                label: t("Projets The Vibe Company", "The Vibe Company projects"),
+                figure: builds,
+                source: t("Introduction du jeu de données", "Introduction of the dataset"),
+              },
+            ]}
             title={t("Que permet votre budget ?", "What does your budget allow?")}
             lede={t(
               "Déplacez le curseur : du diagnostic public au projet sur mesure.",
@@ -405,7 +416,7 @@ export function projectCost(r: Reader): Section[] {
               cursor={{
                 label: t("Votre budget", "Your budget"),
                 unit: "€",
-                start: 50_000,
+                start: 60_000,
                 step: 100,
               }}
               items={[
@@ -431,16 +442,7 @@ export function projectCost(r: Reader): Section[] {
                   name: t("Projet sur mesure", "Custom build"),
                   sub: "The Vibe Company",
                   tone: "focus",
-                  spans: [
-                    {
-                      from: low,
-                      to: higher,
-                      text: t(
-                        `${r.n(low)} à ${r.n(high)}-${eur(higher)}`,
-                        `${eur(low)} to ${eur(high)}-${r.n(higher)}`,
-                      ),
-                    },
-                  ],
+                  spans: [{ from: low, to: higher, text: builds }],
                   states: [
                     t("sous le premier palier", "below the entry point"),
                     t("dans la fourchette", "within range"),

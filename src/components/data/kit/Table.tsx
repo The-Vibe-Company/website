@@ -4,8 +4,19 @@ import type { ExplorerRow } from "@/lib/data-explorer";
 
 const digits = (text: string): string[] => text.match(/\d[\d.,]*/g) ?? [];
 
+/** A figure the dataset gives in a sentence, without a row of its own. */
+export type Quoted = { label: string; figure: string; source: string };
+
 /** The plate without its drawing: the rows it is made of, as published. */
-export function Table({ fr, rows }: { fr: boolean; rows: ExplorerRow[] }) {
+export function Table({
+  fr,
+  rows,
+  quoted = [],
+}: {
+  fr: boolean;
+  rows: ExplorerRow[];
+  quoted?: Quoted[];
+}) {
   return (
     <details className="dh-data">
       <summary>
@@ -30,6 +41,13 @@ export function Table({ fr, rows }: { fr: boolean; rows: ExplorerRow[] }) {
                   (n) => !digits(label + " " + figure).includes(n),
                 ) && <small>{note}</small>}
               </th>
+              <td>{figure}</td>
+              <td>{source}</td>
+            </tr>
+          ))}
+          {quoted.map(({ label, figure, source }) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
               <td>{figure}</td>
               <td>{source}</td>
             </tr>

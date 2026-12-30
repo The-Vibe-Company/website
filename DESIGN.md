@@ -535,7 +535,7 @@ A dataset opens on one screen: the sole headline in large tight display type, a 
 
 Then bands alternate ink and paper from the first to the last, one chapter each. A chapter states its question, then sets the figure that answers it as large as the column allows, an outline that fills as it is read, over a hairline whose orange part is the share it stands for. A comb under it shows which rows of the dataset the chapter covers.
 
-A plate is a framed figure with ticks at its corners, a letter, a title that says what to read, the chart, a table of the same rows folded beneath it, then the sources and the date. Every mark takes the keyboard and shows a tooltip, a control changes what is compared, and a chart that is wider than a phone scrolls in its own frame. Off-scale rows are listed apart, never drawn on an axis that cannot hold them. A drawing that only simulates a scenario says so.
+A plate is a framed figure with ticks at its corners, a letter, a title that says what to read, the chart, a table folded beneath it that writes every number of the drawing, then the sources and the date. Every mark takes the keyboard and shows a tooltip, a control changes what is compared, and a chart that is wider than a phone scrolls in its own frame. Off-scale rows are listed apart, never drawn on an axis that cannot hold them. A drawing that only simulates a scenario says so.
 
 The releases page is a timeline at the scale of a day: proprietary models on one side of the spine, open weights on the other, each marker at its exact date. Cards that would touch step aside and keep an arm to their marker. The filters float at the foot of the screen, are plain checkboxes read by the stylesheet and work without a script. A phone runs the same list down one side.
 
@@ -543,7 +543,7 @@ The explorer takes the full width: search, filters, sorting on several columns, 
 
 Motion explains and then stops: a plate sweeps in once, a figure fills once, a release fades in on a wide screen. With reduced motion everything is in its final state from the start. On hover a line, a tone or a marker answers; cards and buttons never move.
 
-Everything is drawn on the server, charts included, and the code of a chart loads once the page is idle or the reader moves. Bands far from the screen are laid out late, so the first screen owes nothing to the length of the page. A new chart goes through the same three steps: markup on the server, its table, then its script.
+Everything is drawn on the server, charts included, and the code of a chart loads once the page is idle or the reader moves; if it never comes, the drawing stays. Bands far from the screen are laid out late, so the first screen owes nothing to the length of the page. A new chart goes through the same three steps: markup on the server, its table, then its script.
 
 Primary CTAs are paper slabs on ink: dark Geist text at medium weight, 52px tall in content (44px in the nav), 2px corners, and a right arrow when action-oriented that nudges right on hover while the slab dims to soft paper. A secondary action next to one is an underlined paper text link, never a second slab. Outline buttons, where a page needs one, are ink with a strong rule that turns paper on hover.
 

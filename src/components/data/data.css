@@ -378,8 +378,10 @@
 #explorer > .dh-in {
   --tall: 15rem;
 }
-#explorer > .dh-wide {
-  --tall: calc(45rem + var(--rows) * 7.1rem);
+/* The table alone: a search field makes the browser lay out all that shares its
+   deferred box, from the first frame. */
+.dh-explorer .dh-scroll {
+  --tall: calc(var(--rows) * 7.5rem);
 }
 #method {
   --tall: 240rem;
@@ -394,9 +396,6 @@
   .dh-band {
     --tall: 110rem;
   }
-  #explorer > .dh-wide {
-    --tall: calc(31rem + var(--rows) * 6.6rem);
-  }
   #method {
     --tall: 138rem;
   }
@@ -405,7 +404,9 @@
   }
 }
 @supports (overflow-anchor: auto) {
-  .dh-band > :is(.dh-in, .dh-wide),
+  .dh-band > .dh-in,
+  .dh-band:not(#explorer) > .dh-wide,
+  .dh-explorer .dh-scroll,
   .dh-body + *,
   .dh + footer {
     content-visibility: auto;

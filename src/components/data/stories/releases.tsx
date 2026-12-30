@@ -110,6 +110,9 @@ export function releases(r: Reader): Section[] {
   };
 
   const days = (v: number) => t(`${r.n(v)} jours`, `${r.n(v)} days`);
+  // A row gives one gap or two. Other rows hold shorter ones: no superlative here.
+  const GAP = t("Écart publié", "Published gap");
+  const LONGER = t("Autre écart publié, plus long", "Other published gap, longer");
   const gap = (id: string, short: number, long?: number): Row => ({
     id,
     name: r.row(id).provider.replace(/ \(.*\)$/, ""),
@@ -122,12 +125,9 @@ export function releases(r: Reader): Section[] {
       group: r.row(id).provider,
       rows: [
         ...(long !== undefined
-          ? ([[t("Écart le plus long", "Longest gap"), days(long)]] as [string, string][])
+          ? ([[LONGER, days(long)]] as [string, string][])
           : []),
-        [
-          long === undefined ? t("Écart", "Gap") : t("Écart le plus court", "Shortest gap"),
-          days(short),
-        ],
+        [GAP, days(short)],
       ],
       note: r.row(id).label,
     },
@@ -486,8 +486,8 @@ export function releases(r: Reader): Section[] {
                     ),
                   ],
                   legend: [
-                    { tone: "peer", label: t("Écart le plus long", "Longest gap") },
-                    { tone: "focus", label: t("Écart le plus court", "Shortest gap") },
+                    { tone: "peer", label: LONGER },
+                    { tone: "focus", label: GAP },
                   ],
                 },
               ]}

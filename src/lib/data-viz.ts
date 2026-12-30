@@ -67,6 +67,21 @@ export function monthlyCost(
 ) {
   return use.input * rate.input + use.output * rate.output;
 }
+/**
+ * What a dial can read, lowest first. Rounding makes some steps of a fine scale
+ * equal: each value is kept once, so that every press of an arrow key counts.
+ */
+export function readings(steps: number, read: (part: number) => number) {
+  const all = Array.from({ length: steps + 1 }, (_, i) => read(i / steps));
+  return [...new Set(all)];
+}
+/** Where a value sits on a dial, or the reading next to it. */
+export function closest(all: number[], v: number) {
+  return all.reduce(
+    (at, x, i) => (Math.abs(x - v) < Math.abs(all[at] - v) ? i : at),
+    0,
+  );
+}
 export function compareNullable(
   a: number | null,
   b: number | null,

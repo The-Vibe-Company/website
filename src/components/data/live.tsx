@@ -1,5 +1,13 @@
 "use client";
-import { Activity, lazy, type ComponentType, type ReactNode } from "react";
+import {
+  Activity,
+  lazy,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 
 /*
  * The interactive parts of a dataset page. Each one is drawn in the HTML; its
@@ -25,19 +33,43 @@ const awake =
         setTimeout(wake, 3000);
       });
 
+const still = () => () => {};
+
+/** Whether this chart came drawn in the HTML, or was brought by a link. */
+function useServed() {
+  // React asks for the first answer only while it takes over the HTML. Kept, it
+  // spares each chart a second rendering.
+  const [answer] = useState(() => new Map<"served", boolean>());
+  const keep = (served: boolean) => () => {
+    if (!answer.has("served")) answer.set("served", served);
+    return answer.get("served")!;
+  };
+  return useSyncExternalStore(still, keep(false), keep(true));
+}
+
+/** Asks the server for the page, drawings included. */
+function Reload() {
+  useEffect(() => location.reload(), []);
+  return null;
+}
+
 /**
  * A component whose code comes later. `Activity` lets React wake each one on its
  * own. It keeps the markup in its place, where a large `Suspense` boundary is
  * sent after the footer and needs a script to be seen.
  */
 function later<Props extends object>(load: () => Promise<ComponentType<Props>>) {
-  const Part = lazy(async () => {
-    await awake;
-    // Without its code a chart stays as drawn: no error, no hole in the page.
-    const part = await load().catch(() => new Promise<never>(() => {}));
-    return { default: part as ComponentType<object> };
-  });
+  const part = (lost: () => Promise<ComponentType>) =>
+    lazy(async () => {
+      await awake;
+      return { default: (await load().catch(lost)) as ComponentType<object> };
+    });
+  // Without its code a served chart stays as drawn: no error, no hole in the
+  // page. A page brought by a link has nothing drawn yet, and would never open.
+  const Served = part(() => new Promise<never>(() => {}));
+  const Brought = part(async () => Reload);
   return function Later(props: Props) {
+    const Part = useServed() ? Served : Brought;
     return (
       <Activity>
         <Part {...props} />

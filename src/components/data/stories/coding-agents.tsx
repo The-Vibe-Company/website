@@ -252,7 +252,11 @@ export function codingAgents(r: Reader): Section[] {
           <Fig
             r={r}
             plate="B"
-            rows={Object.values(plans).flat().map(([id]) => id)}
+            rows={[
+              ...Object.values(plans).flat().map(([id]) => id),
+              "coding-12",
+              "coding-13",
+            ]}
             title={t(
               "Cinq éditeurs, de l’entrée de gamme au plus cher",
               "Five publishers, from entry level to top tier",

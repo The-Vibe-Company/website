@@ -164,6 +164,10 @@
 .dh-table tbody tr[data-pinned] {
   --tint: rgb(242 115 19 / 0.1);
 }
+/* Where a link from another page lands: under the bars, its heading in sight. */
+.dh-table tbody tr {
+  scroll-margin-top: 15rem;
+}
 .dh-table tbody tr:target {
   --tint: rgb(242 115 19 / 0.16);
 }

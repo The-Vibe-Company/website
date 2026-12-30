@@ -32,15 +32,18 @@ export function priceIntelligence(r: Reader): Section[] {
       (scores(m)[i] ?? 0) > (scores(best)[i] ?? 0) ? m : best,
     );
 
-  /** The cheapest model that scores at least as well, per the dataset. */
+  /** Each model of a chapter, and the cheapest that scores at least as well. */
+  const duels = (chapter: string) =>
+    (r.rows(chapter) as ParetoStat[]).map((m) => ({
+      m,
+      rival: m.weaklyDominatedBy
+        .map(model)
+        .sort((a, b) => a.blendedPrice - b.blendedPrice)[0],
+    }));
+  const duelists = (chapter: string) =>
+    duels(chapter).flatMap(({ m, rival }) => [m.id, rival.id]);
   const rivals = (chapter: string) => {
-    const rows = (r.rows(chapter) as ParetoStat[])
-      .map((m) => ({
-        m,
-        rival: m.weaklyDominatedBy
-          .map(model)
-          .sort((a, b) => a.blendedPrice - b.blendedPrice)[0],
-      }))
+    const rows = duels(chapter)
       .sort((a, b) => b.m.blendedPrice - a.m.blendedPrice)
       .map(
         ({ m, rival }): Row => ({
@@ -293,7 +296,7 @@ export function priceIntelligence(r: Reader): Section[] {
           <Fig
             r={r}
             plate="D"
-            rows={r.rows("hors-frontiere-haut-indice").map((m) => m.id)}
+            rows={duelists("hors-frontiere-haut-indice")}
             title={t(
               "Le même score, ou mieux, pour moins cher",
               "The same score, or better, for less",
@@ -384,7 +387,7 @@ export function priceIntelligence(r: Reader): Section[] {
           <Fig
             r={r}
             plate="F"
-            rows={r.rows("hors-frontiere-economiques").map((m) => m.id)}
+            rows={duelists("hors-frontiere-economiques")}
             title={t(
               "Bon marché ne veut pas dire bien placé",
               "Cheap does not mean well placed",
