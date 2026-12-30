@@ -252,10 +252,8 @@ test("standard rates, bounded scales and monthly USD only", () => {
     ),
   ).toBe(12.5);
   const plans = stats.filter(monthlyUsd);
-  // Paid plans shown in dollars per month, whatever their unit or kind says.
-  const shown = stats.filter(
-    (s) => s.valueInput && /^[^€]+\$.*mois/.test(s.figure),
-  );
+  // Paid plans shown in dollars per month, read from the displayed price only.
+  const shown = stats.filter((s) => /^(?!0 \$)[^€]+\$.*mois/.test(s.figure));
   expect(plans.map((s) => s.id)).toEqual(shown.map((s) => s.id));
   for (const unit of ["EUR / an", "USD / year", "EUR / mois"])
     expect(monthlyUsd({ ...plans[0], unit })).toBeFalse();
