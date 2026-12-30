@@ -24,6 +24,10 @@
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
   animation: dh-tip 140ms ease-out;
 }
+/* Measured as soon as it is placed: nothing may delay its position. */
+:is(.dh-tip, .dh-lanes-tip) {
+  transition: none;
+}
 .dh [data-surface="paper"] .dh-tip {
   background: #0c0c0d;
   color: #f4f3ef;
@@ -2204,12 +2208,7 @@
 }
 .dh-shares-bar .dh-tip {
   top: calc(100% + 0.4rem);
-}
-.dh-shares-bar [data-h="right"] .dh-tip {
-  left: calc(var(--x) * 1%);
-}
-.dh-shares-bar [data-h="left"] .dh-tip {
-  right: 0;
+  left: max(0px, min(var(--x) * 1%, 100% - 16rem));
 }
 .dh-shares ol {
   display: grid;

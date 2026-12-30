@@ -58,9 +58,8 @@ function layout(marks: LaneMark[], at: (x: number) => number) {
 }
 
 /**
- * The tooltip of a lane lives outside the scroller, which would cut it: under
- * its mark, or above when the screen ends there. Narrow plates give it their
- * full width.
+ * The tooltip of a lane lives outside the scroller, which would cut it, and
+ * follows its mark. Narrow plates give it their full width.
  */
 function LaneTip({ id, tip }: { id: string; tip: TipData }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -70,10 +69,9 @@ function LaneTip({ id, tip }: { id: string; tip: TipData }) {
     const mark = box.querySelector(`[data-mark="${CSS.escape(id)}"]`);
     if (!mark) return;
     const [m, b] = [mark.getBoundingClientRect(), box.getBoundingClientRect()];
-    const { offsetWidth: width, offsetHeight: height } = el;
-    const above = m.bottom + height > innerHeight && m.top - height > 0;
-    el.style.left = `${Math.max(0, Math.min(b.width - width, m.left - b.left))}px`;
-    el.style.top = `${above ? m.top - b.top - height : m.bottom - b.top}px`;
+    const left = Math.min(b.width - el.offsetWidth, m.left - b.left);
+    el.style.left = `${Math.max(0, left)}px`;
+    el.style.top = `${m.bottom - b.top}px`;
   }, [id]);
   return (
     <div ref={ref} className="dh-lanes-tip">
@@ -167,7 +165,7 @@ export function Lanes({
         <MoveHorizontal size={15} aria-hidden />
         {fr ? "Faites défiler le graphe sur le côté." : "Scroll the chart sideways."}
       </p>
-      <div className="dh-lanes-box">
+      <div {...marks.group} className="dh-lanes-box">
         <div
           ref={scroller}
           className="dh-scroll dh-lanes-scroll"
@@ -175,7 +173,7 @@ export function Lanes({
           role="region"
           aria-label={axis}
         >
-          <div {...marks.group} role="group" aria-label={label} className="dh-lanes">
+          <div role="group" aria-label={label} className="dh-lanes">
             <div className="dh-lanes-axis">
               <span>{axis}</span>
               <div>

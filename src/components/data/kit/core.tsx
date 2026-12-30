@@ -2,6 +2,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -37,6 +38,31 @@ export function useMarks(order: string[], onPick?: (id: string) => void) {
   const [active, setActive] = useState<string | null>(null);
   const [stop, setStop] = useState(order[0]);
   const current = order.includes(stop) ? stop : order[0];
+  const shown = active && order.includes(active) ? active : null;
+
+  // A tooltip that would run off the screen, or under the bars at the top of
+  // it, moves to the other side of its mark. It never covers its mark either.
+  useLayoutEffect(() => {
+    const find = (selector: string) =>
+      root.current?.querySelector<HTMLElement>(selector);
+    const tip = find(".dh-tip");
+    const mark = shown && find(`[data-mark="${CSS.escape(shown)}"]`);
+    if (!tip || !mark) return;
+    tip.style.translate = "";
+    const [t, m] = [tip.getBoundingClientRect(), mark.getBoundingClientRect()];
+    const bars = parseFloat(getComputedStyle(mark).scrollMarginTop);
+    const up = m.top - 8 - t.bottom;
+    const down = m.bottom + 8 - t.top;
+    const covers =
+      t.left < m.right && t.right > m.left && t.top < m.bottom && t.bottom > m.top;
+    const by =
+      t.bottom > innerHeight && t.top + up > bars
+        ? up
+        : t.top < bars && t.bottom + down < innerHeight
+          ? down
+          : covers && (t.top < m.top ? up : down);
+    if (by) tip.style.translate = `0 ${by}px`;
+  }, [shown]);
 
   const focus = useCallback((id: string | undefined) => {
     if (!id) return;
@@ -46,7 +72,7 @@ export function useMarks(order: string[], onPick?: (id: string) => void) {
   }, []);
 
   return {
-    active: active && order.includes(active) ? active : null,
+    active: shown,
     setActive,
     group: {
       ref: root,

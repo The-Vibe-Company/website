@@ -45,10 +45,7 @@ export function Shares({
           <i aria-hidden style={{ "--v": total - sum } as CSSProperties} />
         )}
         {active && (
-          <div
-            data-h={active.at > 55 ? "left" : "right"}
-            style={{ "--x": active.at } as CSSProperties}
-          >
+          <div style={{ "--x": active.at } as CSSProperties}>
             <Tip tip={active.part.tip} />
           </div>
         )}
