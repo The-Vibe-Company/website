@@ -1,0 +1,826 @@
+/* The hub: search, dial, catalogue and export console. */
+@import "../data.css";
+
+.dh-hub h1 {
+  font-size: clamp(3.4rem, 8vw, 8rem);
+  max-width: 6ch;
+}
+.dh-hub-top {
+  display: grid;
+  gap: 2.5rem 3rem;
+}
+.dh-hub .dh-hero-lede {
+  margin-top: 1.75rem;
+  max-width: 36ch;
+}
+.dh-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2.5rem;
+  margin-top: 2.25rem;
+  padding-block: 0.9rem 1.4rem;
+  border-top: 1px solid var(--line);
+  font: 0.75rem/1.6 var(--mono);
+}
+.dh-counters > div {
+  display: flex;
+  gap: 0.6rem;
+}
+.dh-counters dt {
+  color: var(--muted-foreground);
+}
+/* The dial as a table lines up with the page, not with a plate. */
+.dh-hub .dh-data :is(summary, th, td) {
+  padding-inline: 0;
+}
+.dh-hub .dh-data :is(th, td) + :is(th, td) {
+  padding-left: 1rem;
+}
+.dh-hub .dh-data p {
+  padding-block: 0.9rem 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+@media (min-width: 1024px) {
+  .dh-hub-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+  }
+  .dh-hub .dh-in {
+    padding-top: 1.25rem;
+  }
+  /* The dial leaves the readings a place on the first screen. */
+  .dh-hub .dh-orb {
+    max-width: clamp(33rem, calc(100svh - 19rem), 47rem);
+  }
+}
+
+/* Search, with its finds hanging under the box */
+.dh-find {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  max-width: 34rem;
+}
+.dh-find-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border-strong);
+  background: rgb(20 20 21 / 0.86);
+}
+.dh-find-box:focus-within {
+  border-color: var(--focus);
+}
+.dh .dh-find-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  outline: none;
+}
+.dh-find-box input::-webkit-search-cancel-button {
+  display: none;
+}
+.dh-find-box > small {
+  font: 0.75rem/1 var(--mono);
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.dh-find-box > button {
+  padding: 0.35rem;
+  margin-right: -0.35rem;
+}
+.dh-find-count {
+  font: 0.75rem/1.6 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-find-hits {
+  position: absolute;
+  z-index: 30;
+  inset: calc(100% + 1px) -1px auto;
+  background: #161617;
+  border: 1px solid var(--border-strong);
+  border-top: 0;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+}
+.dh-find-hits li + li {
+  border-top: 1px solid var(--line);
+}
+.dh-find-hits a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.dh-find-hits a:is(:hover, :focus-visible) {
+  background: rgb(242 115 19 / 0.14);
+}
+.dh-find-hits b {
+  font: 500 0.9375rem/1.35 var(--mono);
+  letter-spacing: -0.04em;
+  color: var(--focus);
+}
+.dh-find-hits span {
+  grid-column: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.dh-find-hits small {
+  grid-column: 1;
+  font: 0.6875rem/1.5 var(--mono);
+  color: var(--muted-foreground);
+}
+/* The list closes with the focus; the dial and the cards keep the search. */
+.dh-find-box:not(:focus-within, :hover) .dh-find-hits {
+  display: none;
+}
+.dh-find-hits svg {
+  grid-area: 1 / 2 / span 3;
+  align-self: center;
+}
+
+/* The dial: every figure of the hub as a ray */
+.dh-orb {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 47rem;
+}
+.dh-orb-dial {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: pan-y;
+}
+.dh-orb-dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dh-orb-ring {
+  fill: none;
+  stroke: rgb(244 243 239 / 0.09);
+  stroke-width: 1;
+}
+/* The limb: a graduation every degree. */
+.dh-orb-limb {
+  fill: none;
+  stroke: rgb(244 243 239 / 0.3);
+  stroke-width: 7;
+  stroke-dasharray: 1 6.662;
+}
+.dh-orb-arc {
+  fill: none;
+  stroke: rgb(244 243 239 / 0.4);
+  stroke-width: 1.5;
+  transition: stroke 200ms;
+}
+.dh-orb text {
+  font: 500 15.5px var(--mono);
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+  text-transform: uppercase;
+  fill: #9c9a94;
+  transition: fill 200ms;
+}
+.dh-orb [data-on] .dh-orb-arc {
+  stroke: var(--focus);
+}
+.dh-orb [data-on] text {
+  fill: #f4f3ef;
+}
+.dh-orb-on,
+.dh-orb-off,
+.dh-orb-top,
+.dh-orb-glow {
+  fill: none;
+  stroke-width: 1.7;
+}
+.dh-orb-on {
+  stroke: rgb(244 243 239 / 0.62);
+}
+.dh-orb-on[data-narrowed] {
+  stroke: #f4f3ef;
+}
+.dh-orb-off {
+  stroke: rgb(244 243 239 / 0.13);
+}
+.dh-orb-top {
+  stroke: var(--focus);
+  stroke-width: 2.6;
+}
+.dh-orb-glow {
+  stroke: rgb(242 115 19 / 0.2);
+  stroke-width: 9;
+}
+.dh-orb-needle {
+  transform-origin: 500px 500px;
+}
+.dh-orb-needle path {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.dh-orb-needle circle {
+  fill: #0c0c0d;
+  stroke: var(--focus);
+  stroke-width: 4;
+}
+.dh-orb-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.dh-orb-core > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 34%;
+  text-align: center;
+}
+.dh-orb-core strong {
+  font: 500 clamp(2.5rem, 7.2vw, 6.5rem) / 0.85 var(--mono);
+  letter-spacing: -0.09em;
+}
+.dh-orb-core small,
+.dh-orb-read small {
+  font: 0.6875rem/1.35 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-orb-core span,
+.dh-orb-read span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+/* The rim already names the dataset. */
+.dh-orb[data-live] .dh-orb-core small {
+  display: none;
+}
+.dh-orb :is(.dh-orb-core, .dh-orb-read) b {
+  font: 500 2.6rem/1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.25em;
+  color: var(--focus);
+}
+.dh-orb :is(.dh-orb-core, .dh-orb-read) b[data-size="m"] {
+  font-size: 1.4rem;
+  line-height: 1.08;
+}
+.dh-orb :is(.dh-orb-core, .dh-orb-read) b[data-size="s"] {
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+.dh-orb :is(.dh-orb-core, .dh-orb-read) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  pointer-events: auto;
+}
+.dh-orb-core a {
+  color: var(--muted-foreground);
+}
+.dh-orb > .dh-btn {
+  display: flex;
+  margin: 0.75rem auto 0;
+}
+@media (max-width: 1023px) {
+  .dh-orb-dial svg {
+    transform: scale(1.12);
+  }
+  .dh-orb text {
+    display: none;
+  }
+  /* The core is too small for a reading: it goes under the dial. */
+  .dh-orb-core > div:not([data-total]) {
+    display: none;
+  }
+  .dh-orb-core {
+    bottom: auto;
+    aspect-ratio: 1;
+  }
+  .dh-orb-core > div {
+    gap: 0.2rem;
+  }
+  .dh-orb-core small {
+    display: none;
+  }
+  .dh-orb-core span {
+    font-size: 0.75rem;
+  }
+  .dh-orb {
+    display: flex;
+    flex-direction: column;
+  }
+  .dh-orb > .dh-btn {
+    margin-top: 1.75rem;
+  }
+  .dh-orb-read {
+    order: 1;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.4rem;
+    min-height: 9rem;
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+  }
+}
+@media (min-width: 1024px) {
+  .dh-orb-read,
+  .dh-orb[data-live] [data-total] {
+    display: none;
+  }
+  .dh-orb > .dh-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+}
+
+/* The datasets: ink plates on a paper wall */
+.dh-sets > header {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: end;
+}
+.dh-sets > header .dh-pull {
+  max-width: 17ch;
+}
+.dh-sets > header > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dh-sets h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: clamp(2.75rem, 5vw, 4.5rem) 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--foreground);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.dh-sets h2 small {
+  font: 500 0.875rem/1 var(--mono);
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+/* One wall of equal modules. They share their hairlines, and each line of a
+   module sits level with the same line of its neighbours. */
+.dh-sets ul {
+  --seam: #38383a;
+  display: grid;
+  gap: 1px;
+}
+.dh-sets li {
+  position: relative;
+  display: grid;
+  grid-row: span 6;
+  grid-template: subgrid / minmax(0, 1fr);
+  outline: 1px solid var(--seam);
+}
+.dh-sets li[hidden],
+.dh-sets section[hidden] {
+  display: none;
+}
+/* Registration marks where the modules meet. */
+.dh-sets li::after {
+  --h: linear-gradient(#8b8983 0 0);
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -7px;
+  pointer-events: none;
+  background:
+    var(--h) 0 6px / 13px 1px,
+    var(--h) 6px 0 / 1px 13px,
+    var(--h) 100% 6px / 13px 1px,
+    var(--h) calc(100% - 6px) 0 / 1px 13px,
+    var(--h) 0 calc(100% - 6px) / 13px 1px,
+    var(--h) 6px 100% / 1px 13px,
+    var(--h) 100% calc(100% - 6px) / 13px 1px,
+    var(--h) calc(100% - 6px) 100% / 1px 13px;
+  background-repeat: no-repeat;
+}
+@media (min-width: 740px) {
+  .dh-sets ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .dh-sets > header {
+    grid-template-columns: minmax(0, 1.4fr) auto;
+  }
+}
+@media (min-width: 1180px) {
+  .dh-sets ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.dh-card {
+  --pad: 1.25rem;
+  position: relative;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template: subgrid / minmax(0, 1fr);
+  color: var(--foreground);
+}
+.dh-card:is(:hover, :focus-within) {
+  outline: 1px solid var(--focus);
+  z-index: 2;
+}
+/* The name of the file, hooked to the corner of its module. */
+.dh-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem var(--pad) 0 1.9rem;
+  font: 0.6875rem/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-card-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 29px;
+  height: 1px;
+  background: var(--tick);
+  transform-origin: 0 0;
+  rotate: 42deg;
+}
+.dh-card-top span {
+  color: var(--soft-foreground);
+  overflow-wrap: anywhere;
+}
+.dh-card h3 {
+  align-self: end;
+  padding: 1.35rem var(--pad) 0;
+  font-size: clamp(1.6rem, 2.35vw, 2.15rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.dh-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dh-card-about {
+  padding: 0.7rem var(--pad) 1.35rem;
+  color: var(--soft-foreground);
+  line-height: 1.45;
+}
+.dh-card-kpi {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.95rem var(--pad);
+  border-top: 1px solid var(--line);
+}
+.dh-card-kpi b {
+  font: 500 2.25rem/1 var(--mono);
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+.dh-card-kpi b small {
+  margin-inline: 0.35em 0.1em;
+  font-size: 0.55em;
+  letter-spacing: -0.03em;
+  color: var(--soft-foreground);
+}
+.dh-card-kpi b small:is([data-pre], [data-tight]) {
+  margin-inline: 0.05em;
+}
+.dh-card-kpi span {
+  text-wrap: balance;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--soft-foreground);
+}
+.dh-card-links {
+  display: flex;
+  border-top: 1px solid var(--line);
+  font: 0.75rem/1.25 var(--mono);
+}
+.dh-card-links > * {
+  padding: 0.95rem 0.55rem;
+  white-space: nowrap;
+}
+.dh-card-links > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-left: var(--pad);
+  white-space: normal;
+}
+@media (min-width: 400px) {
+  .dh-card-links > * {
+    padding-inline: 0.85rem;
+  }
+  .dh-card-links > span {
+    padding-left: var(--pad);
+  }
+}
+.dh-card-links > a {
+  position: relative;
+  z-index: 1;
+  border-left: 1px solid var(--line);
+  color: var(--soft-foreground);
+  transition:
+    color 160ms,
+    background-color 160ms;
+}
+.dh-card-links > a:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+.dh-card:hover .dh-card-links > span {
+  color: var(--focus);
+}
+/* A drawing in wire, on squared paper. */
+.dh-pre {
+  position: relative;
+  padding: 1rem var(--pad) 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+.dh-pre svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--peer);
+  background: radial-gradient(rgb(244 243 239 / 0.17) 0.75px, transparent 1px) 50%
+    50% / 14px 14px;
+}
+.dh-pre svg :is(rect, [data-hollow]) {
+  fill: #101011;
+  stroke-width: 1.2;
+}
+.dh-pre svg [data-axis] {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.dh-pre svg [data-off] {
+  stroke: rgb(244 243 239 / 0.2);
+}
+.dh-pre svg circle:not([data-soft]) {
+  fill: #101011;
+  stroke-width: 1.4;
+}
+.dh-pre
+  svg
+  :is([data-tone="focus"], [data-tone="focus"] *):not([data-off], text) {
+  stroke: var(--focus);
+}
+.dh-pre
+  svg
+  :is(
+    rect[data-tone="focus"],
+    circle[data-tone="focus"],
+    [data-tone="focus"] :is(rect, circle)
+  ):not([data-off], [data-hollow], [data-soft]) {
+  fill: var(--focus);
+}
+.dh-pre svg [data-soft] {
+  fill: rgb(139 137 131 / 0.12);
+  stroke-width: 1.5;
+}
+.dh-pre svg [data-soft][data-tone="focus"] {
+  fill: rgb(242 115 19 / 0.26);
+}
+.dh-pre svg [data-soft][data-tone="twin"] {
+  fill: rgb(79 143 232 / 0.2);
+  stroke: var(--twin);
+}
+.dh-pre svg text {
+  font: 13px var(--mono);
+  fill: var(--soft-foreground);
+  stroke: none;
+}
+.dh-pre figcaption {
+  margin-top: 0.9rem;
+  font: 0.6875rem/1.45 var(--mono);
+  color: var(--muted-foreground);
+}
+
+/* Two figures on the same measure */
+.dh-pairs {
+  display: grid;
+  gap: 2.5rem 3rem;
+}
+.dh-pairs li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.dh-pairs h3 {
+  font: 500 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.dh-pairs li > p {
+  margin-top: 1.5rem;
+}
+.dh-pairs b {
+  display: block;
+  font: 500 clamp(4rem, 8.2vw, 7.75rem) / 0.86 var(--mono);
+  letter-spacing: -0.09em;
+  color: var(--foreground);
+}
+.dh-pairs p[data-tone="focus"] b {
+  color: var(--focus);
+}
+.dh-pairs b small {
+  font-size: 0.42em;
+  letter-spacing: -0.03em;
+  margin-inline: 0.18em;
+}
+.dh-pairs b small[data-pre] {
+  margin-left: 0.06em;
+}
+.dh-pairs i {
+  display: block;
+  width: calc(var(--v) * 1%);
+  height: 6px;
+  margin-top: 1rem;
+  background: var(--foreground);
+}
+.dh-pairs p[data-tone="focus"] i {
+  background: var(--focus);
+}
+.dh-pairs a {
+  display: block;
+  margin-top: 0.75rem;
+  max-width: 30ch;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--soft-foreground);
+}
+.dh-pairs a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--focus);
+  text-underline-offset: 4px;
+}
+@media (min-width: 900px) {
+  .dh-pairs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Exports: the real files, on a screen */
+.dh-take {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
+}
+.dh-console {
+  min-width: 0;
+  background: #0c0c0d;
+  color: var(--foreground);
+}
+.dh-console-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.dh-console-bar label {
+  flex: 1 1 15rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.dh-console-bar label > span {
+  white-space: nowrap;
+}
+.dh-console-bar select {
+  min-width: 0;
+  flex: 1;
+  height: 2.5rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--border-strong);
+  background: #141415;
+  color: var(--foreground);
+}
+.dh-console-command {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.dh-console-command code {
+  flex: 1;
+  min-width: 0;
+  font: 0.8125rem/1.65 var(--mono);
+  overflow-wrap: anywhere;
+}
+.dh-console-command code span {
+  color: var(--focus);
+}
+.dh-console pre {
+  height: 19rem;
+  overflow: auto;
+  padding: 1rem 1.1rem;
+  font: 0.75rem/1.75 var(--mono);
+  color: var(--soft-foreground);
+  transition: opacity 160ms;
+}
+.dh-console pre[data-loading] {
+  opacity: 0.45;
+}
+.dh-console > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.dh-console > p a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.dh-doors {
+  margin-top: 0.75rem;
+}
+.dh-doors li {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.dh-doors a {
+  font: 500 1.125rem/1.3 var(--mono);
+  letter-spacing: -0.04em;
+}
+.dh-doors a:hover {
+  color: var(--focus-text);
+}
+.dh-doors span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+}
+.dh-cc {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--foreground);
+}
+.dh-cc > p:first-child {
+  font: 500 clamp(2.75rem, 5.6vw, 5rem) / 0.9 var(--mono);
+  letter-spacing: -0.1em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+.dh-cc .dh-copy {
+  margin-top: 1.1rem;
+}
+@media (min-width: 1024px) {
+  .dh-take {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
