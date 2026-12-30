@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { isValidElement } from "react";
+import { isValidElement, type ComponentProps, type ReactElement } from "react";
 
+import type { TipData } from "@/components/data/kit/core";
 import { MOMENTS } from "@/components/data/moments";
+import { Fig } from "@/components/data/parts";
 import { STORIES } from "@/components/data/stories";
 import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
 import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
@@ -79,15 +81,33 @@ async function texts(html: string) {
   return found;
 }
 
-/** Strings handed to the charts of a story, minus addresses and drawing props. */
-const DRAWING = new Set(["id", "key", "href", "url", "className", "style", "shape", "d"]);
-function props(node: unknown, found: string[] = []) {
-  if (typeof node === "string") found.push(node);
-  else if (Array.isArray(node)) for (const child of node) props(child, found);
-  else if (node && typeof node === "object")
-    for (const [name, value] of Object.entries(isValidElement(node) ? node.props! : node))
-      if (!DRAWING.has(name)) props(value, found);
-  return found;
+/** Props that address a row or shape a drawing, and the dataset itself. */
+const SILENT = new Set(
+  "id ids key href url className style shape d viewBox date focus beatenBy r".split(" "),
+);
+const entries = (node: object) =>
+  Object.entries(isValidElement(node) ? (node.props as object) : node);
+
+/** Strings handed to the charts of a story, for the reader to see. */
+function props(node: unknown): string[] {
+  if (typeof node === "string") return [node];
+  if (!node || typeof node !== "object") return [];
+  return entries(node).flatMap(([name, value]) => (SILENT.has(name) ? [] : props(value)));
+}
+
+type Plate = ReactElement<ComponentProps<typeof Fig>>;
+function plates(node: unknown): Plate[] {
+  if (!node || typeof node !== "object") return [];
+  if (isValidElement(node) && node.type === Fig) return [node as Plate];
+  return entries(node).flatMap(([name, value]) => (SILENT.has(name) ? [] : plates(value)));
+}
+
+/** Lines of every tooltip: what is measured, then its figure. */
+function tips(node: unknown): TipData["rows"] {
+  if (!node || typeof node !== "object") return [];
+  return entries(node).flatMap(([name, value]) =>
+    name === "tip" ? (value as TipData).rows : SILENT.has(name) ? [] : tips(value),
+  );
 }
 
 for (const locale of locales) {
@@ -132,11 +152,11 @@ for (const locale of locales) {
 
       test(`${data.slug} can be read without its drawings`, async () => {
         const html = render(body(data.slug, locale), locale);
-        const plates = html.split('<figure class="dh-fig').slice(1);
-        expect(plates.length).toBeGreaterThan(4);
-        for (const plate of plates) {
-          const [chart, table] = plate
-            .split("</figure>")[0]
+        const all = plates(STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]));
+        expect(all.length).toBeGreaterThan(4);
+        expect(html.split('<figure class="dh-fig')).toHaveLength(all.length + 1);
+        for (const plate of all) {
+          const [chart, table] = render(plate, locale)
             .split('<div class="dh-fig-body">')[1]
             .split("<table>");
           const rows = [...table.matchAll(/<th scope="row"><a href="#([^"]+)"/g)].map(
@@ -145,13 +165,24 @@ for (const locale of locales) {
           expect(rows.length).toBeGreaterThan(0);
           for (const { figure } of rows) expect(decoded(table)).toContain(figure);
 
-          // The table writes every number of the chart, long or short: 10,000,000 or 10M.
+          // The table writes every number of the chart, tabs and tooltips included,
+          // long or short: 10,000,000 or 10M.
           const written = held([await texts(table), rows.map((s) => s.model), data.version]);
           const counts = /<small>\d+<\/small>(?=<\/button>)/g;
-          const missing = (await texts(chart.replace(counts, "")))
+          const drawn = [
+            ...(await texts(chart.replace(counts, ""))),
+            ...props(plate.props.children),
+          ];
+          const missing = drawn
             .flatMap((text) => numbers(text, locale))
             .filter(({ value }) => ![1, 1e3, 1e6].some((unit) => written.has(value / unit)));
           expect(missing).toEqual([]);
+
+          // A model that a tooltip compares with has a row of its own.
+          const compared = tips(plate.props.children)
+            .map(([label]) => label)
+            .filter((label) => stats.some((s) => s.model === label));
+          expect(rows.map((s) => s.model)).toEqual(expect.arrayContaining(compared));
         }
       });
 
@@ -214,6 +245,11 @@ for (const locale of locales) {
       expect(html).not.toMatch(/internalLinks|toThisPage|impressions|clicks|[\u2013\u2014]/i);
       const total = datasets.reduce((sum, data) => sum + data.statsCount, 0);
       expect(html).toContain(`aria-valuemax="${total}"`);
+      // The dial reads as a table: a line per sector, with its rays.
+      const sectors = html.split("<table>")[1].matchAll(/<th scope="row">.*?<td>(\d+)<\/td>/g);
+      expect([...sectors].map(([, count]) => Number(count))).toEqual(
+        hub.pages.map(({ url }) => datasets.find((data) => data.slug === url)!.statsCount),
+      );
     });
 
     test("the hub shows no figure the files do not hold", async () => {

@@ -45,6 +45,7 @@
   position: relative;
   margin-top: 1.25rem;
   overflow: hidden;
+  overflow: clip;
 }
 /* On a phone the part that runs behind the title is left out of the frame. */
 .dh-flag-in {

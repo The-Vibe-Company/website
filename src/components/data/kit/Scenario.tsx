@@ -71,7 +71,7 @@ export function Scenario({
     if (v < 1)
       return price(v * 1000, fr, { min: 0, max: 0, sign: "€", suffix: "k" });
     return v < 1000
-      ? price(v, fr, { min: 0, max: 1, sign: "€", suffix: "M" })
+      ? price(v, fr, { min: 0, sign: "€", suffix: "M" })
       : price(v / 1000, fr, {
           min: 0,
           max: 2,

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
 import {
   datasetToMarkdown,
@@ -219,6 +219,40 @@ export function DataHub({ locale }: { locale: string }) {
                 </div>
               ))}
             </dl>
+            <details className="dh-data">
+              <summary>
+                {t("Lire le cadran en tableau", "Read the dial as a table")}
+                <Plus size={16} aria-hidden />
+              </summary>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{t("Secteur du cadran", "Sector of the dial")}</th>
+                    <th scope="col">{t("Chiffres vérifiés", "Verified figures")}</th>
+                    <th scope="col">{t("Vérifiés le", "Verified on")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entries.map(({ entry, data }) => (
+                    <tr key={entry.id}>
+                      <th scope="row">
+                        <a href={entry.url}>{entry.title}</a>
+                      </th>
+                      <td>{data.statsCount}</td>
+                      <td>
+                        <Day iso={data.version} fr={fr} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>
+                {t(
+                  "Une raie par chiffre vérifié, en orange les chiffres clés. Chaque page donne ses lignes en tableau.",
+                  "One line per verified figure, key figures in orange. Each page lists its own rows in a table.",
+                )}
+              </p>
+            </details>
           </div>
         </header>
 

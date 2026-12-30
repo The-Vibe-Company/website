@@ -29,6 +29,19 @@
 .dh-counters dt {
   color: var(--muted-foreground);
 }
+/* The dial as a table lines up with the page, not with a plate. */
+.dh-hub .dh-data :is(summary, th, td) {
+  padding-inline: 0;
+}
+.dh-hub .dh-data :is(th, td) + :is(th, td) {
+  padding-left: 1rem;
+}
+.dh-hub .dh-data p {
+  padding-block: 0.9rem 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
 @media (min-width: 1024px) {
   .dh-hub-top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);

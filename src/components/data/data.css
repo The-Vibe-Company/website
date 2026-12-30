@@ -167,9 +167,11 @@
 }
 
 /* Hero */
+/* Clipped: what is only hidden can still be scrolled inside its box by a link. */
 .dh-hero {
   position: relative;
   overflow: hidden;
+  overflow: clip;
 }
 .dh-hero .dh-in {
   display: flex;

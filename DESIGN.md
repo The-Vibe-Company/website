@@ -529,7 +529,7 @@ The Data pages are an observatory: ink, warm paper (#F4F3EF there), Geist Mono r
 
 Colour says what matters, never who. In any chart the mark the sentence is about is orange (#F27313 on ink, #DD5C05 on paper), what it is compared with is blue (#4F8FE8 on ink, #2F6FD6 on paper) and everything else is grey. Text keeps the text tokens; orange words use #F27313 on ink and #B44700 on paper. A provider is a marker shape, the same on every page: OpenAI a disc, Anthropic a square, Google a diamond, xAI a triangle up, Moonshot AI a triangle down, DeepSeek a ring, Mistral AI an open square, GitHub an open diamond, Meta an open triangle, Qwen a star, Z.ai a cross. A provider without one gets the disc.
 
-The hub opens on a dial of every verified figure, one ray per row, that the search lights up as one types. Under it the datasets are equal modules on one strict grid, one, two or three columns with shared 1px seams and registration marks where they meet: a mono file name, a wire drawing of the dataset, its title, one large reading, its exports.
+The hub opens on a dial of every verified figure, one ray per row, that the search lights up as one types; the same sectors fold into a table at the foot of the screen. Under it the datasets are equal modules on one strict grid, one, two or three columns with shared 1px seams and registration marks where they meet: a mono file name, a wire drawing of the dataset, its title, one large reading, its exports.
 
 A dataset opens on one screen: the sole headline in large tight display type, a drawing of its own rows in thin chalk lines with a single orange one, and one dominant figure. The four readings under it link to their rows. No part of that screen is empty and no part of it waits for a script.
 
