@@ -7,7 +7,7 @@ import type { Lane } from "../kit/Lanes";
 import type { Row } from "../kit/Rows";
 import { Rows, Scenario, Slopes, Units } from "../live";
 import { Big, Fig, Head, N, Off, Reads, type Section } from "../parts";
-import { planCharts } from "./plans";
+import { planCharts, planTip } from "./plans";
 
 export function codingAgents(r: Reader): Section[] {
   const { t } = r;
@@ -51,7 +51,7 @@ export function codingAgents(r: Reader): Section[] {
   );
   const xTiers = r.read("coding-36", "figure", "# $, # $, # $ ou # $ HT par mois");
   const [, googlePro, googleUltra] = r.read("coding-38", "figure", "# $, # $ ou dès # $ par mois");
-  const plans: Record<string, [id: string, price: number, name: string][]> = {
+  const plans: Record<string, [id: string, price: number, name: string, from?: string][]> = {
     Anthropic: [
       ["coding-01", r.value("coding-01"), "Pro"],
       ["coding-01", proMonthly, "Pro"],
@@ -78,7 +78,7 @@ export function codingAgents(r: Reader): Section[] {
     xAI: ["Plus", "Premium", "Super", "Ultra"].map((name, i) => ["coding-36", xTiers[i], name]),
     Google: [
       ["coding-38", googlePro, "Google AI Pro"],
-      ["coding-38", googleUltra, t("Google AI Ultra, dès", "Google AI Ultra, from")],
+      ["coding-38", googleUltra, "Google AI Ultra", t("dès ", "from ")],
     ],
   };
   /** The two plans the scale opens on. */
@@ -87,19 +87,22 @@ export function codingAgents(r: Reader): Section[] {
   const lanes: Lane[] = Object.entries(plans).map(([name, marks]) => ({
     key: name,
     name,
-    marks: marks.map(([id, v, plan], i) => ({
-      id: id + "-" + i,
-      x: v,
-      text: `${plan} ${r.paid(id, v)}`,
-      shape: r.shape(r.row(id).provider),
-      tone: opens(id, v) ? "focus" : undefined,
-      tip: {
-        title: r.row(id).model,
-        group: name,
-        rows: [[t("Par mois", "Per month"), r.paid(id, v)]],
-        note: r.row(id).note,
-      },
-    })),
+    marks: marks.map(([id, v, plan, from = ""], i) => {
+      const { model, provider, note } = r.row(id);
+      return {
+        id: id + "-" + i,
+        x: v,
+        text: `${plan} ${from}${r.paid(id, v)}`,
+        shape: r.shape(provider),
+        tone: opens(id, v) ? "focus" : undefined,
+        tip: {
+          title: model,
+          group: name,
+          rows: planTip(r, from + r.paid(id, v), model.includes(plan) ? undefined : plan),
+          note,
+        },
+      };
+    }),
   }));
 
   const credits = (
@@ -140,6 +143,11 @@ export function codingAgents(r: Reader): Section[] {
     sub: t(`${flat(rate)} par personne`, `${flat(rate)} per person`),
     shape: r.shape(r.row(id).provider),
     rate,
+  });
+  /** A seat sold at several levels counts at the first one. */
+  const firstSeat = (id: string) => ({
+    ...seat(id, r.value(id)),
+    sub: t(`dès ${flat(r.value(id))} par personne`, `from ${flat(r.value(id))} per person`),
   });
   const [smallest, largest] = r.read("coding-14", "note", "Équipes de # à # personnes");
   const premium = first("coding-14", "note", "Siège Premium : # $ en annuel");
@@ -365,8 +373,8 @@ export function codingAgents(r: Reader): Section[] {
             plate="D"
             rows={r.rows("prix-equipes").map((s) => s.id)}
             title={t(
-              "Votre équipe, six factures",
-              "Your team, six bills",
+              "Votre équipe, huit factures",
+              "Your team, eight bills",
             )}
             lede={t(
               "Réglez la taille de l’équipe. Le forfait de Devin ne bouge pas, les autres suivent le nombre de sièges.",
@@ -392,6 +400,8 @@ export function codingAgents(r: Reader): Section[] {
                 seat("coding-16", r.value("coding-16")),
                 seat("coding-14", r.value("coding-14")),
                 seat("coding-15", r.value("coding-15")),
+                firstSeat("coding-39"),
+                firstSeat("coding-37"),
                 seat("coding-17", r.value("coding-17")),
                 seat("coding-14", premium, t("Claude Team, siège Premium", "Claude Team, Premium seat")),
                 {

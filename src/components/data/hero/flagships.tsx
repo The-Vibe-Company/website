@@ -262,7 +262,7 @@ function benchmarks(r: Reader): Flagship {
   };
 }
 
-/** Coding agents: a branch per plan in dollars, as long as its monthly price is high. */
+/** Coding agents: a branch per plan in dollars, as long as its starting price is high. */
 function codingAgents(r: Reader): Flagship {
   const plans = stats(r)
     .filter(monthlyUsd)
@@ -282,12 +282,12 @@ function codingAgents(r: Reader): Flagship {
     lead,
     at: { x: end(plans[at].valueInput), y: lane(at) },
     label: r.t(
-      "Formules des coding agents : une branche par formule en dollars, du moins cher au plus cher",
-      "Coding agent plans: one branch per plan in dollars, from the cheapest to the dearest",
+      "Formules des coding agents : une branche par formule en dollars, à son prix de départ, du moins cher au plus cher",
+      "Coding agent plans: one branch per plan in dollars, at its starting price, from the cheapest to the dearest",
     ),
     caption: r.t(
-      "Une branche par formule en dollars : plus elle va loin, plus le mois coûte cher. Échelle log.",
-      "One branch per plan in dollars: the further it runs, the dearer the month. Log scale.",
+      "Une branche par formule en dollars, à son prix de départ : plus elle va loin, plus le mois coûte cher. Échelle log.",
+      "One branch per plan in dollars, at its starting price: the further it runs, the dearer the month. Log scale.",
     ),
     art: plans
       .map((s, i) => ({ s, i }))

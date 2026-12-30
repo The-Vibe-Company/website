@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { isValidElement, type ComponentProps, type ElementType, type ReactElement } from "react";
 
 import type { TipData } from "@/components/data/kit/core";
-import { Lanes } from "@/components/data/live";
+import { Lanes, Scenario } from "@/components/data/live";
 import { parameters } from "@/components/data/figures";
 import { MOMENTS } from "@/components/data/moments";
 import { Fig } from "@/components/data/parts";
@@ -363,6 +363,27 @@ test("both languages publish the same rows and the same values", () => {
   }
 });
 
+test("a euro price keeps its sign where a plan in dollars costs the same amount", () => {
+  let seen = 0;
+  for (const data of structuredClone(publicDataFor("fr").datasets)) {
+    // Moved by a few cents, the euro prices share no amount with the others.
+    const moved = data.chapters
+      .flatMap((chapter) => chapter.stats as Stat[])
+      .filter((s) => s.unit === "EUR / mois" && s.valueInput)
+      .map((s) => (s.valueInput = Math.round(s.valueInput! * 100 + 37) / 100));
+    if (!moved.length) continue;
+    const r = reader(data);
+    const shown = props(STORIES[r.key](r).map(({ body, wide }) => [body, wide])).flatMap(
+      (text) => amounts(text, "fr"),
+    );
+    for (const price of moved) {
+      expect(shown).not.toContain(`${price} $`);
+      if (shown.includes(`${price} €`)) seen++;
+    }
+  }
+  expect(seen).toBeGreaterThan(5);
+});
+
 test("the chart of plans draws every published price, and says which are billed yearly", () => {
   for (const locale of locales) {
     const r = reader(publicDataFor(locale).datasets[0]);
@@ -379,15 +400,48 @@ test("the chart of plans draws every published price, and says which are billed 
   }
 });
 
-test("an active part the file does not give is neither drawn nor written", () => {
+test("a plan is spoken under the name it is drawn with", () => {
+  const charts = { "prix-modeles-ia": "abonnements", "coding-agents": "prix-individuels" };
+  for (const locale of locales)
+    for (const [key, chapter] of Object.entries(charts)) {
+      const r = publicDataFor(locale).datasets.map(reader).find((r) => r.key === key)!;
+      const { body } = STORIES[r.key](r).find((section) => section.id === chapter)!;
+      const marks = elements(body, Lanes).flatMap(({ props: chart }) =>
+        chart.lanes.flatMap((lane) => lane.marks),
+      );
+      expect(marks.length).toBeGreaterThan(10);
+      for (const { text, tip } of marks) {
+        const name = text.replace(/ (?:dès |from )?[$\d].*$/, "");
+        expect([tip.title, ...tip.rows.flat()].join(" ")).toContain(name);
+      }
+    }
+});
+
+test("the team simulator counts every offer of its chapter", () => {
+  for (const locale of locales) {
+    const r = publicDataFor(locale).datasets.map(reader).find((r) => r.key === "coding-agents")!;
+    const { body } = STORIES[r.key](r).find((section) => section.id === "prix-equipes")!;
+    const [{ props: simulator }] = elements(body, Scenario);
+    const counted = simulator.items.map(({ id, rate, flat }) => ({ id, price: rate ?? flat }));
+    for (const { id } of r.rows("prix-equipes")) {
+      const own = counted.filter((item) => item.id.startsWith(id));
+      expect(own.map((item) => item.price)).toContain(r.value(id));
+    }
+  }
+});
+
+test("an active part the file does not give is said to be missing, never drawn", () => {
   for (const locale of locales) {
     const r = publicDataFor(locale).datasets.map(reader).find((r) => r.key === "modeles-open-weight")!;
     const sizes = new Map(parameters(r).map((size) => [size.id, size]));
     for (const { id, valueOutput } of r.rows("parametres-architecture")) {
       if (valueOutput !== null) continue;
       const { part, text, tip } = sizes.get(id)!;
-      expect({ part, lines: tip.rows.length }).toEqual({ part: 0, lines: 1 });
-      expect(text).not.toContain("/");
+      expect(part).toBe(0);
+      for (const line of [text, tip.rows[1][1]]) {
+        expect(line).toContain(locale === "fr" ? "non renseignés" : "not listed");
+        expect(line).not.toMatch(/\b0B|\//);
+      }
     }
   }
 });

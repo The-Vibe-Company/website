@@ -40,21 +40,26 @@ export function parameters(r: Reader): Size[] {
   const { t, row } = r;
   const billions = (v: number) => inBillions(r, v);
   const [dense, moe, moeOn] = r.read("ow-11", "figure", "#B denses / #B MoE (#B actifs)");
-  // A row may give the total alone: no active part is drawn or written then.
+  // A row may give the total alone: no active part is drawn then, and the text says why.
   const size = (id: string, name: string, total: number, part: number | null, text?: string): Size => ({
     id,
     name,
     total,
     part: part ?? 0,
-    text: text ?? [total, ...(part === null ? [] : [part])].map(billions).join(" / "),
+    text:
+      text ??
+      (part === null
+        ? t(`${billions(total)}, actifs non renseignés`, `${billions(total)}, active count not listed`)
+        : `${billions(total)} / ${billions(part)}`),
     tip: {
       title: name,
       group: row(id.slice(0, 5)).provider,
       rows: [
         [t("Au total", "Total"), billions(total)],
-        ...(part === null
-          ? []
-          : ([[t("Actifs par token", "Active per token"), billions(part)]] as [string, string][])),
+        [
+          t("Actifs par token", "Active per token"),
+          part === null ? t("non renseignés", "not listed") : billions(part),
+        ],
       ],
       note: row(id.slice(0, 5)).note,
     },

@@ -8,7 +8,7 @@ import type { Lane } from "../kit/Lanes";
 import type { Row, RowsView } from "../kit/Rows";
 import { Bill, Rows } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
-import { planCharts } from "./plans";
+import { planCharts, planTip } from "./plans";
 
 export function pricing(r: Reader): Section[] {
   const { t, usd } = r;
@@ -222,7 +222,7 @@ export function pricing(r: Reader): Section[] {
       tip: {
         title: s.model,
         group: s.provider,
-        rows: [[t("Par mois", "Per month"), r.paid(s.id, v)]] as [string, string][],
+        rows: planTip(r, r.paid(s.id, v), names?.[i]),
         note: s.figure,
       },
     }));

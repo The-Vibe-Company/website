@@ -1,8 +1,15 @@
 import { logAndLinear } from "@/lib/data-axis";
 import { price } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
+import type { TipRow } from "../kit/core";
 import type { Lane, LaneMark } from "../kit/Lanes";
 import { Lanes } from "../live";
+
+/** Lines of a plan's tooltip. One of several plans sold in a single row gives its name. */
+export const planTip = ({ t }: Reader, price: string, name?: string): TipRow[] => [
+  ...(name ? [[t("Formule", "Plan"), name] as TipRow] : []),
+  [t("Par mois", "Per month"), price],
+];
 
 /**
  * Plans by monthly price, one lane per publisher. An axis holds one currency: a
