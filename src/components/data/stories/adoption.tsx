@@ -1,10 +1,11 @@
 import { around, fromZero } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
+import { ChapterHead } from "../chapter";
 import type { Place } from "../kit/Facades";
 import type { Row, RowsView } from "../kit/Rows";
 import { Facades, Rows, Scenario, Slopes, Units } from "../live";
-import { Big, ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
 export function adoption(r: Reader): Section[] {
   const { t } = r;
@@ -327,7 +328,6 @@ export function adoption(r: Reader): Section[] {
     {
       id: "adoption-europe-france",
       nav: t("L’accélération", "The surge"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -411,7 +411,6 @@ export function adoption(r: Reader): Section[] {
     {
       id: "taille-secteurs",
       nav: t("Taille et secteur", "Size and sector"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -619,7 +618,6 @@ export function adoption(r: Reader): Section[] {
     {
       id: "freins-adoption",
       nav: t("Les freins", "Barriers"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -669,7 +667,6 @@ export function adoption(r: Reader): Section[] {
     {
       id: "productivite-ecarts",
       nav: t("Le temps gagné", "Time saved"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

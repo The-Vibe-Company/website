@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { isValidElement } from "react";
 
+import { MOMENTS } from "@/components/data/moments";
 import { STORIES } from "@/components/data/stories";
 import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
 import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
@@ -103,7 +104,7 @@ for (const locale of locales) {
         const read = [
           // The other datasets, announced at the foot, count their own rows.
           ...(await texts(page.replace(band(page, "related"), ""))),
-          ...props(sections.map((section) => section.body)),
+          ...props(sections.map(({ body, wide }) => [body, wide])),
         ].flatMap((text) => numbers(text, locale));
         expect(read.length).toBeGreaterThan(200);
         const foreign = read
@@ -127,6 +128,36 @@ for (const locale of locales) {
         expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
         // Every link inside the page leads somewhere.
         for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) expect(ids).toContain(id);
+      });
+
+      test(`${data.slug} can be read without its drawings`, () => {
+        const html = render(body(data.slug, locale), locale);
+        const plates = html.split('<figure class="dh-fig').slice(1);
+        expect(plates.length).toBeGreaterThan(4);
+        for (const plate of plates) {
+          const [, table] = plate.split("</figure>")[0].split("<table>");
+          const rows = [...table.matchAll(/<th scope="row"><a href="#([^"]+)"/g)];
+          expect(rows.length).toBeGreaterThan(0);
+          for (const [, id] of rows)
+            expect(decoded(table)).toContain(stats.find((s) => s.id === id)!.figure);
+        }
+      });
+
+      test(`${data.slug} opens each chapter on one of its own figures`, () => {
+        const r = reader(data);
+        const html = decoded(render(body(data.slug, locale), locale));
+        const french = dataFor("fr").datasets.find((d) =>
+          [d.slug, d.alternate].includes(data.slug),
+        )!;
+        for (const [id, moment] of Object.entries(MOMENTS[key](r))) {
+          const at = french.chapters.findIndex((chapter) => chapter.id === id);
+          expect(data.chapters[at].stats.map((s) => s.id)).toContain(moment.id);
+          expect(band(html, data.chapters[at].id)).toContain(moment.number);
+        }
+        expect(Object.keys(MOMENTS[key](r))).toHaveLength(data.chapters.length);
+        // Ink and paper take turns from the first band to the last.
+        const surfaces = [...html.matchAll(/<section id="[^"]+"( data-surface="paper")? class="dh-band/g)];
+        surfaces.forEach(([, paper], i) => expect(Boolean(paper)).toBe(i % 2 === 1));
       });
 
       test(`${data.slug} keeps its title, questions, exports and license`, () => {

@@ -2,11 +2,12 @@ import { fromZero, logAndLinear } from "@/lib/data-axis";
 import { apiPrice, presets, type ApiPrice } from "@/lib/data-viz";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
+import { ChapterHead } from "../chapter";
 import type { TipData } from "../kit/core";
 import type { Lane } from "../kit/Lanes";
 import type { Row, RowsView } from "../kit/Rows";
 import { Bill, Lanes, Rows } from "../live";
-import { Big, ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
 export function pricing(r: Reader): Section[] {
   const { t, usd } = r;
@@ -412,7 +413,6 @@ export function pricing(r: Reader): Section[] {
     {
       id: "api-frontieres",
       nav: t("Tarifs qui montent", "Rates that rise"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -484,7 +484,6 @@ export function pricing(r: Reader): Section[] {
     {
       id: "api-economiques",
       nav: t("Les moins chers", "The cheapest"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -562,7 +561,6 @@ export function pricing(r: Reader): Section[] {
     {
       id: "remises",
       nav: t("La remise Batch", "The Batch discount"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -634,7 +632,6 @@ export function pricing(r: Reader): Section[] {
     {
       id: "abonnements",
       nav: t("Les abonnements", "Subscriptions"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -683,7 +680,6 @@ export function pricing(r: Reader): Section[] {
     {
       id: "entreprise",
       nav: t("Le prix d’un siège", "The price of a seat"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -729,7 +725,6 @@ export function pricing(r: Reader): Section[] {
     {
       id: "coding",
       nav: t("Copilot et ses crédits", "Copilot and its credits"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

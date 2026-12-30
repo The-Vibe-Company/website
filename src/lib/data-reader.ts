@@ -42,6 +42,8 @@ export function reader(data: PublicDataset) {
   };
 
   return {
+    /** The dataset, by the name it has in DATASETS. */
+    key,
     fr,
     data,
     t: <T,>(french: T, english: T) => (fr ? french : english),

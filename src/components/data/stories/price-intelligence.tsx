@@ -1,11 +1,12 @@
 import { logAndLinear } from "@/lib/data-axis";
 import type { ParetoStat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
+import { ChapterHead } from "../chapter";
 import { compared } from "../figures";
 import type { Row } from "../kit/Rows";
 import { Stairs } from "../kit/Stairs";
 import { Blend, Frontier, Matrix, Rows } from "../live";
-import { ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Fig, Head, N, Reads, type Section } from "../parts";
 
 export function priceIntelligence(r: Reader): Section[] {
   const { t } = r;
@@ -217,7 +218,6 @@ export function priceIntelligence(r: Reader): Section[] {
     {
       id: "frontiere-pareto",
       nav: t("Les marches", "The steps"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -283,7 +283,6 @@ export function priceIntelligence(r: Reader): Section[] {
     {
       id: "hors-frontiere-haut-indice",
       nav: t("Bien notés, trop chers", "High scores, high prices"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -375,7 +374,6 @@ export function priceIntelligence(r: Reader): Section[] {
     {
       id: "hors-frontiere-economiques",
       nav: t("Les petits prix", "Small prices"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

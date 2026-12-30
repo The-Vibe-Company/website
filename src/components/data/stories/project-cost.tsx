@@ -1,5 +1,6 @@
 import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
 import type { Reader } from "@/lib/data-reader";
+import { ChapterHead } from "../chapter";
 import { spending } from "../figures";
 import type { Area } from "../kit/Areas";
 import type { Block } from "../kit/Blocks";
@@ -7,7 +8,7 @@ import { Clocks } from "../kit/Clocks";
 import { Cut } from "../kit/Cut";
 import type { Row, RowsView } from "../kit/Rows";
 import { Areas, Blocks, Ranges, Rows, Scenario, Shares, Slopes, Units } from "../live";
-import { Big, ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
 export function projectCost(r: Reader): Section[] {
   const { t } = r;
@@ -376,7 +377,6 @@ export function projectCost(r: Reader): Section[] {
     {
       id: "budgets-investissements-ia",
       nav: t("Votre budget", "Your budget"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -539,7 +539,6 @@ export function projectCost(r: Reader): Section[] {
     {
       id: "repartition-postes-cout",
       nav: t("Les postes de coût", "Cost lines"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -858,7 +857,6 @@ export function projectCost(r: Reader): Section[] {
     {
       id: "valeur-economique-productivite",
       nav: t("La valeur", "The value"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

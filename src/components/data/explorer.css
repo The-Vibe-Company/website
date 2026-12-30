@@ -304,68 +304,135 @@
 }
 
 /* Closing: method, exports, questions, next dataset */
-.dh-method {
+.dh-facts {
   display: grid;
-  gap: 2.5rem 3.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
 }
-@media (min-width: 1024px) {
-  .dh-method {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  }
-}
-.dh-points {
-  display: grid;
-  gap: 0.9rem;
-}
-.dh-points li {
+.dh-facts > div {
   display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+.dh-facts dt {
+  font: 0.75rem/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-facts dd {
+  font: 500 clamp(1.375rem, 2.6vw, 2.25rem) / 1 var(--mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.15em;
+}
+/* A page of the notebook: its name on the ruled edge, its lines numbered. */
+.dh-note {
+  margin-top: 1.25rem;
+  background: var(--raise);
+}
+.dh-facts + .dh-note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.dh-note h3 {
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  font: 500 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.dh-note ol {
+  display: grid;
+  counter-reset: line;
+  overflow: hidden;
+}
+.dh-note ol > li {
+  counter-increment: line;
+  position: relative;
+  padding: 0.95rem 1.1rem 0.95rem 3.6rem;
   line-height: 1.5;
   color: var(--soft-foreground);
+  /* The rule of the row and of the column, whatever the number of columns. */
+  box-shadow:
+    0 -1px var(--line),
+    -1px 0 var(--line);
 }
-.dh-points li > span:first-child {
-  margin-top: 0.5em;
-}
-.dh-article {
-  margin-top: 1.5rem;
-}
-.dh-sources {
-  margin-top: 0.9rem;
-}
-.dh-points ~ .dh-kick {
-  margin-top: 2.5rem;
-}
-.dh-sources a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-block: 0.5rem;
-  border-top: 1px solid var(--line);
-  font: 0.75rem/1.45 var(--mono);
-  color: var(--soft-foreground);
-  overflow-wrap: anywhere;
-}
-.dh-sources a > svg {
-  flex: none;
-}
-.dh-sources a:hover {
+.dh-note ol > li::before {
+  content: counter(line, decimal-leading-zero);
+  position: absolute;
+  left: 1.1rem;
+  font: 500 0.75rem/2 var(--mono);
   color: var(--focus-text);
 }
-.dh-changes li {
-  margin-top: 0.8rem;
-  font-size: 0.9375rem;
+.dh-note > p,
+.dh-note ul > li {
+  padding: 0.95rem 1.1rem;
   line-height: 1.5;
   color: var(--soft-foreground);
 }
-.dh-changes time {
-  display: block;
+.dh-note > p {
+  border-top: 1px solid var(--line);
+}
+.dh-note[data-index] ol > li {
+  padding: 0;
+}
+.dh-note[data-index] ol > li::before {
+  top: 0.62rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.dh-note[data-index] a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  height: 100%;
+  align-content: start;
+  padding: 0.7rem 1.1rem 0.7rem 3.6rem;
   font: 0.75rem/1.5 var(--mono);
   color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.dh-note[data-index] a > b {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.dh-note[data-index] a > span {
+  grid-row: 2;
+}
+.dh-note[data-index] a:hover > :is(b, svg) {
+  color: var(--focus-text);
+}
+.dh-note time {
+  display: block;
+  font: 0.8125rem/1.5 var(--mono);
+  color: var(--focus-text);
+}
+.dh-exports .dh-btn {
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .dh-note time {
+    display: inline-block;
+    min-width: 9.5rem;
+  }
+  .dh-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dh-note ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1536px) {
+  .dh-note[data-index] ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .dh-exports {
   display: grid;
   gap: 2rem 3rem;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: 1.25rem;
   padding: 1.5rem 1.1rem;
   background:
     radial-gradient(70% 90% at 0% 0%, rgb(242 115 19 / 0.16), transparent 70%),
@@ -414,7 +481,7 @@
   margin: 1rem 0;
   padding: 0.9rem;
   border: 1px solid var(--line);
-  background: #0c0c0d;
+  background: var(--background);
 }
 .dh-code code {
   flex: 1 1 14rem;

@@ -1,12 +1,13 @@
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
+import { ChapterHead } from "../chapter";
 import { amountOf, announcements, inEuros, short } from "../figures";
 import type { TipData } from "../kit/core";
 import type { Area } from "../kit/Areas";
 import { Field } from "../kit/Field";
 import type { Lane } from "../kit/Lanes";
 import { Areas, Lanes, Scenario, Shares } from "../live";
-import { ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Fig, Head, N, Reads, type Section } from "../parts";
 
 const DAY = 86_400_000;
 const day = (iso: string) => Date.parse(iso) / DAY;
@@ -329,7 +330,6 @@ export function sovereign(r: Reader): Section[] {
     {
       id: "supercalculateurs-calcul",
       nav: t("Les machines", "The machines"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -452,7 +452,6 @@ export function sovereign(r: Reader): Section[] {
     {
       id: "investissements-publics-prives",
       nav: t("Qui investit", "Who invests"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -655,7 +654,6 @@ export function sovereign(r: Reader): Section[] {
     {
       id: "cloud-secnumcloud-cnil",
       nav: t("Le cloud et la CNIL", "Cloud and the CNIL"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

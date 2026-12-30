@@ -1,157 +1,17 @@
-import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
-import { BrandSquare } from "@/components/BrandSquare";
+import { Plus } from "lucide-react";
 import { FinalCTA } from "@/components/home/FinalCTA";
-import {
-  dataFor,
-  downloadUrl,
-  extensions,
-  incomingDataLinks,
-  toPublicDataset,
-} from "@/lib/data-hub";
+import { dataFor, incomingDataLinks, toPublicDataset } from "@/lib/data-hub";
 import { explorerProps } from "@/lib/data-explorer";
 import { reader, type Reader } from "@/lib/data-reader";
-import { absoluteUrl } from "@/lib/site";
-import { CopyButton } from "./CopyButton";
 import { Hero } from "./hero/Hero";
 import { Explorer } from "./live";
+import { Method } from "./Method";
 import { Rail } from "./Rail";
 import { spectrum } from "./spectra";
 import { Band, Head, type Section } from "./parts";
-import { License, Shell } from "./Shell";
+import { Shell } from "./Shell";
 import { STORIES } from "./stories";
 import "./pages.css";
-
-const ARTICLES: Record<string, React.ReactNode> = {
-  "/fr/data/cout-projet-ia": (
-    <>
-      Le guide du{" "}
-      <Link className="dh-link" href="/fr/resources/articles/cout-projet-ia">
-        coût d’un projet IA
-      </Link>{" "}
-      détaille les budgets par étape.
-    </>
-  ),
-  "/en/data/ai-project-cost": (
-    <>
-      The{" "}
-      <Link className="dh-link" href="/en/resources/articles/ai-project-cost">
-        AI project cost guide
-      </Link>{" "}
-      breaks down budgets by stage.
-    </>
-  ),
-};
-
-function Method({ r }: { r: Reader }) {
-  const { t, data } = r;
-  const { methodology: m } = data;
-  return (
-    <>
-      <Head
-        id="method"
-        kicker={t("Méthode et sources", "Method and sources")}
-        title={m.title}
-      />
-      <div className="dh-method">
-        <div>
-          <ul className="dh-points">
-            {m.points.map((point) => (
-              <li key={point}>
-                <BrandSquare />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-          {ARTICLES[data.slug] && (
-            <p className="dh-article">{ARTICLES[data.slug]}</p>
-          )}
-          <h3 className="dh-kick">
-            {t("Journal des modifications", "Changelog")}
-          </h3>
-          <ul className="dh-changes">
-            {m.changelog.map(({ date, change }) => (
-              <li key={date + change}>
-                <time dateTime={date}>{date}</time>
-                {change}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="dh-kick">Sources</h3>
-          <ul className="dh-sources">
-            {m.sources.map((url) => (
-              <li key={url}>
-                <a href={url}>
-                  {url.replace("https://", "")}
-                  <ArrowUpRight size={14} aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <Exports r={r} />
-    </>
-  );
-}
-
-function Exports({ r }: { r: Reader }) {
-  const { t, fr, data } = r;
-  const command = "curl -fsSL " + absoluteUrl(downloadUrl(data, "md"));
-  const about = {
-    json: t("Toutes les lignes et leurs champs", "Every row and field"),
-    csv: t("Pour un tableur", "For a spreadsheet"),
-    md: t("Pour un LLM ou une note", "For an LLM or a note"),
-  };
-  return (
-    <div className="dh-exports dh-frame">
-      <div>
-        <h3>{t("Repartez avec les données", "Take the data with you")}</h3>
-        <ul>
-          {extensions.map((ext) => {
-            // Absolute, so that the page can be handed to an LLM as it is.
-            const url = absoluteUrl(downloadUrl(data, ext));
-            return (
-              <li key={ext}>
-                <a href={url}>
-                  <span>{ext.toUpperCase()}</span>
-                  <small>{about[ext]}</small>
-                </a>
-                <CopyButton
-                  small
-                  fr={fr}
-                  value={url}
-                  label={t("Copier le lien", "Copy link")}
-                  name={t("Copier le lien ", "Copy link ") + ext.toUpperCase()}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <div>
-        <h3 className="dh-kick">
-          {t("Accès développeurs et LLM", "Developer and LLM access")}
-        </h3>
-        <div className="dh-code">
-          <code>{command}</code>
-          <CopyButton
-            small
-            fr={fr}
-            value={command}
-            label={t("Copier", "Copy")}
-          />
-        </div>
-        <a className="dh-link" href="/llms.txt">
-          /llms.txt
-        </a>
-        <License fr={fr} />
-      </div>
-    </div>
-  );
-}
 
 function Faq({ r }: { r: Reader }) {
   return (
@@ -249,23 +109,21 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
     {
       id: "explorer",
       nav: t("Tous les chiffres", "All the figures"),
-      surface: "paper",
       body: (
-        <>
-          <Head
-            id="explorer"
-            kicker={t("Explorateur de données", "Data explorer")}
-            title={t(
-              "Tous les chiffres, un par un",
-              "Every figure, one by one",
-            )}
-            lede={t(
-              "Cherchez, filtrez, triez sur plusieurs colonnes, comparez deux ou trois lignes. Chaque chiffre renvoie à sa source.",
-              "Search, filter, sort on several columns, compare two or three rows. Every figure links to its source.",
-            )}
-          />
+        <Head
+          id="explorer"
+          kicker={t("Explorateur de données", "Data explorer")}
+          title={t("Tous les chiffres, un par un", "Every figure, one by one")}
+          lede={t(
+            "Cherchez, filtrez, triez sur plusieurs colonnes, comparez deux ou trois lignes. Chaque chiffre renvoie à sa source.",
+            "Search, filter, sort on several columns, compare two or three rows. Every figure links to its source.",
+          )}
+        />
+      ),
+      wide: (
+        <div className="dh-wide">
           <Explorer {...explorerProps(data, names)} />
-        </>
+        </div>
       ),
     },
     {
@@ -276,7 +134,6 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
     {
       id: "faq",
       nav: "FAQ",
-      surface: "paper",
       body: <Faq r={r} />,
     },
     {
@@ -293,8 +150,9 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
           label={t("Chapitres de la page", "Chapters of the page")}
           items={bands.map(({ id, nav }) => ({ id, nav }))}
         />
-        {bands.map((section) => (
-          <Band key={section.id} section={section} />
+        {/* Ink, paper, ink: one screen of each, from the first band to the last. */}
+        {bands.map((section, i) => (
+          <Band key={section.id} section={section} paper={i % 2 === 1} />
         ))}
       </div>
       <FinalCTA action={data.cta} />

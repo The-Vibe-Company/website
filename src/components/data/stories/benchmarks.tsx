@@ -2,12 +2,13 @@ import { around, fromZero } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
+import { ChapterHead } from "../chapter";
 import { TESTS } from "../figures";
 import type { TipData } from "../kit/core";
 import type { PathModel } from "../kit/Paths";
 import type { Row, RowsView } from "../kit/Rows";
 import { Paths, Rows, Slopes } from "../live";
-import { ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Fig, Head, N, Reads, type Section } from "../parts";
 
 export function benchmarks(r: Reader): Section[] {
   const { t } = r;
@@ -230,7 +231,6 @@ export function benchmarks(r: Reader): Section[] {
     {
       id: "indice-general",
       nav: t("L’indice général", "The general index"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -298,7 +298,6 @@ export function benchmarks(r: Reader): Section[] {
     {
       id: "raisonnement-connaissances",
       nav: t("Savoir et raisonner", "Knowing and reasoning"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -349,7 +348,6 @@ export function benchmarks(r: Reader): Section[] {
     {
       id: "code-agentique",
       nav: t("Coder en autonomie", "Coding alone"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -466,7 +464,6 @@ export function benchmarks(r: Reader): Section[] {
     {
       id: "scores-laboratoires",
       nav: t("Ce que disent les labos", "What the labs say"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

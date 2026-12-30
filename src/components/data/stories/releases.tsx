@@ -2,12 +2,13 @@ import { fromZero, logAndLinear } from "@/lib/data-axis";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
+import { ChapterHead } from "../chapter";
 import { iso, short, tokens } from "../figures";
 import type { TipData } from "../kit/core";
 import type { Lane } from "../kit/Lanes";
 import type { Row } from "../kit/Rows";
 import { Areas, Calendar, Lanes, Rows } from "../live";
-import { ChapterHead, Fig, Head, N, type Section } from "../parts";
+import { Fig, Head, N, type Section } from "../parts";
 import { Timeline } from "../timeline/Timeline";
 
 /** Released with open weights in 2025; in 2026 they have their own chapter. */
@@ -296,7 +297,6 @@ export function releases(r: Reader): Section[] {
     {
       id: "vague-2025",
       nav: t("L’année 2025", "The year 2025"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead r={r} id="vague-2025" kicker="2025" />
@@ -312,7 +312,6 @@ export function releases(r: Reader): Section[] {
     {
       id: "frontiere-2026",
       nav: t("Les modèles fermés", "Closed models"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -342,7 +341,6 @@ export function releases(r: Reader): Section[] {
     {
       id: "open-weight-2026",
       nav: t("Les poids ouverts", "Open weights"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -501,7 +499,6 @@ export function releases(r: Reader): Section[] {
     {
       id: "fenetres-contexte",
       nav: t("La fenêtre de contexte", "The context window"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

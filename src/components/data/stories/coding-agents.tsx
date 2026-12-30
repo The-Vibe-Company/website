@@ -2,10 +2,11 @@ import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
+import { ChapterHead } from "../chapter";
 import type { Lane } from "../kit/Lanes";
 import type { Row } from "../kit/Rows";
 import { Lanes, Rows, Scenario, Slopes, Units } from "../live";
-import { Big, ChapterHead, Fig, Head, N, Off, Reads, type Section } from "../parts";
+import { Big, Fig, Head, N, Off, Reads, type Section } from "../parts";
 
 export function codingAgents(r: Reader): Section[] {
   const { t } = r;
@@ -241,7 +242,6 @@ export function codingAgents(r: Reader): Section[] {
     {
       id: "prix-individuels",
       nav: t("Pour un développeur", "For one developer"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -397,7 +397,6 @@ export function codingAgents(r: Reader): Section[] {
     {
       id: "open-source",
       nav: t("Les agents ouverts", "Open agents"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -453,7 +452,6 @@ export function codingAgents(r: Reader): Section[] {
     {
       id: "benchmarks",
       nav: "SWE-bench",
-      surface: "paper",
       body: (
         <>
           <ChapterHead r={r} id="benchmarks" kicker="Benchmarks" />

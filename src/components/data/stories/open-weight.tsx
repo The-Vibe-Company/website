@@ -1,12 +1,13 @@
 import { axis, fromZero, logAndLinear } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
+import { ChapterHead } from "../chapter";
 import { inBillions, parameters, short } from "../figures";
 import type { CloudPoint } from "../kit/Cloud";
 import type { Gate } from "../kit/Gates";
 import type { Row, RowsView } from "../kit/Rows";
 import { Cloud, Gates, Rows, Sizes, Units } from "../live";
-import { Big, ChapterHead, Fig, Head, N, Reads, type Section } from "../parts";
+import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 
 export function openWeight(r: Reader): Section[] {
   const { t } = r;
@@ -339,7 +340,6 @@ export function openWeight(r: Reader): Section[] {
     {
       id: "parametres-architecture",
       nav: t("Total et actifs", "Total and active"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -373,7 +373,6 @@ export function openWeight(r: Reader): Section[] {
     {
       id: "licences-officielles",
       nav: t("Les licences", "Licenses"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -459,7 +458,6 @@ export function openWeight(r: Reader): Section[] {
     {
       id: "couts-api-serverless",
       nav: t("Le tarif des API", "API rates"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead
@@ -505,7 +503,6 @@ export function openWeight(r: Reader): Section[] {
     {
       id: "materiel-vram",
       nav: t("Le matériel", "Hardware"),
-      surface: "paper",
       body: (
         <>
           <ChapterHead

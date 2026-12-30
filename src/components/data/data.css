@@ -493,6 +493,87 @@
   }
 }
 
+/* The plate as a table. */
+.dh-data {
+  border-top: 1px solid var(--line);
+}
+.dh-data summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  font: 500 0.75rem/1.5 var(--mono);
+  color: var(--soft-foreground);
+  list-style: none;
+}
+.dh-data summary::-webkit-details-marker {
+  display: none;
+}
+.dh-data summary:hover {
+  color: var(--focus-text);
+}
+.dh-data[open] summary svg {
+  rotate: 45deg;
+}
+.dh-data table {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.dh-data :is(th, td) {
+  padding: 0.7rem 0.5rem 0.7rem 1.1rem;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  color: var(--soft-foreground);
+}
+.dh-data tr + tr,
+.dh-data tbody {
+  border-top: 1px solid var(--line);
+}
+.dh-data thead th {
+  font: 0.6875rem/1.5 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-data td:nth-child(2) {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+}
+.dh-data td:nth-child(3) {
+  color: var(--muted-foreground);
+}
+.dh-data tbody a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.dh-data tbody a:hover {
+  color: var(--foreground);
+  text-decoration-color: var(--focus);
+}
+.dh-data small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+@media (max-width: 767px) {
+  .dh-data :is(th, td):nth-child(3) {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .dh-data :is(summary, th, td) {
+    padding-inline: 1.75rem 0.5rem;
+  }
+  .dh-data summary {
+    padding-right: 1.75rem;
+  }
+}
+
 /* Readings: what to take away, right under the instrument. */
 .dh-reads {
   display: grid;
