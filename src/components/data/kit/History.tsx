@@ -219,7 +219,9 @@ export function History({
                       rows: [
                         ...active.tip.rows,
                         [
-                          fr ? "Même jour, même prix" : "Same day, same price",
+                          fr
+                            ? `Même jour, même prix en ${measures[measure].label.toLowerCase()}`
+                            : `Same day, same ${measures[measure].label.toLowerCase()} price`,
                           twins.map(({ name }) => name).join(", "),
                         ],
                       ],
