@@ -37,8 +37,17 @@ import {
 
 type BaseChapter = (typeof fr)["chapters"][number];
 export type ParetoStat = (typeof paretoFr)["chapters"][number]["stats"][number];
-export type Stat = BaseChapter["stats"][number] | ParetoStat;
-export type Chapter = Omit<BaseChapter, "stats"> & { stats: Stat[] };
+export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
+  /** Day a past price applies from: the rows of kind "api-history" only. */
+  effectiveDate?: string;
+  /** Whether a release opens its weights, when its chapter does not tell. */
+  openWeights?: boolean;
+};
+export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
+  stats: Stat[];
+  /** The current prices a history leads to, and the day each applies from. */
+  anchors?: { id: string; effectiveDate: string }[];
+};
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
 export type Hub = typeof DATA_HUBS.fr;
 
@@ -102,13 +111,26 @@ export function downloadUrl(data: PublicDataset, ext: Format = "json") {
   return `/api/data/${data.locale}/${fileName(data, ext)}`;
 }
 
+/** Day each price applies from: a past one holds it, a history lists the current ones. */
+export function effectiveDates(data: PublicDataset) {
+  return new Map(
+    data.chapters
+      .flatMap(({ anchors = [], stats }) => [...anchors, ...stats])
+      .flatMap(({ id, effectiveDate }) =>
+        effectiveDate ? [[id, effectiveDate] as const] : [],
+      ),
+  );
+}
+
 export function datasetToCsv(data: PublicDataset) {
   const pareto = "blendedPrice" in data.chapters[0].stats[0];
+  const days = effectiveDates(data);
   const rows = [
     "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url" +
       (pareto
         ? ",blended_price,intelligence_index,hle_diamond,terminal_bench_41,arc_agi_2,pareto_frontier_weak,blended_formula"
-        : ""),
+        : "") +
+      (days.size ? ",effective_date" : ""),
   ];
   for (const chapter of data.chapters)
     for (const s of chapter.stats) {
@@ -139,6 +161,7 @@ export function datasetToCsv(data: PublicDataset) {
                 s.blendedFormula,
               ]
             : []),
+          ...(days.size ? [days.get(s.id)] : []),
         ]
           .map((v) =>
             typeof v === "string"
@@ -218,13 +241,14 @@ export function datasetToMarkdown(data: PublicDataset) {
       lines.push("");
       continue;
     }
+    const past = chapter.stats.some((s) => s.effectiveDate);
     lines.push(
       "## " + chapter.question,
       "",
       pricing
-        ? "| Provider | Model | Type | Input | Output | Unit | Figure | Verified | Source |"
+        ? `| Provider | Model | Type |${past ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
         : "| Provider | Model | Type | Value | Metric | Unit | Figure | Verified | Source |",
-      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      (past ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     );
     for (const s of chapter.stats)
       lines.push(
@@ -232,6 +256,7 @@ export function datasetToMarkdown(data: PublicDataset) {
           s.provider,
           s.model,
           s.kind,
+          ...(past ? [s.effectiveDate ?? null] : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),

@@ -31,6 +31,8 @@ const SHAPES: Record<string, string> = {
 export function providerShape(name: string) {
   return Object.hasOwn(SHAPES, name) ? SHAPES[name] : "circle";
 }
+/** One lab under the names its rows give it: Google and Google DeepMind, xAI and its parent. */
+export const labName = (provider: string) => provider.replace(/ (DeepMind|\(.*\))$/, "");
 export const presets = [
   { fr: "Prototype / Solo", en: "Prototype / Solo", input: 5, output: 1 },
   { fr: "App SaaS en prod", en: "Production SaaS", input: 50, output: 15 },
@@ -53,6 +55,16 @@ export function positive(v: unknown): v is number {
 export type ApiPrice = Stat & { valueInput: number; valueOutput: number };
 export function apiPrice(s: Stat): s is ApiPrice {
   return s.kind === "api" && positive(s.valueInput) && positive(s.valueOutput);
+}
+export type PastPrice = ApiPrice & { effectiveDate: string };
+/** A price an API had one day. Never compared with those of today, nor billed. */
+export function pastPrice(s: Stat): s is PastPrice {
+  return (
+    s.kind === "api-history" &&
+    positive(s.valueInput) &&
+    positive(s.valueOutput) &&
+    Boolean(s.effectiveDate)
+  );
 }
 /** A plan sold by the month in one currency, by the seat or as a whole. */
 export function monthly(
@@ -117,6 +129,8 @@ const benchmarks = [
 
 export function metric(s: Stat) {
   if (s.kind === "index") return "Artificial Analysis v5.1.1";
+  // Past prices compare with one another: none sets the scale of a current one.
+  if (s.kind === "api-history") return s.kind;
   return benchmarks.find((name) => s.label.includes(name)) ?? s.unit;
 }
 
@@ -128,7 +142,8 @@ export function isPareto(stat: Stat): stat is ParetoStat {
 export const isDated = (stat: Pick<Stat, "kind" | "unit">) =>
   stat.kind === "release" || /\bdate\b/.test(stat.unit);
 
-const shown = (s: Stat) => (apiPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
+const shown = (s: Stat) =>
+  (apiPrice(s) || pastPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
 
 /** Length of a row's bar: of a hundred for a share, else of its largest peer. */
 export function barFraction(stat: Stat, peers: Stat[]) {

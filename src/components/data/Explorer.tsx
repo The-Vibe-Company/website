@@ -8,7 +8,15 @@ import {
 } from "react";
 import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
-import { formatUnit, markdownRow, moneyOf, num, percent, price } from "@/lib/data-format";
+import {
+  calendarDate,
+  formatUnit,
+  markdownRow,
+  moneyOf,
+  num,
+  percent,
+  price,
+} from "@/lib/data-format";
 import { fold, matcher } from "@/lib/data-search";
 import { compareNullable } from "@/lib/data-viz";
 import { CopyButton } from "./CopyButton";
@@ -88,7 +96,11 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
       value: (row) => row[key],
       text: (row) => written(row, row[key], 2),
       bar: (row) => {
-        const peers = rows.filter((peer) => peer.unit === row.unit);
+        // Past prices share a scale of their own: they never shorten today's bars.
+        const past = (one: Row) => one.kind === "api-history";
+        const peers = rows.filter(
+          (peer) => peer.unit === row.unit && past(peer) === past(row),
+        );
         const top = Math.max(...peers.map((peer) => peer[key] ?? 0));
         return row[key] === null || !top ? null : row[key]! / top;
       },
@@ -348,7 +360,17 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                     <tr id={row.id} data-pinned={pins.includes(row.id) || undefined}>
                       <th scope="row">
                         {row.model}
-                        <small>{row.provider}</small>
+                        <small>
+                          {row.provider}
+                          {row.effectiveDate && (
+                            <>
+                              {", "}
+                              <time dateTime={row.effectiveDate}>
+                                {calendarDate(row.effectiveDate, fr)}
+                              </time>
+                            </>
+                          )}
+                        </small>
                       </th>
                       {values.map((column) => {
                         const bar = column.bar!(row);

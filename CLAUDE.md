@@ -225,6 +225,8 @@ The optimizer memoizes encoder results in `src/generated/image-optimize-cache.js
 
 Data Hub social cards: `bun run data-og:generate coding-agents` redraws `public/og/{fr,en}/data/<slug>.jpg` from `content/data` (`scripts/generate-data-og.tsx`); run it after changing the row a card shows (`cardStat` in `src/lib/data-hub.ts`).
 
+Data Hub history: `bun run data-history:build` fills the past prices and the releases before 2025 in `content/data/{prix-modeles-ia,sorties-modeles-ia}/{fr,en}.json` from the `history.csv` beside them (`scripts/data-history.ts` documents the columns). To add a point, add its line, run it and commit both files; no chart needs a change, and a test fails when a JSON file is behind its CSV.
+
 Favicons: `bun run favicons:generate` regenerates `public/favicon.ico`, `favicon-{48,96,192}.png`, `apple-touch-icon.png` and `icon.png` (512, also the Organization logo) from `public/favicon.svg`; they are declared through `SITE_ICONS` in `src/lib/site.ts` and `src/app/manifest.ts`.
 
 The Quivr project page draws its web app in code (`src/components/quivr/QuivrStage.tsx` for the product shot, `QuivrBento.tsx` for the feature grid, sample articles only). Its 1200x630 OG cards `public/projects/quivr-og-{fr,en}.jpg` are captures of the earlier full-feed mock, kept as they were on purpose when the page was redrawn (THE-2187 left every SEO surface unchanged). `./scripts/capture-quivr-og.sh` (needs the dev server) now captures the stage: re-run it only when you mean to change the social cards, and commit both images.
