@@ -5,6 +5,7 @@ import {
   datasetToMarkdown,
   downloadUrl,
   extensions,
+  freshness,
   publicDataFor,
 } from "@/lib/data-hub";
 import { excerpt } from "@/lib/data-excerpt";
@@ -46,7 +47,7 @@ export function DataHub({ locale }: { locale: string }) {
   const entries = hub.pages.map((entry) => {
     const data = datasets.find((d) => d.slug === entry.url)!;
     const r = reader(data);
-    return { entry, data, r, kpis: KPIS[entry.id](r) };
+    return { entry, data, r, kpis: KPIS[entry.id](r), day: freshness(data) };
   });
   const of = (id: string) => entries.find(({ entry }) => entry.id === id)!;
   const rays = entries.flatMap(({ data, r }, set) =>
@@ -61,7 +62,7 @@ export function DataHub({ locale }: { locale: string }) {
     })),
   );
   const sources = new Set(datasets.flatMap((d) => d.methodology.sources)).size;
-  const checked = datasets.map((d) => d.version).sort().at(-1)!;
+  const checked = freshness(hub);
   const counters = [
     [t("Données vérifiées", "Verified data points"), rays.length],
     [t("Sources primaires", "Primary sources"), sources],
@@ -235,14 +236,14 @@ export function DataHub({ locale }: { locale: string }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {entries.map(({ entry, data }) => (
+                  {entries.map(({ entry, data, day }) => (
                     <tr key={entry.id}>
                       <th scope="row">
                         <a href={entry.url}>{entry.title}</a>
                       </th>
                       <td>{data.statsCount}</td>
                       <td>
-                        <Day iso={data.version} fr={fr} />
+                        <Day iso={day} fr={fr} />
                       </td>
                     </tr>
                   ))}
@@ -273,7 +274,7 @@ export function DataHub({ locale }: { locale: string }) {
               groups={topics.map(({ id, label }) => ({
                 id,
                 label,
-                cards: entries.flatMap(({ entry, data, r, kpis }, set) =>
+                cards: entries.flatMap(({ entry, data, r, kpis, day }, set) =>
                   entry.topic === id
                     ? [
                         {
@@ -282,7 +283,7 @@ export function DataHub({ locale }: { locale: string }) {
                             <article className="dh-card lamp-card" data-variant="hybrid">
                               <p className="dh-card-top">
                                 <span>{entry.url.split("/").pop()}.json</span>
-                                <time dateTime={data.version}>{data.version}</time>
+                                <time dateTime={day}>{day}</time>
                               </p>
                               <Preview id={entry.id} r={r} />
                               <h3>

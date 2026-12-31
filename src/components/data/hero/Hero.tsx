@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowDown } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
-import { dataFor, downloadUrl, extensions } from "@/lib/data-hub";
+import { dataFor, downloadUrl, extensions, freshness } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { titleWidth } from "@/lib/em-width";
 import { CopyButton } from "../CopyButton";
@@ -99,7 +99,7 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
             <BrandSquare />
             <a href={data.hub}>Data</a>
             {t(" · Vérifié le ", " · Verified ")}
-            <Day iso={data.version} fr={fr} />
+            <Day iso={freshness(data)} fr={fr} />
           </p>
           <h1>{title}</h1>
           <p className="dh-hero-lede">

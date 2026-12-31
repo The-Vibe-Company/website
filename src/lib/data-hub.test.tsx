@@ -21,6 +21,7 @@ import {
   formatUnit,
   datasetToCsv,
   datasetToMarkdown,
+  freshness,
 } from "./data-hub";
 import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "bun:test";
@@ -144,7 +145,7 @@ for (const locale of ["fr", "en"]) {
     const csv = datasetToCsv(data),
       md = datasetToMarkdown(data);
     expect(csv.trim().split("\r\n")).toHaveLength(stats.length + 1);
-    expect(md).toContain('verified_at: "' + pricing.version + '"');
+    expect(md).toContain('verified_at: "' + freshness(pricing) + '"');
     expect(md).toContain("\nstats_count: " + stats.length + "\n");
     if (locale === "en") expect(md).not.toContain("USD / mois");
     for (const ext of extensions) {
@@ -192,7 +193,7 @@ for (const locale of ["fr", "en"]) {
       { "@type": "BreadcrumbList" },
       {
         "@type": "Dataset",
-        dateModified: pricing.version,
+        dateModified: freshness(pricing),
         isBasedOn: pricing.methodology.sources,
         distribution: extensions.map((ext) => ({
           "@type": "DataDownload",

@@ -1,7 +1,7 @@
 import { describe, expect, setSystemTime, test } from "bun:test";
 import { contentPath, getAllContent } from "@/lib/content-source";
 import { CUSTOMER_SLUGS, getCustomer } from "@/lib/customers";
-import { dataFor } from "@/lib/data-hub";
+import { dataFor, freshness } from "@/lib/data-hub";
 import { PROJECT_SLUGS } from "@/lib/projects";
 import { localizedAlternates } from "@/lib/site";
 import {
@@ -200,10 +200,10 @@ describe("sitemap", () => {
       ["/fr/data/cout-projet-ia", "/en/data/ai-project-cost"],
     ]) {
       for (const path of [fr, en]) {
-        const { datasets } = dataFor(path === fr ? "fr" : "en");
-        const date = datasets.find((d) => d.slug === path)?.version ?? datasets.map((d) => d.version).sort().at(-1)!;
+        const { hub, datasets } = dataFor(path === fr ? "fr" : "en");
+        const page = [hub, ...datasets].find(({ slug }) => slug === path)!;
         expect(entries.find(({ url }) => url === SITE + path)).toMatchObject({
-          lastModified: new Date(date),
+          lastModified: new Date(freshness(page)),
           alternates: { languages: { fr: SITE + fr, en: SITE + en, "x-default": SITE + fr } },
         });
       }

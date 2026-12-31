@@ -116,6 +116,22 @@ export function downloadUrl(data: PublicDataset, ext: Format = "json") {
   return `/api/data/${data.locale}/${fileName(data, ext)}`;
 }
 
+/**
+ * Day a page was last brought up to date: the last reading of one of its figures or
+ * the last entry of its changelog, whichever is later. A hub is as fresh as the
+ * freshest of its pages.
+ */
+export function freshness(page: Hub | PublicDataset): string {
+  const days =
+    "chapters" in page
+      ? [
+          ...page.chapters.flatMap(({ stats }) => stats.map((s) => s.checkedAt)),
+          ...page.methodology.changelog.map(({ date }) => date),
+        ]
+      : dataFor(page.locale).datasets.map(freshness);
+  return days.sort().at(-1)!;
+}
+
 /** Day each price applies from: a past one holds it, a history lists the current ones. */
 export function effectiveDates(data: PublicDataset) {
   return new Map(
@@ -186,7 +202,7 @@ export function datasetToMarkdown(data: PublicDataset) {
     title: data.title,
     canonical_url: canonical,
     locale,
-    verified_at: data.version,
+    verified_at: freshness(data),
     stats_count: data.statsCount,
     sources_count: data.sourcesCount,
     currency: [
@@ -447,7 +463,7 @@ export function dataSchemas(page: Hub | PublicDataset) {
       language: locale,
       imageUrl: absoluteUrl(dataImage(page).path),
       publishedAt: page.methodology.changelog.map((c) => c.date).sort()[0],
-      dateModified: page.version,
+      dateModified: freshness(page),
     }),
   ];
 }
@@ -465,7 +481,7 @@ function datasetSchema(page: PublicDataset) {
     url,
     inLanguage: locale,
     creator: { "@type": "Organization", name: SITE_NAME },
-    dateModified: page.version,
+    dateModified: freshness(page),
     distribution: extensions.map((ext) => ({
       "@type": "DataDownload",
       contentUrl: absoluteUrl(downloadUrl(page, ext)),
