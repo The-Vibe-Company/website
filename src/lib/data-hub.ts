@@ -346,17 +346,21 @@ export function cardStat(data: PublicDataset): Stat {
   return stat;
 }
 
+/** What the hub's social card says in large: every figure of its datasets, counted. */
+export function hubFigure(locale: string) {
+  const count = publicDataFor(locale).datasets.reduce(
+    (sum, { statsCount }) => sum + statsCount, 0,
+  );
+  return `${count} ${locale === "fr" ? "données vérifiées" : "verified data points"}`;
+}
+
 function dataImage(page: Hub | PublicDataset) {
   const path = `/og${page.slug}.jpg`;
   if ("chapters" in page) {
     const { label, figure } = cardStat(page);
     return { path, alt: `${label} · ${figure}` };
   }
-  const count = publicDataFor(page.locale).datasets.reduce(
-    (sum, dataset) => sum + dataset.statsCount, 0,
-  );
-  const unit = page.locale === "fr" ? "données vérifiées" : "verified data points";
-  return { path, alt: `${page.title} · ${count} ${unit}` };
+  return { path, alt: `${page.title} · ${hubFigure(page.locale)}` };
 }
 
 export function dataMetadata(page: Hub | PublicDataset): Metadata {
