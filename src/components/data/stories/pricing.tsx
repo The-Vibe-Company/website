@@ -247,17 +247,17 @@ export function pricing(r: Reader): Section[] {
     name: r.row(id).model.replace(/ \(.*\)$/, ""),
     sub,
     v: year,
-    text: flat(year),
+    text: r.paid(id, year),
     tone,
-    ...(month !== undefined && { w: month, wText: flat(month) }),
+    ...(month !== undefined && { w: month, wText: r.paid(id, month) }),
     tip: {
       // Two seats of one plan share its name.
       title: `${r.row(id).model.replace(/ \(.*\)$/, "")}, ${sub}`,
       group: r.row(id).provider,
       rows: [
-        [t("Par siège et par mois", "Per seat, per month"), flat(year)],
+        [t("Par siège et par mois", "Per seat, per month"), r.paid(id, year)],
         ...(month !== undefined
-          ? ([[t("Sans engagement annuel", "Without a yearly term"), flat(month)]] as [
+          ? ([[t("Sans engagement annuel", "Without a yearly term"), r.paid(id, month)]] as [
               string,
               string,
             ][])

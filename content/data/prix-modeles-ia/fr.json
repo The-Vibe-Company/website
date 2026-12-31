@@ -966,20 +966,20 @@
           "provider": "Mistral AI",
           "model": "Mistral Team",
           "kind": "business",
-          "figure": "24,99 $ par utilisateur et par mois hors taxes",
+          "figure": "24,99 € HT par utilisateur et par mois",
           "valueInput": 24.99,
           "valueOutput": null,
-          "unit": "USD / utilisateur / mois",
+          "unit": "EUR / utilisateur / mois",
           "label": "Prix de l'offre Mistral Team",
           "note": "",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
+          "country": "international (EUR)",
           "url": "https://mistral.ai/pricing",
-          "citationText": "Mistral Team : 24,99 $ par utilisateur et par mois hors taxes (Mistral AI, relevé du 28 décembre 2026). Source : https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[Mistral Team : 24,99 $ par utilisateur et par mois hors taxes](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 28 décembre 2026)"
+          "citationText": "Mistral Team : 24,99 € HT par utilisateur et par mois (Mistral AI, relevé du 30 décembre 2026). Source : https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[Mistral Team : 24,99 € HT par utilisateur et par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 30 décembre 2026)"
         }
       ]
     },
