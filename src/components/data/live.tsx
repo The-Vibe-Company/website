@@ -2,6 +2,7 @@
 import {
   Activity,
   lazy,
+  use,
   useEffect,
   useState,
   useSyncExternalStore,
@@ -10,9 +11,9 @@ import {
 } from "react";
 
 /*
- * The interactive parts of a dataset page. Each one is drawn in the HTML; its
- * code waits until the page is idle, or for the first gesture of the reader, so
- * twenty charts never compete with the first screen.
+ * The interactive parts of a dataset page. Everything is drawn in the HTML; a
+ * band comes to life when the reader is about to reach it, and brings the code of
+ * its charts then. Twenty charts never compete with the first screen.
  */
 
 const GESTURES = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"];
@@ -32,6 +33,50 @@ const awake =
         // A slow third party must not hold the charts back.
         setTimeout(wake, 3000);
       });
+
+/**
+ * Next draws the page again when the reader comes back to it, from a link inside
+ * it or from another site. A band still asleep would be thrown away and drawn
+ * anew: they all wake just before, which is why these listen in capture.
+ */
+const returning =
+  typeof window === "undefined"
+    ? undefined
+    : new Promise<void>((wake) => {
+        addEventListener("popstate", () => wake(), { once: true, capture: true });
+        addEventListener(
+          "pageshow",
+          (event) => {
+            if ((event as PageTransitionEvent).persisted) wake();
+          },
+          { capture: true },
+        );
+      });
+
+/** How far off the screen a band starts to wake. */
+const REACH = "33%";
+
+/** The reader is about to see the element of this id. */
+const reached = (id: string) =>
+  new Promise<void>((wake) => {
+    const watch = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+        watch.disconnect();
+        wake();
+      },
+      { rootMargin: `${REACH} 0px` },
+    );
+    watch.observe(document.getElementById(id)!);
+  });
+
+/** One answer per band: React asks again each time it tries to wake it. */
+const asleep = new Map<string, Promise<void>>();
+function near(id: string) {
+  if (!asleep.has(id))
+    asleep.set(id, Promise.race([returning, awake!.then(() => reached(id))]));
+  return asleep.get(id)!;
+}
 
 const still = () => () => {};
 
@@ -60,10 +105,9 @@ function Reload() {
  */
 function later<Props extends object>(load: () => Promise<ComponentType<Props>>) {
   const part = (lost: () => Promise<ComponentType>) =>
-    lazy(async () => {
-      await awake;
-      return { default: (await load().catch(lost)) as ComponentType<object> };
-    });
+    lazy(async () => ({
+      default: (await load().catch(lost)) as ComponentType<object>,
+    }));
   // Without its code a served chart stays as drawn: no error, no hole in the
   // page. A page brought by a link has nothing drawn yet, and would never open.
   const Served = part(() => new Promise<never>(() => {}));
@@ -78,9 +122,22 @@ function later<Props extends object>(load: () => Promise<ComponentType<Props>>) 
   };
 }
 
-/** React wakes the bands of a page one by one, not the whole page at once. */
-export function Wake({ children }: { children: ReactNode }) {
-  return <Activity>{children}</Activity>;
+function Near({ id, children }: { id: string; children: ReactNode }) {
+  // Brought by a link, a page has nothing drawn yet: it cannot wait.
+  if (useServed() && typeof window !== "undefined") use(near(id));
+  return children;
+}
+
+/**
+ * Leaves a part of the page as the server drew it until the reader comes near the
+ * element of this id. React then wakes it on its own, not the whole page at once.
+ */
+export function Wake({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <Activity>
+      <Near id={id}>{children}</Near>
+    </Activity>
+  );
 }
 
 export const Explorer = later(() => import("./Explorer").then((m) => m.Explorer));

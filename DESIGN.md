@@ -545,7 +545,7 @@ The explorer takes the full width: search, filters, sorting on several columns, 
 
 Motion explains and then stops: a plate sweeps in once, a figure fills once, a release fades in on a wide screen. With reduced motion everything is in its final state from the start. On hover a line, a tone or a marker answers; cards and buttons never move.
 
-Everything is drawn on the server, charts included, and the code of a chart loads once the page is idle or the reader moves; if it never comes, the drawing stays. Bands far from the screen are laid out late, so the first screen owes nothing to the length of the page. A new chart goes through the same three steps: markup on the server, its table, then its script.
+Everything is drawn on the server, charts included. A band stays as it was drawn until the page has settled and the reader is a third of a screen away from it; it brings the code of its charts then, and if that code never comes the drawing stays. Bands far from the screen are laid out late too, so the first screen owes nothing to the length of the page. A new chart goes through the same three steps: markup on the server, its table, then its script.
 
 Primary CTAs are paper slabs on ink: dark Geist text at medium weight, 52px tall in content (44px in the nav), 2px corners, and a right arrow when action-oriented that nudges right on hover while the slab dims to soft paper. A secondary action next to one is an underlined paper text link, never a second slab. Outline buttons, where a page needs one, are ink with a strong rule that turns paper on hover.
 

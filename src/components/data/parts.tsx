@@ -155,7 +155,7 @@ export function Band({ section, paper }: { section: Section; paper: boolean }) {
       aria-labelledby={section.id + "-title"}
     >
       <div aria-hidden className="dh-ruler" />
-      <Wake>
+      <Wake id={section.id}>
         <div className="dh-in">{section.body}</div>
         {section.wide}
       </Wake>
