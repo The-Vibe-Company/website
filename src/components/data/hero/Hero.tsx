@@ -162,7 +162,8 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
               "Spectre du jeu de données : une raie par chiffre, flèches pour parcourir",
               "Spectrum of the dataset: one line per figure, arrow keys to browse",
             )}
-            lines={lines}
+            rows={new Set(r.sent.values())}
+            lines={lines.map(({ h, top }) => ({ h, ...(top && { top }) }))}
           />
           <p className="dh-spectrum-cap">
             <span>

@@ -3,7 +3,7 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { dataFor, incomingDataLinks, toPublicDataset } from "@/lib/data-hub";
 import { explorerProps } from "@/lib/data-explorer";
 import { reader, type Reader } from "@/lib/data-reader";
-import { Comb } from "./chapter";
+import { Comb, CombSource } from "./chapter";
 import { Hero } from "./hero/Hero";
 import { Explorer } from "./live";
 import { Method } from "./Method";
@@ -140,6 +140,7 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
   return (
     <Shell page={data}>
       <Hero r={r} id={key} />
+      <CombSource data={data} />
       <div className="dh-body">
         <Rail
           label={t("Chapitres de la page", "Chapters of the page")}

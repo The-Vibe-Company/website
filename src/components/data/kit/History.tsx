@@ -1,5 +1,8 @@
 "use client";
 import { useState, type CSSProperties } from "react";
+import { dayOf } from "@/lib/data-axis";
+import type { ExplorerRow } from "@/lib/data-explorer";
+import { calendarDate, price, type Currency } from "@/lib/data-format";
 import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
 import type { Measure } from "./Cloud";
 import {
@@ -12,23 +15,18 @@ import {
   useMarks,
   type Legend,
   type TipData,
+  type TipRow,
 } from "./core";
 import { Canvas, Crosshair, Dot, Plot, PlotTip } from "./plot";
 import type { Scale } from "./Rows";
 
 export type HistoryPoint = {
-  id: string;
-  name: string;
-  /** Who set the price: the key of a group. */
-  group: string;
-  /** Day it applies from, then as the axis reads it. */
-  x: number;
-  day: string;
-  /** One published value per measure. */
-  cells: { value: number; text: string }[];
+  /** Its provider is the key of a group. */
+  row: ExplorerRow;
+  /** First day of the price, when its row does not say. None: the day it was read. */
+  since?: string;
   /** A landmark, named on the chart from the start. */
-  landmark?: boolean;
-  tip: TipData;
+  landmark?: true;
 };
 
 /** Room the names are laid out for, on a computer then on a phone. */
@@ -45,6 +43,13 @@ const stairs = (points: Spot[], end: number) =>
   [...points, { x: end, y: points[points.length - 1].y }].flatMap((p, i, all) =>
     i ? [{ x: p.x, y: all[i - 1].y }, p] : [p],
   );
+/** The path through them: a point on a straight stretch would say nothing. */
+const outline = (points: Spot[]) =>
+  "M" +
+  points
+    .filter(({ y }, i) => y !== points[i - 1]?.y || y !== points[i + 1]?.y)
+    .map(({ x, y }) => `${x} ${100 - y}`)
+    .join("L");
 
 /**
  * Prices as they were published, day by day. Every point is a price; the line of
@@ -57,6 +62,7 @@ export function History({
   label,
   points,
   groups,
+  currency,
   measures,
   time,
 }: {
@@ -64,7 +70,9 @@ export function History({
   label: string;
   points: HistoryPoint[];
   groups: Legend[];
-  measures: Measure[];
+  currency: Currency;
+  /** Each one goes by the price of the row it reads. */
+  measures: (Measure & { key: "valueInput" | "valueOutput" })[];
   time: Scale;
 }) {
   const [measure, setMeasure] = useState(0);
@@ -72,7 +80,22 @@ export function History({
   const [picked, setPicked] = useState<string[]>([]);
   const { scales, axis } = measures[measure];
   const y = scales[log ? 0 : scales.length - 1];
-  const sorted = [...points].sort((a, b) => a.x - b.x);
+  const sorted = points
+    .map(({ row, since = row.effectiveDate, landmark }) => ({
+      row,
+      id: row.id,
+      name: row.model,
+      group: row.provider,
+      dated: Boolean(since),
+      x: dayOf(since ?? row.checkedAt),
+      day: calendarDate(since ?? row.checkedAt, fr),
+      cells: measures.map(({ key }) => ({
+        value: row[key]!,
+        text: price(row[key]!, fr, { currency, min: 2, max: 3 }),
+      })),
+      landmark,
+    }))
+    .sort((a, b) => a.x - b.x);
   const kept = (group: string) => !picked.length || picked.includes(group);
   /** The group in hand is orange, the one it is set against blue. */
   const tone = (group: string) => (["focus", "twin"] as const)[picked.indexOf(group)];
@@ -107,7 +130,8 @@ export function History({
   const marks = useMarks(order);
   // Alone on the chart, a group has room to name its models: landmarks first,
   // then the latest.
-  const isNamed = (p: HistoryPoint) => kept(p.group) && (p.landmark || picked.length > 0);
+  const isNamed = ({ group, landmark }: (typeof drawn)[number]) =>
+    kept(group) && (landmark || picked.length > 0);
   const named = drawn
     .filter(isNamed)
     .sort((a, b) => Number(b.landmark ?? false) - Number(a.landmark ?? false) || b.x - a.x)
@@ -123,6 +147,19 @@ export function History({
   );
   // A phone keeps the name: the price is one tap away.
   const narrow = placeLabels(named, { ...NARROW, ...CLOSE, others });
+  const tip = (p: (typeof sorted)[number]): TipData => ({
+    row: p.row,
+    says: "note",
+    rows: [
+      [
+        p.dated
+          ? fr ? "Date d’effet" : "Effective date"
+          : fr ? "Prix relevé le" : "Price read on",
+        p.day,
+      ],
+      ...measures.map((m, i): TipRow => [m.label, p.cells[i].text]).reverse(),
+    ],
+  });
   const active = drawn.find((p) => p.id === marks.active);
   // Marks that share a spot hide each other: the reading names them all.
   const twins = drawn.filter(
@@ -169,7 +206,7 @@ export function History({
               className="dh-history-line"
               data-tone={tone(key)}
               data-off={!kept(key) || undefined}
-              d={"M" + now.map(({ x, y }) => `${x} ${100 - y}`).join("L")}
+              d={outline(now)}
             />
           ))}
           {shown.map(({ key, now }, i) => (
@@ -192,7 +229,7 @@ export function History({
             narrow={narrow[p.id]}
             text={p.name}
             value={p.cells[measure].text}
-            label={describe(p.tip)}
+            label={describe(tip(p))}
             off={!kept(p.group)}
           />
         ))}
@@ -215,9 +252,9 @@ export function History({
               tip={
                 twins.length
                   ? {
-                      ...active.tip,
+                      ...tip(active),
                       rows: [
-                        ...active.tip.rows,
+                        ...tip(active).rows,
                         [
                           fr
                             ? `Même jour, même prix en ${measures[measure].label.toLowerCase()}`
@@ -226,7 +263,7 @@ export function History({
                         ],
                       ],
                     }
-                  : active.tip
+                  : tip(active)
               }
               {...active.at}
             />

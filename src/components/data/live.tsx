@@ -84,6 +84,7 @@ export function Wake({ children }: { children: ReactNode }) {
 }
 
 export const Explorer = later(() => import("./Explorer").then((m) => m.Explorer));
+export const Links = later(() => import("./Links").then((m) => m.Links));
 export const Areas = later(() => import("./kit/Areas").then((m) => m.Areas));
 export const Bill = later(() => import("./kit/Bill").then((m) => m.Bill));
 export const Blend = later(() => import("./kit/Blend").then((m) => m.Blend));

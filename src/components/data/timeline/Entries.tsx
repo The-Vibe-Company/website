@@ -1,9 +1,11 @@
 "use client";
 import type { CSSProperties, ReactNode } from "react";
 import type { ExplorerRow } from "@/lib/data-explorer";
-import { calendarDate } from "@/lib/data-format";
+import { calendarDate, monthNames } from "@/lib/data-format";
+import { iso, short } from "@/lib/data-viz";
 import { Glyph } from "../kit/Glyph";
 
+const DAY = 86_400_000;
 /** Width of the arm between a marker and its card, in rem. */
 const ARM = 5.5;
 
@@ -17,10 +19,8 @@ type Place = {
 };
 export type Release = Place & {
   row: ExplorerRow;
-  date: string;
   open: boolean;
-  /** Who released it, as its row says, then the rank of that lab in the filters. */
-  by: string;
+  /** Rank of its lab in the filters. */
   lab: number;
   /** Days since the release before it. */
   wait: number;
@@ -40,66 +40,80 @@ function Arm({ nudge, shift }: { nudge: number; shift: number }) {
   );
 }
 
-/** One year of the timeline: its releases, and a few words beside them. */
+/** One year of the timeline: its months, its releases, and a few words beside them. */
 export function Entries({
   fr,
+  year,
   shapes,
   entries,
 }: {
   fr: boolean;
+  year: number;
   /** Sign of each lab, by rank. */
   shapes: string[];
   entries: Entry[];
 }) {
   return (
-    <ol className="dh-tl-list">
-      {entries.map((entry) => {
-        if ("title" in entry)
+    <>
+      <ol aria-hidden className="dh-tl-months">
+        {monthNames(fr).map((name, m) => (
+          <li
+            key={name}
+            style={vars({ "--d": (Date.UTC(year, m, 1) - Date.UTC(year, 0, 1)) / DAY })}
+          >
+            {name}
+          </li>
+        ))}
+      </ol>
+      <ol className="dh-tl-list">
+        {entries.map((entry) => {
+          if ("title" in entry)
+            return (
+              <li
+                key={entry.title}
+                className="dh-tl-aside"
+                data-side={entry.right ? "right" : "left"}
+                data-below={entry.below ? "" : undefined}
+                style={vars({ "--d": entry.day, "--s": entry.shift })}
+              >
+                <svg aria-hidden viewBox="0 0 60 60">
+                  <path d="M54 6C30 4 10 20 10 50M3 41l7 10 8-9" />
+                </svg>
+                <p className="dh-kick">{entry.title}</p>
+                <p>{entry.text}</p>
+              </li>
+            );
+          const { row, open, lab, day, shift, nudge, wait } = entry;
+          const date = iso(row);
           return (
             <li
-              key={entry.title}
-              className="dh-tl-aside"
-              data-side={entry.right ? "right" : "left"}
-              data-below={entry.below ? "" : undefined}
-              style={vars({ "--d": entry.day, "--s": entry.shift })}
+              key={row.id}
+              className="dh-tl-item"
+              data-side={open ? "right" : "left"}
+              data-kind={open ? "open" : "closed"}
+              data-tone={open ? "twin" : "focus"}
+              data-lab={lab}
+              style={vars({ "--d": day, "--m": nudge, "--s": shift, "--w": Math.min(60, wait) })}
             >
-              <svg aria-hidden viewBox="0 0 60 60">
-                <path d="M54 6C30 4 10 20 10 50M3 41l7 10 8-9" />
-              </svg>
-              <p className="dh-kick">{entry.title}</p>
-              <p>{entry.text}</p>
+              <a className="dh-tl-dot" href={"#" + row.id} tabIndex={-1} aria-hidden>
+                <Glyph shape={shapes[lab]} />
+              </a>
+              <Arm nudge={nudge} shift={shift} />
+              <div className="dh-tl-card">
+                <p className="dh-tl-when">
+                  <time dateTime={date}>{calendarDate(date, fr)}</time>
+                  <span>{short(row.provider)}</span>
+                </p>
+                <h4>{row.model}</h4>
+                <p>{row.label}</p>
+                <a href={"#" + row.id}>
+                  {row.source} <time dateTime={row.checkedAt}>{row.checkedAt}</time>
+                </a>
+              </div>
             </li>
           );
-        const { row, by, date, open, lab, day, wait } = entry;
-        const [nudge, shift] = [+entry.nudge.toFixed(2), +entry.shift.toFixed(2)];
-        return (
-          <li
-            key={row.id}
-            className="dh-tl-item"
-            data-side={open ? "right" : "left"}
-            data-kind={open ? "open" : "closed"}
-            data-tone={open ? "twin" : "focus"}
-            data-lab={lab}
-            style={vars({ "--d": day, "--m": nudge, "--s": shift, "--w": Math.min(60, wait) })}
-          >
-            <a className="dh-tl-dot" href={"#" + row.id} tabIndex={-1} aria-hidden>
-              <Glyph shape={shapes[lab]} />
-            </a>
-            <Arm nudge={nudge} shift={shift} />
-            <div className="dh-tl-card">
-              <p className="dh-tl-when">
-                <time dateTime={date}>{calendarDate(date, fr)}</time>
-                <span>{by}</span>
-              </p>
-              <h4>{row.model}</h4>
-              <p>{row.label}</p>
-              <a href={"#" + row.id}>
-                {row.source} <time dateTime={row.checkedAt}>{row.checkedAt}</time>
-              </a>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+        })}
+      </ol>
+    </>
   );
 }

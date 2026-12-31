@@ -60,37 +60,19 @@ export function priceHistory(r: Reader): Section {
   // One height for both directions: from output to input, the prices come down.
   const fields = ["valueOutput", "valueInput"] as const;
   const values = prices.flatMap((m) => fields.map((field) => m[field]));
-  const [INPUT, OUTPUT] = [t("Entrée", "Input"), t("Sortie", "Output")];
   const measures = fields.map((field) => ({
     key: field,
-    label: field === "valueInput" ? INPUT : OUTPUT,
+    label: field === "valueInput" ? t("Entrée", "Input") : t("Sortie", "Output"),
     axis: t("Par million de tokens", "Per million tokens"),
     scales: [true, false].map((log) =>
       axis(prices.map((m) => m[field]), (v) => price(v, 0), frame(values, log, 0.04), 8),
     ),
   }));
-  const points = prices.map((m): HistoryPoint => {
-    const day = calendarDate(dayFor(m), fr);
-    return {
-      id: m.id,
-      name: m.model,
-      group: m.provider,
-      x: dayOf(dayFor(m)),
-      day,
-      cells: fields.map((field) => ({ value: m[field], text: price(m[field]) })),
-      landmark: LANDMARKS.includes(m.id) || undefined,
-      tip: {
-        title: m.model,
-        group: m.provider,
-        rows: [
-          [dated(m), day],
-          [INPUT, price(m.valueInput)],
-          [OUTPUT, price(m.valueOutput)],
-        ],
-        note: m.note,
-      },
-    };
-  });
+  const points = prices.map((m): HistoryPoint => ({
+    row: r.sent.get(m.id)!,
+    ...(!m.effectiveDate && { since: since.get(m.id) }),
+    ...(LANDMARKS.includes(m.id) && { landmark: true }),
+  }));
   const providers = [...new Set(prices.map((m) => m.provider))].map((name) => ({
     key: name,
     label: name,
@@ -138,6 +120,7 @@ export function priceHistory(r: Reader): Section {
             )}
             points={points}
             groups={providers}
+            currency={currency}
             measures={measures}
             time={time}
           />

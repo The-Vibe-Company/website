@@ -200,10 +200,12 @@ export function Dot({
       }
     >
       {size ? <i className="dh-bubble" /> : <Glyph shape={shape} />}
-      <span>
-        {text}
-        {value && <b>{value}</b>}
-      </span>
+      {(side || narrow) && (
+        <span>
+          {text}
+          {value && <b>{value}</b>}
+        </span>
+      )}
     </button>
   );
 }

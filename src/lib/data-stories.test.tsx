@@ -101,7 +101,7 @@ async function texts(html: string) {
 
 /** Props that address a row or shape a drawing, and the dataset itself. */
 const SILENT = new Set(
-  "id ids key href url className style shape d viewBox date focus beatenBy r".split(" "),
+  "id ids key href url chapter className style shape d viewBox date focus beatenBy r".split(" "),
 );
 const entries = (node: object) =>
   Object.entries(isValidElement(node) ? (node.props as object) : node);
@@ -453,7 +453,7 @@ test("a plan is spoken under the name it is drawn with", () => {
       expect(marks.length).toBeGreaterThan(10);
       for (const { text, tip } of marks) {
         const name = text.replace(/ (?:dès |from )?[$\d].*$/, "");
-        expect([tip.title, ...tip.rows.flat()].join(" ")).toContain(name);
+        expect(["title" in tip && tip.title, ...tip.rows.flat()].join(" ")).toContain(name);
       }
     }
 });

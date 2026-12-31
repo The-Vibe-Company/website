@@ -33,6 +33,11 @@ export function providerShape(name: string) {
 }
 /** One lab under the names its rows give it: Google and Google DeepMind, xAI and its parent. */
 export const labName = (provider: string) => provider.replace(/ (DeepMind|\(.*\))$/, "");
+/** A name without its parentheses. */
+export const short = (name: string) => name.replace(/ \(.*\)$/, "");
+/** Day of a release, held as a number: 20260129. */
+export const iso = ({ valueInput }: Pick<Stat, "valueInput">) =>
+  String(valueInput).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
 export const presets = [
   { fr: "Prototype / Solo", en: "Prototype / Solo", input: 5, output: 1 },
   { fr: "App SaaS en prod", en: "Production SaaS", input: 50, output: 15 },

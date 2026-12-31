@@ -12,7 +12,7 @@ export function project(value: number, { min, max, log }: Domain) {
   return +Math.max(
     0,
     Math.min(100, (100 * (f(value) - f(min))) / span),
-  ).toFixed(3);
+  ).toFixed(2);
 }
 
 /** A domain around the data, with some air on both sides. */

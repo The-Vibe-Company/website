@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import { monthNames } from "@/lib/data-format";
 import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { spread } from "@/lib/data-scale";
 import { labName } from "@/lib/data-viz";
-import { iso, short } from "../figures";
+import { iso } from "../figures";
 import { Entries, Filters } from "../live";
 import type { Entry } from "./Entries";
 import type { Kind, Period } from "./Filters";
@@ -84,8 +83,6 @@ export function Timeline({
           day: time(iso(s)) - start,
           entry: {
             row: r.sent.get(s.id)!,
-            by: short(s.provider),
-            date: iso(s),
             open: isOpen(s),
             lab: labOf(s),
             wait: time(iso(s)) - time(i ? dates[i - 1] : `${names[0]}-01-01`),
@@ -118,7 +115,7 @@ export function Timeline({
       new Map(
         sides.flatMap((side) => {
           const at = spread(side.map(({ day }) => day * rem), gap, 0, end);
-          return side.map((item, i) => [item, at[i] - item.day * rem] as const);
+          return side.map((item, i) => [item, +(at[i] - item.day * rem).toFixed(2)] as const);
         }),
       );
     const shift = aside(sides, CARD, last ? height + CARD : height - CARD);
@@ -134,7 +131,7 @@ export function Timeline({
     );
     /** How far the last card runs past the year, its neighbours pushing it down. */
     const over = Math.max(0, ...entries.map((e) => e.day * rem + e.shift + CARD - height));
-    return { year, start, days, rem, releases, entries, over };
+    return { year, days, rem, releases, entries, over };
   });
 
   const total = (list: Stat[], k: Kind) => list.filter((s) => kind(s) === k).length;
@@ -152,7 +149,7 @@ export function Timeline({
         labs={labs.map((name, i) => ({ name: brand(name), shape: shapes[i] }))}
         releases={sorted.map((s) => [kind(s), labOf(s), period(s)])}
       />
-      {years.map(({ year, start, days, rem, releases, entries }) => {
+      {years.map(({ year, days, rem, releases, entries }) => {
         const [closed, open] = [total(releases, "closed"), total(releases, "open")];
         const one = releases.length === 1;
         return (
@@ -187,17 +184,7 @@ export function Timeline({
                 )}
               </span>
             </p>
-            <ol aria-hidden className="dh-tl-months">
-              {monthNames(fr).map((name, m) => (
-                <li
-                  key={name}
-                  style={vars({ "--d": Date.UTC(Number(year), m, 1) / DAY - start })}
-                >
-                  {name}
-                </li>
-              ))}
-            </ol>
-            <Entries fr={fr} shapes={shapes} entries={entries} />
+            <Entries fr={fr} year={Number(year)} shapes={shapes} entries={entries} />
           </section>
         );
       })}

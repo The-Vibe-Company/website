@@ -119,7 +119,7 @@ describe("the spreadsheets of the history", () => {
       const chart = (from: Data) => only(story(from).map(({ body }) => body), History);
       const [before, after] = [chart(data), chart({ ...data, chapters: next.chapters })];
       expect(after.points).toHaveLength(before.points.length + 1);
-      expect(after.points.find(({ id }) => id === "prix-hist-999")!.x).toBe(dayOf("2023-12-13"));
+      expect(after.points.find(({ row }) => row.id === "prix-hist-999")!.row.effectiveDate).toBe("2023-12-13");
       const google = (of: typeof before) => of.groups.find(({ key }) => key === "Google")!.count!;
       expect(google(after)).toBe(google(before) + 1);
     }
@@ -178,7 +178,7 @@ for (const locale of locales) {
 
     test("join the current ones on a chart of their own, up to today", () => {
       const { points, groups, measures, time } = only(chapter.body, History);
-      expect(points.map(({ id }) => id)).toEqual([...past, ...current].map(({ id }) => id));
+      expect(points.map(({ row }) => row.id)).toEqual([...past, ...current].map(({ id }) => id));
       expect(groups.map(({ key }) => key).toSorted()).toEqual(
         [...new Set(past.map((s) => s.provider))].toSorted(),
       );
@@ -186,22 +186,23 @@ for (const locale of locales) {
       expect(new Set(groups.map(({ shape }) => shape)).size).toBe(groups.length);
       const days = effectiveDates(data);
       const all = new Map([...past, ...current].map((s) => [s.id, s]));
-      for (const { id, x, cells, tip } of points) {
-        const s = all.get(id)!;
-        expect(x).toBe(dayOf(days.get(id) ?? s.checkedAt));
-        expect(x).toBeWithin(time.domain.min, time.domain.max);
-        expect(cells.map(({ value }) => value)).toEqual([s.valueOutput!, s.valueInput!]);
-        expect(tip.title).toBe(s.model);
-        expect(tip.note).toBe(s.note);
-        // A day, the two prices.
-        expect(tip.rows).toHaveLength(3);
+      const dayAt = ({ row, since }: (typeof points)[number]) => since ?? row.effectiveDate ?? row.checkedAt;
+      for (const point of points) {
+        const { row } = point;
+        const s = all.get(row.id)!;
+        expect(dayAt(point)).toBe(days.get(s.id) ?? s.checkedAt);
+        expect(dayOf(dayAt(point))).toBeWithin(time.domain.min, time.domain.max);
+        expect(measures.map(({ key }) => row[key])).toEqual([s.valueOutput, s.valueInput]);
+        expect([row.model, row.provider, row.note]).toEqual([s.model, s.provider, s.note]);
       }
       // Every provider goes from a past price to a current one, in the last months.
       for (const { key } of groups) {
-        const own = points.filter((p) => p.group === key).toSorted((a, b) => a.x - b.x);
-        expect(all.get(own[0].id)!.kind).toBe("api-history");
-        expect(all.get(own.at(-1)!.id)!.kind).toBe("api");
-        expect(own.at(-1)!.x).toBeGreaterThan(dayOf("2026-07-01"));
+        const own = points
+          .filter(({ row }) => row.provider === key)
+          .toSorted((a, b) => dayAt(a).localeCompare(dayAt(b)));
+        expect(all.get(own[0].row.id)!.kind).toBe("api-history");
+        expect(all.get(own.at(-1)!.row.id)!.kind).toBe("api");
+        expect(dayAt(own.at(-1)!) > "2026-07-01").toBe(true);
       }
       // Output then input, each on a log axis then a linear one of the same height.
       expect(measures).toHaveLength(2);

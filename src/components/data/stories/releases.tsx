@@ -37,15 +37,21 @@ export function releases(r: Reader): Section[] {
   const OPEN = t("Poids ouverts", "Open weights");
   const CLOSED = t("Propriétaire", "Proprietary");
   const date = (s: Stat) => r.date(iso(s));
-  const tip = (s: Stat): TipData => ({
-    title: s.model,
-    group: s.provider,
-    rows: [
-      [t("Sortie", "Released"), date(s)],
-      [t("Accès", "Access"), isOpen(s) ? OPEN : CLOSED],
-    ],
-    note: s.label,
-  });
+  /** One object per release: the page carries it once for all its charts. */
+  const tips = new Map(
+    all.map((s): [string, TipData] => [
+      s.id,
+      {
+        row: r.sent.get(s.id)!,
+        says: "label",
+        rows: [
+          [t("Sortie", "Released"), date(s)],
+          [t("Accès", "Access"), isOpen(s) ? OPEN : CLOSED],
+        ],
+      },
+    ]),
+  );
+  const tip = (s: Stat) => tips.get(s.id)!;
 
   const labs = [...new Set(all.map((s) => labName(s.provider)))]
     .map((name) => ({ name, stats: all.filter((s) => labName(s.provider) === name) }))
