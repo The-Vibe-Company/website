@@ -46,9 +46,13 @@ export type HistoryGroup = Legend & {
   generations: { lead: string; name: string }[];
 };
 
-/** The least room the names have, on a computer then on a phone. */
+/** The least room the names have on a computer. */
 const WIDE = { width: 413, height: 430, char: 6.9 };
-const NARROW = { width: 120, height: 500, char: 5.8, line: 13 };
+/**
+ * The same on a phone. Lines run closer there, so a name stands a few pixels further
+ * from them and from its mark, and never as near to another mark as to its own.
+ */
+const NARROW = { width: 120, height: 500, char: 5.8, line: 13, air: 4, clear: 4, mark: 9 };
 /** Room of the ring around a last model, from its centre: on a computer then on a phone. */
 const RING = [13, 10];
 /** Many marks share a height: a name may pass just under one, or just over. */
@@ -328,8 +332,16 @@ export function History({
       const text = onPhone(p.text, p.short);
       return { ...p, text: text.length < 7 ? `${text} ` : text };
     }),
-    { ...NARROW, ...CLOSE, others: others(RING[1], NARROW.height) },
+    { ...CLOSE, ...NARROW, others: others(RING[1], NARROW.height) },
   );
+  // Without their prices, two steps of one model would read the same: it is named once.
+  const said = new Set<string>();
+  for (const { id, text, short } of named) {
+    if (!narrow[id]) continue;
+    const name = onPhone(text, short);
+    if (said.has(name)) delete narrow[id];
+    said.add(name);
+  }
   const tip = (p: (typeof sorted)[number]): TipData => {
     // A current price without a day says nothing about it.
     const day = p.read ? dayWords(p.row, fr) : p.day || (p.current ? "" : noDay(fr));

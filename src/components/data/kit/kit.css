@@ -756,6 +756,12 @@
     inset: 6px;
     background: none;
   }
+  /* Lines run closer here: a name stands 4px further from its mark, as History.tsx
+     counts it. */
+  .dh-history .dh-dot {
+    --out: 28px;
+    --corner: 23px;
+  }
   .dh-history .dh-dot[data-side] > span {
     padding-inline: 0;
     font-size: 0.6875rem;
@@ -776,6 +782,7 @@
   .dh-history-end {
     gap: 0.1rem;
     padding-left: 0.2rem;
+    transform: translateY(calc(100% - 0.35rem));
     font-size: 0.6875rem;
     color: var(--soft-foreground);
   }

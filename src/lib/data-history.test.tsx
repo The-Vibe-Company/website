@@ -768,12 +768,18 @@ for (const locale of locales) {
 
     test("write no name on a line, a ring, a tick, a mark or another name, and several all the same", () => {
       expect(chart.points.filter(({ landmark }) => landmark).length).toBeGreaterThanOrEqual(6);
-      // The least room of the plot, then the size of the letters and of a ring. A phone of
-      // 360px leaves it 121.
+      // The least room of the plot, the size of the letters and of a ring, how far a name
+      // stands from its mark, beside it then at its corner, and from any line. A phone of
+      // 360px leaves the plot 121, and keeps every name a few pixels away from the lines.
       const screens = [
-        { at: "side", width: 413, height: 430, font: 13, line: 13, ring: 11 },
-        { at: "narrow", width: 121, height: 500, font: 11, line: 11, ring: 8 },
+        { at: "side", width: 413, height: 430, font: 13, line: 13, ring: 11, out: 10, corner: 5, clear: 0 },
+        { at: "narrow", width: 121, height: 500, font: 11, line: 11, ring: 8, out: 14, corner: 9, clear: 4 },
       ];
+      const css = readFileSync(new URL("../components/data/kit/kit.css", import.meta.url), "utf8");
+      for (const { out, corner } of screens) {
+        expect(css).toMatch(new RegExp(`--out: (${14 + out}px|calc\\(14px \\+ max\\(${out}px, [^;]*);`));
+        expect(css).toMatch(new RegExp(`--corner: (${14 + corner}px|calc\\(14px \\+ max\\(${corner}px, [^;]*);`));
+      }
       const views = [false, true].flatMap((raw) =>
         [chart.measures, chart.measures.toReversed()].flatMap((measures) =>
           [0, 1].flatMap((scale) =>
@@ -791,7 +797,7 @@ for (const locale of locales) {
         const view = measures.map((m) => ({ ...m, scales: [m.scales[scale]] }));
         const html = render(<History {...chart} measures={view} start={start} raw={raw} />, locale);
         const svg = canvas(html);
-        for (const { at, width, height, font, line, ring } of screens) {
+        for (const { at, width, height, font, line, ring, out, corner, clear } of screens) {
           const px = (x: number, y: number) => [(x / 100) * width, (y / 100) * height];
           // Every line of the plot, point by point.
           const ink = [...svg.matchAll(/<path (?![^>]*data-back)[^>]*d="([^"]+)"/g)].flatMap(([, d]) => {
@@ -821,23 +827,25 @@ for (const locale of locales) {
               const text = decoded(shown.replace(/<[^>]+>/g, ""));
               expect(text.trim()).not.toBe("");
               const w = wide(text) * font;
-              const x = side!.includes("e") ? cx + (side === "e" ? 10 : 5) : side!.includes("w") ? cx - (side === "w" ? 10 : 5) - w : Math.min(cx, width - w / 2) - w / 2;
-              const y = side!.startsWith("n") ? cy - (side === "n" ? 10 : 5) - line : side!.startsWith("s") ? cy + (side === "s" ? 10 : 5) : cy - line / 2;
-              return { id, x, y, w };
+              const x = side!.includes("e") ? cx + (side === "e" ? out : corner) : side!.includes("w") ? cx - (side === "w" ? out : corner) - w : Math.min(cx, width - w / 2) - w / 2;
+              const y = side!.startsWith("n") ? cy - (side === "n" ? out : corner) - line : side!.startsWith("s") ? cy + (side === "s" ? out : corner) : cy - line / 2;
+              return { id, text, x, y, w };
             });
           for (const { id, x, y, w } of names) {
             expect(x).toBeGreaterThanOrEqual(-1);
             expect(x + w).toBeLessThanOrEqual(width + 1);
             const under = ([a, b]: number[], r = 0) => Math.hypot(Math.max(x - a, 0, a - x - w), Math.max(y - b, 0, b - y - line)) <= r;
-            expect(ink.filter((point) => under(point))).toEqual([]);
+            expect(ink.filter((point) => under(point, clear))).toEqual([]);
             expect(dots.filter((dot) => dot.id !== id && under([dot.cx, dot.cy], dot.r)).map((dot) => dot.id)).toEqual([]);
             expect(names.filter((o) => o.id !== id && o.x < x + w && x < o.x + o.w && o.y < y + line && y < o.y + line)).toEqual([]);
           }
           // From the start, on the log axis, several have a place of their own. The latest
           // models are not among them: the column on the right names them.
           for (const { id } of names) expect(chart.groups.map(({ key }) => latestOf(key).id)).not.toContain(start.length ? "" : id);
-          const least = at === "side" ? (raw ? 4 : 2) : raw ? 2 : 3;
+          const least = at === "side" ? (raw ? 4 : 2) : raw ? 1 : 2;
           if (!start.length && !scale) expect(names.length).toBeGreaterThanOrEqual(least);
+          // Without its price, the name of a phone would say nothing twice.
+          if (at === "narrow") expect(new Set(names.map(({ text }) => text)).size).toBe(names.length);
         }
           }
     });

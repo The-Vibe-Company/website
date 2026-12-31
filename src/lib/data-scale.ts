@@ -87,13 +87,17 @@ const BEARABLE = 2 * MARK;
  */
 export function placeLabels(
   points: Anchor[],
-  { width, height, char = 6.7, line = 16, mark, path = [], others = [], sides = SIDES, slide, wider }: {
+  { width, height, char = 6.7, line = 16, mark, air = 0, clear = 2, path = [], others = [], sides = SIDES, slide, wider }: {
     width: number;
     height: number;
     char?: number;
     line?: number;
     /** Half the room a mark keeps for itself, in pixels: its own size by default. */
     mark?: number;
+    /** More room between a name and its own mark, in pixels. */
+    air?: number;
+    /** Half the room a line keeps for itself, in pixels. */
+    clear?: number;
     /** A drawn line the names should not sit on. */
     path?: { x: number; y: number }[];
     /** More of them, or marks that carry no name: a line of one point, `r` its room. */
@@ -129,7 +133,7 @@ export function placeLabels(
     for (let i = 1; i < drawn.length; i++) {
       const [a, b] = [drawn[i - 1], drawn[i]];
       for (let k = 1; k < 24; k++)
-        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, 2, 1);
+        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, clear, 1);
     }
   });
   const placed: Record<string, Side> = {};
@@ -137,8 +141,8 @@ export function placeLabels(
     a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   for (const p of px) {
     const w = p.text.length * char;
-    const offset = p.r + 2;
-    const corner = p.r * 0.7;
+    const offset = p.r + 2 + air;
+    const corner = p.r * 0.7 + air;
     const middle = slide ? Math.min(p.cx, width - w / 2) : p.cx;
     const boxes: Record<Side, Box> = {
       e: [p.cx + offset, p.cy - line / 2, p.cx + offset + w, p.cy + line / 2],
