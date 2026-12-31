@@ -10,7 +10,10 @@ type Marks = ReturnType<typeof useMarks>;
 /** How close, in pixels, the pointer has to be to pick a mark. */
 const REACH = 64;
 
-/** The mark nearest to the pointer. `flip` reads x from the top, y from the left. */
+/**
+ * The mark nearest to the pointer. `flip` reads x from the top, y from the left. A
+ * mark past the end of the axis has a column to itself: it says where it stands.
+ */
 export function nearest(
   e: PointerEvent<HTMLElement>,
   points: { id: string; x: number; y: number }[],
@@ -20,8 +23,11 @@ export function nearest(
   let best: string | null = null;
   let reach = REACH;
   for (const { id, x, y } of points) {
+    const own =
+      x > 100 &&
+      e.currentTarget.querySelector(`[data-mark="${CSS.escape(id)}"]`)?.getBoundingClientRect();
     const distance = Math.hypot(
-      box.left + ((flip ? y : x) / 100) * box.width - e.clientX,
+      (own ? own.left + own.width / 2 : box.left + ((flip ? y : x) / 100) * box.width) - e.clientX,
       box.top + ((flip ? x : 100 - y) / 100) * box.height - e.clientY,
     );
     if (distance < reach) {
@@ -135,6 +141,7 @@ export function Crosshair({
     <div
       aria-hidden
       className="dh-cross"
+      data-beyond={x > 100 || undefined}
       style={{ "--x": x, "--y": y } as CSSProperties}
     >
       <i hidden={!xText} />
@@ -161,6 +168,7 @@ export function Dot({
   off,
   faded,
   picked,
+  ring,
 }: {
   marks: Marks;
   id: string;
@@ -169,7 +177,8 @@ export function Dot({
   /** Diameter in pixels, for bubbles. */
   size?: number;
   shape?: string;
-  tone?: "focus" | "twin";
+  /** Focus, twin, or a lab: a tone of data.css. */
+  tone?: string;
   /** Where the name goes, on a wide and on a narrow plot. */
   side?: Side;
   narrow?: Side;
@@ -180,6 +189,8 @@ export function Dot({
   off?: boolean;
   faded?: boolean;
   picked?: boolean;
+  /** Where a line stops: a halo sets it apart. */
+  ring?: boolean;
 }) {
   return (
     <button
@@ -192,6 +203,8 @@ export function Dot({
       data-off={off || undefined}
       data-faded={faded || undefined}
       data-active={marks.active === id || undefined}
+      data-ring={ring || undefined}
+      data-beyond={x > 100 || undefined}
       data-side={side ?? "none"}
       data-narrow={narrow ?? "none"}
       style={

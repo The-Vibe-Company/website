@@ -1,11 +1,12 @@
-import { NARROW, axis, dayOf, yearly } from "@/lib/data-axis";
+import { axis, dayOf, yearly } from "@/lib/data-axis";
 import { calendarDate, monthNames } from "@/lib/data-format";
+import { GENERATIONS, fullName, generationOf } from "@/lib/data-generations";
 import { effectiveDates, type Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { frame, project } from "@/lib/data-scale";
-import { apiPrice, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
+import { apiPrice, labTone, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
-import type { HistoryPoint } from "../kit/History";
+import type { HistoryGroup, HistoryPoint } from "../kit/History";
 import { History } from "../live";
 import { Fig, N, Reads, type Section } from "../parts";
 
@@ -18,13 +19,21 @@ const LANDMARKS = [
   "prix-hist-44", // DeepSeek-V2
   "prix-12", // Claude Haiku 5.5
 ];
-/** Share of the chart kept past the last day, for the prices that have none. */
-const OFF = 0.1;
+/** The part of their names a phone has room for. */
+const SHORT: Record<string, string> = {
+  "prix-hist-01": "gpt-3.5",
+  "prix-hist-09": "4o-mini",
+  "prix-hist-44": "V2",
+  "prix-12": "Haiku 5.5",
+};
+/** Room two dates need on a phone, in percent of an axis that shares its width with the prices. */
+const NARROW = 35;
 
 /**
  * What a million tokens has cost since GPT-3.5. Past prices come from their own
  * chapter, today's from theirs: each provider's line runs from the first to the
- * second, and no price is written twice. A row added to the file is on the chart.
+ * second, and no price is written twice. A row added to the file is on the chart,
+ * once its model has a generation in data-generations.ts.
  */
 export function priceHistory(r: Reader): Section {
   const { t, fr } = r;
@@ -39,11 +48,7 @@ export function priceHistory(r: Reader): Section {
   const since = effectiveDates(r.data);
   const days = prices.flatMap((m) => since.get(m.id) ?? []).map(dayOf);
   const off = days.length < prices.length;
-  const known = frame(days, false, 0.015);
-  const domain = {
-    ...known,
-    max: known.min + (known.max - known.min) / (off ? 1 - OFF : 1),
-  };
+  const domain = frame(days, false, 0.015);
   const ends = [Math.min(...days), Math.max(...days)].map((day) => {
     const [year, month] = new Date(day * 86_400_000).toISOString().split("-");
     return {
@@ -56,7 +61,6 @@ export function priceHistory(r: Reader): Section {
   const clear = (at: number, room: number) => at - ends[0].at > room && ends[1].at - at > room;
   const time = {
     domain,
-    until: known.max,
     ticks: [
       ends[0],
       ...yearly(domain)
@@ -79,15 +83,19 @@ export function priceHistory(r: Reader): Section {
   }));
   const points = prices.map((m): HistoryPoint => ({
     row: r.sent.get(m.id)!,
+    of: fullName(generationOf(m.provider, m.model)),
     ...(apiPrice(m) && { since: since.get(m.id) }),
     ...(LANDMARKS.includes(m.id) && { landmark: true }),
-    ...(m.id === LANDMARKS[0] && { short: "gpt-3.5" }),
+    ...(SHORT[m.id] && { short: SHORT[m.id] }),
   }));
-  const providers = [...new Set(prices.map((m) => m.provider))].map((name) => ({
+  // In the order of the table: the longest rows of the filter share its first column.
+  const providers = Object.entries(GENERATIONS).map(([name, generations]): HistoryGroup => ({
     key: name,
     label: name,
     shape: r.shape(name),
+    tone: labTone(name),
     count: prices.filter((m) => m.provider === name).length,
+    generations: generations.map(({ lead, name }) => ({ lead, name })),
   }));
   const out = (id: string) => <N>{price(r.value(id, "valueOutput"))}</N>;
 
@@ -127,24 +135,15 @@ export function priceHistory(r: Reader): Section {
                   "Without a date, it stands to the right, off the axis. ",
                 )}
               {t(
-                "La ligne d’un fournisseur relie ses prix planchers successifs, puis rejoint le moins cher de ses tarifs actuels. Choisissez-en un pour lire tous ses modèles.",
-                "A provider’s line links its successive lowest prices, then ends on the cheapest of its current rates. Pick one to read all its models.",
+                "La ligne d’un fournisseur relie le premier prix connu de chaque génération, puis s’arrête à son dernier modèle daté, dont le prix est écrit au bout. Choisissez une ou plusieurs générations pour les comparer.",
+                "A provider’s line links the first known price of each generation, then stops at its latest dated model, whose price is written at the end. Pick one or more generations to compare them.",
               )}
             </>
           }
-          note={
-            <>
-              {t(
-                "En orange, des prix qui ont fait date, ou le fournisseur choisi.",
-                "In orange, prices that set a mark, or the provider you picked.",
-              )}
-              {off &&
-                t(
-                  " En pointillé, la ligne va vers un tarif sans date.",
-                  " Dotted, the line goes to a rate without a date.",
-                )}
-            </>
-          }
+          note={t(
+            "Si plusieurs modèles partagent ce premier jour, la ligne passe par le plus cher.",
+            "If several models share that first day, the line goes through the most expensive one.",
+          )}
         >
           <History
             fr={fr}

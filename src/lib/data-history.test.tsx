@@ -3,13 +3,15 @@ import { readFileSync } from "node:fs";
 import { isValidElement, type ComponentProps, type ElementType, type ReactElement } from "react";
 
 import { GET } from "@/app/api/data/[locale]/[file]/route";
+import { toggled } from "@/components/data/kit/History";
 import { Bill, Calendar, History, Lanes } from "@/components/data/live";
 import { Fig } from "@/components/data/parts";
 import { STORIES } from "@/components/data/stories";
 import { HISTORIES, build, parseCsv } from "../../scripts/data-history";
 import { dayOf } from "./data-axis";
 import { explorerRows } from "./data-explorer";
-import { calendarDate, capture, captureOf, noDay } from "./data-format";
+import { calendarDate, capture, captureOf, noDay, price } from "./data-format";
+import { GENERATIONS, fullName, generationOf } from "./data-generations";
 import {
   DATASETS,
   DATA_LICENSE,
@@ -23,7 +25,7 @@ import {
 import { reader } from "./data-reader";
 import { band, body, decoded, locales, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
-import { apiPrice, isDated, pastPrice } from "./data-viz";
+import { apiPrice, isDated, labTone, pastPrice } from "./data-viz";
 import { absoluteUrl } from "./site";
 
 /*
@@ -59,6 +61,12 @@ const only = <T extends ElementType>(node: unknown, type: T) => {
   const found = elements(node, type);
   expect(found).toHaveLength(1);
   return found[0].props;
+};
+
+/** The colour a lab wears on the drawings that follow it over the years. */
+const colourOf = (tone: string) => {
+  const css = readFileSync(new URL("../components/data/data.css", import.meta.url), "utf8");
+  return new RegExp(`\\.dh \\[data-tone="${tone}"\\] \\{\\s*--tone: ([^;]+);`).exec(css)?.[1];
 };
 
 describe("the spreadsheets of the history", () => {
@@ -175,23 +183,59 @@ describe("the spreadsheets of the history", () => {
     }
   });
 
+  test("give every model a generation, by its exact name: row by row, none is left out", () => {
+    const csv = file(PRICES, "history.csv");
+    const lines = parseCsv(csv);
+    expect(lines).toHaveLength(csv.match(/^prix-/gm)!.length);
+    const known = Object.entries(GENERATIONS).flatMap(([provider, all]) =>
+      all.flatMap(({ models }) => models.map((model) => `${provider}: ${model}`)),
+    );
+    // Each row of the file in both languages, then each price the two pages draw.
+    const written = lines.flatMap(({ provider, model, model_en }) =>
+      [model, model_en || model].map((name) => `${provider}: ${name}`),
+    );
+    const drawn = locales.flatMap((locale) =>
+      rows(dataset(PRICES, locale))
+        .filter((s) => apiPrice(s) || pastPrice(s))
+        .map(({ provider, model }) => `${provider}: ${model}`),
+    );
+    const used = [...new Set([...written, ...drawn])];
+    expect(used.filter((model) => !known.includes(model))).toEqual([]);
+    for (const { provider, model } of lines) expect(() => generationOf(provider, model)).not.toThrow();
+    // Listed once, and none for a model that is gone.
+    expect(known.toSorted()).toEqual(used.toSorted());
+    // The filter tells generations apart by their names alone.
+    const names = Object.values(GENERATIONS).flat().map(fullName);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  test("never guess a generation from the look of a name", () => {
+    expect(fullName(generationOf("OpenAI", "gpt-4o-mini"))).toBe("GPT-4o");
+    expect(fullName(generationOf("OpenAI", "gpt-4.1-nano"))).toBe("GPT-4.1");
+    expect(fullName(generationOf("Anthropic", "Claude Haiku 5.5"))).toBe("Claude 5");
+    // Close to a known name is not enough, nor is the right name at another provider.
+    expect(() => generationOf("OpenAI", "gpt-4o-max")).toThrow("data-generations.ts");
+    expect(() => generationOf("Google", "gpt-4o-mini")).toThrow("data-generations.ts");
+    expect(() => generationOf("Un nouveau labo", "gpt-4o-mini")).toThrow("data-generations.ts");
+    const csv = file(PRICES, "history.csv");
+    const unknown = csv.replace("OpenAI,gpt-4o-mini,", "OpenAI,gpt-4o-max,");
+    expect(unknown).not.toBe(csv);
+    expect(() => build(PRICES, "fr", unknown, file(PRICES, "fr.json"))).toThrow("data-generations.ts");
+  });
+
   test("reach the charts with a new line, and nothing else to write", () => {
-    const [head, sample] = file(PRICES, "history.csv").split("\n");
-    const columns = head.split(",");
-    const added = Object.fromEntries(columns.map((name, i) => [name, parseCsv(`${head}\n${sample}`)[0][name] ?? i]));
-    const line = columns
-      .map((name) => ({ ...added, id: "prix-hist-999", provider: "Google", effective_date: "2023-12-13" })[name])
-      .map((cell) => `"${String(cell).replaceAll('"', '""')}"`)
-      .join(",");
+    const csv = file(PRICES, "history.csv").trimEnd();
+    const model = csv.split("\n").find((line) => line.startsWith("prix-hist-31,Google,"))!;
+    const line = model.replace("prix-hist-31,", "prix-hist-999,").replace("2025-02-05", "2023-12-13");
     for (const locale of locales) {
-      const json = file(PRICES, `${locale}.json`);
-      const next = JSON.parse(build(PRICES, locale, `${file(PRICES, "history.csv").trimEnd()}\n${line}\n`, json));
+      const next = JSON.parse(build(PRICES, locale, `${csv}\n${line}\n`, file(PRICES, `${locale}.json`)));
       const data = dataset(PRICES, locale);
       expect(next.statsCount).toBe(data.statsCount + 1);
       const chart = (from: Data) => only(story(from).map(({ body }) => body), History);
       const [before, after] = [chart(data), chart({ ...data, chapters: next.chapters })];
       expect(after.points).toHaveLength(before.points.length + 1);
-      expect(after.points.find(({ row }) => row.id === "prix-hist-999")!.row.effectiveDate).toBe("2023-12-13");
+      const added = after.points.find(({ row }) => row.id === "prix-hist-999")!;
+      expect([added.row.effectiveDate, added.of]).toEqual(["2023-12-13", "Gemini 2.0"]);
       const google = (of: typeof before) => of.groups.find(({ key }) => key === "Google")!.count!;
       expect(google(after)).toBe(google(before) + 1);
     }
@@ -277,6 +321,11 @@ for (const locale of locales) {
       );
       expect(groups.length).toBeGreaterThanOrEqual(8);
       expect(new Set(groups.map(({ shape }) => shape)).size).toBe(groups.length);
+      // A colour goes with the provider, whatever its place in the list.
+      expect(groups.map(({ tone }) => tone)).toEqual(groups.map(({ key }) => labTone(key)));
+      const colours = groups.map(({ tone }) => colourOf(tone));
+      expect(colours).not.toContain(undefined);
+      expect(new Set(colours).size).toBe(groups.length);
       const days = effectiveDates(data);
       const all = new Map([...past, ...current].map((s) => [s.id, s]));
       const dayAt = ({ row, since }: (typeof points)[number]) => since ?? row.effectiveDate ?? "";
@@ -284,7 +333,8 @@ for (const locale of locales) {
         const { row } = point;
         const s = all.get(row.id)!;
         expect(dayAt(point)).toBe(days.get(s.id) ?? "");
-        if (dayAt(point)) expect(dayOf(dayAt(point))).toBeWithin(time.domain.min, time.until);
+        if (dayAt(point)) expect(dayOf(dayAt(point))).toBeWithin(time.domain.min, time.domain.max);
+        expect(point.of).toBe(fullName(generationOf(s.provider, s.model)));
         expect(measures.map(({ key }) => row[key])).toEqual([s.valueOutput, s.valueInput]);
         expect([row.model, row.provider, row.note]).toEqual([s.model, s.provider, s.note]);
       }
@@ -304,53 +354,164 @@ for (const locale of locales) {
         expect(measures[0].scales[i].domain).toEqual(measures[1].scales[i].domain);
     });
 
-    test("give each provider a line through its lows, down to its cheapest current price", () => {
-      const chart = only(chapter.body, History);
+    const chart = only(chapter.body, History);
+    type Point = (typeof chart.points)[number];
+    const dayAt = ({ row, since }: Point) => since ?? row.effectiveDate ?? "";
+    const both = ({ row }: Point) => row.valueInput! + row.valueOutput!;
+    /** The dated prices of a provider, day by day, the dearest last. */
+    const dated = (provider: string) =>
+      chart.points
+        .filter((point) => point.row.provider === provider && dayAt(point))
+        .toSorted((a, b) => dayAt(a).localeCompare(dayAt(b)) || both(a) - both(b));
+    const spot = (html: string, { row }: Point) => {
+      const [, x, y] = new RegExp(`data-mark="${row.id}"[^>]*--x:([\\d.]+);--y:([\\d.]+)`).exec(html)!;
+      return { x: Number(x), y: Number(y), at: `${x} ${+(100 - Number(y)).toFixed(2)}` };
+    };
+    /** What is written past the end of the axis, from the first line to the last. */
+    const readings = (html: string) =>
+      [...html.matchAll(/<span aria-hidden="true" class="dh-history-end" ([^>]*)style="--y:([\d.]+)">(.*?)<\/span><\/span>/g)].map(
+        ([, traits, y, words]) => ({
+          traits,
+          y: Number(y),
+          text: decoded(words.replace(/<\/b>/g, " ").replace(/<[^>]+>/g, "")),
+          // A phone leaves out what stands between <i> tags.
+          phone: decoded(words.replace(/<i>.*?<\/i>/g, "").replace(/<[^>]+>/g, "|")).split("|").filter(Boolean),
+        }),
+      );
+
+    test("give each provider a line through its generations, up to its latest model", () => {
       for (const measures of [chart.measures, chart.measures.toReversed()]) {
         const [{ key, scales }] = measures;
         const html = render(<History {...chart} measures={measures} />, locale);
         const svg = html.split('class="dh-canvas"')[1].split("</svg>")[0];
-        const drawn = svg.split('<path class="dh-history-line"').slice(1).map((path) => ({
-          gap: path.includes("data-gap"),
-          d: /\bd="([^"]+)"/.exec(path)![1],
-        }));
-        const lines = drawn.filter(({ gap }) => !gap);
-        const gaps = drawn.filter(({ gap }) => gap).map(({ d }) => d);
-        expect(lines).toHaveLength(chart.groups.length);
-        type Point = (typeof chart.points)[number];
-        const day = ({ row, since }: Point) => since ?? row.effectiveDate ?? "";
-        const cost = ({ row }: Point) => row[key]!;
-        const spot = (point: Point) => {
-          const [, x, y] = new RegExp(`data-mark="${point.row.id}"[^>]*--x:([\\d.]+);--y:([\\d.]+)`).exec(html)!;
-          expect(Number(y)).toBe(project(cost(point), scales[0].domain));
-          if (day(point)) expect(Number(x)).toBe(project(dayOf(day(point)), chart.time.domain));
-          // Counted from the top, to the hundredth: a line weighs what it shows.
-          return `${x} ${+(100 - Number(y)).toFixed(2)}`;
-        };
-        const end = Math.max(...chart.points.map((point) => Number(spot(point).split(" ")[0])));
-        const dashed = lines.flatMap(({ d }, i) => {
-          const own = chart.points
-            .filter(({ row }) => row.provider === chart.groups[i].key)
-            .toSorted((a, b) => day(a).localeCompare(day(b)) || cost(a) - cost(b));
-          // A tie goes to the price whose day is known.
-          const [cheapest] = own
-            .filter(({ row }) => row.kind === "api")
-            .toSorted((a, b) => cost(a) - cost(b) || Number(!day(a)) - Number(!day(b)));
-          // Before it, each dated price that no earlier one had reached.
-          const known = own.filter(day);
-          const lows = known.filter(
-            (point, at) =>
-              (!day(cheapest) || day(point) < day(cheapest)) &&
-              known.slice(0, at).every((past) => cost(point) < cost(past)),
+        const paths = [...svg.matchAll(/<path data-tone="([^"]+)"( data-past="true")? d="([^"]+)"/g)];
+        for (const { key: provider, tone } of chart.groups) {
+          const own = dated(provider);
+          for (const point of own) {
+            const { x, y } = spot(html, point);
+            expect(x).toBe(project(dayOf(dayAt(point)), chart.time.domain));
+            expect(y).toBe(project(point.row[key]!, scales[0].domain));
+          }
+          const start = new Map(own.toReversed().map((point) => [point.of, dayAt(point)]));
+          // One corner on each day a generation starts, at the dearest of its models.
+          const corners = [...new Set(own.map(dayAt))].flatMap(
+            (day) => own.findLast((point) => dayAt(point) === day && start.get(point.of) === day) ?? [],
           );
-          expect(lows[0].row.kind).toBe("api-history");
-          const path = lows.map(spot).join("L");
-          // No day is known for the last step: it is dashed, and the line goes on from there.
-          expect(d).toBe(`M${path}${day(cheapest) ? "L" : "M"}${spot(cheapest)}H${end}`);
-          return day(cheapest) ? [] : [`M${spot(lows.at(-1)!)}L${spot(cheapest)}`];
-        });
-        expect(gaps).toEqual(dashed);
+          const latest = own.at(-1)!;
+          expect(latest.row.kind).toBe("api");
+          const path = [...new Set([...corners, latest])].map((point) => spot(html, point).at);
+          expect(path.length).toBeGreaterThanOrEqual(3);
+          expect(paths.filter(([, of]) => of === tone).map(([, , past = "", d]) => past + d)).toEqual([
+            `M${path.join("L")}`,
+            // Then to the end of the axis, where its price is written.
+            `M${path.at(-1)}H100`,
+          ]);
+        }
+        expect(paths).toHaveLength(2 * chart.groups.length);
       }
+    });
+
+    test("write the current price of each latest model on the chart, no tooltip needed", () => {
+      const fr = locale === "fr";
+      const currency = chart.currency;
+      for (const measures of [chart.measures, chart.measures.toReversed()])
+        for (const scales of [0, 1]) {
+          // The log axis, then the linear one, where the prices of today crowd.
+          const view = measures.map((m) => ({ ...m, scales: [m.scales[scales]] }));
+          const html = render(<History {...chart} measures={view} />, locale);
+          const written = readings(html);
+          expect(written).toHaveLength(chart.groups.length);
+          chart.groups.forEach(({ key, tone }, i) => {
+            const latest = dated(key).at(-1)!;
+            const amount = price(latest.row[measures[0].key]!, fr, { currency, min: 2, max: 3 });
+            expect(written[i].text).toBe(`${amount} ${latest.row.model}`);
+            // Filled in the colour of the provider: an outline is for past prices.
+            expect(written[i].traits).toBe(`data-tone="${tone}" `);
+            const ring = new RegExp(`<button[^>]*data-mark="${latest.row.id}"[^>]*>`).exec(html)![0];
+            expect(ring).toContain('data-ring="true"');
+          });
+          expect(html.match(/data-ring="true"/g)).toHaveLength(chart.groups.length);
+          // On the shortest plot, 430px, a price and its model take 32px. The lowest
+          // one stays above the axis.
+          const heights = written.map(({ y }) => y).toSorted((a, b) => a - b);
+          expect(heights[0]).toBeGreaterThanOrEqual(6);
+          expect(heights.at(-1)!).toBeLessThanOrEqual(100);
+          for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
+          // On a phone they have 66px: 11px of mono takes 6.6 a character, of sans about 6.
+          for (const { phone } of written) {
+            const [amount, name] = phone;
+            expect(amount.length * 6.6 + 11).toBeLessThanOrEqual(66);
+            expect(name.length * 6).toBeLessThanOrEqual(66);
+          }
+        }
+    });
+
+    test("offer each generation as a filter, on the line of its provider", () => {
+      const html = render(<History {...chart} />, locale);
+      const [filters] = html.split('<div class="dh-picks-rows">')[1].split('<div class="dh-plot');
+      const text = (words: string) => decoded(words.replace(/<small>.*?<\/small>|<[^>]+>/g, ""));
+      const lines = filters.split('<div role="group"').slice(1);
+      expect(lines.map((line) => /aria-label="([^"]*)"/.exec(line)![1])).toEqual(chart.groups.map(({ key }) => key));
+      expect(chart.groups.map(({ key }) => key)).toEqual(Object.keys(GENERATIONS));
+      lines.forEach((line, i) => {
+        const buttons = [...line.matchAll(/<button type="button" aria-pressed="(\w+)">(.*?)<\/button>/g)];
+        const { key, count } = chart.groups[i];
+        expect(buttons.map(([, , words]) => text(words))).toEqual([key, ...GENERATIONS[key].map(fullName)]);
+        expect(new Set(buttons.map(([, pressed]) => pressed))).toEqual(new Set(["false"]));
+        expect(line).toContain(`<small>${count}</small>`);
+        // A filter that would show nothing is not offered.
+        for (const generation of GENERATIONS[key].map(fullName))
+          expect(chart.points.some(({ of }) => of === generation)).toBe(true);
+      });
+      // Nothing picked, everything shows, and the button that says so is there already.
+      const all = locale === "fr" ? "Tout afficher" : "Show all";
+      expect(html).toContain(`<button type="button" aria-pressed="true">${all}</button>`);
+    });
+
+    test("bring forward the generations picked, one or several, and nothing else", () => {
+      const start = ["GPT-4", "Claude 4", "Claude 5"];
+      const html = render(<History {...chart} start={start} />, locale);
+      const pressed = [...html.matchAll(/aria-pressed="(true|mixed)">(.*?)<\/button>/g)].map(([, state, words]) => [
+        state,
+        decoded(words.replace(/<small>.*?<\/small>|<[^>]+>/g, "")),
+      ]);
+      expect(pressed.filter(([, name]) => name !== chart.measures[0].label && name !== "Log")).toEqual([
+        ["mixed", "OpenAI"],
+        ["true", "GPT-4"],
+        ["mixed", "Anthropic"],
+        ["true", "Claude 4"],
+        ["true", "Claude 5"],
+      ]);
+      for (const { row, of } of chart.points) {
+        const [button] = new RegExp(`<button[^>]*data-mark="${row.id}"[^>]*>`).exec(html)!;
+        expect(button.includes("disabled")).toBe(!start.includes(of));
+      }
+      // The last price of each: past for GPT-4, on an outline, current for Claude. Then
+      // the models picked that have no day, beside their column.
+      const written = readings(html);
+      const loose = chart.points.filter((point) => start.includes(point.of) && !dayAt(point));
+      expect(loose.length).toBeGreaterThan(0);
+      const last = dated("OpenAI").findLast(({ of }) => of === "GPT-4")!;
+      expect(written.map(({ traits }) => traits)).toEqual([
+        'data-tone="openai" data-past="true" ',
+        'data-tone="anthropic" ',
+        ...loose.map(() => 'data-tone="anthropic" data-loose="true" '),
+      ]);
+      expect(written[0].text).toEndWith(` ${last.row.model}`);
+      for (const { row } of loose) expect(written.some(({ text }) => text.endsWith(` ${row.model}`))).toBe(true);
+      const heights = written.map(({ y }) => y).toSorted((a, b) => a - b);
+      for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
+      // The course of every provider stays behind, as a hairline.
+      expect(html.match(/data-back="true"/g)).toHaveLength(chart.groups.length);
+    });
+
+    test("pick and let go one generation, or all those of a provider", () => {
+      const openai = GENERATIONS.OpenAI.map(fullName);
+      expect(toggled([], ["GPT-4"])).toEqual(["GPT-4"]);
+      expect(toggled(["GPT-4"], ["Claude 3"])).toEqual(["GPT-4", "Claude 3"]);
+      expect(toggled(["GPT-4", "Claude 3"], ["GPT-4"])).toEqual(["Claude 3"]);
+      expect(toggled(["Claude 3", "GPT-4"], openai).toSorted()).toEqual(["Claude 3", ...openai].toSorted());
+      expect(toggled(["Claude 3", ...openai], openai)).toEqual(["Claude 3"]);
     });
 
     test("never give a day to a price that has none", () => {
@@ -359,14 +520,13 @@ for (const locale of locales) {
       const undated = [...past, ...current].filter(({ id }) => !days.has(id));
       const words = noDay(locale === "fr");
       const own = band(render(body(data.slug, locale), locale), chapter.id);
-      const chart = only(chapter.body, History);
-      const edge = project(chart.time.until, chart.time.domain);
       const dates = locale === "fr" ? /Date d’effet|\d{4}-\d{2}|\b20\d{2}\b/ : /Effective date|\d{4}-\d{2}|\b20\d{2}\b/;
       const spots = undated.map(({ id, kind, note }) => {
         const [button] = new RegExp(`<button[^>]*data-mark="${id}"[^>]*>`).exec(own)!;
         const [, x, y] = /--x:([\d.]+);--y:([\d.]+)/.exec(button)!;
         // Past the end of the axis, and it says why, or nothing at all.
-        expect(Number(x)).toBeGreaterThan(edge);
+        expect(Number(x)).toBeGreaterThan(100);
+        expect(button).toContain('data-beyond="true"');
         const label = decoded(/aria-label="([^"]*)"/.exec(button)![1]).replace(note, "");
         if (kind === "api") expect(label).not.toMatch(dates);
         else expect(label).toContain(words);
@@ -389,12 +549,14 @@ for (const locale of locales) {
     });
 
     test("name every milestone, on a computer and on a phone", () => {
-      const chart = only(chapter.body, History);
+      const milestones = chart.points.filter(({ landmark }) => landmark);
+      expect(milestones.length).toBeGreaterThanOrEqual(6);
       for (const measures of [chart.measures, chart.measures.toReversed()]) {
         const html = render(<History {...chart} measures={measures} />, locale);
-        const named = [...html.matchAll(/<button[^>]*data-tone="focus"[^>]*>/g)].map(([button]) => button);
-        expect(named.length).toBeGreaterThanOrEqual(6);
-        for (const button of named) expect(button).not.toMatch(/data-(side|narrow)="none"/);
+        for (const { row } of milestones) {
+          const [button] = new RegExp(`<button[^>]*data-mark="${row.id}"[^>]*>`).exec(html)!;
+          expect(button).not.toMatch(/data-(side|narrow)="none"/);
+        }
       }
     });
 
@@ -403,10 +565,13 @@ for (const locale of locales) {
       const { question, description } = data.chapters.at(-1)!;
       for (const words of [question, description]) expect(html).toContain(words);
       for (const words of locale === "fr"
-        ? ["Sortie", "Entrée", "Log", "Linéaire", "Fournisseurs"]
-        : ["Output", "Input", "Log", "Linear", "Providers"])
+        ? ["Sortie", "Entrée", "Log", "Linéaire", "Fournisseurs et générations", "Tout afficher"]
+        : ["Output", "Input", "Log", "Linear", "Providers and generations", "Show all"])
         expect(html).toContain(words);
-      expect(html.match(/data-tone="focus"/g)!.length).toBeGreaterThanOrEqual(6);
+      // Each name in full, whatever a narrow screen shows of it.
+      const text = html.split("<table>")[0].replace(/<\/?i>/g, "");
+      for (const { landmark, row } of chart.points) if (landmark) expect(text).toContain(`<span>${row.model}<b>`);
+      for (const { key } of chart.groups) expect(text).toContain(`<span>${dated(key).at(-1)!.row.model}</span>`);
       const table = html.split("<table>")[1];
       for (const s of [...past, ...current]) {
         expect(table).toContain(`<a href="#${s.id}"`);

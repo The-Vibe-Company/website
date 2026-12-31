@@ -151,6 +151,7 @@ export function Tip({
       aria-hidden
       data-h={plotted ? (x > 54 ? "left" : "right") : undefined}
       data-v={plotted ? (y > 50 ? "below" : "above") : undefined}
+      data-beyond={(plotted && x > 100) || undefined}
       style={
         plotted ? ({ "--x": x, "--y": y } as CSSProperties) : undefined
       }

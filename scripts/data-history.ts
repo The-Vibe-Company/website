@@ -10,11 +10,13 @@
  *   bun run data-history:build
  *
  * The charts read their dates, models and counts from the JSON, so no code
- * changes. Only a lab seen for the first time asks for more: its country, in
- * `LABS` below, and past the twelfth a slot in the filters of the timeline
- * (`LABS` in `timeline/Filters.tsx`, then `timeline.css`). `--check` writes
- * nothing and fails when a file is behind its spreadsheet; the test suite does
- * the same.
+ * changes, but for two names nobody can guess. A model seen for the first time in
+ * the prices asks for its generation, in `src/lib/data-generations.ts`: the script
+ * stops until it has one. A lab seen for the first time asks for its country, in
+ * `LABS` below, for a colour in `data.css`, and past the twelfth for a slot in the
+ * filters of the timeline (`LABS` in `timeline/Filters.tsx`, then `timeline.css`).
+ * `--check` writes nothing and fails when a file is behind its spreadsheet; the
+ * test suite does the same.
  *
  * - `id` is for good: a new line takes the next free number (prix-hist-56,
  *   rel-73) and may stand anywhere, the script puts the points in order.
@@ -35,6 +37,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { capture, captureOf, longDate, noDay, price } from "../src/lib/data-format";
+import { generationOf } from "../src/lib/data-generations";
 
 const SITE = "https://www.thevibecompany.co";
 const LOCALES = ["fr", "en"] as const;
@@ -219,6 +222,9 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
     file.chapters.flatMap((c) => c.stats).filter((s) => s.kind === "api").map((s) => [s.id, s]),
   );
   const isCurrent = (line: Line) => !line.id.startsWith("prix-hist-");
+  // The chart draws a line through the generations: every model needs its own.
+  for (const { provider, model, model_en } of lines)
+    for (const name of [model, model_en || model]) generationOf(provider, name);
   for (const line of sorted.filter(isCurrent)) {
     const row = current.get(line.id);
     const same =

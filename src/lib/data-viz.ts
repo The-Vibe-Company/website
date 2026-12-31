@@ -3,7 +3,8 @@ import type { ParetoStat, Stat } from "./data-hub";
 
 /**
  * Marker of each provider. The shape carries the name, so colour is free to
- * say what matters in a chart.
+ * say what matters in a chart. Two drawings follow the labs over time and give
+ * them a colour as well: see `labTone`.
  */
 const SHAPES: Record<string, string> = {
   OpenAI: "circle",
@@ -37,6 +38,9 @@ export const lastRead = (rows: { checkedAt: string }[]) =>
 
 /** One lab under the names its rows give it: Google and Google DeepMind, xAI and its parent. */
 export const labName = (provider: string) => provider.replace(/ (DeepMind|\(.*\))$/, "");
+/** The tone of a lab in data.css: "mistral-ai", "z-ai". Google DeepMind wears Google's. */
+export const labTone = (provider: string) =>
+  labName(provider).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 /** A name without its parentheses. */
 export const short = (name: string) => name.replace(/ \(.*\)$/, "");
 /** Day of a release, held as a number: 20260129. */

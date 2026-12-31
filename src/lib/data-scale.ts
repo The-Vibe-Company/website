@@ -73,8 +73,11 @@ type Anchor = {
   r?: number;
   /** Shown even over lines or lone marks, when no side is free. */
   must?: boolean;
-};/** What a name that must show can cover: two marks, or one and a few lines. */
-const BEARABLE = 8;
+};
+/** What it costs a name to cover a mark, a line being 1. */
+const MARK = 4;
+/** What a name that must show can cover: two marks, or one and a few lines. */
+const BEARABLE = 2 * MARK;
 
 /**
  * Greedy label placement for a scatter plot: each name takes the first free
@@ -84,7 +87,7 @@ const BEARABLE = 8;
  */
 export function placeLabels(
   points: Anchor[],
-  { width, height, char = 6.7, line = 16, mark, path = [], others = [], sides = SIDES, slide }: {
+  { width, height, char = 6.7, line = 16, mark, path = [], others = [], sides = SIDES, slide, wider }: {
     width: number;
     height: number;
     char?: number;
@@ -93,11 +96,13 @@ export function placeLabels(
     mark?: number;
     /** A drawn line the names should not sit on. */
     path?: { x: number; y: number }[];
-    /** More of them, or marks that carry no name: a line of one point. */
-    others?: { x: number; y: number }[][];
+    /** More of them, or marks that carry no name: a line of one point, `r` its room. */
+    others?: { x: number; y: number; r?: number }[][];
     sides?: Side[];
     /** A name above or below its mark moves left to stay on the plot. */
     slide?: boolean;
+    /** The plot can be wider than that: a mark hidden beside another then comes out. */
+    wider?: boolean;
   },
 ) {
   type Box = [number, number, number, number];
@@ -111,16 +116,16 @@ export function placeLabels(
   const taken: { id: string; box: Box; cost: number }[] = px.map((p) => ({
     id: p.id,
     box: around(p.cx, p.cy, mark ?? p.r),
-    cost: 4,
+    cost: MARK,
   }));
-  [path, ...others].forEach((drawn, n) => {
+  [path, ...others].forEach((drawn: { x: number; y: number; r?: number }[], n) => {
     // Marks that share a spot are one for the eye: they count once.
     const id = drawn.length === 1 ? `spot ${drawn[0].x} ${drawn[0].y}` : `other ${n}`;
     const block = (at: { x: number; y: number }, r: number, cost: number) => {
       const [x, y] = [(at.x / 100) * width, height - (at.y / 100) * height];
       taken.push({ id, box: around(x, y, r), cost });
     };
-    if (drawn.length === 1) block(drawn[0], mark ?? 7, 4);
+    if (drawn.length === 1) block(drawn[0], drawn[0].r ?? mark ?? 7, MARK);
     for (let i = 1; i < drawn.length; i++) {
       const [a, b] = [drawn[i - 1], drawn[i]];
       for (let k = 1; k < 24; k++)
@@ -152,9 +157,13 @@ export function placeLabels(
     // Only what stands around the point can be in the way of its name.
     const reach = around(p.cx, p.cy, offset + w + line);
     const near = taken.filter((t) => t.id !== p.id && hits(reach, t.box));
+    // Up to the middle of its own mark, where another one can hide.
+    const whole = ([left, top, right, bottom]: Box): Box =>
+      wider ? [Math.min(left, p.cx), top, Math.max(right, p.cx), bottom] : [left, top, right, bottom];
     // A line counts once, however long it runs under the name: less than a mark.
     const covers = (side: Side) => {
-      const under = near.filter((t) => hits(boxes[side], t.box));
+      const box = boxes[side];
+      const under = near.filter((t) => hits(t.cost === MARK ? whole(box) : box, t.box));
       return [...new Map(under.map((t) => [t.id, t.cost])).values()].reduce((a, b) => a + b, 0);
     };
     let best = inside.find((side) => !covers(side));

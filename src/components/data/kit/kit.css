@@ -169,12 +169,11 @@
   filter: drop-shadow(0 0 0 var(--raise));
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.dh-dot[data-tone="focus"] {
-  color: var(--focus);
-  z-index: 2;
+.dh-dot[data-tone] {
+  color: var(--tone);
 }
-.dh-dot[data-tone="twin"] {
-  color: var(--twin);
+.dh-dot[data-tone="focus"] {
+  z-index: 2;
 }
 .dh-dot[data-active] {
   z-index: 5;
@@ -503,112 +502,345 @@
   color: var(--muted-foreground);
 }
 
-/* Prices over the years: a line per provider, named where it ends */
+/* Prices over the years: a line per provider, its latest price where it ends */
 .dh-history .dh-plot-box {
-  margin-left: 3.7rem;
-  margin-right: 7.2rem;
-  --sides: 10.9rem;
+  --gutter: 3.7rem;
+  /* Past the axis: the prices the lines lead to, then the column of those without a day. */
+  --lead: 1.5rem;
+  --tags: 9.75rem;
+  --strip: 4.5rem;
+  --sides: calc(var(--gutter) + var(--tags) + var(--strip));
+  margin: 0.75rem calc(var(--tags) + var(--strip)) 1.9rem var(--gutter);
+  border-left: 0;
+  border-bottom-color: var(--line);
 }
-/* A name above or below its mark moves left to stay on the plot. */
+/* Dotted rules at the height of each price of the axis, quieter than any line. */
+.dh-history .dh-tick-y::before {
+  left: calc(100% + 0.55rem);
+  width: calc(100cqw - var(--sides));
+  background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 5px);
+  opacity: 0.5;
+}
+.dh-history .dh-canvas path {
+  stroke: var(--tone);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.dh-history[data-picked] .dh-canvas path {
+  stroke-width: 2.25;
+}
+/* The course of a provider, behind the generations picked. */
+.dh-history .dh-canvas path[data-back] {
+  stroke-width: 1;
+  opacity: 0.3;
+}
+/* From a past price to its reading: no line goes there. */
+.dh-history .dh-canvas path[data-past] {
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+}
+.dh-history .dh-dot .dh-glyph {
+  width: 13px;
+  height: 13px;
+}
+.dh-history .dh-dot:is([data-faded], [data-off]):not([data-active]) .dh-glyph {
+  opacity: 0.6;
+  transform: scale(0.62);
+}
+.dh-history .dh-dot[data-off] {
+  opacity: 0.3;
+}
+/* Where a line stops: a halo around the mark. */
+.dh-history .dh-dot[data-ring] {
+  z-index: 3;
+}
+.dh-history .dh-dot[data-ring]::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  border: 1px solid var(--tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 28%, transparent);
+}
+/* A name above or below its mark moves left to stay on the plot. No line shows
+   through a name. */
 .dh-history .dh-dot > span {
   --slide: min(0px, (100cqw - var(--sides)) * (100 - var(--x)) / 100 - 50%);
+  padding-inline: 0.15rem;
+  background: color-mix(in srgb, var(--raise) 80%, transparent);
 }
 .dh-history .dh-dot:is([data-side="n"], [data-side="s"]) > span {
   translate: var(--slide);
 }
-.dh-history .dh-dot i {
+.dh-history :is(.dh-dot, .dh-history-end) i {
   font-style: normal;
 }
-.dh-history-line {
-  stroke: var(--peer);
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-  opacity: 0.75;
-  transition: opacity 220ms;
-}
-.dh-history-line[data-tone] {
-  stroke: var(--tone);
-  stroke-width: 2.25;
-  opacity: 1;
-}
-/* No date is known for where it goes. */
-.dh-history-line[data-gap] {
-  stroke-dasharray: 2 5;
-}
-.dh-history-line[data-off] {
-  opacity: 0;
-}
-/* Prices without a day stand off the axis, past its end. */
-.dh-history-off {
+/* From the last day to the price, which may have had to move. */
+.dh-history-leads {
   position: absolute;
-  inset: 0 0 0 calc(var(--x) * 1%);
-  display: flex;
-  justify-content: flex-end;
-  font: var(--small)/1 var(--mono);
-  color: var(--muted-foreground);
-  white-space: nowrap;
-  pointer-events: none;
+  inset: 0 auto 0 100%;
+  width: var(--lead);
 }
-.dh-history-off::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-left: 1px dashed var(--tick);
-}
-/* From the last day to the name, which may have had to move. */
-.dh-history-lead {
-  stroke: var(--tick);
+.dh-history :is(.dh-history-leads, .dh-history-off) .dh-canvas path {
   stroke-width: 1;
 }
 .dh-history-end {
   position: absolute;
-  left: calc(100% + 0.35rem);
+  left: calc(100% + var(--lead));
   bottom: calc(var(--y) * 1%);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  transform: translateY(50%);
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  /* The stem meets the price, its first line. */
+  transform: translateY(calc(100% - 0.6rem));
+  font-size: 0.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   white-space: nowrap;
+  color: var(--foreground);
   pointer-events: none;
-  color: var(--peer);
-}
-.dh-history-end[data-tone] {
-  color: var(--tone);
-}
-.dh-history-end .dh-glyph {
-  width: 12px;
-  height: 12px;
+  z-index: 1;
 }
 .dh-history-end b {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.015em;
-  color: var(--soft-foreground);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.35rem;
+  background: var(--tone);
+  color: #0c0c0d;
+  font: 500 var(--small)/1 var(--mono);
+  letter-spacing: -0.03em;
 }
-.dh-history-end[data-tone] b {
-  font-weight: 600;
+.dh-history-end[data-past] b {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--tone);
   color: var(--foreground);
 }
-/* A phone keeps the sign: the names are in the filter above. */
+.dh-history-end .dh-glyph {
+  width: 9px;
+  height: 9px;
+}
+/* A price without a day, once picked, on the side of its column. */
+.dh-history-end[data-loose] {
+  left: auto;
+  right: calc(0.3rem - var(--tags));
+  justify-items: end;
+  background: var(--raise);
+}
+.dh-history-end[data-loose] b {
+  padding: 0;
+  background: none;
+  color: var(--foreground);
+}
+.dh-history-end[data-loose] .dh-glyph {
+  display: none;
+}
+.dh-history-off {
+  position: absolute;
+  inset: 0 auto 0 calc(100% + var(--tags));
+  width: var(--strip);
+  border-left: 1px dashed var(--tick);
+  pointer-events: none;
+}
+.dh-history-off > span {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  font: var(--small)/1.4 var(--mono);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.dh-history .dh-dot[data-beyond] {
+  left: calc(100% + var(--tags) + var(--strip) * (var(--x) - 100) / 100);
+}
+.dh-history .dh-cross[data-beyond] i:nth-child(2) {
+  width: calc(100% + var(--tags) + var(--strip) * (var(--x) - 100) / 100);
+}
+.dh-history .dh-tip[data-beyond] {
+  right: calc(1.4rem - var(--tags) - var(--strip) * (var(--x) - 100) / 100);
+}
+@container (min-width: 60rem) {
+  .dh-history .dh-plot-box {
+    --lead: 1.75rem;
+    --tags: 15rem;
+  }
+  .dh-history-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transform: translateY(50%);
+    font-size: 0.8125rem;
+  }
+  .dh-history-end[data-loose] {
+    flex-direction: row-reverse;
+  }
+}
+/* A phone leaves the brand out of a long name: the colour tells it. */
 @container (max-width: 700px) {
   .dh-history .dh-plot-box {
-    margin-left: 3.1rem;
-    margin-right: 1.7rem;
-    --sides: 4.8rem;
+    --gutter: 3rem;
+    --lead: 0.6rem;
+    --tags: 4.75rem;
+    --strip: 1.6rem;
+    height: clamp(31.25rem, 62vh, 36rem);
   }
   .dh-history .dh-dot[data-side] > span {
+    font-size: 0.6875rem;
     translate: none;
   }
   .dh-history .dh-dot:is([data-narrow="n"], [data-narrow="s"]) > span {
     translate: var(--slide);
   }
-  .dh-history :is(.dh-history-end, .dh-dot > span) :is(b, i) {
+  .dh-history .dh-dot > span b,
+  .dh-history :is(.dh-history-end, .dh-dot > span) i,
+  .dh-history-end .dh-glyph {
     display: none;
   }
-  /* The column is narrower than its name: the line starts under it. */
-  .dh-history-off::before {
-    top: 1.25rem;
+  .dh-history-end {
+    gap: 0.1rem;
+    font-size: 0.6875rem;
+  }
+  .dh-history-end > span {
+    max-width: calc(var(--tags) - var(--lead));
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* On top of the prices too: a tooltip needs the whole width. */
+  .dh-history .dh-tip:is([data-h], [data-beyond]) {
+    left: calc(0px - var(--gutter));
+    right: calc(0px - var(--tags) - var(--strip));
+  }
+}
+
+/* The filter of the generations, one line per provider: it is the legend too */
+.dh-picks {
+  container-type: inline-size;
+}
+.dh-picks button {
+  min-height: 1.75rem;
+  line-height: 1.1;
+  color: var(--soft-foreground);
+  transition: border-color 160ms, background-color 160ms, color 160ms;
+}
+.dh-picks button:hover {
+  color: var(--foreground);
+}
+.dh-picks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+.dh-picks-head p {
+  font: var(--small)/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-picks :is(.dh-picks-head, p) button {
+  position: relative;
+  min-width: 1.5rem;
+  padding: 0.1rem 0.27rem;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+}
+.dh-picks .dh-picks-head button {
+  padding-inline: 0.6rem;
+}
+.dh-picks :is(.dh-picks-head, p) button:hover {
+  border-color: var(--tone, var(--tick));
+}
+.dh-picks :is(.dh-picks-head, p) button[aria-pressed="true"] {
+  border-color: var(--tone, var(--foreground));
+  background: var(--tone, var(--foreground));
+  color: #0c0c0d;
+  font-weight: 500;
+}
+.dh-picks-rows > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding-block: 0.2rem;
+  border-top: 1px solid var(--line);
+}
+.dh-picks-rows > div > button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 4.75rem;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+.dh-picks-rows > div > button:not([aria-pressed="false"]) {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.dh-picks-rows .dh-glyph {
+  width: 12px;
+  height: 12px;
+  color: var(--tone);
+}
+.dh-picks-rows > [data-off] :is(button, .dh-glyph) {
+  color: var(--muted-foreground);
+}
+.dh-picks-rows small {
+  display: none;
+  margin-left: auto;
+  font: var(--small)/1 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-picks-rows p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.dh-picks-rows i {
+  font-style: normal;
+}
+/* The start of a name is on its line already: it stays for those who only hear it. */
+@container (max-width: 59.99rem) {
+  .dh-picks-rows i {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: pre;
+  }
+}
+@container (min-width: 37rem) {
+  .dh-picks-rows {
+    display: grid;
+    grid-template: repeat(4, auto) / auto auto;
+    grid-auto-flow: column;
+    column-gap: 1.5rem;
+  }
+  .dh-picks-rows > div > button {
+    width: 5.25rem;
+  }
+}
+@container (min-width: 45rem) {
+  .dh-picks-rows {
+    column-gap: 2rem;
+  }
+  .dh-picks-rows > div {
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+  }
+  .dh-picks-rows > div > button {
+    gap: 0.45rem;
+    width: 7.25rem;
+  }
+  .dh-picks-rows p {
+    gap: 3px;
+  }
+  .dh-picks-rows p button {
+    padding-inline: 0.4rem;
+  }
+  .dh-picks-rows small {
+    display: block;
   }
 }
 

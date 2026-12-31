@@ -61,6 +61,47 @@
 .dh [data-tone="peer"] {
   --tone: var(--peer);
 }
+/* Who a mark belongs to, where a drawing follows the labs over time: on ink only.
+   The accents of the site, some a step deeper, so that no two are mistaken. */
+.dh [data-tone="openai"] {
+  --tone: #34d399;
+}
+.dh [data-tone="anthropic"] {
+  --tone: var(--focus);
+}
+.dh [data-tone="google"] {
+  --tone: #6ea8fe;
+}
+.dh [data-tone="mistral-ai"] {
+  --tone: #facc15;
+}
+.dh [data-tone="deepseek"] {
+  --tone: #8b5cf6;
+}
+.dh [data-tone="xai"] {
+  --tone: var(--foreground);
+}
+.dh [data-tone="moonshot-ai"] {
+  --tone: #f472b6;
+}
+.dh [data-tone="minimax"] {
+  --tone: #ec2058;
+}
+.dh [data-tone="meta"] {
+  --tone: #71e3fe;
+}
+.dh [data-tone="alibaba-qwen"] {
+  --tone: #c310a6;
+}
+.dh [data-tone="thinking-machines"] {
+  --tone: #a09e72;
+}
+.dh [data-tone="z-ai"] {
+  --tone: #d81618;
+}
+.dh [data-tone="amazon"] {
+  --tone: #896559;
+}
 .dh p {
   text-wrap: pretty;
 }
