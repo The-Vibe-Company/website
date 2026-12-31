@@ -11,7 +11,7 @@ import { STORIES } from "@/components/data/stories";
 import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
 import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
 import { reader } from "./data-reader";
-import { providerShape } from "./data-viz";
+import { labName, providerShape } from "./data-viz";
 import { absoluteUrl } from "./site";
 
 /*
@@ -501,7 +501,10 @@ test("providers drawn together never share a marker", () => {
     const priced = data.chapters
       .flatMap<Stat>((chapter) => chapter.stats)
       .filter((s) => drawn.includes(s.kind) || "blendedPrice" in s);
-    const names = [...new Set(priced.map((s) => s.provider))];
+    // One lab under two names keeps its marker: Google and Google DeepMind.
+    const labs = new Map(priced.map((s) => [s.provider, labName(s.provider)]));
+    for (const [provider, lab] of labs) expect(providerShape(provider)).toBe(providerShape(lab));
+    const names = [...new Set(labs.values())];
     expect(new Set(names.map(providerShape)).size).toBe(names.length);
   }
 });
