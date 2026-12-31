@@ -5,28 +5,34 @@ import { calendarDate } from "@/lib/data-format";
 import { Glyph } from "../kit/Glyph";
 
 export type Kind = "closed" | "open";
+/** Every year, those before the recent ones, or the recent ones. */
+export type Period = "all" | "past" | "recent";
 /** Slots the stylesheet knows: a lab goes by its rank, not by its name. */
 export const LABS = 12;
 
 const DAY = 86_400_000;
 
 /**
- * The bar that floats over the timeline. Its checkboxes hide and show through
- * the stylesheet alone, before any script and without one. The script only says
- * how many releases are left, and writes the date under the reading line.
+ * The bar that floats over the timeline. Its boxes hide and show through the
+ * stylesheet alone, before any script and without one. The script only says how
+ * many releases are left, keeps the reader in place, and writes the date under
+ * the reading line.
  */
 export function Filters({
   fr,
+  periods,
   kinds,
   labs,
   releases,
   next,
 }: {
   fr: boolean;
+  /** The first one is what the page opens on. */
+  periods: { key: Period; label: string }[];
   kinds: { key: Kind; label: string; count: number }[];
   labs: { name: string; shape: string }[];
-  /** Kind and lab of each release. */
-  releases: [kind: Kind, lab: number][];
+  /** Kind, lab and period of each release. */
+  releases: [kind: Kind, lab: number, period: Period][];
   next: string;
 }) {
   const form = useRef<HTMLFormElement>(null);
@@ -37,18 +43,27 @@ export function Filters({
   const [used, setUsed] = useState(false);
 
   function count() {
-    // On a phone the list has just shortened: the reader stays where they were.
     if (reading.current) {
       const { item, top } = reading.current;
-      const moved = item.getBoundingClientRect().top - top;
-      if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
+      // On a phone the list has just shortened: the reader stays where they were.
+      // Their year is gone with its period: they start with the first one shown.
+      const gone = !item.getClientRects().length;
+      const moved = gone ? 0 : item.getBoundingClientRect().top - top;
+      if (gone)
+        [...form.current!.parentElement!.querySelectorAll(".dh-tl-year")]
+          .find((year) => year.getClientRects().length)
+          ?.scrollIntoView({ block: "start", behavior: "instant" });
+      else if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
     }
     const picked = new FormData(form.current!);
-    const [kind, lab] = [picked.getAll("kind"), picked.getAll("lab")];
+    const [kind, lab, period] = ["kind", "lab", "period"].map((name) => picked.getAll(name));
     if (kind.length < kinds.length || lab.length) setUsed(true);
     setShown(
       releases.filter(
-        ([k, l]) => kind.includes(k) && (!lab.length || lab.includes(String(l))),
+        ([k, l, p]) =>
+          kind.includes(k) &&
+          (!lab.length || lab.includes(String(l))) &&
+          (period.includes(p) || period.includes("all")),
       ).length,
     );
   }
@@ -63,11 +78,16 @@ export function Filters({
     function read() {
       frame = 0;
       const y = innerHeight * 0.6;
-      const tops = items.map((item) => item.getBoundingClientRect().top);
+      const tops = items.map((item) => {
+        const { top, width } = item.getBoundingClientRect();
+        // Out of the period shown, a release has no place on the screen.
+        return width ? top : Infinity;
+      });
       const at = Math.max(0, tops.findLastIndex((top) => top <= y));
       reading.current = { item: items[at], top: tops[at] };
       for (const year of years) {
         const { top, height } = year.getBoundingClientRect();
+        if (!height) continue;
         const days = Number(year.dataset.days);
         const day = Math.floor((days * (y - top)) / height);
         const at = Date.parse(year.dataset.start!) + DAY * Math.max(0, Math.min(days - 1, day));
@@ -104,6 +124,15 @@ export function Filters({
       onReset={() => setTimeout(count)}
       onSubmit={(e) => e.preventDefault()}
     >
+      <fieldset className="dh-tl-periods">
+        <legend>{fr ? "Période" : "Period"}</legend>
+        {periods.map(({ key, label }, i) => (
+          <label key={key}>
+            <input type="radio" name="period" value={key} defaultChecked={!i} />
+            {label}
+          </label>
+        ))}
+      </fieldset>
       <fieldset>
         <legend>{fr ? "Accès" : "Access"}</legend>
         {kinds.map(({ key, label, count: n }) => (

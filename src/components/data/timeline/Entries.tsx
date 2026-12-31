@@ -4,22 +4,21 @@ import type { ExplorerRow } from "@/lib/data-explorer";
 import { calendarDate } from "@/lib/data-format";
 import { Glyph } from "../kit/Glyph";
 
-/** Height of a day on a wide screen, in rem. The stylesheet has the same. */
-const REM = 0.5;
 /** Width of the arm between a marker and its card, in rem. */
 const ARM = 5.5;
 
 type Place = {
   /** Day of the year. */
   day: number;
-  /** Days its card has moved to leave room for its neighbours. */
+  /** How far its card has moved to leave room for its neighbours, in rem. */
   shift: number;
 };
 export type Release = Place & {
   row: ExplorerRow;
   date: string;
   open: boolean;
-  /** Rank of its lab in the filters. */
+  /** Who released it, as its row says, then the rank of that lab in the filters. */
+  by: string;
   lab: number;
   /** Days since the release before it. */
   wait: number;
@@ -32,7 +31,7 @@ const vars = (values: Record<string, number>) => values as CSSProperties;
 
 /** From the marker, at its date, to a card its neighbours may have moved. */
 function Arm({ shift }: { shift: number }) {
-  const y = +(shift * REM).toFixed(2);
+  const y = +shift.toFixed(2);
   return (
     <svg aria-hidden viewBox={`0 -6 ${ARM} 12`}>
       <path d={`M0 0H3.2C4.4 0 4.2 ${y} ${ARM} ${y}`} />
@@ -43,11 +42,12 @@ function Arm({ shift }: { shift: number }) {
 /** One year of the timeline: its releases, and a few words beside them. */
 export function Entries({
   fr,
-  labs,
+  shapes,
   entries,
 }: {
   fr: boolean;
-  labs: { name: string; shape: string }[];
+  /** Sign of each lab, by rank. */
+  shapes: string[];
   entries: Entry[];
 }) {
   return (
@@ -69,7 +69,7 @@ export function Entries({
               <p>{entry.text}</p>
             </li>
           );
-        const { row, date, open, lab, day, shift, wait } = entry;
+        const { row, by, date, open, lab, day, shift, wait } = entry;
         return (
           <li
             key={row.id}
@@ -81,13 +81,13 @@ export function Entries({
             style={vars({ "--d": day, "--s": shift, "--w": Math.min(60, wait) })}
           >
             <a className="dh-tl-dot" href={"#" + row.id} tabIndex={-1} aria-hidden>
-              <Glyph shape={labs[lab].shape} />
+              <Glyph shape={shapes[lab]} />
             </a>
             <Arm shift={shift} />
             <div className="dh-tl-card">
               <p className="dh-tl-when">
                 <time dateTime={date}>{calendarDate(date, fr)}</time>
-                <span>{labs[lab].name}</span>
+                <span>{by}</span>
               </p>
               <h4>{row.model}</h4>
               <p>{row.label}</p>

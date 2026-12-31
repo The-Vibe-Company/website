@@ -1,7 +1,8 @@
-import { fromZero, logAndLinear } from "@/lib/data-axis";
+import { dayOf, fromZero, logAndLinear, yearly } from "@/lib/data-axis";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
+import { labName } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
 import { iso, short, tokens } from "../figures";
 import type { TipData } from "../kit/core";
@@ -11,21 +12,28 @@ import { Areas, Calendar, Lanes, Rows } from "../live";
 import { Fig, Head, N, type Section } from "../parts";
 import { Timeline } from "../timeline/Timeline";
 
-/** Released with open weights in 2025; in 2026 they have their own chapter. */
+/**
+ * Released with open weights in 2025; in 2026 they have their own chapter. The
+ * rows of earlier years say it themselves, in `openWeights`.
+ */
 const OPEN_2025 = ["rel-01", "rel-03", "rel-04", "rel-07"];
 
-const DAY = 86_400_000;
-const day = (date: string) => Date.parse(date) / DAY;
+const yearOf = (s: Stat) => iso(s).slice(0, 4);
+/** Every year some rows cover, in order. */
+const yearsOf = (stats: Stat[]) => [...new Set(stats.map(yearOf))].sort();
 
 export function releases(r: Reader): Section[] {
   const { t } = r;
+  const past = [...r.rows("pionniers-2019-2022"), ...r.rows("expansion-2023-2024")];
   const open2026 = r.rows("open-weight-2026");
-  const all = [
+  const recent = [
     ...r.rows("vague-2025"),
     ...r.rows("frontiere-2026"),
     ...open2026,
   ];
-  const isOpen = (s: Stat) => OPEN_2025.includes(s.id) || open2026.includes(s);
+  const all = [...past, ...recent];
+  const isOpen = (s: Stat) =>
+    s.openWeights ?? (OPEN_2025.includes(s.id) || open2026.includes(s));
   const OPEN = t("Poids ouverts", "Open weights");
   const CLOSED = t("Propriétaire", "Proprietary");
   const date = (s: Stat) => r.date(iso(s));
@@ -39,68 +47,107 @@ export function releases(r: Reader): Section[] {
     note: s.label,
   });
 
-  const labs = [...new Set(all.map((s) => s.provider))]
-    .map((name) => ({ name, stats: all.filter((s) => s.provider === name) }))
+  const labs = [...new Set(all.map((s) => labName(s.provider)))]
+    .map((name) => ({ name, stats: all.filter((s) => labName(s.provider) === name) }))
     .sort((a, b) => b.stats.length - a.stats.length);
   const lanes: Lane[] = labs.map(({ name, stats }) => ({
     key: name,
-    name: short(name),
+    name,
     marks: stats.map((s) => ({
       id: s.id,
-      x: day(iso(s)),
+      x: dayOf(iso(s)),
       text: short(s.model),
       group: isOpen(s) ? "open" : "closed",
       shape: isOpen(s) ? "ring" : "circle",
       tip: tip(s),
     })),
   }));
-  const domain = { min: day("2025-01-01"), max: day("2027-01-01") };
-  const quarters = [2025, 2026].flatMap((year) =>
-    [0, 3, 6, 9].map((month) => {
-      const time = Date.UTC(year, month, 1);
-      return {
-        at: project(time / DAY, domain),
-        text: new Date(time).toLocaleDateString(r.data.locale, {
-          month: "short",
-          ...(month === 0 && { year: "numeric" }),
-          timeZone: "UTC",
-        }),
-      };
-    }),
-  );
+  // Whole years, from the first release to the last: they follow the file.
+  const spans = [all, past, recent].map((stats) => {
+    const years = yearsOf(stats);
+    const [first, last] = [years[0], years[years.length - 1]];
+    const domain = { min: dayOf(`${first}-01-01`), max: dayOf(`${Number(last) + 1}-01-01`) };
+    return { years, name: `${first}-${last}`, domain };
+  });
+  const [, , { years: recentYears }] = spans;
+  /** A graduation per year, or per quarter when the period is short. */
+  const scales = spans.map(({ years, domain }) => ({
+    domain,
+    ticks:
+      years.length > 2
+        ? yearly(domain)
+        : years.flatMap((year) =>
+            ["01", "04", "07", "10"].map((month) => {
+              const start = `${year}-${month}-01`;
+              return {
+                at: project(dayOf(start), domain),
+                text: new Date(start).toLocaleDateString(r.data.locale, {
+                  month: "short",
+                  ...(month === "01" && { year: "numeric" }),
+                  timeZone: "UTC",
+                }),
+              };
+            }),
+          ),
+  }));
   const stops = [...new Set(all.map(iso))]
     .sort()
-    .map((date) => ({ x: day(date), text: r.date(date) }));
+    .map((date) => ({ x: dayOf(date), text: r.date(date) }));
 
-  /** The releases of a chapter on the calendar of their year, then in words. */
-  const year = (
-    chapter: string,
-    of: number,
+  const inYear = (chapter: string, year: string) =>
+    r.rows(chapter).filter((s) => yearOf(s) === year);
+  /** The earlier years were read after the rest: a plate that holds some says when. */
+  const readOn = (stats: Stat[]) =>
+    stats.some((s) => past.includes(s))
+      ? stats.map((s) => s.checkedAt).sort().at(-1)
+      : undefined;
+  /** Some releases on the calendar of their year, or of each one, then in words. */
+  const calendar = (
+    stats: Stat[],
     plate: string,
     title: React.ReactNode,
     lede?: React.ReactNode,
   ) => {
-    const stats = r.rows(chapter);
+    const years = yearsOf(stats);
     return (
       <Fig
         r={r}
         plate={plate}
         rows={stats.map((s) => s.id)}
+        read={readOn(stats)}
         title={title}
         lede={lede}
       >
-        <Calendar
-          fr={r.fr}
-          label={t(`Sorties de ${of}, jour par jour`, `Releases of ${of}, day by day`)}
-          year={of}
-          days={stats.map((s) => ({
-            id: s.id,
-            date: iso(s),
-            name: short(s.model),
-            tone: isOpen(s) ? "twin" : "focus",
-            tip: tip(s),
-          }))}
-        />
+        {years.map((year) => (
+          <div key={year} className="dh-year-of">
+            {years.length > 1 && (
+              <h4>
+                {year}
+                {/* A phone has no room for the flags. */}
+                <small>
+                  {stats
+                    .filter((s) => yearOf(s) === year)
+                    .map((s) => short(s.model))
+                    .join(", ")}
+                </small>
+              </h4>
+            )}
+            <Calendar
+              fr={r.fr}
+              label={t(`Sorties de ${year}, jour par jour`, `Releases of ${year}, day by day`)}
+              year={Number(year)}
+              days={stats
+                .filter((s) => yearOf(s) === year)
+                .map((s) => ({
+                  id: s.id,
+                  date: iso(s),
+                  name: short(s.model),
+                  tone: isOpen(s) ? "twin" : "focus",
+                  tip: tip(s),
+                }))}
+            />
+          </div>
+        ))}
         <p className="dh-key">
           {stats.some((s) => !isOpen(s)) && <span data-tone="focus">{CLOSED}</span>}
           {stats.some(isOpen) && <span data-tone="twin">{OPEN}</span>}
@@ -233,10 +280,10 @@ export function releases(r: Reader): Section[] {
           stage
           id="studio"
           kicker={t("Pièce maîtresse", "Centerpiece")}
-          title={t("Deux ans de sorties, jour par jour", "Two years of releases, day by day")}
+          title={t("De GPT-2 à aujourd’hui, jour par jour", "From GPT-2 to today, day by day")}
           lede={t(
-            "Chaque point est une sortie, posée à sa date. En orange les modèles propriétaires, en bleu les poids ouverts ; le signe dans le rond désigne le laboratoire.",
-            "Every dot is a release, set at its date. Proprietary models in orange, open weights in blue; the sign in the circle stands for the lab.",
+            `Chaque point est une sortie, posée à sa date. En orange les modèles propriétaires, en bleu les poids ouverts ; le signe dans le rond désigne le laboratoire. Les années avant ${recentYears[0]} sont dessinées plus serrées.`,
+            `Every dot is a release, set at its date. Proprietary models in orange, open weights in blue; the sign in the circle stands for the lab. The years before ${recentYears[0]} are drawn tighter.`,
           )}
         />
       ),
@@ -245,19 +292,36 @@ export function releases(r: Reader): Section[] {
           r={r}
           releases={all}
           isOpen={isOpen}
-          next={r.anchor("vague-2025")}
+          recent={recentYears[0]}
+          periods={(["all", "past", "recent"] as const).map((key, i) => ({
+            key,
+            label: spans[i].name,
+          }))}
+          next={r.anchor("pionniers-2019-2022")}
           asides={[
             {
-              at: "rel-01",
+              at: "rel-37",
               title: t("Le premier trait", "The first mark"),
               text: t(
                 <>
-                  Tout commence ici le <N>{date(r.row("rel-01"))}</N>, avec DeepSeek-R1
-                  et ses poids ouverts.
+                  Tout commence ici le <N>{date(r.row("rel-37"))}</N>, avec{" "}
+                  <span className="dh-whole">GPT-2</span> et ses poids ouverts.
                 </>,
                 <>
-                  It starts here on <N>{date(r.row("rel-01"))}</N>, with DeepSeek-R1 and
-                  its open weights.
+                  It starts here on <N>{date(r.row("rel-37"))}</N>, with{" "}
+                  <span className="dh-whole">GPT-2</span> and its open weights.
+                </>,
+              ),
+            },
+            {
+              at: "rel-45",
+              title: t("Le même jour", "The same day"),
+              text: t(
+                <>
+                  GPT-4 et Claude arrivent ensemble, le <N>{date(r.row("rel-46"))}</N>.
+                </>,
+                <>
+                  GPT-4 and Claude arrive together, on <N>{date(r.row("rel-46"))}</N>.
                 </>,
               ),
             },
@@ -295,15 +359,89 @@ export function releases(r: Reader): Section[] {
       ),
     },
     {
+      id: "pionniers-2019-2022",
+      nav: t("Les pionniers", "The pioneers"),
+      body: (
+        <>
+          <ChapterHead
+            r={r}
+            id="pionniers-2019-2022"
+            kicker={t("De 2019 à 2022", "From 2019 to 2022")}
+          />
+          {calendar(
+            r.rows("pionniers-2019-2022"),
+            "A",
+            t("Des mois de silence, puis ChatGPT", "Months of silence, then ChatGPT"),
+            t(
+              <>
+                Un carré par jour. GPT-2 sort le <N>{date(r.row("rel-37"))}</N>. ChatGPT, qui
+                ferme la période, le <N>{date(r.row("rel-42"))}</N>.
+              </>,
+              <>
+                One square per day. GPT-2 comes out on <N>{date(r.row("rel-37"))}</N>.
+                ChatGPT, which closes the period, on <N>{date(r.row("rel-42"))}</N>.
+              </>,
+            ),
+          )}
+        </>
+      ),
+    },
+    {
+      id: "expansion-2023-2024",
+      nav: t("2023 et 2024", "2023 and 2024"),
+      body: (
+        <>
+          <ChapterHead
+            r={r}
+            id="expansion-2023-2024"
+            kicker={t("2023 et 2024", "2023 and 2024")}
+          />
+          {calendar(
+            inYear("expansion-2023-2024", "2023"),
+            "B",
+            t("GPT-4 et Claude, le même jour", "GPT-4 and Claude, on the same day"),
+            t(
+              <>
+                Le <N>{date(r.row("rel-45"))}</N>, OpenAI sort GPT-4 et Anthropic ouvre
+                Claude au public. Meta a publié LLaMA le <N>{date(r.row("rel-43"))}</N>.
+              </>,
+              <>
+                On <N>{date(r.row("rel-45"))}</N>, OpenAI releases GPT-4 and Anthropic opens
+                Claude to the public. Meta had published LLaMA on{" "}
+                <N>{date(r.row("rel-43"))}</N>.
+              </>,
+            ),
+          )}
+          {calendar(
+            inYear("expansion-2023-2024", "2024"),
+            "C",
+            t(
+              "Llama 3.1 et Mistral Large 2, à un jour d’écart",
+              "Llama 3.1 and Mistral Large 2, one day apart",
+            ),
+            t(
+              <>
+                Meta publie son modèle le <N>{date(r.row("rel-65"))}</N>, Mistral AI le sien
+                le <N>{date(r.row("rel-66"))}</N>. Les deux ont des poids ouverts.
+              </>,
+              <>
+                Meta releases its model on <N>{date(r.row("rel-65"))}</N>, Mistral AI on{" "}
+                <N>{date(r.row("rel-66"))}</N>. Both come with open weights.
+              </>,
+            ),
+          )}
+        </>
+      ),
+    },
+    {
       id: "vague-2025",
       nav: t("L’année 2025", "The year 2025"),
       body: (
         <>
           <ChapterHead r={r} id="vague-2025" kicker="2025" />
-          {year(
-            "vague-2025",
-            2025,
-            "A",
+          {calendar(
+            r.rows("vague-2025"),
+            "D",
             t("Un carré par jour, un drapeau par sortie", "One square per day, one flag per release"),
           )}
         </>
@@ -319,10 +457,9 @@ export function releases(r: Reader): Section[] {
             id="frontiere-2026"
             kicker={t("2026, propriétaires", "2026, proprietary")}
           />
-          {year(
-            "frontiere-2026",
-            2026,
-            "B",
+          {calendar(
+            r.rows("frontiere-2026"),
+            "E",
             t("De juin à décembre, dix lancements", "From June to December, ten launches"),
             t(
               <>
@@ -348,15 +485,14 @@ export function releases(r: Reader): Section[] {
             id="open-weight-2026"
             kicker={t("2026, poids ouverts", "2026, open weights")}
           />
-          {year(
-            "open-weight-2026",
-            2026,
-            "C",
+          {calendar(
+            r.rows("open-weight-2026"),
+            "F",
             t("Deux sorties au printemps, huit à partir de septembre", "Two in spring, eight from September on"),
           )}
           <Fig
             r={r}
-            plate="D"
+            plate="G"
             rows={["rel-21", "rel-23", "rel-24", "rel-25", "rel-26"]}
             title={t(
               "Ce que le modèle contient, ce qu’il allume",
@@ -409,8 +545,9 @@ export function releases(r: Reader): Section[] {
           />
           <Fig
             r={r}
-            plate="E"
+            plate="H"
             rows={all.map((s) => s.id)}
+            read={readOn(all)}
             title={t(
               "Douze laboratoires sur la même ligne de temps",
               "Twelve labs on the same time axis",
@@ -425,7 +562,8 @@ export function releases(r: Reader): Section[] {
               label={t("Sorties par laboratoire", "Releases by lab")}
               axis={t("Date de sortie", "Release date")}
               lanes={lanes}
-              scales={[{ domain, ticks: quarters }]}
+              scales={scales}
+              periods={spans.map(({ name }) => name)}
               filters={[
                 {
                   key: "closed",
@@ -451,7 +589,7 @@ export function releases(r: Reader): Section[] {
           </Fig>
           <Fig
             r={r}
-            plate="F"
+            plate="I"
             rows={gaps.map((row) => row.id)}
             title={t("Les écarts se resserrent", "The gaps are tightening")}
             lede={t(
@@ -508,7 +646,7 @@ export function releases(r: Reader): Section[] {
           />
           <Fig
             r={r}
-            plate="G"
+            plate="J"
             rows={["rel-31", "rel-32", "rel-33"]}
             title={t("Quatre fenêtres, à la même échelle", "Four windows, to the same scale")}
             lede={t(
