@@ -1032,6 +1032,15 @@
   border-bottom: 1px solid var(--line);
   transition: height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/* The first band is not put off as the others are, but its rows are a screen or two
+   down: they wait to be drawn. Their height is known, and a tooltip may stick out. */
+@supports (overflow-clip-margin: 1px) {
+  #studio .dh-rows-list {
+    z-index: 1;
+    content-visibility: auto;
+    overflow-clip-margin: 24rem;
+  }
+}
 .dh-rows-grid {
   position: absolute;
   inset: 0;
