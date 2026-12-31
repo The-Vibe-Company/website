@@ -726,6 +726,7 @@ export function pricing(r: Reader): Section[] {
               "S’engager un an, payer moins au mois",
               "Commit for a year, pay less per month",
             )}
+            note={r.fr ? "Prix en dollars US ou en euros, sans conversion" : undefined}
           >
             <Rows
               fr={r.fr}
@@ -739,7 +740,8 @@ export function pricing(r: Reader): Section[] {
                   rows: seatRows,
                   scales: logAndLinear(
                     seatRows.flatMap((row) => [row.v, row.w ?? row.v]),
-                    (v) => r.paid(r.rows("entreprise"), v),
+                    // French seats mix dollars and euros: the labels carry the currency.
+                    (v) => (r.fr ? r.n(v, 0, 2) : r.paid(r.rows("entreprise"), v)),
                     9,
                   ),
                   legend: [

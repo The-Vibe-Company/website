@@ -303,10 +303,25 @@ export function dataAlternates({
   };
 }
 
+/** Social cards that open on another row than the first highlight, by French id. */
+const CARD_ROWS: Record<string, string> = { "coding-agents": "coding-01" };
+
+/** The row a dataset's social card shows: scripts/generate-data-og.tsx draws it. */
+export function cardStat(data: PublicDataset): Stat {
+  const key = Object.keys(DATASETS).find((id) =>
+    Object.values(DATASETS[id]).some((d) => d.slug === data.slug),
+  )!;
+  const id = CARD_ROWS[key];
+  if (!id) return highlights(data)[0];
+  const stat = data.chapters.flatMap<Stat>((c) => c.stats).find((s) => s.id === id);
+  if (!stat) throw new Error(`Missing card row: ${id}`);
+  return stat;
+}
+
 function dataImage(page: Hub | PublicDataset) {
   const path = `/og${page.slug}.jpg`;
   if ("chapters" in page) {
-    const { label, figure } = highlights(page)[0];
+    const { label, figure } = cardStat(page);
     return { path, alt: `${label} · ${figure}` };
   }
   const count = publicDataFor(page.locale).datasets.reduce(
