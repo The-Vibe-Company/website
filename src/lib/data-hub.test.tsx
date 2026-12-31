@@ -288,7 +288,9 @@ test("prices sold in euros in France carry the euro everywhere", () => {
   const html = page("/fr/data/prix-modeles-ia", "fr").replace(/\u00a0/g, " ");
   expect(html).toContain("24,99 €");
   // The changelog quotes the price it corrects.
-  const [{ change }] = DATASETS["prix-modeles-ia"].fr.methodology.changelog;
+  const { change } = DATASETS["prix-modeles-ia"].fr.methodology.changelog.find((c) =>
+    c.change.includes("24,99 $"),
+  )!;
   expect(html).toContain(change);
   expect(html.replace(change, "")).not.toContain("24,99 $");
 });
