@@ -134,16 +134,29 @@ function tips(node: unknown): TipData["rows"] {
   );
 }
 
-/** The axis of the rows as kit.css sets it: its width, then the type of its marks. */
-const PHONE = { room: 235, size: 11, cell: 0.56, inside: true };
-const COMPUTER = { room: 500, size: 12, cell: 0.6, inside: false };
+/*
+ * The axes of the rows as kit.css sets them. On a phone the marks are smaller and
+ * stand inside the axis at its ends. Up to 500px, an axis shows its main marks
+ * only: the narrowest is on a 320px phone, then on a 1024px computer.
+ */
+const PHONE = { size: 11, cell: 0.56, inside: true };
+const COMPUTER = { size: 12, cell: 0.6, inside: false };
+const AXES = [
+  { ...PHONE, room: 234, all: false },
+  { ...PHONE, room: 500, all: true },
+  { ...COMPUTER, room: 205, all: false },
+  { ...COMPUTER, room: 500, all: true },
+];
+/** Room between two marks, in px: what a mark leaves between its number and its unit. */
+const APART = 3;
 
-/** Left and right of a mark. The first one, and on a phone the last, stand inside the axis. */
-function printed({ at, text }: Tick, { room, size, cell, inside }: typeof PHONE) {
+/** Left and right of a mark on an axis. */
+function printed({ at, text }: Tick, { room, size, cell, inside }: (typeof AXES)[number]) {
   const line = (at * room) / 100;
   const width = size * (cell * text.length - 0.25 * (text.match(/\s/g)?.length ?? 0));
-  const left = at < 6 ? line - 2 : at > 94 && inside ? line + 2 - width : line - width / 2;
-  return [left, left + width];
+  if (inside && at < 6) return [line - 2, line - 2 + width];
+  if (inside && at > 94) return [line + 2 - width, line + 2];
+  return [line - width / 2, line + width / 2];
 }
 
 for (const locale of locales) {
@@ -225,17 +238,18 @@ for (const locale of locales) {
         }
       });
 
-      test(`${data.slug} prints no mark of its rows over the next one`, () => {
-        const over = (marks: Tick[], axis: typeof PHONE) =>
-          marks
-            .slice(1)
-            .filter((mark, i) => printed(mark, axis)[0] < printed(marks[i], axis)[1])
-            .map((mark) => mark.text);
+      test(`${data.slug} keeps the marks of its rows apart`, () => {
         const story = STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]);
-        for (const { props } of elements(story, Rows))
-          for (const { ticks } of props.views.flatMap((view) => view.scales)) {
-            expect(over(ticks.filter((mark) => !mark.minor), PHONE)).toEqual([]);
-            expect(over(ticks, COMPUTER)).toEqual([]);
+        const scales = elements(story, Rows).flatMap(({ props }) =>
+          props.views.flatMap((view) => view.scales),
+        );
+        for (const { ticks } of scales)
+          for (const axis of AXES) {
+            const marks = ticks.filter((mark) => axis.all || !mark.minor);
+            const tight = marks.filter(
+              (mark, i) => i && printed(mark, axis)[0] - printed(marks[i - 1], axis)[1] < APART,
+            );
+            expect(tight.map((mark) => `${mark.text} on ${axis.room}px`)).toEqual([]);
           }
       });
 

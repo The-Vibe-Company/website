@@ -602,8 +602,8 @@
   transform: translateX(-100%);
   margin-left: 2px;
 }
-/* On the smallest phones two long prices would touch at the end of an axis. */
-@media (max-width: 359px) {
+/* On a phone two long marks would touch at the end of an axis. */
+@media (max-width: 767px) {
   .dh-rows-axis .dh-track > span {
     letter-spacing: -0.04em;
   }
@@ -837,9 +837,9 @@
   .dh-rows-grid > div {
     grid-column: 2;
   }
-  /* Nothing stands above the values: the last mark is centred on its line like
-     the others, and keeps clear of the one before it. */
-  .dh-rows-axis .dh-track > span[data-edge="end"] {
+  /* Between two columns the axis has room at both ends: every mark is centred on
+     its line, and keeps clear of the next one. */
+  .dh-rows-axis .dh-track > span[data-edge] {
     transform: translateX(-50%);
     margin-left: 0;
   }
