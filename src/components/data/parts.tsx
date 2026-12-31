@@ -234,6 +234,8 @@ export function Fig({
   rows,
   quoted,
   note,
+  // The page may hold later readings: a chart only answers for its own figures.
+  read = rows.length ? lastRead(rows.map(r.row)) : r.data.version,
   children,
 }: {
   r: Reader;
@@ -241,10 +243,12 @@ export function Fig({
   plate: string;
   title: ReactNode;
   lede?: ReactNode;
-  /** Ids of the rows the chart draws, for its table, its sources and its date. */
+  /** Ids of the rows the chart draws, for its table, its sources and its day. */
   rows: string[];
   quoted?: Quoted[];
   note?: ReactNode;
+  /** Day its figures were last read: by default, the last one of its rows. */
+  read?: string;
   children: ReactNode;
 }) {
   return (
@@ -266,8 +270,7 @@ export function Fig({
         <Sources r={r} ids={rows} />
         <span>
           {r.t("Relevé du ", "As of ")}
-          {/* The last reading of its own figures: the page may hold later ones. */}
-          <Day iso={rows.length ? lastRead(rows.map(r.row)) : r.data.version} fr={r.fr} />
+          <Day iso={read} fr={r.fr} />
         </span>
         {note && <span>{note}</span>}
       </figcaption>
