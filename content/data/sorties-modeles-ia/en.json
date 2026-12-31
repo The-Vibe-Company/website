@@ -3,10 +3,10 @@
   "slug": "/en/data/ai-model-releases",
   "alternate": "/fr/data/sorties-modeles-ia",
   "hub": "/en/data",
-  "title": "AI model releases 2025-2026: verified timeline and cadence",
-  "seoTitle": "AI Model Releases 2025-2026: Verified Timeline & Cadence",
-  "seoDescription": "Verified timeline of major AI model releases in 2025 and 2026: official launch dates from OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI, and cadence.",
-  "intro": "This page tracks official release dates for major frontier and open-weight AI models between January 2025 and December 2026, checked between December 28 and 30, 2026 across primary lab announcements.",
+  "title": "AI model releases 2019-2026: verified timeline and cadence",
+  "seoTitle": "AI Model Releases 2019-2026: Verified Timeline & Cadence",
+  "seoDescription": "Verified timeline of major AI model releases from 2019 to 2026: official launch dates from OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI, and cadence.",
+  "intro": "This page tracks official release dates for major frontier and open-weight AI models between February 2019 and December 2026, checked across primary lab announcements: between December 28 and 30, 2026 for the releases of 2025 and 2026, on December 31, 2026 for those of 2019 to 2024.",
   "verifiedBadge": "Checked on December 28, 30 and 31, 2026, 72 milestones from 67 primary sources",
   "top6": [
     "rel-19",
@@ -172,7 +172,7 @@
       },
       {
         "url": "/en/data/ai-model-benchmarks",
-        "anchor": "2025-2026 AI model releases",
+        "anchor": "2019-2026 AI model releases",
         "why": "provides release context for benchmark leaderboards"
       },
       {
