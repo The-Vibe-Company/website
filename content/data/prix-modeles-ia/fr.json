@@ -47,6 +47,10 @@
     ],
     "changelog": [
       {
+        "date": "2026-12-31",
+        "change": "Correction : Mistral Team est affiché à 24,99 € HT par utilisateur et par mois, et non plus à 24,99 $. Mise à jour de la FAQ sur les devises et du graphique des prix par siège."
+      },
+      {
         "date": "2026-12-30",
         "change": "5 prix ajoutés (Mistral Max, Perplexity Pro et Max, The X Subscription, MiniMax-M4, Mistral 5 Flash) et 7 prix mis à jour, affichés en euros (ChatGPT Go, Plus et Pro, Google AI Plus, Pro et Ultra, Mistral Pro)."
       },
@@ -80,7 +84,7 @@
     },
     {
       "q": "Les prix sont-ils en euros ?",
-      "a": "Oui, pour les abonnements individuels ChatGPT, Google AI et Mistral. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
+      "a": "Oui, pour les abonnements individuels ChatGPT, Google AI et Mistral, ainsi que pour Mistral Team. Les autres prix sont en dollars US. Les montants affichés reprennent les prix officiels des fournisseurs, sans conversion."
     }
   ],
   "cta": {

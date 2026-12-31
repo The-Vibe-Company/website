@@ -51,6 +51,10 @@
     ],
     "changelog": [
       {
+        "date": "2026-12-31",
+        "change": "Correction : ChatGPT Plus est affiché au prix français de 23 € TTC par mois, et non plus à 20 $. L'image de partage présente désormais Claude Pro."
+      },
+      {
         "date": "2026-12-30",
         "change": "6 prix ajoutés (ChatGPT Free et Go avec Codex, The X Subscription et Google Antigravity, offres individuelles et équipe) et 1 prix mis à jour (ChatGPT Pro)."
       },
