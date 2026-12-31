@@ -12,6 +12,8 @@ type Place = {
   day: number;
   /** How far its card has moved to leave room for its neighbours, in rem. */
   shift: number;
+  /** The same for its marker. */
+  nudge: number;
 };
 export type Release = Place & {
   row: ExplorerRow;
@@ -29,12 +31,11 @@ export type Entry = Release | Aside;
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
 
-/** From the marker, at its date, to a card its neighbours may have moved. */
-function Arm({ shift }: { shift: number }) {
-  const y = +shift.toFixed(2);
+/** From its date on the spine, through the marker, to the card: neighbours may have moved both. */
+function Arm({ nudge, shift }: { nudge: number; shift: number }) {
   return (
     <svg aria-hidden viewBox={`0 -6 ${ARM} 12`}>
-      <path d={`M0 0H3.2C4.4 0 4.2 ${y} ${ARM} ${y}`} />
+      <path d={`M0 0L1.9 ${nudge}H3.2C4.4 ${nudge} 4.2 ${shift} ${ARM} ${shift}`} />
     </svg>
   );
 }
@@ -69,7 +70,8 @@ export function Entries({
               <p>{entry.text}</p>
             </li>
           );
-        const { row, by, date, open, lab, day, shift, wait } = entry;
+        const { row, by, date, open, lab, day, wait } = entry;
+        const [nudge, shift] = [+entry.nudge.toFixed(2), +entry.shift.toFixed(2)];
         return (
           <li
             key={row.id}
@@ -78,12 +80,12 @@ export function Entries({
             data-kind={open ? "open" : "closed"}
             data-tone={open ? "twin" : "focus"}
             data-lab={lab}
-            style={vars({ "--d": day, "--s": shift, "--w": Math.min(60, wait) })}
+            style={vars({ "--d": day, "--m": nudge, "--s": shift, "--w": Math.min(60, wait) })}
           >
             <a className="dh-tl-dot" href={"#" + row.id} tabIndex={-1} aria-hidden>
               <Glyph shape={shapes[lab]} />
             </a>
-            <Arm shift={shift} />
+            <Arm nudge={nudge} shift={shift} />
             <div className="dh-tl-card">
               <p className="dh-tl-when">
                 <time dateTime={date}>{calendarDate(date, fr)}</time>

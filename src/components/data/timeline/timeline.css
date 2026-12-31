@@ -590,7 +590,7 @@
     left: calc(50% + var(--months) / 2);
   }
   .dh-tl-dot {
-    top: 0;
+    top: calc(var(--m) * 1rem);
     left: auto;
     right: 0;
     width: 2.9rem;

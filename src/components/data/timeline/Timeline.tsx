@@ -13,9 +13,10 @@ import type { Kind, Period } from "./Filters";
 export type Aside = { at: string; after?: number; title: string; text: ReactNode };
 
 const DAY = 86_400_000;
-/** Height of a day on a wide screen, in rem, and of a card. */
+/** Height of a day on a wide screen, in rem, then of a card and of a marker. */
 const REM = 0.5;
 const CARD = 10;
+const MARK = 3;
 /** A tightened year: room left around its cards, and the least it takes. */
 const AIR = 1.25;
 const LEAST = 18;
@@ -31,9 +32,10 @@ const time = (date: string) => Date.parse(date) / DAY;
  * Every release at its own date: closed models on one side of the spine, open
  * weights on the other. The recent years give every day the same height; those
  * before `recent` are drawn tighter, each as tall as its cards need. Cards that
- * would touch step aside and keep an arm to their date; markers never move. On a
- * phone the same list runs down one side. The filters are plain checkboxes read
- * by the stylesheet, so the whole timeline works from the HTML alone.
+ * would touch step aside, and so do markers a few days apart: an arm ties both to
+ * their exact date. On a phone the same list runs down one side. The filters are
+ * plain checkboxes read by the stylesheet, so the whole timeline works from the
+ * HTML alone.
  */
 export function Timeline({
   r,
@@ -111,19 +113,24 @@ export function Timeline({
     const height = days * rem;
     // Cards stay in their year. Those of the last one may run past it.
     const last = year === names[names.length - 1];
-    const shift = new Map(
-      sides.flatMap((side) => {
-        const at = spread(
-          side.map(({ day }) => day * rem),
-          CARD,
-          0,
-          last ? height + CARD : height - CARD,
-        );
-        return side.map((item, i) => [item, at[i] - item.day * rem] as const);
-      }),
-    );
+    /** How far each one steps aside, to stand `gap` away from its neighbours. */
+    const aside = (sides: (typeof items)[], gap: number, end: number) =>
+      new Map(
+        sides.flatMap((side) => {
+          const at = spread(side.map(({ day }) => day * rem), gap, 0, end);
+          return side.map((item, i) => [item, at[i] - item.day * rem] as const);
+        }),
+      );
+    const shift = aside(sides, CARD, last ? height + CARD : height - CARD);
+    const marks = sides.map((side) => side.filter(({ entry }) => !("title" in entry)));
+    const nudge = aside(marks, MARK, height);
     const entries = items.map(
-      (item): Entry => ({ ...item.entry, day: item.day, shift: shift.get(item)! }),
+      (item): Entry => ({
+        ...item.entry,
+        day: item.day,
+        shift: shift.get(item)!,
+        nudge: nudge.get(item) ?? 0,
+      }),
     );
     /** How far the last card runs past the year, its neighbours pushing it down. */
     const over = Math.max(0, ...entries.map((e) => e.day * rem + e.shift + CARD - height));

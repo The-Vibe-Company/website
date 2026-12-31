@@ -83,7 +83,12 @@ export function Filters({
         // Out of the period shown, a release has no place on the screen.
         return width ? top : Infinity;
       });
-      const at = Math.max(0, tops.findLastIndex((top) => top <= y));
+      // Above the first release shown, that one is next.
+      const at = Math.max(
+        0,
+        tops.findIndex((top) => top < Infinity),
+        tops.findLastIndex((top) => top <= y),
+      );
       reading.current = { item: items[at], top: tops[at] };
       for (const year of years) {
         const { top, height } = year.getBoundingClientRect();
@@ -120,7 +125,8 @@ export function Filters({
       className="dh-tl-bar"
       data-used={used || undefined}
       aria-label={fr ? "Filtrer la frise" : "Filter the timeline"}
-      onChange={count}
+      // React would miss a box ticked again after a reset: its own event stays right.
+      onInput={count}
       onReset={() => setTimeout(count)}
       onSubmit={(e) => e.preventDefault()}
     >

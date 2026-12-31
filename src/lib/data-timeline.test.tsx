@@ -18,8 +18,9 @@ const css = readFileSync(
   "utf8",
 );
 
-/** Height of a card on a wide screen, in rem. */
+/** Height of a card on a wide screen, in rem, then of a marker. */
 const CARD = 10;
+const MARK = 2.9;
 
 /** The years of the timeline, with their scale: rem per day. */
 const years = (html: string) =>
@@ -38,7 +39,9 @@ const items = (html: string) =>
   years(html).flatMap(({ section, year, period, days, rem }) =>
     [...section.matchAll(/<li class="dh-tl-item"[^>]*>.*?<\/li>/g)].map(([li]) => {
       const day = Number(li.match(/--d:(\d+)/)![1]);
-      const shift = Number(li.match(/--s:([-\d.e]+)/)![1]);
+      const [nudge, shift] = ["m", "s"].map((name) =>
+        Number(li.match(new RegExp(`--${name}:([-\\d.]+)`))![1]),
+      );
       return {
         li,
         id: li.match(/href="#([^"]+)"/)![1],
@@ -49,9 +52,13 @@ const items = (html: string) =>
         day,
         year,
         period,
-        /** Where its card starts, and where its year ends, in rem. */
+        /** Where its marker stands, its card starts and its year ends, in rem. */
+        mark: day * rem + nudge,
         card: day * rem + shift,
         end: days * rem,
+        /** How far its marker has stepped aside, and what ties it to its day. */
+        nudge,
+        arm: li.match(/<path d="(M0 0L[^"]+)"/)![1],
       };
     }),
   );
@@ -82,17 +89,26 @@ for (const locale of locales) {
         expect(text).toContain(`<h3>${year}</h3>`);
     });
 
-    test("sets each marker at its day, and moves only the cards", () => {
-      for (const { date, day } of list)
+    test("ties each release to its day, no card nor marker over another", () => {
+      for (const { date, day, nudge, arm } of list) {
         expect(day).toBe(
           (Date.parse(date) - Date.parse(date.slice(0, 4) + "-01-01")) / 86_400_000,
         );
+        expect(arm).toStartWith(`M0 0L1.9 ${nudge}H`);
+      }
       for (const { year } of years(html))
         for (const side of ["left", "right"]) {
-          const cards = list.filter((item) => item.side === side && item.year === year);
-          for (const [i, { card }] of cards.slice(1).entries())
-            expect(card - cards[i].card).toBeGreaterThanOrEqual(CARD - 0.01);
+          const own = list.filter((item) => item.side === side && item.year === year);
+          for (const [i, { card, mark }] of own.slice(1).entries()) {
+            expect(card - own[i].card).toBeGreaterThanOrEqual(CARD - 0.01);
+            expect(mark - own[i].mark).toBeGreaterThanOrEqual(MARK);
+          }
         }
+      // Few of them have to move, and never further than their own size.
+      const moved = list.filter(({ nudge }) => nudge);
+      expect(moved.length).toBeLessThan(list.length / 4);
+      for (const { nudge } of moved) expect(Math.abs(nudge)).toBeLessThan(MARK);
+      expect(css).toContain("top: calc(var(--m) * 1rem)");
     });
 
     test("runs from the first year to the last, the recent ones at one scale", () => {
