@@ -32,42 +32,44 @@ function Flag({ r, flag }: { r: Reader; flag: Flagship }) {
         "--len": room(lead.value),
       })}
     >
-      <div className="dh-flag-plot">
-        <svg
-          role="img"
-          aria-label={flag.label}
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-        >
-          {flag.art}
-        </svg>
-        <div aria-hidden className="dh-flag-tags">
-          {tags.map((tag, i) => (
-            <span
-              key={i}
-              data-align={tag.align}
-              data-over={tag.over || undefined}
-              data-step={tag.step || undefined}
-              data-minor={tag.minor || undefined}
-              data-tone={tag.tone}
-              style={vars({ "--x": tag.x / 10, "--y": tag.y / 10 })}
-            >
-              {tag.text}
-            </span>
-          ))}
+      <div className="dh-flag-in">
+        <div className="dh-flag-plot">
+          <svg
+            role="img"
+            aria-label={flag.label}
+            viewBox="0 0 1000 1000"
+            preserveAspectRatio="none"
+          >
+            {flag.art}
+          </svg>
+          <div aria-hidden className="dh-flag-tags">
+            {tags.map((tag, i) => (
+              <span
+                key={i}
+                data-align={tag.align}
+                data-over={tag.over || undefined}
+                data-step={tag.step || undefined}
+                data-minor={tag.minor || undefined}
+                data-tone={tag.tone}
+                style={vars({ "--x": tag.x / 10, "--y": tag.y / 10 })}
+              >
+                {tag.text}
+              </span>
+            ))}
+          </div>
+          <i aria-hidden className="dh-flag-drop" />
         </div>
-        <i aria-hidden className="dh-flag-drop" />
-      </div>
-      <div className="dh-lead">
-        <b>
-          <Parts {...lead.value} />
-        </b>
-        <p>
-          <Whole>{lead.label}</Whole>
-        </p>
-        <a href={"#" + lead.id}>
-          {names(source)} <time dateTime={checkedAt}>{checkedAt}</time>
-        </a>
+        <div className="dh-lead">
+          <b>
+            <Parts {...lead.value} />
+          </b>
+          <p>
+            <Whole>{lead.label}</Whole>
+          </p>
+          <a href={"#" + lead.id}>
+            {names(source)} <time dateTime={checkedAt}>{checkedAt}</time>
+          </a>
+        </div>
       </div>
       <figcaption>{flag.caption}</figcaption>
     </figure>

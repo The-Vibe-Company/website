@@ -56,7 +56,6 @@
 
 /* The drawing. Thin chalk lines, one of them orange. */
 .dh-flag {
-  container-type: inline-size;
   position: relative;
   flex: 1;
   display: flex;
@@ -67,6 +66,15 @@
 /* Lines that cross the whole screen: only the words keep to the margins. */
 .dh-flag[data-bleed] {
   padding-inline: 0;
+}
+/* The caption stays out of this one: on a computer it is positioned in the whole
+   first screen, and up to Safari 18.3 or Chrome 128 a size container would hold
+   it at the foot of its own column, over the source. */
+.dh-flag-in {
+  container-type: inline-size;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .dh-flag-plot {
   container-type: size;
