@@ -34,8 +34,8 @@ export type HistoryPoint = {
 /** Room the names are laid out for, on a computer then on a phone. */
 const WIDE = { width: 700, height: 430 };
 const NARROW = { width: 226, height: 400, char: 6.3 };
-/** Lines run through this chart: its names have every corner to step aside. */
-const AROUND: Side[] = [...SIDES, "ne", "sw"];
+/** Many marks share a height: a name may pass just under one, or just over. */
+const CLOSE: { sides: Side[]; mark: number } = { sides: [...SIDES, "ne", "sw"], mark: 4.5 };
 /** Percent of the height a name takes at the end of its line. */
 const LINE = 4.6;
 
@@ -105,19 +105,24 @@ export function History({
 
   const order = sorted.filter((p) => kept(p.group)).map((p) => p.id);
   const marks = useMarks(order);
-  // Alone on the chart, a group has room to name its models; landmarks go first.
+  // Alone on the chart, a group has room to name its models: landmarks first,
+  // then the latest.
   const isNamed = (p: HistoryPoint) => kept(p.group) && (p.landmark || picked.length > 0);
-  const names = drawn
+  const named = drawn
     .filter(isNamed)
-    .sort((a, b) => Number(b.landmark ?? false) - Number(a.landmark ?? false))
-    .map((p) => ({ id: p.id, ...p.rest, text: `${p.name} ${p.cells[measure].text}` }));
+    .sort((a, b) => Number(b.landmark ?? false) - Number(a.landmark ?? false) || b.x - a.x)
+    .map((p) => ({ id: p.id, ...p.rest, text: p.name, must: p.landmark, price: p.cells[measure].text }));
   // They keep clear of the lines, and of the marks that carry no name.
   const others = [
     ...shown.map(({ rest }) => rest),
     ...drawn.filter((p) => kept(p.group) && !isNamed(p)).map((p) => [p.rest]),
   ];
-  const wide = placeLabels(names, { ...WIDE, others, sides: AROUND });
-  const narrow = placeLabels(names, { ...NARROW, others, sides: AROUND });
+  const wide = placeLabels(
+    named.map((p) => ({ ...p, text: `${p.text} ${p.price}` })),
+    { ...WIDE, ...CLOSE, others },
+  );
+  // A phone keeps the name: the price is one tap away.
+  const narrow = placeLabels(named, { ...NARROW, ...CLOSE, others });
   const active = drawn.find((p) => p.id === marks.active);
   // Marks that share a spot hide each other: the reading names them all.
   const twins = drawn.filter(
