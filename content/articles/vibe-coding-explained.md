@@ -1,6 +1,6 @@
 ---
-title: "Vibe coding: what it is, where it works and where it breaks"
-seoTitle: "Vibe coding: what it is, where it works and where it breaks"
+title: "What is vibe coding? Definition, tools and where it breaks"
+seoTitle: "What is vibe coding? Definition, tools and where it breaks"
 seoDescription: "What is vibe coding? The definition, Karpathy's February 2025 post, how the loop works, where it works, where it breaks and the rules to follow at work."
 slug: vibe-coding-explained
 translationKey: vibe-coding

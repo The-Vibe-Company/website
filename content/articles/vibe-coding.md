@@ -1,6 +1,6 @@
 ---
-title: "Vibe coding : c'est quoi, où ça marche et où ça casse"
-seoTitle: "Vibe coding : c'est quoi, où ça marche et où ça casse"
+title: "Vibe coding : c'est quoi ? Définition, outils et limites"
+seoTitle: "Vibe coding : c'est quoi ? Définition, outils et limites"
 seoDescription: "Vibe coding, c'est quoi ? La définition, le post de Karpathy de février 2025, ce qu'est un vibe coder, où ça marche, où ça casse et les règles à suivre."
 slug: vibe-coding
 translationKey: vibe-coding
