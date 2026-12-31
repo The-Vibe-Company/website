@@ -81,7 +81,7 @@
       "https://www.minimax.io/news/minimax-01-series-2",
       "https://www.minimax.io/price",
       "https://www.perplexity.ai/pro",
-      "https://x.ai/docs/developers/pricing"
+      "https://x.ai/news/grok-4-6"
     ],
     "changelog": [
       {
@@ -2143,21 +2143,21 @@
           "provider": "xAI",
           "model": "Grok 4.6",
           "kind": "api-history",
-          "effectiveDate": "2026-07-03",
+          "effectiveDate": "2026-08-12",
           "figure": "$2.00 input / $6.00 output per million tokens",
           "valueInput": 2,
           "valueOutput": 6,
           "unit": "USD / 1M tokens",
-          "label": "API pricing for Grok 4.6 on July 3, 2026, per million tokens",
+          "label": "API pricing for Grok 4.6 on August 12, 2026, per million tokens",
           "note": "Short context, under 200K tokens. From 200K tokens: $4 input and $12 output.",
           "source": "xAI (SpaceXAI)",
           "year": "2026",
           "checkedAt": "2026-12-31",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://x.ai/docs/developers/pricing",
-          "citationText": "Grok 4.6 (July 3, 2026): $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), verified December 31, 2026). Source: https://x.ai/docs/developers/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Grok 4.6 (2026-07-03): $2.00 / $6.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 31, 2026)"
+          "url": "https://x.ai/news/grok-4-6",
+          "citationText": "Grok 4.6 (August 12, 2026): $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), verified December 31, 2026). Source: https://x.ai/news/grok-4-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok 4.6 (2026-08-12): $2.00 / $6.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 31, 2026)"
         },
         {
           "id": "prix-hist-49",

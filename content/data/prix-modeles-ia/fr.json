@@ -80,7 +80,7 @@
       "https://www.minimax.io/news/minimax-01-series-2",
       "https://www.minimax.io/price",
       "https://www.perplexity.ai/pro",
-      "https://x.ai/docs/developers/pricing"
+      "https://x.ai/news/grok-4-6"
     ],
     "changelog": [
       {
@@ -2146,21 +2146,21 @@
           "provider": "xAI",
           "model": "Grok 4.6",
           "kind": "api-history",
-          "effectiveDate": "2026-07-03",
+          "effectiveDate": "2026-08-12",
           "figure": "2,00 $ en entrée / 6,00 $ en sortie par million de tokens",
           "valueInput": 2,
           "valueOutput": 6,
           "unit": "USD / 1M tokens",
-          "label": "Prix API de Grok 4.6 au 3 juillet 2026, par million de tokens",
+          "label": "Prix API de Grok 4.6 au 12 août 2026, par million de tokens",
           "note": "Contexte court, sous 200K tokens. À partir de 200K tokens : 4 $ en entrée et 12 $ en sortie.",
           "source": "xAI (SpaceXAI)",
           "year": "2026",
           "checkedAt": "2026-12-31",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
-          "url": "https://x.ai/docs/developers/pricing",
-          "citationText": "Grok 4.6 (3 juillet 2026) : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens (xAI (SpaceXAI), relevé du 31 décembre 2026). Source : https://x.ai/docs/developers/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
-          "citationMarkdown": "[Grok 4.6 (2026-07-03) : 2,00 $ / 6,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXAI), 31 décembre 2026)"
+          "url": "https://x.ai/news/grok-4-6",
+          "citationText": "Grok 4.6 (12 août 2026) : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens (xAI (SpaceXAI), relevé du 31 décembre 2026). Source : https://x.ai/news/grok-4-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[Grok 4.6 (2026-08-12) : 2,00 $ / 6,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXAI), 31 décembre 2026)"
         },
         {
           "id": "prix-hist-49",
