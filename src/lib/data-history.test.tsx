@@ -361,6 +361,8 @@ for (const locale of locales) {
       const [, x, y] = new RegExp(`data-mark="${row.id}"[^>]*--x:([\\d.]+);--y:([\\d.]+)`).exec(html)!;
       return { x: Number(x), y: Number(y), at: `${x} ${+(100 - Number(y)).toFixed(2)}` };
     };
+    /** A name at the end of a line: its brackets are in the tooltip and the table. */
+    const plain = ({ row }: Point) => row.model.replace(/ \(.*\)$/, "");
     /** What is written past the end of the axis, from the first line to the last. */
     const readings = (html: string) =>
       [...html.matchAll(/<span aria-hidden="true" class="dh-history-end" ([^>]*)style="--y:([\d.]+)">(.*?)<\/span><\/span>/g)].map(
@@ -418,7 +420,7 @@ for (const locale of locales) {
           chart.groups.forEach(({ key, tone }, i) => {
             const latest = dated(key).at(-1)!;
             const amount = price(latest.row[measures[0].key]!, fr, { currency, min: 2, max: 3 });
-            expect(written[i].text).toBe(`${amount} ${latest.row.model}`);
+            expect(written[i].text).toBe(`${amount} ${plain(latest)}`);
             // Filled in the colour of the provider: an outline is for past prices.
             expect(written[i].traits).toBe(`data-tone="${tone}" `);
             const ring = new RegExp(`<button[^>]*data-mark="${latest.row.id}"[^>]*>`).exec(html)![0];
@@ -431,11 +433,12 @@ for (const locale of locales) {
           expect(heights[0]).toBeGreaterThanOrEqual(6);
           expect(heights.at(-1)!).toBeLessThanOrEqual(100);
           for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
-          // On a phone they have 66px: 11px of mono takes 6.6 a character, of sans about 6.
+          // On a phone they stand past a lane kept for the stems, in a column of 61px: 11px
+          // of mono takes 6.6 a character after a sign of 12, of sans about 6.
           for (const { phone } of written) {
             const [amount, name] = phone;
-            expect(amount.length * 6.6 + 11).toBeLessThanOrEqual(66);
-            expect(name.length * 6).toBeLessThanOrEqual(66);
+            expect(amount.length * 6.6 + 12).toBeLessThanOrEqual(61);
+            expect(name.length * 6).toBeLessThanOrEqual(61);
           }
         }
     });
@@ -491,8 +494,8 @@ for (const locale of locales) {
         'data-tone="anthropic" ',
         ...loose.map(() => 'data-tone="anthropic" data-loose="true" '),
       ]);
-      expect(written[0].text).toEndWith(` ${last.row.model}`);
-      for (const { row } of loose) expect(written.some(({ text }) => text.endsWith(` ${row.model}`))).toBe(true);
+      expect(written[0].text).toEndWith(` ${plain(last)}`);
+      for (const point of loose) expect(written.some(({ text }) => text.endsWith(` ${plain(point)}`))).toBe(true);
       const heights = written.map(({ y }) => y).toSorted((a, b) => a - b);
       for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
       // The course of every provider stays behind, as a hairline.
@@ -542,16 +545,60 @@ for (const locale of locales) {
       }
     });
 
-    test("name every milestone, on a computer and on a phone", () => {
+    test("write no name on a line, a ring, a mark or another name, and most milestones all the same", () => {
       const milestones = chart.points.filter(({ landmark }) => landmark);
       expect(milestones.length).toBeGreaterThanOrEqual(6);
-      for (const measures of [chart.measures, chart.measures.toReversed()]) {
-        const html = render(<History {...chart} measures={measures} />, locale);
-        for (const { row } of milestones) {
-          const [button] = new RegExp(`<button[^>]*data-mark="${row.id}"[^>]*>`).exec(html)!;
-          expect(button).not.toMatch(/data-(side|narrow)="none"/);
-        }
-      }
+      // The least room of the plot, then the size of a character and of a ring.
+      const screens = [
+        { at: "side", width: 413, height: 430, char: 6.3, line: 13, ring: 11 },
+        { at: "narrow", width: 125, height: 500, char: 5.4, line: 11, ring: 8 },
+      ];
+      for (const measures of [chart.measures, chart.measures.toReversed()])
+        for (const scale of [0, 1])
+          for (const start of [[], ["GPT-4", "Claude 4", "Claude 5"], chart.groups.flatMap(({ generations }) => generations.map(({ lead, name }) => lead + name))]) {
+            const view = measures.map((m) => ({ ...m, scales: [m.scales[scale]] }));
+            const html = render(<History {...chart} measures={view} start={start} />, locale);
+            const svg = html.split('class="dh-canvas"')[1].split("</svg>")[0];
+            for (const { at, width, height, char, line, ring } of screens) {
+              const px = (x: number, y: number) => [(x / 100) * width, (y / 100) * height];
+              // Every line of the plot, point by point.
+              const ink = [...svg.matchAll(/<path (?![^>]*data-back)[^>]*d="([^"]+)"/g)].flatMap(([, d]) => {
+                let [x, y] = [0, 0];
+                return [...d.matchAll(/([MLHV])([\d.]+)(?: ([\d.]+))?/g)].flatMap(([, move, a, b]) => {
+                  const [from, to] = [[x, y], move === "H" ? [+a, y] : move === "V" ? [x, +a] : [+a, +b]];
+                  [x, y] = to;
+                  return move === "M" ? [] : Array.from({ length: 201 }, (_, k) => px(from[0] + ((x - from[0]) * k) / 200, from[1] + ((y - from[1]) * k) / 200));
+                });
+              });
+              const dots = [...html.matchAll(/<button type="button" data-mark="([^"]+)"([^>]*)style="--x:([\d.]+);--y:([\d.]+)"/g)]
+                .map(([, id, traits, x, y]) => {
+                  const [cx, cy] = px(+x, 100 - +y);
+                  const side = new RegExp(`data-${at}="(\\w+)"`).exec(traits)?.[1];
+                  return { id, traits, cx, cy, side, r: traits.includes("data-ring") ? ring : traits.includes("data-faded") ? 2.5 : 4 };
+                })
+                .filter(({ traits }) => !traits.includes("disabled") && !traits.includes("data-beyond"));
+              const names = dots
+                .filter(({ side }) => side && side !== "none")
+                .map(({ id, cx, cy, side }) => {
+                  const { row, short } = chart.points.find((point) => point.row.id === id)!;
+                  const amount = price(row[measures[0].key]!, locale === "fr", { currency: chart.currency, min: 2, max: 3 });
+                  const w = (at === "side" ? `${row.model} ${amount}` : (short ?? row.model)).length * char;
+                  const x = side!.includes("e") ? cx + (side === "e" ? 10 : 5) : side!.includes("w") ? cx - (side === "w" ? 10 : 5) - w : Math.min(cx, width - w / 2) - w / 2;
+                  const y = side!.startsWith("n") ? cy - (side === "n" ? 10 : 5) - line : side!.startsWith("s") ? cy + (side === "s" ? 10 : 5) : cy - line / 2;
+                  return { id, x, y, w };
+                });
+              for (const { id, x, y, w } of names) {
+                expect(x).toBeGreaterThanOrEqual(-1);
+                expect(x + w).toBeLessThanOrEqual(width + 1);
+                const under = ([a, b]: number[], r = 0) => Math.hypot(Math.max(x - a, 0, a - x - w), Math.max(y - b, 0, b - y - line)) <= r;
+                expect(ink.filter((point) => under(point))).toEqual([]);
+                expect(dots.filter((dot) => dot.id !== id && under([dot.cx, dot.cy], dot.r)).map((dot) => dot.id)).toEqual([]);
+                expect(names.filter((o) => o.id !== id && o.x < x + w && x < o.x + o.w && o.y < y + line && y < o.y + line)).toEqual([]);
+              }
+              // From the start, on the log axis, most of them have a place of their own.
+              if (!start.length && !scale) expect(names.length).toBeGreaterThanOrEqual(4);
+            }
+          }
     });
 
     test("can be read from the page alone: controls, milestones, table", () => {
@@ -564,8 +611,8 @@ for (const locale of locales) {
         expect(html).toContain(words);
       // Each name in full, whatever a narrow screen shows of it.
       const text = html.split("<table>")[0].replace(/<\/?i>/g, "");
-      for (const { landmark, row } of chart.points) if (landmark) expect(text).toContain(`<span>${row.model}<b>`);
-      for (const { key } of chart.groups) expect(text).toContain(`<span>${dated(key).at(-1)!.row.model}</span>`);
+      for (const { row } of chart.points) expect(text).toContain(`aria-label="${row.model} (${row.provider})`);
+      for (const { key } of chart.groups) expect(text).toContain(`<span>${plain(dated(key).at(-1)!)}</span>`);
       const table = html.split("<table>")[1];
       for (const s of [...past, ...current]) {
         expect(table).toContain(`<a href="#${s.id}"`);

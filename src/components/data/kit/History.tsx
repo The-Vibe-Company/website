@@ -42,6 +42,8 @@ export type HistoryGroup = Legend & {
 /** The least room the names have, on a computer then on a phone. */
 const WIDE = { width: 413, height: 430 };
 const NARROW = { width: 125, height: 500, char: 5.8, line: 13 };
+/** Room of the ring around a last model, from its centre: on a computer then on a phone. */
+const RING = [13, 10];
 /** Many marks share a height: a name may pass just under one, or just over. */
 const CLOSE: { sides: Side[]; mark: number; slide: true; wider: true } = {
   sides: [...SIDES, "ne", "sw"],
@@ -59,9 +61,11 @@ const FLOOR = 6;
 const TURNS = [28, 72];
 /** A height, counted from the top as a drawing does. */
 const fromTop = (y: number) => +(100 - y).toFixed(2);
+/** The name at the end of a line: what it says in brackets is in the table and the tooltip. */
+const plain = (name: string) => name.replace(/ \(.*\)$/, "");
 /** What a phone leaves out of a long name: its brand, which the colour tells. */
 const brand = (name: string) =>
-  (name.length > 9 && /^(gpt-|deepseek-|minimax-(?=text)|\S+ )/i.exec(name)?.[0]) || "";
+  (name.length > 9 && /^(gpt-|deepseek-|minimax-|moonshot-|\S+ )/i.exec(name)?.[0]) || "";
 
 /** A name whole, and the part of it that a phone keeps: it hides what is in <i>. */
 function Cut({ name, to }: { name: string; to: string }) {
@@ -241,14 +245,14 @@ export function History({
   const named = drawn
     .filter(isNamed)
     .sort((a, b) => rank(b) - rank(a) || b.x - a.x)
-    .map((p) => ({ id: p.id, ...p.rest, text: p.name, short: p.short, must: all && log && p.landmark, price: p.cells[measure].text }));
+    .map((p) => ({ id: p.id, ...p.rest, text: p.name, short: p.short, price: p.cells[measure].text }));
   // From the start only the corners of the lines and the landmarks stand out.
   const isFaint = (p: Mark) => all && !corners.has(p) && !p.landmark;
-  // Names keep clear of the lines, and of the marks that carry none.
-  const others = [
-    ...lines.map(({ path, last }) => [
-      ...path.filter(kept).map(({ rest }) => rest),
-      ...(last ? [last.rest, { x: 100, y: last.rest.y }] : []),
+  // Names keep clear of the lines, of the rings, and of the marks that carry none.
+  const others = (ring: number) => [
+    ...lines.flatMap(({ path, last }) => [
+      path.filter(kept).map(({ rest }) => rest),
+      ...(last ? [[last.rest, { x: 100, y: last.rest.y }], [{ ...last.rest, r: ring }]] : []),
     ]),
     ...drawn
       .filter((p) => p.day && kept(p) && !isNamed(p))
@@ -256,12 +260,12 @@ export function History({
   ];
   const wide = placeLabels(
     named.map((p) => ({ ...p, text: `${p.text} ${p.price}` })),
-    { ...WIDE, ...CLOSE, others },
+    { ...WIDE, ...CLOSE, others: others(RING[0]) },
   );
   // A phone keeps the name: the price is one tap away.
   const narrow = placeLabels(
     named.map((p) => ({ ...p, text: p.short ?? p.text })),
-    { ...NARROW, ...CLOSE, others },
+    { ...NARROW, ...CLOSE, others: others(RING[1]) },
   );
   const tip = (p: (typeof sorted)[number]): TipData => {
     // A current price without a day says nothing about it.
@@ -394,7 +398,7 @@ export function History({
               {p.cells[measure].text}
             </b>
             <span>
-              <Cut name={p.name} to={p.name.slice(brand(p.name).length)} />
+              <Cut name={plain(p.name)} to={plain(p.name).slice(brand(p.name).length)} />
             </span>
           </span>
         ))}

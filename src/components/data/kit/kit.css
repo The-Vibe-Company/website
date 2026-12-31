@@ -680,10 +680,26 @@
 @container (max-width: 700px) {
   .dh-history .dh-plot-box {
     --gutter: 3rem;
-    --lead: 0.6rem;
-    --tags: 4.75rem;
+    /* A lane for the stems alone, then the prices. The plot takes back some of the
+       margin of the plate. */
+    --lead: 1.6rem;
+    --tags: 5.6rem;
     --strip: 1.6rem;
+    --bleed: 0.6rem;
+    --sides: calc(var(--gutter) + var(--tags) + var(--strip) - var(--bleed));
+    margin-right: calc(var(--tags) + var(--strip) - var(--bleed));
     height: clamp(31.25rem, 62vh, 36rem);
+  }
+  .dh-history-off > span {
+    right: var(--bleed);
+  }
+  .dh-history .dh-dot .dh-glyph {
+    width: 11px;
+    height: 11px;
+  }
+  .dh-history .dh-dot[data-ring]::after {
+    inset: 6px;
+    background: none;
   }
   .dh-history .dh-dot[data-side] > span {
     font-size: 0.6875rem;
@@ -693,16 +709,36 @@
     translate: var(--slide);
   }
   .dh-history .dh-dot > span b,
-  .dh-history :is(.dh-history-end, .dh-dot > span) i,
-  .dh-history-end .dh-glyph {
+  .dh-history :is(.dh-history-end, .dh-dot > span) i {
     display: none;
   }
+  /* The sign and the price, the model under them: no box, nothing touches. */
   .dh-history-end {
     gap: 0.1rem;
+    padding-left: 0.2rem;
+    font-size: 0.6875rem;
+    color: var(--soft-foreground);
+  }
+  .dh-history-end b {
     font-size: 0.6875rem;
   }
+  .dh-history-end:not([data-loose]) b {
+    gap: 0.25rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--foreground);
+  }
+  .dh-history-end:not([data-loose]) .dh-glyph {
+    width: 8px;
+    height: 8px;
+    color: var(--tone);
+  }
+  .dh-history-end[data-loose] {
+    padding-left: 0;
+  }
   .dh-history-end > span {
-    max-width: calc(var(--tags) - var(--lead));
+    max-width: calc(var(--tags) - var(--lead) - 0.2rem);
     overflow: hidden;
     text-overflow: ellipsis;
   }
