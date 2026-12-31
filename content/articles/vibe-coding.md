@@ -1,12 +1,13 @@
 ---
 title: "Vibe coding : c'est quoi, où ça marche et où ça casse"
 seoTitle: "Vibe coding : c'est quoi, où ça marche et où ça casse"
-seoDescription: "Vibe coding : c'est quoi, où ça marche et où ça casse. La règle de mesure, six règles concrètes à appliquer, et les limites à poser en entreprise."
+seoDescription: "Vibe coding, c'est quoi ? La définition, le post de Karpathy de février 2025, ce qu'est un vibe coder, où ça marche, où ça casse et les règles à suivre."
 slug: vibe-coding
 translationKey: vibe-coding
 language: fr
 summary: "Ce qu'est le vibe coding, pourquoi il multiplie les bonnes comme les mauvaises pratiques, les zones où il marche et celles où il casse, six règles pour le pratiquer proprement et le cadre à poser en entreprise."
 publishedAt: 2026-12-04
+dateModified: 2026-12-31
 complexity: beginner
 topics: Vibe Coding, AI Adoption, Engineering
 author: stan-girard
@@ -21,11 +22,17 @@ Deux personnes ouvrent le même outil et n'obtiennent pas le même logiciel. Cel
 
 Ce guide croise la définition de Simon Willison, le guide du Centre canadien pour la cybersécurité du 29 octobre 2026 et ma pratique depuis août 2025.
 
-*Mis à jour le 4 décembre 2026.*
+*Mis à jour le 31 décembre 2026.*
 
 ## Vibe coding : c'est quoi exactement ?
 
 Le vibe coding est une façon de programmer où vous décrivez le besoin en langage courant et où un LLM génère le code. Un LLM (grand modèle de langage) est le type d'IA qui produit du texte, donc du code, à partir d'une consigne appelée prompt.
+
+Au sens strict, un vibe coder décrit à l'IA ce qu'il veut obtenir et vérifie que ça marche sans relire le code.
+
+Dans la boucle que décrit [Google Cloud](https://cloud.google.com/discover/what-is-vibe-coding?hl=fr), vous expliquez ce que vous voulez avec vos mots. L'IA écrit le code. Vous l'exécutez, vous signalez à l'IA ce qui ne va pas et vous testez chaque correction jusqu'à obtenir le résultat voulu. Pour moi, cette boucle ne marche que si le résultat se mesure.
+
+Prenez un tableau de bord. Quand vous filtrez les tâches par personne, un test peut vérifier que les tâches affichées sont bien celles de la personne choisie.
 
 Le terme vient d'Andrej Karpathy, cofondateur d'OpenAI et ancien responsable IA chez Tesla. Simon Willison [cite son message d'origine en entier](https://simonwillison.net/2025/Mar/19/vibe-coding/). Karpathy y décrit une façon de coder où il faut « forget that the code even exists », autrement dit oublier jusqu'à l'existence du code. Il accepte tout ce que l'outil propose. Il ne lit plus les diffs, ces écarts entre deux versions du code. Son bilan, en substance : pas trop mal pour des projets jetables du week-end. D'après [Wikipédia](https://fr.wikipedia.org/wiki/Vibe_coding), le dictionnaire Merriam-Webster a répertorié le mot dès le mois suivant.
 
@@ -102,7 +109,7 @@ Côté gouvernance, le même texte demande des règles écrites et des utilisate
 
 ### Qui a inventé le terme vibe coding ?
 
-Andrej Karpathy, cofondateur d'OpenAI et ancien responsable IA chez Tesla, a introduit le terme vibe coding en février 2025. Le dictionnaire Merriam-Webster l'a répertorié le mois suivant comme un nom « argotique et tendance ».
+Andrej Karpathy, cofondateur d'OpenAI et ancien responsable IA chez Tesla, a introduit le terme vibe coding dans un post publié sur X le 2 février 2025. Le dictionnaire Merriam-Webster l'a répertorié le mois suivant comme un nom « argotique et tendance ».
 
 ### Faut-il savoir coder pour faire du vibe coding ?
 
@@ -111,6 +118,10 @@ Non pour un prototype. D'après le Centre canadien pour la cybersécurité, le v
 ### Quelle différence entre vibe coding et programmation assistée par IA ?
 
 La relecture. Pour Simon Willison, le vibe coding consiste à construire un logiciel avec un LLM sans relire le code produit. Un code relu, testé à fond et que vous savez expliquer relève du développement logiciel, même si un LLM l'a écrit.
+
+### Quels outils pour faire du vibe coding ?
+
+Vous avez le choix entre trois familles d'outils. Un agent en ligne de commande modifie les fichiers du projet et lance des commandes. Dans l'éditeur, un assistant complète votre code. Un générateur en ligne crée toute l'application dans votre navigateur. Dans mon équipe, chacun utilise Claude Code Max, Codex et Antigravity.
 
 ### Le vibe coding est-il dangereux pour la sécurité ?
 
