@@ -1,9 +1,9 @@
-import { axis, dayOf, yearly } from "@/lib/data-axis";
+import { NARROW, axis, dayOf, yearly } from "@/lib/data-axis";
 import { calendarDate, monthNames } from "@/lib/data-format";
 import { effectiveDates, type Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { frame, project } from "@/lib/data-scale";
-import { apiPrice, pastPrice, type ApiPrice } from "@/lib/data-viz";
+import { apiPrice, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
 import type { HistoryPoint } from "../kit/History";
 import { History } from "../live";
@@ -47,12 +47,16 @@ export function priceHistory(r: Reader): Section {
       text: `${monthNames(fr)[Number(month) - 1]} ${year}`,
     };
   });
-  // The first and the last month, then the years that keep clear of them.
+  // The first and the last month, then the years that keep clear of them. A
+  // phone needs more room between two dates.
+  const clear = (at: number, room: number) => at - ends[0].at > room && ends[1].at - at > room;
   const time = {
     domain,
     ticks: [
       ends[0],
-      ...yearly(domain).filter(({ at }) => at - ends[0].at > 12 && ends[1].at - at > 12),
+      ...yearly(domain)
+        .filter(({ at }) => clear(at, 12))
+        .map((tick) => ({ ...tick, minor: !clear(tick.at, NARROW) })),
       ends[1],
     ],
   };
@@ -101,15 +105,15 @@ export function priceHistory(r: Reader): Section {
             figure: calendarDate(dayFor(m), fr),
             source: m.source,
           }))}
-          read={prices.map((m) => m.checkedAt).sort().at(-1)}
+          read={lastRead(prices)}
           title={t("Le prix du million de tokens, modèle par modèle", "The price of a million tokens, model by model")}
           lede={t(
-            "Chaque signe est un prix publié, à sa date d’effet. La ligne d’un fournisseur suit son tarif le plus bas publié jusque-là. Choisissez-en un pour lire tous ses modèles.",
-            "Each sign is a published price, on the day it took effect. A provider’s line follows the lowest price it had published by then. Pick one to read all its models.",
+            "Chaque signe est un prix publié, à sa date d’effet. La ligne d’un fournisseur relie ses prix planchers successifs, puis rejoint le moins cher de ses tarifs actuels. Choisissez-en un pour lire tous ses modèles.",
+            "Each sign is a published price, on the day it took effect. A provider’s line links its successive lowest prices, then ends on the cheapest of its current rates. Pick one to read all its models.",
           )}
           note={t(
-            "En orange, des prix qui ont fait date. Les tarifs actuels sont les derniers signes de chaque fournisseur.",
-            "In orange, prices that set a mark. Current rates are the last signs of each provider.",
+            "En orange, des prix qui ont fait date, ou le fournisseur choisi. Les tarifs actuels sont les derniers signes de chaque fournisseur.",
+            "In orange, prices that set a mark, or the provider you picked. Current rates are the last signs of each provider.",
           )}
         >
           <History

@@ -62,7 +62,7 @@ function layout(marks: LaneMark[], at: (x: number) => number) {
  * The tooltip of a lane lives outside the scroller, which would cut it, and
  * follows its mark. Narrow plates give it their full width.
  */
-function LaneTip({ id, tip }: { id: string; tip: TipData }) {
+function LaneTip({ id, at, tip }: { id: string; at: number; tip: TipData }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current!;
@@ -73,7 +73,7 @@ function LaneTip({ id, tip }: { id: string; tip: TipData }) {
     const left = Math.min(b.width - el.offsetWidth, m.left - b.left);
     el.style.left = `${Math.max(0, left)}px`;
     el.style.top = `${m.bottom - b.top}px`;
-  }, [id]);
+  }, [id, at]);
   return (
     <div ref={ref} className="dh-lanes-tip">
       <Tip tip={tip} />
@@ -332,7 +332,7 @@ export function Lanes({
             })}
           </div>
         </div>
-        {held && <LaneTip id={held.id} tip={held.tip} />}
+        {held && <LaneTip id={held.id} at={at(held.x)} tip={held.tip} />}
       </div>
       {scrub && now && (
         <div className="dh-latest" aria-live="polite">

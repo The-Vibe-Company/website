@@ -148,7 +148,7 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
                     "sources primaires, relues le ",
                     "primary sources, last checked ",
                   )}
-                  <Day iso={data.version} fr={fr} />
+                  <Day iso={r.lastRead} fr={fr} />
                 </>
               ),
               href: "#method",

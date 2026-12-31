@@ -10,8 +10,11 @@
  *   bun run data-history:build
  *
  * The charts read their dates, models and counts from the JSON, so no code
- * changes. `--check` writes nothing and fails when a file is behind its
- * spreadsheet; the test suite does the same.
+ * changes. Only a lab seen for the first time asks for more: its country, in
+ * `LABS` below, and past the twelfth a slot in the filters of the timeline
+ * (`LABS` in `timeline/Filters.tsx`, then `timeline.css`). `--check` writes
+ * nothing and fails when a file is behind its spreadsheet; the test suite does
+ * the same.
  *
  * - `id` is for good: a new line takes the next free number (prix-hist-56,
  *   rel-73) and may stand anywhere, the script puts the points in order.
@@ -134,16 +137,31 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
 }
 
 const HOMES: Record<string, [fr: string, en: string]> = {
-  "Mistral AI": ["France / Europe", "France / Europe"],
-  DeepSeek: ["Chine / international", "China / international"],
-  "Alibaba Qwen": ["Chine / international", "China / international"],
+  "États-Unis": ["États-Unis / international", "United States / international"],
+  France: ["France / Europe", "France / Europe"],
+  Chine: ["Chine / international", "China / international"],
 };
-const HOME: [fr: string, en: string] = ["États-Unis / international", "United States / international"];
+/** Where each lab is from, never guessed. */
+const LABS: Record<string, keyof typeof HOMES> = {
+  OpenAI: "États-Unis",
+  Anthropic: "États-Unis",
+  Google: "États-Unis",
+  "Google DeepMind": "États-Unis",
+  Meta: "États-Unis",
+  xAI: "États-Unis",
+  "Mistral AI": "France",
+  DeepSeek: "Chine",
+  "Alibaba Qwen": "Chine",
+  "Moonshot AI": "Chine",
+  "Z.ai": "Chine",
+};
 
 function release(line: Line, fr: boolean, page: string): Row {
   const { model, label, note, source, checkedAt, url, citation, markdown } = written(line, fr, page);
   if (!label) throw new Error(`${line.id}: no label in ${fr ? "French" : "English"}`);
   if (!["open-weight", "ferme"].includes(line.type)) throw new Error(`${line.id}: ${line.type}`);
+  const home = HOMES[LABS[line.provider]];
+  if (!home) throw new Error(`${line.id}: add ${line.provider} to LABS, with its country`);
   const day = longDate(line.date, fr);
   const colon = fr ? " : " : ": ";
   return {
@@ -162,7 +180,7 @@ function release(line: Line, fr: boolean, page: string): Row {
     year: line.date.slice(0, 4),
     checkedAt,
     sample: fr ? "annonce officielle" : "official announcement",
-    country: (HOMES[line.provider] ?? HOME)[fr ? 0 : 1],
+    country: home[fr ? 0 : 1],
     url,
     citationText: citation(label + colon + day),
     citationMarkdown: markdown(model + colon + day),

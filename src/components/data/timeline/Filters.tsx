@@ -11,6 +11,7 @@ export type Period = "all" | "past" | "recent";
 export const LABS = 12;
 
 const DAY = 86_400_000;
+const within = (period: Period, picked: Period) => picked === "all" || period === picked;
 
 /**
  * The bar that floats over the timeline. Its boxes hide and show through the
@@ -29,7 +30,7 @@ export function Filters({
   fr: boolean;
   /** The first one is what the page opens on. */
   periods: { key: Period; label: string }[];
-  kinds: { key: Kind; label: string; count: number }[];
+  kinds: { key: Kind; label: string }[];
   labs: { name: string; shape: string }[];
   /** Kind, lab and period of each release. */
   releases: [kind: Kind, lab: number, period: Period][];
@@ -39,6 +40,8 @@ export function Filters({
   /** The release being read, and where it stood on the screen. */
   const reading = useRef<{ item: Element; top: number }>(null);
   const [shown, setShown] = useState(releases.length);
+  /** Each access counts the releases of the period picked. */
+  const [span, setSpan] = useState<Period>("all");
   /** Filtered once: from then on the whole timeline stays laid out. */
   const [used, setUsed] = useState(false);
 
@@ -56,14 +59,16 @@ export function Filters({
       else if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
     }
     const picked = new FormData(form.current!);
-    const [kind, lab, period] = ["kind", "lab", "period"].map((name) => picked.getAll(name));
+    const [kind, lab] = ["kind", "lab"].map((name) => picked.getAll(name));
+    const period = picked.get("period") as Period;
+    setSpan(period);
     if (kind.length < kinds.length || lab.length) setUsed(true);
     setShown(
       releases.filter(
         ([k, l, p]) =>
           kind.includes(k) &&
           (!lab.length || lab.includes(String(l))) &&
-          (period.includes(p) || period.includes("all")),
+          within(p, period),
       ).length,
     );
   }
@@ -141,10 +146,10 @@ export function Filters({
       </fieldset>
       <fieldset>
         <legend>{fr ? "Accès" : "Access"}</legend>
-        {kinds.map(({ key, label, count: n }) => (
+        {kinds.map(({ key, label }) => (
           <label key={key} data-tone={key === "open" ? "twin" : "focus"}>
             <input type="checkbox" name="kind" value={key} defaultChecked />
-            {label} <small>{n}</small>
+            {label} <small>{releases.filter(([k, , p]) => k === key && within(p, span)).length}</small>
           </label>
         ))}
       </fieldset>

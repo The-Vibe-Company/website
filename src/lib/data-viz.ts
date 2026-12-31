@@ -31,6 +31,10 @@ const SHAPES: Record<string, string> = {
 export function providerShape(name: string) {
   return Object.hasOwn(SHAPES, name) ? SHAPES[name] : "circle";
 }
+/** The last day any of these rows was read at its source. */
+export const lastRead = (rows: { checkedAt: string }[]) =>
+  rows.map((row) => row.checkedAt).sort().at(-1)!;
+
 /** One lab under the names its rows give it: Google and Google DeepMind, xAI and its parent. */
 export const labName = (provider: string) => provider.replace(/ (DeepMind|\(.*\))$/, "");
 /** A name without its parentheses. */

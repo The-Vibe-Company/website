@@ -225,7 +225,7 @@ The optimizer memoizes encoder results in `src/generated/image-optimize-cache.js
 
 Data Hub social cards: `bun run data-og:generate coding-agents` redraws `public/og/{fr,en}/data/<slug>.jpg` from `content/data` (`scripts/generate-data-og.tsx`); run it after changing the row a card shows (`cardStat` in `src/lib/data-hub.ts`).
 
-Data Hub history: `bun run data-history:build` fills the past prices and the releases before 2025 in `content/data/{prix-modeles-ia,sorties-modeles-ia}/{fr,en}.json` from the `history.csv` beside them (`scripts/data-history.ts` documents the columns). To add a point, add its line, run it and commit both files; no chart needs a change, and a test fails when a JSON file is behind its CSV.
+Data Hub history: `bun run data-history:build` fills the past prices and the releases before 2025 in `content/data/{prix-modeles-ia,sorties-modeles-ia}/{fr,en}.json` from the `history.csv` beside them (`scripts/data-history.ts` documents the columns). To add a point, add its line, run it and commit both files; no chart needs a change, except for a lab seen for the first time (the script says what it needs), and a test fails when a JSON file is behind its CSV.
 
 Favicons: `bun run favicons:generate` regenerates `public/favicon.ico`, `favicon-{48,96,192}.png`, `apple-touch-icon.png` and `icon.png` (512, also the Organization logo) from `public/favicon.svg`; they are declared through `SITE_ICONS` in `src/lib/site.ts` and `src/app/manifest.ts`.
 

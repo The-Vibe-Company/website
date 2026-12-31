@@ -2,7 +2,7 @@ import { dayOf, fromZero, logAndLinear, yearly } from "@/lib/data-axis";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
-import { labName } from "@/lib/data-viz";
+import { labName, lastRead } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
 import { iso, short, tokens } from "../figures";
 import type { TipData } from "../kit/core";
@@ -104,9 +104,7 @@ export function releases(r: Reader): Section[] {
     r.rows(chapter).filter((s) => yearOf(s) === year);
   /** The earlier years were read after the rest: a plate that holds some says when. */
   const readOn = (stats: Stat[]) =>
-    stats.some((s) => past.includes(s))
-      ? stats.map((s) => s.checkedAt).sort().at(-1)
-      : undefined;
+    stats.some((s) => past.includes(s)) ? lastRead(stats) : undefined;
   /** Some releases on the calendar of their year, or of each one, then in words. */
   const calendar = (
     stats: Stat[],
@@ -555,8 +553,8 @@ export function releases(r: Reader): Section[] {
             rows={all.map((s) => s.id)}
             read={readOn(all)}
             title={t(
-              "Douze laboratoires sur la même ligne de temps",
-              "Twelve labs on the same time axis",
+              `${lanes.length} laboratoires sur la même ligne de temps`,
+              `${lanes.length} labs on the same time axis`,
             )}
             note={t(
               "Un cercle plein : modèle propriétaire. Un anneau : poids ouverts.",

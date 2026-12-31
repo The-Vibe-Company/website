@@ -1,7 +1,7 @@
 import { calibrate, frame, project, type Domain } from "./data-scale";
 
 /** Room a graduation needs on a phone, in percent of the axis. */
-const NARROW = 25;
+export const NARROW = 25;
 
 /** Axes of a chart, from the values it draws. `text` writes a graduation. */
 export function axis(

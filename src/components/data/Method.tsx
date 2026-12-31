@@ -38,7 +38,7 @@ export function Method({ r }: { r: Reader }) {
     [t("Sources primaires", "Primary sources"), data.sourcesCount],
     [
       t("Dernière lecture", "Last reading"),
-      <Day key="day" iso={data.version} fr={fr} />,
+      <Day key="day" iso={r.lastRead} fr={fr} />,
     ],
     [t("Licence", "License"), "CC BY 4.0"],
   ];

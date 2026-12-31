@@ -71,12 +71,9 @@ type Anchor = {
   text: string;
   /** Radius of the mark in pixels, when it is a bubble. */
   r?: number;
-  /** Shown even over a line or a lone mark, when no side is free. */
+  /** Shown even over lines or lone marks, when no side is free. */
   must?: boolean;
 };
-/** What a name that must show can cover: a mark, a few steps of a line. */
-const BEARABLE = 8;
-
 /**
  * Greedy label placement for a scatter plot: each name takes the first free
  * side of its point, in order of priority. A name with no room is left out and
@@ -112,18 +109,18 @@ export function placeLabels(
     box: around(p.cx, p.cy, mark ?? p.r),
     cost: 4,
   }));
-  const block = (at: { x: number; y: number }, r: number, cost = 1) => {
-    const [x, y] = [(at.x / 100) * width, height - (at.y / 100) * height];
-    taken.push({ id: "", box: around(x, y, r), cost });
-  };
-  for (const drawn of [path, ...others]) {
+  [path, ...others].forEach((drawn, n) => {
+    const block = (at: { x: number; y: number }, r: number, cost: number) => {
+      const [x, y] = [(at.x / 100) * width, height - (at.y / 100) * height];
+      taken.push({ id: `other ${n}`, box: around(x, y, r), cost });
+    };
     if (drawn.length === 1) block(drawn[0], mark ?? 7, 4);
     for (let i = 1; i < drawn.length; i++) {
       const [a, b] = [drawn[i - 1], drawn[i]];
       for (let k = 1; k < 24; k++)
-        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, 2);
+        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, 2, 1);
     }
-  }
+  });
   const placed: Record<string, Side> = {};
   const hits = (a: Box, b: Box) =>
     a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -148,12 +145,15 @@ export function placeLabels(
     // Only what stands around the point can be in the way of its name.
     const reach = around(p.cx, p.cy, offset + w + line);
     const near = taken.filter((t) => t.id !== p.id && hits(reach, t.box));
-    const covers = (side: Side) =>
-      near.reduce((sum, t) => (hits(boxes[side], t.box) ? sum + t.cost : sum), 0);
+    // A line counts once, however long it runs under the name: less than a mark.
+    const covers = (side: Side) => {
+      const under = near.filter((t) => hits(boxes[side], t.box));
+      return [...new Map(under.map((t) => [t.id, t.cost])).values()].reduce((a, b) => a + b, 0);
+    };
     let best = inside.find((side) => !covers(side));
     if (!best && p.must) {
       const [least] = [...inside].sort((a, b) => covers(a) - covers(b));
-      if (least && covers(least) <= BEARABLE) best = least;
+      if (least && covers(least) < Infinity) best = least;
     }
     if (!best) continue;
     placed[p.id] = best;

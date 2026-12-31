@@ -29,29 +29,20 @@ export type HistoryPoint = {
   landmark?: true;
 };
 
-/** Room the names are laid out for, on a computer then on a phone. */
-const WIDE = { width: 700, height: 430 };
+/** The least room the names have, on a computer then on a phone. */
+const WIDE = { width: 526, height: 430 };
 const NARROW = { width: 226, height: 400, char: 6.3 };
 /** Many marks share a height: a name may pass just under one, or just over. */
 const CLOSE: { sides: Side[]; mark: number } = { sides: [...SIDES, "ne", "sw"], mark: 4.5 };
 /** Percent of the height a name takes at the end of its line. */
 const LINE = 4.6;
 
-type Spot = { x: number; y: number };
 /**
- * Corners of a line that moves only on the day of a point, up to the last day.
- * A point on a straight stretch would say nothing.
- */
-const stairs = (points: Spot[], end: number) =>
-  [...points, { x: end, y: points[points.length - 1].y }]
-    .flatMap((p, i, all) => (i ? [{ x: p.x, y: all[i - 1].y }, p] : [p]))
-    .filter(({ y }, i, all) => y !== all[i - 1]?.y || y !== all[i + 1]?.y);
-
-/**
- * Prices as they were published, day by day. Every point is a price; the line of
- * a group steps down to its lowest one so far and runs to the last day of the
- * data. Models of one group sell at very different prices, so a line through all
- * of them would only show which came out when.
+ * Prices as they were published, day by day. Every point is a price, and so is
+ * every corner of a line: it links the prices that set a new low for their
+ * group, then closes on the lowest of today's. Models of one group sell at very
+ * different prices, so a line through all of them would only show which came
+ * out when.
  */
 export function History({
   fr,
@@ -90,37 +81,31 @@ export function History({
         text: price(row[key]!, fr, { currency, min: 2, max: 3 }),
       })),
       landmark,
+      current: row.kind === "api",
     }))
     .sort((a, b) => a.x - b.x);
   const kept = (group: string) => !picked.length || picked.includes(group);
   /** The group in hand is orange, the one it is set against blue. */
   const tone = (group: string) => (["focus", "twin"] as const)[picked.indexOf(group)];
 
-  // Every point keeps two slots, its own height and that of its line on that day,
-  // so points and lines travel together when the view changes. Prices of one day
-  // count together: a family launched at once does not fall from one to the next.
-  const heights = sorted.flatMap((p) => {
-    const known = sorted.filter((q) => q.group === p.group && q.x <= p.x);
-    const low = Math.min(...known.map((q) => q.cells[measure].value));
-    return [project(p.cells[measure].value, y.domain), project(low, y.domain)];
-  });
+  const heights = sorted.map((p) => project(p.cells[measure].value, y.domain));
   const glide = useGlide(heights);
-  const drawn = sorted.map((p, i) => ({
-    ...p,
-    at: { x: project(p.x, time.domain), y: glide[2 * i] },
-    line: glide[2 * i + 1],
-    // Where both come to rest: names are laid out for the end of the move.
-    rest: { x: project(p.x, time.domain), y: heights[2 * i] },
-    low: heights[2 * i + 1],
-  }));
+  const drawn = sorted.map((p, i) => {
+    const x = project(p.x, time.domain);
+    // Names are laid out for the end of the move.
+    return { ...p, at: { x, y: glide[i] }, rest: { x, y: heights[i] } };
+  });
   const end = Math.max(...drawn.map((p) => p.at.x));
   const lines = groups.map(({ key, label: name, shape }) => {
-    const own = drawn.filter((p) => p.group === key);
-    const run = (at: "line" | "low") => stairs(own.map((p) => ({ x: p.at.x, y: p[at] })), end);
-    return { key, name, shape, now: run("line"), rest: run("low") };
+    const cost = (p: (typeof drawn)[number]) => p.cells[measure].value;
+    const own = drawn.filter((p) => p.group === key).sort((a, b) => a.x - b.x || cost(a) - cost(b));
+    const lows = own.filter((p, i) => own.slice(0, i).every((q) => cost(p) < cost(q)));
+    const [today] = own.filter((p) => p.current).sort((a, b) => cost(a) - cost(b));
+    const path = today ? [...lows.filter((p) => p.x < today.x), today] : lows;
+    return { key, name, shape, path, last: path[path.length - 1] };
   });
   const shown = lines.filter(({ key }) => kept(key));
-  const ends = spread(shown.map(({ now }) => now[now.length - 1].y), LINE);
+  const ends = spread(shown.map(({ last }) => last.at.y), LINE);
 
   const order = sorted.filter((p) => kept(p.group)).map((p) => p.id);
   const marks = useMarks(order);
@@ -134,7 +119,7 @@ export function History({
     .map((p) => ({ id: p.id, ...p.rest, text: p.name, must: p.landmark, price: p.cells[measure].text }));
   // They keep clear of the lines, and of the marks that carry no name.
   const others = [
-    ...shown.map(({ rest }) => rest),
+    ...shown.map(({ path, last }) => [...path.map((p) => p.rest), { x: end, y: last.rest.y }]),
     ...drawn.filter((p) => kept(p.group) && !isNamed(p)).map((p) => [p.rest]),
   ];
   const wide = placeLabels(
@@ -196,20 +181,20 @@ export function History({
         yTicks={y.ticks}
       >
         <Canvas>
-          {lines.map(({ key, now }) => (
+          {lines.map(({ key, path }) => (
             <path
               key={key}
               className="dh-history-line"
               data-tone={tone(key)}
               data-off={!kept(key) || undefined}
-              d={"M" + now.map(({ x, y }) => `${x} ${100 - y}`).join("L")}
+              d={`M${path.map(({ at }) => `${at.x} ${100 - at.y}`).join("L")}H${end}`}
             />
           ))}
-          {shown.map(({ key, now }, i) => (
+          {shown.map(({ key, last }, i) => (
             <path
               key={key}
               className="dh-history-lead"
-              d={`M${end} ${100 - now[now.length - 1].y}L100 ${100 - ends[i]}`}
+              d={`M${end} ${100 - last.at.y}L100 ${100 - ends[i]}`}
             />
           ))}
         </Canvas>

@@ -143,8 +143,8 @@ export function Timeline({
         next={next}
         periods={periods}
         kinds={[
-          { key: "closed", label: t("Propriétaire", "Proprietary"), count: total(sorted, "closed") },
-          { key: "open", label: t("Poids ouverts", "Open weights"), count: total(sorted, "open") },
+          { key: "closed", label: t("Propriétaire", "Proprietary") },
+          { key: "open", label: t("Poids ouverts", "Open weights") },
         ]}
         labs={labs.map((name, i) => ({ name: brand(name), shape: shapes[i] }))}
         releases={sorted.map((s) => [kind(s), labOf(s), period(s)])}

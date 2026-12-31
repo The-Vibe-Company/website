@@ -137,6 +137,10 @@
   outline: 2px solid var(--focus);
   outline-offset: -4px;
 }
+/* Orange is too faint on the paper of the period picked. */
+.dh-tl-periods label:has(:checked:focus-visible) {
+  outline-color: #0c0c0d;
+}
 .dh-tl-bar .dh-glyph {
   width: 13px;
   height: 13px;
