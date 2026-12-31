@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { amount, calendarDate, type Money } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
+import { lastRead } from "@/lib/data-viz";
 import type { Quoted } from "./kit/Table";
 import { Table, Wake } from "./live";
 
@@ -233,7 +234,6 @@ export function Fig({
   rows,
   quoted,
   note,
-  read,
   children,
 }: {
   r: Reader;
@@ -241,12 +241,10 @@ export function Fig({
   plate: string;
   title: ReactNode;
   lede?: ReactNode;
-  /** Ids of the rows the chart draws, for its table and its sources. */
+  /** Ids of the rows the chart draws, for its table, its sources and its date. */
   rows: string[];
   quoted?: Quoted[];
   note?: ReactNode;
-  /** Day its rows were last read, when it is not that of the page. */
-  read?: string;
   children: ReactNode;
 }) {
   return (
@@ -268,7 +266,8 @@ export function Fig({
         <Sources r={r} ids={rows} />
         <span>
           {r.t("Relevé du ", "As of ")}
-          <Day iso={read ?? r.data.version} fr={r.fr} />
+          {/* The last reading of its own figures: the page may hold later ones. */}
+          <Day iso={rows.length ? lastRead(rows.map(r.row)) : r.data.version} fr={r.fr} />
         </span>
         {note && <span>{note}</span>}
       </figcaption>

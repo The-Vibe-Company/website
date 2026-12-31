@@ -3,8 +3,16 @@ import { describe, expect, test } from "bun:test";
 
 import sitemap from "@/app/sitemap";
 import { iso } from "@/components/data/figures";
+import { Fig } from "@/components/data/parts";
 import { calendarDate } from "./data-format";
-import { dataFor, dataSchemas, DATASETS, datasetToMarkdown, freshness } from "./data-hub";
+import {
+  dataFor,
+  dataSchemas,
+  DATASETS,
+  datasetToMarkdown,
+  freshness,
+  type Stat,
+} from "./data-hub";
 import { reader } from "./data-reader";
 import { body, decoded, locales, render } from "./data-test-kit";
 import { absoluteUrl } from "./site";
@@ -13,6 +21,9 @@ import { absoluteUrl } from "./site";
  * A page says when it was last brought up to date: the last reading of a figure or
  * the last entry of its changelog. The expected day is read in the text of the
  * file, never written here, so the test still holds when the data is next refreshed.
+ *
+ * A chart only answers for its own figures: its caption gives the last reading of one
+ * of them, which may be older than the day of the page.
  */
 
 const latest = (days: string[]) => days.toSorted().at(-1)!;
@@ -33,6 +44,20 @@ const dates = (html: string) =>
   [...html.matchAll(/<time[^>]* dateTime="([^"]+)"[^>]*>([^<]*)<\/time>/gi)].map(
     ([, iso, text]) => ({ iso, text: decoded(text) }),
   );
+
+/** The charts of a page: their letter, the rows of their table, the dates of their caption. */
+const charts = (html: string) =>
+  html
+    .split('<figure class="dh-fig')
+    .slice(1)
+    .map((figure) => {
+      const [drawn, caption] = figure.split("</figcaption>")[0].split("<figcaption>");
+      return {
+        plate: /<p class="dh-kick">([^<]+)</.exec(drawn)![1],
+        rows: [...drawn.matchAll(/<th scope="row"><a href="#([^"]+)"/g)].map(([, id]) => id),
+        caption: dates(caption),
+      };
+    });
 
 /** Days a page gives search engines: in its structured data, then in the sitemap. */
 const modified = (page: Parameters<typeof dataSchemas>[0]) =>
@@ -149,6 +174,68 @@ describe("verified date", () => {
     }
     expect(freshness(data)).toBe(before);
   });
+});
+
+describe("chart captions", () => {
+  for (const locale of locales) {
+    const said = (iso: string) => [{ iso, text: calendarDate(iso, locale === "fr") }];
+
+    for (const { id, url } of dataFor(locale).hub.pages) {
+      const data = DATASETS[id][locale];
+      const stats = data.chapters.flatMap<Stat>((chapter) => chapter.stats);
+      const shown = () => charts(render(body(url, locale), locale));
+
+      test(`${url} dates each chart from its own figures`, () => {
+        const all = shown();
+        expect(all.length).toBeGreaterThan(4);
+        // The table of a chart lists every figure it draws: data-stories.test.tsx checks it.
+        for (const { plate, rows, caption } of all) {
+          const read = stats.filter((s) => rows.includes(s.id)).map((s) => s.checkedAt);
+          expect({ plate, caption }).toEqual({ plate, caption: said(latest(read)) });
+        }
+      });
+
+      test(`${url} moves a caption with the figures of its chart, and nothing else`, () => {
+        const { version, methodology } = data;
+        const { changelog } = methodology;
+        const [entries, days] = [changelog.length, stats.map((s) => s.checkedAt)];
+        const before = shown();
+        try {
+          // A new version and a correction read no figure again.
+          data.version = "2031-05-06";
+          changelog.push({ date: "2031-05-06", change: "" });
+          expect(shown()).toEqual(before);
+
+          // One figure read again dates the charts that draw it, not the others.
+          const again = stats.find((s) => {
+            const held = before.filter(({ rows }) => rows.includes(s.id)).length;
+            return held > 0 && held < before.length;
+          })!;
+          again.checkedAt = "2031-03-04";
+          expect(shown()).toEqual(
+            before.map((chart) =>
+              chart.rows.includes(again.id) ? { ...chart, caption: said("2031-03-04") } : chart,
+            ),
+          );
+
+          // And a chart whose figures are all older says so, whatever the page says.
+          for (const s of stats) s.checkedAt = "2020-01-02";
+          for (const { caption } of shown()) expect(caption).toEqual(said("2020-01-02"));
+        } finally {
+          data.version = version;
+          changelog.splice(entries);
+          stats.forEach((s, i) => (s.checkedAt = days[i]));
+        }
+        expect(shown()).toEqual(before);
+      });
+    }
+
+    test(`${locale}: a chart without a figure takes the version of its dataset`, () => {
+      const r = reader(dataFor(locale).datasets[0]);
+      const html = render(<Fig r={r} plate="A" title="" rows={[]}>{null}</Fig>, locale);
+      expect(charts(html).map(({ caption }) => caption)).toEqual([said(r.data.version)]);
+    });
+  }
 });
 
 for (const locale of locales)

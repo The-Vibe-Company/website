@@ -4,7 +4,7 @@ import { GENERATIONS, fullName, generationOf } from "@/lib/data-generations";
 import { effectiveDates, type Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { frame, project } from "@/lib/data-scale";
-import { apiPrice, labTone, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
+import { apiPrice, labTone, pastPrice, type ApiPrice } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
 import type { HistoryGroup, HistoryPoint } from "../kit/History";
 import { History } from "../live";
@@ -121,7 +121,6 @@ export function priceHistory(r: Reader): Section {
               figure: calendarDate(since.get(m.id)!, fr),
               source: m.source,
             }))}
-          read={lastRead(prices)}
           title={t("Le prix du million de tokens, modèle par modèle", "The price of a million tokens, model by model")}
           lede={
             <>

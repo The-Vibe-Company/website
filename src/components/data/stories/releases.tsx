@@ -2,7 +2,7 @@ import { dayOf, fromZero, logAndLinear, yearly } from "@/lib/data-axis";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
-import { labName, labTone, lastRead } from "@/lib/data-viz";
+import { labName, labTone } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
 import { iso, short, tokens } from "../figures";
 import type { TipData } from "../kit/core";
@@ -97,9 +97,6 @@ export function releases(r: Reader): Section[] {
 
   const inYear = (chapter: string, year: string) =>
     r.rows(chapter).filter((s) => yearOf(s) === year);
-  /** The earlier years were read after the rest: a plate that holds some says when. */
-  const readOn = (stats: Stat[]) =>
-    stats.some((s) => past.includes(s)) ? lastRead(stats) : undefined;
   /** Some releases on the calendar of their year, or of each one, then in words. */
   const calendar = (
     stats: Stat[],
@@ -113,7 +110,6 @@ export function releases(r: Reader): Section[] {
         r={r}
         plate={plate}
         rows={stats.map((s) => s.id)}
-        read={readOn(stats)}
         title={title}
         lede={lede}
       >
@@ -553,7 +549,6 @@ export function releases(r: Reader): Section[] {
             r={r}
             plate="H"
             rows={all.map((s) => s.id)}
-            read={readOn(all)}
             title={t(
               `${lanes.length} laboratoires sur la même ligne de temps`,
               `${lanes.length} labs on the same time axis`,
