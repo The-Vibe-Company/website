@@ -31,7 +31,7 @@ export function Filters({
   /** The first one is what the page opens on. */
   periods: { key: Period; label: string }[];
   kinds: { key: Kind; label: string }[];
-  labs: { name: string; shape: string }[];
+  labs: { name: string; shape: string; tone: string }[];
   /** Kind, lab and period of each release. */
   releases: [kind: Kind, lab: number, period: Period][];
   next: string;
@@ -147,16 +147,17 @@ export function Filters({
       <fieldset>
         <legend>{fr ? "Accès" : "Access"}</legend>
         {kinds.map(({ key, label }) => (
-          <label key={key} data-tone={key === "open" ? "twin" : "focus"}>
+          <label key={key}>
             <input type="checkbox" name="kind" value={key} defaultChecked />
+            <Glyph shape={key === "open" ? "ring" : "circle"} />
             {label} <small>{releases.filter(([k, , p]) => k === key && within(p, span)).length}</small>
           </label>
         ))}
       </fieldset>
       <fieldset className="dh-tl-labs">
         <legend>{fr ? "Isoler un laboratoire" : "Single out a lab"}</legend>
-        {labs.map(({ name, shape }, i) => (
-          <label key={name}>
+        {labs.map(({ name, shape, tone }, i) => (
+          <label key={name} data-tone={tone}>
             <input type="checkbox" name="lab" value={i} />
             <Glyph shape={shape} />
             {name}

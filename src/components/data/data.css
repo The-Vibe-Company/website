@@ -62,7 +62,9 @@
   --tone: var(--peer);
 }
 /* Who a mark belongs to, where a drawing follows the labs over time: on ink only.
-   The accents of the site, some a step deeper, so that no two are mistaken. */
+   Accents the site has, two of them a step deeper (DeepSeek, MiniMax), then five it
+   had not, from Meta on, picked so that no two are mistaken. Words on one of them
+   are dark, or take `--on`. */
 .dh [data-tone="openai"] {
   --tone: #34d399;
 }
@@ -92,15 +94,18 @@
 }
 .dh [data-tone="alibaba-qwen"] {
   --tone: #c310a6;
+  --on: var(--foreground);
 }
 .dh [data-tone="thinking-machines"] {
   --tone: #a09e72;
 }
 .dh [data-tone="z-ai"] {
   --tone: #d81618;
+  --on: var(--foreground);
 }
 .dh [data-tone="amazon"] {
   --tone: #896559;
+  --on: var(--foreground);
 }
 .dh p {
   text-wrap: pretty;

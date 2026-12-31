@@ -23,7 +23,7 @@ import {
   type Stat,
 } from "./data-hub";
 import { reader } from "./data-reader";
-import { band, body, decoded, locales, marks, render } from "./data-test-kit";
+import { band, body, colourOf, decoded, locales, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
 import { apiPrice, isDated, labTone, pastPrice } from "./data-viz";
 import { absoluteUrl } from "./site";
@@ -61,12 +61,6 @@ const only = <T extends ElementType>(node: unknown, type: T) => {
   const found = elements(node, type);
   expect(found).toHaveLength(1);
   return found[0].props;
-};
-
-/** The colour a lab wears on the drawings that follow it over the years. */
-const colourOf = (tone: string) => {
-  const css = readFileSync(new URL("../components/data/data.css", import.meta.url), "utf8");
-  return new RegExp(`\\.dh \\[data-tone="${tone}"\\] \\{\\s*--tone: ([^;]+);`).exec(css)?.[1];
 };
 
 describe("the spreadsheets of the history", () => {
@@ -667,6 +661,27 @@ for (const locale of locales) {
           }
         }
       }
+    });
+
+    test("give each lab its colour and its sign, a ring around its latest model", () => {
+      const labs = chart.lanes.map(({ key }) => key);
+      expect(chart.lanes.map(({ tone }) => tone)).toEqual(labs.map(labTone));
+      const colours = labs.map((lab) => colourOf(labTone(lab)));
+      expect(colours).not.toContain(undefined);
+      expect(new Set(colours).size).toBe(labs.length);
+      expect(new Set(chart.lanes.map(({ shape }) => shape)).size).toBe(labs.length);
+      const html = render(<Lanes {...chart} />, locale);
+      const drawn = html.split('<div class="dh-lane" ').slice(1);
+      expect(drawn).toHaveLength(labs.length);
+      drawn.forEach((lane, i) => {
+        const { tone, marks } = chart.lanes[i];
+        expect(lane).toStartWith(`data-tone="${tone}"`);
+        // No mark of the lane takes another colour. The cursor opens on the last day.
+        expect(lane).not.toMatch(/dh-lane-mark"[^>]*data-tone/);
+        const latest = marks.toSorted((a, b) => a.x - b.x).at(-1)!;
+        const ringed = [...lane.matchAll(/data-top="true".*?data-mark="([^"]+)"/g)].map(([, id]) => id);
+        expect(ringed).toEqual([latest.id]);
+      });
     });
 
     test("say which weights are open, on every drawing", () => {

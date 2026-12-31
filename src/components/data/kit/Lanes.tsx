@@ -31,7 +31,15 @@ export type LaneMark = {
   tone?: "focus" | "twin";
   tip: TipData;
 };
-export type Lane = { key: string; name: string; note?: string; marks: LaneMark[] };
+export type Lane = {
+  key: string;
+  name: string;
+  note?: string;
+  marks: LaneMark[];
+  /** A lab keeps its colour and its sign from one drawing to the next. */
+  tone?: string;
+  shape?: string;
+};
 
 /** Width the labels are laid out for; narrower screens scroll the lanes. */
 const WIDTH = 760;
@@ -84,8 +92,9 @@ function LaneTip({ id, tip }: { id: string; tip: TipData }) {
 /**
  * Marks on a shared axis, one lane per family: releases over time, plans by
  * price. With `scrub`, a cursor travels along the real positions and lights
- * up the latest mark of every lane. `scales` are a log axis and a linear one or,
- * with `periods`, one axis for each of them.
+ * up the latest mark of every lane: a ring does it where lanes have a colour of
+ * their own. `scales` are a log axis and a linear one or, with `periods`, one axis
+ * for each of them.
  */
 export function Lanes({
   fr,
@@ -284,9 +293,11 @@ export function Lanes({
                 <div
                   key={lane.key}
                   className="dh-lane"
+                  data-tone={lane.tone}
                   style={{ "--levels": levels } as CSSProperties}
                 >
                   <p>
+                    {lane.shape && <Glyph shape={lane.shape} />}
                     {lane.name}
                     {lane.note && <small>{lane.note}</small>}
                   </p>
@@ -309,11 +320,12 @@ export function Lanes({
                           data-off={!kept(mark) || undefined}
                           data-tone={
                             scrub
-                              ? top?.id === mark.id
+                              ? top?.id === mark.id && !lane.tone
                                 ? "focus"
                                 : undefined
                               : mark.tone
                           }
+                          data-top={(lane.tone && top?.id === mark.id) || undefined}
                           data-later={later || undefined}
                           data-active={active || undefined}
                           style={

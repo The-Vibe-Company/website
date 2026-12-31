@@ -2,7 +2,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { ExplorerRow } from "@/lib/data-explorer";
 import { calendarDate, monthNames } from "@/lib/data-format";
-import { iso, short } from "@/lib/data-viz";
+import { iso, labTone, short } from "@/lib/data-viz";
 import { Glyph } from "../kit/Glyph";
 
 const DAY = 86_400_000;
@@ -91,12 +91,13 @@ export function Entries({
               className="dh-tl-item"
               data-side={open ? "right" : "left"}
               data-kind={open ? "open" : "closed"}
-              data-tone={open ? "twin" : "focus"}
+              data-tone={labTone(row.provider)}
               data-lab={lab}
               style={vars({ "--d": day, "--m": nudge, "--s": shift, "--w": Math.min(60, wait) })}
             >
               <a className="dh-tl-dot" href={"#" + row.id} tabIndex={-1} aria-hidden>
-                <Glyph shape={shapes[lab]} />
+                {/* A full point is the sign of OpenAI already: a disc on it would hollow it. */}
+                {(open || shapes[lab] !== "circle") && <Glyph shape={shapes[lab]} />}
               </a>
               <Arm nudge={nudge} shift={shift} />
               <div className="dh-tl-card">

@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { LABS } from "@/components/data/timeline/Filters";
 import { calendarDate } from "./data-format";
 import { DATASETS } from "./data-hub";
-import { band, body, decoded, locales, render, stream } from "./data-test-kit";
-import { isDated, labName } from "./data-viz";
+import { band, body, colourOf, decoded, locales, render, stream } from "./data-test-kit";
+import { isDated, labName, labTone } from "./data-viz";
 
 /*
  * The timeline of releases is read from the HTML alone: every dated row is
@@ -18,9 +18,35 @@ const css = readFileSync(
   "utf8",
 );
 
-/** Height of a card on a wide screen, in rem, then of a marker. */
+/** Height of a card on a wide screen, in rem, then of a marker and its dark ring. */
 const CARD = 10;
 const MARK = 2.9;
+
+/** What a phone reads: the rules that stand outside any other. */
+const rule = (selector: string) => {
+  const [, found] = css.split(`\n${selector} {\n`);
+  if (!found) throw new Error(`No rule for ${selector}`);
+  return found.split("\n}")[0];
+};
+const rem = (name: string) => Number(css.match(new RegExp(`--${name}: ([\\d.]+)rem;`))![1]);
+
+test("on a phone the count of a year stands beside the spine, in the column of the cards", () => {
+  // The spine, half a marker of 2.4rem, its dark ring of 5px, then some air.
+  expect(rem("words")).toBeGreaterThanOrEqual(rem("spine") + 1.2 + 5 / 16 + 0.5);
+  expect(rule(".dh-tl-year::before,\n.dh-tl-year::after")).toContain("left: var(--spine);");
+  expect(rule(".dh-tl-dot")).toContain("left: var(--spine);");
+  for (const selector of [".dh-tl-sum", ".dh-tl-list > li"])
+    expect(rule(selector)).toMatch(/padding: [^;]* var\(--words\);/);
+  expect(rule("[data-few] > .dh-tl-sum")).not.toMatch(/padding(-left|-inline)?:/);
+  // Two digits, 1.17em wide, leave the words 120px or more on a phone of 360px.
+  const [, least, part, most] = rule(".dh-tl-sum b")
+    .match(/font-size: clamp\(([\d.]+)rem, ([\d.]+)vw, ([\d.]+)rem\);/)!
+    .map(Number);
+  for (const width of [360, 390, 430, 768]) {
+    const size = Math.max(least * 16, Math.min((part / 100) * width, most * 16));
+    expect(width - 48 - rem("words") * 16 - 1.17 * size - 16).toBeGreaterThanOrEqual(120);
+  }
+});
 
 /** The years of the timeline, with their scale: rem per day. */
 const years = (html: string) =>
@@ -109,6 +135,26 @@ for (const locale of locales) {
       expect(moved.length).toBeLessThan(list.length / 4);
       for (const { nudge } of moved) expect(Math.abs(nudge)).toBeLessThan(MARK);
       expect(css).toContain("top: calc(var(--m) * 1rem)");
+    });
+
+    test("gives each lab one colour and one sign, on its releases and in the filter", () => {
+      const labs = [...new Set(dated.map((s) => labName(s.provider)))];
+      const colours = labs.map((lab) => colourOf(labTone(lab)));
+      expect(colours).not.toContain(undefined);
+      expect(new Set(colours).size).toBe(labs.length);
+      const filters = [...html.matchAll(/<label data-tone="([^"]+)"><input type="checkbox" name="lab" value="(\d+)"/g)];
+      expect(filters.map(([, tone]) => tone).toSorted()).toEqual(labs.map(labTone).toSorted());
+      for (const { li, id, lab, kind } of list) {
+        const { provider } = dated.find((s) => s.id === id)!;
+        expect(li).toContain(`data-tone="${labTone(provider)}"`);
+        expect(filters[lab].slice(1)).toEqual([labTone(provider), String(lab)]);
+        // Its sign is in the point, unless the point is that sign already.
+        const [, point] = li.match(/<a class="dh-tl-dot"[^>]*>(.*?)<\/a>/)!;
+        expect(point.includes("<svg")).toBe(kind === "open" || labName(provider) !== "OpenAI");
+      }
+      // Full for a closed model, hollow for open weights: colour is not left to say it.
+      expect(rule(".dh-tl-dot::before")).toContain("background: var(--tone);");
+      expect(rule('[data-kind="open"] > .dh-tl-dot::before')).toContain("content: none;");
     });
 
     test("runs from the first year to the last, the recent ones at one scale", () => {

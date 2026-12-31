@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { spread } from "@/lib/data-scale";
-import { labName } from "@/lib/data-viz";
+import { labName, labTone } from "@/lib/data-viz";
 import { iso } from "../figures";
 import { Entries, Filters } from "../live";
 import type { Entry } from "./Entries";
@@ -32,9 +32,10 @@ const time = (date: string) => Date.parse(date) / DAY;
  * weights on the other. The recent years give every day the same height; those
  * before `recent` are drawn tighter, each as tall as its cards need. Cards that
  * would touch step aside, and so do markers a few days apart: an arm ties both to
- * their exact date. On a phone the same list runs down one side. The filters are
- * plain checkboxes read by the stylesheet, so the whole timeline works from the
- * HTML alone.
+ * their exact date. A lab has one colour and one sign, the same as in the filters;
+ * a marker is full for a closed model, hollow for open weights. On a phone the
+ * same list runs down one side. The filters are plain checkboxes read by the
+ * stylesheet, so the whole timeline works from the HTML alone.
  */
 export function Timeline({
   r,
@@ -146,7 +147,11 @@ export function Timeline({
           { key: "closed", label: t("Propriétaire", "Proprietary") },
           { key: "open", label: t("Poids ouverts", "Open weights") },
         ]}
-        labs={labs.map((name, i) => ({ name: brand(name), shape: shapes[i] }))}
+        labs={labs.map((name, i) => ({
+          name: brand(name),
+          shape: shapes[i],
+          tone: labTone(name),
+        }))}
         releases={sorted.map((s) => [kind(s), labOf(s), period(s)])}
       />
       {years.map(({ year, days, rem, releases, entries }) => {
@@ -173,12 +178,12 @@ export function Timeline({
                   ? t(`sortie retenue en ${year}`, `release listed in ${year}`)
                   : t(`sorties retenues en ${year}`, `releases listed in ${year}`)}
                 {closed > 0 && (
-                  <small data-tone="focus">
+                  <small data-kind="closed">
                     {closed} {t(closed === 1 ? "propriétaire" : "propriétaires", "proprietary")}
                   </small>
                 )}
                 {open > 0 && (
-                  <small data-tone="twin">
+                  <small data-kind="open">
                     {open} {t("à poids ouverts", "with open weights")}
                   </small>
                 )}

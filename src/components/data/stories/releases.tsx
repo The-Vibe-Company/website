@@ -2,7 +2,7 @@ import { dayOf, fromZero, logAndLinear, yearly } from "@/lib/data-axis";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
-import { labName, lastRead } from "@/lib/data-viz";
+import { labName, labTone, lastRead } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
 import { iso, short, tokens } from "../figures";
 import type { TipData } from "../kit/core";
@@ -52,6 +52,8 @@ export function releases(r: Reader): Section[] {
   const lanes: Lane[] = labs.map(({ name, stats }) => ({
     key: name,
     name,
+    tone: labTone(name),
+    shape: r.shape(name),
     marks: stats.map((s) => ({
       id: s.id,
       x: dayOf(iso(s)),
@@ -277,10 +279,17 @@ export function releases(r: Reader): Section[] {
           stage
           id="studio"
           kicker={t("Pièce maîtresse", "Centerpiece")}
-          title={t("De GPT-2 à aujourd’hui, jour par jour", "From GPT-2 to today, day by day")}
+          title={t(
+            <>
+              De <span className="dh-whole">GPT-2</span> à aujourd’hui, jour par jour
+            </>,
+            <>
+              From <span className="dh-whole">GPT-2</span> to today, day by day
+            </>,
+          )}
           lede={t(
-            `Chaque point est une sortie, posée à sa date. En orange les modèles propriétaires, en bleu les poids ouverts ; le signe dans le rond désigne le laboratoire. Les années avant ${recentYears[0]} sont dessinées plus serrées.`,
-            `Every dot is a release, set at its date. Proprietary models in orange, open weights in blue; the sign in the circle stands for the lab. The years before ${recentYears[0]} are drawn tighter.`,
+            `Chaque point est une sortie, posée à sa date. Sa couleur et son signe désignent le laboratoire ; il est plein pour un modèle propriétaire, creux pour des poids ouverts. Les années avant ${recentYears[0]} sont dessinées plus serrées.`,
+            `Every dot is a release, set at its date. Its color and its sign stand for the lab; it is solid for a proprietary model, hollow for open weights. The years before ${recentYears[0]} are drawn tighter.`,
           )}
         />
       ),
@@ -550,8 +559,8 @@ export function releases(r: Reader): Section[] {
               `${lanes.length} labs on the same time axis`,
             )}
             note={t(
-              "Un cercle plein : modèle propriétaire. Un anneau : poids ouverts.",
-              "A solid circle: proprietary model. A ring: open weights.",
+              "Un cercle plein : modèle propriétaire. Un anneau : poids ouverts. En gras et cerclé, le dernier modèle de chaque laboratoire à la date affichée.",
+              "A solid circle: proprietary model. A ring: open weights. In bold with a halo, the latest model of each lab on the date shown.",
             )}
           >
             <Lanes

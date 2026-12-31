@@ -1599,8 +1599,40 @@
   font-weight: 600;
   color: var(--foreground);
 }
+/* A lane with a colour of its own keeps it: a ring marks its latest point. */
+.dh-lane[data-tone] .dh-lane-mark {
+  color: var(--tone);
+}
+/* A name on two lines stays clear of its sign, and the rules of its lane follow. */
+.dh-lane[data-tone] > p {
+  padding-left: 1.3rem;
+}
+.dh-lane[data-tone] > p .dh-glyph {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin: 0 calc(1.3rem - 13px) 0 -1.3rem;
+  vertical-align: -0.1em;
+  color: var(--tone);
+}
+.dh-lane[data-tone] > div {
+  height: auto;
+  min-height: max(3.1rem, var(--levels) * 1.75rem + 0.9rem);
+}
+.dh-lane-mark[data-top] {
+  z-index: 2;
+}
+.dh-lane-mark[data-top] button > span {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.dh-lane-mark[data-top] .dh-glyph {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 28%, transparent);
+  box-shadow: 0 0 0 1px var(--tone);
+}
 /* Still to come at the date shown: an empty mark, a quieter name. */
-.dh-lane-mark[data-later] {
+.dh-lane .dh-lane-mark[data-later] {
   color: var(--muted-foreground);
 }
 .dh-lane-mark[data-later] .dh-glyph {
