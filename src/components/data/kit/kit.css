@@ -702,6 +702,7 @@
     background: none;
   }
   .dh-history .dh-dot[data-side] > span {
+    padding-inline: 0;
     font-size: 0.6875rem;
     translate: none;
   }
@@ -746,6 +747,13 @@
   .dh-history .dh-tip:is([data-h], [data-beyond]) {
     left: calc(0px - var(--gutter));
     right: calc(0px - var(--tags) - var(--strip));
+  }
+}
+/* Under 360px of screen: no room for a name beside its mark, nor for a third date. */
+@container (max-width: 17rem) {
+  .dh-history .dh-dot[data-side][data-narrow] > span,
+  .dh-history .dh-tick-x:not(:nth-child(1 of .dh-tick-x), :nth-last-child(1 of .dh-tick-x)) {
+    display: none;
   }
 }
 

@@ -135,14 +135,14 @@ export function priceHistory(r: Reader): Section {
                   "Without a date, it stands to the right, off the axis. ",
                 )}
               {t(
-                "La ligne d’un fournisseur relie le premier prix connu de chaque génération, puis s’arrête à son dernier modèle daté, dont le prix est écrit au bout. Choisissez une ou plusieurs générations pour les comparer.",
-                "A provider’s line links the first known price of each generation, then stops at its latest dated model, whose price is written at the end. Pick one or more generations to compare them.",
+                "La ligne d’un fournisseur suit son prix le plus bas à date : elle descend d’une marche à chaque nouveau plancher. Au bout sont écrits ce prix et le modèle qui l’a fixé. Choisissez une ou plusieurs générations pour les comparer.",
+                "A provider’s line follows its lowest price to date: it goes down one step at each new low. That price is written at its end, with the model that set it. Pick one or more generations to compare them.",
               )}
             </>
           }
           note={t(
-            "Si plusieurs modèles partagent ce premier jour, la ligne passe par le plus cher.",
-            "If several models share that first day, the line goes through the most expensive one.",
+            "Avec les prix bruts, la ligne relie le premier prix connu de chaque génération, le plus cher si plusieurs modèles partagent ce jour, jusqu’au dernier modèle daté, dont le prix est écrit au bout.",
+            "With raw prices, the line links the first known price of each generation, the most expensive one if several models share that day, up to the latest dated model, whose price is written at the end.",
           )}
         >
           <History

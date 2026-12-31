@@ -4,6 +4,7 @@ import { dayOf } from "@/lib/data-axis";
 import type { ExplorerRow } from "@/lib/data-explorer";
 import { calendarDate, capture, noDay, price, type Currency } from "@/lib/data-format";
 import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
+import { lows } from "@/lib/data-viz";
 import type { Measure } from "./Cloud";
 import {
   Glyph,
@@ -26,7 +27,7 @@ export type HistoryPoint = {
   of: string;
   /** First day of a current price: only the row of a past one holds its own. */
   since?: string;
-  /** A landmark, named on the chart from the start. */
+  /** A landmark, named among the raw prices from the start. */
   landmark?: true;
   /** The part of its name a phone has room for. */
   short?: string;
@@ -40,8 +41,8 @@ export type HistoryGroup = Legend & {
 };
 
 /** The least room the names have, on a computer then on a phone. */
-const WIDE = { width: 413, height: 430 };
-const NARROW = { width: 125, height: 500, char: 5.8, line: 13 };
+const WIDE = { width: 413, height: 430, char: 6.9 };
+const NARROW = { width: 120, height: 500, char: 5.8, line: 13 };
 /** Room of the ring around a last model, from its centre: on a computer then on a phone. */
 const RING = [13, 10];
 /** Many marks share a height: a name may pass just under one, or just over. */
@@ -61,15 +62,23 @@ const FLOOR = 6;
 const TURNS = [28, 72];
 /** A height, counted from the top as a drawing does. */
 const fromTop = (y: number) => +(100 - y).toFixed(2);
+/** A line of steps, in points: level until the day a lower price comes. */
+const stairs = (path: { x: number; y: number }[]) =>
+  path.length
+    ? [...path.flatMap((p, i) => (i ? [{ x: p.x, y: path[i - 1].y }, p] : [p])), { x: 100, y: path.at(-1)!.y }]
+    : [];
 /** The name at the end of a line: what it says in brackets is in the table and the tooltip. */
 const plain = (name: string) => name.replace(/ \(.*\)$/, "");
-/** What a phone leaves out of a long name: its brand, which the colour tells. */
-const brand = (name: string) =>
-  (name.length > 9 && /^(gpt-|deepseek-|minimax-|moonshot-|\S+ )/i.exec(name)?.[0]) || "";
+/** What a phone keeps of it: a long one goes without its brand, which the colour tells. */
+const onPhone = (name: string, short?: string) => {
+  const own = plain(name);
+  return short ?? (own.length > 9 ? own.replace(/^(gpt-|deepseek-|minimax-|moonshot-|\S+ )/i, "") : own);
+};
 
 /** A name whole, and the part of it that a phone keeps: it hides what is in <i>. */
 function Cut({ name, to }: { name: string; to: string }) {
-  const [before, after] = name.split(to);
+  const at = name.indexOf(to);
+  const [before, after] = [name.slice(0, at), name.slice(at + to.length)];
   return (
     <>
       {before && <i>{before}</i>}
@@ -151,10 +160,12 @@ function Picks({
 
 /**
  * Prices as they were published, day by day. Every mark is a price, and so is
- * every corner of a line: it links the first known price of each generation of a
- * provider, the dearest when they share a day, then stops at the latest model
- * that has a day. The last one that shows is ringed and its price written past the
- * end of the axis: on a filled tag when it is the current one, else on an outline.
+ * every corner of a line. From the start the line of a provider is its lowest price
+ * to date: level, then one step down the day it publishes a lower one. Past the end
+ * of the axis stand that price and the model that set it.
+ * Among the raw prices the line links the first known price of each generation, the
+ * dearest when they share a day, then stops at the latest model that has a day: it is
+ * ringed, and its price written past the axis, on an outline if it is a past one.
  * A price without a day is never given one: it stands in a column of its own,
  * further on, where no line goes.
  */
@@ -167,6 +178,7 @@ export function History({
   measures,
   time,
   start = [],
+  raw: rawFirst = false,
 }: {
   fr: boolean;
   label: string;
@@ -178,7 +190,10 @@ export function History({
   time: Scale;
   /** Generations picked from the start: none, and they all show. */
   start?: string[];
+  /** Opens on the raw prices, not on the lowest one to date. */
+  raw?: boolean;
 }) {
+  const [raw, setRaw] = useState(rawFirst);
   const [measure, setMeasure] = useState(0);
   const [log, setLog] = useState(true);
   const [picked, setPicked] = useState(start);
@@ -218,18 +233,28 @@ export function History({
   const drawn = sorted.map((p, i) => ({ ...p, at: { x: p.x, y: glide[i] }, rest: { x: p.x, y: heights[i] } }));
   type Mark = (typeof drawn)[number];
 
+  const floor = (own: Mark[]) => lows(own, ({ x }) => x, ({ cells }) => cells[measure].value);
   const lines = groups.flatMap((group) => {
+    // Its own prices alone, day after day: a line never turns back.
     const own = drawn.filter((p) => p.group === group && p.day);
     const latest = own.at(-1);
     if (!latest) return [];
+    const still = own.filter(kept);
+    if (!raw) {
+      const shown = floor(still);
+      return [{ ...group, path: floor(own), shown, last: shown.at(-1), latest }];
+    }
     // One corner a day: sorted by price, the last one, the dearest, takes its place.
     const debuts = own.filter((p) => own.find(({ of }) => of === p.of)!.x === p.x);
     const path = [...new Map([...debuts, latest].map((p) => [p.x, p])).values()];
-    return [{ ...group, path, latest, last: own.filter(kept).at(-1) }];
+    return [{ ...group, path, shown: path.filter(kept), last: still.at(-1), latest }];
   });
-  const corners = new Set(lines.flatMap(({ path }) => path));
-  // Where each line stops for the reader. Its price is written at its height, or as
-  // near as the others let it be, with the ones that have no day once picked.
+  const corners = new Set(lines.flatMap(({ shown }) => shown));
+  // What to name from the start, beside the end of the lines: the landmarks, or the
+  // latest models and the steps down.
+  const milestones = new Set(raw ? drawn.filter((p) => p.landmark) : lines.map(({ latest }) => latest));
+  // The price each line stops at. It is written at its height, or as near as the
+  // others let it be, with the ones that have no day once picked.
   const tags = lines.flatMap(({ last }) => last ?? []);
   const loose = all ? [] : drawn.filter((p) => !p.day && kept(p));
   const read = (tags.length + loose.length) * LINE > 100 - FLOOR ? tags : [...tags, ...loose];
@@ -237,22 +262,25 @@ export function History({
 
   const order = sorted.filter(kept).map((p) => p.id);
   const marks = useMarks(order);
-  // Picked, a generation has room to name its models: the landmarks, the corners of
-  // its line, then the latest ones.
+  // Picked, a generation has room to name its models: those above, the corners of its
+  // line, then the latest ones.
   const isNamed = (p: Mark) =>
-    kept(p) && Boolean(p.day) && !tags.includes(p) && (p.landmark || !all);
-  const rank = (p: Mark) => (p.landmark ? 2 : Number(corners.has(p)));
+    kept(p) &&
+    Boolean(p.day) &&
+    !tags.includes(p) &&
+    (!all || milestones.has(p) || (!raw && corners.has(p)));
+  const rank = (p: Mark) => (milestones.has(p) ? 2 : Number(corners.has(p)));
   const named = drawn
     .filter(isNamed)
     .sort((a, b) => rank(b) - rank(a) || b.x - a.x)
     .map((p) => ({ id: p.id, ...p.rest, text: p.name, short: p.short, price: p.cells[measure].text }));
-  // From the start only the corners of the lines and the landmarks stand out.
-  const isFaint = (p: Mark) => all && !corners.has(p) && !p.landmark;
+  // From the start only these and the corners of the lines stand out.
+  const isFaint = (p: Mark) => all && !corners.has(p) && !milestones.has(p) && !tags.includes(p);
   // Names keep clear of the lines, of the rings, and of the marks that carry none.
   const others = (ring: number) => [
-    ...lines.flatMap(({ path, last }) => [
-      path.filter(kept).map(({ rest }) => rest),
-      ...(last ? [[last.rest, { x: 100, y: last.rest.y }], [{ ...last.rest, r: ring }]] : []),
+    ...lines.flatMap(({ shown, last }) => [
+      raw ? shown.map(({ rest }) => rest) : stairs(shown.map(({ rest }) => rest)),
+      ...(raw && last ? [[last.rest, { x: 100, y: last.rest.y }], [{ ...last.rest, r: ring }]] : []),
     ]),
     ...drawn
       .filter((p) => p.day && kept(p) && !isNamed(p))
@@ -262,9 +290,13 @@ export function History({
     named.map((p) => ({ ...p, text: `${p.text} ${p.price}` })),
     { ...WIDE, ...CLOSE, others: others(RING[0]) },
   );
-  // A phone keeps the name: the price is one tap away.
+  // A phone keeps the name: the price is one tap away. The wide letters of a short one,
+  // as in "M4", count for one more.
   const narrow = placeLabels(
-    named.map((p) => ({ ...p, text: p.short ?? p.text })),
+    named.map((p) => {
+      const text = onPhone(p.text, p.short);
+      return { ...p, text: text.length < 7 ? `${text} ` : text };
+    }),
     { ...NARROW, ...CLOSE, others: others(RING[1]) },
   );
   const tip = (p: (typeof sorted)[number]): TipData => {
@@ -296,10 +328,21 @@ export function History({
       p.cells[measure].value === active.cells[measure].value,
   );
   const spot = ({ at }: Mark) => `${at.x} ${fromTop(at.y)}`;
+  const steps = (path: Mark[]) =>
+    path.map((p, i) => (i ? `H${p.at.x}V${fromTop(p.at.y)}` : `M${spot(p)}`)).join("") + "H100";
 
   return (
     <div className="dh-tool dh-history" data-picked={!all || undefined}>
       <div className="dh-tool-bar">
+        <Segments
+          label={fr ? "Tracé des lignes" : "Lines"}
+          options={[
+            { key: "lowest", label: fr ? "Prix le plus bas à date" : "Lowest price to date" },
+            { key: "raw", label: fr ? "Prix bruts" : "Raw prices" },
+          ]}
+          value={raw ? "raw" : "lowest"}
+          onChange={(key) => setRaw(key === "raw")}
+        />
         <Segments
           label={fr ? "Sens" : "Direction"}
           options={measures.map((m, i) => ({ key: String(i), label: m.label }))}
@@ -323,18 +366,30 @@ export function History({
           {/* What is not picked stays as a hairline: the course of the provider. */}
           {!all &&
             lines.map(({ key, tone, path }) => (
-              <path key={key} data-tone={tone} data-back d={`M${path.map(spot).join("L")}H100`} />
+              <path
+                key={key}
+                data-tone={tone}
+                data-back
+                d={raw ? `M${path.map(spot).join("L")}H100` : steps(path)}
+              />
             ))}
-          {lines.map(({ key, tone, path }) => (
-            <path
-              key={key + " picked"}
-              data-tone={tone}
-              d={path.map((p, i) => (kept(p) ? (i && kept(path[i - 1]) ? "L" : "M") + spot(p) : "")).join("")}
-            />
-          ))}
-          {tags.map((p) => (
-            <path key={p.id} data-tone={p.group.tone} data-past={!p.current || undefined} d={`M${spot(p)}H100`} />
-          ))}
+          {lines.map(({ key, tone, path, shown }) =>
+            shown.length ? (
+              <path
+                key={key + " picked"}
+                data-tone={tone}
+                d={
+                  raw
+                    ? path.map((p, i) => (kept(p) ? (i && kept(path[i - 1]) ? "L" : "M") + spot(p) : "")).join("")
+                    : steps(shown)
+                }
+              />
+            ) : null,
+          )}
+          {raw &&
+            tags.map((p) => (
+              <path key={p.id} data-tone={p.group.tone} data-past={!p.current || undefined} d={`M${spot(p)}H100`} />
+            ))}
         </Canvas>
         <div aria-hidden className="dh-history-leads">
           <Canvas>
@@ -344,7 +399,7 @@ export function History({
                 <path
                   key={id}
                   data-tone={group.tone}
-                  data-past={!current || undefined}
+                  data-past={(raw && !current) || undefined}
                   d={`M0 ${from}C50 ${from} 50 ${to} 100 ${to}`}
                 />
               );
@@ -375,10 +430,10 @@ export function History({
             tone={p.group.tone}
             side={wide[p.id]}
             narrow={narrow[p.id]}
-            text={p.short ? <Cut name={p.name} to={p.short} /> : p.name}
+            text={<Cut name={p.name} to={onPhone(p.name, p.short)} />}
             value={p.cells[measure].text}
             label={describe(tip(p))}
-            ring={tags.includes(p)}
+            ring={raw && tags.includes(p)}
             faded={isFaint(p)}
             off={!kept(p)}
           />
@@ -389,7 +444,7 @@ export function History({
             aria-hidden
             className="dh-history-end"
             data-tone={p.group.tone}
-            data-past={(p.day && !p.current) || undefined}
+            data-past={(raw && p.day && !p.current) || undefined}
             data-loose={!p.day || undefined}
             style={{ "--y": ends[i] } as CSSProperties}
           >
@@ -398,7 +453,7 @@ export function History({
               {p.cells[measure].text}
             </b>
             <span>
-              <Cut name={plain(p.name)} to={plain(p.name).slice(brand(p.name).length)} />
+              <Cut name={plain(p.name)} to={onPhone(p.name)} />
             </span>
           </span>
         ))}

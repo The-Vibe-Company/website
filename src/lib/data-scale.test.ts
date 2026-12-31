@@ -16,7 +16,7 @@ import {
   treemap,
 } from "./data-scale";
 import { firsts, fold, matcher } from "./data-search";
-import { closest, isDated, readings } from "./data-viz";
+import { closest, isDated, lows, readings } from "./data-viz";
 
 /** A list that never changes from one run to the next: `seed` picks it. */
 function values(seed: number, n: number) {
@@ -192,6 +192,41 @@ describe("layouts", () => {
     expect(ranks).toEqual(shuffled(100));
     expect(ranks).not.toEqual(places);
     expect(ranks.toSorted((a, b) => a - b)).toEqual(places);
+  });
+});
+
+describe("lowest price to date", () => {
+  type Price = [day: number, value: number, name?: string];
+  const read = (prices: Price[]) => lows(prices, ([day]) => day, ([, value]) => value);
+
+  test("keeps each price lower than all those before it, in the order of the days", () => {
+    const prices: Price[] = [[30, 4], [10, 10], [40, 6], [20, 12], [50, 1]];
+    const before = structuredClone(prices);
+    expect(read(prices)).toEqual([[10, 10], [30, 4], [50, 1]]);
+    // The list it reads stays as it was.
+    expect(prices).toEqual(before);
+    expect(read([])).toEqual([]);
+  });
+
+  test("goes down once a day, to the lowest price of that day", () => {
+    expect(read([[10, 8], [10, 2], [10, 5], [20, 3], [30, 1], [30, 0.5]])).toEqual([[10, 2], [30, 0.5]]);
+  });
+
+  test("a price already reached is not a new low: the first to set it keeps it", () => {
+    expect(read([[10, 2, "first"], [20, 2, "again"], [20, 3], [30, 2]])).toEqual([[10, 2, "first"]]);
+  });
+
+  test("on any list, it only gives prices of the list, and never climbs", () => {
+    for (const list of lists) {
+      const prices = list.map((value, i): Price => [(i * 7) % 11, value]);
+      const steps = read(prices);
+      for (const step of steps) expect(prices).toContain(step);
+      for (const [i, [day, value]] of steps.slice(1).entries()) {
+        expect(day).toBeGreaterThan(steps[i][0]);
+        expect(value).toBeLessThan(steps[i][1]);
+      }
+      expect(steps.at(-1)![1]).toBe(Math.min(...list));
+    }
   });
 });
 

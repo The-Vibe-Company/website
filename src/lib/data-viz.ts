@@ -38,6 +38,22 @@ export const lastRead = (rows: { checkedAt: string }[]) =>
 
 /** One lab under the names its rows give it: Google and Google DeepMind, xAI and its parent. */
 export const labName = (provider: string) => provider.replace(/ (DeepMind|\(.*\))$/, "");
+/**
+ * The prices that set a new low, one after the other: the steps of a lowest price
+ * to date. Nothing is computed: each step is one of the prices given, on its day.
+ * When a day brings several, its lowest one counts.
+ */
+export function lows<T>(prices: T[], day: (price: T) => number, value: (price: T) => number) {
+  let low = Infinity;
+  return [...prices]
+    .sort((a, b) => day(a) - day(b) || value(a) - value(b))
+    .filter((price) => {
+      if (value(price) >= low) return false;
+      low = value(price);
+      return true;
+    });
+}
+
 /** The tone of a lab in data.css: "mistral-ai", "z-ai". Google DeepMind wears Google's. */
 export const labTone = (provider: string) =>
   labName(provider).toLowerCase().replace(/[^a-z0-9]+/g, "-");
