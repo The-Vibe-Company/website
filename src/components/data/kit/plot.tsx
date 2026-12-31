@@ -153,6 +153,7 @@ export function Dot({
   side,
   narrow,
   text,
+  value,
   label,
   off,
   faded,
@@ -170,6 +171,8 @@ export function Dot({
   side?: Side;
   narrow?: Side;
   text: string;
+  /** Its figure, when the name carries one. */
+  value?: string;
   label: string;
   off?: boolean;
   faded?: boolean;
@@ -197,7 +200,10 @@ export function Dot({
       }
     >
       {size ? <i className="dh-bubble" /> : <Glyph shape={shape} />}
-      <span>{text}</span>
+      <span>
+        {text}
+        {value && <b>{value}</b>}
+      </span>
     </button>
   );
 }

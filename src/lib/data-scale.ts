@@ -61,7 +61,9 @@ export function calibrate(values: number[], domain: Domain, gap = 9) {
   return ticks.sort((a, b) => a - b);
 }
 
-export type Side = "e" | "w" | "se" | "nw" | "s" | "n";
+export type Side = "e" | "w" | "se" | "nw" | "s" | "n" | "ne" | "sw";
+/** Where a name can stand, the best place first. */
+export const SIDES: Side[] = ["e", "w", "se", "nw", "s", "n"];
 type Anchor = {
   id: string;
   x: number;
@@ -78,13 +80,16 @@ type Anchor = {
  */
 export function placeLabels(
   points: Anchor[],
-  { width, height, char = 6.7, line = 16, path = [] }: {
+  { width, height, char = 6.7, line = 16, path = [], others = [], sides = SIDES }: {
     width: number;
     height: number;
     char?: number;
     line?: number;
     /** A drawn line the names should not sit on. */
     path?: { x: number; y: number }[];
+    /** More of them, or marks that carry no name: a line of one point. */
+    others?: { x: number; y: number }[][];
+    sides?: Side[];
   },
 ) {
   type Box = [number, number, number, number];
@@ -98,12 +103,16 @@ export function placeLabels(
     id: p.id,
     box: [p.cx - p.r, p.cy - p.r, p.cx + p.r, p.cy + p.r],
   }));
-  for (let i = 1; i < path.length; i++) {
-    const [a, b] = [path[i - 1], path[i]];
-    for (let k = 1; k < 24; k++) {
-      const x = ((a.x + ((b.x - a.x) * k) / 24) / 100) * width;
-      const y = height - ((a.y + ((b.y - a.y) * k) / 24) / 100) * height;
-      taken.push({ id: "", box: [x - 2, y - 2, x + 2, y + 2] });
+  const block = (at: { x: number; y: number }, r: number) => {
+    const [x, y] = [(at.x / 100) * width, height - (at.y / 100) * height];
+    taken.push({ id: "", box: [x - r, y - r, x + r, y + r] });
+  };
+  for (const drawn of [path, ...others]) {
+    if (drawn.length === 1) block(drawn[0], 4.5);
+    for (let i = 1; i < drawn.length; i++) {
+      const [a, b] = [drawn[i - 1], drawn[i]];
+      for (let k = 1; k < 24; k++)
+        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, 2);
     }
   }
   const placed: Record<string, Side> = {};
@@ -120,8 +129,10 @@ export function placeLabels(
       s: [p.cx - w / 2, p.cy + offset, p.cx + w / 2, p.cy + offset + line],
       se: [p.cx + corner, p.cy + corner, p.cx + corner + w, p.cy + corner + line],
       nw: [p.cx - corner - w, p.cy - corner - line, p.cx - corner, p.cy - corner],
+      ne: [p.cx + corner, p.cy - corner - line, p.cx + corner + w, p.cy - corner],
+      sw: [p.cx - corner - w, p.cy + corner, p.cx - corner, p.cy + corner + line],
     };
-    for (const side of ["e", "w", "se", "nw", "s", "n"] as Side[]) {
+    for (const side of sides) {
       const box = boxes[side];
       if (box[0] < 0 || box[2] > width || box[1] < 0 || box[3] > height)
         continue;

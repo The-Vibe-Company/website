@@ -1,0 +1,231 @@
+"use client";
+import { useState, type CSSProperties } from "react";
+import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
+import type { Measure } from "./Cloud";
+import {
+  Chips,
+  Glyph,
+  ScaleSwitch,
+  Segments,
+  describe,
+  useGlide,
+  useMarks,
+  type Legend,
+  type TipData,
+} from "./core";
+import { Canvas, Crosshair, Dot, Plot, PlotTip } from "./plot";
+import type { Scale } from "./Rows";
+
+export type HistoryPoint = {
+  id: string;
+  name: string;
+  /** Who set the price: the key of a group. */
+  group: string;
+  /** Day it applies from, then as the axis reads it. */
+  x: number;
+  day: string;
+  /** One published value per measure. */
+  cells: { value: number; text: string }[];
+  /** A landmark, named on the chart from the start. */
+  landmark?: boolean;
+  tip: TipData;
+};
+
+/** Room the names are laid out for, on a computer then on a phone. */
+const WIDE = { width: 700, height: 430 };
+const NARROW = { width: 226, height: 400, char: 6.3 };
+/** Lines run through this chart: its names have every corner to step aside. */
+const AROUND: Side[] = [...SIDES, "ne", "sw"];
+/** Percent of the height a name takes at the end of its line. */
+const LINE = 4.6;
+
+type Spot = { x: number; y: number };
+/** Corners of a line that moves only on the day of a point, up to the last day. */
+const stairs = (points: Spot[], end: number) =>
+  [...points, { x: end, y: points[points.length - 1].y }].flatMap((p, i, all) =>
+    i ? [{ x: p.x, y: all[i - 1].y }, p] : [p],
+  );
+
+/**
+ * Prices as they were published, day by day. Every point is a price; the line of
+ * a group steps down to its lowest one so far and runs to the last day of the
+ * data. Models of one group sell at very different prices, so a line through all
+ * of them would only show which came out when.
+ */
+export function History({
+  fr,
+  label,
+  points,
+  groups,
+  measures,
+  time,
+}: {
+  fr: boolean;
+  label: string;
+  points: HistoryPoint[];
+  groups: Legend[];
+  measures: Measure[];
+  time: Scale;
+}) {
+  const [measure, setMeasure] = useState(0);
+  const [log, setLog] = useState(true);
+  const [picked, setPicked] = useState<string[]>([]);
+  const { scales, axis } = measures[measure];
+  const y = scales[log ? 0 : scales.length - 1];
+  const sorted = [...points].sort((a, b) => a.x - b.x);
+  const kept = (group: string) => !picked.length || picked.includes(group);
+  /** The group in hand is orange, the one it is set against blue. */
+  const tone = (group: string) => (["focus", "twin"] as const)[picked.indexOf(group)];
+
+  // Every point keeps two slots, its own height and that of its line on that day,
+  // so points and lines travel together when the view changes. Prices of one day
+  // count together: a family launched at once does not fall from one to the next.
+  const heights = sorted.flatMap((p) => {
+    const known = sorted.filter((q) => q.group === p.group && q.x <= p.x);
+    const low = Math.min(...known.map((q) => q.cells[measure].value));
+    return [project(p.cells[measure].value, y.domain), project(low, y.domain)];
+  });
+  const glide = useGlide(heights);
+  const drawn = sorted.map((p, i) => ({
+    ...p,
+    at: { x: project(p.x, time.domain), y: glide[2 * i] },
+    line: glide[2 * i + 1],
+    // Where both come to rest: names are laid out for the end of the move.
+    rest: { x: project(p.x, time.domain), y: heights[2 * i] },
+    low: heights[2 * i + 1],
+  }));
+  const end = Math.max(...drawn.map((p) => p.at.x));
+  const lines = groups.map(({ key, label: name, shape }) => {
+    const own = drawn.filter((p) => p.group === key);
+    const run = (at: "line" | "low") => stairs(own.map((p) => ({ x: p.at.x, y: p[at] })), end);
+    return { key, name, shape, now: run("line"), rest: run("low") };
+  });
+  const shown = lines.filter(({ key }) => kept(key));
+  const ends = spread(shown.map(({ now }) => now[now.length - 1].y), LINE);
+
+  const order = sorted.filter((p) => kept(p.group)).map((p) => p.id);
+  const marks = useMarks(order);
+  // Alone on the chart, a group has room to name its models; landmarks go first.
+  const isNamed = (p: HistoryPoint) => kept(p.group) && (p.landmark || picked.length > 0);
+  const names = drawn
+    .filter(isNamed)
+    .sort((a, b) => Number(b.landmark ?? false) - Number(a.landmark ?? false))
+    .map((p) => ({ id: p.id, ...p.rest, text: `${p.name} ${p.cells[measure].text}` }));
+  // They keep clear of the lines, and of the marks that carry no name.
+  const others = [
+    ...shown.map(({ rest }) => rest),
+    ...drawn.filter((p) => kept(p.group) && !isNamed(p)).map((p) => [p.rest]),
+  ];
+  const wide = placeLabels(names, { ...WIDE, others, sides: AROUND });
+  const narrow = placeLabels(names, { ...NARROW, others, sides: AROUND });
+  const active = drawn.find((p) => p.id === marks.active);
+  // Marks that share a spot hide each other: the reading names them all.
+  const twins = drawn.filter(
+    (p) =>
+      active &&
+      p.id !== active.id &&
+      kept(p.group) &&
+      p.x === active.x &&
+      p.cells[measure].value === active.cells[measure].value,
+  );
+
+  return (
+    <div className="dh-tool dh-history">
+      <div className="dh-tool-bar">
+        <Segments
+          label={fr ? "Sens" : "Direction"}
+          options={measures.map((m, i) => ({ key: String(i), label: m.label }))}
+          value={String(measure)}
+          onChange={(key) => setMeasure(Number(key))}
+        />
+        <ScaleSwitch fr={fr} log={log} onChange={setLog} />
+      </div>
+      <Chips
+        label={fr ? "Fournisseurs" : "Providers"}
+        items={groups}
+        value={picked}
+        onChange={setPicked}
+        reset={fr ? "Tout afficher" : "Show all"}
+      />
+      <Plot
+        className="dh-plot-tall"
+        marks={marks}
+        points={drawn.filter((p) => kept(p.group)).map((p) => ({ id: p.id, ...p.at }))}
+        label={label}
+        xLabel={fr ? "Date d’effet" : "Effective date"}
+        yLabel={axis}
+        xTicks={time.ticks}
+        yTicks={y.ticks}
+      >
+        <Canvas>
+          {lines.map(({ key, now }) => (
+            <path
+              key={key}
+              className="dh-history-line"
+              data-tone={tone(key)}
+              data-off={!kept(key) || undefined}
+              d={"M" + now.map(({ x, y }) => `${x} ${100 - y}`).join("L")}
+            />
+          ))}
+          {shown.map(({ key, now }, i) => (
+            <path
+              key={key}
+              className="dh-history-lead"
+              d={`M${end} ${100 - now[now.length - 1].y}L100 ${100 - ends[i]}`}
+            />
+          ))}
+        </Canvas>
+        {drawn.map((p) => (
+          <Dot
+            key={p.id}
+            marks={marks}
+            id={p.id}
+            {...p.at}
+            shape={groups.find(({ key }) => key === p.group)!.shape}
+            tone={picked.length ? tone(p.group) : p.landmark ? "focus" : undefined}
+            side={wide[p.id]}
+            narrow={narrow[p.id]}
+            text={p.name}
+            value={p.cells[measure].text}
+            label={describe(p.tip)}
+            off={!kept(p.group)}
+          />
+        ))}
+        {shown.map(({ key, name, shape }, i) => (
+          <span
+            key={key}
+            aria-hidden
+            className="dh-history-end"
+            data-tone={tone(key)}
+            style={{ "--y": ends[i] } as CSSProperties}
+          >
+            <Glyph shape={shape} />
+            <b>{name}</b>
+          </span>
+        ))}
+        {active && (
+          <>
+            <Crosshair {...active.at} xText={active.day} yText={active.cells[measure].text} />
+            <PlotTip
+              tip={
+                twins.length
+                  ? {
+                      ...active.tip,
+                      rows: [
+                        ...active.tip.rows,
+                        [
+                          fr ? "Même jour, même prix" : "Same day, same price",
+                          twins.map(({ name }) => name).join(", "),
+                        ],
+                      ],
+                    }
+                  : active.tip
+              }
+              {...active.at}
+            />
+          </>
+        )}
+      </Plot>
+    </div>
+  );
+}

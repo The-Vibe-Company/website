@@ -233,6 +233,7 @@ export function Fig({
   rows,
   quoted,
   note,
+  read,
   children,
 }: {
   r: Reader;
@@ -244,6 +245,8 @@ export function Fig({
   rows: string[];
   quoted?: Quoted[];
   note?: ReactNode;
+  /** Day its rows were last read, when it is not that of the page. */
+  read?: string;
   children: ReactNode;
 }) {
   return (
@@ -265,7 +268,7 @@ export function Fig({
         <Sources r={r} ids={rows} />
         <span>
           {r.t("Relevé du ", "As of ")}
-          <Day iso={r.data.version} fr={r.fr} />
+          <Day iso={read ?? r.data.version} fr={r.fr} />
         </span>
         {note && <span>{note}</span>}
       </figcaption>

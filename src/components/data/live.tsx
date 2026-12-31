@@ -93,6 +93,7 @@ export const Cloud = later(() => import("./kit/Cloud").then((m) => m.Cloud));
 export const Facades = later(() => import("./kit/Facades").then((m) => m.Facades));
 export const Frontier = later(() => import("./kit/Frontier").then((m) => m.Frontier));
 export const Gates = later(() => import("./kit/Gates").then((m) => m.Gates));
+export const History = later(() => import("./kit/History").then((m) => m.History));
 export const Lanes = later(() => import("./kit/Lanes").then((m) => m.Lanes));
 export const Matrix = later(() => import("./kit/Matrix").then((m) => m.Matrix));
 export const Paths = later(() => import("./kit/Paths").then((m) => m.Paths));

@@ -39,6 +39,19 @@ export function logAndLinear(
   );
 }
 
+const DAY = 86_400_000;
+/** A day as an axis holds it: how many since 1970. */
+export const dayOf = (iso: string) => Date.parse(iso) / DAY;
+
+/** A mark on every first of January an axis of days holds, its last day left out. */
+export function yearly(domain: Domain) {
+  const [from, to] = [domain.min, domain.max].map((day) => new Date(day * DAY).getUTCFullYear());
+  return Array.from({ length: to - from + 1 }, (_, i) => String(from + i))
+    .map((text) => ({ day: dayOf(`${text}-01-01`), text }))
+    .filter(({ day }) => day >= domain.min && day < domain.max)
+    .map(({ day, text }) => ({ at: project(day, domain), text }));
+}
+
 /** From zero to the largest value, for bars. */
 export function fromZero(
   values: number[],

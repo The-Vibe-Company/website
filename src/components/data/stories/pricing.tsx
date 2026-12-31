@@ -9,6 +9,7 @@ import type { Row, RowsView } from "../kit/Rows";
 import { Bill, Rows } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 import { planCharts, planTip } from "./plans";
+import { priceHistory } from "./price-history";
 
 export function pricing(r: Reader): Section[] {
   const { t } = r;
@@ -804,5 +805,6 @@ export function pricing(r: Reader): Section[] {
         </>
       ),
     },
+    priceHistory(r),
   ];
 }
