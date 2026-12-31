@@ -77,6 +77,20 @@ for (const locale of ["fr", "en"]) {
       }
     }
   });
+  test(locale + " every figure is cited from one anchor, with a link to its own page", () => {
+    for (const data of datasets) {
+      const html = page(data.slug, locale);
+      const url = absoluteUrl(data.slug);
+      for (const s of data.chapters.flatMap<Stat>((c) => c.stats)) {
+        // In the HTML of the server, once on the page, on the row that gets the buttons.
+        expect(html.split(` id="${s.id}"`)).toHaveLength(2);
+        expect(html).toContain(`<tr id="${s.id}"`);
+        // What those buttons copy leads back there, in the same language.
+        expect(s.citationText).toEndWith(url);
+        expect(s.citationMarkdown).toContain(`](${url})`);
+      }
+    }
+  });
   test(locale + " datasets are served with the line that credits them, the hub with its license", () => {
     const fr = locale === "fr";
     const title = fr ? "Comment citer cette page" : "How to cite this page";
