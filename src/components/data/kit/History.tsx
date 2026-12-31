@@ -38,18 +38,14 @@ const CLOSE: { sides: Side[]; mark: number } = { sides: [...SIDES, "ne", "sw"], 
 const LINE = 4.6;
 
 type Spot = { x: number; y: number };
-/** Corners of a line that moves only on the day of a point, up to the last day. */
+/**
+ * Corners of a line that moves only on the day of a point, up to the last day.
+ * A point on a straight stretch would say nothing.
+ */
 const stairs = (points: Spot[], end: number) =>
-  [...points, { x: end, y: points[points.length - 1].y }].flatMap((p, i, all) =>
-    i ? [{ x: p.x, y: all[i - 1].y }, p] : [p],
-  );
-/** The path through them: a point on a straight stretch would say nothing. */
-const outline = (points: Spot[]) =>
-  "M" +
-  points
-    .filter(({ y }, i) => y !== points[i - 1]?.y || y !== points[i + 1]?.y)
-    .map(({ x, y }) => `${x} ${100 - y}`)
-    .join("L");
+  [...points, { x: end, y: points[points.length - 1].y }]
+    .flatMap((p, i, all) => (i ? [{ x: p.x, y: all[i - 1].y }, p] : [p]))
+    .filter(({ y }, i, all) => y !== all[i - 1]?.y || y !== all[i + 1]?.y);
 
 /**
  * Prices as they were published, day by day. Every point is a price; the line of
@@ -206,7 +202,7 @@ export function History({
               className="dh-history-line"
               data-tone={tone(key)}
               data-off={!kept(key) || undefined}
-              d={outline(now)}
+              d={"M" + now.map(({ x, y }) => `${x} ${100 - y}`).join("L")}
             />
           ))}
           {shown.map(({ key, now }, i) => (

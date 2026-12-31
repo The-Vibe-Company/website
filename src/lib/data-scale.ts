@@ -145,11 +145,11 @@ export function placeLabels(
       const box = boxes[side];
       return box[0] >= 0 && box[2] <= width && box[1] >= 0 && box[3] <= height;
     });
+    // Only what stands around the point can be in the way of its name.
+    const reach = around(p.cx, p.cy, offset + w + line);
+    const near = taken.filter((t) => t.id !== p.id && hits(reach, t.box));
     const covers = (side: Side) =>
-      taken.reduce(
-        (sum, t) => (t.id !== p.id && hits(boxes[side], t.box) ? sum + t.cost : sum),
-        0,
-      );
+      near.reduce((sum, t) => (hits(boxes[side], t.box) ? sum + t.cost : sum), 0);
     let best = inside.find((side) => !covers(side));
     if (!best && p.must) {
       const [least] = [...inside].sort((a, b) => covers(a) - covers(b));
