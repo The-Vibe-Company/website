@@ -1,12 +1,13 @@
 ---
-title: "Vibe coding: what it is, where it works and where it breaks"
-seoTitle: "Vibe coding: what it is, where it works and where it breaks"
-seoDescription: "Vibe coding: what it is, where it works and where it breaks, the measurement rule, six concrete rules to apply, and the limits to set in a company."
+title: "What is vibe coding? Definition, tools and where it breaks"
+seoTitle: "What is vibe coding? Definition, tools and where it breaks"
+seoDescription: "What is vibe coding? The definition, Karpathy's February 2025 post, how the loop works, where it works, where it breaks and the rules to follow at work."
 slug: vibe-coding-explained
 translationKey: vibe-coding
 language: en
 summary: "What vibe coding is, why it multiplies good and bad practice alike, where it works and where it breaks, six rules for doing it properly and the frame a company needs around it."
 publishedAt: 2026-12-04
+dateModified: 2026-12-31
 complexity: beginner
 topics: Vibe Coding, AI Adoption, Engineering
 author: stan-girard
@@ -21,11 +22,17 @@ Two people open the same tool and get different software. The one who doesn't kn
 
 This guide brings together Simon Willison's definition, the Canadian Centre for Cyber Security guidance of October 29, 2026 and my practice since August 2025.
 
-*Updated December 4, 2026.*
+*Updated December 31, 2026.*
 
 ## What is vibe coding, exactly?
 
 Vibe coding is a way of programming where you describe the need in plain language and an LLM generates the code. An LLM (large language model) is the kind of AI that produces text, and therefore code, from an instruction called a prompt.
+
+In the original sense of the term, a vibe coder tells the AI what they want and checks that it works without reading the code.
+
+In the loop [Google Cloud](https://cloud.google.com/discover/what-is-vibe-coding) describes, you explain what you want in plain language. The AI writes the code. You run it, tell the AI what went wrong and keep testing each fix until you get the result you wanted. In my experience, that loop only works if you can measure the result.
+
+Take a task dashboard. When you filter by team member, a test can check that the tasks you see belong to the person you picked.
 
 The term comes from Andrej Karpathy, an OpenAI co-founder and former head of AI at Tesla. Simon Willison [quotes his original post in full](https://simonwillison.net/2025/Mar/19/vibe-coding/). Karpathy describes a kind of coding where you "forget that the code even exists". He accepts everything the tool suggests. He no longer reads the diffs, the differences between two versions of the code. His own verdict: "not too bad for throwaway weekend projects". According to [French Wikipedia](https://fr.wikipedia.org/wiki/Vibe_coding), the Merriam-Webster dictionary listed the word the following month.
 
@@ -102,7 +109,7 @@ On governance, the same text asks for written policies and trained users, permis
 
 ### Who coined the term vibe coding?
 
-Andrej Karpathy, an OpenAI co-founder and former head of AI at Tesla, introduced the term vibe coding in February 2025. The Merriam-Webster dictionary listed it the following month as a slang and trending noun.
+Andrej Karpathy, an OpenAI co-founder and former head of AI at Tesla, introduced the term vibe coding in a post on X on February 2, 2025. The Merriam-Webster dictionary listed it the following month as a slang and trending noun.
 
 ### Do you need to know how to code to vibe code?
 
@@ -111,6 +118,10 @@ No, for a prototype. According to the Canadian Centre for Cyber Security, vibe c
 ### What is the difference between vibe coding and AI-assisted programming?
 
 Review. For Simon Willison, vibe coding means building software with an LLM without reviewing the code it writes. Code you reviewed, tested thoroughly and can explain is software development, even if an LLM wrote it.
+
+### Which tools do people use for vibe coding?
+
+Everyone on my team uses Claude Code Max, Codex and Antigravity. Vibe coding tools fall into three groups. Command-line agents edit project files and run commands. In your editor, an assistant completes your code. Online app generators build the whole app in your browser.
 
 ### Is vibe coding a security risk?
 
