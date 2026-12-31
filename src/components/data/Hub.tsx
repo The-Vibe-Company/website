@@ -12,7 +12,7 @@ import { excerpt } from "@/lib/data-excerpt";
 import { currencyOf, type Currency } from "@/lib/data-format";
 import { reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
-import { CopyButton } from "./CopyButton";
+import { Cite } from "./Cite";
 import { KPIS } from "./figures";
 import { Catalogue } from "./hub/Catalogue";
 import { Console } from "./hub/Console";
@@ -21,7 +21,7 @@ import { Preview } from "./hub/previews";
 import { Search } from "./hub/Search";
 import { HubState } from "./hub/state";
 import { Big, Day, Head, Kpis, Value } from "./parts";
-import { Cue, License, Shell } from "./Shell";
+import { Cue, Shell } from "./Shell";
 import { spectrum } from "./spectra";
 import "./hub/hub.css";
 
@@ -413,16 +413,10 @@ export function DataHub({ locale }: { locale: string }) {
                   </span>
                 </li>
               </ul>
-              <div className="dh-cc">
-                <p aria-hidden>CC BY 4.0</p>
-                <License fr={fr} />
-                <CopyButton
-                  small
-                  fr={fr}
-                  value={`The Vibe Company, ${hub.title}, ${absoluteUrl(hub.slug)}, CC BY 4.0`}
-                  label={t("Copier la citation", "Copy the citation")}
-                />
-              </div>
+              <Cite
+                fr={fr}
+                line={`The Vibe Company, ${hub.title}, ${absoluteUrl(hub.slug)}, CC BY 4.0`}
+              />
             </div>
           </div>
         </div>

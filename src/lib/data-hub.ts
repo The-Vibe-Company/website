@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import { captureOf, formatUnit, markdownRow, noDay } from "./data-format";
+import { captureOf, formatUnit, longDate, markdownRow, noDay } from "./data-format";
 export { formatUnit };
 import type { Metadata } from "next";
 import paretoFr from "../../content/data/prix-intelligence-ia/fr.json";
@@ -130,6 +130,19 @@ export function freshness(page: Hub | PublicDataset): string {
         ]
       : dataFor(page.locale).datasets.map(freshness);
   return days.sort().at(-1)!;
+}
+
+/** The line that credits a page: its title, its publisher, its address, its day, its license. */
+export function pageCitation(page: PublicDataset) {
+  const fr = page.locale === "fr";
+  const day = longDate(freshness(page), fr);
+  return [
+    fr ? `« ${page.title} »` : `“${page.title}”`,
+    SITE_NAME,
+    absoluteUrl(page.slug),
+    fr ? `relevé du ${day}` : `checked ${day}`,
+    "CC BY 4.0",
+  ].join(", ");
 }
 
 /** Day each price applies from: a past one holds it, a history lists the current ones. */

@@ -39,6 +39,7 @@ import {
   type Stat,
 } from "./data-hub";
 import { citation } from "./data-citation";
+import { longDate } from "./data-format";
 import { explorerProps, explorerRows } from "./data-explorer";
 import { band, body, decoded, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
@@ -75,6 +76,32 @@ for (const locale of ["fr", "en"]) {
         expect(citation(row.quoteMarkdown, row, locale === "fr")).toBe(s.citationMarkdown);
       }
     }
+  });
+  test(locale + " datasets are served with the line that credits them, the hub with its license", () => {
+    const fr = locale === "fr";
+    const title = fr ? "Comment citer cette page" : "How to cite this page";
+    const button = fr ? ">Copier la citation</button>" : ">Copy the citation</button>";
+    for (const data of datasets) {
+      const html = decoded(page(data.slug, locale));
+      expect(html.split(`<h3>${title}</h3>`)).toHaveLength(2);
+      const [credit] = decoded(band(html, "method"))
+        .split(`<h3>${title}</h3>`)[1]
+        .split("</section>");
+      const day = longDate(freshness(data), fr);
+      const [open, close] = fr ? ["« ", " »"] : ["“", "”"];
+      const url = `https://www.thevibecompany.co${data.slug}`;
+      expect(credit).toContain(
+        `<p>${open}${data.title}${close}, The Vibe Company, ${url}, ${fr ? "relevé du" : "checked"} ${day}, CC BY 4.0</p>`,
+      );
+      expect(credit).toContain(button);
+      // The license stands there, and nowhere else on the page.
+      expect(html.split('rel="license"')).toHaveLength(2);
+      expect(credit).toContain(`href="${DATA_LICENSE}" rel="license"`);
+    }
+    const html = page(hub.slug, locale);
+    expect(html).not.toContain(title);
+    expect(html.split('<div class="dh-cc">')[1]).toContain('rel="license"');
+    expect(html).toContain(button);
   });
   test(locale + " explorer is served with every row, and without the buttons of its script", () => {
     for (const data of datasets) {

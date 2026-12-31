@@ -833,20 +833,6 @@
   font-size: 0.9375rem;
   color: var(--muted-foreground);
 }
-.dh-cc {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--foreground);
-}
-.dh-cc > p:first-child {
-  font: 500 clamp(2.75rem, 5.6vw, 5rem) / 0.9 var(--mono);
-  letter-spacing: -0.1em;
-  word-spacing: -0.3em;
-  white-space: nowrap;
-}
-.dh-cc .dh-copy {
-  margin-top: 1.1rem;
-}
 @media (min-width: 1024px) {
   .dh-take {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

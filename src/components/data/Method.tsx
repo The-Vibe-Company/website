@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
-import { downloadUrl, extensions } from "@/lib/data-hub";
+import { downloadUrl, extensions, pageCitation } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
+import { Cite } from "./Cite";
 import { CopyButton } from "./CopyButton";
 import { Links } from "./live";
 import { Day, Head } from "./parts";
-import { License } from "./Shell";
 
 const ARTICLES: Record<string, ReactNode> = {
   "/fr/data/cout-projet-ia": (
@@ -84,6 +84,10 @@ export function Method({ r }: { r: Reader }) {
         </ul>
       </section>
       <Exports r={r} />
+      <section className="dh-note dh-frame">
+        <h3>{t("Comment citer cette page", "How to cite this page")}</h3>
+        <Cite fr={fr} line={pageCitation(data)} shown />
+      </section>
     </>
   );
 }
@@ -138,7 +142,6 @@ function Exports({ r }: { r: Reader }) {
         <a className="dh-link" href="/llms.txt">
           /llms.txt
         </a>
-        <License fr={fr} />
       </div>
     </div>
   );

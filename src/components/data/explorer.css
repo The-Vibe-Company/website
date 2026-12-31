@@ -522,6 +522,38 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* How to cite the page: its license, then the line to copy beside it. */
+.dh-note .dh-cc {
+  margin: 0;
+  padding: 1.5rem 1.1rem;
+  border: 0;
+}
+.dh-credit {
+  margin-top: 1.5rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--background);
+}
+.dh-credit > p {
+  font: 0.8125rem/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .dh-note .dh-cc {
+    padding: 2.25rem;
+  }
+}
+@media (min-width: 1024px) {
+  .dh-note .dh-cc {
+    display: grid;
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+  .dh-credit {
+    grid-area: 1 / 2 / 3;
+    margin-top: 0;
+  }
+}
 .dh-faq {
   display: grid;
   gap: 1.5rem 4rem;
