@@ -160,6 +160,11 @@ const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 };
 
+const FULL_MONTHS = {
+  fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
+
 /** The twelve months, as short as the dates write them. */
 export const monthNames = (fr: boolean) => MONTHS[fr ? "fr" : "en"];
 
@@ -171,11 +176,15 @@ export const noDay = (fr: boolean) => (fr ? "date non publiée" : "date not publ
  * read off the ISO string as the file writes them. No Date and no Intl: neither
  * a time zone, nor a week-based year, nor the runtime can print another year.
  */
-export function calendarDate(iso: string, fr: boolean) {
+export function calendarDate(iso: string, fr: boolean, months = MONTHS) {
   const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) ?? [];
-  const name = MONTHS[fr ? "fr" : "en"][Number(month) - 1];
+  const name = months[fr ? "fr" : "en"][Number(month) - 1];
   if (!name) throw new Error(`Not a calendar date: ${iso}`);
   return fr
     ? `${Number(day)} ${name} ${year}`
     : `${name} ${Number(day)}, ${year}`;
 }
+
+/** The same day as a sentence writes it: "1er mars 2023", "March 1, 2023". */
+export const longDate = (iso: string, fr: boolean) =>
+  calendarDate(iso, fr, FULL_MONTHS).replace(/^1 /, "1er ");

@@ -4,7 +4,9 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
@@ -32,6 +34,16 @@ type Column = {
   /** Fraction of the inline bar, when the column draws one. */
   bar?: (row: Row) => number | null;
 };
+
+const still = () => () => {};
+
+/**
+ * Buttons that do nothing before the script runs. The page as served leaves them
+ * out, three for each row, and the stylesheet keeps their place.
+ */
+function Scripted({ children }: { children: ReactNode }) {
+  return useSyncExternalStore(still, () => true, () => false) && children;
+}
 
 function day(value: number) {
   return String(value).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
@@ -393,12 +405,14 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                           <summary>Note</summary>
                           {dense && <p>{row.label}</p>}
                           <p>{row.note}</p>
-                          <Copy
-                            small
-                            fr={fr}
-                            value={citation(row.quoteMarkdown, row)}
-                            label={t("Citer en Markdown", "Cite as Markdown")}
-                          />
+                          <Scripted>
+                            <Copy
+                              small
+                              fr={fr}
+                              value={citation(row.quoteMarkdown, row, fr)}
+                              label={t("Citer en Markdown", "Cite as Markdown")}
+                            />
+                          </Scripted>
                         </details>
                       </td>
                       <td>
@@ -408,25 +422,27 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                         </small>
                       </td>
                       <td className="dh-table-keep">
-                        <button
-                          type="button"
-                          className="dh-btn"
-                          data-small
-                          aria-pressed={pins.includes(row.id)}
-                          aria-label={t("Comparer ", "Compare ") + row.model}
-                          onClick={() => setPins((now) => togglePin(now, row.id))}
-                        >
-                          {pins.includes(row.id)
-                            ? t("Épinglé", "Pinned")
-                            : t("Comparer", "Compare")}
-                        </button>
-                        <Copy
-                          small
-                          fr={fr}
-                          value={citation(row.quote, row)}
-                          label={t("Citer", "Cite")}
-                          name={t("Citer ", "Cite ") + row.model}
-                        />
+                        <Scripted>
+                          <button
+                            type="button"
+                            className="dh-btn"
+                            data-small
+                            aria-pressed={pins.includes(row.id)}
+                            aria-label={t("Comparer ", "Compare ") + row.model}
+                            onClick={() => setPins((now) => togglePin(now, row.id))}
+                          >
+                            {pins.includes(row.id)
+                              ? t("Épinglé", "Pinned")
+                              : t("Comparer", "Compare")}
+                          </button>
+                          <Copy
+                            small
+                            fr={fr}
+                            value={citation(row.quote, row, fr)}
+                            label={t("Citer", "Cite")}
+                            name={t("Citer ", "Cite ") + row.model}
+                          />
+                        </Scripted>
                       </td>
                     </tr>
                   </Fragment>

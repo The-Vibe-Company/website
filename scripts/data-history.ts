@@ -31,7 +31,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { noDay, price } from "../src/lib/data-format";
+import { longDate, noDay, price } from "../src/lib/data-format";
 
 const SITE = "https://www.thevibecompany.co";
 const LOCALES = ["fr", "en"] as const;
@@ -63,13 +63,12 @@ export function parseCsv(text: string): Line[] {
   });
 }
 
-/** "1er mars 2023", "March 1, 2023". */
-function longDate(iso: string, fr: boolean) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || Number.isNaN(Date.parse(iso)))
+/** The day in words, once sure that the calendar has it: February 31 would become March 3. */
+function spelled(iso: string, fr: boolean) {
+  const day = new Date(iso);
+  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== iso)
     throw new Error(`Not a day: ${iso}`);
-  return new Date(iso)
-    .toLocaleDateString(fr ? "fr" : "en", { dateStyle: "long", timeZone: "UTC" })
-    .replace(/^1 /, "1er ");
+  return longDate(iso, fr);
 }
 
 /** What both kinds of points share: names, texts, source and citations. */
@@ -78,7 +77,7 @@ function written(line: Line, fr: boolean, page: string) {
     const text = line[`${field}_${fr ? "fr" : "en"}`];
     return text || undefined;
   };
-  const checked = longDate(line.checked_at, fr);
+  const checked = spelled(line.checked_at, fr);
   const note = own("note");
   if (!note) throw new Error(`${line.id}: no note in ${fr ? "French" : "English"}`);
   return {
@@ -103,7 +102,7 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
   const [a, b] = [input, output].map((v) =>
     price(v, fr, { currency: "USD", max: 3 }).replaceAll("\u00a0", " "),
   );
-  const day = line.effective_date && longDate(line.effective_date, fr);
+  const day = line.effective_date && spelled(line.effective_date, fr);
   // A day stands inside the sentence, its absence at the end.
   const [on, without] = day ? [fr ? ` au ${day}` : ` on ${day}`, ""] : ["", `, ${noDay(fr)}`];
   const figure = fr
@@ -166,7 +165,7 @@ function release(line: Line, fr: boolean, page: string): Row {
   if (!["open-weight", "ferme"].includes(line.type)) throw new Error(`${line.id}: ${line.type}`);
   const home = HOMES[LABS[line.provider]];
   if (!home) throw new Error(`${line.id}: add ${line.provider} to LABS, with its country`);
-  const day = longDate(line.date, fr);
+  const day = spelled(line.date, fr);
   const colon = fr ? " : " : ": ";
   return {
     id: line.id,

@@ -39,7 +39,7 @@ import {
 } from "./data-hub";
 import { citation } from "./data-citation";
 import { explorerProps, explorerRows } from "./data-explorer";
-import { band, body, marks, render } from "./data-test-kit";
+import { band, body, decoded, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
 
 const table = (data: Parameters<typeof explorerProps>[0]) =>
@@ -70,8 +70,21 @@ for (const locale of ["fr", "en"]) {
       const rows = new Map(explorerRows(toPublicDataset(data)).map((row) => [row.id, row]));
       for (const s of data.chapters.flatMap<Stat>((c) => c.stats)) {
         const row = rows.get(s.id)!;
-        expect(citation(row.quote, row)).toBe(s.citationText);
-        expect(citation(row.quoteMarkdown, row)).toBe(s.citationMarkdown);
+        expect(citation(row.quote, row, locale === "fr")).toBe(s.citationText);
+        expect(citation(row.quoteMarkdown, row, locale === "fr")).toBe(s.citationMarkdown);
+      }
+    }
+  });
+  test(locale + " explorer is served with every row, and without the buttons of its script", () => {
+    for (const data of datasets) {
+      const html = decoded(table(toPublicDataset(data)));
+      const rows = html.split('<tr id="').slice(1).map((row) => row.split("</tr>")[0]);
+      const stats = data.chapters.flatMap<Stat>((c) => c.stats);
+      expect(rows).toHaveLength(stats.length);
+      for (const [i, s] of stats.entries()) {
+        for (const said of [s.id, s.model, s.provider, s.figure, s.label, s.note, s.url])
+          expect(rows[i]).toContain(said);
+        expect(rows[i]).not.toContain("<button");
       }
     }
   });

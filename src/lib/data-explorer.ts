@@ -59,8 +59,8 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
           fields.map((key) => [key, stat[key as keyof Stat]]),
         ),
         chapter: chapter.id,
-        quote: packCitation(stat.citationText, stat),
-        quoteMarkdown: packCitation(stat.citationMarkdown, stat),
+        quote: packCitation(stat.citationText, stat, data.locale === "fr"),
+        quoteMarkdown: packCitation(stat.citationMarkdown, stat, data.locale === "fr"),
         dated,
         share:
           dated || !comparable ? null : +barFraction(stat, stats).toFixed(3),

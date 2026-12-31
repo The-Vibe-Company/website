@@ -140,8 +140,11 @@
 .dh-table a:hover {
   text-decoration-color: var(--focus);
 }
+/* The place of its two buttons, which come with the script. */
 .dh-table-keep {
   width: 1%;
+  min-width: 6.75rem;
+  height: calc(6.05rem + 1px);
 }
 .dh-table-keep .dh-btn {
   width: 100%;
