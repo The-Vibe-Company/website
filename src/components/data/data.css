@@ -1109,6 +1109,20 @@
   font: 500 0.75rem/1 var(--mono);
   color: var(--focus-text);
 }
+.dh-cc {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--foreground);
+}
+.dh-cc > p:first-child {
+  font: 500 clamp(2.75rem, 5.6vw, 5rem) / 0.9 var(--mono);
+  letter-spacing: -0.1em;
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+.dh-cc .dh-copy {
+  margin-top: 1.1rem;
+}
 
 /* Motion ------------------------------------------------------------------- */
 /* The way down, in the page margin. */

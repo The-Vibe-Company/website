@@ -21,6 +21,7 @@ import {
   formatUnit,
   datasetToCsv,
   datasetToMarkdown,
+  freshness,
 } from "./data-hub";
 import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "bun:test";
@@ -38,6 +39,7 @@ import {
   type Stat,
 } from "./data-hub";
 import { citation } from "./data-citation";
+import { longDate } from "./data-format";
 import { explorerProps, explorerRows } from "./data-explorer";
 import { band, body, decoded, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
@@ -74,6 +76,46 @@ for (const locale of ["fr", "en"]) {
         expect(citation(row.quoteMarkdown, row, locale === "fr")).toBe(s.citationMarkdown);
       }
     }
+  });
+  test(locale + " every figure is cited from one anchor, with a link to its own page", () => {
+    for (const data of datasets) {
+      const html = page(data.slug, locale);
+      const url = absoluteUrl(data.slug);
+      for (const s of data.chapters.flatMap<Stat>((c) => c.stats)) {
+        // In the HTML of the server, once on the page, on the row that gets the buttons.
+        expect(html.split(` id="${s.id}"`)).toHaveLength(2);
+        expect(html).toContain(`<tr id="${s.id}"`);
+        // What those buttons copy leads back there, in the same language.
+        expect(s.citationText).toEndWith(url);
+        expect(s.citationMarkdown).toContain(`](${url})`);
+      }
+    }
+  });
+  test(locale + " datasets are served with the line that credits them, the hub with its license", () => {
+    const fr = locale === "fr";
+    const title = fr ? "Comment citer cette page" : "How to cite this page";
+    const button = fr ? ">Copier la citation</button>" : ">Copy the citation</button>";
+    for (const data of datasets) {
+      const html = decoded(page(data.slug, locale));
+      expect(html.split(`<h3>${title}</h3>`)).toHaveLength(2);
+      const [credit] = decoded(band(html, "method"))
+        .split(`<h3>${title}</h3>`)[1]
+        .split("</section>");
+      const day = longDate(freshness(data), fr);
+      const [open, close] = fr ? ["« ", " »"] : ["“", "”"];
+      const url = `https://www.thevibecompany.co${data.slug}`;
+      expect(credit).toContain(
+        `<p>${open}${data.title}${close}, The Vibe Company, ${url}, ${fr ? "relevé du" : "checked"} ${day}, CC BY 4.0</p>`,
+      );
+      expect(credit).toContain(button);
+      // The license stands there, and nowhere else on the page.
+      expect(html.split('rel="license"')).toHaveLength(2);
+      expect(credit).toContain(`href="${DATA_LICENSE}" rel="license"`);
+    }
+    const html = page(hub.slug, locale);
+    expect(html).not.toContain(title);
+    expect(html.split('<div class="dh-cc">')[1]).toContain('rel="license"');
+    expect(html).toContain(button);
   });
   test(locale + " explorer is served with every row, and without the buttons of its script", () => {
     for (const data of datasets) {
@@ -144,7 +186,7 @@ for (const locale of ["fr", "en"]) {
     const csv = datasetToCsv(data),
       md = datasetToMarkdown(data);
     expect(csv.trim().split("\r\n")).toHaveLength(stats.length + 1);
-    expect(md).toContain('verified_at: "' + pricing.version + '"');
+    expect(md).toContain('verified_at: "' + freshness(pricing) + '"');
     expect(md).toContain("\nstats_count: " + stats.length + "\n");
     if (locale === "en") expect(md).not.toContain("USD / mois");
     for (const ext of extensions) {
@@ -192,7 +234,7 @@ for (const locale of ["fr", "en"]) {
       { "@type": "BreadcrumbList" },
       {
         "@type": "Dataset",
-        dateModified: pricing.version,
+        dateModified: freshness(pricing),
         isBasedOn: pricing.methodology.sources,
         distribution: extensions.map((ext) => ({
           "@type": "DataDownload",
