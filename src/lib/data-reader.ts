@@ -2,19 +2,17 @@ import { explorerRows } from "./data-explorer";
 import { DATASETS, type PublicDataset, type Stat } from "./data-hub";
 import {
   calendarDate,
-  magnitude,
+  currencyOf,
+  moneyOf,
   num,
   percent,
   price,
-  type Currency,
+  type Money,
 } from "./data-format";
 import { pick } from "./data-prose";
 import { providerShape } from "./data-viz";
 
 type Prose = "figure" | "label" | "note";
-
-const currencyOf = ({ unit }: Stat): Currency =>
-  unit.startsWith("EUR") ? "€" : "$";
 
 /**
  * What a story reads a dataset with. Copy and charts ask for a row by id and
@@ -45,6 +43,17 @@ export function reader(data: PublicDataset) {
     return data.chapters[at];
   };
 
+  /**
+   * The currency some rows share, as their `unit` names it: those of a chart or,
+   * with none given, all the amounts of the dataset.
+   */
+  const currency = (...rows: (string | Stat)[]) =>
+    currencyOf(
+      ...(rows.length
+        ? rows.map((one) => (typeof one === "string" ? row(one) : one).unit)
+        : [...local.values()].map(({ unit }) => unit).filter(moneyOf)),
+    );
+
   return {
     /** The dataset, by the name it has in DATASETS. */
     key,
@@ -68,28 +77,39 @@ export function reader(data: PublicDataset) {
       return v;
     },
     /**
-     * Figures written in a sentence of a row, read in the French file. A plan
-     * whose price changes with the language also gives its English wording: each
-     * page then reads its own file.
+     * Figures written in a sentence of a row, read in the French file. A plan whose
+     * price changes with the language also gives its English wording: each page then
+     * reads its own file. An amount is shown in the currency of its row: a sentence
+     * in another one stops here.
      */
-    read: (id: string, field: Prose, template: string, english?: string) =>
-      english && !fr
-        ? pick(row(id)[field], english, "en")
-        : pick(find(french, id)[field], template),
+    read: (id: string, field: Prose, template: string, english?: string) => {
+      const own = row(id);
+      const translated = !fr && english !== undefined;
+      const wording = translated ? english : template;
+      if (moneyOf(own.unit) && /[$€]/.test(wording)) currencyOf(own.unit, wording);
+      return translated
+        ? pick(own[field], wording, "en")
+        : pick(find(french, id)[field], wording);
+    },
     /** Figures written in the introduction, read in the French file. */
     readIntro: (template: string) => pick(DATASETS[key].fr.intro, template),
     n: (v: number, min = 0, max?: number) => num(v, fr, min, max),
-    usd: (v: number, min = 2, max?: number) => price(v, fr, { min, max }),
-    eur: (v: number, min = 0, max?: number) =>
-      price(v, fr, { min, max, sign: "€" }),
-    /** The currency a row is priced in, as its unit says. */
-    sign: (id: string) => currencyOf(row(id)),
-    /** A price of a row, in the currency of that row: "23 €", "$20". */
-    paid: (id: string, v: number) =>
-      price(v, fr, { min: 0, max: 2, sign: currencyOf(row(id)) }),
-    /** An amount in millions or billions: "200 Md€", "€200B". */
-    sum: (v: number, sign: Currency, scale: "M" | "B", max = 1) =>
-      price(v, fr, { min: 0, max, sign, suffix: magnitude(scale, fr) }),
+    currency,
+    /** How a row counts its amount: its currency, by the million or the billion. */
+    money: (id: string): Money => {
+      const money = moneyOf(row(id).unit);
+      if (!money) throw new Error(`No amount on ${id}`);
+      return money;
+    },
+    /** "8,00 $" in French, "$8.00" in English; "200 Md€", "€200B" by the billion. */
+    price: (v: number, money: Money, min = 2, max?: number) =>
+      price(v, fr, { ...money, min, max }),
+    /**
+     * A price in the currency its row names, whatever the others use: "23 €", "$20".
+     * For an axis, all the rows it holds: they must share theirs.
+     */
+    paid: (rows: string | (string | Stat)[], v: number) =>
+      price(v, fr, { currency: currency(...[rows].flat()), min: 0, max: 2 }),
     pct: (v: number, min = 0, max?: number) => percent(v, fr, min, max),
     date: (iso: string) => calendarDate(iso, fr),
     shape: providerShape,

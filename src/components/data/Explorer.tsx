@@ -8,7 +8,7 @@ import {
 } from "react";
 import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
-import { formatUnit, markdownRow, num, percent } from "@/lib/data-format";
+import { formatUnit, markdownRow, moneyOf, num, percent, price } from "@/lib/data-format";
 import { fold, matcher } from "@/lib/data-search";
 import { compareNullable } from "@/lib/data-viz";
 import { CopyButton } from "./CopyButton";
@@ -29,8 +29,12 @@ function day(value: number) {
 }
 
 function columnsOf(rows: Row[], fr: boolean): Column[] {
-  const money = (v: number | null | undefined) =>
-    v == null ? "-" : num(v, fr, 2, 4);
+  /** A value of a row: in the currency its unit names, or a plain number. */
+  const written = (row: Row, v: number | null | undefined, min: number) => {
+    if (v == null) return "-";
+    const money = moneyOf(row.unit);
+    return money ? price(v, fr, { ...money, min, max: 4 }) : num(v, fr, min, 4);
+  };
   const max = (pick: (row: Row) => number | null | undefined) =>
     Math.max(...rows.map((row) => pick(row) ?? 0));
   const ratio =
@@ -53,9 +57,9 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
     return [
       {
         key: "blendedPrice",
-        label: fr ? "Blendé, $" : "Blended, $",
+        label: fr ? "Blendé" : "Blended",
         value: (row) => row.blendedPrice!,
-        text: (row) => money(row.blendedPrice),
+        text: (row) => written(row, row.blendedPrice, 2),
         bar: ratio((row) => row.blendedPrice, max((row) => row.blendedPrice)),
       },
       {
@@ -82,7 +86,7 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
             ? "Sortie"
             : "Output",
       value: (row) => row[key],
-      text: (row) => money(row[key]),
+      text: (row) => written(row, row[key], 2),
       bar: (row) => {
         const peers = rows.filter((peer) => peer.unit === row.unit);
         const top = Math.max(...peers.map((peer) => peer[key] ?? 0));
@@ -95,11 +99,9 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
       label: fr ? "Valeur" : "Value",
       value: (row) => row.valueInput,
       text: (row) =>
-        row.valueInput === null
-          ? "-"
-          : row.dated
-            ? day(row.valueInput)
-            : num(row.valueInput, fr, 0, 4),
+        row.dated && row.valueInput !== null
+          ? day(row.valueInput)
+          : written(row, row.valueInput, 0),
       bar: (row) => (row.valueInput === null ? null : row.share),
     },
   ];

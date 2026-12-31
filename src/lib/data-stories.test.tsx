@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { isValidElement, type ComponentProps, type ElementType, type ReactElement } from "react";
 
 import type { TipData } from "@/components/data/kit/core";
-import { Lanes, Scenario } from "@/components/data/live";
+import type { Tick } from "@/components/data/kit/plot";
+import { Lanes, Rows, Scenario } from "@/components/data/live";
 import { parameters } from "@/components/data/figures";
 import { MOMENTS } from "@/components/data/moments";
 import { Fig } from "@/components/data/parts";
@@ -133,6 +134,31 @@ function tips(node: unknown): TipData["rows"] {
   );
 }
 
+/*
+ * The axes of the rows as kit.css sets them. On a phone the marks are smaller and
+ * stand inside the axis at its ends. Up to 500px, an axis shows its main marks
+ * only: the narrowest is on a 320px phone, then on a 1024px computer.
+ */
+const PHONE = { size: 11, cell: 0.56, inside: true };
+const COMPUTER = { size: 12, cell: 0.6, inside: false };
+const AXES = [
+  { ...PHONE, room: 234, all: false },
+  { ...PHONE, room: 500, all: true },
+  { ...COMPUTER, room: 205, all: false },
+  { ...COMPUTER, room: 500, all: true },
+];
+/** Room between two marks, in px: what a mark leaves between its number and its unit. */
+const APART = 3;
+
+/** Left and right of a mark on an axis. */
+function printed({ at, text }: Tick, { room, size, cell, inside }: (typeof AXES)[number]) {
+  const line = (at * room) / 100;
+  const width = size * (cell * text.length - 0.25 * (text.match(/\s/g)?.length ?? 0));
+  if (inside && at < 6) return [line - 2, line - 2 + width];
+  if (inside && at > 94) return [line + 2 - width, line + 2];
+  return [line - width / 2, line + width / 2];
+}
+
 for (const locale of locales) {
   const { hub, datasets } = publicDataFor(locale);
   describe(`data stories (${locale})`, () => {
@@ -210,6 +236,21 @@ for (const locale of locales) {
             .filter((label) => stats.some((s) => s.model === label));
           expect(rows.map((s) => s.model)).toEqual(expect.arrayContaining(compared));
         }
+      });
+
+      test(`${data.slug} keeps the marks of its rows apart`, () => {
+        const story = STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]);
+        const scales = elements(story, Rows).flatMap(({ props }) =>
+          props.views.flatMap((view) => view.scales),
+        );
+        for (const { ticks } of scales)
+          for (const axis of AXES) {
+            const marks = ticks.filter((mark) => axis.all || !mark.minor);
+            const tight = marks.filter(
+              (mark, i) => i && printed(mark, axis)[0] - printed(marks[i - 1], axis)[1] < APART,
+            );
+            expect(tight.map((mark) => `${mark.text} on ${axis.room}px`)).toEqual([]);
+          }
       });
 
       test(`${data.slug} writes each price in the currency of its file`, async () => {

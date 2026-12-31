@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BrandSquare } from "@/components/BrandSquare";
-import { calendarDate, magnitude } from "@/lib/data-format";
+import { amount, calendarDate, type Money } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
 import type { Quoted } from "./kit/Table";
 import { Table, Wake } from "./live";
@@ -13,7 +13,7 @@ export type Section = {
   /** What needs the whole screen: it slides over the rail. */
   wide?: ReactNode;
 };
-export type Kpi = { id: string; value: ReactNode; label: ReactNode };
+export type Kpi = { id: string; value: Split | ReactNode; label: ReactNode };
 
 /** A day, for the reader and for machines, from the same ISO string. */
 export function Day({ iso, fr }: { iso: string; fr: boolean }) {
@@ -25,11 +25,10 @@ export function N({ children }: { children: ReactNode }) {
   return <span className="dh-n">{children}</span>;
 }
 
-type Amount = {
+type Amount = Partial<Money> & {
   v: number;
+  /** What it counts, when it is not money. */
   unit?: string;
-  /** Millions or billions of the unit. */
-  scale?: "M" | "B";
   min?: number;
   max?: number;
 };
@@ -44,24 +43,22 @@ export type Split = {
 
 export function split(
   r: Reader,
-  { v, unit = "", scale, min, max }: Amount,
+  { v, unit = "", currency, scale, min = 0, max }: Amount,
 ): Split {
-  const first = !r.fr && (unit === "$" || unit === "€");
-  const after = (scale ? magnitude(scale, r.fr) : "") + (first ? "" : unit);
-  return {
-    before: first ? unit : "",
-    number: r.n(v, min, max),
-    after,
-    tight: !r.fr && /^[%BMx]/.test(after),
-  };
+  if (!currency)
+    return { number: r.n(v, min, max), after: unit, tight: !r.fr && /^[%BMx]/.test(unit) };
+  const { before, number, gap, after } = amount(v, r.fr, { currency, scale, min, max });
+  return { before, number, after, tight: !gap };
 }
 
-/** The same, the unit set smaller. */
+/** The same, the unit set smaller. Its space is a character, drawn narrower. */
 export const Parts = ({ before, number, after, tight }: Split) => (
   <>
     {before && <small data-pre>{before}</small>}
     {number}
-    {after && <small data-tight={tight || undefined}>{after}</small>}
+    {after && (
+      <small data-tight={tight || undefined}>{tight ? after : "\u00a0" + after}</small>
+    )}
   </>
 );
 
@@ -69,6 +66,38 @@ export const Parts = ({ before, number, after, tight }: Split) => (
 export const Big = ({ r, ...amount }: Amount & { r: Reader }) => (
   <Parts {...split(r, amount)} />
 );
+
+/**
+ * A day set large, its year smaller. In mono a full stop takes a whole cell, and
+ * "déc." would read "déc .": here it keeps to its month.
+ */
+export function BigDay({ iso, fr }: { iso: string; fr: boolean }) {
+  const [, day, mark, year] = /^(.+?)([.,]?) (\d{4})$/.exec(calendarDate(iso, fr))!;
+  return (
+    <>
+      {day}
+      {mark && <span className="dh-mark">{mark}</span>} <small data-year>{year}</small>
+    </>
+  );
+}
+
+export const isSplit = (value: Kpi["value"]): value is Split =>
+  typeof value === "object" && value !== null && "number" in value;
+/** A key figure, whether it splits into a number and a unit or not. */
+export const Value = ({ of }: { of: Kpi["value"] }) =>
+  isSplit(of) ? <Parts {...of} /> : of;
+
+/** Room a few characters take, in ems of their own size. */
+const ems = (text: string) =>
+  [...text].reduce(
+    (sum, c) =>
+      sum +
+      (/[.,\s]/.test(c) ? 0.17 : /[M%]/.test(c) ? 0.83 : /[\da-zé]/.test(c) ? 0.56 : 0.7),
+    0,
+  );
+/** Room a figure takes at display size, its unit set at about a third of it. */
+export const room = ({ before = "", number, after = "" }: Split) =>
+  +(ems(number) + (before || after ? 0.08 + 0.36 * ems(before + after) : 0)).toFixed(2);
 
 /** A name such as GPT-6.3, or a colon and its word, stay on one line. */
 export function Whole({ children }: { children: ReactNode }) {
@@ -100,7 +129,9 @@ export function Kpis({
     >
       {items.map(({ href, value, label, source, date }) => (
         <div key={href + String(label)} className="dh-kpi">
-          <b>{value}</b>
+          <b>
+            <Value of={value} />
+          </b>
           <p>
             <Whole>{label}</Whole>
           </p>

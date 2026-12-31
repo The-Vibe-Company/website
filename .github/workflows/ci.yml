@@ -62,3 +62,9 @@ jobs:
 
       - name: Build
         run: bunx next build --experimental-build-mode compile
+
+      - name: Read every figure of the hub dial in Chrome
+        run: |
+          bunx next start -p 4200 &
+          curl -sfo /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:4200/fr/data
+          bun run dial:check

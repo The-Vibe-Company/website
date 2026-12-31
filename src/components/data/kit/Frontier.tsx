@@ -1,6 +1,6 @@
 "use client";
 import { useState, type CSSProperties } from "react";
-import { num, percent, price } from "@/lib/data-format";
+import { num, percent, price, type Currency } from "@/lib/data-format";
 import { axis } from "@/lib/data-axis";
 import { calibrate, frame, placeLabels, project } from "@/lib/data-scale";
 import {
@@ -45,11 +45,14 @@ const PAST = 1.7;
  */
 export function Frontier({
   fr,
+  currency,
   models,
   metrics,
   providers,
 }: {
   fr: boolean;
+  /** Of every price on the axis. */
+  currency: Currency;
   models: FrontierModel[];
   metrics: Metric[];
   providers: Legend[];
@@ -63,7 +66,7 @@ export function Frontier({
   );
   const [pins, setPins] = useState<string[]>([]);
 
-  const usd = (v: number) => price(v, fr, { max: 4 });
+  const money = (v: number) => price(v, fr, { currency, max: 4 });
   const score = (v: number | null, i = metric) =>
     v === null ? "-" : metrics[i].points ? num(v, fr) : percent(v, fr, 1);
 
@@ -135,10 +138,10 @@ export function Frontier({
     group: m.provider,
     rows: [
       [metrics[metric].label, score(m.scores[metric])],
-      [fr ? "Prix blendé" : "Blended price", usd(m.price)],
+      [fr ? "Prix blendé" : "Blended price", money(m.price)],
       [
         fr ? "Entrée / sortie" : "Input / output",
-        `${usd(m.input)} / ${usd(m.output)}`,
+        `${money(m.input)} / ${money(m.output)}`,
       ],
     ],
     note: m.frontier
@@ -198,7 +201,7 @@ export function Frontier({
                 : "Blended price, per million tokens"
             }
             yLabel={metrics[metric].label}
-            xTicks={axis(prices, usd, xDomain, 11).ticks}
+            xTicks={axis(prices, money, xDomain, 11).ticks}
             yTicks={calibrate(values, yDomain, 13).map((v) => ({
               at: project(v, yDomain),
               text: score(v),
@@ -257,7 +260,7 @@ export function Frontier({
               <>
                 <Crosshair
                   {...pos(active.id)}
-                  xText={usd(active.price)}
+                  xText={money(active.price)}
                   yText={score(active.scores[metric])}
                 />
                 <PlotTip tip={tip(active)} {...pos(active.id)} />
@@ -268,7 +271,7 @@ export function Frontier({
               style={{ "--x": cut } as CSSProperties}
             >
               <span data-flip={cut < 22 ? "right" : undefined}>
-                {fr ? "Budget" : "Budget"} {usd(budget)}
+                {fr ? "Budget" : "Budget"} {money(budget)}
               </span>
               <input
                 type="range"
@@ -277,7 +280,7 @@ export function Frontier({
                 step={0.1}
                 value={project(budget, xDomain) + PAST}
                 aria-label={fr ? "Budget maximum" : "Maximum budget"}
-                aria-valuetext={usd(budget)}
+                aria-valuetext={money(budget)}
                 onChange={(e) => snap(e.target.valueAsNumber)}
                 onKeyDown={(e) => {
                   const step = {
@@ -297,14 +300,14 @@ export function Frontier({
         </div>
         <div className="dh-readout" aria-live="polite">
           <p className="dh-kick">
-            {fr ? "Meilleur score jusqu’à" : "Best score up to"} {usd(budget)}
+            {fr ? "Meilleur score jusqu’à" : "Best score up to"} {money(budget)}
           </p>
           <strong>{score(top)}</strong>
           {best.map((m) => (
             <p key={m.id}>
               {m.name}
               <span>
-                {m.provider}, {usd(m.price)}
+                {m.provider}, {money(m.price)}
               </span>
             </p>
           ))}
@@ -352,9 +355,9 @@ export function Frontier({
             group: m.provider,
             shape: m.shape,
             cells: [
-              { value: m.price, text: usd(m.price) },
-              { value: m.input, text: usd(m.input) },
-              { value: m.output, text: usd(m.output) },
+              { value: m.price, text: money(m.price) },
+              { value: m.input, text: money(m.input) },
+              { value: m.output, text: money(m.output) },
               ...m.scores.map((v, i) => ({ value: v, text: score(v, i) })),
             ],
           };

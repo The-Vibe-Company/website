@@ -8,6 +8,7 @@ import {
   publicDataFor,
 } from "@/lib/data-hub";
 import { excerpt } from "@/lib/data-excerpt";
+import { currencyOf, type Currency } from "@/lib/data-format";
 import { reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
 import { CopyButton } from "./CopyButton";
@@ -18,7 +19,7 @@ import { Dial } from "./hub/Dial";
 import { Preview } from "./hub/previews";
 import { Search } from "./hub/Search";
 import { HubState } from "./hub/state";
-import { Big, Day, Head, Kpis } from "./parts";
+import { Big, Day, Head, Kpis, Value } from "./parts";
 import { Cue, License, Shell } from "./Shell";
 import { spectrum } from "./spectra";
 import "./hub/hub.css";
@@ -86,6 +87,7 @@ export function DataHub({ locale }: { locale: string }) {
   const pairs: {
     title: string;
     unit?: string;
+    currency?: Currency;
     sides: { r: typeof bench; row: string; v: number; label: ReactNode }[];
   }[] = [
     {
@@ -113,7 +115,7 @@ export function DataHub({ locale }: { locale: string }) {
     },
     {
       title: t("Un mois ou une tâche", "A month or a task"),
-      unit: "$",
+      currency: currencyOf(cost.row("cout-25").unit, agents.row("coding-01").unit),
       sides: [
         {
           r: cost,
@@ -288,7 +290,9 @@ export function DataHub({ locale }: { locale: string }) {
                               </h3>
                               <p className="dh-card-about">{entry.description}</p>
                               <p className="dh-card-kpi">
-                                <b>{kpis[0].value}</b>
+                                <b>
+                                  <Value of={kpis[0].value} />
+                                </b>
                                 <span>{kpis[0].label}</span>
                               </p>
                               <p className="dh-card-links">
@@ -333,7 +337,7 @@ export function DataHub({ locale }: { locale: string }) {
             )}
           />
           <ol className="dh-pairs">
-            {pairs.map(({ title, unit, sides }) => {
+            {pairs.map(({ title, unit, currency, sides }) => {
               const most = Math.max(...sides.map((side) => side.v));
               return (
                 <li key={title}>
@@ -341,7 +345,7 @@ export function DataHub({ locale }: { locale: string }) {
                   {sides.map(({ r, row, v, label }, i) => (
                     <p key={row} data-tone={i ? "twin" : "focus"}>
                       <b>
-                        <Big r={r} v={v} unit={unit} />
+                        <Big r={r} v={v} unit={unit} currency={currency} />
                       </b>
                       <i
                         aria-hidden

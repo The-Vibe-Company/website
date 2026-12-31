@@ -1,7 +1,7 @@
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import { ChapterHead } from "../chapter";
-import { amountOf, announcements, inEuros, short } from "../figures";
+import { amountOf, announcements, inMillions, short } from "../figures";
 import type { TipData } from "../kit/core";
 import type { Area } from "../kit/Areas";
 import { Field } from "../kit/Field";
@@ -16,7 +16,7 @@ export function sovereign(r: Reader): Section[] {
   const { t } = r;
   const one = (id: string, field: "figure" | "label" | "note", template: string) =>
     r.read(id, field, template)[0];
-  const euros = inEuros(r);
+  const sum = inMillions(r);
   const amount = amountOf(r);
   const money = announcements(r);
   const [compute, storage] = [r.value("souv-03"), r.value("souv-03", "valueOutput")];
@@ -107,11 +107,11 @@ export function sovereign(r: Reader): Section[] {
     id: name,
     name: i === 2 ? name : `${name}, ${place}`,
     v: split[i],
-    text: euros(split[i] * 1000),
+    text: sum(split[i] * 1000),
     tip: {
       title: name,
       group: i === 2 ? undefined : place,
-      rows: [[t("Montant annoncé", "Announced amount"), euros(split[i] * 1000)]] as [
+      rows: [[t("Montant annoncé", "Announced amount"), sum(split[i] * 1000)]] as [
         string,
         string,
       ][],
@@ -286,13 +286,13 @@ export function sovereign(r: Reader): Section[] {
                 t("Bruxelles", "Brussels"),
                 t(
                   <>
-                    InvestAI vise <N>{euros(r.value("souv-09") * 1000)}</N>, dont un
-                    fonds de <N>{euros(r.value("souv-10") * 1000)}</N> pour les AI
+                    InvestAI vise <N>{sum(r.value("souv-09") * 1000)}</N>, dont un
+                    fonds de <N>{sum(r.value("souv-10") * 1000)}</N> pour les AI
                     Gigafactories.
                   </>,
                   <>
-                    InvestAI targets <N>{euros(r.value("souv-09") * 1000)}</N>, with a{" "}
-                    <N>{euros(r.value("souv-10") * 1000)}</N> fund for AI Gigafactories.
+                    InvestAI targets <N>{sum(r.value("souv-09") * 1000)}</N>, with a{" "}
+                    <N>{sum(r.value("souv-10") * 1000)}</N> fund for AI Gigafactories.
                   </>,
                 ),
               ],
@@ -300,11 +300,11 @@ export function sovereign(r: Reader): Section[] {
                 "Paris",
                 t(
                   <>
-                    <N>{euros(r.value("souv-11") * 1000)}</N> d’investissements privés
+                    <N>{sum(r.value("souv-11") * 1000)}</N> d’investissements privés
                     annoncés avant le Sommet pour l’action sur l’IA.
                   </>,
                   <>
-                    <N>{euros(r.value("souv-11") * 1000)}</N> of private investment
+                    <N>{sum(r.value("souv-11") * 1000)}</N> of private investment
                     announced ahead of the AI Action Summit.
                   </>,
                 ),
@@ -314,11 +314,11 @@ export function sovereign(r: Reader): Section[] {
                 t(
                   <>
                     Alice Recoque, le futur supercalculateur exascale en France, coûte{" "}
-                    <N>{euros(r.value("souv-02"))}</N>, maintenance comprise.
+                    <N>{sum(r.value("souv-02"))}</N>, maintenance comprise.
                   </>,
                   <>
                     Alice Recoque, France’s future exascale supercomputer, costs{" "}
-                    <N>{euros(r.value("souv-02"))}</N>, maintenance included.
+                    <N>{sum(r.value("souv-02"))}</N>, maintenance included.
                   </>,
                 ),
               ],
@@ -465,10 +465,10 @@ export function sovereign(r: Reader): Section[] {
             rows={["souv-15"]}
             title={t(
               <>
-                <N>{euros(r.value("souv-15") * 1000)}</N>, quatre projets
+                <N>{sum(r.value("souv-15") * 1000)}</N>, quatre projets
               </>,
               <>
-                <N>{euros(r.value("souv-15") * 1000)}</N>, four projects
+                <N>{sum(r.value("souv-15") * 1000)}</N>, four projects
               </>,
             )}
             lede={t(
@@ -519,11 +519,11 @@ export function sovereign(r: Reader): Section[] {
                 "France 2030",
                 t(
                   <>
-                    <N>{euros(r.value("souv-14") * 1000)}</N> déployés par Bpifrance dans
+                    <N>{sum(r.value("souv-14") * 1000)}</N> déployés par Bpifrance dans
                     les projets IA à fin 2025.
                   </>,
                   <>
-                    <N>{euros(r.value("souv-14") * 1000)}</N> deployed by Bpifrance in AI
+                    <N>{sum(r.value("souv-14") * 1000)}</N> deployed by Bpifrance in AI
                     projects by the end of 2025.
                   </>,
                 ),
@@ -605,7 +605,7 @@ export function sovereign(r: Reader): Section[] {
                   t("PME ou startup", "SME or startup"),
                 ],
               }}
-              unit="M€"
+              unit={r.money("souv-22")}
               after={t("au maximum", "at most")}
               focus="souv-22"
               dial={{
@@ -743,10 +743,10 @@ export function sovereign(r: Reader): Section[] {
                 t("Le montant", "The amount"),
                 t(
                   <>
-                    <N>{euros(r.value("souv-28"))}</N> d’amendes prononcées en 2025.
+                    <N>{sum(r.value("souv-28"))}</N> d’amendes prononcées en 2025.
                   </>,
                   <>
-                    <N>{euros(r.value("souv-28"))}</N> in fines issued in 2025.
+                    <N>{sum(r.value("souv-28"))}</N> in fines issued in 2025.
                   </>,
                 ),
               ],

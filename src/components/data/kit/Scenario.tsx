@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState, type CSSProperties } from "react";
-import { magnitude, num, price, type Currency } from "@/lib/data-format";
+import { num, price, type Money } from "@/lib/data-format";
 import { closest, readings } from "@/lib/data-viz";
 import { Dial, Glyph, Segments, room, wraps } from "./core";
 
@@ -47,8 +47,8 @@ export function Scenario({
   mode?: "sum" | "max";
   /** With `max`, a switch for the readers who owe the lower of the two. */
   lower?: { label: string; options: [usual: string, lower: string] };
-  /** `M€` counts in millions: thousands below, billions above. */
-  unit: Currency | "M€" | "h";
+  /** Hours, or money. By the million: thousands below one, billions from a thousand. */
+  unit: Money | "h";
   after?: string;
   /** Item drawn in orange; the lowest amount when left out. */
   focus?: string;
@@ -67,17 +67,10 @@ export function Scenario({
   const size = sizes[at];
   const money = (v: number) => {
     if (unit === "h") return num(v, fr, 0, 0) + " h";
-    if (unit !== "M€") return price(v, fr, { min: 0, sign: unit });
-    if (v < 1)
-      return price(v * 1000, fr, { min: 0, max: 0, sign: "€", suffix: "k" });
-    return v < 1000
-      ? price(v, fr, { min: 0, sign: "€", suffix: "M" })
-      : price(v / 1000, fr, {
-          min: 0,
-          max: 2,
-          sign: "€",
-          suffix: magnitude("B", fr),
-        });
+    if (!unit.scale || (v >= 1 && v < 1000)) return price(v, fr, { ...unit, min: 0 });
+    return v < 1
+      ? price(v * 1000, fr, { ...unit, scale: "k", min: 0, max: 0 })
+      : price(v / 1000, fr, { ...unit, scale: "B", min: 0 });
   };
   const amount = (item: ScenarioItem) => {
     const [flat, counted] = [item.flat ?? 0, (item.rate ?? 0) * size];
@@ -90,7 +83,8 @@ export function Scenario({
     (a, b) =>
       Number(inside(b)) - Number(inside(a)) || amount(a) - amount(b),
   );
-  const text = unit === "M€" ? money(size) : `${num(size, fr, 0, 0)} ${dial.unit}`;
+  // With no unit of its own, the dial is turned in the same money.
+  const text = dial.unit ? `${num(size, fr, 0, 0)} ${dial.unit}` : money(size);
 
   return (
     <div className="dh-tool" data-simulated>

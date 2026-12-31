@@ -36,15 +36,15 @@
   paint-order: stroke fill;
 }
 .dh-moment b small {
-  margin-left: 0.22em;
   font-size: 0.36em;
   font-weight: 500;
   letter-spacing: -0.04em;
+  word-spacing: 0.017em;
   color: var(--soft-foreground);
   -webkit-text-stroke: 0;
 }
 .dh-moment b small[data-pre] {
-  margin: 0 0.05em 0 0;
+  margin-right: 0.05em;
 }
 .dh-moment b small[data-tight] {
   margin-left: 0.08em;
@@ -66,7 +66,7 @@
 .dh-moment a {
   display: inline-block;
   padding-block: 0.4rem;
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-moment a:hover {

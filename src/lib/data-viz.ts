@@ -1,3 +1,4 @@
+import type { Currency } from "./data-format";
 import type { ParetoStat, Stat } from "./data-hub";
 
 /**
@@ -53,16 +54,24 @@ export type ApiPrice = Stat & { valueInput: number; valueOutput: number };
 export function apiPrice(s: Stat): s is ApiPrice {
   return s.kind === "api" && positive(s.valueInput) && positive(s.valueOutput);
 }
-export function monthlyUsd(s: Stat): s is Stat & { valueInput: number } {
+/** A plan sold by the month in one currency, by the seat or as a whole. */
+export function monthly(
+  s: Stat,
+  currency: Currency,
+): s is Stat & { valueInput: number } {
   return (
     ["subscription", "business", "coding", "abonnement", "entreprise"].includes(
       s.kind,
     ) &&
     positive(s.valueInput) &&
-    /^USD \/ (?:(?:siège|utilisateur|seat|user) \/ )?(?:mois|month)$/i.test(
-      s.unit,
-    )
+    new RegExp(
+      `^${currency} / (?:(?:siège|utilisateur|seat|user) / )?(?:mois|month)$`,
+      "i",
+    ).test(s.unit)
   );
+}
+export function monthlyUsd(s: Stat): s is Stat & { valueInput: number } {
+  return monthly(s, "USD");
 }
 /** A month of use at published rates, volumes in millions of tokens. */
 export function monthlyCost(

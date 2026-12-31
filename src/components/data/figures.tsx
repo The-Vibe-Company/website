@@ -2,7 +2,7 @@ import type { ParetoStat, Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import type { Area } from "./kit/Areas";
 import type { Size } from "./kit/Sizes";
-import { Big, type Kpi } from "./parts";
+import { BigDay, split, type Kpi } from "./parts";
 
 /*
  * What the hub shares with the stories: the key figures of each dataset, and
@@ -131,9 +131,14 @@ export function spending(r: Reader) {
   };
 }
 
-/** Amounts are held in millions of euros, whatever the row counts in. */
-export const inEuros = (r: Reader) => (millions: number) =>
-  millions >= 1000 ? r.sum(millions / 1000, "€", "B") : r.sum(millions, "€", "M");
+/** Amounts held in millions, whatever the row counts in, and in one currency. */
+export const inMillions = (r: Reader) => {
+  const currency = r.currency();
+  return (millions: number) =>
+    millions >= 1000
+      ? r.price(millions / 1000, { currency, scale: "B" }, 0, 1)
+      : r.price(millions, { currency, scale: "M" }, 0, 1);
+};
 
 export const amountOf =
   (r: Reader) =>
@@ -145,7 +150,7 @@ export const amountOf =
     tone?: Area["tone"],
     key = id,
   ): Area => {
-    const text = inEuros(r)(millions);
+    const text = inMillions(r)(millions);
     return {
       id: key,
       name,
@@ -183,6 +188,12 @@ export function announcements(r: Reader): Area[] {
 export const iso = (s: Stat) =>
   String(s.valueInput).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
 
+/** The key figure a file puts first: of the rows its `top6` lists, the first it holds. */
+const firstKey = (r: Reader) =>
+  r.data.chapters
+    .flatMap((c) => c.stats as Stat[])
+    .find((s) => r.data.top6.includes(s.id))!;
+
 /** A context window: 272K, 1M. */
 export const tokens = (r: Reader, v: number) =>
   v >= 1_000_000 ? r.n(v / 1_000_000) + "M" : r.n(v / 1000) + "K";
@@ -196,7 +207,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: astra.id,
-        value: <Big r={r} v={astra.valueOutput!} unit="$" min={2} />,
+        value: split(r, { v: astra.valueOutput!, ...r.money(astra.id), min: 2 }),
         label: t(
           `Le million de tokens écrits par ${astra.model}`,
           `A million tokens written by ${astra.model}`,
@@ -204,7 +215,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: luna.id,
-        value: <Big r={r} v={luna.valueOutput!} unit="$" min={2} />,
+        value: split(r, { v: luna.valueOutput!, ...r.money(luna.id), min: 2 }),
         label: t(
           `Le même million chez ${luna.model}`,
           `The same million from ${luna.model}`,
@@ -212,12 +223,12 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "prix-22",
-        value: <Big r={r} v={r.value("prix-22")} unit={r.sign("prix-22")} />,
+        value: split(r, { v: r.value("prix-22"), ...r.money("prix-22") }),
         label: t("ChatGPT Plus, par mois", "ChatGPT Plus, per month"),
       },
       {
         id: "prix-19",
-        value: <Big r={r} v={claudeOff} unit="%" />,
+        value: split(r, { v: claudeOff, unit: "%" }),
         label: t(
           "de remise chez Anthropic quand le traitement peut attendre",
           "off at Anthropic when the work can wait",
@@ -235,7 +246,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: top.id,
-        value: <Big r={r} v={top.intelligenceIndex} unit="pts" />,
+        value: split(r, { v: top.intelligenceIndex, unit: "pts" }),
         label: t(
           `Le score le plus haut de l’indice : ${top.model}`,
           `The highest index score: ${top.model}`,
@@ -243,7 +254,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: astra.id,
-        value: <Big r={r} v={astra.blendedPrice} unit="$" min={2} />,
+        value: split(r, { v: astra.blendedPrice, ...r.money(astra.id), min: 2 }),
         label: t(
           `Le prix blendé de ${astra.model}, pour ${astra.intelligenceIndex} points`,
           `The blended price of ${astra.model}, for ${astra.intelligenceIndex} points`,
@@ -251,7 +262,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: floor.id,
-        value: <Big r={r} v={floor.blendedPrice} unit="$" min={2} />,
+        value: split(r, { v: floor.blendedPrice, ...r.money(floor.id), min: 2 }),
         label: t(
           `Le prix le plus bas de la frontière : ${floor.model}, ${floor.intelligenceIndex} points`,
           `The lowest price on the frontier: ${floor.model}, ${floor.intelligenceIndex} points`,
@@ -259,7 +270,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: frontier[1].id,
-        value: <Big r={r} v={frontier.length} unit={`/ ${models.length}`} />,
+        value: split(r, { v: frontier.length, unit: `/ ${models.length}` }),
         label: t(
           "modèles comparés que nul autre ne bat à la fois sur le prix et sur le score",
           "compared models that no other beats on both price and score",
@@ -273,7 +284,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: "bench-01",
-        value: <Big r={r} v={r.value("bench-01")} />,
+        value: split(r, { v: r.value("bench-01") }),
         label: t(
           "points pour Claude Opus 5.6, en tête de l’indice général",
           "points for Claude Opus 5.6, first on the general index",
@@ -281,7 +292,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "bench-11",
-        value: <Big r={r} v={r.value("bench-11")} unit="%" min={1} />,
+        value: split(r, { v: r.value("bench-11"), unit: "%", min: 1 }),
         label: t(
           "pour Claude Fable 5.2 sur les questions de HLE-Diamond",
           "for Claude Fable 5.2 on the HLE-Diamond questions",
@@ -289,7 +300,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "bench-19",
-        value: <Big r={r} v={r.value("bench-19")} unit="%" min={1} />,
+        value: split(r, { v: r.value("bench-19"), unit: "%", min: 1 }),
         label: t(
           "pour Claude Opus 5.6 sur Terminal-Bench 4.1",
           "for Claude Opus 5.6 on Terminal-Bench 4.1",
@@ -297,7 +308,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "bench-28",
-        value: <Big r={r} v={r.value("bench-28")} unit="%" min={1} />,
+        value: split(r, { v: r.value("bench-28"), unit: "%", min: 1 }),
         label: t(
           "pour GPT-6.3 Astra sur ARC-AGI-2",
           "for GPT-6.3 Astra on ARC-AGI-2",
@@ -308,16 +319,22 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
 
   "coding-agents": (r) => {
     const { t } = r;
+    const lead = firstKey(r);
+    const [, monthly] = r.read(lead.id, "figure", "# $ par mois en annuel, # $ en mensuel");
+    const other = r.paid(lead.id, monthly);
     const [first] = r.read("coding-23", "figure", "# % ± # %");
     return [
       {
-        id: "coding-06",
-        value: <Big r={r} v={r.value("coding-06")} unit="$" />,
-        label: t("par mois pour GitHub Copilot Pro", "per month for GitHub Copilot Pro"),
+        id: lead.id,
+        value: split(r, { v: r.value(lead.id), ...r.money(lead.id) }),
+        label: t(
+          `par mois en annuel pour ${lead.model}, ${other} en mensuel`,
+          `per month for ${lead.model} billed annually, ${other} billed monthly`,
+        ),
       },
       {
         id: "coding-23",
-        value: <Big r={r} v={first} unit="%" min={1} />,
+        value: split(r, { v: first, unit: "%", min: 1 }),
         label: t(
           "des tâches de Terminal-Bench 4.1 résolues par le premier du classement",
           "of Terminal-Bench 4.1 tasks resolved by the top entry",
@@ -325,7 +342,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "coding-29",
-        value: <Big r={r} v={r.value("coding-29")} unit="%" />,
+        value: split(r, { v: r.value("coding-29"), unit: "%" }),
         label: t(
           "des répondants de Stack Overflow utilisent Claude Code",
           "of Stack Overflow respondents use Claude Code",
@@ -333,12 +350,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "coding-32",
-        value: (
-          <>
-            <small data-pre>&gt;</small>
-            <Big r={r} v={r.value("coding-32")} unit="%" />
-          </>
-        ),
+        value: { ...split(r, { v: r.value("coding-32"), unit: "%" }), before: ">" },
         label: t(
           "des pull requests démarrées par un agent sur GitHub",
           "of pull requests on GitHub started by an agent",
@@ -349,20 +361,10 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
 
   "sorties-modeles-ia": (r) => {
     const { t } = r;
-    const last = iso(r.row("rel-19"));
     return [
       {
         id: "rel-19",
-        value: (
-          <>
-            {new Date(last).toLocaleDateString(r.data.locale, {
-              day: "numeric",
-              month: "short",
-              timeZone: "UTC",
-            })}
-            <small>{last.slice(0, 4)}</small>
-          </>
-        ),
+        value: <BigDay iso={iso(r.row("rel-19"))} fr={r.fr} />,
         label: t(
           "Claude Opus 5.6 et Sonnet 5.6, la sortie la plus récente",
           "Claude Opus 5.6 and Sonnet 5.6, the most recent release",
@@ -370,14 +372,12 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "rel-27",
-        value: <Big r={r} v={r.value("rel-27")} unit={t("jours", "days")} />,
+        value: split(r, { v: r.value("rel-27"), unit: t("jours", "days") }),
         label: t("de GPT-6.2 à GPT-6.3 chez OpenAI", "from GPT-6.2 to GPT-6.3 at OpenAI"),
       },
       {
         id: "rel-28",
-        value: (
-          <Big r={r} v={r.value("rel-28", "valueOutput")} unit={t("jours", "days")} />
-        ),
+        value: split(r, { v: r.value("rel-28", "valueOutput"), unit: t("jours", "days") }),
         label: t(
           "de Gemini 4 Carbon à Gemini 4 Neon chez Google",
           "from Gemini 4 Carbon to Gemini 4 Neon at Google",
@@ -385,12 +385,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "rel-32",
-        value: (
-          <>
-            {tokens(r, r.value("rel-32"))}
-            <small>tokens</small>
-          </>
-        ),
+        value: { number: tokens(r, r.value("rel-32")), after: "tokens" },
         label: t(
           "de contexte sur les grandes sorties ouvertes de fin 2026",
           "of context on the big open releases of late 2026",
@@ -404,7 +399,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: "ow-20",
-        value: <Big r={r} v={r.value("ow-20")} unit="points" />,
+        value: split(r, { v: r.value("ow-20"), unit: "points" }),
         label: t(
           "pour Kimi K3.1 Pro, le meilleur indice à poids ouverts",
           "for Kimi K3.1 Pro, the best open-weight index",
@@ -412,7 +407,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "ow-28",
-        value: <Big r={r} v={r.value("ow-28", "valueOutput")} unit="$" min={2} />,
+        value: split(r, { v: r.value("ow-28", "valueOutput"), ...r.money("ow-28"), min: 2 }),
         label: t(
           "le million de tokens écrits par Mistral 5 Nano",
           "per million tokens written by Mistral 5 Nano",
@@ -428,7 +423,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "ow-32",
-        value: <Big r={r} v={r.value("ow-32")} unit="GPU" />,
+        value: split(r, { v: r.value("ow-32"), unit: "GPU" }),
         label: t(
           "suffit pour héberger Mistral 5 Nano, selon Mistral AI",
           "is enough to host Mistral 5 Nano, says Mistral AI",
@@ -442,7 +437,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: "adopt-01",
-        value: <Big r={r} v={r.value("adopt-01")} unit="%" min={1} />,
+        value: split(r, { v: r.value("adopt-01"), unit: "%", min: 1 }),
         label: t(
           "des entreprises de l’Union européenne utilisent l’IA",
           "of companies in the European Union use AI",
@@ -450,12 +445,12 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "adopt-02",
-        value: <Big r={r} v={r.value("adopt-02")} unit="%" min={1} />,
+        value: split(r, { v: r.value("adopt-02"), unit: "%", min: 1 }),
         label: t("en France, la même année", "in France, the same year"),
       },
       {
         id: "adopt-09",
-        value: <Big r={r} v={r.value("adopt-09")} unit="%" />,
+        value: split(r, { v: r.value("adopt-09"), unit: "%" }),
         label: t(
           "chez les grandes entreprises françaises",
           "among large French companies",
@@ -463,7 +458,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "adopt-18",
-        value: <Big r={r} v={r.value("adopt-18")} unit="%" />,
+        value: split(r, { v: r.value("adopt-18"), unit: "%" }),
         label: t(
           "des organisations interrogées par Deloitte utilisent l’IA agentique",
           "of organizations surveyed by Deloitte use agentic AI",
@@ -477,7 +472,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: "souv-09",
-        value: <Big r={r} v={r.value("souv-09")} unit="€" scale="B" />,
+        value: split(r, { v: r.value("souv-09"), ...r.money("souv-09") }),
         label: t(
           "visés par l’initiative européenne InvestAI",
           "targeted by the European InvestAI initiative",
@@ -485,7 +480,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "souv-11",
-        value: <Big r={r} v={r.value("souv-11")} unit="€" scale="B" />,
+        value: split(r, { v: r.value("souv-11"), ...r.money("souv-11") }),
         label: t(
           "d’investissements privés annoncés en France",
           "of private investment announced in France",
@@ -493,7 +488,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "souv-25",
-        value: <Big r={r} v={r.value("souv-25")} />,
+        value: split(r, { v: r.value("souv-25") }),
         label: t(
           "services cloud qualifiés SecNumCloud",
           "cloud services with the SecNumCloud qualification",
@@ -501,7 +496,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "souv-22",
-        value: <Big r={r} v={r.value("souv-22", "valueOutput")} unit="%" />,
+        value: split(r, { v: r.value("souv-22", "valueOutput"), unit: "%" }),
         label: t(
           "du chiffre d’affaires mondial, l’amende maximale de l’AI Act",
           "of worldwide turnover, the maximum AI Act fine",
@@ -516,7 +511,7 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
     return [
       {
         id: "cout-01",
-        value: <Big r={r} v={r.value("cout-01")} unit="$" scale="B" />,
+        value: split(r, { v: r.value("cout-01"), ...r.money("cout-01") }),
         label: t(
           "de dépenses mondiales en IA en 2026",
           "of worldwide AI spending in 2026",
@@ -527,9 +522,9 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
         value: (
           <>
             {r.value("cout-17")}
-            <small data-mid>{t("à", "to")}</small>
+            <small data-mid>{t("\u00a0à\u00a0", "\u00a0to\u00a0")}</small>
             {r.value("cout-17", "valueOutput")}
-            <small>{t("ans", "years")}</small>
+            <small>{t("\u00a0ans", "\u00a0years")}</small>
           </>
         ),
         label: t(
@@ -539,20 +534,15 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
       },
       {
         id: "cout-15",
-        value: <Big r={r} v={now} unit="$" min={2} />,
+        value: split(r, { v: now, ...r.money("cout-15"), min: 2 }),
         label: t(
-          <>
-            par million de tokens à performance égale, contre {r.usd(before, 0)}{" "}
-            auparavant
-          </>,
-          <>
-            per million tokens at equal performance, down from {r.usd(before, 0)}
-          </>,
+          `par million de tokens à performance égale, contre ${r.paid("cout-15", before)} auparavant`,
+          `per million tokens at equal performance, down from ${r.paid("cout-15", before)}`,
         ),
       },
       {
         id: "cout-25",
-        value: <Big r={r} v={r.value("cout-25")} unit="$" />,
+        value: split(r, { v: r.value("cout-25"), ...r.money("cout-25") }),
         label: t(
           "de travail humain dans une tâche moyenne confiée à Claude",
           "of human work in an average task given to Claude",
