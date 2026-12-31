@@ -60,6 +60,7 @@ export const MOMENTS: Record<string, (r: Reader) => Record<string, Moment>> = {
       abonnements: price("prix-22", 0),
       entreprise: price("prix-34"),
       coding: price("prix-36", 0),
+      "historique-prix-api": price("prix-hist-02"),
     };
   },
   "prix-intelligence-ia": (r) => {
@@ -94,6 +95,8 @@ export const MOMENTS: Record<string, (r: Reader) => Record<string, Moment>> = {
   "sorties-modeles-ia": (r) => {
     const { amount, day } = kit(r);
     return {
+      "pionniers-2019-2022": day("rel-42"),
+      "expansion-2023-2024": day("rel-45"),
       "vague-2025": day("rel-09"),
       "frontiere-2026": day("rel-19"),
       "open-weight-2026": day("rel-24"),

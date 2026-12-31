@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
@@ -62,6 +63,11 @@ export function band(html: string, id: string) {
   // A plate may hold sections of its own: stop at the next band.
   return section.split('<section id="')[0];
 }
+
+const sheet = readFileSync(new URL("../components/data/data.css", import.meta.url), "utf8");
+/** The colour of a tone on ink: a lab wears its own on the drawings that follow it over the years. */
+export const colourOf = (tone: string) =>
+  new RegExp(`\\.dh \\[data-tone="${tone}"\\] \\{\\s*--tone: ([^;]+);`).exec(sheet)?.[1];
 
 /** Rows drawn as marks, once each, in one band or on the whole page. */
 export function marks(html: string, id?: string) {

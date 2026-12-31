@@ -80,12 +80,12 @@
   margin-top: 0.5rem;
   border-bottom: 1px solid var(--line);
 }
-.dh-comb path {
+.dh-comb :is(path, use) {
   fill: none;
   stroke: var(--tick);
   vector-effect: non-scaling-stroke;
 }
-.dh-comb path[data-lit] {
+.dh-comb [data-lit] {
   stroke: var(--focus);
   stroke-width: 2.5;
 }

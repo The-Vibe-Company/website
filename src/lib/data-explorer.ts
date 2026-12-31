@@ -25,7 +25,7 @@ const PARETO_FIELDS = [
   "arcAgi2",
 ] as const;
 
-export type ExplorerRow = Pick<Stat, (typeof FIELDS)[number]> &
+export type ExplorerRow = Pick<Stat, (typeof FIELDS)[number] | "effectiveDate" | "dateIsCapture"> &
   Partial<Pick<ParetoStat, (typeof PARETO_FIELDS)[number]>> & {
     chapter: string;
     /** Both citations, packed: `citation` gives them back. */
@@ -45,7 +45,12 @@ export type ExplorerProps = {
 export function explorerRows(data: PublicDataset): ExplorerRow[] {
   return data.chapters.flatMap((chapter) =>
     (chapter.stats as Stat[]).map((stat, _, stats) => {
-      const fields = [...FIELDS, ...(isPareto(stat) ? PARETO_FIELDS : [])];
+      const fields = [
+        ...FIELDS,
+        ...(isPareto(stat) ? PARETO_FIELDS : []),
+        ...(stat.effectiveDate !== undefined ? ["effectiveDate"] : []),
+        ...(stat.dateIsCapture ? ["dateIsCapture"] : []),
+      ];
       const dated = isDated(stat);
       const comparable =
         stat.unit.startsWith("%") ||
@@ -55,8 +60,8 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
           fields.map((key) => [key, stat[key as keyof Stat]]),
         ),
         chapter: chapter.id,
-        quote: packCitation(stat.citationText, stat),
-        quoteMarkdown: packCitation(stat.citationMarkdown, stat),
+        quote: packCitation(stat.citationText, stat, data.locale === "fr"),
+        quoteMarkdown: packCitation(stat.citationMarkdown, stat, data.locale === "fr"),
         dated,
         share:
           dated || !comparable ? null : +barFraction(stat, stats).toFixed(3),

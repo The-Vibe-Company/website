@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import { formatUnit, markdownRow } from "./data-format";
+import { captureOf, formatUnit, markdownRow, noDay } from "./data-format";
 export { formatUnit };
 import type { Metadata } from "next";
 import paretoFr from "../../content/data/prix-intelligence-ia/fr.json";
@@ -37,8 +37,22 @@ import {
 
 type BaseChapter = (typeof fr)["chapters"][number];
 export type ParetoStat = (typeof paretoFr)["chapters"][number]["stats"][number];
-export type Stat = BaseChapter["stats"][number] | ParetoStat;
-export type Chapter = Omit<BaseChapter, "stats"> & { stats: Stat[] };
+export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
+  /**
+   * Day a past price applies from, null when its source does not publish it: the
+   * rows of kind "api-history" only.
+   */
+  effectiveDate?: string | null;
+  /** That day is the one an archive kept the page: the price may be older. */
+  dateIsCapture?: boolean;
+  /** Whether a release opens its weights, when its chapter does not tell. */
+  openWeights?: boolean;
+};
+export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
+  stats: Stat[];
+  /** The current prices a history leads to, and the day each applies from. */
+  anchors?: { id: string; effectiveDate: string }[];
+};
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
 export type Hub = typeof DATA_HUBS.fr;
 
@@ -102,13 +116,26 @@ export function downloadUrl(data: PublicDataset, ext: Format = "json") {
   return `/api/data/${data.locale}/${fileName(data, ext)}`;
 }
 
+/** Day each price applies from: a past one holds it, a history lists the current ones. */
+export function effectiveDates(data: PublicDataset) {
+  return new Map(
+    data.chapters
+      .flatMap(({ anchors = [], stats }) => [...anchors, ...stats])
+      .flatMap(({ id, effectiveDate }) =>
+        effectiveDate ? [[id, effectiveDate] as const] : [],
+      ),
+  );
+}
+
 export function datasetToCsv(data: PublicDataset) {
   const pareto = "blendedPrice" in data.chapters[0].stats[0];
+  const days = effectiveDates(data);
   const rows = [
     "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url" +
       (pareto
         ? ",blended_price,intelligence_index,hle_diamond,terminal_bench_41,arc_agi_2,pareto_frontier_weak,blended_formula"
-        : ""),
+        : "") +
+      (days.size ? ",effective_date" : ""),
   ];
   for (const chapter of data.chapters)
     for (const s of chapter.stats) {
@@ -139,6 +166,7 @@ export function datasetToCsv(data: PublicDataset) {
                 s.blendedFormula,
               ]
             : []),
+          ...(days.size ? [days.get(s.id)] : []),
         ]
           .map((v) =>
             typeof v === "string"
@@ -218,13 +246,14 @@ export function datasetToMarkdown(data: PublicDataset) {
       lines.push("");
       continue;
     }
+    const past = chapter.stats.some((s) => s.effectiveDate !== undefined);
     lines.push(
       "## " + chapter.question,
       "",
       pricing
-        ? "| Provider | Model | Type | Input | Output | Unit | Figure | Verified | Source |"
+        ? `| Provider | Model | Type |${past ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
         : "| Provider | Model | Type | Value | Metric | Unit | Figure | Verified | Source |",
-      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      (past ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     );
     for (const s of chapter.stats)
       lines.push(
@@ -232,6 +261,13 @@ export function datasetToMarkdown(data: PublicDataset) {
           s.provider,
           s.model,
           s.kind,
+          ...(past
+            ? [
+                s.dateIsCapture
+                  ? captureOf(s.effectiveDate!, locale === "fr")
+                  : (s.effectiveDate ?? noDay(locale === "fr")),
+              ]
+            : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),
@@ -318,17 +354,21 @@ export function cardStat(data: PublicDataset): Stat {
   return stat;
 }
 
+/** What the hub's social card says in large: every figure of its datasets, counted. */
+export function hubFigure(locale: string) {
+  const count = publicDataFor(locale).datasets.reduce(
+    (sum, { statsCount }) => sum + statsCount, 0,
+  );
+  return `${count} ${locale === "fr" ? "données vérifiées" : "verified data points"}`;
+}
+
 function dataImage(page: Hub | PublicDataset) {
   const path = `/og${page.slug}.jpg`;
   if ("chapters" in page) {
     const { label, figure } = cardStat(page);
     return { path, alt: `${label} · ${figure}` };
   }
-  const count = publicDataFor(page.locale).datasets.reduce(
-    (sum, dataset) => sum + dataset.statsCount, 0,
-  );
-  const unit = page.locale === "fr" ? "données vérifiées" : "verified data points";
-  return { path, alt: `${page.title} · ${count} ${unit}` };
+  return { path, alt: `${page.title} · ${hubFigure(page.locale)}` };
 }
 
 export function dataMetadata(page: Hub | PublicDataset): Metadata {

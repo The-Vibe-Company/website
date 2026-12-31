@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, type CSSProperties } from "react";
+import type { ExplorerRow } from "@/lib/data-explorer";
 import { Tip, useMarks } from "./kit/core";
 
 export type Line = {
@@ -13,15 +14,29 @@ export type Line = {
 };
 
 /** One line per verified figure of the dataset; a line opens its row. */
-export function Spectrum({ label, lines }: { label: string; lines: Line[] }) {
+export function Spectrum({
+  label,
+  rows: sent,
+  lines,
+}: {
+  label: string;
+  /**
+   * The rows every table and chart of the page shares. A set travels on its own:
+   * what comes after it points to a row in a few characters.
+   */
+  rows: Set<ExplorerRow>;
+  /** One per row, in the same order. */
+  lines: { h: number; top?: true }[];
+}) {
+  const rows = [...sent];
   const marks = useMarks(
-    lines.map((line) => line.id),
+    rows.map((row) => row.id),
     (id) => {
       location.hash = id;
     },
   );
-  const at = lines.findIndex((line) => line.id === marks.active);
-  const active = lines[at];
+  const at = rows.findIndex((row) => row.id === marks.active);
+  const active = rows[at];
   // The drawing above holds the same rows: the one in hand lights up there too.
   useEffect(() => {
     if (!marks.active) return;
@@ -34,26 +49,26 @@ export function Spectrum({ label, lines }: { label: string; lines: Line[] }) {
   return (
     <div {...marks.group} role="group" aria-label={label}>
       <div className="dh-spectrum-lines">
-        {lines.map((line) => (
+        {rows.map((row, i) => (
           <button
-            key={line.id}
-            {...marks.mark(line.id)}
-            aria-label={`${line.name}, ${line.group}: ${line.figure}`}
-            data-top={line.top || undefined}
-            data-active={line.id === marks.active || undefined}
+            key={row.id}
+            {...marks.mark(row.id)}
+            aria-label={`${row.model}, ${row.provider}: ${row.figure}`}
+            data-top={lines[i].top}
+            data-active={row.id === marks.active || undefined}
           >
-            <i style={{ "--h": line.h } as CSSProperties} />
+            <i style={{ "--h": lines[i].h } as CSSProperties} />
           </button>
         ))}
       </div>
       {active && (
         <div
-          style={{ "--x": (100 * (at + 0.5)) / lines.length } as CSSProperties}
+          style={{ "--x": (100 * (at + 0.5)) / rows.length } as CSSProperties}
         >
           <Tip
             tip={{
-              title: active.name,
-              group: active.group,
+              title: active.model,
+              group: active.provider,
               rows: [],
               note: active.figure,
             }}

@@ -118,6 +118,42 @@ describe("layouts", () => {
     expect(Object.keys(placeLabels(crowd, box)).length).toBeLessThan(5);
   });
 
+  test("a name that must show crosses a line rather than leave, never another name", () => {
+    const box = { width: 300, height: 200 };
+    const point = { id: "a", x: 50, y: 50, text: "Model" };
+    const row = (y: number) => [{ x: 0, y }, { x: 100, y }];
+    const lines = [56, 50, 44].map(row);
+    expect(placeLabels([point], { ...box, others: [row(50)] })).not.toEqual({ a: "e" });
+    expect(placeLabels([point], { ...box, others: lines })).toEqual({});
+    expect(placeLabels([{ ...point, must: true }], { ...box, others: lines })).toHaveProperty("a");
+    // Seven names on one spot: there are six sides.
+    const stack = Array.from({ length: 7 }, (_, i) => ({ ...point, id: "p" + i, must: true }));
+    expect(Object.keys(placeLabels(stack, box)).length).toBeLessThan(7);
+  });
+
+  test("a mark hidden beside the one a name belongs to is in its way, on a plot that can widen", () => {
+    const point = { id: "a", x: 50, y: 50, text: "Model" };
+    // They are 4.5px apart here: twice that on a plot twice as wide, under the name.
+    const box = { width: 300, height: 200, mark: 4.5, others: [[{ x: 51.5, y: 50 }]] };
+    expect(placeLabels([point], box)).toEqual({ a: "e" });
+    expect(placeLabels([point], { ...box, wider: true })).toEqual({ a: "w" });
+  });
+
+  test("a mark can ask for less room than the others", () => {
+    const point = { id: "a", x: 50, y: 50, text: "Model" };
+    const beside = (r?: number) => ({ width: 300, height: 200, others: [[{ x: 60, y: 56, r }]] });
+    expect(placeLabels([point], beside())).not.toEqual({ a: "e" });
+    expect(placeLabels([point], beside(3))).toEqual({ a: "e" });
+  });
+
+  test("a name under its mark can move left to stay on the plot, when asked to", () => {
+    const point = { id: "a", x: 90, y: 50, text: "Model" };
+    const sides = { width: 300, height: 200, sides: ["s" as const] };
+    expect(placeLabels([{ ...point, x: 50 }], sides)).toEqual({ a: "s" });
+    expect(placeLabels([{ ...point, x: 98 }], sides)).toEqual({});
+    expect(placeLabels([{ ...point, x: 98 }], { ...sides, slide: true })).toEqual({ a: "s" });
+  });
+
   test("tiles share the whole box in proportion to their values", () => {
     for (const list of lists)
       for (const ratio of [1, 2.4]) {

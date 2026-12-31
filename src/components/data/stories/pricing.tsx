@@ -9,6 +9,7 @@ import type { Row, RowsView } from "../kit/Rows";
 import { Bill, Rows } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 import { planCharts, planTip } from "./plans";
+import { priceHistory } from "./price-history";
 
 export function pricing(r: Reader): Section[] {
   const { t } = r;
@@ -23,13 +24,12 @@ export function pricing(r: Reader): Section[] {
     (a, b) => b.valueOutput - a.valueOutput || b.valueInput - a.valueInput,
   );
   const tip = (m: ApiPrice): TipData => ({
-    title: m.model,
-    group: m.provider,
+    row: r.sent.get(m.id)!,
+    says: "note",
     rows: [
       [IN, rate(m.valueInput)],
       [OUT, rate(m.valueOutput)],
     ],
-    note: m.note,
   });
   const providers = [...new Set(api.map((m) => m.provider))].map((name) => ({
     key: name,
@@ -804,5 +804,6 @@ export function pricing(r: Reader): Section[] {
         </>
       ),
     },
+    priceHistory(r),
   ];
 }

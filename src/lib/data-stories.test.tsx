@@ -11,7 +11,7 @@ import { STORIES } from "@/components/data/stories";
 import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
 import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
 import { reader } from "./data-reader";
-import { providerShape } from "./data-viz";
+import { labName, providerShape } from "./data-viz";
 import { absoluteUrl } from "./site";
 
 /*
@@ -101,7 +101,7 @@ async function texts(html: string) {
 
 /** Props that address a row or shape a drawing, and the dataset itself. */
 const SILENT = new Set(
-  "id ids key href url className style shape d viewBox date focus beatenBy r".split(" "),
+  "id ids key href url chapter className style shape d viewBox date focus beatenBy r".split(" "),
 );
 const entries = (node: object) =>
   Object.entries(isValidElement(node) ? (node.props as object) : node);
@@ -453,7 +453,7 @@ test("a plan is spoken under the name it is drawn with", () => {
       expect(marks.length).toBeGreaterThan(10);
       for (const { text, tip } of marks) {
         const name = text.replace(/ (?:dès |from )?[$\d].*$/, "");
-        expect([tip.title, ...tip.rows.flat()].join(" ")).toContain(name);
+        expect(["title" in tip && tip.title, ...tip.rows.flat()].join(" ")).toContain(name);
       }
     }
 });
@@ -501,7 +501,10 @@ test("providers drawn together never share a marker", () => {
     const priced = data.chapters
       .flatMap<Stat>((chapter) => chapter.stats)
       .filter((s) => drawn.includes(s.kind) || "blendedPrice" in s);
-    const names = [...new Set(priced.map((s) => s.provider))];
+    // One lab under two names keeps its marker: Google and Google DeepMind.
+    const labs = new Map(priced.map((s) => [s.provider, labName(s.provider)]));
+    for (const [provider, lab] of labs) expect(providerShape(provider)).toBe(providerShape(lab));
+    const names = [...new Set(labs.values())];
     expect(new Set(names.map(providerShape)).size).toBe(names.length);
   }
 });

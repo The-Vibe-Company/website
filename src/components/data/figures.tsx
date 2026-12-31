@@ -1,8 +1,11 @@
 import type { ParetoStat, Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
+import { iso, short } from "@/lib/data-viz";
 import type { Area } from "./kit/Areas";
 import type { Size } from "./kit/Sizes";
 import { BigDay, split, type Kpi } from "./parts";
+
+export { iso, short };
 
 /*
  * What the hub shares with the stories: the key figures of each dataset, and
@@ -28,9 +31,6 @@ export function compared(r: Reader) {
     .sort((a, b) => a.blendedPrice - b.blendedPrice);
   return { models, frontier };
 }
-
-/** A name without its parentheses. */
-export const short = (name: string) => name.replace(/ \(.*\)$/, "");
 
 export const inBillions = (r: Reader, v: number) =>
   v >= 1000 ? r.n(v / 1000) + "T" : r.n(v, 0, 1) + "B";
@@ -183,10 +183,6 @@ export function announcements(r: Reader): Area[] {
     amount("souv-02", r.value("souv-02"), "Alice Recoque", t("supercalculateur, budget complet", "supercomputer, full budget")),
   ];
 }
-
-/** Day of a release, held as a number: 20260129. */
-export const iso = (s: Stat) =>
-  String(s.valueInput).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
 
 /** The key figure a file puts first: of the rows its `top6` lists, the first it holds. */
 const firstKey = (r: Reader) =>

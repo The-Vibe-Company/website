@@ -1,0 +1,428 @@
+"use client";
+import { useState, type CSSProperties, type Dispatch, type SetStateAction } from "react";
+import { dayOf } from "@/lib/data-axis";
+import type { ExplorerRow } from "@/lib/data-explorer";
+import { calendarDate, capture, noDay, price, type Currency } from "@/lib/data-format";
+import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
+import type { Measure } from "./Cloud";
+import {
+  Glyph,
+  ScaleSwitch,
+  Segments,
+  describe,
+  useGlide,
+  useMarks,
+  type Legend,
+  type TipData,
+  type TipRow,
+} from "./core";
+import { Canvas, Crosshair, Dot, Plot, PlotTip } from "./plot";
+import type { Scale } from "./Rows";
+
+export type HistoryPoint = {
+  /** Its provider is the key of a group. */
+  row: ExplorerRow;
+  /** Its generation, by its full name. */
+  of: string;
+  /** First day of a current price: only the row of a past one holds its own. */
+  since?: string;
+  /** A landmark, named on the chart from the start. */
+  landmark?: true;
+  /** The part of its name a phone has room for. */
+  short?: string;
+};
+
+export type HistoryGroup = Legend & {
+  /** The colour of the provider, on its line, its marks and its filters. */
+  tone: string;
+  /** Oldest first. A narrow screen leaves `lead` out of the name. */
+  generations: { lead: string; name: string }[];
+};
+
+/** The least room the names have, on a computer then on a phone. */
+const WIDE = { width: 413, height: 430 };
+const NARROW = { width: 125, height: 500, char: 5.8, line: 13 };
+/** Many marks share a height: a name may pass just under one, or just over. */
+const CLOSE: { sides: Side[]; mark: number; slide: true; wider: true } = {
+  sides: [...SIDES, "ne", "sw"],
+  mark: 4.5,
+  slide: true,
+  wider: true,
+};
+/** Half the room of a mark that stays in the background, in pixels. */
+const FAINT = 3;
+/** Percent of the height a price takes at the end of its line, its model under it. */
+const LINE = 8;
+/** Where the lowest one stands, for its model to stay above the axis. */
+const FLOOR = 6;
+/** Places prices without a day take in turn in their column, so that equal ones both show. */
+const TURNS = [28, 72];
+/** A height, counted from the top as a drawing does. */
+const fromTop = (y: number) => +(100 - y).toFixed(2);
+/** What a phone leaves out of a long name: its brand, which the colour tells. */
+const brand = (name: string) =>
+  (name.length > 9 && /^(gpt-|deepseek-|minimax-(?=text)|\S+ )/i.exec(name)?.[0]) || "";
+
+/** A name whole, and the part of it that a phone keeps: it hides what is in <i>. */
+function Cut({ name, to }: { name: string; to: string }) {
+  const [before, after] = name.split(to);
+  return (
+    <>
+      {before && <i>{before}</i>}
+      {to}
+      {after && <i>{after}</i>}
+    </>
+  );
+}
+
+/** Lets go of these generations when they are all picked, else picks the ones that miss. */
+export const toggled = (now: string[], names: string[]) =>
+  names.every((name) => now.includes(name))
+    ? now.filter((name) => !names.includes(name))
+    : [...new Set([...now, ...names])];
+
+/** Every generation by provider: the filter of the chart, and its legend. */
+function Picks({
+  fr,
+  groups,
+  value,
+  onChange,
+}: {
+  fr: boolean;
+  groups: HistoryGroup[];
+  value: string[];
+  onChange: Dispatch<SetStateAction<string[]>>;
+}) {
+  const toggle = (names: string[]) => onChange((now) => toggled(now, names));
+  return (
+    <div
+      className="dh-picks"
+      role="group"
+      aria-label={fr ? "Fournisseurs et générations" : "Providers and generations"}
+    >
+      <div className="dh-picks-head">
+        <p>{fr ? "Générations" : "Generations"}</p>
+        <button type="button" aria-pressed={!value.length} onClick={() => onChange([])}>
+          {fr ? "Tout afficher" : "Show all"}
+        </button>
+      </div>
+      <div className="dh-picks-rows">
+        {groups.map(({ key, label, shape, tone, count, generations }) => {
+          const names = generations.map(({ lead, name }) => lead + name);
+          const on = names.filter((name) => value.includes(name)).length;
+          return (
+            <div key={key} role="group" aria-label={label} data-tone={tone} data-off={(value.length > 0 && !on) || undefined}>
+              <button
+                type="button"
+                aria-pressed={on === names.length || (on > 0 && "mixed")}
+                onClick={() => toggle(names)}
+              >
+                <Glyph shape={shape} />
+                <span>
+                  {label.replace(/ AI$/, "")}
+                  {/ AI$/.test(label) && <i> AI</i>}
+                </span>
+                <small>{count}</small>
+              </button>
+              <p>
+                {generations.map(({ lead, name }) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={value.includes(lead + name)}
+                    onClick={() => toggle([lead + name])}
+                  >
+                    {lead && <i>{lead}</i>}
+                    {name}
+                  </button>
+                ))}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Prices as they were published, day by day. Every mark is a price, and so is
+ * every corner of a line: it links the first known price of each generation of a
+ * provider, the dearest when they share a day, then stops at the latest model
+ * that has a day. The last one that shows is ringed and its price written past the
+ * end of the axis: on a filled tag when it is the current one, else on an outline.
+ * A price without a day is never given one: it stands in a column of its own,
+ * further on, where no line goes.
+ */
+export function History({
+  fr,
+  label,
+  points,
+  groups,
+  currency,
+  measures,
+  time,
+  start = [],
+}: {
+  fr: boolean;
+  label: string;
+  points: HistoryPoint[];
+  groups: HistoryGroup[];
+  currency: Currency;
+  /** Each one goes by the price of the row it reads. */
+  measures: (Measure & { key: "valueInput" | "valueOutput" })[];
+  time: Scale;
+  /** Generations picked from the start: none, and they all show. */
+  start?: string[];
+}) {
+  const [measure, setMeasure] = useState(0);
+  const [log, setLog] = useState(true);
+  const [picked, setPicked] = useState(start);
+  const { scales, axis } = measures[measure];
+  const y = scales[log ? 0 : scales.length - 1];
+  const both = ({ row }: HistoryPoint) => row.valueInput! + row.valueOutput!;
+  // Day by day, then those without one, by price.
+  const sorted = points
+    .map((point) => ({ ...point, since: point.since ?? point.row.effectiveDate ?? "" }))
+    .sort(
+      (a, b) =>
+        Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
+    )
+    .map(({ row, of, since, landmark, short }, i) => ({
+      row,
+      of,
+      id: row.id,
+      name: row.model,
+      group: groups.find(({ key }) => key === row.provider)!,
+      // From 100 on, the column of those without a day.
+      x: since ? project(dayOf(since), time.domain) : 100 + TURNS[i % TURNS.length],
+      day: since && calendarDate(since, fr),
+      cells: measures.map(({ key }) => ({
+        value: row[key]!,
+        text: price(row[key]!, fr, { currency, min: 2, max: 3 }),
+      })),
+      landmark,
+      short,
+      current: row.kind === "api",
+    }));
+  const all = !picked.length;
+  const kept = ({ of }: { of: string }) => all || picked.includes(of);
+
+  const heights = sorted.map((p) => project(p.cells[measure].value, y.domain));
+  const glide = useGlide(heights);
+  // Names are laid out for the end of the move.
+  const drawn = sorted.map((p, i) => ({ ...p, at: { x: p.x, y: glide[i] }, rest: { x: p.x, y: heights[i] } }));
+  type Mark = (typeof drawn)[number];
+
+  const lines = groups.flatMap((group) => {
+    const own = drawn.filter((p) => p.group === group && p.day);
+    const latest = own.at(-1);
+    if (!latest) return [];
+    // One corner a day: sorted by price, the last one, the dearest, takes its place.
+    const debuts = own.filter((p) => own.find(({ of }) => of === p.of)!.x === p.x);
+    const path = [...new Map([...debuts, latest].map((p) => [p.x, p])).values()];
+    return [{ ...group, path, latest, last: own.filter(kept).at(-1) }];
+  });
+  const corners = new Set(lines.flatMap(({ path }) => path));
+  // Where each line stops for the reader. Its price is written at its height, or as
+  // near as the others let it be, with the ones that have no day once picked.
+  const tags = lines.flatMap(({ last }) => last ?? []);
+  const loose = all ? [] : drawn.filter((p) => !p.day && kept(p));
+  const read = (tags.length + loose.length) * LINE > 100 - FLOOR ? tags : [...tags, ...loose];
+  const ends = spread(read.map(({ at }) => at.y), LINE, FLOOR);
+
+  const order = sorted.filter(kept).map((p) => p.id);
+  const marks = useMarks(order);
+  // Picked, a generation has room to name its models: the landmarks, the corners of
+  // its line, then the latest ones.
+  const isNamed = (p: Mark) =>
+    kept(p) && Boolean(p.day) && !tags.includes(p) && (p.landmark || !all);
+  const rank = (p: Mark) => (p.landmark ? 2 : Number(corners.has(p)));
+  const named = drawn
+    .filter(isNamed)
+    .sort((a, b) => rank(b) - rank(a) || b.x - a.x)
+    .map((p) => ({ id: p.id, ...p.rest, text: p.name, short: p.short, must: all && log && p.landmark, price: p.cells[measure].text }));
+  // From the start only the corners of the lines and the landmarks stand out.
+  const isFaint = (p: Mark) => all && !corners.has(p) && !p.landmark;
+  // Names keep clear of the lines, and of the marks that carry none.
+  const others = [
+    ...lines.map(({ path, last }) => [
+      ...path.filter(kept).map(({ rest }) => rest),
+      ...(last ? [last.rest, { x: 100, y: last.rest.y }] : []),
+    ]),
+    ...drawn
+      .filter((p) => p.day && kept(p) && !isNamed(p))
+      .map((p) => [{ ...p.rest, ...(isFaint(p) && { r: FAINT }) }]),
+  ];
+  const wide = placeLabels(
+    named.map((p) => ({ ...p, text: `${p.text} ${p.price}` })),
+    { ...WIDE, ...CLOSE, others },
+  );
+  // A phone keeps the name: the price is one tap away.
+  const narrow = placeLabels(
+    named.map((p) => ({ ...p, text: p.short ?? p.text })),
+    { ...NARROW, ...CLOSE, others },
+  );
+  const tip = (p: (typeof sorted)[number]): TipData => {
+    // A current price without a day says nothing about it.
+    const day = p.day || (p.current ? "" : noDay(fr));
+    const archived = capture(fr);
+    const what = p.row.dateIsCapture
+      ? archived[0].toUpperCase() + archived.slice(1)
+      : fr
+        ? "Date d’effet"
+        : "Effective date";
+    return {
+      row: p.row,
+      says: "note",
+      rows: [
+        ...(day ? [[what, day] as TipRow] : []),
+        ...measures.map((m, i): TipRow => [m.label, p.cells[i].text]).reverse(),
+      ],
+    };
+  };
+  const active = drawn.find((p) => p.id === marks.active);
+  // Marks that share a spot hide each other: the reading names them all.
+  const twins = drawn.filter(
+    (p) =>
+      active &&
+      p.id !== active.id &&
+      kept(p) &&
+      p.x === active.x &&
+      p.cells[measure].value === active.cells[measure].value,
+  );
+  const spot = ({ at }: Mark) => `${at.x} ${fromTop(at.y)}`;
+
+  return (
+    <div className="dh-tool dh-history" data-picked={!all || undefined}>
+      <div className="dh-tool-bar">
+        <Segments
+          label={fr ? "Sens" : "Direction"}
+          options={measures.map((m, i) => ({ key: String(i), label: m.label }))}
+          value={String(measure)}
+          onChange={(key) => setMeasure(Number(key))}
+        />
+        <ScaleSwitch fr={fr} log={log} onChange={setLog} />
+      </div>
+      <Picks fr={fr} groups={groups} value={picked} onChange={setPicked} />
+      <Plot
+        className="dh-plot-tall"
+        marks={marks}
+        points={drawn.filter(kept).map((p) => ({ id: p.id, ...p.at }))}
+        label={label}
+        xLabel={fr ? "Date d’effet ou de capture" : "Effective or capture date"}
+        yLabel={axis}
+        xTicks={time.ticks}
+        yTicks={y.ticks}
+      >
+        <Canvas>
+          {/* What is not picked stays as a hairline: the course of the provider. */}
+          {!all &&
+            lines.map(({ key, tone, path }) => (
+              <path key={key} data-tone={tone} data-back d={`M${path.map(spot).join("L")}H100`} />
+            ))}
+          {lines.map(({ key, tone, path }) => (
+            <path
+              key={key + " picked"}
+              data-tone={tone}
+              d={path.map((p, i) => (kept(p) ? (i && kept(path[i - 1]) ? "L" : "M") + spot(p) : "")).join("")}
+            />
+          ))}
+          {tags.map((p) => (
+            <path key={p.id} data-tone={p.group.tone} data-past={!p.current || undefined} d={`M${spot(p)}H100`} />
+          ))}
+        </Canvas>
+        <div aria-hidden className="dh-history-leads">
+          <Canvas>
+            {tags.map(({ id, at, group, current }, i) => {
+              const [from, to] = [fromTop(at.y), fromTop(ends[i])];
+              return (
+                <path
+                  key={id}
+                  data-tone={group.tone}
+                  data-past={!current || undefined}
+                  d={`M0 ${from}C50 ${from} 50 ${to} 100 ${to}`}
+                />
+              );
+            })}
+          </Canvas>
+        </div>
+        {drawn.some((p) => !p.day) && (
+          <div className="dh-history-off">
+            <span>{fr ? "Sans date" : "No date"}</span>
+            {loose.length > 0 && (
+              <Canvas>
+                {read.map(({ id, day, at, group }, i) =>
+                  day ? null : (
+                    <path key={id} data-tone={group.tone} d={`M0 ${fromTop(ends[i])}L${at.x - 100} ${fromTop(at.y)}`} />
+                  ),
+                )}
+              </Canvas>
+            )}
+          </div>
+        )}
+        {drawn.map((p) => (
+          <Dot
+            key={p.id}
+            marks={marks}
+            id={p.id}
+            {...p.at}
+            shape={p.group.shape}
+            tone={p.group.tone}
+            side={wide[p.id]}
+            narrow={narrow[p.id]}
+            text={p.short ? <Cut name={p.name} to={p.short} /> : p.name}
+            value={p.cells[measure].text}
+            label={describe(tip(p))}
+            ring={tags.includes(p)}
+            faded={isFaint(p)}
+            off={!kept(p)}
+          />
+        ))}
+        {read.map((p, i) => (
+          <span
+            key={p.id}
+            aria-hidden
+            className="dh-history-end"
+            data-tone={p.group.tone}
+            data-past={(p.day && !p.current) || undefined}
+            data-loose={!p.day || undefined}
+            style={{ "--y": ends[i] } as CSSProperties}
+          >
+            <b>
+              <Glyph shape={p.group.shape} />
+              {p.cells[measure].text}
+            </b>
+            <span>
+              <Cut name={p.name} to={p.name.slice(brand(p.name).length)} />
+            </span>
+          </span>
+        ))}
+        {active && (
+          <>
+            <Crosshair {...active.at} xText={active.day} yText={active.cells[measure].text} />
+            <PlotTip
+              tip={
+                twins.length
+                  ? {
+                      ...tip(active),
+                      rows: [
+                        ...tip(active).rows,
+                        [
+                          fr
+                            ? `${active.day ? "Même jour, même" : "Même"} prix en ${measures[measure].label.toLowerCase()}`
+                            : `${active.day ? "Same day, same" : "Same"} ${measures[measure].label.toLowerCase()} price`,
+                          twins.map(({ name }) => name).join(", "),
+                        ],
+                      ],
+                    }
+                  : tip(active)
+              }
+              {...active.at}
+            />
+          </>
+        )}
+      </Plot>
+    </div>
+  );
+}

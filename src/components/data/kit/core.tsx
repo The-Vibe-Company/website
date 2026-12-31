@@ -10,6 +10,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import type { ExplorerRow } from "@/lib/data-explorer";
 import { Glyph } from "./Glyph";
 
 export { Glyph };
@@ -17,14 +18,23 @@ export type { Shape } from "./Glyph";
 
 /** One line of a tooltip: what is measured, and the figure as published. */
 export type TipRow = [label: string, value: string];
-export type TipData = {
-  title: string;
-  group?: string;
-  rows: TipRow[];
-  note?: string;
-};
+export type TipData =
+  | { title: string; group?: string; rows: TipRow[]; note?: string }
+  /** In the words of a row the tables hold too: the page then carries them once. */
+  | { row: ExplorerRow; says: "label" | "note"; rows: TipRow[] };
 
-export function describe({ title, group, rows, note }: TipData) {
+const words = (tip: TipData) =>
+  "row" in tip
+    ? {
+        title: tip.row.model,
+        group: tip.row.provider,
+        rows: tip.rows,
+        note: tip.row[tip.says],
+      }
+    : tip;
+
+export function describe(tip: TipData) {
+  const { title, group, rows, note } = words(tip);
   return [
     group ? `${title} (${group})` : title,
     ...rows.map(([label, value]) => `${label}: ${value}`),
@@ -134,27 +144,29 @@ export function Tip({
   children?: ReactNode;
 }) {
   const plotted = x !== undefined && y !== undefined;
+  const { title, group, rows, note } = words(tip);
   return (
     <div
       className="dh-tip"
       aria-hidden
       data-h={plotted ? (x > 54 ? "left" : "right") : undefined}
       data-v={plotted ? (y > 50 ? "below" : "above") : undefined}
+      data-beyond={(plotted && x > 100) || undefined}
       style={
         plotted ? ({ "--x": x, "--y": y } as CSSProperties) : undefined
       }
     >
-      <p className="dh-tip-title">{tip.title}</p>
-      {tip.group && <p className="dh-tip-group">{tip.group}</p>}
+      <p className="dh-tip-title">{title}</p>
+      {group && <p className="dh-tip-group">{group}</p>}
       <dl>
-        {tip.rows.map(([label, value]) => (
+        {rows.map(([label, value]) => (
           <div key={label}>
             <dt>{label}</dt>
             <dd>{value}</dd>
           </div>
         ))}
       </dl>
-      {tip.note && <p className="dh-tip-note">{tip.note}</p>}
+      {note && <p className="dh-tip-note">{note}</p>}
       {children}
     </div>
   );

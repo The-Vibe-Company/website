@@ -10,7 +10,7 @@ import {
   type Money,
 } from "./data-format";
 import { pick } from "./data-prose";
-import { providerShape } from "./data-viz";
+import { lastRead, providerShape } from "./data-viz";
 
 type Prose = "figure" | "label" | "note";
 
@@ -59,6 +59,8 @@ export function reader(data: PublicDataset) {
     key,
     fr,
     data,
+    /** The last day a figure of the page was read at its source. */
+    lastRead: lastRead([...local.values()]),
     t: <T,>(french: T, english: T) => (fr ? french : english),
     row,
     /**

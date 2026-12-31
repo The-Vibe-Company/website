@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { downloadUrl, extensions } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { absoluteUrl } from "@/lib/site";
 import { CopyButton } from "./CopyButton";
+import { Links } from "./live";
 import { Day, Head } from "./parts";
 import { License } from "./Shell";
 
@@ -38,7 +38,7 @@ export function Method({ r }: { r: Reader }) {
     [t("Sources primaires", "Primary sources"), data.sourcesCount],
     [
       t("Dernière lecture", "Last reading"),
-      <Day key="day" iso={data.version} fr={fr} />,
+      <Day key="day" iso={r.lastRead} fr={fr} />,
     ],
     [t("Licence", "License"), "CC BY 4.0"],
   ];
@@ -70,20 +70,7 @@ export function Method({ r }: { r: Reader }) {
       </section>
       <section className="dh-note dh-frame" data-index>
         <h3>Sources</h3>
-        <ol>
-          {m.sources.map((url) => {
-            const { host, pathname, search } = new URL(url);
-            return (
-              <li key={url}>
-                <a href={url}>
-                  <b>{host.replace(/^www\./, "")}</b>
-                  <span>{(pathname + search).replace(/\/$/, "")}</span>
-                  <ArrowUpRight size={14} aria-hidden />
-                </a>
-              </li>
-            );
-          })}
-        </ol>
+        <Links urls={m.sources} />
       </section>
       <section className="dh-note dh-frame" data-log>
         <h3>{t("Journal des modifications", "Changelog")}</h3>

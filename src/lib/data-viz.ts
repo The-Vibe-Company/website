@@ -3,7 +3,8 @@ import type { ParetoStat, Stat } from "./data-hub";
 
 /**
  * Marker of each provider. The shape carries the name, so colour is free to
- * say what matters in a chart.
+ * say what matters in a chart. Two drawings follow the labs over time and give
+ * them a colour as well: see `labTone`.
  */
 const SHAPES: Record<string, string> = {
   OpenAI: "circle",
@@ -31,6 +32,20 @@ const SHAPES: Record<string, string> = {
 export function providerShape(name: string) {
   return Object.hasOwn(SHAPES, name) ? SHAPES[name] : "circle";
 }
+/** The last day any of these rows was read at its source. */
+export const lastRead = (rows: { checkedAt: string }[]) =>
+  rows.map((row) => row.checkedAt).sort().at(-1)!;
+
+/** One lab under the names its rows give it: Google and Google DeepMind, xAI and its parent. */
+export const labName = (provider: string) => provider.replace(/ (DeepMind|\(.*\))$/, "");
+/** The tone of a lab in data.css: "mistral-ai", "z-ai". Google DeepMind wears Google's. */
+export const labTone = (provider: string) =>
+  labName(provider).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+/** A name without its parentheses. */
+export const short = (name: string) => name.replace(/ \(.*\)$/, "");
+/** Day of a release, held as a number: 20260129. */
+export const iso = ({ valueInput }: Pick<Stat, "valueInput">) =>
+  String(valueInput).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
 export const presets = [
   { fr: "Prototype / Solo", en: "Prototype / Solo", input: 5, output: 1 },
   { fr: "App SaaS en prod", en: "Production SaaS", input: 50, output: 15 },
@@ -53,6 +68,13 @@ export function positive(v: unknown): v is number {
 export type ApiPrice = Stat & { valueInput: number; valueOutput: number };
 export function apiPrice(s: Stat): s is ApiPrice {
   return s.kind === "api" && positive(s.valueInput) && positive(s.valueOutput);
+}
+/**
+ * A price an API had, from a day its row gives or says is not published. Never
+ * compared with those of today, nor billed.
+ */
+export function pastPrice(s: Stat): s is ApiPrice {
+  return s.kind === "api-history" && positive(s.valueInput) && positive(s.valueOutput);
 }
 /** A plan sold by the month in one currency, by the seat or as a whole. */
 export function monthly(
@@ -117,6 +139,8 @@ const benchmarks = [
 
 export function metric(s: Stat) {
   if (s.kind === "index") return "Artificial Analysis v5.1.1";
+  // Past prices compare with one another: none sets the scale of a current one.
+  if (s.kind === "api-history") return s.kind;
   return benchmarks.find((name) => s.label.includes(name)) ?? s.unit;
 }
 
@@ -128,7 +152,8 @@ export function isPareto(stat: Stat): stat is ParetoStat {
 export const isDated = (stat: Pick<Stat, "kind" | "unit">) =>
   stat.kind === "release" || /\bdate\b/.test(stat.unit);
 
-const shown = (s: Stat) => (apiPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
+const shown = (s: Stat) =>
+  (apiPrice(s) || pastPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
 
 /** Length of a row's bar: of a hundred for a share, else of its largest peer. */
 export function barFraction(stat: Stat, peers: Stat[]) {

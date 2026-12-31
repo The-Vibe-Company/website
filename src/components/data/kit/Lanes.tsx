@@ -12,6 +12,7 @@ import {
   Chips,
   Glyph,
   ScaleSwitch,
+  Segments,
   Tip,
   describe,
   useMarks,
@@ -30,7 +31,15 @@ export type LaneMark = {
   tone?: "focus" | "twin";
   tip: TipData;
 };
-export type Lane = { key: string; name: string; note?: string; marks: LaneMark[] };
+export type Lane = {
+  key: string;
+  name: string;
+  note?: string;
+  marks: LaneMark[];
+  /** A lab keeps its colour and its sign from one drawing to the next. */
+  tone?: string;
+  shape?: string;
+};
 
 /** Width the labels are laid out for; narrower screens scroll the lanes. */
 const WIDTH = 760;
@@ -47,7 +56,7 @@ function layout(marks: LaneMark[], at: (x: number) => number) {
     .map((mark) => {
       const x = (at(mark.x) / 100) * WIDTH;
       const width = mark.text.length * CHAR + 20;
-      const flip = x + width > WIDTH + 24;
+      const flip = x + width > WIDTH;
       const [from, to] = flip ? [x - width, x + 10] : [x - 8, x + width];
       let level = ends.findIndex((end) => end <= from);
       if (level < 0) level = ends.length;
@@ -83,14 +92,17 @@ function LaneTip({ id, tip }: { id: string; tip: TipData }) {
 /**
  * Marks on a shared axis, one lane per family: releases over time, plans by
  * price. With `scrub`, a cursor travels along the real positions and lights
- * up the latest mark of every lane.
+ * up the latest mark of every lane: a ring does it where lanes have a colour of
+ * their own. `scales` are a log axis and a linear one or, with `periods`, one axis
+ * for each of them.
  */
 export function Lanes({
   fr,
   label,
   axis,
-  lanes,
+  lanes: all,
   scales,
+  periods,
   filters,
   scrub,
 }: {
@@ -99,6 +111,8 @@ export function Lanes({
   axis: string;
   lanes: Lane[];
   scales: Scale[];
+  /** Name of the stretch of time each scale covers. The first one opens the chart. */
+  periods?: string[];
   filters?: Legend[];
   scrub?: {
     label: string;
@@ -109,24 +123,35 @@ export function Lanes({
     start: number;
   };
 }) {
-  const [log, setLog] = useState(true);
+  const [scale, setScale] = useState(0);
   const [groups, setGroups] = useState<string[]>([]);
   const [stop, setStop] = useState(scrub?.start ?? 0);
-  const { domain, ticks } = scales[log ? 0 : scales.length - 1];
+  const { domain, ticks } = scales[scale];
   const at = (x: number) => project(x, domain);
+  /** A period draws its own days: the rest still counts for what came before it. */
+  const inside = ({ x }: { x: number }) => x >= domain.min && x <= domain.max;
+  const lanes = all
+    .map((lane) => ({ ...lane, drawn: lane.marks.filter(inside) }))
+    .filter((lane) => lane.drawn.length);
   const kept = (mark: LaneMark) =>
     !groups.length || groups.includes(mark.group!);
   const order = lanes.flatMap((lane) =>
-    lane.marks
+    lane.drawn
       .filter(kept)
       .sort((a, b) => a.x - b.x)
       .map((mark) => mark.id),
   );
   const marks = useMarks(order);
+  /** Another axis moves the marks, and a tooltip would stay behind its own. */
+  const rescale = (next: number) => {
+    marks.setActive(null);
+    setScale(next);
+  };
   const held = lanes
     .flatMap((lane) => lane.marks)
     .find((mark) => mark.id === marks.active);
-  const now = scrub?.stops[stop];
+  const stops = scrub?.stops.filter(inside) ?? [];
+  const now = stops[Math.min(stop, stops.length - 1)] as (typeof stops)[number] | undefined;
   const latest = (lane: Lane) =>
     now &&
     lane.marks
@@ -161,14 +186,42 @@ export function Lanes({
           {filters && (
             <Chips
               label={fr ? "Filtrer" : "Filter"}
-              items={filters}
+              // A period counts its own marks.
+              items={
+                periods
+                  ? filters.map((item) => ({
+                      ...item,
+                      count: lanes
+                        .flatMap((lane) => lane.drawn)
+                        .filter((mark) => mark.group === item.key).length,
+                    }))
+                  : filters
+              }
               value={groups}
               onChange={setGroups}
               reset={fr ? "Tout afficher" : "Show all"}
             />
           )}
-          {scales.length > 1 && (
-            <ScaleSwitch fr={fr} log={log} onChange={setLog} />
+          {periods ? (
+            <Segments
+              end
+              label={fr ? "Période" : "Period"}
+              options={periods.map((name, i) => ({ key: String(i), label: name }))}
+              value={String(scale)}
+              onChange={(key) => {
+                rescale(Number(key));
+                // Another period is read from its last day.
+                setStop(Infinity);
+              }}
+            />
+          ) : (
+            scales.length > 1 && (
+              <ScaleSwitch
+                fr={fr}
+                log={!scale}
+                onChange={(log) => rescale(log ? 0 : scales.length - 1)}
+              />
+            )
           )}
         </div>
       )}
@@ -213,7 +266,7 @@ export function Lanes({
                       aria-valuetext={now.text}
                       onChange={(e) => {
                         const x = e.target.valueAsNumber;
-                        const gaps = scrub.stops.map((s) => Math.abs(at(s.x) - x));
+                        const gaps = stops.map((s) => Math.abs(at(s.x) - x));
                         setStop(gaps.indexOf(Math.min(...gaps)));
                       }}
                       onKeyDown={(e) => {
@@ -225,9 +278,8 @@ export function Lanes({
                         }[e.key];
                         if (!step) return;
                         e.preventDefault();
-                        setStop((i) =>
-                          Math.max(0, Math.min(scrub.stops.length - 1, i + step)),
-                        );
+                        const last = stops.length - 1;
+                        setStop((i) => Math.max(0, Math.min(last, Math.min(last, i) + step)));
                       }}
                     />
                   </div>
@@ -235,15 +287,17 @@ export function Lanes({
               </div>
             </div>
             {lanes.map((lane) => {
-              const { placed, levels } = layout(lane.marks, at);
+              const { placed, levels } = layout(lane.drawn, at);
               const top = latest(lane);
               return (
                 <div
                   key={lane.key}
                   className="dh-lane"
+                  data-tone={lane.tone}
                   style={{ "--levels": levels } as CSSProperties}
                 >
                   <p>
+                    {lane.shape && <Glyph shape={lane.shape} />}
                     {lane.name}
                     {lane.note && <small>{lane.note}</small>}
                   </p>
@@ -266,11 +320,12 @@ export function Lanes({
                           data-off={!kept(mark) || undefined}
                           data-tone={
                             scrub
-                              ? top?.id === mark.id
+                              ? top?.id === mark.id && !lane.tone
                                 ? "focus"
                                 : undefined
                               : mark.tone
                           }
+                          data-top={(lane.tone && top?.id === mark.id) || undefined}
                           data-later={later || undefined}
                           data-active={active || undefined}
                           style={

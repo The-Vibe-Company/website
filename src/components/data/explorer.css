@@ -140,14 +140,16 @@
 .dh-table a:hover {
   text-decoration-color: var(--focus);
 }
+/* The place of its two buttons, which come with the script. */
 .dh-table-keep {
   width: 1%;
+  min-width: 6.75rem;
+  height: calc(6.05rem + 1px);
 }
 .dh-table-keep .dh-btn {
   width: 100%;
 }
-.dh-table-keep .dh-copy {
-  display: block;
+.dh-table-keep .dh-btn + .dh-btn {
   margin-top: 0.35rem;
 }
 .dh-table-keep [aria-pressed="true"] {
@@ -413,8 +415,18 @@
 .dh-note[data-index] a > span {
   grid-row: 2;
 }
-.dh-note[data-index] a:hover > :is(b, svg) {
+.dh-note[data-index] a::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E");
+}
+.dh-note[data-index] a:hover > b {
   color: var(--focus-text);
+}
+.dh-note[data-index] a:hover::after {
+  background: var(--focus-text);
 }
 .dh-note time {
   display: block;

@@ -5,50 +5,70 @@ import { calendarDate } from "@/lib/data-format";
 import { Glyph } from "../kit/Glyph";
 
 export type Kind = "closed" | "open";
+/** Every year, those before the recent ones, or the recent ones. */
+export type Period = "all" | "past" | "recent";
 /** Slots the stylesheet knows: a lab goes by its rank, not by its name. */
 export const LABS = 12;
 
 const DAY = 86_400_000;
+const within = (period: Period, picked: Period) => picked === "all" || period === picked;
 
 /**
- * The bar that floats over the timeline. Its checkboxes hide and show through
- * the stylesheet alone, before any script and without one. The script only says
- * how many releases are left, and writes the date under the reading line.
+ * The bar that floats over the timeline. Its boxes hide and show through the
+ * stylesheet alone, before any script and without one. The script only says how
+ * many releases are left, keeps the reader in place, and writes the date under
+ * the reading line.
  */
 export function Filters({
   fr,
+  periods,
   kinds,
   labs,
   releases,
   next,
 }: {
   fr: boolean;
-  kinds: { key: Kind; label: string; count: number }[];
-  labs: { name: string; shape: string }[];
-  /** Kind and lab of each release. */
-  releases: [kind: Kind, lab: number][];
+  /** The first one is what the page opens on. */
+  periods: { key: Period; label: string }[];
+  kinds: { key: Kind; label: string }[];
+  labs: { name: string; shape: string; tone: string }[];
+  /** Kind, lab and period of each release. */
+  releases: [kind: Kind, lab: number, period: Period][];
   next: string;
 }) {
   const form = useRef<HTMLFormElement>(null);
   /** The release being read, and where it stood on the screen. */
   const reading = useRef<{ item: Element; top: number }>(null);
   const [shown, setShown] = useState(releases.length);
+  /** Each access counts the releases of the period picked. */
+  const [span, setSpan] = useState<Period>("all");
   /** Filtered once: from then on the whole timeline stays laid out. */
   const [used, setUsed] = useState(false);
 
   function count() {
-    // On a phone the list has just shortened: the reader stays where they were.
     if (reading.current) {
       const { item, top } = reading.current;
-      const moved = item.getBoundingClientRect().top - top;
-      if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
+      // On a phone the list has just shortened: the reader stays where they were.
+      // Their year is gone with its period: they start with the first one shown.
+      const gone = !item.getClientRects().length;
+      const moved = gone ? 0 : item.getBoundingClientRect().top - top;
+      if (gone)
+        [...form.current!.parentElement!.querySelectorAll(".dh-tl-year")]
+          .find((year) => year.getClientRects().length)
+          ?.scrollIntoView({ block: "start", behavior: "instant" });
+      else if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" });
     }
     const picked = new FormData(form.current!);
-    const [kind, lab] = [picked.getAll("kind"), picked.getAll("lab")];
+    const [kind, lab] = ["kind", "lab"].map((name) => picked.getAll(name));
+    const period = picked.get("period") as Period;
+    setSpan(period);
     if (kind.length < kinds.length || lab.length) setUsed(true);
     setShown(
       releases.filter(
-        ([k, l]) => kind.includes(k) && (!lab.length || lab.includes(String(l))),
+        ([k, l, p]) =>
+          kind.includes(k) &&
+          (!lab.length || lab.includes(String(l))) &&
+          within(p, period),
       ).length,
     );
   }
@@ -63,11 +83,21 @@ export function Filters({
     function read() {
       frame = 0;
       const y = innerHeight * 0.6;
-      const tops = items.map((item) => item.getBoundingClientRect().top);
-      const at = Math.max(0, tops.findLastIndex((top) => top <= y));
+      const tops = items.map((item) => {
+        const { top, width } = item.getBoundingClientRect();
+        // Out of the period shown, a release has no place on the screen.
+        return width ? top : Infinity;
+      });
+      // Above the first release shown, that one is next.
+      const at = Math.max(
+        0,
+        tops.findIndex((top) => top < Infinity),
+        tops.findLastIndex((top) => top <= y),
+      );
       reading.current = { item: items[at], top: tops[at] };
       for (const year of years) {
         const { top, height } = year.getBoundingClientRect();
+        if (!height) continue;
         const days = Number(year.dataset.days);
         const day = Math.floor((days * (y - top)) / height);
         const at = Date.parse(year.dataset.start!) + DAY * Math.max(0, Math.min(days - 1, day));
@@ -100,23 +130,34 @@ export function Filters({
       className="dh-tl-bar"
       data-used={used || undefined}
       aria-label={fr ? "Filtrer la frise" : "Filter the timeline"}
-      onChange={count}
+      // React would miss a box ticked again after a reset: its own event stays right.
+      onInput={count}
       onReset={() => setTimeout(count)}
       onSubmit={(e) => e.preventDefault()}
     >
+      <fieldset className="dh-tl-periods">
+        <legend>{fr ? "Période" : "Period"}</legend>
+        {periods.map(({ key, label }, i) => (
+          <label key={key}>
+            <input type="radio" name="period" value={key} defaultChecked={!i} />
+            {label}
+          </label>
+        ))}
+      </fieldset>
       <fieldset>
         <legend>{fr ? "Accès" : "Access"}</legend>
-        {kinds.map(({ key, label, count: n }) => (
-          <label key={key} data-tone={key === "open" ? "twin" : "focus"}>
+        {kinds.map(({ key, label }) => (
+          <label key={key}>
             <input type="checkbox" name="kind" value={key} defaultChecked />
-            {label} <small>{n}</small>
+            <Glyph shape={key === "open" ? "ring" : "circle"} />
+            {label} <small>{releases.filter(([k, , p]) => k === key && within(p, span)).length}</small>
           </label>
         ))}
       </fieldset>
       <fieldset className="dh-tl-labs">
         <legend>{fr ? "Isoler un laboratoire" : "Single out a lab"}</legend>
-        {labs.map(({ name, shape }, i) => (
-          <label key={name}>
+        {labs.map(({ name, shape, tone }, i) => (
+          <label key={name} data-tone={tone}>
             <input type="checkbox" name="lab" value={i} />
             <Glyph shape={shape} />
             {name}

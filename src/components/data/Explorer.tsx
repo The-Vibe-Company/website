@@ -4,14 +4,26 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
-import { formatUnit, markdownRow, moneyOf, num, percent, price } from "@/lib/data-format";
+import {
+  calendarDate,
+  captureOf,
+  formatUnit,
+  markdownRow,
+  moneyOf,
+  noDay,
+  num,
+  percent,
+  price,
+} from "@/lib/data-format";
 import { fold, matcher } from "@/lib/data-search";
 import { compareNullable } from "@/lib/data-viz";
-import { CopyButton } from "./CopyButton";
+import { Copy, CopyButton } from "./CopyButton";
 import { Chips } from "./kit/core";
 import { togglePin } from "./kit/Compare";
 
@@ -23,6 +35,16 @@ type Column = {
   /** Fraction of the inline bar, when the column draws one. */
   bar?: (row: Row) => number | null;
 };
+
+const still = () => () => {};
+
+/**
+ * Buttons that do nothing before the script runs. The page as served leaves them
+ * out, three for each row, and the stylesheet keeps their place.
+ */
+function Scripted({ children }: { children: ReactNode }) {
+  return useSyncExternalStore(still, () => true, () => false) && children;
+}
 
 function day(value: number) {
   return String(value).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
@@ -88,7 +110,11 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
       value: (row) => row[key],
       text: (row) => written(row, row[key], 2),
       bar: (row) => {
-        const peers = rows.filter((peer) => peer.unit === row.unit);
+        // Past prices share a scale of their own: they never shorten today's bars.
+        const past = (one: Row) => one.kind === "api-history";
+        const peers = rows.filter(
+          (peer) => peer.unit === row.unit && past(peer) === past(row),
+        );
         const top = Math.max(...peers.map((peer) => peer[key] ?? 0));
         return row[key] === null || !top ? null : row[key]! / top;
       },
@@ -348,7 +374,17 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                     <tr id={row.id} data-pinned={pins.includes(row.id) || undefined}>
                       <th scope="row">
                         {row.model}
-                        <small>{row.provider}</small>
+                        <small>
+                          {row.provider}
+                          {row.effectiveDate !== undefined && ", "}
+                          {row.effectiveDate === null && noDay(fr)}
+                          {row.dateIsCapture && captureOf("", fr)}
+                          {row.effectiveDate && (
+                            <time dateTime={row.effectiveDate}>
+                              {calendarDate(row.effectiveDate, fr)}
+                            </time>
+                          )}
+                        </small>
                       </th>
                       {values.map((column) => {
                         const bar = column.bar!(row);
@@ -371,12 +407,14 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                           <summary>Note</summary>
                           {dense && <p>{row.label}</p>}
                           <p>{row.note}</p>
-                          <CopyButton
-                            small
-                            fr={fr}
-                            value={citation(row.quoteMarkdown, row)}
-                            label={t("Citer en Markdown", "Cite as Markdown")}
-                          />
+                          <Scripted>
+                            <Copy
+                              small
+                              fr={fr}
+                              value={citation(row.quoteMarkdown, row, fr)}
+                              label={t("Citer en Markdown", "Cite as Markdown")}
+                            />
+                          </Scripted>
                         </details>
                       </td>
                       <td>
@@ -386,25 +424,27 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                         </small>
                       </td>
                       <td className="dh-table-keep">
-                        <button
-                          type="button"
-                          className="dh-btn"
-                          data-small
-                          aria-pressed={pins.includes(row.id)}
-                          aria-label={t("Comparer ", "Compare ") + row.model}
-                          onClick={() => setPins((now) => togglePin(now, row.id))}
-                        >
-                          {pins.includes(row.id)
-                            ? t("Épinglé", "Pinned")
-                            : t("Comparer", "Compare")}
-                        </button>
-                        <CopyButton
-                          small
-                          fr={fr}
-                          value={citation(row.quote, row)}
-                          label={t("Citer", "Cite")}
-                          name={t("Citer ", "Cite ") + row.model}
-                        />
+                        <Scripted>
+                          <button
+                            type="button"
+                            className="dh-btn"
+                            data-small
+                            aria-pressed={pins.includes(row.id)}
+                            aria-label={t("Comparer ", "Compare ") + row.model}
+                            onClick={() => setPins((now) => togglePin(now, row.id))}
+                          >
+                            {pins.includes(row.id)
+                              ? t("Épinglé", "Pinned")
+                              : t("Comparer", "Compare")}
+                          </button>
+                          <Copy
+                            small
+                            fr={fr}
+                            value={citation(row.quote, row, fr)}
+                            label={t("Citer", "Cite")}
+                            name={t("Citer ", "Cite ") + row.model}
+                          />
+                        </Scripted>
                       </td>
                     </tr>
                   </Fragment>
