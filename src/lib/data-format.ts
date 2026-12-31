@@ -200,11 +200,11 @@ export const isReading = ({ kind, dateIsCapture }: Dated) => kind === "api" && B
  * How a price says its day. Only an effective one stands bare: a reading, a capture or
  * a day nobody published say what they are. Nothing when the row holds no word of it.
  */
-export function dayWords(row: Dated, fr: boolean, written = (iso: string) => calendarDate(iso, fr)) {
+export function dayWords(row: Dated, fr: boolean) {
   if (row.effectiveDate === undefined) return "";
   if (row.effectiveDate === null) return noDay(fr);
   if (isReading(row)) return readOn(row.effectiveDate, fr);
-  const day = written(row.effectiveDate);
+  const day = calendarDate(row.effectiveDate, fr);
   return row.dateIsCapture ? captureOf(day, fr) : day;
 }
 
