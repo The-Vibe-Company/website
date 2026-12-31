@@ -50,6 +50,10 @@
     ],
     "changelog": [
       {
+        "date": "2026-12-31",
+        "change": "The share image now shows Claude Pro instead of GitHub Copilot Pro. French page correction: ChatGPT Plus is now shown at the French price of €23 per month, including VAT."
+      },
+      {
         "date": "2026-12-30",
         "change": "6 prices added (ChatGPT Free and Go with Codex, The X Subscription and Google Antigravity, individual and team plans) and 1 price updated (ChatGPT Pro)."
       },

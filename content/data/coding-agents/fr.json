@@ -51,6 +51,10 @@
     ],
     "changelog": [
       {
+        "date": "2026-12-31",
+        "change": "Correction : ChatGPT Plus est affiché au prix français de 23 € TTC par mois, et non plus à 20 $. L'image de partage présente désormais Claude Pro."
+      },
+      {
         "date": "2026-12-30",
         "change": "6 prix ajoutés (ChatGPT Free et Go avec Codex, The X Subscription et Google Antigravity, offres individuelles et équipe) et 1 prix mis à jour (ChatGPT Pro)."
       },
@@ -272,20 +276,20 @@
           "provider": "OpenAI",
           "model": "ChatGPT Plus (Codex inclus)",
           "kind": "abonnement",
-          "figure": "20 $ par mois",
-          "valueInput": 20,
+          "figure": "23 € TTC par mois",
+          "valueInput": 23,
           "valueOutput": null,
-          "unit": "USD / mois",
+          "unit": "EUR / mois",
           "label": "Prix de ChatGPT Plus, qui donne accès à Codex",
           "note": "Codex sur le web, dans le CLI, dans l'extension IDE et sur iOS.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2026-12-30",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
-          "url": "https://developers.openai.com/codex/pricing",
-          "citationText": "ChatGPT Plus (Codex inclus) : 20 $ par mois (OpenAI, relevé du 28 décembre 2026). Source : https://developers.openai.com/codex/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Plus (Codex inclus) : 20 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 28 décembre 2026)"
+          "country": "France (EUR)",
+          "url": "https://chatgpt.com/fr-FR/pricing/",
+          "citationText": "ChatGPT Plus (Codex inclus) : 23 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Plus (Codex inclus) : 23 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
         },
         {
           "id": "coding-05",

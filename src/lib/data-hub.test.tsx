@@ -31,6 +31,8 @@ import {
   dataFor,
   dataSchemas,
   dataMetadata,
+  DATASETS,
+  cardStat,
   highlights,
   downloadUrl,
   type Stat,
@@ -271,6 +273,35 @@ test("missing prices always sort last", () => {
         [...prices].sort((a, b) => (desc ? b - a : a - b)),
       );
     }
+});
+test("prices sold in euros in France carry the euro everywhere", () => {
+  const find = (key: string, id: string) =>
+    DATASETS[key].fr.chapters.flatMap<Stat>((c) => c.stats).find((s) => s.id === id)!;
+  const plus = find("prix-modeles-ia", "prix-22");
+  const { figure, valueInput, unit, country, url } = plus;
+  expect(find("coding-agents", "coding-04")).toMatchObject({ figure, valueInput, unit, country, url });
+  const team = find("prix-modeles-ia", "prix-34");
+  expect(team).toMatchObject({ valueInput: 24.99, unit: "EUR / utilisateur / mois" });
+  expect(find("prix-modeles-ia", "prix-38").label).toContain(
+    `Mistral Team à ${team.figure}`,
+  );
+  const html = page("/fr/data/prix-modeles-ia", "fr").replace(/\u00a0/g, " ");
+  expect(html).toContain("24,99 €");
+  // The changelog quotes the price it corrects.
+  const { change } = DATASETS["prix-modeles-ia"].fr.methodology.changelog.find((c) =>
+    c.change.includes("24,99 $"),
+  )!;
+  expect(html).toContain(change);
+  expect(html.replace(change, "")).not.toContain("24,99 $");
+});
+test("the coding agents card shows Claude Pro with its annual billing", () => {
+  for (const [locale, billing] of [["fr", "en annuel"], ["en", "billed annually"]] as const) {
+    const data = DATASETS["coding-agents"][locale];
+    const stat = cardStat(data);
+    expect(stat.id).toBe("coding-01");
+    expect(stat.figure).toContain(billing);
+    expect(JSON.stringify(dataMetadata(data).openGraph)).toContain(stat.figure);
+  }
 });
 test("data UI punctuation", () => {
   const files = readdirSync("src/components/data", {
