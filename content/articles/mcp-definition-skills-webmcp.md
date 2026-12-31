@@ -1,12 +1,13 @@
 ---
 title: "MCP : définition et ce que changent les skills et WebMCP"
 seoTitle: "MCP : définition et ce que changent les skills et WebMCP"
-seoDescription: "MCP expliqué aux PME : la définition, la version 2026-07-28, les skills livrés par les serveurs MCP, WebMCP, le statut réel de chacun et par où commencer."
+seoDescription: "MCP expliqué aux PME : la définition, le fonctionnement d'une requête, le statut des skills et de WebMCP en décembre 2026, et par où commencer."
 slug: mcp-definition-skills-webmcp
 translationKey: mcp-skills-webmcp
 language: fr
 summary: "Ce qu'est MCP, ce que change la version 2026-07-28, pourquoi les serveurs MCP livrent leurs skills avec leurs outils, où en est WebMCP, et par où commencer."
 publishedAt: 2026-12-02
+dateModified: 2026-12-30
 complexity: intermediate
 topics: AI Infrastructure, AI Agents
 author: stan-girard
@@ -15,19 +16,23 @@ coverAlt: "La mascotte The Vibe Company ouvre une boîte à outils et un livret,
 ogImage: /images/resources/mcp-definition-skills-webmcp/cover-mascotte.webp
 ---
 
-MCP (Model Context Protocol) est un standard open source qui relie les applications d'IA à vos systèmes : données, outils, workflows. Deux nouveautés élargissent sa portée fin 2026. Les serveurs MCP livrent désormais leurs skills, leur mode d'emploi, avec leurs outils. Et un site web peut exposer des outils aux agents dans le navigateur, via WebMCP.
+MCP (Model Context Protocol) est un protocole ouvert qui permet à différentes applications d'IA d'accéder de la même façon à vos outils et à vos données. Les serveurs MCP peuvent livrer les outils avec leur mode d'emploi, sous forme de skills. Avec WebMCP, un site propose des outils aux agents dans le navigateur.
 
 Une liste d'outils dit à un agent ce qu'il peut faire. Elle ne dit rien de la bonne façon de s'y prendre, celle que vos équipes connaissent.
 
 Ce guide reprend la définition, puis les trois changements des derniers mois, avec l'artefact, le statut et ce que cela change pour votre entreprise.
 
-*Mis à jour le 2 décembre 2026.*
+*Mis à jour le 30 décembre 2026.*
 
 ## Qu'est-ce que MCP, concrètement ?
 
 MCP est un protocole, c'est-à-dire un ensemble de règles d'échange communes. La [documentation officielle](https://modelcontextprotocol.io/docs/getting-started/intro) le compare à un port USB-C pour les applications d'IA.
 
-Trois rôles suffisent à le lire, d'après la [page d'architecture](https://modelcontextprotocol.io/docs/learn/architecture). L'hôte est l'application d'IA. Le client est le composant de l'hôte qui tient la connexion avec un serveur. Le serveur est le programme qui expose vos capacités : des outils (tools), fonctions que l'application d'IA peut exécuter, des ressources à lire et des prompts, des modèles de consignes réutilisables.
+La [page d'architecture](https://modelcontextprotocol.io/docs/learn/architecture) distingue trois rôles. L'hôte est l'application d'IA. Le client est le composant de l'hôte qui tient la connexion avec un serveur. Le serveur est le programme qui expose vos capacités : des outils (tools), fonctions que l'application d'IA peut exécuter, des ressources à lire et des prompts, des modèles de consignes réutilisables.
+
+Avec `tools/list`, le client demande au serveur la liste des outils disponibles. Il la transmet au modèle. Imaginons que le modèle choisisse `list_articles`. Le client lance alors cet outil avec `tools/call`. Le serveur l'exécute et renvoie le résultat à l'application d'IA.
+
+En local, un serveur MCP communique généralement avec un seul client via STDIO. À distance, avec Streamable HTTP, il communique en général avec de nombreux clients.
 
 Anthropic a lancé MCP il y a deux ans, rappelle son [billet du 24 novembre 2026](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more). Le standard est aujourd'hui hébergé par l'Agentic AI Foundation.
 
@@ -47,6 +52,10 @@ Le [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelo
 
 La version installe enfin un cadre formel d'extensions. Une extension est un module optionnel, hors du cœur du protocole, que client et serveur doivent tous deux prendre en charge. Tasks quitte le cœur et devient une extension officielle, aux côtés de MCP Apps et d'Enterprise Managed Authorization.
 
+Le 11 novembre 2026, les responsables de MCP ont annoncé [deux versions de la spécification par an](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/), en général le dernier mardi de mars et de septembre. Ils visent le 30 mars 2027 pour la prochaine version (2027-03-30).
+
+Le 17 décembre 2026, le [SDK Swift 1.0](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) a rejoint la catégorie Tier 1. Il prend en charge toute la spécification 2026-07-28 et implémente l'extension Skills. Le 18 décembre 2026, Anthropic a généralisé l'accès à Skills over MCP dans Claude et Claude Code.
+
 Ce cadre d'extensions est la porte par laquelle les skills sont entrés.
 
 ## Pourquoi les serveurs MCP livrent-ils maintenant des skills ?
@@ -59,7 +68,9 @@ Ma raison tient en une phrase : « Ce qui est cool avec les MCP, c'est que tu pe
 
 [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), la proposition qui spécifie l'extension, pose le problème de départ : « A server and the skill that teaches an agent to use it are versioned, discovered, and installed separately. » Le serveur d'un côté, son mode d'emploi de l'autre, chacun avec sa version.
 
-Depuis le 24 novembre 2026, Skills over MCP est en bêta publique dans Claude et Claude Code, d'après l'[annonce d'Anthropic](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more). La fonction est active par défaut sur les offres Pro, Max et Ultra. Sur Team, un administrateur doit l'activer. Pour Enterprise, Anthropic écrit « coming soon », sans date.
+La bêta publique de Skills over MCP dans Claude et Claude Code a débuté le 24 novembre 2026. D'après l'[annonce d'Anthropic](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more), la fonctionnalité est disponible de façon générale depuis le 18 décembre 2026. L'extension Skills du protocole MCP reste au stade Beta.
+
+Avec Pro, Max et Ultra, la fonction est activée par défaut. Avec Team et Enterprise, elle est désactivée par défaut. Votre organisation peut l'activer.
 
 Claude ne charge un skill que lorsqu'il en a besoin, ce qui ménage le contexte, la mémoire de travail du modèle. C'est du [context engineering](/fr/resources/articles/context-engineering-agents-ia) appliqué. Les skills se mettent aussi à jour avec le serveur. Vos utilisateurs n'ont rien à installer à part.
 
@@ -171,12 +182,12 @@ Ce serveur répond en version de protocole 2025-06-18, antérieure à la 2026-07
 
 Ce qui existe aujourd'hui se combine ainsi : un serveur MCP qui sert vos skills, et WebMCP pour les outils de la page.
 
-Les quatre cas, statuts relevés le 2 décembre 2026 :
+Tableau mis à jour le 30 décembre 2026.
 
 | Cas | Où tourne le code | Ce que l'agent reçoit | Statut en décembre 2026 | Exemple sourcé |
 | --- | --- | --- | --- | --- |
 | Serveur MCP (outils seuls) | Sur un serveur, côté backend | Des outils, des ressources, des prompts | Version 2026-07-28 publiée le 28 juillet 2026 | Le site de The Vibe Company : 3 outils en lecture seule, protocole 2025-06-18 |
-| Serveur MCP + skills | Sur le même serveur | Les outils, plus des skills (SKILL.md et fichiers d'appui) | SEP-2640 Final, extension au stade Beta, bêta publique dans Claude et Claude Code depuis le 24 novembre 2026 | Shopify, setup.shopify.com/mcp : skills admin-graphql et editing-themes (liste communautaire) |
+| Serveur MCP + skills | Sur le même serveur | Les outils, plus des skills (SKILL.md et fichiers d'appui) | SEP-2640 Final, extension au stade Beta, disponibilité générale dans Claude et Claude Code depuis le 18 décembre 2026 | Shopify, setup.shopify.com/mcp : skills admin-graphql et editing-themes (liste communautaire) |
 | WebMCP (outils dans la page) | Dans la page, en script côté client | Des outils JavaScript avec description et schéma | Draft Community Group Report, hors standard W3C, origin trial à partir de Chrome 149 | Le site de The Vibe Company enregistre ses 3 outils dans le navigateur |
 | WebMCP + skills (proposition #161) | Dans la page | Des outils, plus des consignes (ébauche `registerSkill()`) | Proposition ouverte, absente de l'API | Aucun : issue #161 seulement |
 
@@ -203,6 +214,14 @@ Le skill apprend à l'agent la bonne façon de se servir de vos outils. Écrivez
 
 MCP (Model Context Protocol) est un standard open source pour connecter les applications d'IA aux systèmes externes. Une application d'IA, l'hôte, se connecte à des serveurs MCP qui exposent des outils, des ressources et des prompts.
 
+### Quelle est la différence entre MCP et une API ?
+
+MCP [standardise les échanges avec les API](https://www.redhat.com/en/topics/ai/what-is-model-context-protocol-mcp) sans les remplacer. Je trouve souvent plus simple de passer par MCP. Passer directement par l'API peut être plus rapide et donner accès à davantage de fonctions.
+
+### Quelle est la différence entre MCP et le RAG ?
+
+Le [RAG](https://cloud.google.com/discover/what-is-model-context-protocol?hl=en) (retrieval-augmented generation) va chercher les informations utiles pour répondre à votre question et s'en sert pour rédiger la réponse. MCP définit des règles communes pour les échanges dans les deux sens entre une application d'IA et vos systèmes. L'application peut ainsi consulter des données et agir via vos outils. Les deux approches se complètent.
+
 ### WebMCP est-il un standard W3C ?
 
 Non, WebMCP est un « Draft Community Group Report » du Web Machine Learning Community Group, daté du 1er décembre 2026. Le document écrit lui-même qu'il n'a pas le statut de standard W3C. Chrome le propose en origin trial à partir de la version 149.
@@ -215,6 +234,6 @@ Oui si vous voulez servir des skills à Claude Code, qui exige un serveur compat
 
 Les skills servis par MCP sont encadrés par deux contrôles. Le manifeste liste chaque fichier avec son empreinte SHA-256, et l'hôte vérifie le contenu puis applique l'approbation utilisateur requise avant de charger le skill. Dans Claude Code, des règles `Skill(...)` placées en deny, ask ou allow bloquent, soumettent à accord ou approuvent les skills d'un serveur.
 
-MCP est le standard ouvert qui branche vos applications d'IA sur vos systèmes. Fin 2026, un serveur MCP peut livrer ses skills avec ses outils, en bêta, et un site peut exposer des outils via WebMCP, à l'essai dans Chrome. Ce guide s'adresse aux CTO, lead devs et responsables produit ou SI. Pour un projet d'[agents IA en production](/fr/agents-ia-production) avec The Vibe Company, comptez de 10 000 € à 300 000 ou 400 000 € selon le périmètre.
+MCP est le standard ouvert qui branche vos applications d'IA sur vos systèmes. Claude et Claude Code proposent désormais Skills over MCP en disponibilité générale. L'extension Skills de MCP reste au stade Beta. WebMCP est à l'essai dans Chrome. Ce guide s'adresse aux CTO, lead devs et responsables produit ou SI. Pour un projet d'[agents IA en production](/fr/agents-ia-production) avec The Vibe Company, comptez de 10 000 € à 300 000 ou 400 000 € selon le périmètre.
 
 Pour décider quoi exposer à vos agents, [réservez un échange avec moi](https://cal.com/stangirard/thevibecompany).
