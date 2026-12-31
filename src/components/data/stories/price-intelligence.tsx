@@ -12,7 +12,8 @@ export function priceIntelligence(r: Reader): Section[] {
   const { t } = r;
   const { models, frontier } = compared(r);
   const model = (name: string) => models.find((m) => m.model === name)!;
-  const usd = (v: number) => r.usd(v, 2, 4);
+  const currency = r.currency();
+  const cost = (v: number) => r.price(v, { currency }, 2, 4);
   const top = frontier[frontier.length - 1];
   const floor = frontier[0];
   const metrics = [
@@ -51,17 +52,17 @@ export function priceIntelligence(r: Reader): Section[] {
           name: m.model,
           sub: `${t("contre", "against")} ${rival.model}`,
           w: m.blendedPrice,
-          wText: usd(m.blendedPrice),
+          wText: cost(m.blendedPrice),
           v: rival.blendedPrice,
-          text: usd(rival.blendedPrice),
+          text: cost(rival.blendedPrice),
           tip: {
             title: m.model,
             group: t(
-              `${m.intelligenceIndex} points pour ${usd(m.blendedPrice)}`,
-              `${m.intelligenceIndex} points for ${usd(m.blendedPrice)}`,
+              `${m.intelligenceIndex} points pour ${cost(m.blendedPrice)}`,
+              `${m.intelligenceIndex} points for ${cost(m.blendedPrice)}`,
             ),
             rows: [
-              [rival.model, usd(rival.blendedPrice)],
+              [rival.model, cost(rival.blendedPrice)],
               [t("Son score", "Its score"), `${rival.intelligenceIndex} points`],
             ],
           },
@@ -78,7 +79,7 @@ export function priceIntelligence(r: Reader): Section[] {
             axis: t("Prix blendé", "Blended price"),
             mark: "dot",
             rows,
-            scales: logAndLinear(rows.flatMap((row) => [row.v, row.w!]), usd),
+            scales: logAndLinear(rows.flatMap((row) => [row.v, row.w!]), cost),
             legend: [
               { tone: "peer", label: t("Le modèle", "The model") },
               {
@@ -125,6 +126,7 @@ export function priceIntelligence(r: Reader): Section[] {
           >
             <Frontier
               fr={r.fr}
+              currency={currency}
               metrics={metrics}
               providers={[...new Set(models.map((m) => m.provider))].map(
                 (name) => ({
@@ -155,18 +157,18 @@ export function priceIntelligence(r: Reader): Section[] {
                 t(
                   <>
                     {top.model} obtient <N>{top.intelligenceIndex}</N> points
-                    pour <N>{usd(top.blendedPrice)}</N>. Claude Fable 5.2 et
+                    pour <N>{cost(top.blendedPrice)}</N>. Claude Fable 5.2 et
                     GPT-6.3 Astra coûtent{" "}
-                    <N>{usd(model("Claude Fable 5.2").blendedPrice)}</N> et
+                    <N>{cost(model("Claude Fable 5.2").blendedPrice)}</N> et
                     s’arrêtent à{" "}
                     <N>{model("Claude Fable 5.2").intelligenceIndex}</N> et{" "}
                     <N>{model("GPT-6.3 Astra").intelligenceIndex}</N>.
                   </>,
                   <>
                     {top.model} scores <N>{top.intelligenceIndex}</N> points
-                    for <N>{usd(top.blendedPrice)}</N>. Claude Fable 5.2 and
+                    for <N>{cost(top.blendedPrice)}</N>. Claude Fable 5.2 and
                     GPT-6.3 Astra cost{" "}
-                    <N>{usd(model("Claude Fable 5.2").blendedPrice)}</N> and
+                    <N>{cost(model("Claude Fable 5.2").blendedPrice)}</N> and
                     stop at{" "}
                     <N>{model("Claude Fable 5.2").intelligenceIndex}</N> and{" "}
                     <N>{model("GPT-6.3 Astra").intelligenceIndex}</N>.
@@ -177,7 +179,7 @@ export function priceIntelligence(r: Reader): Section[] {
                 t("À prix égal", "At the same price"),
                 t(
                   <>
-                    À <N>{usd(model("Claude Sonnet 5.6").blendedPrice)}</N>,
+                    À <N>{cost(model("Claude Sonnet 5.6").blendedPrice)}</N>,
                     Claude Sonnet 5.6 atteint{" "}
                     <N>{model("Claude Sonnet 5.6").intelligenceIndex}</N>{" "}
                     points, GPT-6.2 Sol{" "}
@@ -186,7 +188,7 @@ export function priceIntelligence(r: Reader): Section[] {
                     .
                   </>,
                   <>
-                    At <N>{usd(model("Claude Sonnet 5.6").blendedPrice)}</N>,
+                    At <N>{cost(model("Claude Sonnet 5.6").blendedPrice)}</N>,
                     Claude Sonnet 5.6 reaches{" "}
                     <N>{model("Claude Sonnet 5.6").intelligenceIndex}</N>{" "}
                     points, GPT-6.2 Sol{" "}
@@ -201,13 +203,13 @@ export function priceIntelligence(r: Reader): Section[] {
                 t(
                   <>
                     Claude Haiku 5.5 et GPT-6 Luna partagent le prix le plus
-                    bas, <N>{usd(floor.blendedPrice)}</N>. Le premier obtient{" "}
+                    bas, <N>{cost(floor.blendedPrice)}</N>. Le premier obtient{" "}
                     <N>{floor.intelligenceIndex}</N> points, le second{" "}
                     <N>{model("GPT-6 Luna").intelligenceIndex}</N>.
                   </>,
                   <>
                     Claude Haiku 5.5 and GPT-6 Luna share the lowest price,{" "}
-                    <N>{usd(floor.blendedPrice)}</N>. The first scores{" "}
+                    <N>{cost(floor.blendedPrice)}</N>. The first scores{" "}
                     <N>{floor.intelligenceIndex}</N> points, the second{" "}
                     <N>{model("GPT-6 Luna").intelligenceIndex}</N>.
                   </>,
@@ -249,7 +251,7 @@ export function priceIntelligence(r: Reader): Section[] {
                 group: m.provider,
                 value: m.intelligenceIndex,
                 text: String(m.intelligenceIndex),
-                cost: usd(m.blendedPrice),
+                cost: cost(m.blendedPrice),
               }))}
             />
           </Fig>
@@ -268,6 +270,7 @@ export function priceIntelligence(r: Reader): Section[] {
           >
             <Blend
               fr={r.fr}
+              currency={currency}
               weight={weight}
               models={[...models]
                 .sort((a, b) => b.blendedPrice - a.blendedPrice)
@@ -395,19 +398,19 @@ export function priceIntelligence(r: Reader): Section[] {
             lede={t(
               <>
                 Kimi K3.1 Pro coûte{" "}
-                <N>{usd(model("Kimi K3.1 Pro").blendedPrice)}</N> pour{" "}
+                <N>{cost(model("Kimi K3.1 Pro").blendedPrice)}</N> pour{" "}
                 <N>{model("Kimi K3.1 Pro").intelligenceIndex}</N> points.
                 Kimi K3.2 Flash, du même laboratoire, en obtient{" "}
                 <N>{model("Kimi K3.2 Flash").intelligenceIndex}</N> pour{" "}
-                <N>{usd(model("Kimi K3.2 Flash").blendedPrice)}</N>.
+                <N>{cost(model("Kimi K3.2 Flash").blendedPrice)}</N>.
               </>,
               <>
                 Kimi K3.1 Pro costs{" "}
-                <N>{usd(model("Kimi K3.1 Pro").blendedPrice)}</N> for{" "}
+                <N>{cost(model("Kimi K3.1 Pro").blendedPrice)}</N> for{" "}
                 <N>{model("Kimi K3.1 Pro").intelligenceIndex}</N> points.
                 Kimi K3.2 Flash, from the same lab, gets{" "}
                 <N>{model("Kimi K3.2 Flash").intelligenceIndex}</N> for{" "}
-                <N>{usd(model("Kimi K3.2 Flash").blendedPrice)}</N>.
+                <N>{cost(model("Kimi K3.2 Flash").blendedPrice)}</N>.
               </>,
             )}
           >

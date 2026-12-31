@@ -7,6 +7,7 @@
 }
 .dh-hub-top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem 3rem;
 }
 .dh-hub .dh-hero-lede {
@@ -59,6 +60,7 @@
 /* Search, with its finds hanging under the box */
 .dh-find {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.8rem;
   margin-top: 2rem;
   max-width: 34rem;
@@ -139,7 +141,7 @@
 }
 .dh-find-hits small {
   grid-column: 1;
-  font: 0.6875rem/1.5 var(--mono);
+  font: var(--small)/1.5 var(--mono);
   color: var(--muted-foreground);
 }
 /* The list closes with the focus; the dial and the cards keep the search. */
@@ -160,6 +162,7 @@
 }
 .dh-orb-dial {
   position: relative;
+  container-type: inline-size;
   aspect-ratio: 1;
   border-radius: 50%;
   touch-action: pan-y;
@@ -188,13 +191,33 @@
   stroke-width: 1.5;
   transition: stroke 200ms;
 }
+/* In thousandths of the dial: the steps keep the names near 12px on screen. */
 .dh-orb text {
-  font: 500 15.5px var(--mono);
-  letter-spacing: 0.02em;
+  font: 500 27px var(--mono);
   text-anchor: middle;
   text-transform: uppercase;
   fill: #9c9a94;
   transition: fill 200ms;
+}
+@container (min-width: 500px) {
+  .dh-orb text {
+    font-size: 24px;
+  }
+}
+@container (min-width: 560px) {
+  .dh-orb text {
+    font-size: 21.5px;
+  }
+}
+@container (min-width: 630px) {
+  .dh-orb text {
+    font-size: 19px;
+  }
+}
+@container (min-width: 706px) {
+  .dh-orb text {
+    font-size: 17px;
+  }
 }
 .dh-orb [data-on] .dh-orb-arc {
   stroke: var(--focus);
@@ -245,119 +268,112 @@
   inset: 0;
   display: grid;
   place-items: center;
+  text-align: center;
   pointer-events: none;
 }
-.dh-orb-core > div {
+.dh-orb-core [data-total] {
   display: grid;
   justify-items: center;
   gap: 0.5rem;
-  width: 34%;
-  text-align: center;
+}
+.dh-orb[data-live] [data-total] {
+  display: none;
 }
 .dh-orb-core strong {
   font: 500 clamp(2.5rem, 7.2vw, 6.5rem) / 0.85 var(--mono);
   letter-spacing: -0.09em;
 }
-.dh-orb-core small,
-.dh-orb-read small {
-  font: 0.6875rem/1.35 var(--mono);
-  color: var(--muted-foreground);
-}
-.dh-orb-core span,
-.dh-orb-read span {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  overflow: hidden;
+.dh-orb-core span {
   font-size: 0.8125rem;
   line-height: 1.3;
   color: var(--soft-foreground);
 }
-/* The rim already names the dataset. */
-.dh-orb[data-live] .dh-orb-core small {
-  display: none;
+/* A reading comes with its lines and its sizes, set for the disc it is in
+   (data-disc.ts). Nothing here may wrap, clamp or cut them. */
+.dh-orb-say {
+  font-variant-numeric: normal;
+  white-space: nowrap;
 }
-.dh-orb :is(.dh-orb-core, .dh-orb-read) b {
-  font: 500 2.6rem/1 var(--mono);
-  letter-spacing: -0.07em;
-  word-spacing: -0.25em;
+.dh-orb-say [data-part="figure"] {
+  font-family: var(--mono);
   color: var(--focus);
 }
-.dh-orb :is(.dh-orb-core, .dh-orb-read) b[data-size="m"] {
-  font-size: 1.4rem;
-  line-height: 1.08;
+.dh-orb-say [data-part="label"] {
+  color: var(--soft-foreground);
 }
-.dh-orb :is(.dh-orb-core, .dh-orb-read) b[data-size="s"] {
-  font-size: 1.05rem;
-  line-height: 1.15;
+.dh-orb-say [data-part="link"] {
+  display: grid;
+  justify-content: center;
+  color: var(--muted-foreground);
 }
-.dh-orb :is(.dh-orb-core, .dh-orb-read) a {
+.dh-orb :is(.dh-orb-say, .dh-orb-read) a {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.8125rem;
   pointer-events: auto;
-}
-.dh-orb-core a {
-  color: var(--muted-foreground);
 }
 .dh-orb > .dh-btn {
   display: flex;
   margin: 0.75rem auto 0;
 }
 @media (max-width: 1023px) {
+  /* The dial leans into the gutters: a phone needs all the disc it can have. */
+  .dh-orb {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% + 1.8rem);
+  }
   .dh-orb-dial svg {
     transform: scale(1.12);
   }
   .dh-orb text {
     display: none;
   }
-  /* The core is too small for a reading: it goes under the dial. */
-  .dh-orb-core > div:not([data-total]) {
-    display: none;
-  }
   .dh-orb-core {
     bottom: auto;
     aspect-ratio: 1;
   }
-  .dh-orb-core > div {
+  .dh-orb-core [data-total] {
     gap: 0.2rem;
-  }
-  .dh-orb-core small {
-    display: none;
   }
   .dh-orb-core span {
     font-size: 0.75rem;
   }
-  .dh-orb {
-    display: flex;
-    flex-direction: column;
-  }
   .dh-orb > .dh-btn {
-    margin-top: 1.75rem;
+    margin-top: 1rem;
   }
+  /* As tall with a reading as without: the button never moves under the finger. */
   .dh-orb-read {
-    order: 1;
     display: grid;
-    align-content: start;
+    align-content: center;
     justify-items: center;
-    gap: 0.4rem;
-    min-height: 9rem;
-    margin-top: 1.25rem;
+    min-height: 3.25rem;
+    margin-top: 0.75rem;
     text-align: center;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
     color: var(--muted-foreground);
+  }
+  .dh-orb-read p {
+    max-width: 24ch;
+  }
+  .dh-orb-read small {
+    font: var(--small)/1.6 var(--mono);
+  }
+  .dh-orb-read a {
+    padding-block: 0.15rem;
+    color: var(--foreground);
   }
 }
 @media (min-width: 1024px) {
-  .dh-orb-read,
-  .dh-orb[data-live] [data-total] {
+  .dh-orb-read {
     display: none;
   }
+  /* Clear of the name beside it, on the smallest dial too. */
   .dh-orb > .dh-btn {
     position: absolute;
     right: 0;
-    bottom: 0;
+    bottom: -1.25rem;
     margin: 0;
   }
 }
@@ -464,7 +480,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.95rem var(--pad) 0 1.9rem;
-  font: 0.6875rem/1.4 var(--mono);
+  font: var(--small)/1.4 var(--mono);
   color: var(--muted-foreground);
 }
 .dh-card-top::before {
@@ -512,18 +528,20 @@
 .dh-card-kpi b {
   font: 500 2.25rem/1 var(--mono);
   letter-spacing: -0.075em;
+  word-spacing: -0.3em;
   white-space: nowrap;
 }
 .dh-card-kpi b small {
-  margin-inline: 0.35em 0.1em;
+  margin-right: 0.1em;
   font-size: 0.55em;
   letter-spacing: -0.03em;
+  word-spacing: -0.22em;
   color: var(--soft-foreground);
 }
 .dh-card-kpi b small:is([data-pre], [data-tight]) {
   margin-inline: 0.05em;
 }
-.dh-card-kpi span {
+.dh-card-kpi > span {
   text-wrap: balance;
   font-size: 0.875rem;
   line-height: 1.3;
@@ -603,7 +621,7 @@
 }
 .dh-pre
   svg
-  :is([data-tone="focus"], [data-tone="focus"] *):not([data-off], text) {
+  :is([data-tone="focus"], [data-tone="focus"] *):not([data-off]) {
   stroke: var(--focus);
 }
 .dh-pre
@@ -626,14 +644,20 @@
   fill: rgb(79 143 232 / 0.2);
   stroke: var(--twin);
 }
-.dh-pre svg text {
-  font: 13px var(--mono);
-  fill: var(--soft-foreground);
-  stroke: none;
+/* The names stand on their point. */
+.dh-pre > div {
+  position: relative;
+}
+.dh-pre > div > span {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  bottom: calc(100% - var(--y) * 1%);
+  font: var(--small)/1.3 var(--mono);
+  color: var(--soft-foreground);
 }
 .dh-pre figcaption {
   margin-top: 0.9rem;
-  font: 0.6875rem/1.45 var(--mono);
+  font: var(--small)/1.45 var(--mono);
   color: var(--muted-foreground);
 }
 
@@ -667,10 +691,14 @@
 .dh-pairs b small {
   font-size: 0.42em;
   letter-spacing: -0.03em;
-  margin-inline: 0.18em;
+  word-spacing: -0.39em;
+  margin-right: 0.18em;
 }
 .dh-pairs b small[data-pre] {
   margin-left: 0.06em;
+}
+.dh-pairs b small[data-tight] {
+  margin-left: 0.18em;
 }
 .dh-pairs i {
   display: block;

@@ -1,5 +1,5 @@
 import { logAndLinear } from "@/lib/data-axis";
-import { price } from "@/lib/data-format";
+import { inWords } from "@/lib/data-format";
 import type { Reader } from "@/lib/data-reader";
 import type { TipRow } from "../kit/core";
 import type { Lane, LaneMark } from "../kit/Lanes";
@@ -18,31 +18,28 @@ export const planTip = ({ t }: Reader, price: string, name?: string): TipRow[] =
  */
 export function planCharts(r: Reader, label: string, lanes: Lane[]) {
   const { t } = r;
-  const signOf = ({ id }: LaneMark) => r.sign(/^[a-z]+-\d+/.exec(id)![0]);
-  const signs = [...new Set(lanes.flatMap((lane) => lane.marks.map(signOf)))];
-  return signs.map((sign) => {
+  const rowOf = ({ id }: LaneMark) => /^[a-z]+-\d+/.exec(id)![0];
+  const currencyOf = (mark: LaneMark) => r.currency(rowOf(mark));
+  const currencies = [...new Set(lanes.flatMap((lane) => lane.marks.map(currencyOf)))];
+  return currencies.map((currency) => {
     const own = lanes
       .map((lane) => ({
         ...lane,
-        marks: lane.marks.filter((mark) => signOf(mark) === sign),
+        marks: lane.marks.filter((mark) => currencyOf(mark) === currency),
       }))
       .filter((lane) => lane.marks.length);
-    const currency =
-      signs.length < 2
-        ? ""
-        : sign === "€"
-          ? t(", en euros", ", in euros")
-          : t(", en dollars", ", in dollars");
+    const marks = own.flatMap((lane) => lane.marks);
+    const named = currencies.length < 2 ? "" : ", " + inWords(currency, r.fr);
     return (
       <Lanes
-        key={sign}
+        key={currency}
         fr={r.fr}
-        label={label + currency}
-        axis={t("Par mois", "Per month") + currency}
+        label={label + named}
+        axis={t("Par mois", "Per month") + named}
         lanes={own}
         scales={logAndLinear(
-          own.flatMap((lane) => lane.marks.map((mark) => mark.x)),
-          (v) => price(v, r.fr, { min: 0, max: 2, sign }),
+          marks.map((mark) => mark.x),
+          (v) => r.paid(marks.map(rowOf), v),
           8,
         )}
       />

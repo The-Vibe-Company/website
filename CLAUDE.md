@@ -101,6 +101,8 @@ When planning, always create a graph of tasks and dependencies between them.
 
 `bun run agents:check` uses curl to verify public agent endpoints, Markdown/HTML negotiation, MCP and discovery digests against a running local server.
 
+`bun run dial:check` (`scripts/check-hub-dial.ts`) reads every figure of the Data Hub dial in Chrome, in French and in English, at phone to desktop sizes, against a running local server: each one must be whole and inside the disc. CI runs it on the build.
+
 `./scripts/screenshot-pages.sh <out-dir> /fr /fr/portfolio …` takes full-page agent-browser screenshots of local pages (scrolled first so reveal animations have played); `WIDTH=390 HEIGHT=844` for a phone.
 
 `bun run indexnow:submit-all --dry-run` runs `scripts/indexnow.ts` to inspect production sitemap URLs and IndexNow payloads without submitting (see `docs/indexnow.md`).

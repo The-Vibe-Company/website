@@ -15,6 +15,7 @@
     "seo:check": "bun scripts/seo-smoke-check.ts",
     "indexnow:submit-all": "bun scripts/indexnow.ts --all",
     "agents:check": "bun scripts/check-agent-access.ts",
+    "dial:check": "bun scripts/check-hub-dial.ts",
     "prebuild": "bun scripts/validate-victor-story.ts && bun scripts/validate-focus-articles.ts && bun scripts/validate-article-translations.ts && bun scripts/validate-unique-covers.ts && bun scripts/validate-content-images.ts && bun scripts/optimize-images.ts --check",
     "cover:generate": "bun scripts/generate-cover.ts",
     "data-og:generate": "bun scripts/generate-data-og.tsx",

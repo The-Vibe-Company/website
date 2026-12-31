@@ -11,7 +11,6 @@ import { planCharts, planTip } from "./plans";
 
 export function codingAgents(r: Reader): Section[] {
   const { t } = r;
-  const flat = (v: number) => r.usd(v, 0, 2);
   const pct = (v: number) => r.pct(v);
   const first = (id: string, field: "figure" | "label" | "note", template: string) =>
     r.read(id, field, template)[0];
@@ -122,15 +121,15 @@ export function codingAgents(r: Reader): Section[] {
       sub: s.provider === "GitHub" ? t("crédits IA", "AI credits") : t("crédits API", "API credits"),
       shape: r.shape(s.provider),
       w: s.valueInput!,
-      wText: flat(s.valueInput!),
+      wText: r.paid(id, s.valueInput!),
       v: back,
-      text: flat(back),
+      text: r.paid(id, back),
       tip: {
         title: s.model,
         group: s.provider,
         rows: [
-          [t("Prix par mois", "Price per month"), flat(s.valueInput!)],
-          [t("Crédits inclus", "Credits included"), flat(back)],
+          [t("Prix par mois", "Price per month"), r.paid(id, s.valueInput!)],
+          [t("Crédits inclus", "Credits included"), r.paid(id, back)],
         ],
         note: s.note,
       },
@@ -140,14 +139,14 @@ export function codingAgents(r: Reader): Section[] {
   const seat = (id: string, rate: number, name = r.row(id).model.replace(/ \(.*\)$/, "")) => ({
     id: id + name,
     name,
-    sub: t(`${flat(rate)} par personne`, `${flat(rate)} per person`),
+    sub: t(`${r.paid(id, rate)} par personne`, `${r.paid(id, rate)} per person`),
     shape: r.shape(r.row(id).provider),
     rate,
   });
   /** A seat sold at several levels counts at the first one. */
   const firstSeat = (id: string) => ({
     ...seat(id, r.value(id)),
-    sub: t(`dès ${flat(r.value(id))} par personne`, `from ${flat(r.value(id))} per person`),
+    sub: t(`dès ${r.paid(id, r.value(id))} par personne`, `from ${r.paid(id, r.value(id))} per person`),
   });
   const [smallest, largest] = r.read("coding-14", "note", "Équipes de # à # personnes");
   const premium = first("coding-14", "note", "Siège Premium : # $ en annuel");
@@ -344,7 +343,7 @@ export function codingAgents(r: Reader): Section[] {
                   scales: [
                     fromZero(
                       credits.flatMap((row) => [row.v, row.w!]),
-                      flat,
+                      (v) => r.paid(credits.map((row) => row.id), v),
                     ),
                   ],
                   legend: [
@@ -387,7 +386,7 @@ export function codingAgents(r: Reader): Section[] {
           >
             <Scenario
               fr={r.fr}
-              unit="$"
+              unit={{ currency: r.currency(...r.rows("prix-equipes")) }}
               after={t("/ mois", "/ month")}
               dial={{
                 label: t("Personnes à équiper", "People to equip"),

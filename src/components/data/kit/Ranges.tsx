@@ -1,6 +1,6 @@
 "use client";
 import { useState, type CSSProperties } from "react";
-import { num, price } from "@/lib/data-format";
+import { num, price, type Currency } from "@/lib/data-format";
 import { project, type Domain } from "@/lib/data-scale";
 import type { Tick } from "./plot";
 
@@ -31,7 +31,7 @@ export function Ranges({
   fr: boolean;
   label: string;
   axis: { domain: Domain; ticks: Tick[] };
-  cursor: { label: string; unit: "€" | "month"; start: number; step: number };
+  cursor: { label: string; unit: Currency | "month"; start: number; step: number };
   items: Range[];
 }) {
   const { domain, ticks } = axis;
@@ -46,9 +46,9 @@ export function Ranges({
     : cursor.step;
   const value = Math.round(raw / grain) * grain;
   const text =
-    cursor.unit === "€"
-      ? price(value, fr, { min: 0, max: 0, sign: "€" })
-      : `${num(value, fr, 0, 0)} ${fr ? "mois" : value === 1 ? "month" : "months"}`;
+    cursor.unit === "month"
+      ? `${num(value, fr, 0, 0)} ${fr ? "mois" : value === 1 ? "month" : "months"}`
+      : price(value, fr, { currency: cursor.unit, min: 0, max: 0 });
   return (
     <div className="dh-ranges" role="group" aria-label={label}>
       <div className="dh-ranges-axis" data-simulated>
