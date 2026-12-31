@@ -116,7 +116,10 @@ export function Canvas({ children }: { children: ReactNode }) {
   );
 }
 
-/** The two hairlines from a mark to its axes, with the reading at each end. */
+/**
+ * The two hairlines from a mark to its axes, with the reading at each end. A mark
+ * that stands off the horizontal axis has nothing to read there.
+ */
 export function Crosshair({
   x,
   y,
@@ -125,7 +128,7 @@ export function Crosshair({
 }: {
   x: number;
   y: number;
-  xText: string;
+  xText?: string;
   yText: string;
 }) {
   return (
@@ -134,9 +137,9 @@ export function Crosshair({
       className="dh-cross"
       style={{ "--x": x, "--y": y } as CSSProperties}
     >
+      <i hidden={!xText} />
       <i />
-      <i />
-      <b>{xText}</b>
+      <b hidden={!xText}>{xText}</b>
       <b>{yText}</b>
     </div>
   );

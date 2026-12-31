@@ -163,6 +163,9 @@ const MONTHS = {
 /** The twelve months, as short as the dates write them. */
 export const monthNames = (fr: boolean) => MONTHS[fr ? "fr" : "en"];
 
+/** What a past price says in place of its day, when its source does not publish it. */
+export const noDay = (fr: boolean) => (fr ? "date non publiée" : "date not published");
+
 /**
  * "28 déc. 2026" in French, "Dec 28, 2026" in English. Day, month and year are
  * read off the ISO string as the file writes them. No Date and no Intl: neither

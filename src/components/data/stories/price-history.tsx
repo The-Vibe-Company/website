@@ -18,6 +18,8 @@ const LANDMARKS = [
   "prix-hist-44", // DeepSeek-V2
   "prix-12", // Claude Haiku 5.5
 ];
+/** Share of the chart kept past the last day, for the prices that have none. */
+const OFF = 0.1;
 
 /**
  * What a million tokens has cost since GPT-3.5. Past prices come from their own
@@ -32,14 +34,16 @@ export function priceHistory(r: Reader): Section {
   const currency = r.currency(...prices);
   const price = (v: number, min = 2) => r.price(v, { currency }, min, 3);
 
-  // A current price without a known first day stands on the day it was read.
+  // A price goes by the day it applies from. Those without one stand off the axis:
+  // the day a price was read says nothing of it.
   const since = effectiveDates(r.data);
-  const dayFor = (m: ApiPrice) => since.get(m.id) ?? m.checkedAt;
-  const dated = (m: ApiPrice) =>
-    since.has(m.id) ? t("Date d’effet", "Effective date") : t("Prix relevé le", "Price read on");
-
-  const days = prices.map((m) => dayOf(dayFor(m)));
-  const domain = frame(days, false, 0.015);
+  const days = prices.flatMap((m) => since.get(m.id) ?? []).map(dayOf);
+  const off = days.length < prices.length;
+  const known = frame(days, false, 0.015);
+  const domain = {
+    ...known,
+    max: known.min + (known.max - known.min) / (off ? 1 - OFF : 1),
+  };
   const ends = [Math.min(...days), Math.max(...days)].map((day) => {
     const [year, month] = new Date(day * 86_400_000).toISOString().split("-");
     return {
@@ -52,6 +56,7 @@ export function priceHistory(r: Reader): Section {
   const clear = (at: number, room: number) => at - ends[0].at > room && ends[1].at - at > room;
   const time = {
     domain,
+    until: known.max,
     ticks: [
       ends[0],
       ...yearly(domain)
@@ -74,7 +79,7 @@ export function priceHistory(r: Reader): Section {
   }));
   const points = prices.map((m): HistoryPoint => ({
     row: r.sent.get(m.id)!,
-    ...(!m.effectiveDate && { since: since.get(m.id) }),
+    ...(apiPrice(m) && { since: since.get(m.id) }),
     ...(LANDMARKS.includes(m.id) && { landmark: true }),
   }));
   const providers = [...new Set(prices.map((m) => m.provider))].map((name) => ({
@@ -100,21 +105,45 @@ export function priceHistory(r: Reader): Section {
           plate="K"
           rows={prices.map((m) => m.id)}
           // The day of a current price is in the history chapter, not on its row.
-          quoted={current.map((m) => ({
-            label: `${m.model}, ${dated(m).toLowerCase()}`,
-            figure: calendarDate(dayFor(m), fr),
-            source: m.source,
-          }))}
+          quoted={current
+            .filter((m) => since.has(m.id))
+            .map((m) => ({
+              label: `${m.model}, ${t("date d’effet", "effective date")}`,
+              figure: calendarDate(since.get(m.id)!, fr),
+              source: m.source,
+            }))}
           read={lastRead(prices)}
           title={t("Le prix du million de tokens, modèle par modèle", "The price of a million tokens, model by model")}
-          lede={t(
-            "Chaque signe est un prix publié, à sa date d’effet. La ligne d’un fournisseur relie ses prix planchers successifs, puis rejoint le moins cher de ses tarifs actuels. Choisissez-en un pour lire tous ses modèles.",
-            "Each sign is a published price, on the day it took effect. A provider’s line links its successive lowest prices, then ends on the cheapest of its current rates. Pick one to read all its models.",
-          )}
-          note={t(
-            "En orange, des prix qui ont fait date, ou le fournisseur choisi. Les tarifs actuels sont les derniers signes de chaque fournisseur.",
-            "In orange, prices that set a mark, or the provider you picked. Current rates are the last signs of each provider.",
-          )}
+          lede={
+            <>
+              {t(
+                "Chaque signe est un prix publié, à sa date d’effet.",
+                "Each sign is a published price, on the day it took effect.",
+              )}{" "}
+              {off &&
+                t(
+                  "Sans date, il se range à droite, hors de l’axe. ",
+                  "Without a date, it stands to the right, off the axis. ",
+                )}
+              {t(
+                "La ligne d’un fournisseur relie ses prix planchers successifs, puis rejoint le moins cher de ses tarifs actuels. Choisissez-en un pour lire tous ses modèles.",
+                "A provider’s line links its successive lowest prices, then ends on the cheapest of its current rates. Pick one to read all its models.",
+              )}
+            </>
+          }
+          note={
+            <>
+              {t(
+                "En orange, des prix qui ont fait date, ou le fournisseur choisi.",
+                "In orange, prices that set a mark, or the provider you picked.",
+              )}
+              {off &&
+                t(
+                  " En pointillé, la ligne va vers un tarif sans date.",
+                  " Dotted, the line goes to a rate without a date.",
+                )}
+            </>
+          }
         >
           <History
             fr={fr}

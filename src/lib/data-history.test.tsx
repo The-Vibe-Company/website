@@ -9,6 +9,7 @@ import { STORIES } from "@/components/data/stories";
 import { HISTORIES, build, parseCsv } from "../../scripts/data-history";
 import { dayOf } from "./data-axis";
 import { explorerRows } from "./data-explorer";
+import { noDay } from "./data-format";
 import {
   DATASETS,
   DATA_LICENSE,
@@ -75,7 +76,7 @@ describe("the spreadsheets of the history", () => {
       const data = dataset(PRICES, locale);
       const all = new Map(rows(data).map((s) => [s.id, s]));
       const days = effectiveDates(data);
-      expect(lines.length).toBe(days.size);
+      expect(lines.filter((line) => line.effective_date).length).toBe(days.size);
       for (const line of lines) {
         const row = all.get(line.id)!;
         expect([row.valueInput, row.valueOutput]).toEqual([
@@ -84,9 +85,34 @@ describe("the spreadsheets of the history", () => {
         ]);
         expect(row.provider).toBe(line.provider);
         expect(row.url).toBe(line.source_url);
-        expect(days.get(line.id)).toBe(line.effective_date);
+        expect(days.get(line.id)).toBe(line.effective_date || undefined);
         expect(row.kind).toBe(line.id.startsWith("prix-hist-") ? "api-history" : "api");
       }
+    }
+  });
+
+  test("leave a past price without a day when its source gives none", () => {
+    const csv = file(PRICES, "history.csv");
+    const line = csv.split("\n").find((one) => one.startsWith("prix-hist-49,"))!;
+    expect(parseCsv(csv).find(({ id }) => id === "prix-hist-49")!.effective_date).toBe("");
+    for (const locale of locales) {
+      const json = file(PRICES, `${locale}.json`);
+      const own = (from: string) =>
+        (JSON.parse(build(PRICES, locale, from, json)).chapters as Data["chapters"])
+          .flatMap((chapter) => chapter.stats as Stat[])
+          .find(({ id }) => id === "prix-hist-49")!;
+      const words = noDay(locale === "fr");
+      const row = own(csv);
+      expect([row.effectiveDate, (row as { year: unknown }).year]).toEqual([null, null]);
+      for (const text of [row.label, row.citationText, row.citationMarkdown]) {
+        expect(text).toContain(words);
+        expect(text).not.toMatch(/2024|\bmars\b|\bMarch\b/);
+      }
+      // The day its source ends up giving takes the place of these words.
+      const found = own(csv.replace(line, line.replace(",moonshot-v1-8k,,,", ",moonshot-v1-8k,,2024-04-01,")));
+      expect([found.effectiveDate, (found as { year: unknown }).year]).toEqual(["2024-04-01", "2024"]);
+      for (const text of [found.label, found.citationText, found.citationMarkdown])
+        expect(text).not.toContain(words);
     }
   });
 
@@ -154,6 +180,7 @@ describe("the spreadsheets of the history", () => {
     expect(change(current, current.replace(/,8(?:\.0+)?,/, ",9,"))).toThrow("no longer holds");
     expect(change(past, past.replace(",USD,", ",EUR,"))).toThrow("never converted");
     expect(change(past, `${past}\n${past}`)).toThrow("used twice");
+    expect(change(current, current.replace(/,\d{4}-\d{2}-\d{2},/, ",,"))).toThrow("only gives a day");
   });
 });
 
@@ -172,7 +199,7 @@ for (const locale of locales) {
       expect(rows(data).filter(pastPrice)).toEqual(past as never);
       for (const s of past) {
         expect(s.id).toMatch(/^prix-hist-\d{2,}$/);
-        expect(s.effectiveDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        if (s.effectiveDate !== null) expect(s.effectiveDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(s.unit).toBe("USD / 1M tokens");
       }
     });
@@ -207,19 +234,19 @@ for (const locale of locales) {
       expect(new Set(groups.map(({ shape }) => shape)).size).toBe(groups.length);
       const days = effectiveDates(data);
       const all = new Map([...past, ...current].map((s) => [s.id, s]));
-      const dayAt = ({ row, since }: (typeof points)[number]) => since ?? row.effectiveDate ?? row.checkedAt;
+      const dayAt = ({ row, since }: (typeof points)[number]) => since ?? row.effectiveDate ?? "";
       for (const point of points) {
         const { row } = point;
         const s = all.get(row.id)!;
-        expect(dayAt(point)).toBe(days.get(s.id) ?? s.checkedAt);
-        expect(dayOf(dayAt(point))).toBeWithin(time.domain.min, time.domain.max);
+        expect(dayAt(point)).toBe(days.get(s.id) ?? "");
+        if (dayAt(point)) expect(dayOf(dayAt(point))).toBeWithin(time.domain.min, time.until);
         expect(measures.map(({ key }) => row[key])).toEqual([s.valueOutput, s.valueInput]);
         expect([row.model, row.provider, row.note]).toEqual([s.model, s.provider, s.note]);
       }
       // Every provider goes from a past price to a current one, in the last months.
       for (const { key } of groups) {
         const own = points
-          .filter(({ row }) => row.provider === key)
+          .filter((point) => point.row.provider === key && dayAt(point))
           .toSorted((a, b) => dayAt(a).localeCompare(dayAt(b)));
         expect(all.get(own[0].row.id)!.kind).toBe("api-history");
         expect(all.get(own.at(-1)!.row.id)!.kind).toBe("api");
@@ -237,35 +264,92 @@ for (const locale of locales) {
       for (const measures of [chart.measures, chart.measures.toReversed()]) {
         const [{ key, scales }] = measures;
         const html = render(<History {...chart} measures={measures} />, locale);
-        const drawn = [...html.matchAll(/<path class="dh-history-line"[^>]* d="M([^"H]+)H([\d.]+)"/g)];
-        expect(drawn).toHaveLength(chart.groups.length);
+        const svg = html.split('class="dh-canvas"')[1].split("</svg>")[0];
+        const drawn = svg.split('<path class="dh-history-line"').slice(1).map((path) => ({
+          gap: path.includes("data-gap"),
+          d: /\bd="([^"]+)"/.exec(path)![1],
+        }));
+        const lines = drawn.filter(({ gap }) => !gap);
+        const gaps = drawn.filter(({ gap }) => gap).map(({ d }) => d);
+        expect(lines).toHaveLength(chart.groups.length);
         type Point = (typeof chart.points)[number];
-        const day = ({ row, since = row.effectiveDate ?? row.checkedAt }: Point) => since;
+        const day = ({ row, since }: Point) => since ?? row.effectiveDate ?? "";
         const cost = ({ row }: Point) => row[key]!;
-        const spot = (point: Point) =>
-          `${project(dayOf(day(point)), chart.time.domain)} ${100 - project(cost(point), scales[0].domain)}`;
+        const spot = (point: Point) => {
+          const [, x, y] = new RegExp(`data-mark="${point.row.id}"[^>]*--x:([\\d.]+);--y:([\\d.]+)`).exec(html)!;
+          expect(Number(y)).toBe(project(cost(point), scales[0].domain));
+          if (day(point)) expect(Number(x)).toBe(project(dayOf(day(point)), chart.time.domain));
+          return `${x} ${100 - Number(y)}`;
+        };
         const end = Math.max(...chart.points.map((point) => Number(spot(point).split(" ")[0])));
-        drawn.forEach(([, path, last], i) => {
+        const dashed = lines.flatMap(({ d }, i) => {
           const own = chart.points
             .filter(({ row }) => row.provider === chart.groups[i].key)
             .toSorted((a, b) => day(a).localeCompare(day(b)) || cost(a) - cost(b));
-          const [cheapest] = own.filter(({ row }) => row.kind === "api").toSorted((a, b) => cost(a) - cost(b));
-          // Before it, each price that no earlier one had reached.
-          const lows = own.filter(
-            (point, at) => day(point) < day(cheapest) && own.slice(0, at).every((past) => cost(point) < cost(past)),
+          // A tie goes to the price whose day is known.
+          const [cheapest] = own
+            .filter(({ row }) => row.kind === "api")
+            .toSorted((a, b) => cost(a) - cost(b) || Number(!day(a)) - Number(!day(b)));
+          // Before it, each dated price that no earlier one had reached.
+          const known = own.filter(day);
+          const lows = known.filter(
+            (point, at) =>
+              (!day(cheapest) || day(point) < day(cheapest)) &&
+              known.slice(0, at).every((past) => cost(point) < cost(past)),
           );
           expect(lows[0].row.kind).toBe("api-history");
-          expect(path.split("L")).toEqual([...lows, cheapest].map(spot));
-          expect(Number(last)).toBe(end);
+          const path = lows.map(spot).join("L");
+          // No day is known for the last step: it is dashed, and the line goes on from there.
+          expect(d).toBe(`M${path}${day(cheapest) ? "L" : "M"}${spot(cheapest)}H${end}`);
+          return day(cheapest) ? [] : [`M${spot(lows.at(-1)!)}L${spot(cheapest)}`];
         });
+        expect(gaps).toEqual(dashed);
+      }
+    });
+
+    test("never give a day to a price that has none", () => {
+      const lines = parseCsv(file(PRICES, "history.csv")).filter((line) => line.effective_date);
+      const days = new Set(lines.map(({ id }) => id));
+      const undated = [...past, ...current].filter(({ id }) => !days.has(id));
+      const words = noDay(locale === "fr");
+      const own = band(render(body(data.slug, locale), locale), chapter.id);
+      const chart = only(chapter.body, History);
+      const edge = project(chart.time.until, chart.time.domain);
+      const dates = locale === "fr" ? /Date d’effet|\d{4}-\d{2}|\b20\d{2}\b/ : /Effective date|\d{4}-\d{2}|\b20\d{2}\b/;
+      const spots = undated.map(({ id, kind, note }) => {
+        const [button] = new RegExp(`<button[^>]*data-mark="${id}"[^>]*>`).exec(own)!;
+        const [, x, y] = /--x:([\d.]+);--y:([\d.]+)/.exec(button)!;
+        // Past the end of the axis, and it says why, or nothing at all.
+        expect(Number(x)).toBeGreaterThan(edge);
+        const label = decoded(/aria-label="([^"]*)"/.exec(button)![1]).replace(note, "");
+        if (kind === "api") expect(label).not.toMatch(dates);
+        else expect(label).toContain(words);
+        return `${x} ${y}`;
+      });
+      expect(new Set(spots).size).toBe(spots.length);
+      expect(own.includes(locale === "fr" ? ">Sans date<" : ">No date<")).toBe(undated.length > 0);
+      // The day a price was read never stands in for the one it applies from.
+      expect(decoded(own)).not.toMatch(/relevé le|read on/i);
+      const { quoted } = elements(chapter.body, Fig).find(({ props }) => props.plate === "K")!.props;
+      expect(quoted!.map(({ label }) => label.split(", ")[0]).toSorted()).toEqual(
+        current.filter(({ id }) => days.has(id)).map(({ model }) => model).toSorted(),
+      );
+      // The full table: the words for the past ones, nothing for the current ones.
+      const explorer = band(render(body(data.slug, locale), locale), "explorer");
+      for (const { id, kind, provider } of undated) {
+        const [, under] = new RegExp(`<tr id="${id}".*?<small>(.*?)</small>`).exec(explorer)!;
+        expect(decoded(under)).toBe(kind === "api" ? provider : `${provider}, ${words}`);
       }
     });
 
     test("name every milestone, on a computer and on a phone", () => {
-      const html = render(<History {...only(chapter.body, History)} />, locale);
-      const named = [...html.matchAll(/<button[^>]*data-tone="focus"[^>]*>/g)].map(([button]) => button);
-      expect(named.length).toBeGreaterThanOrEqual(6);
-      for (const button of named) expect(button).not.toMatch(/data-(side|narrow)="none"/);
+      const chart = only(chapter.body, History);
+      for (const measures of [chart.measures, chart.measures.toReversed()]) {
+        const html = render(<History {...chart} measures={measures} />, locale);
+        const named = [...html.matchAll(/<button[^>]*data-tone="focus"[^>]*>/g)].map(([button]) => button);
+        expect(named.length).toBeGreaterThanOrEqual(6);
+        for (const button of named) expect(button).not.toMatch(/data-(side|narrow)="none"/);
+      }
     });
 
     test("can be read from the page alone: controls, milestones, table", () => {
@@ -409,7 +493,7 @@ for (const locale of locales) {
   test(`exports hold the history and its license, ${locale}`, async () => {
     for (const key of [PRICES, RELEASES]) {
       const data = dataset(key, locale);
-      const added = rows(data).filter((s) => s.effectiveDate || s.openWeights !== undefined);
+      const added = rows(data).filter((s) => s.effectiveDate !== undefined || s.openWeights !== undefined);
       expect(added.length).toBeGreaterThan(0);
       for (const ext of extensions) {
         const response = await GET(new Request(absoluteUrl(downloadUrl(data, ext))), {
@@ -422,6 +506,7 @@ for (const locale of locales) {
         for (const s of added) {
           expect(text).toContain(ext === "md" ? s.model : s.id);
           if (s.effectiveDate) expect(text).toContain(s.effectiveDate);
+          if (s.effectiveDate === null) expect(text).toContain(noDay(locale === "fr"));
         }
       }
     }

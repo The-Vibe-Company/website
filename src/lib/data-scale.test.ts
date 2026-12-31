@@ -131,6 +131,14 @@ describe("layouts", () => {
     expect(Object.keys(placeLabels(stack, box)).length).toBeLessThan(7);
   });
 
+  test("a name under its mark can move left to stay on the plot, when asked to", () => {
+    const point = { id: "a", x: 90, y: 50, text: "Model" };
+    const sides = { width: 300, height: 200, sides: ["s" as const] };
+    expect(placeLabels([{ ...point, x: 50 }], sides)).toEqual({ a: "s" });
+    expect(placeLabels([{ ...point, x: 98 }], sides)).toEqual({});
+    expect(placeLabels([{ ...point, x: 98 }], { ...sides, slide: true })).toEqual({ a: "s" });
+  });
+
   test("tiles share the whole box in proportion to their values", () => {
     for (const list of lists)
       for (const ratio of [1, 2.4]) {

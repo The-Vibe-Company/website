@@ -84,7 +84,7 @@ const BEARABLE = 8;
  */
 export function placeLabels(
   points: Anchor[],
-  { width, height, char = 6.7, line = 16, mark, path = [], others = [], sides = SIDES }: {
+  { width, height, char = 6.7, line = 16, mark, path = [], others = [], sides = SIDES, slide }: {
     width: number;
     height: number;
     char?: number;
@@ -96,6 +96,8 @@ export function placeLabels(
     /** More of them, or marks that carry no name: a line of one point. */
     others?: { x: number; y: number }[][];
     sides?: Side[];
+    /** A name above or below its mark moves left to stay on the plot. */
+    slide?: boolean;
   },
 ) {
   type Box = [number, number, number, number];
@@ -130,11 +132,12 @@ export function placeLabels(
     const w = p.text.length * char;
     const offset = p.r + 2;
     const corner = p.r * 0.7;
+    const middle = slide ? Math.min(p.cx, width - w / 2) : p.cx;
     const boxes: Record<Side, Box> = {
       e: [p.cx + offset, p.cy - line / 2, p.cx + offset + w, p.cy + line / 2],
       w: [p.cx - offset - w, p.cy - line / 2, p.cx - offset, p.cy + line / 2],
-      n: [p.cx - w / 2, p.cy - offset - line, p.cx + w / 2, p.cy - offset],
-      s: [p.cx - w / 2, p.cy + offset, p.cx + w / 2, p.cy + offset + line],
+      n: [middle - w / 2, p.cy - offset - line, middle + w / 2, p.cy - offset],
+      s: [middle - w / 2, p.cy + offset, middle + w / 2, p.cy + offset + line],
       se: [p.cx + corner, p.cy + corner, p.cx + corner + w, p.cy + corner + line],
       nw: [p.cx - corner - w, p.cy - corner - line, p.cx - corner, p.cy - corner],
       ne: [p.cx + corner, p.cy - corner - line, p.cx + corner + w, p.cy - corner],

@@ -1,8 +1,8 @@
 "use client";
-import { useState, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import { dayOf } from "@/lib/data-axis";
 import type { ExplorerRow } from "@/lib/data-explorer";
-import { calendarDate, price, type Currency } from "@/lib/data-format";
+import { calendarDate, noDay, price, type Currency } from "@/lib/data-format";
 import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
 import type { Measure } from "./Cloud";
 import {
@@ -23,7 +23,7 @@ import type { Scale } from "./Rows";
 export type HistoryPoint = {
   /** Its provider is the key of a group. */
   row: ExplorerRow;
-  /** First day of the price, when its row does not say. None: the day it was read. */
+  /** First day of a current price: only the row of a past one holds its own. */
   since?: string;
   /** A landmark, named on the chart from the start. */
   landmark?: true;
@@ -33,16 +33,23 @@ export type HistoryPoint = {
 const WIDE = { width: 526, height: 430 };
 const NARROW = { width: 226, height: 400, char: 6.3 };
 /** Many marks share a height: a name may pass just under one, or just over. */
-const CLOSE: { sides: Side[]; mark: number } = { sides: [...SIDES, "ne", "sw"], mark: 4.5 };
+const CLOSE: { sides: Side[]; mark: number; slide: true } = {
+  sides: [...SIDES, "ne", "sw"],
+  mark: 4.5,
+  slide: true,
+};
 /** Percent of the height a name takes at the end of its line. */
 const LINE = 4.6;
+/** Places a price without a day takes in turn past the axis, so that equal ones both show. */
+const TURNS = [0.28, 0.72];
 
 /**
  * Prices as they were published, day by day. Every point is a price, and so is
  * every corner of a line: it links the prices that set a new low for their
  * group, then closes on the lowest of today's. Models of one group sell at very
  * different prices, so a line through all of them would only show which came
- * out when.
+ * out when. A price without a day is never given one: it stands past the end of
+ * the axis, and a line that has to reach it there is dashed.
  */
 export function History({
   fr,
@@ -60,30 +67,37 @@ export function History({
   currency: Currency;
   /** Each one goes by the price of the row it reads. */
   measures: (Measure & { key: "valueInput" | "valueOutput" })[];
-  time: Scale;
+  /** `until`: where the axis stops. The room left is for the prices without a day. */
+  time: Scale & { until: number };
 }) {
   const [measure, setMeasure] = useState(0);
   const [log, setLog] = useState(true);
   const [picked, setPicked] = useState<string[]>([]);
   const { scales, axis } = measures[measure];
   const y = scales[log ? 0 : scales.length - 1];
+  const { domain, until } = time;
+  const both = ({ row }: HistoryPoint) => row.valueInput! + row.valueOutput!;
+  // Day by day, then those without one, by price.
   const sorted = points
-    .map(({ row, since = row.effectiveDate, landmark }) => ({
+    .map((point) => ({ ...point, since: point.since ?? point.row.effectiveDate ?? "" }))
+    .sort(
+      (a, b) =>
+        Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
+    )
+    .map(({ row, since, landmark }, i) => ({
       row,
       id: row.id,
       name: row.model,
       group: row.provider,
-      dated: Boolean(since),
-      x: dayOf(since ?? row.checkedAt),
-      day: calendarDate(since ?? row.checkedAt, fr),
+      x: since ? dayOf(since) : until + (domain.max - until) * TURNS[i % TURNS.length],
+      day: since && calendarDate(since, fr),
       cells: measures.map(({ key }) => ({
         value: row[key]!,
         text: price(row[key]!, fr, { currency, min: 2, max: 3 }),
       })),
       landmark,
       current: row.kind === "api",
-    }))
-    .sort((a, b) => a.x - b.x);
+    }));
   const kept = (group: string) => !picked.length || picked.includes(group);
   /** The group in hand is orange, the one it is set against blue. */
   const tone = (group: string) => (["focus", "twin"] as const)[picked.indexOf(group)];
@@ -91,15 +105,16 @@ export function History({
   const heights = sorted.map((p) => project(p.cells[measure].value, y.domain));
   const glide = useGlide(heights);
   const drawn = sorted.map((p, i) => {
-    const x = project(p.x, time.domain);
+    const x = project(p.x, domain);
     // Names are laid out for the end of the move.
     return { ...p, at: { x, y: glide[i] }, rest: { x, y: heights[i] } };
   });
   const end = Math.max(...drawn.map((p) => p.at.x));
+  const edge = project(until, domain);
   const lines = groups.map(({ key, label: name, shape }) => {
     const cost = (p: (typeof drawn)[number]) => p.cells[measure].value;
     const own = drawn.filter((p) => p.group === key).sort((a, b) => a.x - b.x || cost(a) - cost(b));
-    const lows = own.filter((p, i) => own.slice(0, i).every((q) => cost(p) < cost(q)));
+    const lows = own.filter((p, i) => p.day && own.slice(0, i).every((q) => cost(p) < cost(q)));
     const [today] = own.filter((p) => p.current).sort((a, b) => cost(a) - cost(b));
     const path = today ? [...lows.filter((p) => p.x < today.x), today] : lows;
     return { key, name, shape, path, last: path[path.length - 1] };
@@ -128,19 +143,18 @@ export function History({
   );
   // A phone keeps the name: the price is one tap away.
   const narrow = placeLabels(named, { ...NARROW, ...CLOSE, others });
-  const tip = (p: (typeof sorted)[number]): TipData => ({
-    row: p.row,
-    says: "note",
-    rows: [
-      [
-        p.dated
-          ? fr ? "Date d’effet" : "Effective date"
-          : fr ? "Prix relevé le" : "Price read on",
-        p.day,
+  const tip = (p: (typeof sorted)[number]): TipData => {
+    // A current price without a day says nothing about it.
+    const day = p.day || (p.current ? "" : noDay(fr));
+    return {
+      row: p.row,
+      says: "note",
+      rows: [
+        ...(day ? [[fr ? "Date d’effet" : "Effective date", day] as TipRow] : []),
+        ...measures.map((m, i): TipRow => [m.label, p.cells[i].text]).reverse(),
       ],
-      ...measures.map((m, i): TipRow => [m.label, p.cells[i].text]).reverse(),
-    ],
-  });
+    };
+  };
   const active = drawn.find((p) => p.id === marks.active);
   // Marks that share a spot hide each other: the reading names them all.
   const twins = drawn.filter(
@@ -181,15 +195,21 @@ export function History({
         yTicks={y.ticks}
       >
         <Canvas>
-          {lines.map(({ key, path }) => (
-            <path
-              key={key}
-              className="dh-history-line"
-              data-tone={tone(key)}
-              data-off={!kept(key) || undefined}
-              d={`M${path.map(({ at }) => `${at.x} ${100 - at.y}`).join("L")}H${end}`}
-            />
-          ))}
+          {lines.map(({ key, path, last }) => {
+            const spot = ({ at }: typeof last) => `${at.x} ${100 - at.y}`;
+            const known = path.filter((p) => p.day);
+            const line = {
+              className: "dh-history-line",
+              "data-tone": tone(key),
+              "data-off": !kept(key) || undefined,
+            };
+            return (
+              <Fragment key={key}>
+                <path {...line} d={`M${known.map(spot).join("L")}${last.day ? "" : `M${spot(last)}`}H${end}`} />
+                {!last.day && <path {...line} data-gap d={`M${known.slice(-1).map(spot)}L${spot(last)}`} />}
+              </Fragment>
+            );
+          })}
           {shown.map(({ key, last }, i) => (
             <path
               key={key}
@@ -198,6 +218,11 @@ export function History({
             />
           ))}
         </Canvas>
+        {edge < 100 && (
+          <span className="dh-history-off" style={{ "--x": edge } as CSSProperties}>
+            {fr ? "Sans date" : "No date"}
+          </span>
+        )}
         {drawn.map((p) => (
           <Dot
             key={p.id}
@@ -238,8 +263,8 @@ export function History({
                         ...tip(active).rows,
                         [
                           fr
-                            ? `Même jour, même prix en ${measures[measure].label.toLowerCase()}`
-                            : `Same day, same ${measures[measure].label.toLowerCase()} price`,
+                            ? `${active.day ? "Même jour, même" : "Même"} prix en ${measures[measure].label.toLowerCase()}`
+                            : `${active.day ? "Same day, same" : "Same"} ${measures[measure].label.toLowerCase()} price`,
                           twins.map(({ name }) => name).join(", "),
                         ],
                       ],

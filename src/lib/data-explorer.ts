@@ -48,7 +48,7 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
       const fields = [
         ...FIELDS,
         ...(isPareto(stat) ? PARETO_FIELDS : []),
-        ...(stat.effectiveDate ? ["effectiveDate"] : []),
+        ...(stat.effectiveDate !== undefined ? ["effectiveDate"] : []),
       ];
       const dated = isDated(stat);
       const comparable =

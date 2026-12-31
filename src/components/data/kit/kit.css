@@ -507,6 +507,14 @@
 .dh-history .dh-plot-box {
   margin-left: 3.7rem;
   margin-right: 7.2rem;
+  --sides: 10.9rem;
+}
+/* A name above or below its mark moves left to stay on the plot. */
+.dh-history .dh-dot > span {
+  --slide: min(0px, (100cqw - var(--sides)) * (100 - var(--x)) / 100 - 50%);
+}
+.dh-history .dh-dot:is([data-side="n"], [data-side="s"]) > span {
+  translate: var(--slide);
 }
 .dh-history-line {
   stroke: var(--peer);
@@ -520,8 +528,24 @@
   stroke-width: 2.25;
   opacity: 1;
 }
+/* No date is known for where it goes. */
+.dh-history-line[data-gap] {
+  stroke-dasharray: 2 5;
+}
 .dh-history-line[data-off] {
   opacity: 0;
+}
+/* Prices without a day stand off the axis, past its end. */
+.dh-history-off {
+  position: absolute;
+  inset: 0 0 0 calc(var(--x) * 1%);
+  display: flex;
+  justify-content: flex-end;
+  border-left: 1px dashed var(--tick);
+  font: var(--small)/1 var(--mono);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  pointer-events: none;
 }
 /* From the last day to the name, which may have had to move. */
 .dh-history-lead {
@@ -563,6 +587,13 @@
   .dh-history .dh-plot-box {
     margin-left: 3.1rem;
     margin-right: 1.7rem;
+    --sides: 4.8rem;
+  }
+  .dh-history .dh-dot[data-side] > span {
+    translate: none;
+  }
+  .dh-history .dh-dot:is([data-narrow="n"], [data-narrow="s"]) > span {
+    translate: var(--slide);
   }
   .dh-history :is(.dh-history-end, .dh-dot > span) b {
     display: none;

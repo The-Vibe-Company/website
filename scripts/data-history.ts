@@ -21,6 +21,8 @@
  * - A line of the pricing file that carries the id of a current price (prix-01)
  *   only publishes the day it applies from. Its price must be the one of the
  *   page: when that changes, give the old price a line of its own first.
+ * - A past price whose source gives no day leaves `effective_date` empty: the page
+ *   then says that its date is not published, and draws it off the axis.
  * - `model_en` is for a name that holds French words. `label_fr` and `label_en`
  *   replace the usual sentence of a price.
  *
@@ -29,7 +31,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { price } from "../src/lib/data-format";
+import { noDay, price } from "../src/lib/data-format";
 
 const SITE = "https://www.thevibecompany.co";
 const LOCALES = ["fr", "en"] as const;
@@ -101,7 +103,9 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
   const [a, b] = [input, output].map((v) =>
     price(v, fr, { currency: "USD", max: 3 }).replaceAll("\u00a0", " "),
   );
-  const day = longDate(line.effective_date, fr);
+  const day = line.effective_date && longDate(line.effective_date, fr);
+  // A day stands inside the sentence, its absence at the end.
+  const [on, without] = day ? [fr ? ` au ${day}` : ` on ${day}`, ""] : ["", `, ${noDay(fr)}`];
   const figure = fr
     ? `${a} en entrée / ${b} en sortie par million de tokens`
     : `${a} input / ${b} output per million tokens`;
@@ -110,7 +114,7 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
     provider: line.provider,
     model,
     kind: "api-history",
-    effectiveDate: line.effective_date,
+    effectiveDate: line.effective_date || null,
     figure,
     valueInput: input,
     valueOutput: output,
@@ -118,20 +122,20 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
     label:
       label ??
       (fr
-        ? `Prix API ${/^[aeiou]/i.test(model) ? "d'" : "de "}${model} au ${day}, par million de tokens`
-        : `API pricing for ${model} on ${day}, per million tokens`),
+        ? `Prix API ${/^[aeiou]/i.test(model) ? "d'" : "de "}${model}${on}, par million de tokens${without}`
+        : `API pricing for ${model}${on}, per million tokens${without}`),
     note,
     source,
-    year: line.effective_date.slice(0, 4),
+    year: line.effective_date.slice(0, 4) || null,
     checkedAt,
     sample: fr ? "sans objet (tarif public)" : "not applicable (public rate)",
     country: "international (USD)",
     url,
-    citationText: citation(`${model} (${day})${fr ? " : " : ": "}${figure}`),
+    citationText: citation(`${model} (${day || noDay(fr)})${fr ? " : " : ": "}${figure}`),
     citationMarkdown: markdown(
       fr
-        ? `${model} (${line.effective_date}) : ${a} / ${b} par 1M tokens`
-        : `${model} (${line.effective_date}): ${a} / ${b} per 1M tokens`,
+        ? `${model} (${line.effective_date || noDay(fr)}) : ${a} / ${b} par 1M tokens`
+        : `${model} (${line.effective_date || noDay(fr)}): ${a} / ${b} per 1M tokens`,
     ),
   };
 }
@@ -189,7 +193,7 @@ function release(line: Line, fr: boolean, page: string): Row {
 
 type Filled = { chapter: string; stats: Row[]; anchors?: { id: string; effectiveDate: string }[] };
 
-/** By provider, in the order the file names them, then by day. */
+/** By provider, in the order the file names them, then by day: first those without one. */
 function prices(lines: Line[], file: File, fr: boolean): Filled[] {
   const names = [...new Set(lines.map((line) => line.provider))];
   const sorted = lines.toSorted(
@@ -212,6 +216,7 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
         `${line.id}: the page no longer holds ${line.input_usd_per_1m} / ${line.output_usd_per_1m}. ` +
           "Give this price a prix-hist line, and the current one its new day.",
       );
+    if (!line.effective_date) throw new Error(`${line.id}: this line only gives a day, and has none`);
   }
   return [
     {

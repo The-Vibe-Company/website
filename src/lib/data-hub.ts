@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import { formatUnit, markdownRow } from "./data-format";
+import { formatUnit, markdownRow, noDay } from "./data-format";
 export { formatUnit };
 import type { Metadata } from "next";
 import paretoFr from "../../content/data/prix-intelligence-ia/fr.json";
@@ -38,8 +38,11 @@ import {
 type BaseChapter = (typeof fr)["chapters"][number];
 export type ParetoStat = (typeof paretoFr)["chapters"][number]["stats"][number];
 export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
-  /** Day a past price applies from: the rows of kind "api-history" only. */
-  effectiveDate?: string;
+  /**
+   * Day a past price applies from, null when its source does not publish it: the
+   * rows of kind "api-history" only.
+   */
+  effectiveDate?: string | null;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
 };
@@ -241,7 +244,7 @@ export function datasetToMarkdown(data: PublicDataset) {
       lines.push("");
       continue;
     }
-    const past = chapter.stats.some((s) => s.effectiveDate);
+    const past = chapter.stats.some((s) => s.effectiveDate !== undefined);
     lines.push(
       "## " + chapter.question,
       "",
@@ -256,7 +259,7 @@ export function datasetToMarkdown(data: PublicDataset) {
           s.provider,
           s.model,
           s.kind,
-          ...(past ? [s.effectiveDate ?? null] : []),
+          ...(past ? [s.effectiveDate ?? noDay(locale === "fr")] : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),

@@ -13,6 +13,7 @@ import {
   formatUnit,
   markdownRow,
   moneyOf,
+  noDay,
   num,
   percent,
   price,
@@ -362,13 +363,12 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                         {row.model}
                         <small>
                           {row.provider}
+                          {row.effectiveDate !== undefined && ", "}
+                          {row.effectiveDate === null && noDay(fr)}
                           {row.effectiveDate && (
-                            <>
-                              {", "}
-                              <time dateTime={row.effectiveDate}>
-                                {calendarDate(row.effectiveDate, fr)}
-                              </time>
-                            </>
+                            <time dateTime={row.effectiveDate}>
+                              {calendarDate(row.effectiveDate, fr)}
+                            </time>
                           )}
                         </small>
                       </th>

@@ -65,15 +65,12 @@ export type ApiPrice = Stat & { valueInput: number; valueOutput: number };
 export function apiPrice(s: Stat): s is ApiPrice {
   return s.kind === "api" && positive(s.valueInput) && positive(s.valueOutput);
 }
-export type PastPrice = ApiPrice & { effectiveDate: string };
-/** A price an API had one day. Never compared with those of today, nor billed. */
-export function pastPrice(s: Stat): s is PastPrice {
-  return (
-    s.kind === "api-history" &&
-    positive(s.valueInput) &&
-    positive(s.valueOutput) &&
-    Boolean(s.effectiveDate)
-  );
+/**
+ * A price an API had, from a day its row gives or says is not published. Never
+ * compared with those of today, nor billed.
+ */
+export function pastPrice(s: Stat): s is ApiPrice {
+  return s.kind === "api-history" && positive(s.valueInput) && positive(s.valueOutput);
 }
 /** A plan sold by the month in one currency, by the seat or as a whole. */
 export function monthly(
