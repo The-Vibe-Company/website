@@ -1,16 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/** Copies a text, or the body of one of our own export URLs. */
-export function CopyButton({
-  value,
-  url,
-  fr,
-  label,
-  name,
-  small,
-  main,
-}: {
+type Props = {
   value?: string;
   /** Same-origin file to copy instead of `value`, fetched on click. */
   url?: string;
@@ -20,7 +11,21 @@ export function CopyButton({
   name?: string;
   small?: boolean;
   main?: boolean;
-}) {
+};
+
+/**
+ * Copies a text, or the body of one of our own export URLs. A single element,
+ * its icon drawn by the stylesheet: the explorer holds two per row.
+ */
+export function Copy({
+  value,
+  url,
+  fr,
+  label,
+  name,
+  small,
+  main,
+}: Props) {
   const [status, setStatus] = useState<"" | "ok" | "manual">("");
   const [manual, setManual] = useState("");
   useEffect(() => {
@@ -51,28 +56,36 @@ export function CopyButton({
   }
 
   return (
-    <span className="dh-copy">
+    <>
       <button
         type="button"
         className={main ? "dh-btn-main" : "dh-btn"}
+        data-copy={status === "ok" ? "done" : ""}
         data-small={small || undefined}
         aria-label={name}
+        aria-live="polite"
         onClick={copy}
       >
-        {/* Drawn by the stylesheet: an explorer holds two of these per row. */}
-        <i aria-hidden data-done={status === "ok" || undefined} />
-        <span aria-live="polite">
-          {status === "ok" ? (fr ? "Copié" : "Copied") : label}
-        </span>
+        {status === "ok" ? (fr ? "Copié" : "Copied") : label}
       </button>
       {status === "manual" && (
         <textarea
+          className="dh-copied"
           aria-label={fr ? "Texte à copier" : "Text to copy"}
           readOnly
           value={manual}
           onFocus={(e) => e.target.select()}
         />
       )}
+    </>
+  );
+}
+
+/** The same beside other things: the text it may hand over stays under it. */
+export function CopyButton(props: Props) {
+  return (
+    <span className="dh-copy">
+      <Copy {...props} />
     </span>
   );
 }

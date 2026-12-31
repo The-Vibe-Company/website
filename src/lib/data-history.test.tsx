@@ -279,7 +279,8 @@ for (const locale of locales) {
           const [, x, y] = new RegExp(`data-mark="${point.row.id}"[^>]*--x:([\\d.]+);--y:([\\d.]+)`).exec(html)!;
           expect(Number(y)).toBe(project(cost(point), scales[0].domain));
           if (day(point)) expect(Number(x)).toBe(project(dayOf(day(point)), chart.time.domain));
-          return `${x} ${100 - Number(y)}`;
+          // Counted from the top, to the hundredth: a line weighs what it shows.
+          return `${x} ${+(100 - Number(y)).toFixed(2)}`;
         };
         const end = Math.max(...chart.points.map((point) => Number(spot(point).split(" ")[0])));
         const dashed = lines.flatMap(({ d }, i) => {

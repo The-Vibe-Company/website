@@ -20,7 +20,7 @@ import {
 } from "@/lib/data-format";
 import { fold, matcher } from "@/lib/data-search";
 import { compareNullable } from "@/lib/data-viz";
-import { CopyButton } from "./CopyButton";
+import { Copy, CopyButton } from "./CopyButton";
 import { Chips } from "./kit/core";
 import { togglePin } from "./kit/Compare";
 
@@ -393,7 +393,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                           <summary>Note</summary>
                           {dense && <p>{row.label}</p>}
                           <p>{row.note}</p>
-                          <CopyButton
+                          <Copy
                             small
                             fr={fr}
                             value={citation(row.quoteMarkdown, row)}
@@ -420,7 +420,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                             ? t("Épinglé", "Pinned")
                             : t("Comparer", "Compare")}
                         </button>
-                        <CopyButton
+                        <Copy
                           small
                           fr={fr}
                           value={citation(row.quote, row)}

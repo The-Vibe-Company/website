@@ -42,6 +42,8 @@ const CLOSE: { sides: Side[]; mark: number; slide: true } = {
 const LINE = 4.6;
 /** Places a price without a day takes in turn past the axis, so that equal ones both show. */
 const TURNS = [0.28, 0.72];
+/** A height, counted from the top as a drawing does. */
+const fromTop = (y: number) => +(100 - y).toFixed(2);
 
 /**
  * Prices as they were published, day by day. Every point is a price, and so is
@@ -196,7 +198,7 @@ export function History({
       >
         <Canvas>
           {lines.map(({ key, path, last }) => {
-            const spot = ({ at }: typeof last) => `${at.x} ${100 - at.y}`;
+            const spot = ({ at }: typeof last) => `${at.x} ${fromTop(at.y)}`;
             const known = path.filter((p) => p.day);
             const line = {
               className: "dh-history-line",
@@ -214,7 +216,7 @@ export function History({
             <path
               key={key}
               className="dh-history-lead"
-              d={`M${end} ${100 - last.at.y}L100 ${100 - ends[i]}`}
+              d={`M${end} ${fromTop(last.at.y)}L100 ${fromTop(ends[i])}`}
             />
           ))}
         </Canvas>

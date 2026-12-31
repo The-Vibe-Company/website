@@ -1,5 +1,4 @@
 "use client";
-import { ArrowUpRight } from "lucide-react";
 
 /**
  * Every source of a page, by its address. It is a client component for the weight
@@ -15,7 +14,6 @@ export function Links({ urls }: { urls: string[] }) {
             <a href={url}>
               <b>{host.replace(/^www\./, "")}</b>
               <span>{(pathname + search).replace(/\/$/, "")}</span>
-              <ArrowUpRight size={14} aria-hidden />
             </a>
           </li>
         );
