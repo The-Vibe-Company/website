@@ -23,6 +23,9 @@
  *   page: when that changes, give the old price a line of its own first.
  * - A past price whose source gives no day leaves `effective_date` empty: the page
  *   then says that its date is not published, and draws it off the axis.
+ * - A price read on an archived page may only have the day of that capture. The
+ *   script knows it when the address of the archive holds the same day: the row
+ *   is marked, and both notes have to say it.
  * - `model_en` is for a name that holds French words. `label_fr` and `label_en`
  *   replace the usual sentence of a price.
  *
@@ -31,7 +34,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { longDate, noDay, price } from "../src/lib/data-format";
+import { capture, captureOf, longDate, noDay, price } from "../src/lib/data-format";
 
 const SITE = "https://www.thevibecompany.co";
 const LOCALES = ["fr", "en"] as const;
@@ -71,6 +74,13 @@ function spelled(iso: string, fr: boolean) {
   return longDate(iso, fr);
 }
 
+/** The day an archive kept a page, held by its address: archive.ph/2023.09.04-130721/... */
+const captureDay = (url: string) =>
+  /^https:\/\/(?:archive\.ph|arquivo\.pt\/wayback)\/(\d{4})\.?(\d\d)\.?(\d\d)/
+    .exec(url)
+    ?.slice(1)
+    .join("-");
+
 /** What both kinds of points share: names, texts, source and citations. */
 function written(line: Line, fr: boolean, page: string) {
   const own = (field: string) => {
@@ -103,6 +113,10 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
     price(v, fr, { currency: "USD", max: 3 }).replaceAll("\u00a0", " "),
   );
   const day = line.effective_date && spelled(line.effective_date, fr);
+  const captured = Boolean(day) && captureDay(url) === line.effective_date;
+  if (captured && !note.includes(capture(fr)))
+    throw new Error(`${line.id}: its day is the one of a capture, and the note must say ${capture(fr)}`);
+  const quoted = (date: string) => (captured ? captureOf(date, fr) : date || noDay(fr));
   // A day stands inside the sentence, its absence at the end.
   const [on, without] = day ? [fr ? ` au ${day}` : ` on ${day}`, ""] : ["", `, ${noDay(fr)}`];
   const figure = fr
@@ -114,6 +128,7 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
     model,
     kind: "api-history",
     effectiveDate: line.effective_date || null,
+    ...(captured && { dateIsCapture: true }),
     figure,
     valueInput: input,
     valueOutput: output,
@@ -130,11 +145,11 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
     sample: fr ? "sans objet (tarif public)" : "not applicable (public rate)",
     country: "international (USD)",
     url,
-    citationText: citation(`${model} (${day || noDay(fr)})${fr ? " : " : ": "}${figure}`),
+    citationText: citation(`${model} (${quoted(day)})${fr ? " : " : ": "}${figure}`),
     citationMarkdown: markdown(
       fr
-        ? `${model} (${line.effective_date || noDay(fr)}) : ${a} / ${b} par 1M tokens`
-        : `${model} (${line.effective_date || noDay(fr)}): ${a} / ${b} per 1M tokens`,
+        ? `${model} (${quoted(line.effective_date)}) : ${a} / ${b} par 1M tokens`
+        : `${model} (${quoted(line.effective_date)}): ${a} / ${b} per 1M tokens`,
     ),
   };
 }

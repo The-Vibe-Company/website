@@ -516,6 +516,9 @@
 .dh-history .dh-dot:is([data-side="n"], [data-side="s"]) > span {
   translate: var(--slide);
 }
+.dh-history .dh-dot i {
+  font-style: normal;
+}
 .dh-history-line {
   stroke: var(--peer);
   stroke-width: 1.25;
@@ -600,7 +603,7 @@
   .dh-history .dh-dot:is([data-narrow="n"], [data-narrow="s"]) > span {
     translate: var(--slide);
   }
-  .dh-history :is(.dh-history-end, .dh-dot > span) b {
+  .dh-history :is(.dh-history-end, .dh-dot > span) :is(b, i) {
     display: none;
   }
   /* The column is narrower than its name: the line starts under it. */

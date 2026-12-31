@@ -12,6 +12,7 @@ import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
 import {
   calendarDate,
+  captureOf,
   formatUnit,
   markdownRow,
   moneyOf,
@@ -377,6 +378,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                           {row.provider}
                           {row.effectiveDate !== undefined && ", "}
                           {row.effectiveDate === null && noDay(fr)}
+                          {row.dateIsCapture && captureOf("", fr)}
                           {row.effectiveDate && (
                             <time dateTime={row.effectiveDate}>
                               {calendarDate(row.effectiveDate, fr)}

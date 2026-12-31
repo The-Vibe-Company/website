@@ -114,9 +114,11 @@ export function placeLabels(
     cost: 4,
   }));
   [path, ...others].forEach((drawn, n) => {
+    // Marks that share a spot are one for the eye: they count once.
+    const id = drawn.length === 1 ? `spot ${drawn[0].x} ${drawn[0].y}` : `other ${n}`;
     const block = (at: { x: number; y: number }, r: number, cost: number) => {
       const [x, y] = [(at.x / 100) * width, height - (at.y / 100) * height];
-      taken.push({ id: `other ${n}`, box: around(x, y, r), cost });
+      taken.push({ id, box: around(x, y, r), cost });
     };
     if (drawn.length === 1) block(drawn[0], mark ?? 7, 4);
     for (let i = 1; i < drawn.length; i++) {

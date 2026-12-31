@@ -2,7 +2,7 @@
 import { Fragment, useState, type CSSProperties } from "react";
 import { dayOf } from "@/lib/data-axis";
 import type { ExplorerRow } from "@/lib/data-explorer";
-import { calendarDate, noDay, price, type Currency } from "@/lib/data-format";
+import { calendarDate, capture, noDay, price, type Currency } from "@/lib/data-format";
 import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
 import type { Measure } from "./Cloud";
 import {
@@ -27,6 +27,8 @@ export type HistoryPoint = {
   since?: string;
   /** A landmark, named on the chart from the start. */
   landmark?: true;
+  /** The start of its name, all a phone has room for. */
+  short?: string;
 };
 
 /** The least room the names have, on a computer then on a phone. */
@@ -86,7 +88,7 @@ export function History({
       (a, b) =>
         Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
     )
-    .map(({ row, since, landmark }, i) => ({
+    .map(({ row, since, landmark, short }, i) => ({
       row,
       id: row.id,
       name: row.model,
@@ -98,6 +100,7 @@ export function History({
         text: price(row[key]!, fr, { currency, min: 2, max: 3 }),
       })),
       landmark,
+      short,
       current: row.kind === "api",
     }));
   const kept = (group: string) => !picked.length || picked.includes(group);
@@ -133,7 +136,7 @@ export function History({
   const named = drawn
     .filter(isNamed)
     .sort((a, b) => Number(b.landmark ?? false) - Number(a.landmark ?? false) || b.x - a.x)
-    .map((p) => ({ id: p.id, ...p.rest, text: p.name, must: p.landmark, price: p.cells[measure].text }));
+    .map((p) => ({ id: p.id, ...p.rest, text: p.name, short: p.short, must: p.landmark, price: p.cells[measure].text }));
   // They keep clear of the lines, and of the marks that carry no name.
   const others = [
     ...shown.map(({ path, last }) => [...path.map((p) => p.rest), { x: end, y: last.rest.y }]),
@@ -144,15 +147,24 @@ export function History({
     { ...WIDE, ...CLOSE, others },
   );
   // A phone keeps the name: the price is one tap away.
-  const narrow = placeLabels(named, { ...NARROW, ...CLOSE, others });
+  const narrow = placeLabels(
+    named.map((p) => ({ ...p, text: p.short ?? p.text })),
+    { ...NARROW, ...CLOSE, others },
+  );
   const tip = (p: (typeof sorted)[number]): TipData => {
     // A current price without a day says nothing about it.
     const day = p.day || (p.current ? "" : noDay(fr));
+    const archived = capture(fr);
+    const what = p.row.dateIsCapture
+      ? archived[0].toUpperCase() + archived.slice(1)
+      : fr
+        ? "Date d’effet"
+        : "Effective date";
     return {
       row: p.row,
       says: "note",
       rows: [
-        ...(day ? [[fr ? "Date d’effet" : "Effective date", day] as TipRow] : []),
+        ...(day ? [[what, day] as TipRow] : []),
         ...measures.map((m, i): TipRow => [m.label, p.cells[i].text]).reverse(),
       ],
     };
@@ -191,7 +203,7 @@ export function History({
         marks={marks}
         points={drawn.filter((p) => kept(p.group)).map((p) => ({ id: p.id, ...p.at }))}
         label={label}
-        xLabel={fr ? "Date d’effet" : "Effective date"}
+        xLabel={fr ? "Date d’effet ou de capture" : "Effective or capture date"}
         yLabel={axis}
         xTicks={time.ticks}
         yTicks={y.ticks}
@@ -235,7 +247,7 @@ export function History({
             tone={picked.length ? tone(p.group) : p.landmark ? "focus" : undefined}
             side={wide[p.id]}
             narrow={narrow[p.id]}
-            text={p.name}
+            text={p.short ? <>{p.short}<i>{p.name.slice(p.short.length)}</i></> : p.name}
             value={p.cells[measure].text}
             label={describe(tip(p))}
             off={!kept(p.group)}

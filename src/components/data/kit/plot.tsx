@@ -173,7 +173,7 @@ export function Dot({
   /** Where the name goes, on a wide and on a narrow plot. */
   side?: Side;
   narrow?: Side;
-  text: string;
+  text: ReactNode;
   /** Its figure, when the name carries one. */
   value?: string;
   label: string;

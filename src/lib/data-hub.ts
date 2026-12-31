@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import { formatUnit, markdownRow, noDay } from "./data-format";
+import { captureOf, formatUnit, markdownRow, noDay } from "./data-format";
 export { formatUnit };
 import type { Metadata } from "next";
 import paretoFr from "../../content/data/prix-intelligence-ia/fr.json";
@@ -43,6 +43,8 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
    * rows of kind "api-history" only.
    */
   effectiveDate?: string | null;
+  /** That day is the one an archive kept the page: the price may be older. */
+  dateIsCapture?: boolean;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
 };
@@ -259,7 +261,13 @@ export function datasetToMarkdown(data: PublicDataset) {
           s.provider,
           s.model,
           s.kind,
-          ...(past ? [s.effectiveDate ?? noDay(locale === "fr")] : []),
+          ...(past
+            ? [
+                s.dateIsCapture
+                  ? captureOf(s.effectiveDate!, locale === "fr")
+                  : (s.effectiveDate ?? noDay(locale === "fr")),
+              ]
+            : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),

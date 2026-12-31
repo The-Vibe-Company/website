@@ -81,6 +81,7 @@ export function priceHistory(r: Reader): Section {
     row: r.sent.get(m.id)!,
     ...(apiPrice(m) && { since: since.get(m.id) }),
     ...(LANDMARKS.includes(m.id) && { landmark: true }),
+    ...(m.id === LANDMARKS[0] && { short: "gpt-3.5" }),
   }));
   const providers = [...new Set(prices.map((m) => m.provider))].map((name) => ({
     key: name,
@@ -117,8 +118,8 @@ export function priceHistory(r: Reader): Section {
           lede={
             <>
               {t(
-                "Chaque signe est un prix publié, à sa date d’effet.",
-                "Each sign is a published price, on the day it took effect.",
+                "Chaque signe est un prix publié, à sa date d’effet ou, à défaut, à celle où sa page a été archivée.",
+                "Each sign is a published price, on the day it took effect or, failing that, on the day its page was archived.",
               )}{" "}
               {off &&
                 t(
@@ -148,8 +149,8 @@ export function priceHistory(r: Reader): Section {
           <History
             fr={fr}
             label={t(
-              "Prix des modèles par date d’effet. Flèches pour parcourir.",
-              "Model prices by effective date. Arrow keys to browse.",
+              "Prix des modèles par date. Flèches pour parcourir.",
+              "Model prices by date. Arrow keys to browse.",
             )}
             points={points}
             groups={providers}

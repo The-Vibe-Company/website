@@ -9,7 +9,7 @@ import { STORIES } from "@/components/data/stories";
 import { HISTORIES, build, parseCsv } from "../../scripts/data-history";
 import { dayOf } from "./data-axis";
 import { explorerRows } from "./data-explorer";
-import { noDay } from "./data-format";
+import { calendarDate, capture, captureOf, noDay } from "./data-format";
 import {
   DATASETS,
   DATA_LICENSE,
@@ -113,6 +113,51 @@ describe("the spreadsheets of the history", () => {
       expect([found.effectiveDate, (found as { year: unknown }).year]).toEqual(["2024-04-01", "2024"]);
       for (const text of [found.label, found.citationText, found.citationMarkdown])
         expect(text).not.toContain(words);
+    }
+  });
+
+  test("say of an archived price that its day is the one of the capture", async () => {
+    const csv = file(PRICES, "history.csv");
+    const archived = parseCsv(csv).filter(({ source_url }) =>
+      /^https:\/\/(archive\.ph|arquivo\.pt)\//.test(source_url),
+    );
+    expect(archived.length).toBeGreaterThan(0);
+    for (const locale of locales) {
+      const fr = locale === "fr";
+      const words = capture(fr);
+      const data = dataset(PRICES, locale);
+      const flagged = rows(data).filter((s) => s.dateIsCapture);
+      expect(flagged.map(({ id }) => id).toSorted()).toEqual(archived.map(({ id }) => id).toSorted());
+      const page = render(body(data.slug, locale), locale);
+      const [chart, explorer] = [band(page, "historique-prix-api"), band(page, "explorer")];
+      const markdown = await (
+        await GET(new Request("http://localhost"), {
+          params: Promise.resolve({ locale, file: fileName(data, "md") }),
+        })
+      ).text();
+      for (const s of flagged) {
+        const day = s.effectiveDate!;
+        expect(s.url.replace(/\D/g, "")).toContain(day.replaceAll("-", ""));
+        expect(s.note).toContain(`Date = ${words}`);
+        expect(s.citationText).toContain(captureOf("", fr));
+        expect(s.citationMarkdown).toContain(captureOf(day, fr));
+        // The tooltip names the capture, not a day of effect, and holds the note.
+        const [button] = new RegExp(`<button[^>]*data-mark="${s.id}"[^>]*>`).exec(chart)!;
+        const tip = decoded(/aria-label="([^"]*)"/.exec(button)![1]);
+        expect(tip.toLowerCase()).toContain(`${words}: ${calendarDate(day, fr).toLowerCase()}`);
+        expect(tip).toContain(s.note);
+        expect(tip).not.toMatch(/Date d’effet|Effective date/);
+        const [, under] = new RegExp(`<tr id="${s.id}".*?<small>(.*?)</small>`).exec(explorer)!;
+        expect(decoded(under.replace(/<[^>]+>/g, ""))).toBe(
+          `${s.provider}, ${captureOf(calendarDate(day, fr), fr)}`,
+        );
+        expect(markdown).toContain(`| ${captureOf(day, fr)} |`);
+      }
+      // A capture that its note does not tell stops the script.
+      const said = `Date = ${words}`;
+      expect(() =>
+        build(PRICES, locale, csv.replaceAll(said, "Date"), file(PRICES, `${locale}.json`)),
+      ).toThrow(words);
     }
   });
 
