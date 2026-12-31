@@ -160,6 +160,6 @@ Mistral 5 Nano requires 1x H100 or 1x H200 in FP8, per its Hugging Face card. Mi
 
 ### Where is Mistral 5 available, and what is its status?
 
-Mistral 5 Nano and Flash are in Public Preview on the Mistral API, under the model IDs `mistral-5-nano` and `mistral-5-flash`. Weights are published on Hugging Face. Both models are also available on OpenRouter and to all paid users in Mistral Vibe. Mistral has not announced a general availability date.
+Mistral 5 Nano and Flash are in Public Preview on the Mistral API, under the model IDs `mistral-5-nano` and `mistral-5-flash`. Weights are published on Hugging Face. Both models are also available on OpenRouter and to all paid users in [Mistral Vibe](/en/resources/articles/mistral-vibe-reviews). Mistral has not announced a general availability date.
 
 Weighing Mistral 5 Nano, Flash, and a closed model for your stack? [Book a call with The Vibe Company](https://cal.com/stangirard/thevibecompany).

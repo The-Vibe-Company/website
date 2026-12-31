@@ -59,7 +59,7 @@ Le tableau résume cette expérience, la mienne et celle de mon équipe. Ce cons
 | Nouveaux composants et nouvelles pages du front | « catastrophique la majorité du temps » | Le résultat est difficile à mesurer et le goût n'y est pas encore |
 | Mobile | Difficile au départ | Au départ, pas de serveurs MCP pour les simulateurs : validation humaine |
 
-Un parcours utilisateur est la suite d'écrans et d'actions qu'une personne enchaîne pour accomplir une tâche. MCP (Model Context Protocol) est un standard qui relie une IA à des outils, ici un simulateur de téléphone.
+Un parcours utilisateur est la suite d'écrans et d'actions qu'une personne enchaîne pour accomplir une tâche. [MCP (Model Context Protocol)](/fr/resources/articles/mcp-definition-skills-webmcp) est un standard qui relie une IA à des outils, ici un simulateur de téléphone.
 
 Sur mobile, mon équipe validait à la main au départ, faute de serveurs MCP pour les simulateurs : lancer plusieurs agents en parallèle était très difficile. Une fois ces serveurs sortis, le travail est devenu beaucoup plus simple. Cela a demandé du temps.
 

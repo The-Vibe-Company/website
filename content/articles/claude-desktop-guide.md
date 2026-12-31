@@ -24,7 +24,7 @@ Here’s what you need for each task.
 - Ask occasional questions about notes in Google Drive or Slack: your browser is enough (Free).
 - Open Claude with a keyboard shortcut: Claude Desktop with Quick Entry (Free).
 - Give Claude access to a local folder or tool: Claude Desktop with an extension (Free).
-- Organize a folder and get a summary of its contents: Claude Desktop with Cowork (paid).
+- Organize a folder and get a summary of its contents: [Claude Desktop with Cowork](/en/resources/articles/claude-cowork-for-business) (paid).
 - Edit code in your project: the Code tab in Claude Desktop (paid).
 
 ## What does Claude Desktop add to the browser experience?

@@ -16,7 +16,7 @@ coverAlt: "La mascotte The Vibe Company, de nuit, regarde un mur de petites fich
 ogImage: /images/resources/autoresearch-moteur-de-recherche/cover-mascotte.webp
 ---
 
-L'autoresearch de Karpathy est une boucle où un agent IA teste seul des changements de code et ne garde que ceux qui améliorent une métrique. Dans ce test sur le moteur de recherche d'un client média, elle a marché hors entraînement de modèle, avec l'évaluation verrouillée avant la boucle : 508 essais ont gagné 8,5 points de nDCG@10, avec 31 % de mémoire vectorielle en moins. Le nDCG@10 est une note entre 0 et 1 qui monte quand les bons documents ouvrent les dix premiers résultats. Ici, elle est mesurée sur des sujets jamais vus pendant le réglage.
+L'autoresearch de Karpathy est une boucle où un agent IA teste seul des changements de code et ne garde que ceux qui améliorent une métrique. Dans ce test sur [le moteur de recherche d'un client média](/fr/resources/articles/ia-generative-medias), elle a marché hors entraînement de modèle, avec l'évaluation verrouillée avant la boucle : 508 essais ont gagné 8,5 points de nDCG@10, avec 31 % de mémoire vectorielle en moins. Le nDCG@10 est une note entre 0 et 1 qui monte quand les bons documents ouvrent les dix premiers résultats. Ici, elle est mesurée sur des sujets jamais vus pendant le réglage.
 
 Le piège est dans la mesure : un gain sur le jeu de réglage peut n'être que du surajustement.
 

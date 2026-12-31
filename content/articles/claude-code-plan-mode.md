@@ -36,7 +36,7 @@ That's where the ritual takes over. I approved because I had read it, not becaus
 
 ## Then I tried to make plans cheaper
 
-My next move was tooling. I wrote skills to help the agent produce its plans and to cut what they cost. It's the reflex I argue for in [why I replaced prompts with skills](/en/resources/articles/why-i-replaced-prompts-with-skills): when a task keeps coming back, I encode it instead of rewriting the prompt.
+My next move was tooling. I wrote skills to help the agent produce its plans and to [cut what they cost](/en/resources/articles/claude-code-pricing). It's the reflex I argue for in [why I replaced prompts with skills](/en/resources/articles/why-i-replaced-prompts-with-skills): when a task keeps coming back, I encode it instead of rewriting the prompt.
 
 The plans came out faster and cost less. But I was optimizing a step I had already stopped really reading. A cheaper plan that I skim is still a plan that I skim.
 

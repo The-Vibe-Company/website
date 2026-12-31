@@ -179,7 +179,7 @@ Un skill Claude Code est un dossier qui contient un fichier `SKILL.md` avec des 
 
 ### Où installer des skills Claude Code pour toute une équipe ?
 
-Pour une équipe qui partage un dépôt, commitez le skill dans le dossier `.claude/skills/` du dépôt. Pour plusieurs équipes, regroupez les skills dans un plugin. Pour imposer un skill à toute l'organisation, déployez-le dans le dossier des réglages gérés. En cas de conflit de nom, le skill d'entreprise passe avant le skill personnel, et le personnel avant celui du projet.
+Pour une équipe qui partage un dépôt, commitez le skill dans le dossier `.claude/skills/` du dépôt. Pour plusieurs équipes, [regroupez les skills dans un plugin](/fr/resources/articles/claude-code-plugin). Pour imposer un skill à toute l'organisation, déployez-le dans le dossier des réglages gérés. En cas de conflit de nom, le skill d'entreprise passe avant le skill personnel, et le personnel avant celui du projet.
 
 ### Qui doit valider un skill avant de le diffuser ?
 

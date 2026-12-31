@@ -16,7 +16,7 @@ coverAlt: "The Vibe Company mascot at night, watching a wall of small experiment
 ogImage: /images/resources/autoresearch-moteur-de-recherche/cover-mascotte.webp
 ---
 
-Karpathy's autoresearch is a loop in which an AI agent tests code changes alone and keeps only the ones that improve a metric. In this test on a media client's search engine, it worked beyond model training, with the evaluation locked before the loop: 508 runs gained 8.5 points of nDCG@10, with 31% less vector memory. nDCG@10 is a score between 0 and 1 that rises when the right documents reach the top ten results. Here it is measured on topics never seen during tuning.
+Karpathy's autoresearch is a loop in which an AI agent tests code changes alone and keeps only the ones that improve a metric. In this test on [a media client's search engine](/en/resources/articles/generative-ai-media-newsrooms), it worked beyond model training, with the evaluation locked before the loop: 508 runs gained 8.5 points of nDCG@10, with 31% less vector memory. nDCG@10 is a score between 0 and 1 that rises when the right documents reach the top ten results. Here it is measured on topics never seen during tuning.
 
 The trap is the measurement: a gain on the tuning set can be nothing more than overfitting.
 

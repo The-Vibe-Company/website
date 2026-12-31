@@ -58,7 +58,7 @@ Les deux dernières lignes montrent le piège : au-delà de 100 000 tokens de pr
 |---|---|---|---|---|---|---|
 | Claude Fable 5.2 | $8 | $40 | $10 | $16 | $0,20 | $4 / $20 |
 | Claude Opus 5.6 | $4 | $20 | $5 | $8 | $0,20 | $2 / $10 |
-| Claude Sonnet 5.6 | $2 | $10 | $2,50 | $4 | $0,10 | $1 / $5 |
+| [Claude Sonnet 5.6](/fr/resources/articles/claude-sonnet-5-6) | $2 | $10 | $2,50 | $4 | $0,10 | $1 / $5 |
 | Claude Haiku 5.5 (prompt jusqu'à 100 000 tokens) | $0,10 | $0,50 | $0,125 | $0,20 | $0,01 | $0,05 / $0,25 |
 | Claude Haiku 5.5 (prompt de plus de 100 000 tokens) | $0,50 | $2,50 | $0,625 | $1 | $0,05 | $0,25 / $1,25 |
 

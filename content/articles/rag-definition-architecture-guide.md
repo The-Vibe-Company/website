@@ -64,7 +64,7 @@ In that table, every part gets one row. In production, the retrieval rows decide
 
 Retrieval decides the quality of RAG because the model can only cite what retrieval brings it. The model never reads a passage left out of the prompt.
 
-I measured it in late November 2026, with [508 autoresearch runs on a search engine](/en/resources/articles/autoresearch-search-engine). The engine was Quivr, at a media client, over French news dispatches. Autoresearch is a loop where AI agents test a setting, measure, then keep or discard. The campaign tracked one score, nDCG@10. It rises when the right documents reach the top ten results.
+I measured it in late November 2026, with [508 autoresearch runs on a search engine](/en/resources/articles/autoresearch-search-engine). The engine was Quivr, [at a media client](/en/resources/articles/generative-ai-media-newsrooms), over French news dispatches. Autoresearch is a loop where AI agents test a setting, measure, then keep or discard. The campaign tracked one score, nDCG@10. It rises when the right documents reach the top ten results.
 
 The embedding model and Weaviate stayed fixed during the campaign. So the gain came from elsewhere: chunking and retrieval settings. On 7 topics never seen during tuning, default Quivr scored 0.6694. The fast setting that came out of the campaign, called the fast tier, scores 0.7540. That is 8.5 points more.
 

@@ -45,7 +45,7 @@ Les chiffres publics les plus solides concernent les freelances :
 
 Côté ESN, [La Fabrique du Net](https://www.lafabriquedunet.fr/agences/pages/agences-esn-ssii/tarifs) relève des TJM de 320 € à 2 000 € selon le profil, et estime qu'un développeur confirmé pendant trois mois représente environ 25 000 à 35 000 €.
 
-Côté agences IA, il n'existe pas de baromètre public fiable. Les fourchettes qui circulent sur les blogs viennent des agences elles-mêmes. Demandez un prix par lot avec un livrable, et comparez-le au coût complet des autres options.
+Côté agences IA, il n'existe pas de baromètre public fiable. Les fourchettes qui circulent sur les blogs viennent des agences elles-mêmes. Demandez [un prix par lot](/fr/resources/articles/cout-projet-ia) avec un livrable, et comparez-le au coût complet des autres options.
 
 ### Le coût complet, pas le TJM
 
@@ -100,7 +100,7 @@ Le revers : en régie, vous pilotez. Si le besoin IA est encore flou, vous payez
 
 Souvent, les montages qui marchent le mieux mélangent les options. Une agence construit le premier système et forme l'équipe pendant que vous recrutez. Un freelance reprend ensuite la maintenance. Une ESN renforce les équipes une fois la méthode posée.
 
-Le cas [Theodo](/fr/case-studies/theodo) en est un exemple. Theodo mène des projets critiques pour ses clients et fait appel à The Vibe Company comme expert technique intégré à ses équipes. Ensemble, on construit des software factories pour des centaines de développeurs : des outils, des agents et des skills standardisés, plus l'accompagnement et la formation pour que chaque équipe les adopte. Dans ce montage, l'agence ne remplace personne : elle donne aux équipes en place une base commune pour aller plus vite.
+Le cas [Theodo](/fr/case-studies/theodo) en est un exemple. Theodo mène des projets critiques pour ses clients et fait appel à The Vibe Company comme expert technique intégré à ses équipes. Ensemble, on construit des software factories pour des centaines de développeurs : des outils, des agents et des skills standardisés, plus [l'accompagnement et la formation](/fr/resources/articles/formation-claude-code) pour que chaque équipe les adopte. Dans ce montage, l'agence ne remplace personne : elle donne aux équipes en place une base commune pour aller plus vite.
 
 Une software factory sert aussi à durcir le produit. Une règle de sécurité oubliée dans un seul dépôt suffit à ouvrir une porte. Quand les agents et les skills sont partagés, un contrôle de secrets ou de dépendances s'applique partout à la fois. On détaille cette approche dans [agents IA pour durcir un SaaS](/fr/resources/articles/agents-ia-durcir-saas) et dans notre guide de l'[agent harness en entreprise](/fr/resources/articles/agent-harness-entreprise).
 

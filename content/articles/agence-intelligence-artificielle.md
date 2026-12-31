@@ -32,7 +32,7 @@ Chez [Monka](/fr/case-studies/monka), l'app des aidants est partie en production
 
 ## C'est quoi une agence IA ?
 
-Une **agence d'intelligence artificielle** (ou agence IA) est une équipe qui prend un besoin métier et le transforme en système IA utilisable : agent, RAG sur documents, automatisation branchée sur vos outils, produit complet. Elle travaille pour d'autres entreprises.
+Une **agence d'intelligence artificielle** (ou agence IA) est une équipe qui prend un besoin métier et le transforme en système IA utilisable : agent, [RAG sur documents](/fr/resources/articles/rag-definition-architecture), automatisation branchée sur vos outils, produit complet. Elle travaille pour d'autres entreprises.
 
 | | Ce qu'elle fait |
 |---|---|
@@ -115,7 +115,7 @@ On ne dénigre personne. Un mauvais match perd du temps des deux côtés. Le dé
 
 ## Combien coûte une agence IA ?
 
-Chez The Vibe Company, un projet coûte de 10 000 € à 300 000 ou 400 000 €, selon le périmètre.
+Chez The Vibe Company, un projet coûte de 10 000 € à 300 000 ou 400 000 €, [selon le périmètre](/fr/resources/articles/cout-projet-ia).
 
 Le prix suit le nombre d'étapes achetées : le cadrage seul, le prototype, ou jusqu'à la mise en production. Les intégrations au SI (CRM, ticketing, SSO, API internes) le font monter, tout comme le travail d'évaluation et de monitoring une fois l'outil en production. Pour un cadrage seul, le Diag Data IA de Bpifrance décrit plus haut sert de repère public : 8 jours, un devis plafonné à 10 000 € HT et 6 000 € HT de reste à charge après les 40 % de subvention.
 

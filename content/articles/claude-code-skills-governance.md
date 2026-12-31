@@ -179,7 +179,7 @@ A Claude Code skill is a folder with a `SKILL.md` file of instructions, sometime
 
 ### Where do you install Claude Code skills for a whole team?
 
-For a team that shares a repo, commit the skill to the repo's `.claude/skills/` folder. For several teams, bundle the skills in a plugin. To impose a skill on the whole organization, deploy it in the managed settings directory. When names clash, the enterprise skill wins over the personal one, and the personal one over the project's.
+For a team that shares a repo, commit the skill to the repo's `.claude/skills/` folder. For several teams, [bundle the skills in a plugin](/en/resources/articles/claude-code-plugins). To impose a skill on the whole organization, deploy it in the managed settings directory. When names clash, the enterprise skill wins over the personal one, and the personal one over the project's.
 
 ### Who should approve a skill before it ships?
 

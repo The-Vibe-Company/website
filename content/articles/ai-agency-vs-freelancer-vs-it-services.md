@@ -45,7 +45,7 @@ The most solid public numbers are for freelancers in France:
 
 For IT services firms, [La Fabrique du Net](https://www.lafabriquedunet.fr/agences/pages/agences-esn-ssii/tarifs) reports day rates from €320 to €2,000 depending on the profile, and estimates that a mid-level developer for three months comes to roughly €25,000 to €35,000.
 
-For AI agencies, there's no reliable public benchmark. The ranges you see on blogs come from the agencies themselves. Ask for a price per phase with a deliverable, and compare it with the total cost of the other options.
+For AI agencies, there's no reliable public benchmark. The ranges you see on blogs come from the agencies themselves. Ask for [a price per phase](/en/resources/articles/ai-project-cost) with a deliverable, and compare it with the total cost of the other options.
 
 ### Total cost, not the day rate
 
@@ -136,7 +136,7 @@ Yes, if the code lives in your repository and is documented. The reverse works t
 
 ### Which option fits an AI software factory?
 
-You need people who have already standardized tools, agents and skills across several teams, and who train your developers. That's rarely a job for a lone freelancer. An agency embedded in your teams, or a dedicated in-house team, fits better.
+You need people who have already standardized tools, agents and skills across several teams, and who [train your developers](/en/resources/articles/claude-code-training). That's rarely a job for a lone freelancer. An agency embedded in your teams, or a dedicated in-house team, fits better.
 
 ## Not sure which option fits?
 

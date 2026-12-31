@@ -54,7 +54,7 @@ Le mode persistant donne à Astra plus de temps sur une seule demande que le ré
 
 Sur ce point, mon avis est net. « Le persistent mode, il est incroyable : tu lui donnes l'objectif et il le fait. »
 
-Un exemple : j'ai demandé à Astra, en mode persistant, de dupliquer en entier le site et l'application d'un logiciel pour une profession médicale. Il a travaillé toute la nuit. « Le projet était magnifique, super complet. » L'authentification fonctionnait, l'envoi d'e-mails aussi. La modélisation des dents marchait très bien.
+Un exemple : j'ai demandé à Astra, en mode persistant, de dupliquer en entier [le site et l'application](/fr/developpement-application-ia-sur-mesure) d'un logiciel pour une profession médicale. Il a travaillé toute la nuit. « Le projet était magnifique, super complet. » L'authentification fonctionnait, l'envoi d'e-mails aussi. La modélisation des dents marchait très bien.
 
 J'ai aussi demandé à Astra d'ajouter des fonctionnalités dans [Armada](/fr/portfolio/armada), l'outil de mon équipe qui lance des agents de code, avec la consigne de s'arrêter une fois le problème résolu.
 

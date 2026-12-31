@@ -68,7 +68,7 @@ Beaucoup de médias ont un énorme fonds texte, photo et vidéo dont ils se serv
 
 Ouest-France s'y attaque avec Synapses, son laboratoire commun avec le CNRS et l'Université de Rennes, présenté le 14 janvier 2025 : plus de 105 millions de documents, de 1899 à nos jours, dont 48 millions d'articles et 38 millions de photos. Selon le [communiqué de l'ANR](https://anr.fr/fr/actus/details/news/ia-et-medias-ouest-france-le-cnrs-et-luniversite-de-rennes-avec-le-soutien-de-lanr-creent-un/), c'est le premier LabCom qui associe un organe de presse et la recherche académique. L'ANR apporte 363 000 €. Le programme prévoit d'analyser les archives photographiques, de traiter plus de 100 ans d'archives textuelles et de visualiser des informations complexes. Objectif affiché : garder la souveraineté sur ses données et respecter les droits des personnes citées, photographiées ou enregistrées.
 
-Techniquement, c'est un RAG appliqué à un fonds d'archives : le modèle répond à partir des documents qu'il retrouve. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) en explique le principe.
+Techniquement, c'est [un RAG appliqué à un fonds d'archives](/fr/resources/articles/rag-definition-architecture) : le modèle répond à partir des documents qu'il retrouve. Le guide du [RAG en entreprise](/fr/resources/articles/rag-entreprise) en explique le principe.
 
 **Garde-fou :** l'outil doit afficher le document source, sa date et ses droits d'usage. Ressortir une archive sans son contexte, c'est s'exposer à une erreur.
 
