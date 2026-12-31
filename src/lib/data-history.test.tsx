@@ -239,18 +239,23 @@ for (const locale of locales) {
         const html = render(<History {...chart} measures={measures} />, locale);
         const drawn = [...html.matchAll(/<path class="dh-history-line"[^>]* d="M([^"H]+)H([\d.]+)"/g)];
         expect(drawn).toHaveLength(chart.groups.length);
-        const spot = ({ row, since = row.effectiveDate ?? row.checkedAt }: (typeof chart.points)[number]) =>
-          `${project(dayOf(since), chart.time.domain)} ${100 - project(row[key]!, scales[0].domain)}`;
+        type Point = (typeof chart.points)[number];
+        const day = ({ row, since = row.effectiveDate ?? row.checkedAt }: Point) => since;
+        const cost = ({ row }: Point) => row[key]!;
+        const spot = (point: Point) =>
+          `${project(dayOf(day(point)), chart.time.domain)} ${100 - project(cost(point), scales[0].domain)}`;
         const end = Math.max(...chart.points.map((point) => Number(spot(point).split(" ")[0])));
         drawn.forEach(([, path, last], i) => {
-          const own = chart.points.filter(({ row }) => row.provider === chart.groups[i].key);
-          const corners = path.split("L").map((corner) => own.find((point) => spot(point) === corner)!.row);
-          const today = own.map(({ row }) => row).filter((row) => row.kind === "api").map((row) => row[key]!);
-          expect(corners.at(-1)!.kind).toBe("api");
-          expect(corners.at(-1)![key]).toBe(Math.min(...today));
-          // Each corner before that one is a price no earlier one had reached.
-          const lows = corners.slice(0, -1).map((row) => row[key]!);
-          expect(lows).toEqual([...new Set(lows)].toSorted((a, b) => b - a));
+          const own = chart.points
+            .filter(({ row }) => row.provider === chart.groups[i].key)
+            .toSorted((a, b) => day(a).localeCompare(day(b)) || cost(a) - cost(b));
+          const [cheapest] = own.filter(({ row }) => row.kind === "api").toSorted((a, b) => cost(a) - cost(b));
+          // Before it, each price that no earlier one had reached.
+          const lows = own.filter(
+            (point, at) => day(point) < day(cheapest) && own.slice(0, at).every((past) => cost(point) < cost(past)),
+          );
+          expect(lows[0].row.kind).toBe("api-history");
+          expect(path.split("L")).toEqual([...lows, cheapest].map(spot));
           expect(Number(last)).toBe(end);
         });
       }

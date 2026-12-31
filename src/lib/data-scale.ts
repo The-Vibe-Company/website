@@ -73,7 +73,9 @@ type Anchor = {
   r?: number;
   /** Shown even over lines or lone marks, when no side is free. */
   must?: boolean;
-};
+};/** What a name that must show can cover: two marks, or one and a few lines. */
+const BEARABLE = 8;
+
 /**
  * Greedy label placement for a scatter plot: each name takes the first free
  * side of its point, in order of priority. A name with no room is left out and
@@ -153,7 +155,7 @@ export function placeLabels(
     let best = inside.find((side) => !covers(side));
     if (!best && p.must) {
       const [least] = [...inside].sort((a, b) => covers(a) - covers(b));
-      if (least && covers(least) < Infinity) best = least;
+      if (least && covers(least) <= BEARABLE) best = least;
     }
     if (!best) continue;
     placed[p.id] = best;

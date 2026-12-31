@@ -62,7 +62,7 @@ function layout(marks: LaneMark[], at: (x: number) => number) {
  * The tooltip of a lane lives outside the scroller, which would cut it, and
  * follows its mark. Narrow plates give it their full width.
  */
-function LaneTip({ id, at, tip }: { id: string; at: number; tip: TipData }) {
+function LaneTip({ id, tip }: { id: string; tip: TipData }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current!;
@@ -73,7 +73,7 @@ function LaneTip({ id, at, tip }: { id: string; at: number; tip: TipData }) {
     const left = Math.min(b.width - el.offsetWidth, m.left - b.left);
     el.style.left = `${Math.max(0, left)}px`;
     el.style.top = `${m.bottom - b.top}px`;
-  }, [id, at]);
+  }, [id]);
   return (
     <div ref={ref} className="dh-lanes-tip">
       <Tip tip={tip} />
@@ -133,6 +133,11 @@ export function Lanes({
       .map((mark) => mark.id),
   );
   const marks = useMarks(order);
+  /** Another axis moves the marks, and a tooltip would stay behind its own. */
+  const rescale = (next: number) => {
+    marks.setActive(null);
+    setScale(next);
+  };
   const held = lanes
     .flatMap((lane) => lane.marks)
     .find((mark) => mark.id === marks.active);
@@ -195,7 +200,7 @@ export function Lanes({
               options={periods.map((name, i) => ({ key: String(i), label: name }))}
               value={String(scale)}
               onChange={(key) => {
-                setScale(Number(key));
+                rescale(Number(key));
                 // Another period is read from its last day.
                 setStop(Infinity);
               }}
@@ -205,7 +210,7 @@ export function Lanes({
               <ScaleSwitch
                 fr={fr}
                 log={!scale}
-                onChange={(log) => setScale(log ? 0 : scales.length - 1)}
+                onChange={(log) => rescale(log ? 0 : scales.length - 1)}
               />
             )
           )}
@@ -332,7 +337,7 @@ export function Lanes({
             })}
           </div>
         </div>
-        {held && <LaneTip id={held.id} at={at(held.x)} tip={held.tip} />}
+        {held && <LaneTip id={held.id} tip={held.tip} />}
       </div>
       {scrub && now && (
         <div className="dh-latest" aria-live="polite">

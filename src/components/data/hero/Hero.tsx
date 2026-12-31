@@ -145,8 +145,8 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
               label: (
                 <>
                   {t(
-                    "sources primaires, relues le ",
-                    "primary sources, last checked ",
+                    "sources primaires, dernière lecture le ",
+                    "primary sources, latest reading on ",
                   )}
                   <Day iso={r.lastRead} fr={fr} />
                 </>
