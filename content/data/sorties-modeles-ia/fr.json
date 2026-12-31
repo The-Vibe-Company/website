@@ -200,7 +200,7 @@
           "valueOutput": null,
           "unit": "date de sortie",
           "label": "Annonce officielle de GPT-2 (1,5 milliard de paramètres), publié progressivement en poids ouverts",
-          "note": "Modèle de 1,5 milliard de paramètres annoncé le 14 février 2019 ; version complète publiée le 5 novembre 2019.",
+          "note": "Modèle de 1,5 milliard de paramètres annoncé le 14 février 2019 ; version complète publiée le 5 novembre 2019 (openai.com/index/gpt-2-1-5b-release/).",
           "source": "OpenAI",
           "year": "2019",
           "checkedAt": "2026-12-31",
