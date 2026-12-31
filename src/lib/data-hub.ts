@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import { captureOf, formatUnit, markdownRow, noDay } from "./data-format";
+import { dayWords, formatUnit, markdownRow } from "./data-format";
 export { formatUnit };
 import type { Metadata } from "next";
 import paretoFr from "../../content/data/prix-intelligence-ia/fr.json";
@@ -43,15 +43,15 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
    * rows of kind "api-history" only.
    */
   effectiveDate?: string | null;
-  /** That day is the one an archive kept the page: the price may be older. */
+  /** That day is the one the page was archived or read: the price may be older. */
   dateIsCapture?: boolean;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
 };
 export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
   stats: Stat[];
-  /** The current prices a history leads to, and the day each applies from. */
-  anchors?: { id: string; effectiveDate: string }[];
+  /** The current prices a history leads to, and the day each one was read. */
+  anchors?: { id: string; effectiveDate: string; dateIsCapture: boolean }[];
 };
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
 export type Hub = typeof DATA_HUBS.fr;
@@ -116,26 +116,29 @@ export function downloadUrl(data: PublicDataset, ext: Format = "json") {
   return `/api/data/${data.locale}/${fileName(data, ext)}`;
 }
 
-/** Day each price applies from: a past one holds it, a history lists the current ones. */
-export function effectiveDates(data: PublicDataset) {
+/**
+ * The day of each price, and whether it is the one of a capture. A past price holds its
+ * own, a history lists those of the current ones.
+ */
+export function priceDays(data: PublicDataset) {
   return new Map(
     data.chapters
-      .flatMap(({ anchors = [], stats }) => [...anchors, ...stats])
-      .flatMap(({ id, effectiveDate }) =>
-        effectiveDate ? [[id, effectiveDate] as const] : [],
+      .flatMap(({ anchors = [], stats }) => [...anchors, ...(stats as Stat[])])
+      .flatMap(({ id, effectiveDate, dateIsCapture = false }) =>
+        effectiveDate ? [[id, { effectiveDate, dateIsCapture }] as const] : [],
       ),
   );
 }
 
 export function datasetToCsv(data: PublicDataset) {
   const pareto = "blendedPrice" in data.chapters[0].stats[0];
-  const days = effectiveDates(data);
+  const days = priceDays(data);
   const rows = [
     "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url" +
       (pareto
         ? ",blended_price,intelligence_index,hle_diamond,terminal_bench_41,arc_agi_2,pareto_frontier_weak,blended_formula"
         : "") +
-      (days.size ? ",effective_date" : ""),
+      (days.size ? ",effective_date,date_is_capture" : ""),
   ];
   for (const chapter of data.chapters)
     for (const s of chapter.stats) {
@@ -166,7 +169,7 @@ export function datasetToCsv(data: PublicDataset) {
                 s.blendedFormula,
               ]
             : []),
-          ...(days.size ? [days.get(s.id)] : []),
+          ...(days.size ? [days.get(s.id)?.effectiveDate, days.get(s.id)?.dateIsCapture] : []),
         ]
           .map((v) =>
             typeof v === "string"
@@ -202,6 +205,7 @@ export function datasetToMarkdown(data: PublicDataset) {
   const pricing = data.chapters.some((c) =>
     c.stats.some((s) => s.kind === "api"),
   );
+  const days = priceDays(data);
   const lines = [
     "---",
     ...Object.entries(meta)
@@ -246,14 +250,14 @@ export function datasetToMarkdown(data: PublicDataset) {
       lines.push("");
       continue;
     }
-    const past = chapter.stats.some((s) => s.effectiveDate !== undefined);
+    const dated = chapter.stats.some((s) => s.effectiveDate !== undefined || days.has(s.id));
     lines.push(
       "## " + chapter.question,
       "",
       pricing
-        ? `| Provider | Model | Type |${past ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
+        ? `| Provider | Model | Type |${dated ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
         : "| Provider | Model | Type | Value | Metric | Unit | Figure | Verified | Source |",
-      (past ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      (dated ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     );
     for (const s of chapter.stats)
       lines.push(
@@ -261,12 +265,8 @@ export function datasetToMarkdown(data: PublicDataset) {
           s.provider,
           s.model,
           s.kind,
-          ...(past
-            ? [
-                s.dateIsCapture
-                  ? captureOf(s.effectiveDate!, locale === "fr")
-                  : (s.effectiveDate ?? noDay(locale === "fr")),
-              ]
+          ...(dated
+            ? [dayWords({ ...s, ...days.get(s.id) }, locale === "fr", (iso) => iso) || null]
             : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,

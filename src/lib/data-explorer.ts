@@ -1,5 +1,5 @@
 import { packCitation } from "./data-citation";
-import type { ParetoStat, PublicDataset, Stat } from "./data-hub";
+import { priceDays, type ParetoStat, type PublicDataset, type Stat } from "./data-hub";
 import { barFraction, isDated, isPareto } from "./data-viz";
 
 const FIELDS = [
@@ -41,8 +41,12 @@ export type ExplorerProps = {
   rows: ExplorerRow[];
 };
 
-/** The rows of a dataset, cut down to what the tables show. */
+/**
+ * The rows of a dataset, cut down to what the tables show. A current price takes from
+ * the history the day it was read.
+ */
 export function explorerRows(data: PublicDataset): ExplorerRow[] {
+  const days = priceDays(data);
   return data.chapters.flatMap((chapter) =>
     (chapter.stats as Stat[]).map((stat, _, stats) => {
       const fields = [
@@ -59,6 +63,7 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
         ...Object.fromEntries(
           fields.map((key) => [key, stat[key as keyof Stat]]),
         ),
+        ...(stat.kind === "api" && days.get(stat.id)),
         chapter: chapter.id,
         quote: packCitation(stat.citationText, stat, data.locale === "fr"),
         quoteMarkdown: packCitation(stat.citationMarkdown, stat, data.locale === "fr"),

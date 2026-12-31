@@ -563,6 +563,40 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--tone) 28%, transparent);
 }
+/* A price that stands on the day it was read: a small tick over its mark and another
+   under it, in paper, which no line wears next to it. */
+.dh-history .dh-dot[data-tick]::before {
+  --tall: 28px;
+  content: "";
+  position: absolute;
+  inset: calc(50% - var(--tall) / 2) calc(50% - 1px);
+  background: linear-gradient(var(--foreground) 5px, transparent 0 calc(100% - 5px), var(--foreground) 0);
+}
+.dh-history .dh-dot[data-tick]:is([data-faded], [data-off]):not([data-active])::before {
+  --tall: 20px;
+  opacity: 0.6;
+}
+/* What the ring and the tick say, each around the same mark. */
+.dh-history-key {
+  margin-top: 0.75rem;
+}
+.dh-history [data-sign]::before {
+  --mark: radial-gradient(circle, currentColor 3px, transparent 3.6px);
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--mark);
+}
+.dh-history [data-sign="tick"]::before {
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(currentColor 4px, transparent 0 16px, currentColor 0) center / 2px 100% no-repeat,
+    var(--mark);
+}
 /* A name above or below its mark moves left to stay on the plot. No line shows
    through a name. */
 .dh-history .dh-dot > span {

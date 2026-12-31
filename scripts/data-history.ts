@@ -21,8 +21,9 @@
  * - `id` is for good: a new line takes the next free number (prix-hist-56,
  *   rel-73) and may stand anywhere, the script puts the points in order.
  * - A line of the pricing file that carries the id of a current price (prix-01)
- *   only publishes the day it applies from. Its price must be the one of the
- *   page: when that changes, give the old price a line of its own first.
+ *   only publishes the day that price was read at its source. The day is marked as a
+ *   capture, and the page never gives it for the one the price took effect. The price
+ *   must be the one of the page: when that changes, give the old one a line first.
  * - A past price whose source gives no day leaves `effective_date` empty: the page
  *   then says that its date is not published, and draws it off the axis.
  * - A price read on an archived page may only have the day of that capture. The
@@ -50,8 +51,10 @@ type File = {
   statsCount: number;
   sourcesCount: number;
   methodology: { sources: string[] };
-  chapters: { id: string; stats: Row[]; anchors?: { id: string; effectiveDate: string }[] }[];
+  chapters: { id: string; stats: Row[]; anchors?: Anchor[] }[];
 };
+/** A current price, and the day it was read. */
+type Anchor = { id: string; effectiveDate: string; dateIsCapture: true };
 
 /** Lines of a CSV file, by the names of its header. */
 export function parseCsv(text: string): Line[] {
@@ -208,7 +211,7 @@ function release(line: Line, fr: boolean, page: string): Row {
   };
 }
 
-type Filled = { chapter: string; stats: Row[]; anchors?: { id: string; effectiveDate: string }[] };
+type Filled = { chapter: string; stats: Row[]; anchors?: Anchor[] };
 
 /** By provider, in the order the file names them, then by day: first those without one. */
 function prices(lines: Line[], file: File, fr: boolean): Filled[] {
@@ -243,7 +246,7 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
       chapter: "historique-prix-api",
       anchors: sorted
         .filter(isCurrent)
-        .map((line) => ({ id: line.id, effectiveDate: line.effective_date })),
+        .map((line) => ({ id: line.id, effectiveDate: line.effective_date, dateIsCapture: true })),
       stats: sorted
         .filter((line) => !isCurrent(line))
         .map((line) => pricePoint(line, fr, SITE + file.slug)),

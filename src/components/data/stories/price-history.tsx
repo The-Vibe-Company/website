@@ -1,7 +1,7 @@
 import { axis, dayOf, yearly } from "@/lib/data-axis";
-import { calendarDate, monthNames } from "@/lib/data-format";
+import { monthNames } from "@/lib/data-format";
 import { GENERATIONS, fullName, generationOf } from "@/lib/data-generations";
-import { effectiveDates, type Stat } from "@/lib/data-hub";
+import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { frame, project } from "@/lib/data-scale";
 import { apiPrice, labTone, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
@@ -43,10 +43,9 @@ export function priceHistory(r: Reader): Section {
   const currency = r.currency(...prices);
   const price = (v: number, min = 2) => r.price(v, { currency }, min, 3);
 
-  // A price goes by the day it applies from. Those without one stand off the axis:
-  // the day a price was read says nothing of it.
-  const since = effectiveDates(r.data);
-  const days = prices.flatMap((m) => since.get(m.id) ?? []).map(dayOf);
+  // A past price goes by the day it applies from or was archived, a current one by the
+  // day the spreadsheet says it was read. Those without any stand off the axis.
+  const days = prices.flatMap((m) => r.sent.get(m.id)!.effectiveDate ?? []).map(dayOf);
   const off = days.length < prices.length;
   const domain = frame(days, false, 0.015);
   const ends = [Math.min(...days), Math.max(...days)].map((day) => {
@@ -84,7 +83,6 @@ export function priceHistory(r: Reader): Section {
   const points = prices.map((m): HistoryPoint => ({
     row: r.sent.get(m.id)!,
     of: fullName(generationOf(m.provider, m.model)),
-    ...(apiPrice(m) && { since: since.get(m.id) }),
     ...(LANDMARKS.includes(m.id) && { landmark: true }),
     ...(SHORT[m.id] && { short: SHORT[m.id] }),
   }));
@@ -113,21 +111,14 @@ export function priceHistory(r: Reader): Section {
           r={r}
           plate="K"
           rows={prices.map((m) => m.id)}
-          // The day of a current price is in the history chapter, not on its row.
-          quoted={current
-            .filter((m) => since.has(m.id))
-            .map((m) => ({
-              label: `${m.model}, ${t("date d’effet", "effective date")}`,
-              figure: calendarDate(since.get(m.id)!, fr),
-              source: m.source,
-            }))}
+          dated
           read={lastRead(prices)}
           title={t("Le prix du million de tokens, modèle par modèle", "The price of a million tokens, model by model")}
           lede={
             <>
               {t(
-                "Chaque signe est un prix publié, à sa date d’effet ou, à défaut, à celle où sa page a été archivée.",
-                "Each sign is a published price, on the day it took effect or, failing that, on the day its page was archived.",
+                "Chaque signe est un prix publié, à sa date d’effet ou, à défaut, au jour où sa page a été archivée ou son prix relevé.",
+                "Each sign is a published price, on the day it took effect or, failing that, on the day its page was archived or its price read.",
               )}{" "}
               {off &&
                 t(

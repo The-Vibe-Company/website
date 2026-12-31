@@ -10,15 +10,15 @@ import { STORIES } from "@/components/data/stories";
 import { HISTORIES, build, parseCsv } from "../../scripts/data-history";
 import { dayOf } from "./data-axis";
 import { explorerRows } from "./data-explorer";
-import { calendarDate, capture, captureOf, noDay, price } from "./data-format";
+import { calendarDate, capture, captureOf, noDay, price, readOn } from "./data-format";
 import { GENERATIONS, fullName, generationOf } from "./data-generations";
 import {
   DATASETS,
   DATA_LICENSE,
   downloadUrl,
-  effectiveDates,
   extensions,
   fileName,
+  priceDays,
   publicDataFor,
   type Stat,
 } from "./data-hub";
@@ -72,12 +72,12 @@ describe("the spreadsheets of the history", () => {
       }
   });
 
-  test("give each past price a row, and each current one its first day", () => {
+  test("give each past price a row, and each current one the day it was read", () => {
     const lines = parseCsv(file(PRICES, "history.csv"));
     for (const locale of locales) {
       const data = dataset(PRICES, locale);
       const all = new Map(rows(data).map((s) => [s.id, s]));
-      const days = effectiveDates(data);
+      const days = priceDays(data);
       expect(lines.filter((line) => line.effective_date).length).toBe(days.size);
       for (const line of lines) {
         const row = all.get(line.id)!;
@@ -87,8 +87,9 @@ describe("the spreadsheets of the history", () => {
         ]);
         expect(row.provider).toBe(line.provider);
         expect(row.url).toBe(line.source_url);
-        expect(days.get(line.id)).toBe(line.effective_date || undefined);
+        expect(days.get(line.id)?.effectiveDate).toBe(line.effective_date || undefined);
         expect(row.kind).toBe(line.id.startsWith("prix-hist-") ? "api-history" : "api");
+        if (row.kind === "api") expect(days.get(line.id)!.dateIsCapture).toBe(true);
       }
     }
   });
@@ -320,13 +321,13 @@ for (const locale of locales) {
       const colours = groups.map(({ tone }) => colourOf(tone));
       expect(colours).not.toContain(undefined);
       expect(new Set(colours).size).toBe(groups.length);
-      const days = effectiveDates(data);
+      const days = priceDays(data);
       const all = new Map([...past, ...current].map((s) => [s.id, s]));
-      const dayAt = ({ row, since }: (typeof points)[number]) => since ?? row.effectiveDate ?? "";
+      const dayAt = ({ row }: (typeof points)[number]) => row.effectiveDate ?? "";
       for (const point of points) {
         const { row } = point;
         const s = all.get(row.id)!;
-        expect(dayAt(point)).toBe(days.get(s.id) ?? "");
+        expect(dayAt(point)).toBe(days.get(s.id)?.effectiveDate ?? "");
         if (dayAt(point)) expect(dayOf(dayAt(point))).toBeWithin(time.domain.min, time.domain.max);
         expect(point.of).toBe(fullName(generationOf(s.provider, s.model)));
         expect(measures.map(({ key }) => row[key])).toEqual([s.valueOutput, s.valueInput]);
@@ -350,7 +351,7 @@ for (const locale of locales) {
 
     const chart = only(chapter.body, History);
     type Point = (typeof chart.points)[number];
-    const dayAt = ({ row, since }: Point) => since ?? row.effectiveDate ?? "";
+    const dayAt = ({ row }: Point) => row.effectiveDate ?? "";
     const both = ({ row }: Point) => row.valueInput! + row.valueOutput!;
     /** The dated prices of a provider, day by day, the dearest last. */
     const dated = (provider: string) =>
@@ -712,12 +713,6 @@ for (const locale of locales) {
       });
       expect(new Set(spots).size).toBe(spots.length);
       expect(own.includes(locale === "fr" ? ">Sans date<" : ">No date<")).toBe(undated.length > 0);
-      // The day a price was read never stands in for the one it applies from.
-      expect(decoded(own)).not.toMatch(/relevé le|read on/i);
-      const { quoted } = elements(chapter.body, Fig).find(({ props }) => props.plate === "K")!.props;
-      expect(quoted!.map(({ label }) => label.split(", ")[0]).toSorted()).toEqual(
-        current.filter(({ id }) => days.has(id)).map(({ model }) => model).toSorted(),
-      );
       // The full table: the words for the past ones, nothing for the current ones.
       const explorer = band(render(body(data.slug, locale), locale), "explorer");
       for (const { id, kind, provider } of undated) {
@@ -726,7 +721,52 @@ for (const locale of locales) {
       }
     });
 
-    test("write no name on a line, a ring, a mark or another name, and several all the same", () => {
+    test("mark each current price that has a day as read on that day, never as in effect", async () => {
+      const fr = locale === "fr";
+      const lines = parseCsv(file(PRICES, "history.csv"));
+      const anchors = lines.filter(({ id, effective_date }) => effective_date && !id.startsWith("prix-hist-"));
+      expect(anchors.length).toBeGreaterThanOrEqual(chart.groups.length);
+      // In these words, with the day of the spreadsheet: the one of Gemini 4 Hydrogen is the
+      // day its price was read, not the one of its release.
+      expect(readOn("2026-12-28", fr)).toBe(fr ? "relevé du 28/12/2026" : "read on 2026-12-28");
+      expect(anchors.find(({ model }) => model === "Gemini 4 Hydrogen")!.effective_date).toBe("2026-12-28");
+      const page = render(body(data.slug, locale), locale);
+      const [own, explorer] = [band(page, chapter.id), band(page, "explorer")];
+      const [, table] = own.split("<table>");
+      const download = async (ext: "csv" | "md") =>
+        (await GET(new Request("http://localhost"), {
+          params: Promise.resolve({ locale, file: fileName(data, ext) }),
+        })).text();
+      const [csv, md] = [(await download("csv")).split("\r\n"), (await download("md")).split("\n")];
+      for (const { id, provider, effective_date: day } of anchors) {
+        const said = readOn(day, fr);
+        const point = pointOf(id);
+        expect(spot(own, point).x).toBe(project(dayOf(day), chart.time.domain));
+        const [button] = new RegExp(`<button[^>]*data-mark="${id}"[^>]*>`).exec(own)!;
+        const tip = decoded(/aria-label="([^"]*)"/.exec(button)![1]);
+        expect(tip).toContain(`Date: ${said}`);
+        expect(tip).not.toMatch(/Date d’effet|Effective date/);
+        // Both tables, then the files to download.
+        const [, under] = new RegExp(`<a href="#${id}">.*?</a><small>(.*?)</small>`).exec(table)!;
+        expect(under).toBe(said);
+        expect(new RegExp(`<tr id="${id}".*?<small>(.*?)</small>`).exec(explorer)![1]).toBe(
+          `${provider}, <time dateTime="${day}">${said}</time>`,
+        );
+        expect(csv.filter((line) => line.startsWith(`"${id}",`)).map((line) => line.endsWith(`,"${day}",true`))).toEqual([true]);
+        expect(md.filter((line) => line.startsWith(`| ${provider} | ${point.row.model} | api | ${said} |`))).toHaveLength(1);
+      }
+      // These alone wear the tick, which the legend explains, whatever the lines and the picks.
+      const ids = anchors.map(({ id }) => id).toSorted();
+      for (const view of [{}, { raw: true }, { start: everyone }]) {
+        const html = render(<History {...chart} {...view} />, locale);
+        expect([...html.matchAll(/data-mark="([^"]+)"[^>]*data-tick="true"/g)].map(([, id]) => id).toSorted()).toEqual(ids);
+        expect(html).toContain(fr ? "Prix actuel, placé au jour de son relevé" : "Current price, set on the day it was read");
+      }
+      const words = fr ? /relevé du \d{2}\/\d{2}\/\d{4}/g : /read on \d{4}-\d{2}-\d{2}/g;
+      for (const html of [table, explorer]) expect(html.match(words)).toHaveLength(anchors.length);
+    });
+
+    test("write no name on a line, a ring, a tick, a mark or another name, and several all the same", () => {
       expect(chart.points.filter(({ landmark }) => landmark).length).toBeGreaterThanOrEqual(6);
       // The least room of the plot, then the size of the letters and of a ring. A phone of
       // 360px leaves it 121.
@@ -769,6 +809,9 @@ for (const locale of locales) {
               return { id, traits, cx, cy, side, r: traits.includes("data-ring") ? ring : traits.includes("data-faded") ? 2.5 : 4 };
             })
             .filter(({ traits }) => !traits.includes("disabled") && !traits.includes("data-beyond"));
+          // A price read on its day has a tick over its mark, and another under it.
+          for (const { traits, cx, cy } of dots)
+            if (traits.includes("data-tick")) ink.push(...[-14, -10, 10, 14].map((dy) => [cx, cy + dy]));
           const names = dots
             .filter(({ side }) => side && side !== "none")
             .map(({ id, cx, cy, side }) => {

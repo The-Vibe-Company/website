@@ -2,7 +2,15 @@
 import { useState, type CSSProperties, type Dispatch, type SetStateAction } from "react";
 import { dayOf } from "@/lib/data-axis";
 import type { ExplorerRow } from "@/lib/data-explorer";
-import { calendarDate, capture, noDay, price, type Currency } from "@/lib/data-format";
+import {
+  calendarDate,
+  capture,
+  dayWords,
+  isReading,
+  noDay,
+  price,
+  type Currency,
+} from "@/lib/data-format";
 import { SIDES, placeLabels, project, spread, type Side } from "@/lib/data-scale";
 import { lows } from "@/lib/data-viz";
 import type { Measure } from "./Cloud";
@@ -25,8 +33,6 @@ export type HistoryPoint = {
   row: ExplorerRow;
   /** Its generation, by its full name. */
   of: string;
-  /** First day of a current price: only the row of a past one holds its own. */
-  since?: string;
   /** A landmark, named among the raw prices from the start. */
   landmark?: true;
   /** The part of its name a phone has room for. */
@@ -54,6 +60,8 @@ const CLOSE: { sides: Side[]; mark: number; slide: true; wider: true } = {
 };
 /** Half the room of a mark that stays in the background, in pixels. */
 const FAINT = 3;
+/** Half the height of the tick on a price that stands on the day it was read, in pixels. */
+const TICK = 14;
 /**
  * Percent of the height a label takes past the axis, then where the lowest one stands,
  * for all of it to stay above the axis: with its second line, else without.
@@ -173,6 +181,8 @@ function Picks({
  * Either way that latest model is ringed, and past the end of the axis stand its price
  * and its name, on an outline if it is a past one. The lowest price to date comes under
  * them, for as long as every label has the room.
+ * A current price stands on the day it was read, which may come after the one it took
+ * effect: a small vertical tick on its mark says so, and so does its tooltip.
  * A price without a day is never given one: it stands in a column of its own,
  * further on, where no line goes.
  */
@@ -209,7 +219,7 @@ export function History({
   const both = ({ row }: HistoryPoint) => row.valueInput! + row.valueOutput!;
   // Day by day, then those without one, by price.
   const sorted = points
-    .map((point) => ({ ...point, since: point.since ?? point.row.effectiveDate ?? "" }))
+    .map((point) => ({ ...point, since: point.row.effectiveDate ?? "" }))
     .sort(
       (a, b) =>
         Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
@@ -230,6 +240,7 @@ export function History({
       landmark,
       short,
       current: row.kind === "api",
+      read: isReading(row),
     }));
   const all = !picked.length;
   const kept = ({ of }: { of: string }) => all || picked.includes(of);
@@ -292,19 +303,23 @@ export function History({
     .map((p) => ({ id: p.id, ...p.rest, text: p.name, short: p.short, price: p.cells[measure].text }));
   // From the start only these and the corners of the lines stand out.
   const isFaint = (p: Mark) => all && !corners.has(p) && !milestones.has(p) && !tags.includes(p);
-  // Names keep clear of the lines, of the rings, and of the marks that carry none.
-  const others = (ring: number) => [
+  // Names keep clear of the lines, of the rings, of the ticks, and of the marks that
+  // carry none.
+  const others = (ring: number, height: number) => [
     ...lines.flatMap(({ shown, last }) => [
       raw ? shown.map(({ rest }) => rest) : stairs(shown.map(({ rest }) => rest)),
       ...(last ? [[last.rest, { x: 100, y: last.rest.y }], [{ ...last.rest, r: ring }]] : []),
     ]),
+    ...drawn
+      .filter((p) => p.read && kept(p))
+      .map(({ rest: { x, y } }) => [-1, 1].map((end) => ({ x, y: y + (end * 100 * TICK) / height }))),
     ...drawn
       .filter((p) => p.day && kept(p) && !isNamed(p))
       .map((p) => [{ ...p.rest, ...(isFaint(p) && { r: FAINT }) }]),
   ];
   const wide = placeLabels(
     named.map((p) => ({ ...p, text: `${p.text} ${p.price}` })),
-    { ...WIDE, ...CLOSE, others: others(RING[0]) },
+    { ...WIDE, ...CLOSE, others: others(RING[0], WIDE.height) },
   );
   // A phone keeps the name: the price is one tap away. The wide letters of a short one,
   // as in "M4", count for one more.
@@ -313,17 +328,19 @@ export function History({
       const text = onPhone(p.text, p.short);
       return { ...p, text: text.length < 7 ? `${text} ` : text };
     }),
-    { ...NARROW, ...CLOSE, others: others(RING[1]) },
+    { ...NARROW, ...CLOSE, others: others(RING[1], NARROW.height) },
   );
   const tip = (p: (typeof sorted)[number]): TipData => {
     // A current price without a day says nothing about it.
-    const day = p.day || (p.current ? "" : noDay(fr));
+    const day = p.read ? dayWords(p.row, fr) : p.day || (p.current ? "" : noDay(fr));
     const archived = capture(fr);
-    const what = p.row.dateIsCapture
-      ? archived[0].toUpperCase() + archived.slice(1)
-      : fr
-        ? "Date d’effet"
-        : "Effective date";
+    const what = p.read
+      ? "Date"
+      : p.row.dateIsCapture
+        ? archived[0].toUpperCase() + archived.slice(1)
+        : fr
+          ? "Date d’effet"
+          : "Effective date";
     return {
       row: p.row,
       says: "note",
@@ -373,7 +390,7 @@ export function History({
         marks={marks}
         points={drawn.filter(kept).map((p) => ({ id: p.id, ...p.at }))}
         label={label}
-        xLabel={fr ? "Date d’effet ou de capture" : "Effective or capture date"}
+        xLabel={fr ? "Date d’effet, de capture ou de relevé" : "Effective, capture or reading date"}
         yLabel={axis}
         xTicks={time.ticks}
         yTicks={y.ticks}
@@ -455,6 +472,7 @@ export function History({
             value={p.cells[measure].text}
             label={describe(tip(p))}
             ring={tags.includes(p)}
+            tick={p.read}
             faded={isFaint(p)}
             off={!kept(p)}
           />
@@ -514,6 +532,19 @@ export function History({
           </>
         )}
       </Plot>
+      <p className="dh-key dh-history-key">
+        <span data-sign="ring">
+          {fr ? "Dernier modèle du fournisseur" : "Latest model of the provider"}
+          {!all && (fr ? ", parmi ceux choisis" : ", among those picked")}
+        </span>
+        {drawn.some((p) => p.read) && (
+          <span data-sign="tick">
+            {fr
+              ? "Prix actuel, placé au jour de son relevé"
+              : "Current price, set on the day it was read"}
+          </span>
+        )}
+      </p>
     </div>
   );
 }

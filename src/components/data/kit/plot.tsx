@@ -169,6 +169,7 @@ export function Dot({
   faded,
   picked,
   ring,
+  tick,
 }: {
   marks: Marks;
   id: string;
@@ -189,8 +190,10 @@ export function Dot({
   off?: boolean;
   faded?: boolean;
   picked?: boolean;
-  /** Where a line stops: a halo sets it apart. */
+  /** The latest of its line: a halo sets it apart. */
   ring?: boolean;
+  /** Stands on the day it was read: a small vertical tick says so. */
+  tick?: boolean;
 }) {
   return (
     <button
@@ -204,6 +207,7 @@ export function Dot({
       data-faded={faded || undefined}
       data-active={marks.active === id || undefined}
       data-ring={ring || undefined}
+      data-tick={tick || undefined}
       data-beyond={x > 100 || undefined}
       data-side={side ?? "none"}
       data-narrow={narrow ?? "none"}

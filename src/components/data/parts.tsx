@@ -232,6 +232,7 @@ export function Fig({
   lede,
   rows,
   quoted,
+  dated,
   note,
   read,
   children,
@@ -244,6 +245,8 @@ export function Fig({
   /** Ids of the rows the chart draws, for its table and its sources. */
   rows: string[];
   quoted?: Quoted[];
+  /** Its prices stand on their days, which the table then gives. */
+  dated?: boolean;
   note?: ReactNode;
   /** Day its rows were last read, when it is not that of the page. */
   read?: string;
@@ -263,6 +266,7 @@ export function Fig({
         fr={r.fr}
         rows={[...new Set(rows)].map((id) => r.sent.get(id)!)}
         quoted={quoted}
+        dated={dated}
       />
       <figcaption>
         <Sources r={r} ids={rows} />
