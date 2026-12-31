@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { calendarDate } from "@/lib/data-format";
 import { Glyph } from "../kit/Glyph";
 
 export type Kind = "closed" | "open";
@@ -10,14 +9,12 @@ export type Period = "all" | "past" | "recent";
 /** Slots the stylesheet knows: a lab goes by its rank, not by its name. */
 export const LABS = 12;
 
-const DAY = 86_400_000;
 const within = (period: Period, picked: Period) => picked === "all" || period === picked;
 
 /**
  * The bar that floats over the timeline. Its boxes hide and show through the
  * stylesheet alone, before any script and without one. The script only says how
- * many releases are left, keeps the reader in place, and writes the date under
- * the reading line.
+ * many releases are left, and keeps the reader in place.
  */
 export function Filters({
   fr,
@@ -77,7 +74,6 @@ export function Filters({
     // A box ticked before this ran has already changed the page.
     count();
     const line = form.current!.closest(".dh-tl")!;
-    const years = [...line.querySelectorAll<HTMLElement>(".dh-tl-year")];
     const items = [...line.querySelectorAll(".dh-tl-item")];
     let frame = 0;
     function read() {
@@ -95,15 +91,6 @@ export function Filters({
         tops.findLastIndex((top) => top <= y),
       );
       reading.current = { item: items[at], top: tops[at] };
-      for (const year of years) {
-        const { top, height } = year.getBoundingClientRect();
-        if (!height) continue;
-        const days = Number(year.dataset.days);
-        const day = Math.floor((days * (y - top)) / height);
-        const at = Date.parse(year.dataset.start!) + DAY * Math.max(0, Math.min(days - 1, day));
-        const date = calendarDate(new Date(at).toISOString().slice(0, 10), fr);
-        year.querySelector(".dh-tl-now > span")!.textContent = date;
-      }
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(read);

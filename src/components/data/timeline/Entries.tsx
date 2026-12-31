@@ -5,18 +5,8 @@ import { calendarDate, monthNames } from "@/lib/data-format";
 import { iso, labTone, short } from "@/lib/data-viz";
 import { Glyph } from "../kit/Glyph";
 
-const DAY = 86_400_000;
-/** Width of the arm between a marker and its card, in rem. */
-const ARM = 5.5;
-
-type Place = {
-  /** Day of the year. */
-  day: number;
-  /** How far its card has moved to leave room for its neighbours, in rem. */
-  shift: number;
-  /** The same for its marker. */
-  nudge: number;
-};
+/** Where it stands in its year on a wide screen, in rem. */
+type Place = { y: number };
 export type Release = Place & {
   row: ExplorerRow;
   open: boolean;
@@ -31,40 +21,31 @@ export type Entry = Release | Aside;
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
 
-/** From its date on the spine, through the marker, to the card: neighbours may have moved both. */
-function Arm({ nudge, shift }: { nudge: number; shift: number }) {
-  return (
-    <svg aria-hidden viewBox={`0 -6 ${ARM} 12`}>
-      <path d={`M0 0L1.9 ${nudge}H3.2C4.4 ${nudge} 4.2 ${shift} ${ARM} ${shift}`} />
-    </svg>
-  );
-}
-
 /** One year of the timeline: its months, its releases, and a few words beside them. */
 export function Entries({
   fr,
-  year,
   shapes,
+  months,
   entries,
 }: {
   fr: boolean;
-  year: number;
   /** Sign of each lab, by rank. */
   shapes: string[];
+  /** Where each month starts, then where the last one ends, in rem. A quiet year has none. */
+  months?: number[];
   entries: Entry[];
 }) {
   return (
     <>
-      <ol aria-hidden className="dh-tl-months">
-        {monthNames(fr).map((name, m) => (
-          <li
-            key={name}
-            style={vars({ "--d": (Date.UTC(year, m, 1) - Date.UTC(year, 0, 1)) / DAY })}
-          >
-            {name}
-          </li>
-        ))}
-      </ol>
+      {months && (
+        <ol aria-hidden className="dh-tl-months">
+          {monthNames(fr).map((name, m) => (
+            <li key={name} style={vars({ "--y": months[m], "--h": months[m + 1] - months[m] })}>
+              <span>{name}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <ol className="dh-tl-list">
         {entries.map((entry) => {
           if ("title" in entry)
@@ -74,7 +55,7 @@ export function Entries({
                 className="dh-tl-aside"
                 data-side={entry.right ? "right" : "left"}
                 data-below={entry.below ? "" : undefined}
-                style={vars({ "--d": entry.day, "--s": entry.shift })}
+                style={vars({ "--y": entry.y })}
               >
                 <svg aria-hidden viewBox="0 0 60 60">
                   <path d="M54 6C30 4 10 20 10 50M3 41l7 10 8-9" />
@@ -83,7 +64,7 @@ export function Entries({
                 <p>{entry.text}</p>
               </li>
             );
-          const { row, open, lab, day, shift, nudge, wait } = entry;
+          const { row, open, lab, y, wait } = entry;
           const date = iso(row);
           return (
             <li
@@ -93,13 +74,12 @@ export function Entries({
               data-kind={open ? "open" : "closed"}
               data-tone={labTone(row.provider)}
               data-lab={lab}
-              style={vars({ "--d": day, "--m": nudge, "--s": shift, "--w": Math.min(60, wait) })}
+              style={vars({ "--y": y, "--w": Math.min(60, wait) })}
             >
               <a className="dh-tl-dot" href={"#" + row.id} tabIndex={-1} aria-hidden>
                 {/* A full point is the sign of OpenAI already: a disc on it would hollow it. */}
                 {(open || shapes[lab] !== "circle") && <Glyph shape={shapes[lab]} />}
               </a>
-              <Arm nudge={nudge} shift={shift} />
               <div className="dh-tl-card">
                 <p className="dh-tl-when">
                   <time dateTime={date}>{calendarDate(date, fr)}</time>
