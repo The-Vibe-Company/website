@@ -1,0 +1,156 @@
+/* How a chapter opens: the question, the figure that answers it, set as large
+   as its column allows, and where the chapter sits in the spectrum. */
+
+.dh-open {
+  --cap: 9rem;
+  --fill: 97cqi;
+  container-type: inline-size;
+}
+.dh-moment {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-top: clamp(1.75rem, 3.2vw, 2.75rem);
+  border-top: 1px solid var(--tick);
+}
+/* The rule is the whole; the share fills its part. */
+.dh-moment::before {
+  content: "";
+  position: absolute;
+  inset: -2px auto auto 0;
+  width: calc(var(--share) * 1%);
+  height: 3px;
+  background: var(--focus);
+  transform-origin: left;
+}
+.dh-moment b {
+  font-size: min(var(--cap), calc(var(--fill) / var(--len)));
+  font-weight: 700;
+  line-height: 0.76;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+  padding-bottom: 0.1em;
+  -webkit-text-stroke: 3px transparent;
+  paint-order: stroke fill;
+}
+.dh-moment b small {
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  word-spacing: 0.017em;
+  color: var(--soft-foreground);
+  -webkit-text-stroke: 0;
+}
+.dh-moment b small[data-pre] {
+  margin-right: 0.05em;
+}
+.dh-moment b small[data-tight] {
+  margin-left: 0.08em;
+}
+.dh-moment > div {
+  max-width: 24rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--soft-foreground);
+}
+.dh-moment-said {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+.dh-moment a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font: var(--small)/1.4 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-moment a:hover {
+  color: var(--foreground);
+}
+/* One line per figure of the dataset, the ones of this chapter lit. */
+.dh-comb {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 3rem;
+  margin-top: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.dh-comb path {
+  fill: none;
+  stroke: var(--tick);
+  vector-effect: non-scaling-stroke;
+}
+.dh-comb path[data-lit] {
+  stroke: var(--focus);
+  stroke-width: 2.5;
+}
+@media (min-width: 1024px) {
+  .dh-open {
+    --cap: 16rem;
+    --fill: 59cqi;
+  }
+  .dh-moment {
+    grid-template-columns: auto minmax(15rem, 22rem);
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+/* What needs the whole width slides over the rail. */
+.dh-wide {
+  position: relative;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .dh-wide {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .dh-wide {
+    padding-inline: 4rem;
+  }
+}
+@media (min-width: 1280px) {
+  .dh-wide {
+    z-index: 42;
+    background: var(--background);
+  }
+}
+
+/* The figure is an outline until it is read. */
+@keyframes dh-set {
+  from {
+    color: var(--background);
+    -webkit-text-stroke-color: var(--tick);
+  }
+}
+@keyframes dh-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dh-moment {
+      view-timeline: --moment block;
+    }
+    .dh-moment b {
+      animation: dh-set linear both;
+      animation-timeline: --moment;
+      animation-range: entry 90% cover 42%;
+    }
+    .dh-moment::before {
+      animation: dh-rule linear both;
+      animation-timeline: --moment;
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}

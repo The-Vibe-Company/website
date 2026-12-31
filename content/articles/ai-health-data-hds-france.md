@@ -81,6 +81,8 @@ The revised framework was published in the French Official Journal on May 16, 20
 
 These rules enforce transparency. They don't make a host immune to extraterritorial laws. How much risk is acceptable is your call.
 
+The [sovereign AI dataset](/en/data/sovereign-ai) details data control requirements in France.
+
 Since May 16, 2026, an HDS certificate issued under the old framework should therefore no longer be valid. Ask for the current certificate, with its dates and activities.
 
 ## Where does AI complicate HDS: models, APIs and logs?

@@ -281,6 +281,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "content:/images/resources/copilot-studio/cover.webp": {
+      "sourceHash": "42136b0f6674c5d66b1828a1299e96278fc5fb593414295dca723413ea3734df",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "content:/images/resources/cout-projet-ia/cover.webp": {
       "sourceHash": "d37273b2560abb2c49525aff1a5a93da1076f02cc408b34a88b5211e62957caf",
       "targetUrl": null,
@@ -568,6 +573,11 @@
     },
     "content:/images/resources/mistral-5-nano-flash/cover.webp": {
       "sourceHash": "2f1c968e5cc190c292d2b26508b1e7925c78c745ea2cf8d51a9afe555a6c2080",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "content:/images/resources/mistral-vibe/cover.webp": {
+      "sourceHash": "60d13f27ccbb636df82bdc7167064439c88e832a05a977aa6ce79dc9679c9874",
       "targetUrl": null,
       "targetHash": null
     },
@@ -931,6 +941,11 @@
       "targetUrl": null,
       "targetHash": null
     },
+    "og:/images/resources/copilot-studio/cover.webp": {
+      "sourceHash": "42136b0f6674c5d66b1828a1299e96278fc5fb593414295dca723413ea3734df",
+      "targetUrl": null,
+      "targetHash": null
+    },
     "og:/images/resources/cout-projet-ia/cover.webp": {
       "sourceHash": "d37273b2560abb2c49525aff1a5a93da1076f02cc408b34a88b5211e62957caf",
       "targetUrl": null,
@@ -1063,6 +1078,11 @@
     },
     "og:/images/resources/mistral-5-nano-flash/cover.webp": {
       "sourceHash": "2f1c968e5cc190c292d2b26508b1e7925c78c745ea2cf8d51a9afe555a6c2080",
+      "targetUrl": null,
+      "targetHash": null
+    },
+    "og:/images/resources/mistral-vibe/cover.webp": {
+      "sourceHash": "60d13f27ccbb636df82bdc7167064439c88e832a05a977aa6ce79dc9679c9874",
       "targetUrl": null,
       "targetHash": null
     },

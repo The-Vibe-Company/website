@@ -79,6 +79,8 @@ Le référentiel révisé a été publié au Journal officiel le 16 mai 2024 ([A
 
 Ces règles imposent la transparence. Elles ne protègent pas un hébergeur des lois extraterritoriales. Le niveau de risque acceptable, à vous de le fixer.
 
+Les [données sur l’IA souveraine](/fr/data/ia-souveraine) détaillent les critères de contrôle des données en France.
+
 Depuis le 16 mai 2026, un certificat HDS délivré selon l'ancien référentiel ne devrait donc plus être valable. Demandez le certificat à jour, avec ses dates et ses activités.
 
 ## Où l'IA complique-t-elle l'HDS : modèles, API et logs ?

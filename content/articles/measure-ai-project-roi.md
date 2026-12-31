@@ -33,6 +33,8 @@ ROI and payback period are calculated from these five numbers.
 
 Without a number recorded before launch, a gain has nothing to be compared with. The surveys below measure the distance between using AI and proving a return.
 
+[Enterprise AI adoption figures](/en/data/enterprise-ai-adoption) show how usage varies by company size.
+
 [KPMG's Global AI Pulse](https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2026/04/global-ai-pulse.pdf), Q1 2026 edition, was fielded from February 19 to March 17, 2026, among 2,110 senior executives in 20 countries. Just 8% of the organizations surveyed report established return on investment. Yet 95% of them have an AI strategy, and 64% report meaningful business value.
 
 Other surveys point the same way. In [IBM's 2025 CEO Study](https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles) of 2,000 CEOs, only 25% of AI initiatives delivered the expected ROI, and 16% scaled enterprise-wide. In [McKinsey's State of AI 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025), 39% of respondents attribute any EBIT impact to AI. For most of them, that impact stays under 5% of EBIT.
@@ -121,6 +123,8 @@ Some gains are hard to price. Think of customer satisfaction, a risk better cove
 ## What formula gives ROI and the payback period?
 
 ROI divides the net gain by the full cost. The payback period divides the upfront investment by the net monthly gain.
+
+Compare that period with [reported payback periods for AI projects](/en/data/ai-project-cost).
 
 The five numbers are enough to calculate ROI and the payback period:
 

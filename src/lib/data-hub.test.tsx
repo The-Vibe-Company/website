@@ -1,22 +1,19 @@
+import { NextRequest } from "next/server";
+import { middleware } from "@/middleware";
 import {
   GET as fileGET,
   generateStaticParams,
 } from "@/app/api/data/[locale]/[file]/route";
 import {
-  previewStats,
-  comparableHighlights,
-  topicFractions,
   barFraction,
-  metric,
   apiPrice,
   compareNullable,
   monthlyUsd,
   monthlyCost,
-  orbit,
-  scale,
   presets,
 } from "./data-viz";
 import {
+  DATA_LICENSE,
   formats,
   toPublicDataset,
   extensions,
@@ -27,7 +24,6 @@ import {
 } from "./data-hub";
 import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
 import { Explorer } from "@/components/data/Explorer";
 import { GET } from "@/app/api/data/[locale]/route";
 import { absoluteUrl } from "./site";
@@ -39,35 +35,44 @@ import {
   downloadUrl,
   type Stat,
 } from "./data-hub";
+import { citation } from "./data-citation";
+import { explorerProps, explorerRows } from "./data-explorer";
+import { band, body, marks, render } from "./data-test-kit";
+import { project } from "./data-scale";
+
+const table = (data: Parameters<typeof explorerProps>[0]) =>
+  render(<Explorer {...explorerProps(data)} />, data.locale);
+const page = (slug: string, locale: string) => render(body(slug, locale), locale);
 
 for (const locale of ["fr", "en"]) {
   const { hub, pricing, datasets } = dataFor(locale);
   const stats = pricing.chapters.flatMap<Stat>((c) => c.stats);
-  test(locale + " topic bars use the largest dataset as the full width", () => {
-    const counts = datasets.map((d) => d.statsCount);
-    expect(topicFractions(datasets)).toEqual(
-      counts.map((n) => n / Math.max(...counts)),
-    );
+  test(locale + " bars compare only matching metrics and units", () => {
+    const api = stats.filter(apiPrice);
+    const dearest = Math.max(...api.map((s) => s.valueOutput));
+    for (const s of api.filter((s) => s.unit === "USD / 1M tokens"))
+      expect(barFraction(s, stats)).toBe(s.valueOutput / dearest);
+    const coding = datasets.find((d) => d.slug.endsWith("/coding-agents"))!;
+    const rows = coding.chapters.flatMap<Stat>((c) => c.stats);
+    const plans = rows.filter(monthlyUsd);
+    for (const s of plans) {
+      const alike = plans.filter((peer) => peer.unit === s.unit);
+      const most = Math.max(...alike.map((peer) => peer.valueInput));
+      expect(barFraction(s, rows)).toBe(s.valueInput / most);
+    }
+    for (const s of rows.filter((s) => s.unit.startsWith("%")))
+      expect(barFraction(s, rows)).toBeCloseTo(s.valueInput! / 100);
   });
-  test(
-    locale + " highlight bars compare only matching metrics and units",
-    () => {
-      const cards = highlights(toPublicDataset(pricing));
-      expect(comparableHighlights(cards)).toEqual(cards.filter(apiPrice));
-      expect(comparableHighlights(cards)).toHaveLength(5);
-      const coding = datasets.find((d) => d.slug.endsWith("/coding-agents"))!;
-      expect(comparableHighlights(highlights(toPublicDataset(coding)))).toEqual(
-        [],
-      );
-      const plans = coding.chapters[0].stats;
-      const cheapest = plans
-        .filter(monthlyUsd)
-        .sort((a, b) => a.valueInput - b.valueInput)[0];
-      expect(barFraction(cheapest, plans, true)).toBeGreaterThan(
-        barFraction(cheapest, plans),
-      );
-    },
-  );
+  test(locale + " citations reach the browser word for word", () => {
+    for (const data of datasets) {
+      const rows = new Map(explorerRows(toPublicDataset(data)).map((row) => [row.id, row]));
+      for (const s of data.chapters.flatMap<Stat>((c) => c.stats)) {
+        const row = rows.get(s.id)!;
+        expect(citation(row.quote, row)).toBe(s.citationText);
+        expect(citation(row.quoteMarkdown, row)).toBe(s.citationMarkdown);
+      }
+    }
+  });
   test(locale + " catalogue agrees with the versioned data", () => {
     expect(hub.pages).toHaveLength(9);
     expect(hub.pages.filter((p) => p.status === "live")).toMatchObject(
@@ -99,9 +104,7 @@ for (const locale of ["fr", "en"]) {
     });
   });
   test(locale + " renders every price and only plots API figures", () => {
-    const html = renderToStaticMarkup(
-      <Explorer data={toPublicDataset(pricing)} />,
-    );
+    const html = page(pricing.slug, locale);
     for (const s of stats) {
       expect(html).toContain('id="' + s.id + '"');
       expect(html).toContain(s.figure);
@@ -109,7 +112,10 @@ for (const locale of ["fr", "en"]) {
     }
     expect(html).toContain("<table");
     expect(html.match(/<tr id=/g)).toHaveLength(stats.length);
-    expect(html.match(/role="button"/g)).toHaveLength(17);
+    expect(marks(html, "studio").sort()).toEqual(
+      stats.filter(apiPrice).map((s) => s.id).sort(),
+    );
+    expect(marks(html, "studio")).toHaveLength(apiRows(locale).length);
     expect(html).not.toMatch(privateKeys);
     expect(html).not.toMatch(dashes);
     expect(html.match(/<table[\s\S]*?<\/table>/)?.[0]).not.toMatch(
@@ -124,7 +130,7 @@ for (const locale of ["fr", "en"]) {
       md = datasetToMarkdown(data);
     expect(csv.trim().split("\r\n")).toHaveLength(stats.length + 1);
     expect(md).toContain('verified_at: "' + pricing.version + '"');
-    expect(md).toContain("stats_count: 37");
+    expect(md).toContain("\nstats_count: " + stats.length + "\n");
     if (locale === "en") expect(md).not.toContain("USD / mois");
     for (const ext of extensions) {
       const file = fileName(data, ext);
@@ -144,6 +150,14 @@ for (const locale of ["fr", "en"]) {
       );
     }
   });
+  test(locale + " strips the trailing slash without losing query parameters", () => {
+    for (const { slug } of [hub, ...datasets]) {
+      const req = new NextRequest(absoluteUrl(slug + "/?source=test"));
+      const res = middleware(req);
+      expect(res.status).toBe(308);
+      expect(res.headers.get("location")).toBe(absoluteUrl(slug + "?source=test"));
+    }
+  });
   test(locale + " publishes reciprocal metadata and structured sources", () => {
     for (const page of [hub, ...datasets]) {
       const meta = dataMetadata(page);
@@ -157,7 +171,7 @@ for (const locale of ["fr", "en"]) {
     expect(dataSchemas(hub)).toMatchObject([
       { "@type": "BreadcrumbList" },
       { "@type": "CollectionPage" },
-      ...datasets.map(() => ({ "@type": "Dataset" })),
+      ...datasets.map(() => ({ "@type": "Dataset", license: DATA_LICENSE })),
     ]);
     expect(dataSchemas(pricing)).toMatchObject([
       { "@type": "BreadcrumbList" },
@@ -205,6 +219,12 @@ function checkHeaders(
   );
   expect(res.headers.get("X-Robots-Tag")).toBe("noindex, follow");
 }
+// API prices by chapter, so the tests do not reuse the rule inside apiPrice.
+function apiRows(locale: string) {
+  return dataFor(locale)
+    .pricing.chapters.filter((c) => c.id.startsWith("api-"))
+    .flatMap<Stat>((c) => c.stats);
+}
 const stats = dataFor("fr").pricing.chapters.flatMap<Stat>((c) => c.stats);
 test("all static routes, localized units and CSV escaping", () => {
   expect(generateStaticParams()).toHaveLength(54);
@@ -218,35 +238,25 @@ test("all static routes, localized units and CSV escaping", () => {
 });
 test("standard rates, bounded scales and monthly USD only", () => {
   const api = stats.filter(apiPrice);
-  expect(api).toHaveLength(17);
-  const { input, output } = presets[1];
-  expect(
-    monthlyCost(
-      api.find((s) => s.model === "GPT-6.3 Astra")!,
-      input,
-      output,
-    ),
-  ).toBe(1000);
-  expect(
-    monthlyCost(
-      api.find((s) => s.model === "GPT-6 Luna")!,
-      input,
-      output,
-    ),
-  ).toBe(12.5);
+  expect(api.map((s) => s.id)).toEqual(apiRows("fr").map((s) => s.id));
+  const bill = (model: string) => {
+    const s = api.find((row) => row.model === model)!;
+    return monthlyCost({ input: s.valueInput, output: s.valueOutput }, presets[1]);
+  };
+  expect(bill("GPT-6.3 Astra")).toBe(1000);
+  expect(bill("GPT-6 Luna")).toBe(12.5);
   const plans = stats.filter(monthlyUsd);
-  expect(plans).toHaveLength(17);
+  // Paid plans shown in dollars per month, read from the displayed price only.
+  const shown = stats.filter((s) => /^(?!0 \$)[^€]+\$.*mois/.test(s.figure));
+  expect(plans.map((s) => s.id)).toEqual(shown.map((s) => s.id));
   for (const unit of ["EUR / an", "USD / year", "EUR / mois"])
     expect(monthlyUsd({ ...plans[0], unit })).toBeFalse();
-  for (const value of [null, 0, -1, NaN, Infinity])
-    expect(scale(value, 0.1, 8, true)).toBe(0);
-  expect(scale(1, 0, 8, true)).toBe(0);
-  expect(scale(0.1, 0.05, 40, true)).toBeGreaterThan(0);
-  for (const size of [2, 3]) {
-    const points = Array.from({ length: size }, (_, i) => orbit(i, size));
-    expect(new Set(points.map((p) => p.join())).size).toBe(size);
-    for (const point of points)
-      expect(Math.hypot(...point)).toBeCloseTo(size === 2 ? 10 : 12);
+  for (const log of [true, false]) {
+    const domain = { min: 0.1, max: 40, log };
+    expect(project(0.1, domain)).toBe(0);
+    expect(project(40, domain)).toBe(100);
+    for (const value of [0.105, 0.5, 8, 39])
+      expect(project(value, domain)).toBeWithin(0, 100);
   }
 });
 test("missing prices always sort last", () => {
@@ -263,10 +273,13 @@ test("missing prices always sort last", () => {
     }
 });
 test("data UI punctuation", () => {
-  for (const file of readdirSync("src/components/data"))
-    expect(readFileSync("src/components/data/" + file, "utf8")).not.toMatch(
-      dashes,
-    );
+  const files = readdirSync("src/components/data", {
+    recursive: true,
+    withFileTypes: true,
+  }).filter((entry) => entry.isFile());
+  expect(files.length).toBeGreaterThan(40);
+  for (const { parentPath, name } of files)
+    expect(readFileSync(parentPath + "/" + name, "utf8")).not.toMatch(dashes);
 });
 
 for (const locale of ["fr", "en"]) {
@@ -280,14 +293,18 @@ for (const locale of ["fr", "en"]) {
         expect(stats).toHaveLength(data.statsCount);
         expect(highlights(data)).toHaveLength(6);
         expect(JSON.stringify(data)).not.toMatch(privateKeys);
-        const html = renderToStaticMarkup(<Explorer data={data} />);
-        expect(html).not.toMatch(privateKeys);
-        expect(html).not.toMatch(dashes);
-        expect(html.match(/<tr id=/g)).toHaveLength(stats.length);
+        for (const html of [table(data), page(data.slug, locale)]) {
+          expect(html).not.toMatch(privateKeys);
+          expect(html).not.toMatch(dashes);
+          expect(html.match(/<tr id=/g)).toHaveLength(stats.length);
+        }
+        const html = page(data.slug, locale);
         expect(dataSchemas(data)).toMatchObject([
           { "@type": "BreadcrumbList" },
           {
             "@type": "Dataset",
+            license: DATA_LICENSE,
+            image: absoluteUrl(`/og${data.slug}.jpg`),
             distribution: extensions.map((ext) => ({
               "@type": "DataDownload",
               contentUrl: absoluteUrl(downloadUrl(data, ext)),
@@ -306,7 +323,20 @@ for (const locale of ["fr", "en"]) {
           const body = await response.text();
           expect(body).not.toMatch(privateKeys);
           expect(body).not.toMatch(dashes);
-          if (ext === "json") expect(JSON.parse(body)).toEqual(data);
+          if (ext === "json") {
+            expect(JSON.parse(body)).toEqual({
+              ...data,
+              jsonLd: dataset.jsonLd,
+              license: DATA_LICENSE,
+            });
+          }
+          if (ext === "md") {
+            const header = body.split("\n---\n")[0].split("\n");
+            expect(header).toContain(
+              "license: " + JSON.stringify(dataset.jsonLd.datasetLicense),
+            );
+            expect(header).toContain("dataLicense: " + JSON.stringify(DATA_LICENSE));
+          }
         }
         if (stats.every((s) => "blendedPrice" in s)) {
           expect(stats).toHaveLength(18);
@@ -315,8 +345,15 @@ for (const locale of ["fr", "en"]) {
           );
           expect(datasetToMarkdown(data)).toContain("ARC-AGI-2 (%)");
           expect(stats.filter((s) => s.paretoFrontierWeak)).toHaveLength(7);
-          expect(html.match(/role="button"/g)).toHaveLength(18);
-          expect(html.match(/tabindex="0"/gi)).toHaveLength(18);
+          // Every model is a button, and the plot is one stop of the Tab key.
+          expect(marks(html, "studio").sort()).toEqual(
+            stats.map((s) => s.id).sort(),
+          );
+          const buttons = band(html, "studio").match(
+            /<button[^>]*data-mark="[^>]*>/g,
+          )!;
+          expect(buttons).toHaveLength(18);
+          expect(buttons.filter((b) => /tabindex="0"/i.test(b))).toHaveLength(1);
           const points =
             html.match(/<polyline[^>]*points="([^"]+)"/)?.[1].split(" ") ?? [];
           expect(points).toHaveLength(7);
@@ -324,40 +361,26 @@ for (const locale of ["fr", "en"]) {
           expect(prices).toEqual([...prices].sort((a, b) => a - b));
           expect(html).toContain(
             locale === "fr"
-              ? "(3 x entrée + sortie) / 4"
-              : "(3 x input + output) / 4",
+              ? "(3 x prix en entrée + prix en sortie) / 4"
+              : "(3 x input price + output price) / 4",
           );
-          expect(comparableHighlights(highlights(data))).toEqual([]);
           return;
         }
-        const preview = previewStats(stats);
-        expect(preview).toHaveLength(4);
-        if (dataset === dataFor(locale).pricing) {
-          expect(
-            preview.every((s) => apiPrice(s) && s.unit === "USD / 1M tokens"),
-          ).toBeTrue();
-          expect(preview[0].valueOutput).toBe(40);
-          expect(preview[3].valueOutput).toBe(0.5);
-        } else if (data.slug.endsWith("/coding-agents")) {
-          expect(
-            preview.every((s) => metric(s) === "Terminal-Bench 4.1"),
-          ).toBeTrue();
-          const euros = stats.filter((s) => s.unit === "EUR / an");
-          expect(euros).toHaveLength(2);
-          for (const s of euros) {
-            expect(monthlyUsd(s)).toBeFalse();
-            expect(
-              html
-                .split(locale === "fr" ? "Hors échelle" : "Off scale")[1]
-                .split("</section>")[0],
-            ).toContain(s.figure);
-            expect(html).not.toContain('id="' + s.id + '-desc"');
+        if (data.slug.endsWith("/coding-agents")) {
+          const yearly = stats.filter((s) => s.unit === "EUR / an");
+          expect(yearly).toHaveLength(2);
+          const off = html
+            .split(locale === "fr" ? "Hors échelle" : "Off scale")[1]
+            .split("</section>")[0];
+          // A yearly price and a free plan have no place on a scale of paid months.
+          const drawn = marks(html, "prix-individuels");
+          const plans = data.chapters.find((c) => c.id === "prix-individuels")!;
+          for (const s of plans.stats as Stat[]) {
+            const apart = yearly.includes(s) || !/[1-9]/.test(s.figure);
+            expect(monthlyUsd(s)).toBe(s.unit === "USD / mois" && s.valueInput! > 0);
+            expect(drawn.some((id) => id.startsWith(s.id))).toBe(!apart);
+            expect(off.includes(s.figure)).toBe(apart);
           }
-        } else {
-          expect(new Set(preview.map((s) => s.unit)).size).toBe(1);
-          expect(new Set(preview.map(metric)).size).toBe(1);
-          if (stats.some((s) => s.kind === "index"))
-            expect(preview.every((s) => s.kind === "index")).toBeTrue();
         }
       },
     );

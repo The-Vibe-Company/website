@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { emWidth } from "./FitText";
+import { emWidth } from "@/lib/em-width";
 
 // Widths of each line at 1em in Geist ExtraBold, kerning included, measured in
 // Chrome with canvas measureText at 1000px.

@@ -525,17 +525,25 @@ Do not mix many radii in one view. If a surface is a card, square is the default
 
 ### Data Hub
 
-Use tabular numerals, thin rules and regular table cells. Group charts in raised ink panels above a dense paper explorer. Switch to cards below 1024 px. Use 180 ms ease-out feedback with reduced motion support. Pair each provider color with a distinct marker. The following pairs give ink and paper colors in that order.
+The Data pages are an observatory: ink, warm paper (#F4F3EF there), Geist Mono readings and one orange. A figure is never typed in a component. Copy and charts ask for a row by its id, so the page shows what the JSON holds or the build stops. An amount keeps the currency its row names in `unit`, which may differ between the French and the English file: Intl writes it for the language of the page (103 €, $100), nothing converts it, and two currencies never share an axis.
 
-- OpenAI uses a filled circle (#34D399, #047857).
-- Anthropic uses a filled square (#F27313, #B44700).
-- Google uses a filled diamond (#60A5FA, #1D4ED8).
-- xAI uses an upward triangle (#F4F3EF, #18181B).
-- DeepSeek uses a ring (#A78BFA, #6D28D9).
-- Moonshot AI uses a downward triangle (#FBBF24, #92400E).
-- Mistral AI uses an outlined square (#FB7185, #BE123C).
-- GitHub uses an outlined diamond (#38BDF8, #0369A1).
-- Other providers use a neutral circle (#A1A1AA, #52525B).
+Colour says what matters, never who. In any chart the mark the sentence is about is orange (#F27313 on ink, #DD5C05 on paper), what it is compared with is blue (#4F8FE8 on ink, #2F6FD6 on paper) and everything else is grey. Text keeps the text tokens; orange words use #F27313 on ink and #B44700 on paper. A provider is a marker shape, the same on every page: OpenAI a disc, Anthropic a square, Google a diamond, xAI a triangle up, Moonshot AI a triangle down, DeepSeek a ring, Mistral AI an open square, GitHub an open diamond, Meta an open triangle, Qwen a star, Z.ai a cross. A provider without one gets the disc.
+
+The hub opens on a dial of every verified figure, one ray per row, that the search lights up as one types; the same sectors fold into a table at the foot of the screen. The figure in hand is read inside the disc, phones included: a short one large, a long one smaller and on more lines that follow the circle, never cut and never under 10px. Under it the datasets are equal modules on one strict grid, one, two or three columns with shared 1px seams and registration marks where they meet: a mono file name, a wire drawing of the dataset, its title, one large reading, its exports.
+
+A dataset opens on one screen that gives a room each to the sole headline, in large tight display type, to a drawing of its own rows, thin chalk lines with a single orange one, and to one dominant figure that hangs from a point of the drawing. They stand side by side on a wide screen and one under the other on a phone, where they share the first screen. No line of the drawing runs behind the headline or behind the figure. The four readings under it link to their rows. No part of that screen is empty and no part of it waits for a script.
+
+Then bands alternate ink and paper from the first to the last, one chapter each. A chapter states its question, then sets the figure that answers it as large as the column allows, an outline that fills as it is read, over a hairline whose orange part is the share it stands for. A comb under it shows which rows of the dataset the chapter covers.
+
+A plate is a framed figure with ticks at its corners, a letter, a title that says what to read, the chart, a table folded beneath it that writes every number of the drawing, then the sources and the date. The small texts of a chart (axis marks, legends, sources) show at 12px on a desktop and 11px on a phone, inside a drawing as beside it, never less. Every mark takes the keyboard and shows a tooltip, a control changes what is compared, and a chart that is wider than a phone scrolls in its own frame. Off-scale rows are listed apart, never drawn on an axis that cannot hold them. A drawing that only simulates a scenario says so.
+
+The releases page is a timeline at the scale of a day: proprietary models on one side of the spine, open weights on the other, each marker at its exact date. Cards that would touch step aside and keep an arm to their marker. The filters float at the foot of the screen, are plain checkboxes read by the stylesheet and work without a script. A phone runs the same list down one side.
+
+The explorer takes the full width: search, filters, sorting on several columns, a tray that compares two or three rows side by side. On a phone the subject column stays put while the values scroll under a thumb. The method closes the page as a notebook: numbered protocol, indexed sources, dated log, exports, licence.
+
+Motion explains and then stops: a plate sweeps in once, a figure fills once, a release fades in on a wide screen. With reduced motion everything is in its final state from the start. On hover a line, a tone or a marker answers; cards and buttons never move.
+
+Everything is drawn on the server, charts included, and the code of a chart loads once the page is idle or the reader moves; if it never comes, the drawing stays. Bands far from the screen are laid out late, so the first screen owes nothing to the length of the page. A new chart goes through the same three steps: markup on the server, its table, then its script.
 
 Primary CTAs are paper slabs on ink: dark Geist text at medium weight, 52px tall in content (44px in the nav), 2px corners, and a right arrow when action-oriented that nudges right on hover while the slab dims to soft paper. A secondary action next to one is an underlined paper text link, never a second slab. Outline buttons, where a page needs one, are ink with a strong rule that turns paper on hover.
 

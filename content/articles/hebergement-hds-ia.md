@@ -27,6 +27,8 @@ Ce guide traite d'achat et d'architecture : **quel hébergement HDS choisir, et 
 
 Dans le périmètre HDS, ou derrière une pseudonymisation faite avant l'appel. Trois montages existent. Chacun déplace ce que vous devez vérifier.
 
+Pour héberger le modèle en interne, vérifiez les [besoins en GPU des modèles open-weight](/fr/data/modeles-open-weight).
+
 | Option | Où passent prompts et réponses | Ce qu'il faut vérifier | Quand la choisir | Limite |
 |---|---|---|---|---|
 | Modèle open source auto-hébergé dans le périmètre HDS (GPU chez l'hébergeur certifié, ou environnement HDS déjà en place chez le client) | Ils restent dans le périmètre HDS. | Le GPU et les services autour (Kubernetes, object storage, registry) sont-ils tous dans le périmètre certifié ? Qui administre le modèle (activité 5) ? | Le prompt ou le contexte contient des données de santé en clair, et vous voulez garder la main sur le modèle. | Si vous (ou votre prestataire) administrez le modèle, un cloud certifié sur 1 à 4 ne couvre pas l'activité 5. |
@@ -65,6 +67,8 @@ Les activités ne s'empilent pas comme des « niveaux ». Chaque hébergeur choi
 ## Que change le référentiel HDS 2024 pour l'hébergement d'une IA ?
 
 Il ajoute quatre exigences de souveraineté, dont le stockage des données de santé dans l'EEE et une cartographie publique des transferts hors EEE. Côté achat, exigez la v2.
+
+Les [chiffres de l’IA souveraine](/fr/data/ia-souveraine) couvrent aussi les offres qualifiées SecNumCloud.
 
 La version révisée du référentiel a été publiée au Journal officiel le 16 mai 2024 ([communiqué ANS](https://esante.gouv.fr/espace-presse/publication-au-journal-officiel-du-referentiel-de-certification-hds-souverainete-des-donnees-et-ameliorations-du-referentiel)) :
 

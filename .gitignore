@@ -48,3 +48,9 @@ next-env.d.ts
 
 # screenshots
 /screenshots
+
+# data hub watch: runtime state and reports stay on the machine that runs it
+/scripts/data-hub-watch/state/
+/scripts/data-hub-watch/reports/
+__pycache__/
+*.py[cod]

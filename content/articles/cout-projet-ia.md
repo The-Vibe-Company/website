@@ -38,6 +38,8 @@ Soumettez le même incident à chaque prestataire. Le CRM enregistre le devis. L
 
 Le **build** comprend la préparation des données, les connecteurs, les règles métier et les premiers tests. Le **run** couvre les appels API, l'hébergement, la maintenance des connecteurs et le temps de contrôle humain.
 
+La [répartition des coûts des projets IA](/fr/data/cout-projet-ia) aide à chiffrer chaque poste.
+
 Suivez un devis jusqu'à sa validation. L'agent lit la demande, interroge le catalogue et transmet les résultats au modèle. Une référence manque ? L'agent peut relancer la recherche. À chaque passage, le modèle relit du contexte et génère une réponse. Même une réponse courte peut coûter cher si le fournisseur facture les tokens de raisonnement en sortie.
 
 Les tarifs API de décembre 2026 s'expriment en dollars par million de tokens. Pour examiner des clauses contradictoires avec [Claude Opus 5.6](https://platform.claude.com/docs/en/about-claude/pricing), comptez 4 $ en entrée et 20 $ en sortie. Pour rédiger une proposition avec Claude Sonnet 5.6, comptez 2 $ en entrée et 10 $ en sortie.

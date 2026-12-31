@@ -27,3 +27,152 @@ export function markdownRow(values: (string | number | null)[]) {
     " |"
   );
 }
+
+const NBSP = "\u00a0";
+
+/**
+ * Plain numbers are formatted by hand rather than with Intl: Node and the browser
+ * do not always ship the same French separators, and one different space is a
+ * hydration mismatch on every chart of the page. Thousands take a full space:
+ * the thin one (U+202F) also belongs to Mongolian, a joined script, and browsers
+ * drop the letter spacing of any figure that holds it.
+ */
+export function num(value: number, fr: boolean, min = 0, max = Math.max(min, 2)) {
+  const [int, raw = ""] = Math.abs(value).toFixed(max).split(".");
+  let dec = raw;
+  while (dec.length > min && dec.endsWith("0")) dec = dec.slice(0, -1);
+  return (
+    (value < 0 ? "-" : "") +
+    int.replace(/\B(?=(\d{3})+$)/g, fr ? NBSP : ",") +
+    (dec && (fr ? "," : ".") + dec)
+  );
+}
+
+export type Currency = "USD" | "EUR";
+/** Thousands, millions or billions of a currency. */
+export type Scale = "k" | "M" | "B";
+/** How a row counts an amount: in which currency, and by how many at a time. */
+export type Money = { currency: Currency; scale?: Scale };
+
+/** Short scale of an amount, as each language writes it. */
+export const magnitude = (scale: Scale, fr: boolean) =>
+  fr && scale === "B" ? "Md" : scale;
+
+const NAMED: [Currency, RegExp][] = [
+  ["USD", /\bUSD\b|\$|\bdollars?\b/],
+  ["EUR", /\bEUR\b|€|\beuros?\b/],
+];
+
+/**
+ * The one currency the given words name: the `unit` of some rows, or a sentence
+ * read in one. The files hold no other field for it. None, or two of them, stops
+ * the build: no amount is ever shown in a currency its file does not give, and
+ * two currencies never share an axis.
+ */
+export function currencyOf(...words: string[]): Currency {
+  const found = new Set(
+    words.flatMap((text) => {
+      const named = NAMED.filter(([, name]) => name.test(text));
+      return named.length ? named.map(([currency]) => currency) : [null];
+    }),
+  );
+  const [currency] = found;
+  if (found.size !== 1 || !currency)
+    throw new Error(`Not one currency: ${words.join(" | ")}`);
+  return currency;
+}
+
+/** A currency as a caption says it: "en euros", "in dollars". */
+export const inWords = (currency: Currency, fr: boolean) =>
+  (fr ? "en " : "in ") + (currency === "EUR" ? "euros" : "dollars");
+
+/**
+ * How a `unit` counts the first value of its row, when that value is an amount:
+ * "milliards d'euros" is euros by the billion, "millions MAU / millions $" is
+ * people first.
+ */
+export function moneyOf(unit: string): Money | null {
+  const [first] = unit.split("/");
+  if (!NAMED.some(([, name]) => name.test(first))) return null;
+  return {
+    currency: currencyOf(first),
+    scale: /\b(?:milliards?|billions?|Md)/i.test(first)
+      ? "B"
+      : /\bmillions?\b|\bM ?(?:€|\$|EUR|USD)/.test(first)
+        ? "M"
+        : undefined,
+  };
+}
+
+const formats = new Map<string, Intl.NumberFormat>();
+type Digits = { min?: number; max?: number };
+
+/**
+ * An amount cut where its language cuts it: "8,00" then "$" in French, "$" then
+ * "8.00" in English. Intl sets the digits and the side of the sign, in the
+ * currency given and never in another. Its spaces become the one `num` uses:
+ * they are all that differs from one runtime to the next.
+ */
+export function amount(
+  value: number,
+  fr: boolean,
+  { currency, scale, min = 2, max = Math.max(min, 2) }: Money & Digits,
+) {
+  const key = [fr, currency, min, max].join();
+  const format =
+    formats.get(key) ??
+    new Intl.NumberFormat(fr ? "fr" : "en", {
+      style: "currency",
+      currency,
+      currencyDisplay: "narrowSymbol",
+      minimumFractionDigits: min,
+      maximumFractionDigits: max,
+    });
+  formats.set(key, format);
+  const parts = format.formatToParts(value);
+  const digit = ({ type }: Intl.NumberFormatPart) =>
+    type === "integer" || type === "fraction";
+  const [from, to] = [parts.findIndex(digit), parts.findLastIndex(digit) + 1];
+  const text = (some: Intl.NumberFormatPart[]) =>
+    some.map((part) => part.value).join("").replace(/\s/g, NBSP);
+  const sign = text(parts.slice(to));
+  return {
+    before: text(parts.slice(0, from)),
+    number: text(parts.slice(from, to)),
+    /** Space between the number and what follows, as the language wants it. */
+    gap: sign.startsWith(NBSP) ? NBSP : "",
+    after: (scale ? magnitude(scale, fr) : "") + sign.replace(NBSP, ""),
+  };
+}
+
+/** "8,00 $" in French, "$8.00" in English; "200 Md€", "€200B" with a scale. */
+export function price(value: number, fr: boolean, options: Money & Digits) {
+  const { before, number, gap, after } = amount(value, fr, options);
+  return before + number + gap + after;
+}
+
+export function percent(value: number, fr: boolean, min = 0, max = 1) {
+  return num(value, fr, min, max) + (fr ? NBSP : "") + "%";
+}
+
+const MONTHS = {
+  fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+
+/** The twelve months, as short as the dates write them. */
+export const monthNames = (fr: boolean) => MONTHS[fr ? "fr" : "en"];
+
+/**
+ * "28 déc. 2026" in French, "Dec 28, 2026" in English. Day, month and year are
+ * read off the ISO string as the file writes them. No Date and no Intl: neither
+ * a time zone, nor a week-based year, nor the runtime can print another year.
+ */
+export function calendarDate(iso: string, fr: boolean) {
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) ?? [];
+  const name = MONTHS[fr ? "fr" : "en"][Number(month) - 1];
+  if (!name) throw new Error(`Not a calendar date: ${iso}`);
+  return fr
+    ? `${Number(day)} ${name} ${year}`
+    : `${name} ${Number(day)}, ${year}`;
+}

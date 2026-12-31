@@ -1,4 +1,4 @@
-import { publicDataFor, extensions, downloadUrl } from "@/lib/data-hub";
+import { DATA_LICENSE, publicDataFor, extensions, downloadUrl } from "@/lib/data-hub";
 import fr from "../../messages/fr.json";
 import en from "../../messages/en.json";
 import { getCustomers } from "@/lib/customers";
@@ -75,6 +75,9 @@ export function buildLlmsTxt(): string {
     const { hub, datasets } = publicDataFor(locale);
     const dataHub = [
       "### Data Hub",
+      locale === "fr"
+        ? `Données sous licence [CC BY 4.0](${DATA_LICENSE}) avec attribution à The Vibe Company.`
+        : `Data licensed under [CC BY 4.0](${DATA_LICENSE}) with attribution to The Vibe Company.`,
       routeListItem(hub.title, absoluteUrl(hub.slug), hub.seoDescription),
       ...datasets.map((page) => {
         const links = extensions.map((ext) =>
