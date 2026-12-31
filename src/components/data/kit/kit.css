@@ -602,6 +602,12 @@
   transform: translateX(-100%);
   margin-left: 2px;
 }
+/* On the smallest phones two long prices would touch at the end of an axis. */
+@media (max-width: 359px) {
+  .dh-rows-axis .dh-track > span {
+    letter-spacing: -0.04em;
+  }
+}
 /* Minor graduations show when the axis itself is wide enough for them. */
 .dh-rows-axis .dh-track,
 .dh-strip-axis,
@@ -830,6 +836,12 @@
   }
   .dh-rows-grid > div {
     grid-column: 2;
+  }
+  /* Nothing stands above the values: the last mark is centred on its line like
+     the others, and keeps clear of the one before it. */
+  .dh-rows-axis .dh-track > span[data-edge="end"] {
+    transform: translateX(-50%);
+    margin-left: 0;
   }
   .dh-track {
     grid-column: 2;

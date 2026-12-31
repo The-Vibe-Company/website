@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { isValidElement, type ComponentProps, type ElementType, type ReactElement } from "react";
 
 import type { TipData } from "@/components/data/kit/core";
-import { Lanes, Scenario } from "@/components/data/live";
+import type { Tick } from "@/components/data/kit/plot";
+import { Lanes, Rows, Scenario } from "@/components/data/live";
 import { parameters } from "@/components/data/figures";
 import { MOMENTS } from "@/components/data/moments";
 import { Fig } from "@/components/data/parts";
@@ -133,6 +134,18 @@ function tips(node: unknown): TipData["rows"] {
   );
 }
 
+/** The axis of the rows as kit.css sets it: its width, then the type of its marks. */
+const PHONE = { room: 235, size: 11, cell: 0.56, inside: true };
+const COMPUTER = { room: 500, size: 12, cell: 0.6, inside: false };
+
+/** Left and right of a mark. The first one, and on a phone the last, stand inside the axis. */
+function printed({ at, text }: Tick, { room, size, cell, inside }: typeof PHONE) {
+  const line = (at * room) / 100;
+  const width = size * (cell * text.length - 0.25 * (text.match(/\s/g)?.length ?? 0));
+  const left = at < 6 ? line - 2 : at > 94 && inside ? line + 2 - width : line - width / 2;
+  return [left, left + width];
+}
+
 for (const locale of locales) {
   const { hub, datasets } = publicDataFor(locale);
   describe(`data stories (${locale})`, () => {
@@ -210,6 +223,20 @@ for (const locale of locales) {
             .filter((label) => stats.some((s) => s.model === label));
           expect(rows.map((s) => s.model)).toEqual(expect.arrayContaining(compared));
         }
+      });
+
+      test(`${data.slug} prints no mark of its rows over the next one`, () => {
+        const over = (marks: Tick[], axis: typeof PHONE) =>
+          marks
+            .slice(1)
+            .filter((mark, i) => printed(mark, axis)[0] < printed(marks[i], axis)[1])
+            .map((mark) => mark.text);
+        const story = STORIES[key](reader(data)).map(({ body, wide }) => [body, wide]);
+        for (const { props } of elements(story, Rows))
+          for (const { ticks } of props.views.flatMap((view) => view.scales)) {
+            expect(over(ticks.filter((mark) => !mark.minor), PHONE)).toEqual([]);
+            expect(over(ticks, COMPUTER)).toEqual([]);
+          }
       });
 
       test(`${data.slug} writes each price in the currency of its file`, async () => {
