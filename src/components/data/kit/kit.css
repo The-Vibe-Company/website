@@ -502,10 +502,10 @@
   color: var(--muted-foreground);
 }
 
-/* Prices over the years: a line per provider, its latest price where it ends */
+/* Prices over the years: a line per provider, its latest model past the axis */
 .dh-history .dh-plot-box {
   --gutter: 3.7rem;
-  /* Past the axis: the prices the lines lead to, then the column of those without a day. */
+  /* Past the axis: the latest prices, then the column of those without a day. */
   --lead: 1.5rem;
   --tags: 9.75rem;
   --strip: 4.5rem;
@@ -534,8 +534,8 @@
   stroke-width: 1;
   opacity: 0.3;
 }
-/* From a past price to its reading: no line goes there. */
-.dh-history .dh-canvas path[data-past] {
+/* From a model to its label, where its line does not go. */
+.dh-history .dh-canvas path[data-tie] {
   stroke-width: 1;
   stroke-dasharray: 1 4;
 }
@@ -550,7 +550,7 @@
 .dh-history .dh-dot[data-off] {
   opacity: 0.3;
 }
-/* Where a line stops: a halo around the mark. */
+/* The latest model of a provider: a halo around the mark. */
 .dh-history .dh-dot[data-ring] {
   z-index: 3;
 }
@@ -621,6 +621,16 @@
   width: 9px;
   height: 9px;
 }
+/* The lowest price to date, once every label has the room. */
+.dh-history-end small {
+  display: none;
+  font-size: var(--small);
+  color: var(--soft-foreground);
+}
+.dh-history-end em {
+  display: none;
+  font-style: normal;
+}
 /* A price without a day, once picked, on the side of its column. */
 .dh-history-end[data-loose] {
   left: auto;
@@ -660,20 +670,31 @@
 .dh-history .dh-tip[data-beyond] {
   right: calc(1.4rem - var(--tags) - var(--strip) * (var(--x) - 100) / 100);
 }
+/* The model beside its price leaves a line for the lowest one. */
+@container (min-width: 49rem) {
+  .dh-history .dh-plot-box {
+    --tags: 14rem;
+  }
+  .dh-history-end {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+  .dh-history-end small {
+    display: block;
+    grid-column: 1 / -1;
+  }
+  .dh-history-end[data-loose] b {
+    order: 1;
+  }
+}
 @container (min-width: 60rem) {
   .dh-history .dh-plot-box {
     --lead: 1.75rem;
     --tags: 15rem;
   }
   .dh-history-end {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transform: translateY(50%);
     font-size: 0.8125rem;
-  }
-  .dh-history-end[data-loose] {
-    flex-direction: row-reverse;
   }
 }
 /* A phone leaves the brand out of a long name: the colour tells it. */
@@ -713,7 +734,11 @@
   .dh-history :is(.dh-history-end, .dh-dot > span) i {
     display: none;
   }
-  /* The sign and the price, the model under them: no box, nothing touches. */
+  .dh-history-end :is(small, em) {
+    display: inline;
+  }
+  /* The sign and the price, the model under them, then the lowest price: no box,
+     nothing touches. */
   .dh-history-end {
     gap: 0.1rem;
     padding-left: 0.2rem;
@@ -738,10 +763,14 @@
   .dh-history-end[data-loose] {
     padding-left: 0;
   }
-  .dh-history-end > span {
+  .dh-history-end > :is(span, small) {
     max-width: calc(var(--tags) - var(--lead) - 0.2rem);
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .dh-history-end small {
+    letter-spacing: -0.03em;
+    color: var(--muted-foreground);
   }
   /* On top of the prices too: a tooltip needs the whole width. */
   .dh-history .dh-tip:is([data-h], [data-beyond]) {

@@ -363,17 +363,27 @@ for (const locale of locales) {
     };
     /** A name at the end of a line: its brackets are in the tooltip and the table. */
     const plain = ({ row }: Point) => row.model.replace(/ \(.*\)$/, "");
+    /** Letters as wide as in a browser, in ems: "M4" takes 16px there and "4o-mini" 39, at 11px. */
+    const wide = (text: string) =>
+      [...text].reduce((sum, c) => sum + (/[MWm]/.test(c) ? 9.7 : /[ilj.,:\s]/.test(c) ? 3 : /[trf-]/.test(c) ? 4 : /[A-Zw]/.test(c) ? 7.8 : 6.3), 0) / 11;
     /** What is written past the end of the axis, from the first line to the last. */
     const readings = (html: string) =>
-      [...html.matchAll(/<span aria-hidden="true" class="dh-history-end" ([^>]*)style="--y:([\d.]+)">(.*?)<\/span><\/span>/g)].map(
-        ([, traits, y, words]) => ({
+      [
+        ...html.matchAll(
+          /<span aria-hidden="true" class="dh-history-end" ([^>]*)style="--y:([\d.]+)">(<b>.*?<\/b><span>.*?<\/span>)(?:<small>(.*?)<\/small>)?<\/span>/g,
+        ),
+      ].map(([, traits, y, first, second = ""]) => {
+        const text = (words: string) => decoded(words.replace(/<\/b>/g, " ").replace(/<[^>]+>/g, ""));
+        // A phone leaves out what stands between <i> tags, and alone shows <em>.
+        const phone = (words: string) => text(words.replace(/<i>.*?<\/i>/g, ""));
+        return {
           traits,
           y: Number(y),
-          text: decoded(words.replace(/<\/b>/g, " ").replace(/<[^>]+>/g, "")),
-          // A phone leaves out what stands between <i> tags.
-          phone: decoded(words.replace(/<i>.*?<\/i>/g, "").replace(/<[^>]+>/g, "|")).split("|").filter(Boolean),
-        }),
-      );
+          text: text(first),
+          second: text(second.replace(/<em>.*?<\/em>/g, "")),
+          phone: [...first.split("</b>"), second].map(phone).filter(Boolean),
+        };
+      });
 
     type Field = "valueInput" | "valueOutput";
     /** The days a provider goes lower than ever, read off the spreadsheet, and who does it. */
@@ -395,6 +405,20 @@ for (const locale of locales) {
             .map(({ id }) => id),
         }));
     };
+    /** The latest model of a provider by the days of the spreadsheet alone, the dearest of a day. */
+    const latestOf = (provider: string) =>
+      parseCsv(file(PRICES, "history.csv"))
+        .filter((line) => line.provider === provider && line.effective_date)
+        .toSorted(
+          (a, b) =>
+            a.effective_date.localeCompare(b.effective_date) ||
+            Number(a.input_usd_per_1m) + Number(a.output_usd_per_1m) -
+              Number(b.input_usd_per_1m) - Number(b.output_usd_per_1m),
+        )
+        .at(-1)!;
+    const pointOf = (id: string) => chart.points.find(({ row }) => row.id === id)!;
+    const written = (value: number) =>
+      price(value, locale === "fr", { currency: chart.currency, min: 2, max: 3 });
     /** Level until the day of a lower price, straight down to it, then on to the end of the axis. */
     const stepPath = (provider: string, key: Field, domain: Parameters<typeof project>[1]) =>
       stepsOf(provider, key)
@@ -414,29 +438,89 @@ for (const locale of locales) {
           const html = render(<History {...chart} measures={view} />, locale);
           const paths = [...canvas(html).matchAll(/<path data-tone="([^"]+)" d="([^"]+)"/g)];
           expect(paths).toHaveLength(chart.groups.length);
-          const written = readings(html);
-          expect(written).toHaveLength(chart.groups.length);
-          chart.groups.forEach(({ key: provider, tone }, i) => {
+          for (const { key: provider, tone } of chart.groups)
             expect(paths.filter(([, of]) => of === tone).map(([, , d]) => d)).toEqual([
               stepPath(provider, key, scales[0].domain),
             ]);
-            // At its end, on the right, the last step: the price, and a model that set it.
-            const { value, ids } = stepsOf(provider, key).at(-1)!;
-            const amount = price(value, locale === "fr", { currency: chart.currency, min: 2, max: 3 });
-            expect(ids.map((id) => `${amount} ${plain(chart.points.find(({ row }) => row.id === id)!)}`)).toContain(
-              written[i].text,
-            );
-            expect(written[i].traits).toBe(`data-tone="${tone}" `);
-            // A phone names it too, in the 61px of its column.
-            expect(written[i].phone).toHaveLength(2);
-            expect(written[i].phone[1].length * 6).toBeLessThanOrEqual(61);
-          });
-          const heights = written.map(({ y }) => y).toSorted((a, b) => a - b);
-          expect(heights[0]).toBeGreaterThanOrEqual(6);
-          for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
         }
       // More than one provider went down more than once: a line of one level says nothing.
       expect(chart.groups.filter(({ key }) => stepsOf(key, "valueOutput").length > 2).length).toBeGreaterThan(2);
+    });
+
+    test("name the latest model of each provider on the right, its current price first, whatever the lines", () => {
+      const lead = locale === "fr" ? "Plus bas : " : "Lowest: ";
+      for (const raw of [false, true])
+        for (const measures of [chart.measures, chart.measures.toReversed()])
+          // The log axis, then the linear one, where the prices of today crowd.
+          for (const scale of [0, 1]) {
+            const view = measures.map((m) => ({ ...m, scales: [m.scales[scale]] }));
+            const { key } = view[0];
+            const html = render(<History {...chart} measures={view} raw={raw} />, locale);
+            const labels = readings(html);
+            expect(labels).toHaveLength(chart.groups.length);
+            chart.groups.forEach(({ key: provider, tone }, i) => {
+              const { id, ...line } = latestOf(provider);
+              const latest = pointOf(id);
+              // A price of today, the one of the page and of the spreadsheet.
+              expect(latest.row.kind).toBe("api");
+              expect(latest.row[key]).toBe(Number(line[key === "valueInput" ? "input_usd_per_1m" : "output_usd_per_1m"]));
+              const label = labels[i];
+              expect(label.text).toBe(`${written(latest.row[key]!)} ${plain(latest)}`);
+              // Filled in the colour of the provider: an outline is for past prices.
+              expect(label.traits).toBe(`data-tone="${tone}" `);
+              // A ring on its mark, then a line of its own to the label: never the end of the steps.
+              expect(new RegExp(`<button[^>]*data-mark="${id}"[^>]*>`).exec(html)![0]).toContain('data-ring="true"');
+              expect(canvas(html)).toContain(
+                `<path data-tone="${tone}"${raw ? "" : ' data-tie="true"'} d="M${spot(html, latest).at}H100"`,
+              );
+              if (raw) return expect(label.second).toBe("");
+              // Under it the lowest price to date, and the model that set it if it is another.
+              const { value, ids } = stepsOf(provider, key).at(-1)!;
+              const by = ids.map((one) => (one === id ? "" : `, ${plain(pointOf(one))}`));
+              expect(by.map((name) => lead + written(value) + name)).toContain(label.second);
+              // It holds beside the column of the prices without a day: 196px at 12px, about
+              // 5.2 a letter.
+              expect(label.second.length * 5.4).toBeLessThanOrEqual(196);
+              expect(label.phone.at(-1)).toBe(`Min. ${written(value)}`);
+            });
+            expect(html.match(/data-ring="true"/g)).toHaveLength(chart.groups.length);
+            // On the shortest plots, 400px then 500 on a phone, two lines take 34px and
+            // three 40. The lowest label ends above the axis.
+            const heights = labels.map(({ y }) => y).toSorted((a, b) => a - b);
+            expect(heights[0]).toBeGreaterThanOrEqual(7);
+            expect(heights.at(-1)!).toBeLessThanOrEqual(100);
+            for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(8.99);
+            // On a phone they stand past a lane kept for the stems, in a column of 61px: 11px
+            // of mono takes 6.6 a character after a sign of 12, of sans about 6. The lowest
+            // price is set 0.03em tighter.
+            for (const { phone } of labels) {
+              const [amount, name, low = ""] = phone;
+              expect(amount.trim().length * 6.6 + 12).toBeLessThanOrEqual(61);
+              expect(name.length * 6).toBeLessThanOrEqual(61);
+              expect((wide(low) - 0.03 * low.length) * 11).toBeLessThanOrEqual(61);
+            }
+          }
+    });
+
+    test("leave the lowest price out as soon as one label has no room for it", () => {
+      // The generations of the prices without a day write these in the column too.
+      const loose = chart.points.filter((point) => !dayAt(point));
+      const views = [[], ["GPT-4"], ["GPT-4", "Claude 4", "Claude 5"], [...new Set(loose.map(({ of }) => of))], everyone];
+      const counts = views.map((start) => {
+        const labels = readings(render(<History {...chart} start={start} />, locale));
+        const dated = labels.filter(({ traits }) => !traits.includes("data-loose"));
+        const heights = labels.map(({ y }) => y).toSorted((a, b) => a - b);
+        const gap = Math.min(100, ...heights.slice(1).map((y, i) => y - heights[i]));
+        // All of them or none, and never on a price without a day.
+        const seconds = labels.filter(({ second }) => second);
+        expect([0, dated.length]).toContain(seconds.length);
+        for (const { traits } of seconds) expect(traits).not.toContain("data-loose");
+        expect(gap).toBeGreaterThanOrEqual(seconds.length ? 8.99 : 7.99);
+        expect(heights[0]).toBeGreaterThanOrEqual(seconds.length ? 7 : 6);
+        return seconds.length;
+      });
+      expect(counts[0]).toBe(chart.groups.length);
+      expect(counts[1]).toBe(1);
     });
 
     test("keep every line to the prices of one provider, in the order of the days", () => {
@@ -521,42 +605,6 @@ for (const locale of locales) {
       }
     });
 
-    test("write the current price of each latest model on the chart, among the raw prices", () => {
-      const fr = locale === "fr";
-      const currency = chart.currency;
-      for (const measures of [chart.measures, chart.measures.toReversed()])
-        for (const scales of [0, 1]) {
-          // The log axis, then the linear one, where the prices of today crowd.
-          const view = measures.map((m) => ({ ...m, scales: [m.scales[scales]] }));
-          const html = render(<History {...chart} measures={view} raw />, locale);
-          const written = readings(html);
-          expect(written).toHaveLength(chart.groups.length);
-          chart.groups.forEach(({ key, tone }, i) => {
-            const latest = dated(key).at(-1)!;
-            const amount = price(latest.row[measures[0].key]!, fr, { currency, min: 2, max: 3 });
-            expect(written[i].text).toBe(`${amount} ${plain(latest)}`);
-            // Filled in the colour of the provider: an outline is for past prices.
-            expect(written[i].traits).toBe(`data-tone="${tone}" `);
-            const ring = new RegExp(`<button[^>]*data-mark="${latest.row.id}"[^>]*>`).exec(html)![0];
-            expect(ring).toContain('data-ring="true"');
-          });
-          expect(html.match(/data-ring="true"/g)).toHaveLength(chart.groups.length);
-          // On the shortest plot, 430px, a price and its model take 32px. The lowest
-          // one stays above the axis.
-          const heights = written.map(({ y }) => y).toSorted((a, b) => a - b);
-          expect(heights[0]).toBeGreaterThanOrEqual(6);
-          expect(heights.at(-1)!).toBeLessThanOrEqual(100);
-          for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
-          // On a phone they stand past a lane kept for the stems, in a column of 61px: 11px
-          // of mono takes 6.6 a character after a sign of 12, of sans about 6.
-          for (const { phone } of written) {
-            const [amount, name] = phone;
-            expect(amount.length * 6.6 + 12).toBeLessThanOrEqual(61);
-            expect(name.length * 6).toBeLessThanOrEqual(61);
-          }
-        }
-    });
-
     test("offer each generation as a filter, on the line of its provider", () => {
       const html = render(<History {...chart} />, locale);
       const [filters] = html.split('<div class="dh-picks-rows">')[1].split('<div class="dh-plot');
@@ -600,33 +648,39 @@ for (const locale of locales) {
       }
       // The last price of each: past for GPT-4, on an outline, current for Claude. Then
       // the models picked that have no day, beside their column.
-      const written = readings(html);
+      const labels = readings(html);
       const loose = chart.points.filter((point) => start.includes(point.of) && !dayAt(point));
       expect(loose.length).toBeGreaterThan(0);
       const last = dated("OpenAI").findLast(({ of }) => of === "GPT-4")!;
-      expect(written.map(({ traits }) => traits)).toEqual([
+      expect(labels.map(({ traits }) => traits)).toEqual([
         'data-tone="openai" data-past="true" ',
         'data-tone="anthropic" ',
         ...loose.map(() => 'data-tone="anthropic" data-loose="true" '),
       ]);
-      expect(written[0].text).toEndWith(` ${plain(last)}`);
-      for (const point of loose) expect(written.some(({ text }) => text.endsWith(` ${plain(point)}`))).toBe(true);
-      const heights = written.map(({ y }) => y).toSorted((a, b) => a - b);
+      expect(labels[0].text).toEndWith(` ${plain(last)}`);
+      for (const point of loose) expect(labels.some(({ text }) => text.endsWith(` ${plain(point)}`))).toBe(true);
+      const heights = labels.map(({ y }) => y).toSorted((a, b) => a - b);
       for (const [i, y] of heights.slice(1).entries()) expect(y - heights[i]).toBeGreaterThanOrEqual(7.99);
       // The course of every provider stays behind, as a hairline.
       expect(html.match(/data-back="true"/g)).toHaveLength(chart.groups.length);
-      // On the steps, a line starts again from the generations picked: their lowest price.
+      // On the steps, a line starts again from the generations picked. Same labels, and
+      // under each the lowest price of these generations.
       const steps = render(<History {...chart} start={start} />, locale);
       expect(steps.match(/data-back="true"/g)).toHaveLength(chart.groups.length);
-      const ends = readings(steps).filter(({ traits }) => !traits.includes("data-loose"));
-      expect(ends.map(({ text }) => text)).toEqual(
-        ["OpenAI", "Anthropic"].map((provider) => {
+      const ends = readings(steps);
+      expect(ends.map(({ traits, text }) => [traits, text])).toEqual(
+        labels.map(({ traits, text }) => [traits, text]),
+      );
+      const lead = locale === "fr" ? "Plus bas : " : "Lowest: ";
+      expect(ends.map(({ second }) => second)).toEqual([
+        ...["OpenAI", "Anthropic"].map((provider) => {
           const own = dated(provider).filter(({ of }) => start.includes(of));
           const least = Math.min(...own.map(({ row }) => row.valueOutput!));
-          const amount = price(least, locale === "fr", { currency: chart.currency, min: 2, max: 3 });
-          return `${amount} ${plain(own.find(({ row }) => row.valueOutput === least)!)}`;
+          const by = own.find(({ row }) => row.valueOutput === least)!;
+          return lead + written(least) + (by === own.at(-1) ? "" : `, ${plain(by)}`);
         }),
-      );
+        ...loose.map(() => ""),
+      ]);
     });
 
     test("pick and let go one generation, or all those of a provider", () => {
@@ -680,9 +734,6 @@ for (const locale of locales) {
         { at: "side", width: 413, height: 430, font: 13, line: 13, ring: 11 },
         { at: "narrow", width: 121, height: 500, font: 11, line: 11, ring: 8 },
       ];
-      // Letters as wide as in a browser: "M4" takes 16px there and "4o-mini" 39, at 11px.
-      const wide = (text: string) =>
-        [...text].reduce((sum, c) => sum + (/[MWm]/.test(c) ? 9.7 : /[ilj.,\s]/.test(c) ? 3 : /[trf-]/.test(c) ? 4 : /[A-Zw]/.test(c) ? 7.8 : 6.3), 0) / 11;
       const views = [false, true].flatMap((raw) =>
         [chart.measures, chart.measures.toReversed()].flatMap((measures) =>
           [0, 1].flatMap((scale) =>
@@ -739,8 +790,10 @@ for (const locale of locales) {
             expect(dots.filter((dot) => dot.id !== id && under([dot.cx, dot.cy], dot.r)).map((dot) => dot.id)).toEqual([]);
             expect(names.filter((o) => o.id !== id && o.x < x + w && x < o.x + o.w && o.y < y + line && y < o.y + line)).toEqual([]);
           }
-          // From the start, on the log axis, several have a place of their own.
-          const least = at === "side" ? (raw ? 4 : 3) : raw ? 2 : 4;
+          // From the start, on the log axis, several have a place of their own. The latest
+          // models are not among them: the column on the right names them.
+          for (const { id } of names) expect(chart.groups.map(({ key }) => latestOf(key).id)).not.toContain(start.length ? "" : id);
+          const least = at === "side" ? (raw ? 4 : 2) : raw ? 2 : 3;
           if (!start.length && !scale) expect(names.length).toBeGreaterThanOrEqual(least);
         }
           }
@@ -759,9 +812,8 @@ for (const locale of locales) {
       for (const { row } of chart.points) expect(text).toContain(`aria-label="${row.model} (${row.provider})`);
       for (const { key } of chart.groups) {
         expect(text).toContain(`d="${stepPath(key, "valueOutput", chart.measures[0].scales[0].domain)}"`);
-        const { ids } = stepsOf(key, "valueOutput").at(-1)!;
-        const holders = ids.map((id) => plain(chart.points.find(({ row }) => row.id === id)!));
-        expect(holders.some((name) => text.includes(`<span>${name}</span>`))).toBe(true);
+        const latest = pointOf(latestOf(key).id);
+        expect(text).toContain(`${written(latest.row.valueOutput!)}</b><span>${plain(latest)}</span><small>`);
       }
       const table = html.split("<table>")[1];
       for (const s of [...past, ...current]) {

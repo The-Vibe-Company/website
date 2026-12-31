@@ -135,8 +135,8 @@ export function priceHistory(r: Reader): Section {
                   "Without a date, it stands to the right, off the axis. ",
                 )}
               {t(
-                "La ligne d’un fournisseur suit son prix le plus bas à date : elle descend d’une marche à chaque nouveau plancher. Au bout sont écrits ce prix et le modèle qui l’a fixé. Choisissez une ou plusieurs générations pour les comparer.",
-                "A provider’s line follows its lowest price to date: it goes down one step at each new low. That price is written at its end, with the model that set it. Pick one or more generations to compare them.",
+                "La ligne d’un fournisseur suit son prix le plus bas à date : elle descend d’une marche à chaque nouveau plancher. À droite se lisent le dernier modèle de chaque fournisseur et son prix actuel, puis le prix le plus bas atteint. Choisissez une ou plusieurs générations pour les comparer.",
+                "A provider’s line follows its lowest price to date: it goes down one step at each new low. On the right stand the latest model of each provider and its current price, then the lowest price reached. Pick one or more generations to compare them.",
               )}
             </>
           }

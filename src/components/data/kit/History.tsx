@@ -54,10 +54,16 @@ const CLOSE: { sides: Side[]; mark: number; slide: true; wider: true } = {
 };
 /** Half the room of a mark that stays in the background, in pixels. */
 const FAINT = 3;
-/** Percent of the height a price takes at the end of its line, its model under it. */
-const LINE = 8;
-/** Where the lowest one stands, for its model to stay above the axis. */
-const FLOOR = 6;
+/**
+ * Percent of the height a label takes past the axis, then where the lowest one stands,
+ * for all of it to stay above the axis: with its second line, else without.
+ */
+const TALL = { gap: 9, floor: 7 };
+const SHORT = { gap: 8, floor: 6 };
+/** Whether so many labels stand one under the other. */
+const fit = (n: number, { gap, floor }: typeof TALL) => n * gap <= 100 - floor;
+/** The longest second line that holds beside the column of those without a day. */
+const SECOND = 36;
 /** Places prices without a day take in turn in their column, so that equal ones both show. */
 const TURNS = [28, 72];
 /** A height, counted from the top as a drawing does. */
@@ -161,11 +167,12 @@ function Picks({
 /**
  * Prices as they were published, day by day. Every mark is a price, and so is
  * every corner of a line. From the start the line of a provider is its lowest price
- * to date: level, then one step down the day it publishes a lower one. Past the end
- * of the axis stand that price and the model that set it.
- * Among the raw prices the line links the first known price of each generation, the
- * dearest when they share a day, then stops at the latest model that has a day: it is
- * ringed, and its price written past the axis, on an outline if it is a past one.
+ * to date: level, then one step down the day it publishes a lower one. Among the raw
+ * prices it links the first known price of each generation, the dearest when they
+ * share a day, then stops at the latest model that has a day.
+ * Either way that latest model is ringed, and past the end of the axis stand its price
+ * and its name, on an outline if it is a past one. The lowest price to date comes under
+ * them, for as long as every label has the room.
  * A price without a day is never given one: it stands in a column of its own,
  * further on, where no line goes.
  */
@@ -240,25 +247,34 @@ export function History({
     const latest = own.at(-1);
     if (!latest) return [];
     const still = own.filter(kept);
-    if (!raw) {
-      const shown = floor(still);
-      return [{ ...group, path: floor(own), shown, last: shown.at(-1), latest }];
-    }
+    const last = still.at(-1);
+    if (!raw) return [{ ...group, path: floor(own), shown: floor(still), last }];
     // One corner a day: sorted by price, the last one, the dearest, takes its place.
     const debuts = own.filter((p) => own.find(({ of }) => of === p.of)!.x === p.x);
     const path = [...new Map([...debuts, latest].map((p) => [p.x, p])).values()];
-    return [{ ...group, path, shown: path.filter(kept), last: still.at(-1), latest }];
+    return [{ ...group, path, shown: path.filter(kept), last }];
   });
   const corners = new Set(lines.flatMap(({ shown }) => shown));
-  // What to name from the start, beside the end of the lines: the landmarks, or the
-  // latest models and the steps down.
-  const milestones = new Set(raw ? drawn.filter((p) => p.landmark) : lines.map(({ latest }) => latest));
-  // The price each line stops at. It is written at its height, or as near as the
-  // others let it be, with the ones that have no day once picked.
+  // What to name first on the plot: the landmarks, or the lowest price of each line.
+  const milestones = new Set(
+    raw ? drawn.filter((p) => p.landmark) : lines.flatMap(({ shown }) => shown.at(-1) ?? []),
+  );
+  // The latest model of each provider, whatever its line does. Its price is written at
+  // its height, or as near as the others let it be, with the ones that have no day once
+  // picked.
   const tags = lines.flatMap(({ last }) => last ?? []);
   const loose = all ? [] : drawn.filter((p) => !p.day && kept(p));
-  const read = (tags.length + loose.length) * LINE > 100 - FLOOR ? tags : [...tags, ...loose];
-  const ends = spread(read.map(({ at }) => at.y), LINE, FLOOR);
+  const read = fit(tags.length + loose.length, SHORT) ? [...tags, ...loose] : tags;
+  const room = fit(read.length, TALL) ? TALL : SHORT;
+  const ends = spread(read.map(({ at }) => at.y), room.gap, room.floor);
+  /** The lowest price of its line, under it, and the model that set it when it is another. */
+  const second = (p: Mark) => {
+    const low = !raw && room === TALL && lines.find(({ last }) => last === p)?.shown.at(-1);
+    if (!low) return null;
+    const [lead, amount] = [fr ? "Plus bas : " : "Lowest: ", low.cells[measure].text];
+    const by = low === p ? "" : `, ${plain(low.name)}`;
+    return { lead, amount, by: (lead + amount + by).length > SECOND ? "" : by };
+  };
 
   const order = sorted.filter(kept).map((p) => p.id);
   const marks = useMarks(order);
@@ -280,7 +296,7 @@ export function History({
   const others = (ring: number) => [
     ...lines.flatMap(({ shown, last }) => [
       raw ? shown.map(({ rest }) => rest) : stairs(shown.map(({ rest }) => rest)),
-      ...(raw && last ? [[last.rest, { x: 100, y: last.rest.y }], [{ ...last.rest, r: ring }]] : []),
+      ...(last ? [[last.rest, { x: 100, y: last.rest.y }], [{ ...last.rest, r: ring }]] : []),
     ]),
     ...drawn
       .filter((p) => p.day && kept(p) && !isNamed(p))
@@ -386,10 +402,15 @@ export function History({
               />
             ) : null,
           )}
-          {raw &&
-            tags.map((p) => (
-              <path key={p.id} data-tone={p.group.tone} data-past={!p.current || undefined} d={`M${spot(p)}H100`} />
-            ))}
+          {/* From the latest model to its label: a line of its own on the steps, dotted. */}
+          {tags.map((p) => (
+            <path
+              key={p.id}
+              data-tone={p.group.tone}
+              data-tie={!raw || !p.current || undefined}
+              d={`M${spot(p)}H100`}
+            />
+          ))}
         </Canvas>
         <div aria-hidden className="dh-history-leads">
           <Canvas>
@@ -399,7 +420,7 @@ export function History({
                 <path
                   key={id}
                   data-tone={group.tone}
-                  data-past={(raw && !current) || undefined}
+                  data-tie={!current || undefined}
                   d={`M0 ${from}C50 ${from} 50 ${to} 100 ${to}`}
                 />
               );
@@ -433,30 +454,41 @@ export function History({
             text={<Cut name={p.name} to={onPhone(p.name, p.short)} />}
             value={p.cells[measure].text}
             label={describe(tip(p))}
-            ring={raw && tags.includes(p)}
+            ring={tags.includes(p)}
             faded={isFaint(p)}
             off={!kept(p)}
           />
         ))}
-        {read.map((p, i) => (
-          <span
-            key={p.id}
-            aria-hidden
-            className="dh-history-end"
-            data-tone={p.group.tone}
-            data-past={(raw && p.day && !p.current) || undefined}
-            data-loose={!p.day || undefined}
-            style={{ "--y": ends[i] } as CSSProperties}
-          >
-            <b>
-              <Glyph shape={p.group.shape} />
-              {p.cells[measure].text}
-            </b>
-            <span>
-              <Cut name={plain(p.name)} to={onPhone(p.name)} />
+        {read.map((p, i) => {
+          const low = second(p);
+          return (
+            <span
+              key={p.id}
+              aria-hidden
+              className="dh-history-end"
+              data-tone={p.group.tone}
+              data-past={(p.day && !p.current) || undefined}
+              data-loose={!p.day || undefined}
+              style={{ "--y": ends[i] } as CSSProperties}
+            >
+              <b>
+                <Glyph shape={p.group.shape} />
+                {p.cells[measure].text}
+              </b>
+              <span>
+                <Cut name={plain(p.name)} to={onPhone(p.name)} />
+              </span>
+              {low && (
+                <small>
+                  <i>{low.lead}</i>
+                  <em>Min. </em>
+                  {low.amount}
+                  {low.by && <i>{low.by}</i>}
+                </small>
+              )}
             </span>
-          </span>
-        ))}
+          );
+        })}
         {active && (
           <>
             <Crosshair {...active.at} xText={active.day} yText={active.cells[measure].text} />
