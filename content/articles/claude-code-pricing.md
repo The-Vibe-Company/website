@@ -59,7 +59,7 @@ You can mix both Team seat types in one team. An example: 7 Standard seats and 3
 
 A seat makes spend predictable. The API makes it proportional to usage. You manage either a ceiling or a meter.
 
-**With a Team seat**, each member gets a usage allowance. According to the [Claude Code cost documentation](https://code.claude.com/docs/en/costs), it resets on a rolling five-hour window and on a weekly window. Its size depends on the seat type. It is shared with Claude chat and Cowork. Anthropic publishes no fixed message count. Usage inside the allowance isn't metered in dollars.
+**With a Team seat**, each member gets a usage allowance. According to the [Claude Code cost documentation](https://code.claude.com/docs/en/costs), it resets on a rolling five-hour window and on a weekly window. Its size depends on the seat type. It is shared with Claude chat and [Cowork](/en/resources/articles/claude-cowork-for-business). Anthropic publishes no fixed message count. Usage inside the allowance isn't metered in dollars.
 
 When a member reaches the limit, they wait for the reset or move to a higher plan. Third option: the admin turns on usage credits, which let members keep working past the allowance at standard API rates. The admin then sets spend limits.
 
@@ -102,7 +102,7 @@ The ceiling is set on the admin side, consumption on the developer side. The set
 1. **Start with a pilot.** Anthropic advises starting with a small group and establishing a baseline before a wider rollout. First step: [install Claude Code for a team](/en/resources/articles/claude-code-installation-teams) on that group's machines. The guide to a [Claude Code enterprise rollout](/en/resources/articles/claude-code-enterprise-rollout) then covers managed settings, permissions and that pilot.
 2. **Set the ceiling on seats.** On Team, the seat allowance is the default ceiling. Once usage credits are on, set spend limits at the organization, group or member level. The spend report then shows estimated spend per user and per model, with a CSV export.
 3. **On the Console, set workspace spend limits.** The Console dashboard shows spend per member.
-4. **Have every developer run `/usage`.** The command shows the session's usage. On a subscription, it also attributes recent usage to skills, subagents, plugins and MCP servers.
+4. **Have every developer run `/usage`.** The command shows the session's usage. On a subscription, it also attributes recent usage to skills, subagents, [plugins](/en/resources/articles/claude-code-plugins) and MCP servers.
 5. **Clear the context with `/clear`** between unrelated tasks. Stale context wastes tokens on every message. `/compact` reads the conversation it summarizes: on a large context, that is a large request. `/clear` costs nothing.
 6. **Switch models with `/model`**, or set the default model in `/config`. For subagents on simple tasks, the docs give `model: haiku`.
 7. **Trim the context.** `/context` shows what is taking up space. `/mcp` lists the configured MCP servers, so you can disable the ones you don't use.

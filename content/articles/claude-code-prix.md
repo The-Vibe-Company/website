@@ -59,7 +59,7 @@ Les deux types de sièges Team se mélangent dans une même équipe. Un exemple 
 
 Un siège rend la dépense prévisible. L'API la rend proportionnelle à l'usage. Vous pilotez soit un plafond, soit un compteur.
 
-**Avec un siège Team**, chaque membre dispose d'une enveloppe d'usage. D'après la [documentation des coûts de Claude Code](https://code.claude.com/docs/en/costs), elle se réinitialise sur une fenêtre glissante de cinq heures et sur une fenêtre hebdomadaire. Sa taille dépend du type de siège. Elle est partagée avec le chat Claude et Cowork. Anthropic ne publie aucun nombre fixe de messages. L'usage à l'intérieur de l'enveloppe n'est pas compté en dollars.
+**Avec un siège Team**, chaque membre dispose d'une enveloppe d'usage. D'après la [documentation des coûts de Claude Code](https://code.claude.com/docs/en/costs), elle se réinitialise sur une fenêtre glissante de cinq heures et sur une fenêtre hebdomadaire. Sa taille dépend du type de siège. Elle est partagée avec le chat Claude et [Cowork](/fr/resources/articles/claude-cowork). Anthropic ne publie aucun nombre fixe de messages. L'usage à l'intérieur de l'enveloppe n'est pas compté en dollars.
 
 Quand un membre atteint la limite, il attend la réinitialisation ou passe à une formule supérieure. Troisième option : l'admin active les usage credits, qui laissent continuer au-delà de l'enveloppe aux tarifs API standard. Il fixe alors des spend limits, des plafonds de dépense.
 
@@ -102,7 +102,7 @@ Le plafond se règle côté administration, la consommation côté développeur.
 1. **Commencez par un pilote.** Anthropic conseille de démarrer avec un petit groupe et d'établir une base de référence avant d'élargir. Première étape : [installer Claude Code](/fr/resources/articles/claude-code-installation) sur les postes du groupe. Le guide pour [déployer Claude Code en entreprise](/fr/resources/articles/deployer-claude-code-entreprise) détaille ensuite les réglages managés, les permissions et ce pilote.
 2. **Fixez le plafond des sièges.** Sur Team, l'enveloppe du siège est le plafond par défaut. En activant les usage credits, posez des spend limits au niveau de l'organisation, du groupe ou du membre. Le rapport de dépense affiche ensuite la dépense estimée par utilisateur et par modèle, avec un export CSV.
 3. **Sur la Console, posez des workspace spend limits.** Le tableau de bord Console affiche la dépense par membre.
-4. **Faites lancer `/usage` par chaque développeur.** La commande affiche l'usage de la session. Sur un abonnement, elle attribue aussi l'usage récent aux skills, aux sous-agents, aux plugins et aux serveurs MCP.
+4. **Faites lancer `/usage` par chaque développeur.** La commande affiche l'usage de la session. Sur un abonnement, elle attribue aussi l'usage récent aux skills, aux sous-agents, [aux plugins](/fr/resources/articles/claude-code-plugin) et aux serveurs MCP.
 5. **Videz le contexte avec `/clear`** entre deux tâches sans rapport. Un contexte périmé gaspille des tokens à chaque message. `/compact` relit la conversation qu'il résume : sur un gros contexte, c'est une grosse requête. `/clear` ne coûte rien.
 6. **Changez de modèle avec `/model`**, ou fixez le modèle par défaut dans `/config`. Pour les sous-agents chargés de tâches simples, la doc indique `model: haiku`.
 7. **Allégez le contexte.** `/context` montre ce qui occupe de la place. `/mcp` liste les serveurs MCP configurés, pour désactiver ceux qui ne servent pas.

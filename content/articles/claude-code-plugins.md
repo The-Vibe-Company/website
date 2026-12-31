@@ -177,7 +177,7 @@ A Claude Code plugin reaches Claude's own surfaces, on terms that change from on
 
 The first is about the tool. In Stan's words, translated: "Claude Code is great for creating skills and putting them in place, but the problem is that they're only compatible with Claude." He adds: "If your company only uses Claude, no problem. Otherwise, you have to be careful."
 
-On the documentation side, the same plugin format also installs on claude.ai and in Cowork, where a different set of components loads. Anthropic's [platform support table](https://claude.com/docs/plugins/platform-support) has the detail. Skills load in chat, in Cowork and in Claude Code. Agents and hooks are ignored in chat, except in a conversation with the unified Claude experience. A local MCP server gets the same treatment in chat: ignored. Put executables in a top-level `bin/` directory, and both chat and Cowork refuse the whole plugin.
+On the documentation side, the same plugin format also installs on claude.ai and [in Cowork](/en/resources/articles/claude-cowork-for-business), where a different set of components loads. Anthropic's [platform support table](https://claude.com/docs/plugins/platform-support) has the detail. Skills load in chat, in Cowork and in Claude Code. Agents and hooks are ignored in chat, except in a conversation with the unified Claude experience. A local MCP server gets the same treatment in chat: ignored. Put executables in a top-level `bin/` directory, and both chat and Cowork refuse the whole plugin.
 
 Per the same page, a plugin can look complete in one place and partial in another.
 

@@ -59,7 +59,7 @@ The table sums up that experience, mine and my team's. It holds for my projects,
 | New front-end components and pages | "catastrophic the majority of the time" | The result is hard to measure and the taste is not there yet |
 | Mobile | Hard at the start | At the start, no MCP servers for the simulators: human validation |
 
-A user journey is the sequence of screens and actions a person goes through to complete a task. MCP (Model Context Protocol) is a standard that connects an AI to tools, here a phone simulator.
+A user journey is the sequence of screens and actions a person goes through to complete a task. [MCP (Model Context Protocol)](/en/resources/articles/mcp-skills-webmcp-explained) is a standard that connects an AI to tools, here a phone simulator.
 
 On mobile, my team validated by hand at the start, for lack of MCP servers for the simulators: running several agents in parallel was very hard. Once those servers came out, the work became much simpler. That took time.
 

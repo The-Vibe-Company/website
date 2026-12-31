@@ -36,7 +36,7 @@ C'est là que le rituel prend le dessus. J'approuvais parce que j'avais lu, pas 
 
 ## Puis j'ai essayé de rendre les plans moins chers
 
-Ma réponse suivante a été d'outiller. J'ai écrit des skills pour aider l'agent à produire ses plans et pour en réduire le coût. C'est le réflexe que je défends dans [l'article sur les skills](/fr/resources/articles/les-skills) : quand une tâche revient, je l'encode plutôt que de réécrire le prompt.
+Ma réponse suivante a été d'outiller. J'ai écrit des skills pour aider l'agent à produire ses plans et pour [en réduire le coût](/fr/resources/articles/claude-code-prix). C'est le réflexe que je défends dans [l'article sur les skills](/fr/resources/articles/les-skills) : quand une tâche revient, je l'encode plutôt que de réécrire le prompt.
 
 Les plans sortaient plus vite et coûtaient moins. Mais j'optimisais une étape que je ne lisais déjà plus vraiment. Un plan moins cher que je survole reste un plan que je survole.
 

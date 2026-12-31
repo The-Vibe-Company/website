@@ -160,6 +160,6 @@ Mistral 5 Nano exige 1x H100 ou 1x H200 en FP8, selon sa fiche Hugging Face. Mis
 
 ### Où accéder à Mistral 5 et quel est son statut ?
 
-Mistral 5 Nano et Flash sont en Public Preview sur l'API Mistral, sous les identifiants `mistral-5-nano` et `mistral-5-flash`. Les poids sont publiés sur Hugging Face. Les deux modèles sont aussi accessibles sur OpenRouter et pour tous les utilisateurs payants de Mistral Vibe. Aucune date de disponibilité générale n'est annoncée.
+Mistral 5 Nano et Flash sont en Public Preview sur l'API Mistral, sous les identifiants `mistral-5-nano` et `mistral-5-flash`. Les poids sont publiés sur Hugging Face. Les deux modèles sont aussi accessibles sur OpenRouter et pour tous les utilisateurs payants de [Mistral Vibe](/fr/resources/articles/mistral-vibe). Aucune date de disponibilité générale n'est annoncée.
 
 Un arbitrage entre Mistral 5 Nano, Flash et un modèle fermé à cadrer ? [Réserver un échange avec The Vibe Company](https://cal.com/stangirard/thevibecompany).

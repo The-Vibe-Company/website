@@ -117,7 +117,7 @@ For Monka, we are shipping a web and mobile product inside an [HDS-compliant hea
 
 Healthcare is a field we care about a lot. AI is obviously useful there, but adoption is slowed down by security, compliance, integrations, and operational complexity. That is exactly the kind of context where "just add a chatbot" is not enough.
 
-We also have Project Mediagen with AFP, BPI, and France 2030: a long-term R&D track that lets us keep investing in the automation layer behind our work without relying only on classic SaaS revenue.
+We also have [Project Mediagen](/en/ai-for-media) with AFP, BPI, and France 2030: a long-term R&D track that lets us keep investing in the automation layer behind our work without relying only on classic SaaS revenue.
 
 With a smaller team, lower burn, and more internal automation, we became cash-flow positive for the first time.
 

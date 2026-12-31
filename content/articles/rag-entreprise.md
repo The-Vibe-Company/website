@@ -116,7 +116,7 @@ En production, on suit un indicateur simple : la part des réponses réellement 
 
 Si vos documents sont dans Microsoft 365 ou Google Workspace et que les questions sont générales, un assistant du marché avec ses connecteurs peut suffire. On compare les offres dans [ChatGPT en entreprise](/fr/resources/articles/chatgpt-entreprise).
 
-Le sur-mesure se justifie quand la bonne réponse dépend de vos systèmes internes, de règles métier ou de droits fins. Ou quand les données ne doivent pas quitter votre infrastructure. Pour les données de santé, l'hébergement doit être certifié HDS. On explique ce cadre dans [IA et données de santé : ce que l'HDS impose vraiment](/fr/resources/articles/ia-donnees-de-sante-hds).
+Le sur-mesure se justifie quand la bonne réponse dépend de vos systèmes internes, de règles métier ou de droits fins. Ou quand les données ne doivent pas quitter votre infrastructure. Pour les données de santé, [l'hébergement](/fr/resources/articles/hebergement-hds-ia) doit être certifié HDS. On explique ce cadre dans [IA et données de santé : ce que l'HDS impose vraiment](/fr/resources/articles/ia-donnees-de-sante-hds).
 
 Pour budgéter le sur-mesure, distinguez les [postes de coût d’un projet IA](/fr/data/cout-projet-ia).
 

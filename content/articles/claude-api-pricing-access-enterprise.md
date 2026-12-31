@@ -57,8 +57,8 @@ The last two rows show the trap: above 100,000 prompt tokens, Haiku 5.5 input mo
 | Model | Input | Output | 5m cache write | 1h cache write | Cache hit | Batch API (-50%), input / output |
 |---|---|---|---|---|---|---|
 | Claude Fable 5.2 | $8 | $40 | $10 | $16 | $0.20 | $4 / $20 |
-| Claude Opus 5.6 | $4 | $20 | $5 | $8 | $0.20 | $2 / $10 |
-| Claude Sonnet 5.6 | $2 | $10 | $2.50 | $4 | $0.10 | $1 / $5 |
+| [Claude Opus 5.6](/en/resources/articles/claude-opus-5-6-pricing-benchmarks) | $4 | $20 | $5 | $8 | $0.20 | $2 / $10 |
+| [Claude Sonnet 5.6](/en/resources/articles/claude-sonnet-5-6-vs-opus-5-6) | $2 | $10 | $2.50 | $4 | $0.10 | $1 / $5 |
 | Claude Haiku 5.5 (prompts up to 100,000 tokens) | $0.10 | $0.50 | $0.125 | $0.20 | $0.01 | $0.05 / $0.25 |
 | Claude Haiku 5.5 (prompts over 100,000 tokens) | $0.50 | $2.50 | $0.625 | $1 | $0.05 | $0.25 / $1.25 |
 

@@ -64,7 +64,7 @@ Dans ce tableau, chaque brique occupe une ligne. En production, celles de la rec
 
 La recherche fait la qualité d'un RAG parce que le modèle ne peut citer que ce qu'elle lui apporte. Un passage resté hors de la consigne, il ne le lira pas.
 
-Je l'ai mesuré fin novembre 2026, avec [508 essais d'autoresearch sur un moteur de recherche](/fr/resources/articles/autoresearch-moteur-de-recherche). Le moteur était Quivr, chez un client média, sur des dépêches d'actualité en français. L'autoresearch est une boucle où des agents IA testent un réglage, mesurent, puis gardent ou jettent. La campagne suivait une note, le nDCG@10. Elle monte quand les bons documents arrivent dans les dix premiers résultats.
+Je l'ai mesuré fin novembre 2026, avec [508 essais d'autoresearch sur un moteur de recherche](/fr/resources/articles/autoresearch-moteur-de-recherche). Le moteur était Quivr, [chez un client média](/fr/resources/articles/ia-generative-medias), sur des dépêches d'actualité en français. L'autoresearch est une boucle où des agents IA testent un réglage, mesurent, puis gardent ou jettent. La campagne suivait une note, le nDCG@10. Elle monte quand les bons documents arrivent dans les dix premiers résultats.
 
 Le modèle d'embedding et Weaviate sont restés figés pendant la campagne. Le gain vient donc d'ailleurs : la découpe et les réglages de recherche. Sur 7 sujets jamais vus pendant le réglage, Quivr par défaut obtenait 0,6694. Le réglage rapide sorti de la campagne, appelé palier rapide, obtient 0,7540. Soit 8,5 points de plus.
 

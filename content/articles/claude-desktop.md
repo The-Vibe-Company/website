@@ -24,7 +24,7 @@ Voici ce qu’il vous faut selon la tâche à confier à Claude.
 - Poser des questions ponctuelles sur vos notes dans Google Drive ou Slack : le navigateur suffit (Free).
 - Ouvrir Claude au clavier : Claude Desktop avec Quick Entry (Free).
 - Donner à Claude accès à un dossier ou à un outil de votre ordinateur : Claude Desktop avec une extension (Free).
-- Faire ranger un dossier de recherche et en tirer une synthèse : Claude Desktop avec Cowork (forfait payant).
+- Faire ranger un dossier de recherche et en tirer une synthèse : [Claude Desktop avec Cowork](/fr/resources/articles/claude-cowork) (forfait payant).
 - Faire modifier du code dans votre projet : l’onglet Code de Claude Desktop (forfait payant).
 
 ## Que change Claude Desktop par rapport au navigateur ?
