@@ -104,15 +104,9 @@ describe("verified date", () => {
         // Announced in the header, before anything else on the page.
         const [first] = dates(html.split("</header>")[0]);
         expect(first).toEqual({ iso: last, text: expected });
-        // And every other date keeps the year of its own `dateTime`.
+        // And every other date keeps the year of its own `dateTime`: a page may well
+        // hold that same day in another year, a release or a price of its history.
         for (const { iso, text } of dates(html)) expect(text).toContain(iso.slice(0, 4));
-
-        // No text of the page gives that same day another year.
-        const day = expected.replace(year, "").replace(/[ ,]+$/, "");
-        const text = decoded(html.replace(/<[^>]*>/g, " "));
-        const years = text.split(day).slice(1).flatMap((after) => after.match(/^,? (\d{4})/)?.[1] ?? []);
-        expect(years.length).toBeGreaterThan(0);
-        expect([...new Set(years)]).toEqual([year]);
       });
     }
 
