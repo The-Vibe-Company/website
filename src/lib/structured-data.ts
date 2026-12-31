@@ -97,7 +97,7 @@ export function organizationNode(locale: string): JsonLdNode {
     description: locale === "fr" ? ORGANIZATION_DESCRIPTION.fr : ORGANIZATION_DESCRIPTION.en,
     image: LOGO.url,
     founder: [authorPersonNode(AUTHORS["stan-girard"], locale), ANTOINE_DEWEZ],
-    foundingDate: "2024",
+    foundingDate: "2026",
     address: {
       "@type": "PostalAddress",
       streetAddress: OFFICE_ADDRESS.streetAddress,

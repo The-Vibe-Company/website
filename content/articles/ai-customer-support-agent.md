@@ -127,4 +127,4 @@ Bring an export of recent tickets. It's enough to start sorting them by who shou
 
 *Updated on December 29, 2026. The external sources were read on November 16, 2026. The LocService figure comes from The Vibe Company's own case study.*
 
-Stan Girard and Antoine Dewez founded The Vibe Company in 2024 after Quivr went through Y Combinator (W24). The Paris agency built LocService's assistant. [Book 30 minutes with Stan](https://cal.com/stangirard/thevibecompany) to go through which tickets suit drafts, which could be automated, and which should stay with a person.
+Stan Girard and Antoine Dewez founded The Vibe Company in 2026 after Quivr went through Y Combinator (W24). The Paris agency built LocService's assistant. [Book 30 minutes with Stan](https://cal.com/stangirard/thevibecompany) to go through which tickets suit drafts, which could be automated, and which should stay with a person.

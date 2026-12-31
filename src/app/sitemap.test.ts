@@ -210,9 +210,9 @@ describe("sitemap", () => {
     }
   });
 
-  test("the sitemap keeps its 218 URLs and every entry still declares x-default", () => {
+  test("the sitemap keeps its 220 URLs and every entry still declares x-default", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(218);
+    expect(entries).toHaveLength(220);
     for (const entry of entries) {
       const keys = Object.keys(entry.alternates!.languages!);
       expect(keys).toContain("x-default");
@@ -271,6 +271,7 @@ describe("sitemap", () => {
   test("every split-path landing has a lastmod date keyed by its FR path", () => {
     const landings = [
       "/a-propos",
+      "/equipe",
       "/agence-ia-paris",
       "/agents-ia-securite-produit",
       "/agents-ia-production",

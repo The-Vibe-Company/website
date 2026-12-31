@@ -2,7 +2,7 @@
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { BrandGlyph } from "@/components/BrandGlyph";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -11,7 +11,7 @@ import { BOOKING_URL, CONTACT_EMAIL, bookingLocation } from "@/lib/booking";
 import { captureEvent } from "@/lib/posthog";
 import { resourcesTheme } from "@/lib/resources-theme";
 import { MobileMenu } from "./MobileMenu";
-import { navItems } from "./nav-items";
+import { navItemsFor } from "./nav-items";
 
 // Each page renders its own TopNav, so it remounts on every client-side
 // navigation. The slide-in only plays on the first page of a visit; after
@@ -58,6 +58,7 @@ export function TopNav({ showResourcesSearch = false }: TopNavProps) {
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("nav");
+  const locale = useLocale();
   const tA11y = useTranslations("accessibility");
   // Highlight the section the visitor is currently in (a detail page like
   // /case-studies/monka still lights up "Études de cas").
@@ -272,7 +273,7 @@ export function TopNav({ showResourcesSearch = false }: TopNavProps) {
           {/* Desktop nav */}
           <div className="hidden items-center lg:flex">
             <ul className="m-0 flex list-none items-center gap-6 p-0 xl:gap-9">
-              {navItems.map((item) => (
+              {navItemsFor(locale).map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.href}

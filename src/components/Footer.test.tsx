@@ -6,7 +6,11 @@ import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 
 // The locale-aware Link needs Next's router; a plain anchor is enough here.
+// Bun keeps a module mock for the files that run after this one, so the rest
+// of the module stays real.
+const navigation = { ...(await import("@/i18n/navigation")) };
 mock.module("@/i18n/navigation", () => ({
+  ...navigation,
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>{children}</a>
   ),

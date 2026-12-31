@@ -69,7 +69,7 @@ We only use facts the agencies publish themselves, with the link. Figures a comp
 :::agency{name="The Vibe Company" logo="/images/resources/agence-application-mobile-comparatif/logos/the-vibe-company.webp" tagline="When the app is the front end of a business or AI system" choose="Choose if" avoid="Limits: skip if"}
 - **Who it's for**: SMEs and mid-size companies whose app drives a real system behind it (rules engine, CRM, API, sensitive data, AI), and large groups or agencies looking for senior technical reinforcement, as we do with Theodo.
 - **Strengths**: A small, very technical team that ships the app, the back office and the API together. At [Monka](/en/case-studies/monka), we shipped in two months the caregiver app (a 165-question assessment that leads to an action plan), Lifeline, the nurses' CRM, and the API that ties them together. At [Coup de Pates](/en/case-studies/coup-de-pates), Ensemble is an iOS and Android app for every employee, built in React Native with Expo. On the AI side, we build [RAG](/en/resources/articles/enterprise-rag) systems and agents in production.
-- **Reported size**: Small team based in Montreuil, founded in 2024 by Stan Girard and Antoine Dewez. The founders come from Quivr, a Y Combinator startup.
+- **Reported size**: Small team based in Montreuil, founded in 2026 by Stan Girard and Antoine Dewez. The founders come from Quivr, a Y Combinator startup.
 - **Choose if**: Your app carries business logic or AI, and you want one team for the app, the back end and production.
 - **Limits: skip if**: You want a brand app with an acquisition campaign (Adveris), a native app close to the hardware (Openium), or a large team for a large group's consumer app (Theodo).
 :::

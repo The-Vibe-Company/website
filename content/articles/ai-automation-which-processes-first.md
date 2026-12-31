@@ -125,7 +125,7 @@ That last one matters more and more. In the same McKinsey survey, about one resp
 
 ## Our approach at The Vibe Company
 
-[The Vibe Company](https://www.thevibecompany.co/en) is an AI agency founded in Paris in 2024 by Stan Girard and Antoine Dewez (ex-Theodo, ex-Stockly), backed by Y Combinator (W24), with $1.7M raised. We've shipped dozens of projects, from LocService's support assistant to the products we delivered for [Monka](https://www.thevibecompany.co/en/case-studies/monka) in a health-data environment.
+[The Vibe Company](https://www.thevibecompany.co/en) is an AI agency founded in Paris in 2026 by Stan Girard and Antoine Dewez (ex-Theodo, ex-Stockly), backed by Y Combinator (W24) through Quivr, with €2M raised. We've shipped dozens of projects, from LocService's support assistant to the products we delivered for [Monka](https://www.thevibecompany.co/en/case-studies/monka) in a health-data environment.
 
 How we run an automation project:
 
