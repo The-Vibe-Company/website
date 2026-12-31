@@ -93,8 +93,8 @@ describe("a currency", () => {
     expect(plain(french.paid("coding-05", 103))).toBe("103 €");
     expect(english.paid("coding-05", 100)).toBe("$100");
     // Its neighbours keep theirs, and no axis takes both.
-    expect(plain(french.paid("coding-04", 20))).toBe("20 $");
-    expect(() => french.paid(["coding-04", "coding-05"], 20)).toThrow("Not one currency");
+    expect(plain(french.paid("coding-06", 10))).toBe("10 $");
+    expect(() => french.paid(["coding-06", "coding-05"], 10)).toThrow("Not one currency");
     // A price its sentence gives in dollars is not shown in euros either.
     expect(() => french.read("coding-05", "note", "à # $, # $ ou # $ par mois")).toThrow(
       "Not one currency",
@@ -236,6 +236,7 @@ describe("the pages", () => {
   test.each([
     ["prix-01", "8,00 $", "$8.00"],
     ["coding-01", "17 $", "$17"],
+    ["coding-04", "23 €", "$20"],
     ["coding-12", "100 €", "€100"],
     ["ow-17", "1 000 M$", "$1,000M"],
     ["souv-02", "354,8 M€", "€354.8M"],
