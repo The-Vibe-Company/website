@@ -768,15 +768,17 @@ for (const locale of locales) {
 
     test("write no name on a line, a ring, a tick, a mark or another name, and several all the same", () => {
       expect(chart.points.filter(({ landmark }) => landmark).length).toBeGreaterThanOrEqual(6);
-      // The least room of the plot, the size of the letters and of a ring, how far a name
-      // stands from its mark, beside it then at its corner, and from any line. A phone of
-      // 360px leaves the plot 121, and keeps every name a few pixels away from the lines.
-      const screens = [
-        { at: "side", width: 413, height: 430, font: 13, line: 13, ring: 11, out: 10, corner: 5, clear: 0 },
-        { at: "narrow", width: 121, height: 500, font: 11, line: 11, ring: 8, out: 14, corner: 9, clear: 4 },
+      // How wide the plot of a computer and of a phone can be, the size of the letters and
+      // of a ring, how far a name stands from its mark, beside it then at its corner, and
+      // from any line. A phone of 360px leaves the plot 121, and keeps every name a few
+      // pixels away from the lines. A tablet held upright has the layout of a phone.
+      const layouts = [
+        { at: "side", widths: [413, 520, 667], height: 430, font: 13, line: 13, ring: 11, out: 10, corner: 5, clear: 0 },
+        { at: "narrow", widths: [121, 151, 300, 476, 546], height: 500, font: 11, line: 11, ring: 8, out: 14, corner: 9, clear: 4 },
       ];
+      const screens = layouts.flatMap(({ widths, ...layout }) => widths.map((width) => ({ ...layout, width })));
       const css = readFileSync(new URL("../components/data/kit/kit.css", import.meta.url), "utf8");
-      for (const { out, corner } of screens) {
+      for (const { out, corner } of layouts) {
         expect(css).toMatch(new RegExp(`--out: (${14 + out}px|calc\\(14px \\+ max\\(${out}px, [^;]*);`));
         expect(css).toMatch(new RegExp(`--corner: (${14 + corner}px|calc\\(14px \\+ max\\(${corner}px, [^;]*);`));
       }
@@ -793,19 +795,29 @@ for (const locale of locales) {
           ),
         ),
       );
+      const latest = chart.groups.map(({ key }) => latestOf(key).id);
       for (const { raw, measures, scale, start } of views) {
         const view = measures.map((m) => ({ ...m, scales: [m.scales[scale]] }));
         const html = render(<History {...chart} measures={view} start={start} raw={raw} />, locale);
         const svg = canvas(html);
+        const said = new Map(
+          html.split('<button type="button" data-mark="').map((button) => [
+            button.split('"')[0],
+            /<\/svg><span>(.*?)<\/span><\/button>/.exec(button)?.[1],
+          ]),
+        );
         for (const { at, width, height, font, line, ring, out, corner, clear } of screens) {
           const px = (x: number, y: number) => [(x / 100) * width, (y / 100) * height];
-          // Every line of the plot, point by point.
+          // Every line of the plot, a point every 2px.
           const ink = [...svg.matchAll(/<path (?![^>]*data-back)[^>]*d="([^"]+)"/g)].flatMap(([, d]) => {
             let [x, y] = [0, 0];
             return [...d.matchAll(/([MLHV])([\d.]+)(?: ([\d.]+))?/g)].flatMap(([, move, a, b]) => {
               const [from, to] = [[x, y], move === "H" ? [+a, y] : move === "V" ? [x, +a] : [+a, +b]];
               [x, y] = to;
-              return move === "M" ? [] : Array.from({ length: 201 }, (_, k) => px(from[0] + ((x - from[0]) * k) / 200, from[1] + ((y - from[1]) * k) / 200));
+              if (move === "M") return [];
+              const [start, end] = [px(from[0], from[1]), px(x, y)];
+              const steps = Math.ceil(Math.hypot(end[0] - start[0], end[1] - start[1]) / 2);
+              return Array.from({ length: steps + 1 }, (_, k) => start.map((v, axis) => v + ((end[axis] - v) * k) / (steps || 1)));
             });
           });
           const dots = [...html.matchAll(/<button type="button" data-mark="([^"]+)"([^>]*)style="--x:([\d.]+);--y:([\d.]+)"/g)]
@@ -821,7 +833,7 @@ for (const locale of locales) {
           const names = dots
             .filter(({ side }) => side && side !== "none")
             .map(({ id, cx, cy, side }) => {
-              const [, words] = new RegExp(`data-mark="${id}".*?</svg><span>(.*?)</span></button>`).exec(html)!;
+              const words = said.get(id)!;
               // A phone hides what is in <i>, and the price.
               const shown = at === "side" ? words.replace("<b>", " ") : words.replace(/<(i|b)>.*?<\/\1>/g, "");
               const text = decoded(shown.replace(/<[^>]+>/g, ""));
@@ -841,7 +853,7 @@ for (const locale of locales) {
           }
           // From the start, on the log axis, several have a place of their own. The latest
           // models are not among them: the column on the right names them.
-          for (const { id } of names) expect(chart.groups.map(({ key }) => latestOf(key).id)).not.toContain(start.length ? "" : id);
+          if (!start.length) for (const { id } of names) expect(latest).not.toContain(id);
           const least = at === "side" ? (raw ? 4 : 2) : raw ? 1 : 2;
           if (!start.length && !scale) expect(names.length).toBeGreaterThanOrEqual(least);
           // Without its price, the name of a phone would say nothing twice.

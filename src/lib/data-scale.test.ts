@@ -136,7 +136,22 @@ describe("layouts", () => {
     // They are 4.5px apart here: twice that on a plot twice as wide, under the name.
     const box = { width: 300, height: 200, mark: 4.5, others: [[{ x: 51.5, y: 50 }]] };
     expect(placeLabels([point], box)).toEqual({ a: "e" });
-    expect(placeLabels([point], { ...box, wider: true })).toEqual({ a: "w" });
+    expect(placeLabels([point], { ...box, wider: 600 })).toEqual({ a: "w" });
+  });
+
+  test("a name keeps clear of a line at every width of the plot, not at the least alone", () => {
+    const point = { id: "a", x: 50, y: 50, text: "Model" };
+    // Upright, 3px from the mark, then 12 on a plot four times as wide: where the name was.
+    const line = [{ x: 51, y: 0 }, { x: 51, y: 100 }];
+    const box = { width: 300, height: 200, others: [line] };
+    expect(placeLabels([point], box)).toEqual({ a: "e" });
+    expect(placeLabels([point], { ...box, wider: 1200 })).toEqual({ a: "w" });
+    // More room asked for around lines, or between a name and its mark, counts too.
+    const near = { width: 300, height: 200, others: [[{ x: 0, y: 59 }, { x: 100, y: 59 }]] };
+    expect(placeLabels([point], near)).toEqual({ a: "e" });
+    expect(placeLabels([point], { ...near, clear: 12 })).not.toEqual({ a: "e" });
+    expect(placeLabels([{ ...point, x: 83 }], { ...near, others: [] })).toEqual({ a: "e" });
+    expect(placeLabels([{ ...point, x: 83 }], { ...near, others: [], air: 12 })).toEqual({ a: "w" });
   });
 
   test("a mark can ask for less room than the others", () => {

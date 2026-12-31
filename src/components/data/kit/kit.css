@@ -810,6 +810,7 @@
     text-overflow: ellipsis;
   }
   .dh-history-end small {
+    font-size: inherit;
     letter-spacing: -0.03em;
     color: var(--muted-foreground);
   }

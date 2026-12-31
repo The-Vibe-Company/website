@@ -46,21 +46,21 @@ export type HistoryGroup = Legend & {
   generations: { lead: string; name: string }[];
 };
 
-/** The least room the names have on a computer. */
-const WIDE = { width: 413, height: 430, char: 6.9 };
+/** The least room the names have on a computer, and how wide the plot gets there. */
+const WIDE = { width: 413, wider: 670, height: 430, char: 6.9 };
 /**
- * The same on a phone. Lines run closer there, so a name stands a few pixels further
- * from them and from its mark, and never as near to another mark as to its own.
+ * The same on a phone, a layout that a tablet shares. Lines run closer there, so a name
+ * stands a few pixels further from them and from its mark, and never as near to another
+ * mark as to its own.
  */
-const NARROW = { width: 120, height: 500, char: 5.8, line: 13, air: 4, clear: 4, mark: 9 };
+const NARROW = { width: 120, wider: 550, height: 500, char: 5.8, line: 13, air: 4, clear: 4, mark: 9 };
 /** Room of the ring around a last model, from its centre: on a computer then on a phone. */
 const RING = [13, 10];
 /** Many marks share a height: a name may pass just under one, or just over. */
-const CLOSE: { sides: Side[]; mark: number; slide: true; wider: true } = {
+const CLOSE: { sides: Side[]; mark: number; slide: true } = {
   sides: [...SIDES, "ne", "sw"],
   mark: 4.5,
   slide: true,
-  wider: true,
 };
 /** Half the room of a mark that stays in the background, in pixels. */
 const FAINT = 3;
