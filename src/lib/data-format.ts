@@ -175,9 +175,13 @@ export const noDay = (fr: boolean) => (fr ? "date non publiée" : "date not publ
 export const capture = (fr: boolean) => (fr ? "capture archivée" : "archived capture");
 export const captureOf = (day: string, fr: boolean) =>
   `${capture(fr)} ${fr ? "du" : "of"} ${day}`;
-/** The day a current price was read: "relevé du 28/12/2026", "read on 2026-12-28". */
+const inFigures = (iso: string, fr: boolean) => (fr ? iso.split("-").reverse().join("/") : iso);
+/** The day a current price took effect: "en vigueur le 18/11/2026", "effective on 2026-11-18". */
+export const effectiveOn = (iso: string, fr: boolean) =>
+  (fr ? "en vigueur le " : "effective on ") + inFigures(iso, fr);
+/** Or, for want of it, the day it was read: "relevé du 28/12/2026", "read on 2026-12-28". */
 export const readOn = (iso: string, fr: boolean) =>
-  fr ? `relevé du ${iso.split("-").reverse().join("/")}` : `read on ${iso}`;
+  (fr ? "relevé du " : "read on ") + inFigures(iso, fr);
 
 /**
  * "28 déc. 2026" in French, "Dec 28, 2026" in English. Day, month and year are
@@ -197,13 +201,14 @@ type Dated = { kind: string; effectiveDate?: string | null; dateIsCapture?: bool
 /** Whether the day of a price is the one it was read, not the one it took effect. */
 export const isReading = ({ kind, dateIsCapture }: Dated) => kind === "api" && Boolean(dateIsCapture);
 /**
- * How a price says its day. Only an effective one stands bare: a reading, a capture or
- * a day nobody published say what they are. Nothing when the row holds no word of it.
+ * How a price says its day. A current one says whether it took effect or was read on it.
+ * A past one took effect on a day that stands bare: a capture, or a day nobody published,
+ * says so. Nothing when the row holds no word of it.
  */
 export function dayWords(row: Dated, fr: boolean) {
   if (row.effectiveDate === undefined) return "";
   if (row.effectiveDate === null) return noDay(fr);
-  if (isReading(row)) return readOn(row.effectiveDate, fr);
+  if (row.kind === "api") return (isReading(row) ? readOn : effectiveOn)(row.effectiveDate, fr);
   const day = calendarDate(row.effectiveDate, fr);
   return row.dateIsCapture ? captureOf(day, fr) : day;
 }

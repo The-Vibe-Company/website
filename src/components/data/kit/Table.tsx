@@ -1,7 +1,7 @@
 "use client";
 import { Plus } from "lucide-react";
 import type { ExplorerRow } from "@/lib/data-explorer";
-import { dayWords, isReading } from "@/lib/data-format";
+import { dayWords } from "@/lib/data-format";
 
 const digits = (text: string): string[] => text.match(/\d[\d.,]*/g) ?? [];
 
@@ -18,7 +18,7 @@ export function Table({
   fr: boolean;
   rows: ExplorerRow[];
   quoted?: Quoted[];
-  /** The drawing sets each price on its day: a current one says when it was read. */
+  /** The drawing sets each price on its day: a current one, whose label has none, says it. */
   dated?: boolean;
 }) {
   return (
@@ -38,11 +38,12 @@ export function Table({
         <tbody>
           {rows.map((row) => {
             const { id, label, figure, note, source } = row;
+            const day = dated && row.kind === "api" && dayWords(row, fr);
             return (
               <tr key={id}>
                 <th scope="row">
                   <a href={"#" + id}>{label}</a>
-                  {dated && isReading(row) && <small>{dayWords(row, fr)}</small>}
+                  {day && <small>{day}</small>}
                   {/* Some charts draw figures only the note gives. */}
                   {digits(note).some(
                     (n) => !digits(label + " " + figure).includes(n),

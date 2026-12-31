@@ -21,14 +21,19 @@
  * - `id` is for good: a new line takes the next free number (prix-hist-56,
  *   rel-73) and may stand anywhere, the script puts the points in order.
  * - A line of the pricing file that carries the id of a current price (prix-01)
- *   only publishes the day that price was read at its source. The day is marked as a
- *   capture, and the page never gives it for the one the price took effect. The price
- *   must be the one of the page: when that changes, give the old one a line first.
+ *   only publishes its day: the one it took effect or, for want of it, the one it was
+ *   read at its source, with `true` in `date_is_reading`. The page tells one from the
+ *   other. The price must be the one of the page: when that changes, give the old one a
+ *   line first.
  * - A past price whose source gives no day leaves `effective_date` empty: the page
  *   then says that its date is not published, and draws it off the axis.
  * - A price read on an archived page may only have the day of that capture. The
  *   script knows it when the address of the archive holds the same day: the row
  *   is marked, and both notes have to say it.
+ * - The latest model of a provider is the last one released, on the day the releases page
+ *   gives (`src/lib/data-releases.ts`) or, for a model it does not list, on its first
+ *   `effective_date`. The day of a reading or of a capture is not one of release: a model
+ *   that has no other cannot be the latest until the releases page lists it.
  * - `model_en` is for a name that holds French words. `label_fr` and `label_en`
  *   replace the usual sentence of a price.
  *
@@ -53,8 +58,8 @@ type File = {
   methodology: { sources: string[] };
   chapters: { id: string; stats: Row[]; anchors?: Anchor[] }[];
 };
-/** A current price, and the day it was read. */
-type Anchor = { id: string; effectiveDate: string; dateIsCapture: true };
+/** A current price and its day: the one it took effect or, for a capture, the one it was read. */
+type Anchor = { id: string; effectiveDate: string; dateIsCapture: boolean };
 
 /** Lines of a CSV file, by the names of its header. */
 export function parseCsv(text: string): Line[] {
@@ -228,6 +233,10 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
   // The chart draws a line through the generations: every model needs its own.
   for (const { provider, model, model_en } of lines)
     for (const name of [model, model_en || model]) generationOf(provider, name);
+  // A past price has the day it took effect, the one of an archived page, or none.
+  for (const line of lines)
+    if (line.date_is_reading && !(line.date_is_reading === "true" && isCurrent(line)))
+      throw new Error(`${line.id}: date_is_reading is true on a current price, or else empty`);
   for (const line of sorted.filter(isCurrent)) {
     const row = current.get(line.id);
     const same =
@@ -246,7 +255,11 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
       chapter: "historique-prix-api",
       anchors: sorted
         .filter(isCurrent)
-        .map((line) => ({ id: line.id, effectiveDate: line.effective_date, dateIsCapture: true })),
+        .map((line) => ({
+          id: line.id,
+          effectiveDate: line.effective_date,
+          dateIsCapture: line.date_is_reading === "true",
+        })),
       stats: sorted
         .filter((line) => !isCurrent(line))
         .map((line) => pricePoint(line, fr, SITE + file.slug)),

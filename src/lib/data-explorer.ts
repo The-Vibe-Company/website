@@ -42,8 +42,8 @@ export type ExplorerProps = {
 };
 
 /**
- * The rows of a dataset, cut down to what the tables show. A current price takes from
- * the history the day it was read.
+ * The rows of a dataset, cut down to what the tables show. A current price takes its day
+ * from the history, and whether it is only the one it was read.
  */
 export function explorerRows(data: PublicDataset): ExplorerRow[] {
   const days = priceDays(data);

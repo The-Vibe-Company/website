@@ -1112,27 +1112,27 @@
         {
           "id": "prix-01",
           "effectiveDate": "2026-12-11",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-12",
           "effectiveDate": "2026-10-07",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-03",
           "effectiveDate": "2026-12-21",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-05",
           "effectiveDate": "2026-10-28",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-06",
           "effectiveDate": "2026-11-18",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-14",
@@ -1142,27 +1142,27 @@
         {
           "id": "prix-42",
           "effectiveDate": "2026-12-17",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-15",
           "effectiveDate": "2026-08-13",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-16",
           "effectiveDate": "2026-12-14",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-07",
           "effectiveDate": "2026-09-21",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-08",
           "effectiveDate": "2026-10-24",
-          "dateIsCapture": true
+          "dateIsCapture": false
         },
         {
           "id": "prix-17",

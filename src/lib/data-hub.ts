@@ -20,7 +20,7 @@ import codingFr from "../../content/data/coding-agents/fr.json";
 import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
-import { readOn } from "./data-format";
+import { dayWords } from "./data-format";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -51,7 +51,7 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
 };
 export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
   stats: Stat[];
-  /** The current prices a history leads to, and the day each one was read. */
+  /** The current prices a history leads to: the day each took effect or, for a capture, was read. */
   anchors?: { id: string; effectiveDate: string; dateIsCapture: boolean }[];
 };
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
@@ -250,14 +250,14 @@ export function datasetToMarkdown(data: PublicDataset) {
       continue;
     }
     const past = chapter.stats.some((s) => s.effectiveDate !== undefined);
-    const read = !past && chapter.stats.some((s) => days.has(s.id));
+    const current = !past && chapter.stats.some((s) => days.has(s.id));
     lines.push(
       "## " + chapter.question,
       "",
       pricing
-        ? `| Provider | Model | Type |${past || read ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
+        ? `| Provider | Model | Type |${past || current ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
         : "| Provider | Model | Type | Value | Metric | Unit | Figure | Verified | Source |",
-      (past || read ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      (past || current ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     );
     for (const s of chapter.stats)
       lines.push(
@@ -272,7 +272,7 @@ export function datasetToMarkdown(data: PublicDataset) {
                   : (s.effectiveDate ?? noDay(locale === "fr")),
               ]
             : []),
-          ...(read ? [days.has(s.id) ? readOn(days.get(s.id)!.effectiveDate, locale === "fr") : null] : []),
+          ...(current ? [dayWords({ ...s, ...days.get(s.id) }, locale === "fr") || null] : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),

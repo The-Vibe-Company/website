@@ -33,6 +33,8 @@ export type HistoryPoint = {
   row: ExplorerRow;
   /** Its generation, by its full name. */
   of: string;
+  /** The day its model came out, when the site knows it: the last one is the latest model. */
+  released?: string;
   /** A landmark, named among the raw prices from the start. */
   landmark?: true;
   /** The part of its name a phone has room for. */
@@ -85,6 +87,12 @@ const stairs = (path: { x: number; y: number }[]) =>
   path.length
     ? [...path.flatMap((p, i) => (i ? [{ x: p.x, y: path[i - 1].y }, p] : [p])), { x: 100, y: path.at(-1)!.y }]
     : [];
+/**
+ * The latest model of some prices, given day by day: the last one released. Several on one
+ * day, or none with a known release, leave it to the last price.
+ */
+const newest = <T extends { released: string }>(prices: T[]) =>
+  prices.reduce<T | undefined>((last, p) => (last && p.released < last.released ? last : p), undefined);
 /** The name at the end of a line: what it says in brackets is in the table and the tooltip. */
 const plain = (name: string) => name.replace(/ \(.*\)$/, "");
 /** What a phone keeps of it: a long one goes without its brand, which the colour tells. */
@@ -181,12 +189,12 @@ function Picks({
  * every corner of a line. From the start the line of a provider is its lowest price
  * to date: level, then one step down the day it publishes a lower one. Among the raw
  * prices it links the first known price of each generation, the dearest when they
- * share a day, then stops at the latest model that has a day.
- * Either way that latest model is ringed, and past the end of the axis stand its price
- * and its name, on an outline if it is a past one. The lowest price to date comes under
- * them, for as long as every label has the room.
- * A current price stands on the day it was read, which may come after the one it took
- * effect: a small vertical tick on its mark says so, and so does its tooltip.
+ * share a day, then stops at the latest model.
+ * That one is the last released, not the last price: either way it is ringed, and past
+ * the end of the axis stand its price and its name, on an outline if it is a past one.
+ * The lowest price to date comes under them, for as long as every label has the room.
+ * A current price stands on the day it took effect. Known only from the day it was read,
+ * which may come later, it wears a small vertical tick, and its tooltip says so.
  * A price without a day is never given one: it stands in a column of its own,
  * further on, where no line goes.
  */
@@ -228,9 +236,10 @@ export function History({
       (a, b) =>
         Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
     )
-    .map(({ row, of, since, landmark, short }, i) => ({
+    .map(({ row, of, released = "", since, landmark, short }, i) => ({
       row,
       of,
+      released,
       id: row.id,
       name: row.model,
       group: groups.find(({ key }) => key === row.provider)!,
@@ -259,13 +268,14 @@ export function History({
   const lines = groups.flatMap((group) => {
     // Its own prices alone, day after day: a line never turns back.
     const own = drawn.filter((p) => p.group === group && p.day);
-    const latest = own.at(-1);
+    const latest = newest(own);
     if (!latest) return [];
     const still = own.filter(kept);
-    const last = still.at(-1);
+    const last = newest(still);
     if (!raw) return [{ ...group, path: floor(own), shown: floor(still), last }];
-    // One corner a day: sorted by price, the last one, the dearest, takes its place.
-    const debuts = own.filter((p) => own.find(({ of }) => of === p.of)!.x === p.x);
+    // Up to the latest model, one corner a day: sorted by price, the last one, the dearest,
+    // takes its place.
+    const debuts = own.filter((p) => p.x <= latest.x && own.find(({ of }) => of === p.of)!.x === p.x);
     const path = [...new Map([...debuts, latest].map((p) => [p.x, p])).values()];
     return [{ ...group, path, shown: path.filter(kept), last }];
   });
@@ -343,10 +353,10 @@ export function History({
     said.add(name);
   }
   const tip = (p: (typeof sorted)[number]): TipData => {
-    // A current price without a day says nothing about it.
-    const day = p.read ? dayWords(p.row, fr) : p.day || (p.current ? "" : noDay(fr));
+    // A current price says what its day is, and nothing when it has none.
+    const day = p.current ? dayWords(p.row, fr) : p.day || noDay(fr);
     const archived = capture(fr);
-    const what = p.read
+    const what = p.current
       ? "Date"
       : p.row.dateIsCapture
         ? archived[0].toUpperCase() + archived.slice(1)
@@ -546,7 +556,9 @@ export function History({
       </Plot>
       <p className="dh-key dh-history-key">
         <span data-sign="ring">
-          {fr ? "Dernier modèle du fournisseur" : "Latest model of the provider"}
+          {fr
+            ? "Dernier modèle du fournisseur, par date de sortie connue"
+            : "Latest model of the provider, by known release date"}
           {!all && (fr ? ", parmi ceux choisis" : ", among those picked")}
         </span>
         {drawn.some((p) => p.read) && (
