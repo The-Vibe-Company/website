@@ -4,7 +4,7 @@ import type { Reader } from "@/lib/data-reader";
 import { labName, labTone } from "@/lib/data-viz";
 import { iso } from "../figures";
 import { Entries, Filters } from "../live";
-import type { Entry } from "./Entries";
+import type { Entry, Month } from "./Entries";
 import type { Kind, Period } from "./Filters";
 
 /** A word in the margin, beside a release or some days after it. */
@@ -14,9 +14,8 @@ const DAY = 86_400_000;
 /** On a wide screen, in rem: a card with the air under it, then what parts two dates. */
 const CARD = 11.5;
 const STEP = 3.25;
-/** Room above the first card of a month, then the height of a month without any. */
+/** Room above the first card of a month. */
 const TOP = 1.9;
-const EMPTY = 4;
 /** The least a year takes: its name, then its count under it. */
 const LEAST = 17;
 /** Up to this many releases, a year is told in the margin, without its large count. */
@@ -31,8 +30,8 @@ const time = (date: string) => Date.parse(date) / DAY;
  * Every release in date order: closed models on one side of the spine, open
  * weights on the other. On a wide screen a month is a strip that holds its own
  * releases, so its name in the margin is always theirs; from one release to the
- * next, on either side, the eye only goes down. A month without any keeps a thin
- * strip. A quiet year has no months, only its cards. A lab has one colour and one
+ * next, on either side, the eye only goes down. A month without any has no strip.
+ * A quiet year has no months, only its cards. A lab has one colour and one
  * sign, the same as in the filters; a marker is full for a closed model, hollow for
  * open weights. On a phone the same list runs down one side. The filters are plain
  * checkboxes read by the stylesheet, so the whole timeline works from the HTML alone.
@@ -109,28 +108,29 @@ export function Timeline({
     const at = new Map<string, number>();
     const free = [0, 0];
     let last = 0;
-    let y = 0;
-    const months = [0];
+    const end = () => +Math.max(...free).toFixed(2);
+    const starts: Omit<Month, "h">[] = [];
     const entries: Entry[] = [];
-    for (let m = 0; m < 12; m++) {
-      const own = items.filter(({ day }) => month(day) === m);
-      for (const { id, right, entry } of own) {
-        const side = Number(right);
-        const beside = "title" in entry ? (entry.below ? 0 : at.get(id)!) : at.size && last + STEP;
-        const top = +Math.max(y + TOP, free[side], beside).toFixed(2);
-        free[side] = top + CARD;
-        if (!("title" in entry)) at.set(id, (last = top));
-        entries.push({ ...entry, y: top });
-      }
-      y = +Math.max(quiet ? y : y + EMPTY, ...(own.length ? free : [])).toFixed(2);
-      months.push(y);
+    for (const { id, right, day, entry } of items) {
+      const word = "title" in entry;
+      // Only a release opens a month: a word that falls later stays in the one before.
+      if (!word && starts.at(-1)?.m !== month(day)) starts.push({ m: month(day), y: end() });
+      const side = Number(right);
+      const beside = word ? (entry.below ? 0 : at.get(id)!) : at.size && last + STEP;
+      const top = +Math.max(starts.at(-1)!.y + TOP, free[side], beside).toFixed(2);
+      free[side] = top + CARD;
+      if (!word) at.set(id, (last = top));
+      entries.push({ ...entry, y: top });
     }
+    const months = starts.map(
+      ({ m, y }, i): Month => ({ m, y, h: +((starts[i + 1]?.y ?? end()) - y).toFixed(2) }),
+    );
     return {
       year,
       releases,
       quiet,
       months: quiet ? undefined : months,
-      height: quiet ? Math.max(LEAST, y) : y,
+      height: quiet ? Math.max(LEAST, end()) : end(),
       entries,
     };
   });

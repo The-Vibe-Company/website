@@ -18,6 +18,8 @@ export type Release = Place & {
 /** A word in the margin, beside a release or further down. */
 export type Aside = Place & { title: string; text: ReactNode; right: boolean; below: boolean };
 export type Entry = Release | Aside;
+/** A month that has a release: its rank from 0, then how tall its strip is, in rem. */
+export type Month = Place & { m: number; h: number };
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
 
@@ -31,17 +33,17 @@ export function Entries({
   fr: boolean;
   /** Sign of each lab, by rank. */
   shapes: string[];
-  /** Where each month starts, then where the last one ends, in rem. A quiet year has none. */
-  months?: number[];
+  /** Those with a release alone, in order. A quiet year has none. */
+  months?: Month[];
   entries: Entry[];
 }) {
   return (
     <>
       {months && (
         <ol aria-hidden className="dh-tl-months">
-          {monthNames(fr).map((name, m) => (
-            <li key={name} style={vars({ "--y": months[m], "--h": months[m + 1] - months[m] })}>
-              <span>{name}</span>
+          {months.map(({ m, y, h }) => (
+            <li key={m} style={vars({ "--y": y, "--h": h })}>
+              <span>{monthNames(fr)[m]}</span>
             </li>
           ))}
         </ol>

@@ -1,9 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { cloneElement, type ComponentProps, type ReactElement } from "react";
 
+import { STORIES } from "@/components/data/stories";
 import { LABS } from "@/components/data/timeline/Filters";
+import type { Timeline } from "@/components/data/timeline/Timeline";
 import { calendarDate, monthNames } from "./data-format";
-import { DATASETS } from "./data-hub";
+import { DATASETS, publicDataFor } from "./data-hub";
+import { reader } from "./data-reader";
 import { band, body, colourOf, decoded, locales, render, stream } from "./data-test-kit";
 import { isDated, labName, labTone } from "./data-viz";
 
@@ -29,6 +33,8 @@ const rule = (selector: string) => {
   return found.split("\n}")[0];
 };
 const rem = (name: string) => Number(css.match(new RegExp(`--${name}: ([\\d.]+)rem;`))![1]);
+/** The month of a day, from 0. */
+const rank = (date: string) => Number(date.slice(5, 7)) - 1;
 
 test("on a phone the count of a year stands beside the spine, in the column of the cards", () => {
   // The spine, half a marker of 2.4rem, its dark ring of 5px, then some air.
@@ -105,26 +111,45 @@ for (const locale of locales) {
         expect(text).toContain(`<h3 class="dh-tl-name">${year}</h3>`);
     });
 
-    test("stands every release in its own month, or in a year that shows none", () => {
+    test("shows the months that have a release and no other, each release in its own", () => {
+      const names = monthNames(locale === "fr");
       for (const { year, months, height } of years(html)) {
         const own = list.filter((item) => item.year === year);
-        expect(months).toHaveLength(own.length > 3 ? 12 : 0);
+        const due = [...new Set(own.map(({ date }) => rank(date)))];
+        // A year of a few releases shows none.
+        expect(months.map(({ name }) => name)).toEqual(own.length > 3 ? due.map((m) => names[m]) : []);
         if (!months.length) continue;
-        // The twelve months follow one another, from the first day to the last.
-        expect(months.map(({ name }) => name)).toEqual([...monthNames(locale === "fr")]);
+        // They follow one another, from the top of the year to its end.
         expect(months[0].top).toBe(0);
         for (const [i, { top }] of months.slice(1).entries()) expect(top).toBeCloseTo(months[i].end, 2);
-        expect(months[11].end).toBeCloseTo(height, 2);
+        expect(months.at(-1)!.end).toBeCloseTo(height, 2);
         for (const { date, y } of own) {
-          const { top, end } = months[Number(date.slice(5, 7)) - 1];
+          const { top, end } = months[due.indexOf(rank(date))];
           // Its marker under the rule of its month, its card above the next one.
           expect(y - MARK / 2).toBeGreaterThanOrEqual(top);
           expect(y + CARD).toBeLessThanOrEqual(end + 0.01);
         }
-        for (const [m, { top, end }] of months.entries())
-          if (!own.some(({ date }) => Number(date.slice(5, 7)) === m + 1)) expect(end - top).toBeLessThan(CARD / 2);
       }
       expect(css).toContain("top: calc(var(--head) + var(--y) * 1rem)");
+    });
+
+    test("opens no month for a word that falls after its release", () => {
+      const own = publicDataFor(locale).datasets.find(({ slug }) => slug === data.slug)!;
+      const timeline = STORIES["sorties-modeles-ia"](reader(own))[0].wide as ReactElement<ComponentProps<typeof Timeline>>;
+      // Releases followed by a month without any, where a word is then set.
+      const before = list.filter(({ year, date }, i) => list[i + 1]?.year === year && rank(list[i + 1].date) > rank(date) + 1);
+      expect(before.length).toBeGreaterThan(0);
+      for (const { id, year, date } of before) {
+        const after = (Date.UTC(Number(year), rank(date) + 1, 10) - Date.parse(date)) / 86_400_000;
+        const asides = [{ at: id, after, title: "Plus bas", text: "Plus tard" }];
+        const all = years(render(cloneElement(timeline, { asides }), locale));
+        const months = (from: typeof all) => from.map((one) => one.months.map(({ name }) => name));
+        expect(months(all)).toEqual(months(years(html)));
+        const { section, months: strips } = all.find((one) => one.year === year)!;
+        const [, y] = section.match(/<li class="dh-tl-aside"[^>]*--y:([\d.]+)/)!;
+        const strip = strips.find(({ name }) => name === monthNames(locale === "fr")[rank(date)]);
+        if (strip) expect(Number(y)).toBeWithin(strip.top, strip.end);
+      }
     });
 
     test("goes down the dates, no card nor marker over another", () => {
