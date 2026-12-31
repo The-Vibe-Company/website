@@ -287,7 +287,10 @@ test("prices sold in euros in France carry the euro everywhere", () => {
   );
   const html = page("/fr/data/prix-modeles-ia", "fr").replace(/\u00a0/g, " ");
   expect(html).toContain("24,99 €");
-  expect(html).not.toContain("24,99 $");
+  // The changelog quotes the price it corrects.
+  const [{ change }] = DATASETS["prix-modeles-ia"].fr.methodology.changelog;
+  expect(html).toContain(change);
+  expect(html.replace(change, "")).not.toContain("24,99 $");
 });
 test("the coding agents card shows Claude Pro with its annual billing", () => {
   for (const [locale, billing] of [["fr", "en annuel"], ["en", "billed annually"]] as const) {
