@@ -1,0 +1,15 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+  "final_url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:18.586082Z",
+  "content_sha256": "811925fb3a09a0507ea02b560f7a99f2a64351fcc923ebdac3dde54c7721037d",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-02",
+    "bench-11",
+    "bench-26"
+  ],
+  "archive_url": "https://web.archive.org/web/20261221134625/https://artificialanalysis.ai/models/claude-fable-5-2"
+}

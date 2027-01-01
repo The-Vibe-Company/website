@@ -182,6 +182,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Pro: $17 per month billed annually, $20 billed monthly (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Pro: $17 per month billed annually, $20 billed monthly](https://www.thevibecompany.co/en/data/coding-agents) (Anthropic, January 1, 2027)"
         },
@@ -202,6 +204,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Max: $100 per month (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Max: $100 per month](https://www.thevibecompany.co/en/data/coding-agents) (Anthropic, January 1, 2027)"
         },
@@ -222,6 +226,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Ultra: $200 per month (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Ultra: $200 per month](https://www.thevibecompany.co/en/data/coding-agents) (Anthropic, January 1, 2027)"
         },
@@ -322,6 +328,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
+          "archive_url": "https://web.archive.org/web/20270101113347/https://github.com/features/copilot/plans",
+          "archived_at": "2027-01-01T11:33:47Z",
           "citationText": "GitHub Copilot Pro: $10 per month (GitHub, checked January 1, 2027). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GitHub Copilot Pro: $10 per month](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -342,6 +350,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
+          "archive_url": "https://web.archive.org/web/20270101113347/https://github.com/features/copilot/plans",
+          "archived_at": "2027-01-01T11:33:47Z",
           "citationText": "GitHub Copilot Pro+: $39 per month (GitHub, checked January 1, 2027). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GitHub Copilot Pro+: $39 per month](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -362,6 +372,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
+          "archive_url": "https://web.archive.org/web/20270101113347/https://github.com/features/copilot/plans",
+          "archived_at": "2027-01-01T11:33:47Z",
           "citationText": "GitHub Copilot Max: $100 per month (GitHub, checked January 1, 2027). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GitHub Copilot Max: $100 per month](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -382,6 +394,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://devin.ai/pricing",
+          "archive_url": "https://web.archive.org/web/20261230213331/https://devin.ai/pricing",
+          "archived_at": "2026-12-30T21:33:31Z",
           "citationText": "Devin Pro: $20 per month (Cognition, checked January 1, 2027). Source: https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Devin Pro: $20 per month](https://www.thevibecompany.co/en/data/coding-agents) (Cognition, January 1, 2027)"
         },
@@ -402,6 +416,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://devin.ai/pricing",
+          "archive_url": "https://web.archive.org/web/20261230213331/https://devin.ai/pricing",
+          "archived_at": "2026-12-30T21:33:31Z",
           "citationText": "Devin Max: $200 per month (Cognition, checked January 1, 2027). Source: https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Devin Max: $200 per month](https://www.thevibecompany.co/en/data/coding-agents) (Cognition, January 1, 2027)"
         },
@@ -422,6 +438,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://aws.amazon.com/q/developer/pricing/",
+          "archive_url": "https://web.archive.org/web/20261217132823/https://aws.amazon.com/q/developer/pricing/",
+          "archived_at": "2026-12-17T13:28:23Z",
           "citationText": "Amazon Q Developer Pro: $19 per month per user (Amazon Web Services, checked January 1, 2027). Source: https://aws.amazon.com/q/developer/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Amazon Q Developer Pro: $19 per month per user](https://www.thevibecompany.co/en/data/coding-agents) (Amazon Web Services, January 1, 2027)"
         },
@@ -442,6 +460,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://www.jetbrains.com/store/ai/",
+          "archive_url": "https://web.archive.org/web/20261218141920/https://www.jetbrains.com/store/ai/",
+          "archived_at": "2026-12-18T14:19:20Z",
           "citationText": "JetBrains AI Pro: $100 per user per year (JetBrains, checked January 1, 2027). Source: https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[JetBrains AI Pro: $100 per user per year](https://www.thevibecompany.co/en/data/coding-agents) (JetBrains, January 1, 2027)"
         },
@@ -462,6 +482,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://www.jetbrains.com/store/ai/",
+          "archive_url": "https://web.archive.org/web/20261218141920/https://www.jetbrains.com/store/ai/",
+          "archived_at": "2026-12-18T14:19:20Z",
           "citationText": "JetBrains AI Ultimate: $300 per user per year (JetBrains, checked January 1, 2027). Source: https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[JetBrains AI Ultimate: $300 per user per year](https://www.thevibecompany.co/en/data/coding-agents) (JetBrains, January 1, 2027)"
         },
@@ -482,6 +504,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://cursor.com/help/account-and-billing/pricing",
+          "archive_url": "https://web.archive.org/web/20261122053552/https://cursor.com/help/account-and-billing/pricing",
+          "archived_at": "2026-11-22T05:35:52Z",
           "citationText": "The X Subscription (includes Grok Build): $8, $30, $100, or $200 per month (xAI, checked January 1, 2027). Source: https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[The X Subscription (includes Grok Build): $8, $30, $100, or $200 per month](https://www.thevibecompany.co/en/data/coding-agents) (xAI, January 1, 2027)"
         },
@@ -502,6 +526,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://antigravity.google/pricing/",
+          "archive_url": "https://web.archive.org/web/20261229120027/https://antigravity.google/pricing/",
+          "archived_at": "2026-12-29T12:00:27Z",
           "citationText": "Google Antigravity: $0, $19.99, or from $99.99 per month (Google, checked January 1, 2027). Source: https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Google Antigravity: $0, $19.99, or from $99.99 per month](https://www.thevibecompany.co/en/data/coding-agents) (Google, January 1, 2027)"
         }
@@ -529,6 +555,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Team, Standard seat: $20 per seat per month billed annually, $25 billed monthly (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Team, Standard seat: $20 per seat per month billed annually, $25 billed monthly](https://www.thevibecompany.co/en/data/coding-agents) (Anthropic, January 1, 2027)"
         },
@@ -569,6 +597,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "archive_url": "https://web.archive.org/web/20270101113906/https://docs.github.com/en/copilot/get-started/plans",
+          "archived_at": "2027-01-01T11:39:06Z",
           "citationText": "GitHub Copilot Business: $19 per granted seat per month (GitHub, checked January 1, 2027). Source: https://docs.github.com/en/copilot/get-started/plans via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GitHub Copilot Business: $19 per granted seat per month](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -589,6 +619,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "archive_url": "https://web.archive.org/web/20270101113906/https://docs.github.com/en/copilot/get-started/plans",
+          "archived_at": "2027-01-01T11:39:06Z",
           "citationText": "GitHub Copilot Enterprise: $39 per granted seat per month (GitHub, checked January 1, 2027). Source: https://docs.github.com/en/copilot/get-started/plans via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GitHub Copilot Enterprise: $39 per granted seat per month](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -609,6 +641,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://devin.ai/pricing",
+          "archive_url": "https://web.archive.org/web/20261230213331/https://devin.ai/pricing",
+          "archived_at": "2026-12-30T21:33:31Z",
           "citationText": "Devin Teams: $80 per month for up to 100 members (Cognition, checked January 1, 2027). Source: https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Devin Teams: $80 per month for up to 100 members](https://www.thevibecompany.co/en/data/coding-agents) (Cognition, January 1, 2027)"
         },
@@ -629,6 +663,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://cursor.com/help/account-and-billing/pricing",
+          "archive_url": "https://web.archive.org/web/20261122053552/https://cursor.com/help/account-and-billing/pricing",
+          "archived_at": "2026-11-22T05:35:52Z",
           "citationText": "The X Subscription, Teams seat: $30, $100, or $200 per seat per month (xAI, checked January 1, 2027). Source: https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[The X Subscription, Teams seat: $30, $100, or $200 per seat per month](https://www.thevibecompany.co/en/data/coding-agents) (xAI, January 1, 2027)"
         },
@@ -649,6 +685,8 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://antigravity.google/pricing/",
+          "archive_url": "https://web.archive.org/web/20261229120027/https://antigravity.google/pricing/",
+          "archived_at": "2026-12-29T12:00:27Z",
           "citationText": "Google Antigravity, Gemini Team seat: $20 or $100 per seat per month (annual) (Google, checked January 1, 2027). Source: https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Google Antigravity, Gemini Team seat: $20 or $100 per seat per month (annual)](https://www.thevibecompany.co/en/data/coding-agents) (Google, January 1, 2027)"
         }
@@ -676,6 +714,8 @@
           "sample": "not applicable (public repository counter)",
           "country": "international",
           "url": "https://github.com/anomalyco/opencode",
+          "archive_url": "https://web.archive.org/web/20261224024149/https://github.com/anomalyco/opencode",
+          "archived_at": "2026-12-24T02:41:49Z",
           "citationText": "OpenCode: 238,421 stars (GitHub, checked January 1, 2027). Source: https://github.com/anomalyco/opencode via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[OpenCode: 238,421 stars](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -696,6 +736,8 @@
           "sample": "not applicable (public repository counter)",
           "country": "international",
           "url": "https://github.com/openai/codex",
+          "archive_url": "https://web.archive.org/web/20270101082516/https://github.com/openai/codex",
+          "archived_at": "2027-01-01T08:25:16Z",
           "citationText": "Codex CLI: 140,903 stars (GitHub, checked January 1, 2027). Source: https://github.com/openai/codex via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Codex CLI: 140,903 stars](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -716,6 +758,8 @@
           "sample": "not applicable (public repository counter)",
           "country": "international",
           "url": "https://github.com/cline/cline",
+          "archive_url": "https://web.archive.org/web/20261222104806/https://github.com/cline/cline",
+          "archived_at": "2026-12-22T10:48:06Z",
           "citationText": "Cline: 72,480 stars (GitHub, checked January 1, 2027). Source: https://github.com/cline/cline via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Cline: 72,480 stars](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -736,6 +780,8 @@
           "sample": "not applicable (public repository counter)",
           "country": "international",
           "url": "https://github.com/Aider-AI/aider",
+          "archive_url": "https://web.archive.org/web/20261216131623/https://github.com/Aider-AI/aider",
+          "archived_at": "2026-12-16T13:16:23Z",
           "citationText": "Aider: 50,671 stars (GitHub, checked January 1, 2027). Source: https://github.com/Aider-AI/aider via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Aider: 50,671 stars](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         }
@@ -763,6 +809,8 @@
           "sample": "330 trials per entry",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
+          "archive_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard",
+          "archived_at": "2026-08-13T12:48:27Z",
           "citationText": "Copilot Fusion + GitHub Copilot: 71.2% ± 2.9% (Terminal-Bench (Stanford, Harbor, Laude Institute), checked January 1, 2027). Source: https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Copilot Fusion + GitHub Copilot: 71.2% ± 2.9%](https://www.thevibecompany.co/en/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), January 1, 2027)"
         },
@@ -783,6 +831,8 @@
           "sample": "330 trials per entry",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
+          "archive_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard",
+          "archived_at": "2026-08-13T12:48:27Z",
           "citationText": "Claude Opus 5.6 + Claude Code: 70.3% ± 2.3% (Terminal-Bench (Stanford, Harbor, Laude Institute), checked January 1, 2027). Source: https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Opus 5.6 + Claude Code: 70.3% ± 2.3%](https://www.thevibecompany.co/en/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), January 1, 2027)"
         },
@@ -803,6 +853,8 @@
           "sample": "330 trials per entry",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
+          "archive_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard",
+          "archived_at": "2026-08-13T12:48:27Z",
           "citationText": "Claude Sonnet 5.6 + Claude Code: 69.4% ± 2.7% (Terminal-Bench (Stanford, Harbor, Laude Institute), checked January 1, 2027). Source: https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Sonnet 5.6 + Claude Code: 69.4% ± 2.7%](https://www.thevibecompany.co/en/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), January 1, 2027)"
         },
@@ -823,6 +875,8 @@
           "sample": "330 trials per entry",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
+          "archive_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard",
+          "archived_at": "2026-08-13T12:48:27Z",
           "citationText": "GPT-6.3 Astra + Codex: 68.2% ± 2.1% (Terminal-Bench (Stanford, Harbor, Laude Institute), checked January 1, 2027). Source: https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GPT-6.3 Astra + Codex: 68.2% ± 2.1%](https://www.thevibecompany.co/en/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), January 1, 2027)"
         },
@@ -843,6 +897,8 @@
           "sample": "500 tasks",
           "country": "international",
           "url": "https://www.swebench.com/",
+          "archive_url": "https://web.archive.org/web/20261223074345/https://www.swebench.com/",
+          "archived_at": "2026-12-23T07:43:45Z",
           "citationText": "Claude 4.5 Opus + mini-SWE-agent: 76.8% (SWE-bench team, checked January 1, 2027). Source: https://www.swebench.com/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude 4.5 Opus + mini-SWE-agent: 76.8%](https://www.thevibecompany.co/en/data/coding-agents) (SWE-bench team, January 1, 2027)"
         },
@@ -863,6 +919,8 @@
           "sample": "300 tasks",
           "country": "international",
           "url": "https://www.swebench.com/",
+          "archive_url": "https://web.archive.org/web/20261223074345/https://www.swebench.com/",
+          "archived_at": "2026-12-23T07:43:45Z",
           "citationText": "Gemini 3 Flash + mini-SWE-agent: 72.7% (SWE-bench team, checked January 1, 2027). Source: https://www.swebench.com/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Gemini 3 Flash + mini-SWE-agent: 72.7%](https://www.thevibecompany.co/en/data/coding-agents) (SWE-bench team, January 1, 2027)"
         }
@@ -890,6 +948,8 @@
           "sample": "30,903 valid responses (full survey)",
           "country": "international",
           "url": "https://survey.stackoverflow.co/2026/ai",
+          "archive_url": "https://web.archive.org/web/20261219113240/https://survey.stackoverflow.co/2026/ai",
+          "archived_at": "2026-12-19T11:32:40Z",
           "citationText": "Claude Code: 66% (Stack Overflow, checked January 1, 2027). Source: https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Claude Code: 66%](https://www.thevibecompany.co/en/data/coding-agents) (Stack Overflow, January 1, 2027)"
         },
@@ -910,6 +970,8 @@
           "sample": "30,903 valid responses (full survey)",
           "country": "international",
           "url": "https://survey.stackoverflow.co/2026/ai",
+          "archive_url": "https://web.archive.org/web/20261219113240/https://survey.stackoverflow.co/2026/ai",
+          "archived_at": "2026-12-19T11:32:40Z",
           "citationText": "GitHub Copilot: 59% (Stack Overflow, checked January 1, 2027). Source: https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[GitHub Copilot: 59%](https://www.thevibecompany.co/en/data/coding-agents) (Stack Overflow, January 1, 2027)"
         },
@@ -930,6 +992,8 @@
           "sample": "30,903 valid responses (full survey)",
           "country": "international",
           "url": "https://survey.stackoverflow.co/2026/ai",
+          "archive_url": "https://web.archive.org/web/20261219113240/https://survey.stackoverflow.co/2026/ai",
+          "archived_at": "2026-12-19T11:32:40Z",
           "citationText": "Coding assistants and agents: 73% (Stack Overflow, checked January 1, 2027). Source: https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Coding assistants and agents: 73%](https://www.thevibecompany.co/en/data/coding-agents) (Stack Overflow, January 1, 2027)"
         },
@@ -950,6 +1014,8 @@
           "sample": "not stated (GitHub usage data)",
           "country": "international",
           "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+          "archive_url": "https://web.archive.org/web/20261221143914/https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+          "archived_at": "2026-12-21T14:39:14Z",
           "citationText": "Pull requests started with an agent: more than 40% (GitHub, checked January 1, 2027). Source: https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Pull requests started with an agent: more than 40%](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -970,6 +1036,8 @@
           "sample": "not stated (GitHub usage data)",
           "country": "international",
           "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+          "archive_url": "https://web.archive.org/web/20261221143914/https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+          "archived_at": "2026-12-21T14:39:14Z",
           "citationText": "Copilot users and agentic features: 55% (GitHub, checked January 1, 2027). Source: https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Copilot users and agentic features: 55%](https://www.thevibecompany.co/en/data/coding-agents) (GitHub, January 1, 2027)"
         },
@@ -990,6 +1058,8 @@
           "sample": "28,945 developers, 198 countries and regions",
           "country": "international",
           "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+          "archive_url": "https://web.archive.org/web/20261111132613/https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+          "archived_at": "2026-11-11T13:26:13Z",
           "citationText": "Employed developers and AI agents: more than half, in over 60% of their tasks (JetBrains, checked January 1, 2027). Source: https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/ via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Employed developers and AI agents: more than half, in over 60% of their tasks](https://www.thevibecompany.co/en/data/coding-agents) (JetBrains, January 1, 2027)"
         },
@@ -1010,6 +1080,8 @@
           "sample": "about 400,000 Claude Code sessions, about 235,000 people",
           "country": "international",
           "url": "https://www.anthropic.com/research/claude-code-expertise",
+          "archive_url": "https://web.archive.org/web/20261224105550/https://www.anthropic.com/research/claude-code-expertise",
+          "archived_at": "2026-12-24T10:55:50Z",
           "citationText": "Planning decisions made by the user: about 70% (Anthropic, checked January 1, 2027). Source: https://www.anthropic.com/research/claude-code-expertise via The Vibe Company, https://www.thevibecompany.co/en/data/coding-agents",
           "citationMarkdown": "[Planning decisions made by the user: about 70%](https://www.thevibecompany.co/en/data/coding-agents) (Anthropic, January 1, 2027)"
         }

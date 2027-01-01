@@ -1,0 +1,14 @@
+{
+  "original_url": "https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf",
+  "final_url": "https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:33.665025Z",
+  "content_sha256": "af3cfbe70d7af144dba5e76b62f4f0dedee41c5a96bda05453d84a626792d356",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "souv-25",
+    "souv-27"
+  ],
+  "archive_url": "https://web.archive.org/web/20261206081800/https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf"
+}

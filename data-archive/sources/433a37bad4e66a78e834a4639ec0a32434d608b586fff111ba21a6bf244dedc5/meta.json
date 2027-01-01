@@ -1,0 +1,14 @@
+{
+  "original_url": "https://www.swebench.com/",
+  "final_url": "https://www.swebench.com/",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:32.358035Z",
+  "content_sha256": "805074582b897eb12139e5100f7f59d00b17fe13b7ad652fe3cc307017441afa",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "coding-27",
+    "coding-28"
+  ],
+  "archive_url": "https://web.archive.org/web/20261223074345/https://www.swebench.com/"
+}

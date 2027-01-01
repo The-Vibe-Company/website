@@ -134,6 +134,8 @@
           "sample": "Gartner global market forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "Worldwide AI spending (2026-2027): $2,746B in 2026 ($4,050B in 2027) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Worldwide AI spending (2026-2027): $2,746B in 2026 ($4,050B in 2027)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -154,6 +156,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "Enterprise AI budget expansion: 85% increased (91% plan more in 2026) (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Enterprise AI budget expansion: 85% increased (91% plan more in 2026)](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -174,6 +178,8 @@
           "sample": "1,854 surveyed executives (top 20% ROI Leaders)",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "IT budget share dedicated to AI (ROI leaders): 95% allocate >10% of tech budget (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[IT budget share dedicated to AI (ROI leaders): 95% allocate >10% of tech budget](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -194,6 +200,8 @@
           "sample": "Economy chapter of the 2026 Stanford HAI AI Index Report",
           "country": "international",
           "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archive_url": "https://web.archive.org/web/20270101124829/https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archived_at": "2027-01-01T12:48:29Z",
           "citationText": "Global private AI investment: +127.5% in 2025 (GenAI > +200%) (Stanford HAI (2026 AI Index Report), checked January 1, 2027). Source: https://hai.stanford.edu/ai-index/2026-ai-index-report/economy via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Global private AI investment: +127.5% in 2025 (GenAI > +200%)](https://www.thevibecompany.co/en/data/ai-project-cost) (Stanford HAI (2026 AI Index Report), January 1, 2027)"
         },
@@ -214,6 +222,8 @@
           "sample": "OECD venture capital dataset 2024-2025",
           "country": "OECD member countries",
           "url": "https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+          "archive_url": "https://web.archive.org/web/20261209052617/https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+          "archived_at": "2026-12-09T05:26:17Z",
           "citationText": "VC investment in AI infrastructure: $123.9B in 2025 (vs $54.5B in 2024) (OECD (Digital Economy and Society Outlook 2026), checked January 1, 2027). Source: https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[VC investment in AI infrastructure: $123.9B in 2025 (vs $54.5B in 2024)](https://www.thevibecompany.co/en/data/ai-project-cost) (OECD (Digital Economy and Society Outlook 2026), January 1, 2027)"
         },
@@ -234,6 +244,8 @@
           "sample": "over 9,000 French VSEs and SMEs surveyed",
           "country": "France",
           "url": "https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archive_url": "https://web.archive.org/web/20261212074712/https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archived_at": "2026-12-12T07:47:12Z",
           "citationText": "Paid AI solutions in French VSEs/SMEs: 19% of VSEs/SMEs (32% of SMEs) (French Directorate General for Enterprise (France Num), checked January 1, 2027). Source: https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Paid AI solutions in French VSEs/SMEs: 19% of VSEs/SMEs (32% of SMEs)](https://www.thevibecompany.co/en/data/ai-project-cost) (French Directorate General for Enterprise (France Num), January 1, 2027)"
         },
@@ -254,6 +266,8 @@
           "sample": "official public Bpifrance fee schedule",
           "country": "France",
           "url": "https://www.bpifrance.fr/catalogue-offres/diag-data-ia",
+          "archive_url": "https://web.archive.org/web/20251224004840/https://www.bpifrance.fr/catalogue-offres/diag-data-ia",
+          "archived_at": "2025-12-24T00:48:40Z",
           "citationText": "Bpifrance Diag Data IA (France 2030): €10,000 excl. VAT max (€6,000 net after 40% grant) (Bpifrance (official offer catalogue), checked January 1, 2027). Source: https://www.bpifrance.fr/catalogue-offres/diag-data-ia via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Bpifrance Diag Data IA (France 2030): €10,000 excl. VAT max (€6,000 net after 40% grant)](https://www.thevibecompany.co/en/data/ai-project-cost) (Bpifrance (official offer catalogue), January 1, 2027)"
         },
@@ -274,6 +288,8 @@
           "sample": "official Bpifrance AI deployment review (2023-2025)",
           "country": "France",
           "url": "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
+          "archive_url": "https://web.archive.org/web/20260211211814/https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
+          "archived_at": "2026-02-11T21:18:14Z",
           "citationText": "IA Booster France 2030 engagements: 460 Diag Data IA and 205 advisory missions (Bpifrance (AI review, February 2026), checked January 1, 2027). Source: https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[IA Booster France 2030 engagements: 460 Diag Data IA and 205 advisory missions](https://www.thevibecompany.co/en/data/ai-project-cost) (Bpifrance (AI review, February 2026), January 1, 2027)"
         }
@@ -301,6 +317,8 @@
           "sample": "Table 1 of Gartner 2026-2027 worldwide AI forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "AI Infrastructure (global share): 59% of total in 2027 ($2,397B vs $1,563B in 2026) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[AI Infrastructure (global share): 59% of total in 2027 ($2,397B vs $1,563B in 2026)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -321,6 +339,8 @@
           "sample": "Table 1 of Gartner 2026-2027 worldwide AI forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "AI Services (integration, data, deployment): $576B in 2026 ($746B in 2027, +29.5%) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[AI Services (integration, data, deployment): $576B in 2026 ($746B in 2027, +29.5%)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -341,6 +361,8 @@
           "sample": "Table 1 of Gartner 2026-2027 worldwide AI forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "AI Software: $458B in 2026 ($649B in 2027, +42%) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[AI Software: $458B in 2026 ($649B in 2027, +42%)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -361,6 +383,8 @@
           "sample": "Table 1 of Gartner 2026-2027 worldwide AI forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "AI Agents and Assistants: $30B in 2026 ($67B in 2027) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[AI Agents and Assistants: $30B in 2026 ($67B in 2027)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -381,6 +405,8 @@
           "sample": "Table 1 of Gartner 2026-2027 worldwide AI forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "Generative AI Models (API / licensing): $28B in 2026 ($51B in 2027, +82%) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Generative AI Models (API / licensing): $28B in 2026 ($51B in 2027, +82%)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -401,6 +427,8 @@
           "sample": "Table 1 of Gartner 2026-2027 worldwide AI forecast",
           "country": "international (USD)",
           "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archive_url": "https://web.archive.org/web/20261123092600/https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+          "archived_at": "2026-11-23T09:26:00Z",
           "citationText": "AI Cybersecurity, ML platforms and AI Data: $51B cyber, $26B ML platforms, $3B data (2026) (Gartner (November 12, 2026 press release), checked January 1, 2027). Source: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[AI Cybersecurity, ML platforms and AI Data: $51B cyber, $26B ML platforms, $3B data (2026)](https://www.thevibecompany.co/en/data/ai-project-cost) (Gartner (November 12, 2026 press release), January 1, 2027)"
         },
@@ -421,6 +449,8 @@
           "sample": "historical API pricing tracking on MMLU (Nov 2022 - Oct 2024)",
           "country": "international (USD)",
           "url": "https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts",
+          "archive_url": "https://web.archive.org/web/20261231154901/https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts",
+          "archived_at": "2026-12-31T15:49:01Z",
           "citationText": "API inference cost decline: >280-fold drop in 18 months ($20 to $0.07 / 1M tokens) (Stanford HAI (2025 AI Index), checked January 1, 2027). Source: https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[API inference cost decline: >280-fold drop in 18 months ($20 to $0.07 / 1M tokens)](https://www.thevibecompany.co/en/data/ai-project-cost) (Stanford HAI (2025 AI Index), January 1, 2027)"
         },
@@ -441,6 +471,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "Enterprise Build vs Buy mix: 38% hybrid, 32% vendor-built, 24% internal build (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Enterprise Build vs Buy mix: 38% hybrid, 32% vendor-built, 24% internal build](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         }
@@ -468,6 +500,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "Typical AI ROI payback period: 2 to 4 years (vs 7-12 months for IT) (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Typical AI ROI payback period: 2 to 4 years (vs 7-12 months for IT)](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -488,6 +522,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "ROI achieved under 12 months: 6% (13% on top projects) (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[ROI achieved under 12 months: 6% (13% on top projects)](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -508,6 +544,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "Agentic AI ROI realization: 10% today (50% within 3 yrs, 33% in 3-5 yrs) (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Agentic AI ROI realization: 10% today (50% within 3 yrs, 33% in 3-5 yrs)](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -528,6 +566,8 @@
           "sample": "top 20% of Deloitte panel (1,854 EMEA executives)",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "AI ROI Leaders priorities (top 20%): 49% revenue growth, 45% business model (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[AI ROI Leaders priorities (top 20%): 49% revenue growth, 45% business model](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -548,6 +588,8 @@
           "sample": "top 20% of Deloitte panel (1,854 EMEA executives)",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "ROI governance and mandatory training: 85% separate frameworks / 40% mandatory training (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[ROI governance and mandatory training: 85% separate frameworks / 40% mandatory training](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -568,6 +610,8 @@
           "sample": "over 9,000 French VSEs and SMEs surveyed",
           "country": "France",
           "url": "https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archive_url": "https://web.archive.org/web/20261212074712/https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archived_at": "2026-12-12T07:47:12Z",
           "citationText": "Perceived impact in French VSEs/SMEs: 68% positive (85% among paying users) (French Directorate General for Enterprise (France Num), checked January 1, 2027). Source: https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Perceived impact in French VSEs/SMEs: 68% positive (85% among paying users)](https://www.thevibecompany.co/en/data/ai-project-cost) (French Directorate General for Enterprise (France Num), January 1, 2027)"
         },
@@ -588,6 +632,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "High-cost barrier in France: 33% (users) / 32% (non-users) (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[High-cost barrier in France: 33% (users) / 32% (non-users)](https://www.thevibecompany.co/en/data/ai-project-cost) (Insee (Insee Première No. 2120), January 1, 2027)"
         },
@@ -608,6 +654,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "Data/infrastructure barrier and CEO sponsorship: 25% cite data/infra barrier / 10% CEO-led (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Data/infrastructure barrier and CEO sponsorship: 25% cite data/infra barrier / 10% CEO-led](https://www.thevibecompany.co/en/data/ai-project-cost) (Deloitte Global, January 1, 2027)"
         },
@@ -655,6 +703,8 @@
           "sample": "100,000 anonymized Claude.ai transcripts + BLS/O*NET wages",
           "country": "United States / international",
           "url": "https://www.anthropic.com/research/estimating-productivity-gains",
+          "archive_url": "https://web.archive.org/web/20261223075913/https://www.anthropic.com/research/estimating-productivity-gains",
+          "archived_at": "2026-12-23T07:59:13Z",
           "citationText": "Human labor value per AI-assisted task: $55 per task (1.4 hrs without AI, 80% faster) (Anthropic Research, checked January 1, 2027). Source: https://www.anthropic.com/research/estimating-productivity-gains via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Human labor value per AI-assisted task: $55 per task (1.4 hrs without AI, 80% faster)](https://www.thevibecompany.co/en/data/ai-project-cost) (Anthropic Research, January 1, 2027)"
         },
@@ -675,6 +725,8 @@
           "sample": "economic extrapolation from 100,000 real conversations",
           "country": "United States",
           "url": "https://www.anthropic.com/research/estimating-productivity-gains",
+          "archive_url": "https://web.archive.org/web/20261223075913/https://www.anthropic.com/research/estimating-productivity-gains",
+          "archived_at": "2026-12-23T07:59:13Z",
           "citationText": "Macroeconomic productivity impact (United States): +1.8% annually over 10 years (Anthropic Research, checked January 1, 2027). Source: https://www.anthropic.com/research/estimating-productivity-gains via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Macroeconomic productivity impact (United States): +1.8% annually over 10 years](https://www.thevibecompany.co/en/data/ai-project-cost) (Anthropic Research, January 1, 2027)"
         },
@@ -695,6 +747,8 @@
           "sample": "100,000 anonymized Claude.ai conversations",
           "country": "United States / international",
           "url": "https://www.anthropic.com/research/estimating-productivity-gains",
+          "archive_url": "https://web.archive.org/web/20261223075913/https://www.anthropic.com/research/estimating-productivity-gains",
+          "archived_at": "2026-12-23T07:59:13Z",
           "citationText": "Time savings dispersion by occupation: 90% (healthcare support) to 56% (hardware issues) (Anthropic Research, checked January 1, 2027). Source: https://www.anthropic.com/research/estimating-productivity-gains via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Time savings dispersion by occupation: 90% (healthcare support) to 56% (hardware issues)](https://www.thevibecompany.co/en/data/ai-project-cost) (Anthropic Research, January 1, 2027)"
         },
@@ -715,6 +769,8 @@
           "sample": "survey across nearly 100 enterprise customers",
           "country": "international",
           "url": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archive_url": "https://web.archive.org/web/20261208141730/https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archived_at": "2026-12-08T14:17:30Z",
           "citationText": "Operational speedup by department: 87% IT, 85% marketing, 73% engineering (OpenAI (The State of Enterprise AI), checked January 1, 2027). Source: https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Operational speedup by department: 87% IT, 85% marketing, 73% engineering](https://www.thevibecompany.co/en/data/ai-project-cost) (OpenAI (The State of Enterprise AI), January 1, 2027)"
         },
@@ -735,6 +791,8 @@
           "sample": "survey across nearly 100 enterprise customers",
           "country": "international",
           "url": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archive_url": "https://web.archive.org/web/20261208141730/https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archived_at": "2026-12-08T14:17:30Z",
           "citationText": "Daily time saved and expanded capabilities: 40-60 min/day (75% perform new tasks) (OpenAI (The State of Enterprise AI), checked January 1, 2027). Source: https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Daily time saved and expanded capabilities: 40-60 min/day (75% perform new tasks)](https://www.thevibecompany.co/en/data/ai-project-cost) (OpenAI (The State of Enterprise AI), January 1, 2027)"
         },
@@ -755,6 +813,8 @@
           "sample": "synthesis of empirical studies (2026 AI Index)",
           "country": "international",
           "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archive_url": "https://web.archive.org/web/20270101124829/https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archived_at": "2027-01-01T12:48:29Z",
           "citationText": "Measured productivity gains (structured tasks): 14-15% support, 26% software, 50% marketing (Stanford HAI (2026 AI Index Report), checked January 1, 2027). Source: https://hai.stanford.edu/ai-index/2026-ai-index-report/economy via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Measured productivity gains (structured tasks): 14-15% support, 26% software, 50% marketing](https://www.thevibecompany.co/en/data/ai-project-cost) (Stanford HAI (2026 AI Index Report), January 1, 2027)"
         }

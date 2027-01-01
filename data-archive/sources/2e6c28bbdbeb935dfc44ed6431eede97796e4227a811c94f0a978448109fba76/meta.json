@@ -1,0 +1,15 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+  "final_url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:26.686307Z",
+  "content_sha256": "19bccd8d5485518eadb7e58f44d0331f485df6ff4bff3d290711f5f521409edf",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-06",
+    "bench-15",
+    "bench-21"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101125217/https://artificialanalysis.ai/models/gemini-4-carbon"
+}

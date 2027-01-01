@@ -1,0 +1,21 @@
+{
+  "original_url": "https://claude.com/pricing",
+  "final_url": "https://claude.com/pricing",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:31.374281Z",
+  "content_sha256": "4bad417213dd8149c206aa6dfd6f8cf98c789fd7fea5d1f94d7b3632e2a958f2",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "coding-01",
+    "coding-02",
+    "coding-03",
+    "coding-14",
+    "prix-24",
+    "prix-25",
+    "prix-26",
+    "prix-32",
+    "prix-33"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing"
+}

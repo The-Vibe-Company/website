@@ -1,0 +1,13 @@
+{
+  "original_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf",
+  "final_url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:20.550848Z",
+  "content_sha256": "755eeac49e612fd6f4d1ad7c4cd01a5d39d1af5a0599d725576e4db91d46182c",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "souv-09"
+  ],
+  "archive_url": "https://web.archive.org/web/20261203235707/https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf"
+}

@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import gzip
 import io
 import json
 import os
@@ -12,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import source_store
 from archives import DATA, HISTORICAL, Queue, generic_redirect, lookup, policy, published, save, snapshot
 from collectors import SourceFailure, Web, _CHALLENGE_RE
 from daily_watch import Runtime, load_state, write_atomically
@@ -134,6 +136,7 @@ def main(argv=None, data=DATA, web=None, queue=None):
     if set(args.url) - sources.keys():
         parser.error("unknown --url, specify an exact source in the inventory")
     saved = {}
+    readings = {}
     if args.from_watch:
         state = load_state(Runtime(args.runtime_dir))
         if not state:
@@ -142,6 +145,7 @@ def main(argv=None, data=DATA, web=None, queue=None):
             for url, path in entry.get("snapshots", {}).items():
                 proof = entry.get("captures", {}).get(url)
                 if proof and proof["snapshot"] == path and not entry.get("failure"):
+                    readings[url.rstrip("/")] = args.runtime_dir / path
                     saved[url.rstrip("/")] = {k: proof[k] for k in FIELDS[:2]}
     updates = defaultdict(dict)
     web, queue = web or Web(), queue or Queue()
@@ -165,14 +169,23 @@ def main(argv=None, data=DATA, web=None, queue=None):
             if not proof:
                 continue
             status = "watch"
+            if not args.dry_run and not (source_store.folder(url) / "meta.json").exists():
+                path = readings[url.rstrip("/")]
+                meta = json.loads(path.read_text())
+                stamp = datetime.strptime(meta["read_at"], "%Y%m%dT%H%M%S%fZ").replace(tzinfo=UTC)
+                source_store.store(url, gzip.decompress((path.parent / meta["file"]).read_bytes()),
+                                   stamp, meta["read_url"], 200, sources[url].values(), proof["archive_url"])
         else:
             status, page = probe(web, url, queue)
             if page and args.verified and not args.missing_value:
                 parser.error("source is live, use --missing-value only after checking the figure")
             if page and not args.missing_value:
                 if not args.dry_run:
-                    snapshot(args.runtime_dir, url, page.content, datetime.now(UTC), page.url)
+                    now = datetime.now(UTC)
+                    snapshot(args.runtime_dir, url, page.content, now, page.url)
                     proof = save(queue, url)
+                    source_store.store(url, page.content, now, page.url, page.status,
+                                       sources[url].values(), proof and proof["archive_url"])
                 status += " | would request Wayback capture" if args.dry_run else (
                     " | " + proof["archive_url"] if proof else " | local only, retry capture"
                 )
@@ -210,6 +223,13 @@ def main(argv=None, data=DATA, web=None, queue=None):
                 datetime.fromisoformat(row["archived_at"]) >= datetime.fromisoformat(chosen["archived_at"])
             ):
                 continue  # the publication may be newer than the watch state
+            if chosen and dead and not args.dry_run:
+                replay = chosen["archive_url"]
+                replay_status, copy = probe(web, replay, queue)
+                if not copy or copy.url.rstrip("/") != replay.rstrip("/"):
+                    parser.error(f"verified replay unavailable or redirected: {replay_status}")
+                source_store.store(url, copy.content, datetime.now(UTC), copy.url, copy.status,
+                                   sources[url].values(), replay)
             if chosen:
                 updates[dataset][identifier, url] = {**chosen, **({"archived_source": True} if dead else {})}
     if args.verified and not any(p["archive_url"] == args.verified for rows in updates.values() for p in rows.values()):

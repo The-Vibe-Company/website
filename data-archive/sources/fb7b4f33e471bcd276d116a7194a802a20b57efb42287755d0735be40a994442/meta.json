@@ -1,0 +1,15 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+  "final_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:36.539430Z",
+  "content_sha256": "cd9cbedf0155635c36ab4ab794ffb200d0def2644c1231575358117f2c452ec3",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-20",
+    "ow-20",
+    "ow-31"
+  ],
+  "archive_url": "https://web.archive.org/web/20261223084124/https://artificialanalysis.ai/models/kimi-k3-1-pro"
+}

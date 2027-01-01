@@ -134,6 +134,8 @@
           "sample": "2026 EU survey on ICT usage in enterprises (10+ employees)",
           "country": "European Union (27 countries)",
           "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archive_url": "https://web.archive.org/web/20270101124639/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archived_at": "2027-01-01T12:46:39Z",
           "citationText": "European Union (EU-27): 32.5% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[European Union (EU-27): 32.5%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -154,6 +156,8 @@
           "sample": "2026 EU survey on ICT usage in enterprises (10+ employees)",
           "country": "France",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archive_url": "https://web.archive.org/web/20270101124657/https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archived_at": "2027-01-01T12:46:57Z",
           "citationText": "France: 31.3% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[France: 31.3%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -174,6 +178,8 @@
           "sample": "2026 EU survey on ICT usage in enterprises (10+ employees)",
           "country": "Germany",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archive_url": "https://web.archive.org/web/20270101124657/https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archived_at": "2027-01-01T12:46:57Z",
           "citationText": "Germany: 36.9% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Germany: 36.9%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -194,6 +200,8 @@
           "sample": "2026 EU survey on ICT usage in enterprises (10+ employees)",
           "country": "Denmark, Netherlands",
           "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archive_url": "https://web.archive.org/web/20270101124639/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archived_at": "2027-01-01T12:46:39Z",
           "citationText": "Denmark and Netherlands: 58.8% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Denmark and Netherlands: 58.8%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -214,6 +222,8 @@
           "sample": "2026 EU survey on ICT usage in enterprises (10+ employees)",
           "country": "Romania",
           "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archive_url": "https://web.archive.org/web/20270101124639/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archived_at": "2027-01-01T12:46:39Z",
           "citationText": "Romania: 12.0% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Romania: 12.0%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -234,6 +244,8 @@
           "sample": "2025 OECD estimates (enterprises with 10+ employees)",
           "country": "OECD member countries",
           "url": "https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+          "archive_url": "https://web.archive.org/web/20261209052617/https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+          "archived_at": "2026-12-09T05:26:17Z",
           "citationText": "OECD area (all enterprises 10+): 20% (OECD (Digital Economy and Society Outlook 2026), checked January 1, 2027). Source: https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[OECD area (all enterprises 10+): 20%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (OECD (Digital Economy and Society Outlook 2026), January 1, 2027)"
         },
@@ -254,6 +266,8 @@
           "sample": "2025 ICT business survey (10+ employees, excl. finance and agriculture)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "France (economic weight 2025): 66% of revenue and 59% of employment (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[France (economic weight 2025): 66% of revenue and 59% of employment](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         }
@@ -281,6 +295,8 @@
           "sample": "2026 EU ICT enterprise survey (250+ employees)",
           "country": "European Union (27 countries)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archive_url": "https://web.archive.org/web/20270101124657/https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archived_at": "2027-01-01T12:46:57Z",
           "citationText": "Large EU enterprises (250+): 70.8% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Large EU enterprises (250+): 70.8%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -301,6 +317,8 @@
           "sample": "2026 EU ICT enterprise survey (250+ employees)",
           "country": "France",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archive_url": "https://web.archive.org/web/20270101124657/https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archived_at": "2027-01-01T12:46:57Z",
           "citationText": "Large French enterprises (250+): 73.0% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Large French enterprises (250+): 73.0%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -321,6 +339,8 @@
           "sample": "2026 EU ICT enterprise survey (10-49 employees)",
           "country": "France",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archive_url": "https://web.archive.org/web/20270101124657/https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+          "archived_at": "2027-01-01T12:46:57Z",
           "citationText": "Small French enterprises (10-49): 27.5% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Small French enterprises (10-49): 27.5%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -341,6 +361,8 @@
           "sample": "over 9,000 French VSEs and SMEs surveyed",
           "country": "France",
           "url": "https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archive_url": "https://web.archive.org/web/20261212074712/https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archived_at": "2026-12-12T07:47:12Z",
           "citationText": "French VSEs and SMEs: 40% (53% among SMEs) (French Directorate General for Enterprise (France Num), checked January 1, 2027). Source: https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[French VSEs and SMEs: 40% (53% among SMEs)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (French Directorate General for Enterprise (France Num), January 1, 2027)"
         },
@@ -361,6 +383,8 @@
           "sample": "Bpifrance Le Lab business survey (French VSEs/SMEs)",
           "country": "France",
           "url": "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
+          "archive_url": "https://web.archive.org/web/20260211211814/https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
+          "archived_at": "2026-02-11T21:18:14Z",
           "citationText": "French VSEs/SMEs (generative AI): 55% (17% regular users) (Bpifrance (AI deployment review, February 2026), checked January 1, 2027). Source: https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[French VSEs/SMEs (generative AI): 55% (17% regular users)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Bpifrance (AI deployment review, February 2026), January 1, 2027)"
         },
@@ -381,6 +405,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "Information & Communication sector: 59% (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Information & Communication sector: 59%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         },
@@ -401,6 +427,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "Transport and construction: 9% and 10% (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Transport and construction: 9% and 10%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         }
@@ -428,6 +456,8 @@
           "sample": "2026 EU ICT enterprise survey (10+ employees)",
           "country": "European Union (27 countries)",
           "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archive_url": "https://web.archive.org/web/20270101124639/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archived_at": "2027-01-01T12:46:39Z",
           "citationText": "Written language analysis (EU-27): 20.8% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Written language analysis (EU-27): 20.8%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -448,6 +478,8 @@
           "sample": "2026 EU ICT enterprise survey (10+ employees)",
           "country": "European Union (27 countries)",
           "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archive_url": "https://web.archive.org/web/20270101124639/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+          "archived_at": "2027-01-01T12:46:39Z",
           "citationText": "Multimedia & text/code generation (EU-27): 18.6% and 15.2% (Eurostat, checked January 1, 2027). Source: https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Multimedia & text/code generation (EU-27): 18.6% and 15.2%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Eurostat, January 1, 2027)"
         },
@@ -468,6 +500,8 @@
           "sample": "global organizational survey (2026 AI Index)",
           "country": "international",
           "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archive_url": "https://web.archive.org/web/20270101124829/https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archived_at": "2027-01-01T12:48:29Z",
           "citationText": "Surveyed organizations (global): 88% (70% generative AI) (Stanford HAI (2026 AI Index Report), checked January 1, 2027). Source: https://hai.stanford.edu/ai-index/2026-ai-index-report/economy via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Surveyed organizations (global): 88% (70% generative AI)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Stanford HAI (2026 AI Index Report), January 1, 2027)"
         },
@@ -488,6 +522,8 @@
           "sample": "1,854 executives surveyed across Europe and the Middle East + 24 interviews",
           "country": "Europe and Middle East",
           "url": "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archive_url": "https://web.archive.org/web/20260910102955/https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+          "archived_at": "2026-09-10T10:29:55Z",
           "citationText": "Enterprise agentic AI (EMEA): 57% (10% seeing significant ROI) (Deloitte Global, checked January 1, 2027). Source: https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Enterprise agentic AI (EMEA): 57% (10% seeing significant ROI)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Deloitte Global, January 1, 2027)"
         },
@@ -508,6 +544,8 @@
           "sample": "aggregated, de-identified data across over 1 million business customers",
           "country": "international",
           "url": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archive_url": "https://web.archive.org/web/20261208141730/https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archived_at": "2026-12-08T14:17:30Z",
           "citationText": "API reasoning token consumption: 320x year-over-year (OpenAI (The State of Enterprise AI), checked January 1, 2027). Source: https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/ via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[API reasoning token consumption: 320x year-over-year](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (OpenAI (The State of Enterprise AI), January 1, 2027)"
         },
@@ -528,6 +566,8 @@
           "sample": "over 9,000 French VSEs and SMEs surveyed",
           "country": "France",
           "url": "https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archive_url": "https://web.archive.org/web/20261212074712/https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+          "archived_at": "2026-12-12T07:47:12Z",
           "citationText": "Task automation in French VSEs/SMEs: 24% chatbots, 11% task automation (French Directorate General for Enterprise (France Num), checked January 1, 2027). Source: https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Task automation in French VSEs/SMEs: 24% chatbots, 11% task automation](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (French Directorate General for Enterprise (France Num), January 1, 2027)"
         },
@@ -548,6 +588,8 @@
           "sample": "usage by OpenAI enterprise customers",
           "country": "international",
           "url": "https://openai.com/index/enterprise-ai-in-2027",
+          "archive_url": "https://web.archive.org/web/20261221132210/https://openai.com/index/enterprise-ai-in-2027/",
+          "archived_at": "2026-12-21T13:22:10Z",
           "citationText": "Agentic products in enterprises: 76% of output tokens (OpenAI (AI use is accelerating. So is the gap between companies.), checked January 1, 2027). Source: https://openai.com/index/enterprise-ai-in-2027 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Agentic products in enterprises: 76% of output tokens](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (OpenAI (AI use is accelerating. So is the gap between companies.), January 1, 2027)"
         }
@@ -575,6 +617,8 @@
           "sample": "French enterprises (10+ employees) not using AI",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "No perceived business utility: 71% (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[No perceived business utility: 71%](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         },
@@ -595,6 +639,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "Lack of internal expertise: 54% (73% among 250+) (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Lack of internal expertise: 54% (73% among 250+)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         },
@@ -615,6 +661,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "Data protection and privacy concerns: 43% (users) / 38% (non-users) (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Data protection and privacy concerns: 43% (users) / 38% (non-users)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         },
@@ -635,6 +683,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "Lack of legal clarity: 42% (users) / 38% (non-users) (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Lack of legal clarity: 42% (users) / 38% (non-users)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         },
@@ -655,6 +705,8 @@
           "sample": "2025 ICT business survey (10+ employees)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
+          "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878",
+          "archived_at": "2027-01-01T12:47:51Z",
           "citationText": "Costs and data availability: 33% (costs) / 29% (data) (Insee (Insee Première No. 2120), checked January 1, 2027). Source: https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Costs and data availability: 33% (costs) / 29% (data)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Insee (Insee Première No. 2120), January 1, 2027)"
         }
@@ -682,6 +734,8 @@
           "sample": "synthesis of empirical sector studies",
           "country": "international",
           "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archive_url": "https://web.archive.org/web/20270101124829/https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+          "archived_at": "2027-01-01T12:48:29Z",
           "citationText": "Productivity gains by function: 14-15% support, 26% software, 50% marketing (Stanford HAI (2026 AI Index Report), checked January 1, 2027). Source: https://hai.stanford.edu/ai-index/2026-ai-index-report/economy via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Productivity gains by function: 14-15% support, 26% software, 50% marketing](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Stanford HAI (2026 AI Index Report), January 1, 2027)"
         },
@@ -702,6 +756,8 @@
           "sample": "survey across nearly 100 enterprise customers",
           "country": "international",
           "url": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archive_url": "https://web.archive.org/web/20261208141730/https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archived_at": "2026-12-08T14:17:30Z",
           "citationText": "ChatGPT Enterprise users: 40-60 minutes per day (OpenAI (The State of Enterprise AI), checked January 1, 2027). Source: https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/ via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[ChatGPT Enterprise users: 40-60 minutes per day](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (OpenAI (The State of Enterprise AI), January 1, 2027)"
         },
@@ -722,6 +778,8 @@
           "sample": "100,000 real anonymized Claude.ai conversations",
           "country": "United States / international",
           "url": "https://www.anthropic.com/research/estimating-productivity-gains",
+          "archive_url": "https://web.archive.org/web/20261223075913/https://www.anthropic.com/research/estimating-productivity-gains",
+          "archived_at": "2026-12-23T07:59:13Z",
           "citationText": "Real Claude.ai conversations: 80% task time reduction (Anthropic Research, checked January 1, 2027). Source: https://www.anthropic.com/research/estimating-productivity-gains via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Real Claude.ai conversations: 80% task time reduction](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Anthropic Research, January 1, 2027)"
         },
@@ -742,6 +800,8 @@
           "sample": "aggregated data across over 1 million business customers",
           "country": "international",
           "url": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archive_url": "https://web.archive.org/web/20261208141730/https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+          "archived_at": "2026-12-08T14:17:30Z",
           "citationText": "Frontier firms vs median enterprise: 2x per seat (6x for frontier workers) (OpenAI (The State of Enterprise AI), checked January 1, 2027). Source: https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/ via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Frontier firms vs median enterprise: 2x per seat (6x for frontier workers)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (OpenAI (The State of Enterprise AI), January 1, 2027)"
         },
@@ -762,6 +822,8 @@
           "sample": "OECD projections across member economies",
           "country": "OECD member countries",
           "url": "https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+          "archive_url": "https://web.archive.org/web/20261209052617/https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+          "archived_at": "2026-12-09T05:26:17Z",
           "citationText": "Projected 2030 size divide: nearly 80% higher uptake in large firms (OECD (Digital Economy and Society Outlook 2026), checked January 1, 2027). Source: https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Projected 2030 size divide: nearly 80% higher uptake in large firms](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (OECD (Digital Economy and Society Outlook 2026), January 1, 2027)"
         },
@@ -782,6 +844,8 @@
           "sample": "about 650 employed Claude users on personal subscription plans who answered in both April and October 2026",
           "country": "international",
           "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "archive_url": "https://web.archive.org/web/20261231211238/https://www.anthropic.com/research/economic-index-december-2026-report",
+          "archived_at": "2026-12-31T21:12:38Z",
           "citationText": "Reported productivity (more AI-exposed jobs): 84% (up from 73% in April) of respondents in these jobs said in October 2026 that AI had increased their productivity at work \"a lot\" or \"enormously\", survey of about 650 employed Claude users on personal subscription plans (Anthropic (Economic Index report: Undercurrents), checked January 1, 2027). Source: https://www.anthropic.com/research/economic-index-december-2026-report via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
           "citationMarkdown": "[Reported productivity (more AI-exposed jobs): 84% (up from 73% in April) of respondents in these jobs, employed Claude users](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Anthropic (Economic Index report: Undercurrents), January 1, 2027)"
         }

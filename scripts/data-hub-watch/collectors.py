@@ -55,6 +55,7 @@ class Reading:
     incomplete: SourceFailure | None = None
     # Some extractors report only a publication date, without the figures.
     document: bytes | None = None
+    pages: dict[str, Page] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -163,12 +164,20 @@ def _fetch_json(source: dict[str, Any], context: Context) -> Any:
         raise SourceFailure(*_blocked_or("FORMAT", "réponse illisible, JSON attendu", page, 0)) from exc
 
 
-def read_signals(source: dict[str, Any], page: Page, known: list[list[str]], context: Context) -> Extraction:
+def read_signals(source: dict[str, Any], page: Page, known: list[list[str]], context: Context,
+                 pages: dict[str, Page] | None = None) -> Extraction:
     """Extract, then refuse any reading that a human would not trust."""
     if urlsplit(source["url"]).path.endswith(".md") and looks_like_html(page.text):
         raise SourceFailure("FORMAT", "page HTML servie à la place de l'export Markdown")
+
+    def read_related(url):
+        related = fetch({**source, "url": url}, context)
+        if pages is not None:
+            pages[url] = related
+        return related
+
     try:
-        found = extract(page, source, lambda url: fetch({**source, "url": url}, context))
+        found = extract(page, source, read_related)
     except ExtractionError as exc:
         raise SourceFailure(*_blocked_or("FORMAT", str(exc), page, 0)) from exc
     if not found.signals:
@@ -238,9 +247,10 @@ SETTLED = ", pour de bon : l'autre version de la page n'est plus servie"
 
 def read_page(source: dict[str, Any], previous: dict[str, Any] | None, context: Context) -> Reading:
     versions = previous["versions"] if previous else []
-    page, found = _read_version(source, versions, context)
+    pages = {}
+    page, found = _read_version(source, versions, context, pages)
     current = {"signals": found.signals, "missed": 0}
-    reading = Reading({"versions": [current], "final_url": page.url}, evidence=found.text)
+    reading = Reading({"versions": [current], "final_url": page.url}, evidence=found.text, pages=pages)
     if source["extractor"] in {"pdf_date", "eurostat"}:
         reading.document = page.content
     if not _same_page(page.url, source["url"]) and page.url != (previous or {}).get("final_url"):
@@ -267,10 +277,13 @@ def read_page(source: dict[str, Any], previous: dict[str, Any] | None, context: 
 
 
 def _read_version(
-    source: dict[str, Any], versions: list[dict[str, Any]], context: Context
+    source: dict[str, Any], versions: list[dict[str, Any]], context: Context,
+    pages: dict[str, Page] | None = None,
 ) -> tuple[Page, Extraction]:
     page = fetch(source, context)
-    return page, read_signals(source, page, [version["signals"] for version in versions], context)
+    if pages is not None:
+        pages[source["url"]] = page
+    return page, read_signals(source, page, [version["signals"] for version in versions], context, pages)
 
 
 def _still_served(source: dict[str, Any], versions: list[dict[str, Any]], context: Context) -> bool:

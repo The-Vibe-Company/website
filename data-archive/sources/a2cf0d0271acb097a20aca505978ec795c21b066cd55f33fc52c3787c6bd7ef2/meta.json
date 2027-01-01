@@ -1,0 +1,16 @@
+{
+  "original_url": "https://www.anthropic.com/news/claude-3-family",
+  "final_url": "https://www.anthropic.com/news/claude-3-family",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:24.738228Z",
+  "content_sha256": "5b0ec1a61fe55bfd28349a343fc22a942cb5e7d954365f045ccd66ede6285be0",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-17",
+    "prix-hist-18",
+    "prix-hist-19",
+    "rel-58"
+  ],
+  "archive_url": "https://web.archive.org/web/20261226171803/https://www.anthropic.com/news/claude-3-family"
+}

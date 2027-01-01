@@ -1,0 +1,14 @@
+{
+  "original_url": "https://docs.github.com/en/copilot/get-started/plans",
+  "final_url": "https://docs.github.com/en/copilot/get-started/plans",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:32.137867Z",
+  "content_sha256": "0691383c0a231fc91e94370edd26fc1c60cef523f0e6567ea572f30a76f2a527",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "coding-16",
+    "coding-17"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101113906/https://docs.github.com/en/copilot/get-started/plans"
+}

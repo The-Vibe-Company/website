@@ -14,6 +14,7 @@ from urllib.parse import urldefrag, urljoin, urlsplit
 import requests
 
 from collectors import USER_AGENT
+import source_store
 
 WAYBACK = "https://web.archive.org"
 HISTORICAL = {"api-history", "release", "timeline"}
@@ -187,7 +188,7 @@ def record_readings(root, now, sources, results, state, queue):
     """Run after parallel collection, before the state is committed. Save locally first."""
     rows = [row for _, row in published()]
     pending = state.setdefault("pending_captures", {})
-    valid = set()
+    valid = {}
     for source in sources:
         name = source["id"]
         result = results[name]
@@ -215,7 +216,11 @@ def record_readings(root, now, sources, results, state, queue):
         for url in urls:
             read_url = url if source.get("repositories") else result.baseline["final_url"]
             snapshots[url] = snapshot(root, url, result.document or result.evidence.encode(), now, read_url)
-            valid.add(url)
+            # A proof URL can have a separate machine export. Keep the actual
+            # response URL, and never substitute a combined GitHub star digest.
+            page = result.pages[url if source.get("repositories") else source["url"]]
+            source_store.store(url, page.content, now, page.url, page.status, rows)
+            valid[url] = page
             pending[url] = name
 
     # A busy provider must not consume the next watch window. Retry on the next run.
@@ -230,6 +235,8 @@ def record_readings(root, now, sources, results, state, queue):
         proof = save(queue, url)
         if proof:
             entry = state["sources"][name]
+            page = valid[url]
+            source_store.store(url, page.content, now, page.url, page.status, rows, proof["archive_url"])
             path = entry["snapshots"][url]
             entry.setdefault("captures", {})[url] = {"url": url, "snapshot": path, **proof}
             metadata = root / path

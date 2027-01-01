@@ -1,0 +1,13 @@
+{
+  "original_url": "https://aws.amazon.com/q/developer/pricing/",
+  "final_url": "https://aws.amazon.com/q/developer/pricing/",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:31.791629Z",
+  "content_sha256": "44f54f23ebebeb8bed8b9bdcadba4114e42603523fcb88c99591e0bdce6445f4",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "coding-11"
+  ],
+  "archive_url": "https://web.archive.org/web/20261217132823/https://aws.amazon.com/q/developer/pricing/"
+}

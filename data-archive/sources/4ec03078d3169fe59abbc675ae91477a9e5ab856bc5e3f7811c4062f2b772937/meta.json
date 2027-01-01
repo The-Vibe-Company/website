@@ -1,0 +1,15 @@
+{
+  "original_url": "https://www.anthropic.com/news/claude-4",
+  "final_url": "https://www.anthropic.com/news/claude-4",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:32.690431Z",
+  "content_sha256": "6ae3102d3c38c666a390df61a2eb880208bace23bbf50bfad565e84134ae2189",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-23",
+    "prix-hist-24",
+    "rel-05"
+  ],
+  "archive_url": "https://web.archive.org/web/20261221211405/https://www.anthropic.com/news/claude-4"
+}

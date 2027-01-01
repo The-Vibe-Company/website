@@ -13,6 +13,7 @@ import { mergedArticleRedirects } from "./src/lib/merged-article-redirects";
 const articleLanguages = readArticleLanguages();
 
 const nextConfig: NextConfig = {
+  outputFileTracingExcludes: { "/*": ["./data-archive/**"] },
   env: {
     // Vercel's deployment environment ("production" | "preview" |
     // "development"), inlined for the client. PostHog only initializes when it

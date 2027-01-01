@@ -1,0 +1,16 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "final_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:20.589738Z",
+  "content_sha256": "3b05a8bfa744cbadbbfa96b3f63e151022213493fde92cc27e0ea5d87d9f1326",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-03",
+    "bench-13",
+    "bench-22",
+    "bench-27"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101125151/https://artificialanalysis.ai/models/gpt-6-3-astra"
+}

@@ -1,0 +1,16 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+  "final_url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:16.626728Z",
+  "content_sha256": "0aeffef50352f082e7c6698be4032df6b33ecedba59c61a010103c44e1f330d5",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-01",
+    "bench-12",
+    "bench-19",
+    "bench-25"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101033525/https://artificialanalysis.ai/models/claude-opus-5-6"
+}

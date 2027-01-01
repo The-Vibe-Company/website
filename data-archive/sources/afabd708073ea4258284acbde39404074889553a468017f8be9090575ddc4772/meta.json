@@ -1,0 +1,15 @@
+{
+  "original_url": "https://openai.com/index/gpt-4-research/",
+  "final_url": "https://openai.com/index/gpt-4-research/",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:31.957065Z",
+  "content_sha256": "e768aca9557c364f59728b47572ea80f9226015aef7904b3ef9936359208c380",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-02",
+    "prix-hist-03",
+    "rel-45"
+  ],
+  "archive_url": "https://web.archive.org/web/20261223211102/https://openai.com/index/gpt-4-research/"
+}

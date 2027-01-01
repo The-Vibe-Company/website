@@ -1,0 +1,12 @@
+{
+  "original_url": "https://openai.com/business/pricing/",
+  "final_url": "https://openai.com/business/pricing/",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:26.737951Z",
+  "content_sha256": "b5feaf49a148917ba16270656e8d9af43af4c75f85e4149d6f3253899fb9534c",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-31"
+  ]
+}

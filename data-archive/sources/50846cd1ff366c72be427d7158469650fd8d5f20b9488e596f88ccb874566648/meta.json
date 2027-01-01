@@ -1,0 +1,23 @@
+{
+  "original_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "final_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:36.275044Z",
+  "content_sha256": "3190a0a402cd56cbe3f7e052485716d55fc58bb20adae1ca1afc747aa7c8f5dd",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "pareto-01",
+    "pareto-02",
+    "pareto-04",
+    "pareto-16",
+    "prix-03",
+    "prix-04",
+    "prix-11",
+    "prix-12",
+    "prix-19",
+    "prix-hist-28",
+    "prix-hist-29"
+  ],
+  "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing"
+}
