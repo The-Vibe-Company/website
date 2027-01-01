@@ -12,7 +12,7 @@
       "description": "Compare API rates, individual subscriptions and team plans.",
       "status": "live",
       "url": "/en/data/ai-model-pricing",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -21,7 +21,7 @@
       "description": "Which models perform best on reasoning and coding tests?",
       "status": "live",
       "url": "/en/data/ai-model-benchmarks",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -30,7 +30,7 @@
       "description": "Compare tools that write, test and review code.",
       "status": "live",
       "url": "/en/data/coding-agents",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -39,7 +39,7 @@
       "description": "Which models deliver the highest score within a given budget?",
       "status": "live",
       "url": "/en/data/ai-price-vs-intelligence",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -48,7 +48,7 @@
       "description": "Track launches, release intervals and context windows.",
       "status": "live",
       "url": "/en/data/ai-model-releases",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -57,7 +57,7 @@
       "description": "Compare licenses, parameter counts and scores for models with open weights.",
       "status": "live",
       "url": "/en/data/open-weight-models",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -66,7 +66,7 @@
       "description": "Compare AI use in France, across Europe and worldwide.",
       "status": "live",
       "url": "/en/data/enterprise-ai-adoption",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "enterprise"
     },
     {
@@ -75,7 +75,7 @@
       "description": "Explore computing capacity, investment and AI Act deadlines.",
       "status": "live",
       "url": "/en/data/sovereign-ai",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "enterprise"
     },
     {
@@ -84,7 +84,7 @@
       "description": "Review budgets, spending categories and time to return on investment.",
       "status": "live",
       "url": "/en/data/ai-project-cost",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "enterprise"
     }
   ]

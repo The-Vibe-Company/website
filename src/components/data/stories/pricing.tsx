@@ -1,7 +1,7 @@
 import { fromZero, logAndLinear } from "@/lib/data-axis";
 import { apiPrice, presets, type ApiPrice } from "@/lib/data-viz";
 import type { Reader } from "@/lib/data-reader";
-import type { Stat } from "@/lib/data-hub";
+import { DATASETS, type Stat } from "@/lib/data-hub";
 import { ChapterHead } from "../chapter";
 import type { TipData } from "../kit/core";
 import type { Lane } from "../kit/Lanes";
@@ -268,11 +268,28 @@ export function pricing(r: Reader): Section[] {
       note,
     },
   });
-  const seats = ["prix-31", "prix-32"].map((id) => ({
-    id,
-    standard: r.read(id, "figure", "# $ par siège et par mois en annuel, # $ en mensuel"),
-    premium: r.read(id, "note", "Siège Premium : # $ en annuel, # $ en mensuel"),
-  }));
+  const seats = ["prix-31", "prix-32"].map((id) => {
+    // The French sentence is read in its own currency; each page supplies its English one.
+    const french = DATASETS[r.key].fr.chapters
+      .flatMap((c) => c.stats as Stat[])
+      .find((s) => s.id === id)!;
+    const currency = french.unit.startsWith("EUR") ? "€" : "$";
+    return {
+      id,
+      standard: r.read(
+        id,
+        "figure",
+        "# " + currency + " par siège et par mois en annuel, # " + currency + " en mensuel",
+        "$" + "# per seat per month billed annually, $" + "# billed monthly",
+      ),
+      premium: r.read(
+        id,
+        "note",
+        "Siège Premium : # " + currency + " en annuel, # " + currency + " en mensuel",
+        "Premium seat: $" + "# annually, $" + "# monthly",
+      ),
+    };
+  });
   const standard = t("siège Standard", "Standard seat");
   const premium = t("siège Premium", "Premium seat");
   const seatRows = [

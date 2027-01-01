@@ -7,7 +7,7 @@
   "seoTitle": "Coding agents IA en 2026 : prix, benchmarks, adoption",
   "seoDescription": "Données 2026 sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",
   "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées entre le 28 et le 30 décembre 2026 : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
-  "verifiedBadge": "Vérifié les 28 et 30 décembre 2026, 21 sources primaires",
+  "verifiedBadge": "Vérifié le 1er janvier 2027, 21 sources primaires",
   "top6": [
     "coding-06",
     "coding-01",
@@ -34,7 +34,6 @@
       "https://chatgpt.com/fr-FR/pricing/",
       "https://claude.com/pricing",
       "https://cursor.com/help/account-and-billing/pricing",
-      "https://developers.openai.com/codex/pricing",
       "https://devin.ai/pricing",
       "https://docs.github.com/en/copilot/get-started/plans",
       "https://github.com/Aider-AI/aider",
@@ -47,9 +46,14 @@
       "https://www.anthropic.com/research/claude-code-expertise",
       "https://www.jetbrains.com/store/ai/",
       "https://www.swebench.com/",
-      "https://www.tbench.ai/leaderboard"
+      "https://www.tbench.ai/leaderboard",
+      "https://openai.com/fr-FR/business/pricing/"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Revue mensuelle : 41 chiffres vérifiés sur les sources primaires le 1er janvier 2027. Étoiles GitHub actualisées. ChatGPT Business affiché en euros. JetBrains AI affiché TTC."
+      },
       {
         "date": "2026-12-31",
         "change": "Correction : ChatGPT Plus est affiché au prix français de 23 € TTC par mois, et non plus à 20 $. L'image de partage présente désormais Claude Pro."
@@ -72,7 +76,7 @@
     },
     {
       "q": "Combien coûte Codex ?",
-      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. Aux États-Unis, sur la page tarifaire Codex consultée le 28 décembre 2026, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. ChatGPT Business coûte 20 $ par utilisateur et par mois en annuel, 25 $ en mensuel."
+      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. Aux États-Unis, sur la page tarifaire Codex consultée le 28 décembre 2026, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel."
     },
     {
       "q": "Combien coûte GitHub Copilot ?",
@@ -164,7 +168,7 @@
       }
     ]
   },
-  "version": "2026-12-28",
+  "version": "2027-01-01",
   "chapters": [
     {
       "id": "prix-individuels",
@@ -184,12 +188,12 @@
           "note": "Abonnement annuel : 200 $ facturés d'avance. Claude Code est inclus dans toutes les offres payantes.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Pro : 17 $ par mois en annuel, 20 $ en mensuel (Anthropic, relevé du 28 décembre 2026). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Pro : 17 $ par mois en annuel, 20 $ en mensuel](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 28 décembre 2026)"
+          "citationText": "Claude Pro : 17 $ par mois en annuel, 20 $ en mensuel (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Pro : 17 $ par mois en annuel, 20 $ en mensuel](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 1er janvier 2027)"
         },
         {
           "id": "coding-02",
@@ -204,12 +208,12 @@
           "note": "Inclut 100 $ par mois de crédits API pour la Claude Platform.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Max : 100 $ par mois (Anthropic, relevé du 28 décembre 2026). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Max : 100 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 28 décembre 2026)"
+          "citationText": "Claude Max : 100 $ par mois (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Max : 100 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 1er janvier 2027)"
         },
         {
           "id": "coding-03",
@@ -224,12 +228,12 @@
           "note": "10x l'usage hebdomadaire de Pro. Inclut 200 $ par mois de crédits API.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Ultra : 200 $ par mois (Anthropic, relevé du 28 décembre 2026). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Ultra : 200 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 28 décembre 2026)"
+          "citationText": "Claude Ultra : 200 $ par mois (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Ultra : 200 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 1er janvier 2027)"
         },
         {
           "id": "coding-40",
@@ -244,12 +248,12 @@
           "note": "Accès limité à Codex sur ordinateur.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://chatgpt.com/fr-FR/pricing/",
-          "citationText": "ChatGPT Free (Codex inclus) : 0 € par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Free (Codex inclus) : 0 € par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+          "citationText": "ChatGPT Free (Codex inclus) : 0 € par mois (OpenAI, relevé du 1er janvier 2027). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Free (Codex inclus) : 0 € par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 1er janvier 2027)"
         },
         {
           "id": "coding-41",
@@ -264,12 +268,12 @@
           "note": "Accès limité à Codex sur ordinateur.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://chatgpt.com/fr-FR/pricing/",
-          "citationText": "ChatGPT Go (Codex inclus) : 8 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Go (Codex inclus) : 8 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+          "citationText": "ChatGPT Go (Codex inclus) : 8 € TTC par mois (OpenAI, relevé du 1er janvier 2027). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Go (Codex inclus) : 8 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 1er janvier 2027)"
         },
         {
           "id": "coding-04",
@@ -284,12 +288,12 @@
           "note": "Codex sur le web, dans le CLI, dans l'extension IDE et sur iOS.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://chatgpt.com/fr-FR/pricing/",
-          "citationText": "ChatGPT Plus (Codex inclus) : 23 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Plus (Codex inclus) : 23 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+          "citationText": "ChatGPT Plus (Codex inclus) : 23 € TTC par mois (OpenAI, relevé du 1er janvier 2027). Source : https://chatgpt.com/fr-FR/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Plus (Codex inclus) : 23 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 1er janvier 2027)"
         },
         {
           "id": "coding-05",
@@ -304,12 +308,12 @@
           "note": "Offres Pro à 100 $, 200 $ ou 500 $ par mois aux États-Unis.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
-          "citationText": "ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois (OpenAI, relevé du 30 décembre 2026). Source : https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 30 décembre 2026)"
+          "citationText": "ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois (OpenAI, relevé du 1er janvier 2027). Source : https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Pro (Codex inclus) : 103 €, 229 € ou 510 € TTC par mois](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 1er janvier 2027)"
         },
         {
           "id": "coding-06",
@@ -324,12 +328,12 @@
           "note": "15 $ de crédits IA mensuels au total, dont 10 $ de crédits de base.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
-          "citationText": "GitHub Copilot Pro : 10 $ par mois (GitHub, relevé du 28 décembre 2026). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GitHub Copilot Pro : 10 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "GitHub Copilot Pro : 10 $ par mois (GitHub, relevé du 1er janvier 2027). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GitHub Copilot Pro : 10 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-07",
@@ -344,12 +348,12 @@
           "note": "70 $ de crédits IA mensuels au total, et 4x ou plus l'usage inclus de Pro.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
-          "citationText": "GitHub Copilot Pro+ : 39 $ par mois (GitHub, relevé du 28 décembre 2026). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GitHub Copilot Pro+ : 39 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "GitHub Copilot Pro+ : 39 $ par mois (GitHub, relevé du 1er janvier 2027). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GitHub Copilot Pro+ : 39 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-08",
@@ -364,12 +368,12 @@
           "note": "200 $ de crédits IA mensuels au total.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
-          "citationText": "GitHub Copilot Max : 100 $ par mois (GitHub, relevé du 28 décembre 2026). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GitHub Copilot Max : 100 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "GitHub Copilot Max : 100 $ par mois (GitHub, relevé du 1er janvier 2027). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GitHub Copilot Max : 100 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-09",
@@ -384,12 +388,12 @@
           "note": "Accès aux agents cloud Devin Cloud. Usage supplémentaire achetable au tarif API.",
           "source": "Cognition",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://devin.ai/pricing",
-          "citationText": "Devin Pro : 20 $ par mois (Cognition, relevé du 28 décembre 2026). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Devin Pro : 20 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 28 décembre 2026)"
+          "citationText": "Devin Pro : 20 $ par mois (Cognition, relevé du 1er janvier 2027). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Devin Pro : 20 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 1er janvier 2027)"
         },
         {
           "id": "coding-10",
@@ -404,12 +408,12 @@
           "note": "Quotas nettement plus élevés que Pro, accès à Devin Bots.",
           "source": "Cognition",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://devin.ai/pricing",
-          "citationText": "Devin Max : 200 $ par mois (Cognition, relevé du 28 décembre 2026). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Devin Max : 200 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 28 décembre 2026)"
+          "citationText": "Devin Max : 200 $ par mois (Cognition, relevé du 1er janvier 2027). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Devin Max : 200 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 1er janvier 2027)"
         },
         {
           "id": "coding-11",
@@ -424,52 +428,52 @@
           "note": "L'offre Free inclut 50 requêtes agentiques par mois.",
           "source": "Amazon Web Services",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://aws.amazon.com/q/developer/pricing/",
-          "citationText": "Amazon Q Developer Pro : 19 $ par mois et par utilisateur (Amazon Web Services, relevé du 28 décembre 2026). Source : https://aws.amazon.com/q/developer/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Amazon Q Developer Pro : 19 $ par mois et par utilisateur](https://www.thevibecompany.co/fr/data/coding-agents) (Amazon Web Services, 28 décembre 2026)"
+          "citationText": "Amazon Q Developer Pro : 19 $ par mois et par utilisateur (Amazon Web Services, relevé du 1er janvier 2027). Source : https://aws.amazon.com/q/developer/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Amazon Q Developer Pro : 19 $ par mois et par utilisateur](https://www.thevibecompany.co/fr/data/coding-agents) (Amazon Web Services, 1er janvier 2027)"
         },
         {
           "id": "coding-12",
           "provider": "JetBrains",
           "model": "JetBrains AI Pro",
           "kind": "coding",
-          "figure": "100 € par utilisateur et par an",
-          "valueInput": 100,
+          "figure": "120 € TTC par utilisateur et par an",
+          "valueInput": 120,
           "valueOutput": null,
           "unit": "EUR / an",
           "label": "Prix de JetBrains AI Pro, qui donne accès à Junie, Claude Agent, Codex et Gemini",
-          "note": "10 crédits IA mensuels. Prix affiché en euros sur la page officielle, taxes possibles.",
+          "note": "10 crédits IA mensuels. Prix hors TVA affiché par JetBrains : 100 € par utilisateur et par an. Prix approximatif selon JetBrains, prix final affiché au paiement.",
           "source": "JetBrains",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
-          "country": "international (EUR)",
+          "country": "France (EUR)",
           "url": "https://www.jetbrains.com/store/ai/",
-          "citationText": "JetBrains AI Pro : 100 € par utilisateur et par an (JetBrains, relevé du 28 décembre 2026). Source : https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[JetBrains AI Pro : 100 € par utilisateur et par an](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 28 décembre 2026)"
+          "citationText": "JetBrains AI Pro : 120 € TTC par utilisateur et par an (JetBrains, relevé du 1er janvier 2027). Source : https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[JetBrains AI Pro : 120 € TTC par utilisateur et par an](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 1er janvier 2027)"
         },
         {
           "id": "coding-13",
           "provider": "JetBrains",
           "model": "JetBrains AI Ultimate",
           "kind": "coding",
-          "figure": "300 € par utilisateur et par an",
-          "valueInput": 300,
+          "figure": "360 € TTC par utilisateur et par an",
+          "valueInput": 360,
           "valueOutput": null,
           "unit": "EUR / an",
           "label": "Prix de JetBrains AI Ultimate, pensé pour un usage fréquent des agents de code",
-          "note": "35 crédits IA mensuels, dont 5 crédits bonus.",
+          "note": "35 crédits IA mensuels, dont 5 crédits bonus. Prix hors TVA affiché par JetBrains : 300 € par utilisateur et par an. Prix approximatif selon JetBrains, prix final affiché au paiement.",
           "source": "JetBrains",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
-          "country": "international (EUR)",
+          "country": "France (EUR)",
           "url": "https://www.jetbrains.com/store/ai/",
-          "citationText": "JetBrains AI Ultimate : 300 € par utilisateur et par an (JetBrains, relevé du 28 décembre 2026). Source : https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[JetBrains AI Ultimate : 300 € par utilisateur et par an](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 28 décembre 2026)"
+          "citationText": "JetBrains AI Ultimate : 360 € TTC par utilisateur et par an (JetBrains, relevé du 1er janvier 2027). Source : https://www.jetbrains.com/store/ai/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[JetBrains AI Ultimate : 360 € TTC par utilisateur et par an](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 1er janvier 2027)"
         },
         {
           "id": "coding-36",
@@ -484,12 +488,12 @@
           "note": "",
           "source": "xAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://cursor.com/help/account-and-billing/pricing",
-          "citationText": "The X Subscription (Grok Build inclus) : 8 $, 30 $, 100 $ ou 200 $ HT par mois (xAI, relevé du 30 décembre 2026). Source : https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[The X Subscription (Grok Build inclus) : 8 $, 30 $, 100 $ ou 200 $ HT par mois](https://www.thevibecompany.co/fr/data/coding-agents) (xAI, 30 décembre 2026)"
+          "citationText": "The X Subscription (Grok Build inclus) : 8 $, 30 $, 100 $ ou 200 $ HT par mois (xAI, relevé du 1er janvier 2027). Source : https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[The X Subscription (Grok Build inclus) : 8 $, 30 $, 100 $ ou 200 $ HT par mois](https://www.thevibecompany.co/fr/data/coding-agents) (xAI, 1er janvier 2027)"
         },
         {
           "id": "coding-38",
@@ -504,12 +508,12 @@
           "note": "Hors taxes.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://antigravity.google/pricing/",
-          "citationText": "Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois (Google, relevé du 30 décembre 2026). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 30 décembre 2026)"
+          "citationText": "Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois (Google, relevé du 1er janvier 2027). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Google Antigravity : 0 $, 19,99 $ ou dès 99,99 $ par mois](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 1er janvier 2027)"
         }
       ]
     },
@@ -531,32 +535,32 @@
           "note": "Équipes de 2 à 150 personnes. Siège Premium : 100 $ en annuel, 125 $ en mensuel.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Team, siège Standard : 20 $ par siège et par mois en annuel, 25 $ en mensuel (Anthropic, relevé du 28 décembre 2026). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Team, siège Standard : 20 $ par siège et par mois en annuel, 25 $ en mensuel](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 28 décembre 2026)"
+          "citationText": "Claude Team, siège Standard : 20 $ par siège et par mois en annuel, 25 $ en mensuel (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Team, siège Standard : 20 $ par siège et par mois en annuel, 25 $ en mensuel](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 1er janvier 2027)"
         },
         {
           "id": "coding-15",
           "provider": "OpenAI",
           "model": "ChatGPT Business (Codex inclus)",
           "kind": "entreprise",
-          "figure": "20 $ par utilisateur et par mois en annuel, 25 $ en mensuel",
-          "valueInput": 20,
+          "figure": "21 € par utilisateur et par mois en annuel, 26 € en mensuel",
+          "valueInput": 21,
           "valueOutput": null,
-          "unit": "USD / utilisateur / mois",
+          "unit": "EUR / utilisateur / mois",
           "label": "Prix de ChatGPT Business, qui inclut Codex",
           "note": "À partir de 2 utilisateurs.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
-          "country": "international (USD)",
-          "url": "https://developers.openai.com/codex/pricing",
-          "citationText": "ChatGPT Business (Codex inclus) : 20 $ par utilisateur et par mois en annuel, 25 $ en mensuel (OpenAI, relevé du 28 décembre 2026). Source : https://developers.openai.com/codex/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[ChatGPT Business (Codex inclus) : 20 $ par utilisateur et par mois en annuel, 25 $ en mensuel](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 28 décembre 2026)"
+          "country": "France (EUR)",
+          "url": "https://openai.com/fr-FR/business/pricing/",
+          "citationText": "ChatGPT Business (Codex inclus) : 21 € par utilisateur et par mois en annuel, 26 € en mensuel (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/fr-FR/business/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[ChatGPT Business (Codex inclus) : 21 € par utilisateur et par mois en annuel, 26 € en mensuel](https://www.thevibecompany.co/fr/data/coding-agents) (OpenAI, 1er janvier 2027)"
         },
         {
           "id": "coding-16",
@@ -571,12 +575,12 @@
           "note": "1 900 crédits IA au total par utilisateur et par mois.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://docs.github.com/en/copilot/get-started/plans",
-          "citationText": "GitHub Copilot Business : 19 $ par siège attribué et par mois (GitHub, relevé du 28 décembre 2026). Source : https://docs.github.com/en/copilot/get-started/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GitHub Copilot Business : 19 $ par siège attribué et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "GitHub Copilot Business : 19 $ par siège attribué et par mois (GitHub, relevé du 1er janvier 2027). Source : https://docs.github.com/en/copilot/get-started/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GitHub Copilot Business : 19 $ par siège attribué et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-17",
@@ -591,12 +595,12 @@
           "note": "3 900 crédits IA au total par utilisateur et par mois.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://docs.github.com/en/copilot/get-started/plans",
-          "citationText": "GitHub Copilot Enterprise : 39 $ par siège attribué et par mois (GitHub, relevé du 28 décembre 2026). Source : https://docs.github.com/en/copilot/get-started/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GitHub Copilot Enterprise : 39 $ par siège attribué et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "GitHub Copilot Enterprise : 39 $ par siège attribué et par mois (GitHub, relevé du 1er janvier 2027). Source : https://docs.github.com/en/copilot/get-started/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GitHub Copilot Enterprise : 39 $ par siège attribué et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-18",
@@ -611,12 +615,12 @@
           "note": "L'abonnement alimente chaque mois les crédits partagés de l'équipe.",
           "source": "Cognition",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://devin.ai/pricing",
-          "citationText": "Devin Teams : 80 $ par mois pour jusqu'à 100 membres (Cognition, relevé du 28 décembre 2026). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Devin Teams : 80 $ par mois pour jusqu'à 100 membres](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 28 décembre 2026)"
+          "citationText": "Devin Teams : 80 $ par mois pour jusqu'à 100 membres (Cognition, relevé du 1er janvier 2027). Source : https://devin.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Devin Teams : 80 $ par mois pour jusqu'à 100 membres](https://www.thevibecompany.co/fr/data/coding-agents) (Cognition, 1er janvier 2027)"
         },
         {
           "id": "coding-37",
@@ -631,12 +635,12 @@
           "note": "",
           "source": "xAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://cursor.com/help/account-and-billing/pricing",
-          "citationText": "The X Subscription, siège Teams : 30 $, 100 $ ou 200 $ HT par siège et par mois (xAI, relevé du 30 décembre 2026). Source : https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[The X Subscription, siège Teams : 30 $, 100 $ ou 200 $ HT par siège et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (xAI, 30 décembre 2026)"
+          "citationText": "The X Subscription, siège Teams : 30 $, 100 $ ou 200 $ HT par siège et par mois (xAI, relevé du 1er janvier 2027). Source : https://cursor.com/help/account-and-billing/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[The X Subscription, siège Teams : 30 $, 100 $ ou 200 $ HT par siège et par mois](https://www.thevibecompany.co/fr/data/coding-agents) (xAI, 1er janvier 2027)"
         },
         {
           "id": "coding-39",
@@ -651,12 +655,12 @@
           "note": "Hors taxes.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://antigravity.google/pricing/",
-          "citationText": "Google Antigravity, siège Gemini Team : 20 $ ou 100 $ par siège et par mois (annuel) (Google, relevé du 30 décembre 2026). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Google Antigravity, siège Gemini Team : 20 $ ou 100 $ par siège et par mois (annuel)](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 30 décembre 2026)"
+          "citationText": "Google Antigravity, siège Gemini Team : 20 $ ou 100 $ par siège et par mois (annuel) (Google, relevé du 1er janvier 2027). Source : https://antigravity.google/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Google Antigravity, siège Gemini Team : 20 $ ou 100 $ par siège et par mois (annuel)](https://www.thevibecompany.co/fr/data/coding-agents) (Google, 1er janvier 2027)"
         }
       ]
     },
@@ -670,80 +674,80 @@
           "provider": "Anomaly",
           "model": "OpenCode",
           "kind": "open-source",
-          "figure": "237 198 étoiles",
-          "valueInput": 237198,
+          "figure": "238 421 étoiles",
+          "valueInput": 238421,
           "valueOutput": null,
           "unit": "étoiles GitHub",
           "label": "Étoiles GitHub du dépôt OpenCode",
           "note": "Licence MIT. Le dépôt sst/opencode redirige vers anomalyco/opencode.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (compteur public du dépôt)",
           "country": "international",
           "url": "https://github.com/anomalyco/opencode",
-          "citationText": "OpenCode : 237 198 étoiles (GitHub, relevé du 28 décembre 2026). Source : https://github.com/anomalyco/opencode via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[OpenCode : 237 198 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "OpenCode : 238 421 étoiles (GitHub, relevé du 1er janvier 2027). Source : https://github.com/anomalyco/opencode via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[OpenCode : 238 421 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-20",
           "provider": "OpenAI",
           "model": "Codex CLI",
           "kind": "open-source",
-          "figure": "140 422 étoiles",
-          "valueInput": 140422,
+          "figure": "140 903 étoiles",
+          "valueInput": 140903,
           "valueOutput": null,
           "unit": "étoiles GitHub",
           "label": "Étoiles GitHub du dépôt openai/codex (Codex CLI)",
           "note": "Licence Apache-2.0.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (compteur public du dépôt)",
           "country": "international",
           "url": "https://github.com/openai/codex",
-          "citationText": "Codex CLI : 140 422 étoiles (GitHub, relevé du 28 décembre 2026). Source : https://github.com/openai/codex via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Codex CLI : 140 422 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "Codex CLI : 140 903 étoiles (GitHub, relevé du 1er janvier 2027). Source : https://github.com/openai/codex via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Codex CLI : 140 903 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-21",
           "provider": "Cline Bot Inc.",
           "model": "Cline",
           "kind": "open-source",
-          "figure": "72 414 étoiles",
-          "valueInput": 72414,
+          "figure": "72 480 étoiles",
+          "valueInput": 72480,
           "valueOutput": null,
           "unit": "étoiles GitHub",
           "label": "Étoiles GitHub du dépôt cline/cline",
           "note": "Licence Apache-2.0.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (compteur public du dépôt)",
           "country": "international",
           "url": "https://github.com/cline/cline",
-          "citationText": "Cline : 72 414 étoiles (GitHub, relevé du 28 décembre 2026). Source : https://github.com/cline/cline via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Cline : 72 414 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "Cline : 72 480 étoiles (GitHub, relevé du 1er janvier 2027). Source : https://github.com/cline/cline via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Cline : 72 480 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-22",
           "provider": "Aider",
           "model": "Aider",
           "kind": "open-source",
-          "figure": "50 643 étoiles",
-          "valueInput": 50643,
+          "figure": "50 671 étoiles",
+          "valueInput": 50671,
           "valueOutput": null,
           "unit": "étoiles GitHub",
           "label": "Étoiles GitHub du dépôt Aider-AI/aider",
           "note": "Licence Apache-2.0.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "sans objet (compteur public du dépôt)",
           "country": "international",
           "url": "https://github.com/Aider-AI/aider",
-          "citationText": "Aider : 50 643 étoiles (GitHub, relevé du 28 décembre 2026). Source : https://github.com/Aider-AI/aider via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Aider : 50 643 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "Aider : 50 671 étoiles (GitHub, relevé du 1er janvier 2027). Source : https://github.com/Aider-AI/aider via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Aider : 50 671 étoiles](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         }
       ]
     },
@@ -765,12 +769,12 @@
           "note": "330 essais. Entrée datée du 17 novembre 2026. Classement mis à jour le 22 décembre 2026.",
           "source": "Terminal-Bench (Stanford, Harbor, Laude Institute)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "330 essais par entrée",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
-          "citationText": "Copilot Fusion + GitHub Copilot : 71,2 % ± 2,9 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 28 décembre 2026). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Copilot Fusion + GitHub Copilot : 71,2 % ± 2,9 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 28 décembre 2026)"
+          "citationText": "Copilot Fusion + GitHub Copilot : 71,2 % ± 2,9 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 1er janvier 2027). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Copilot Fusion + GitHub Copilot : 71,2 % ± 2,9 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 1er janvier 2027)"
         },
         {
           "id": "coding-24",
@@ -785,12 +789,12 @@
           "note": "330 essais. Entrée datée du 21 décembre 2026.",
           "source": "Terminal-Bench (Stanford, Harbor, Laude Institute)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "330 essais par entrée",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
-          "citationText": "Claude Opus 5.6 + Claude Code : 70,3 % ± 2,3 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 28 décembre 2026). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Opus 5.6 + Claude Code : 70,3 % ± 2,3 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 28 décembre 2026)"
+          "citationText": "Claude Opus 5.6 + Claude Code : 70,3 % ± 2,3 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 1er janvier 2027). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Opus 5.6 + Claude Code : 70,3 % ± 2,3 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 1er janvier 2027)"
         },
         {
           "id": "coding-25",
@@ -805,12 +809,12 @@
           "note": "330 essais. Entrée datée du 21 décembre 2026.",
           "source": "Terminal-Bench (Stanford, Harbor, Laude Institute)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "330 essais par entrée",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
-          "citationText": "Claude Sonnet 5.6 + Claude Code : 69,4 % ± 2,7 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 28 décembre 2026). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Sonnet 5.6 + Claude Code : 69,4 % ± 2,7 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 28 décembre 2026)"
+          "citationText": "Claude Sonnet 5.6 + Claude Code : 69,4 % ± 2,7 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 1er janvier 2027). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Sonnet 5.6 + Claude Code : 69,4 % ± 2,7 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 1er janvier 2027)"
         },
         {
           "id": "coding-26",
@@ -825,12 +829,12 @@
           "note": "330 essais. Entrée datée du 11 décembre 2026.",
           "source": "Terminal-Bench (Stanford, Harbor, Laude Institute)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "330 essais par entrée",
           "country": "international",
           "url": "https://www.tbench.ai/leaderboard",
-          "citationText": "GPT-6.3 Astra + Codex : 68,2 % ± 2,1 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 28 décembre 2026). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GPT-6.3 Astra + Codex : 68,2 % ± 2,1 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 28 décembre 2026)"
+          "citationText": "GPT-6.3 Astra + Codex : 68,2 % ± 2,1 % (Terminal-Bench (Stanford, Harbor, Laude Institute), relevé du 1er janvier 2027). Source : https://www.tbench.ai/leaderboard via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GPT-6.3 Astra + Codex : 68,2 % ± 2,1 %](https://www.thevibecompany.co/fr/data/coding-agents) (Terminal-Bench (Stanford, Harbor, Laude Institute), 1er janvier 2027)"
         },
         {
           "id": "coding-27",
@@ -845,12 +849,12 @@
           "note": "384 tâches résolues sur 500. Soumission du 17 février 2026, la plus récente du classement date de février 2026.",
           "source": "SWE-bench team",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "500 tâches",
           "country": "international",
           "url": "https://www.swebench.com/",
-          "citationText": "Claude 4.5 Opus + mini-SWE-agent : 76,8 % (SWE-bench team, relevé du 28 décembre 2026). Source : https://www.swebench.com/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude 4.5 Opus + mini-SWE-agent : 76,8 %](https://www.thevibecompany.co/fr/data/coding-agents) (SWE-bench team, 28 décembre 2026)"
+          "citationText": "Claude 4.5 Opus + mini-SWE-agent : 76,8 % (SWE-bench team, relevé du 1er janvier 2027). Source : https://www.swebench.com/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude 4.5 Opus + mini-SWE-agent : 76,8 %](https://www.thevibecompany.co/fr/data/coding-agents) (SWE-bench team, 1er janvier 2027)"
         },
         {
           "id": "coding-28",
@@ -865,12 +869,12 @@
           "note": "218 tâches résolues sur 300. Soumission du 13 février 2026, vérifiée par l'équipe SWE-bench.",
           "source": "SWE-bench team",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "300 tâches",
           "country": "international",
           "url": "https://www.swebench.com/",
-          "citationText": "Gemini 3 Flash + mini-SWE-agent : 72,7 % (SWE-bench team, relevé du 28 décembre 2026). Source : https://www.swebench.com/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Gemini 3 Flash + mini-SWE-agent : 72,7 %](https://www.thevibecompany.co/fr/data/coding-agents) (SWE-bench team, 28 décembre 2026)"
+          "citationText": "Gemini 3 Flash + mini-SWE-agent : 72,7 % (SWE-bench team, relevé du 1er janvier 2027). Source : https://www.swebench.com/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Gemini 3 Flash + mini-SWE-agent : 72,7 %](https://www.thevibecompany.co/fr/data/coding-agents) (SWE-bench team, 1er janvier 2027)"
         }
       ]
     },
@@ -892,12 +896,12 @@
           "note": "Stack Overflow Developer Survey 2026.",
           "source": "Stack Overflow",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "30 903 réponses valides (enquête complète)",
           "country": "international",
           "url": "https://survey.stackoverflow.co/2026/ai",
-          "citationText": "Claude Code : 66 % (Stack Overflow, relevé du 28 décembre 2026). Source : https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Claude Code : 66 %](https://www.thevibecompany.co/fr/data/coding-agents) (Stack Overflow, 28 décembre 2026)"
+          "citationText": "Claude Code : 66 % (Stack Overflow, relevé du 1er janvier 2027). Source : https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Claude Code : 66 %](https://www.thevibecompany.co/fr/data/coding-agents) (Stack Overflow, 1er janvier 2027)"
         },
         {
           "id": "coding-30",
@@ -912,12 +916,12 @@
           "note": "Stack Overflow Developer Survey 2026.",
           "source": "Stack Overflow",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "30 903 réponses valides (enquête complète)",
           "country": "international",
           "url": "https://survey.stackoverflow.co/2026/ai",
-          "citationText": "GitHub Copilot : 59 % (Stack Overflow, relevé du 28 décembre 2026). Source : https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[GitHub Copilot : 59 %](https://www.thevibecompany.co/fr/data/coding-agents) (Stack Overflow, 28 décembre 2026)"
+          "citationText": "GitHub Copilot : 59 % (Stack Overflow, relevé du 1er janvier 2027). Source : https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[GitHub Copilot : 59 %](https://www.thevibecompany.co/fr/data/coding-agents) (Stack Overflow, 1er janvier 2027)"
         },
         {
           "id": "coding-31",
@@ -932,12 +936,12 @@
           "note": "Stack Overflow Developer Survey 2026. Près d'un tiers des utilisateurs quotidiens y passent plus de quatre heures.",
           "source": "Stack Overflow",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "30 903 réponses valides (enquête complète)",
           "country": "international",
           "url": "https://survey.stackoverflow.co/2026/ai",
-          "citationText": "Assistants et agents de code : 73 % (Stack Overflow, relevé du 28 décembre 2026). Source : https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Assistants et agents de code : 73 %](https://www.thevibecompany.co/fr/data/coding-agents) (Stack Overflow, 28 décembre 2026)"
+          "citationText": "Assistants et agents de code : 73 % (Stack Overflow, relevé du 1er janvier 2027). Source : https://survey.stackoverflow.co/2026/ai via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Assistants et agents de code : 73 %](https://www.thevibecompany.co/fr/data/coding-agents) (Stack Overflow, 1er janvier 2027)"
         },
         {
           "id": "coding-32",
@@ -952,12 +956,12 @@
           "note": "Contre 17 % en mars 2026. Octoverse 2026.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "non précisé (données d'usage GitHub)",
           "country": "international",
           "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
-          "citationText": "Pull requests démarrées par un agent : plus de 40 % (GitHub, relevé du 28 décembre 2026). Source : https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Pull requests démarrées par un agent : plus de 40 %](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "Pull requests démarrées par un agent : plus de 40 % (GitHub, relevé du 1er janvier 2027). Source : https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Pull requests démarrées par un agent : plus de 40 %](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-33",
@@ -972,12 +976,12 @@
           "note": "Contre 35 % un an plus tôt. Octoverse 2026.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "non précisé (données d'usage GitHub)",
           "country": "international",
           "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
-          "citationText": "Utilisateurs Copilot et fonctions agentiques : 55 % (GitHub, relevé du 28 décembre 2026). Source : https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Utilisateurs Copilot et fonctions agentiques : 55 %](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 28 décembre 2026)"
+          "citationText": "Utilisateurs Copilot et fonctions agentiques : 55 % (GitHub, relevé du 1er janvier 2027). Source : https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Utilisateurs Copilot et fonctions agentiques : 55 %](https://www.thevibecompany.co/fr/data/coding-agents) (GitHub, 1er janvier 2027)"
         },
         {
           "id": "coding-34",
@@ -992,12 +996,12 @@
           "note": "State of Developer Ecosystem 2026, enquête menée de mai à juillet 2026.",
           "source": "JetBrains",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "28 945 développeurs, 198 pays et régions",
           "country": "international",
           "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
-          "citationText": "Développeurs salariés et agents IA : plus de la moitié, sur plus de 60 % de leurs tâches (JetBrains, relevé du 28 décembre 2026). Source : https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Développeurs salariés et agents IA : plus de la moitié, sur plus de 60 % de leurs tâches](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 28 décembre 2026)"
+          "citationText": "Développeurs salariés et agents IA : plus de la moitié, sur plus de 60 % de leurs tâches (JetBrains, relevé du 1er janvier 2027). Source : https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/ via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Développeurs salariés et agents IA : plus de la moitié, sur plus de 60 % de leurs tâches](https://www.thevibecompany.co/fr/data/coding-agents) (JetBrains, 1er janvier 2027)"
         },
         {
           "id": "coding-35",
@@ -1012,12 +1016,12 @@
           "note": "Les personnes ne prennent qu'environ 20 % des décisions d'exécution. Étude publiée le 16 juin 2026.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "environ 400 000 sessions Claude Code, environ 235 000 personnes",
           "country": "international",
           "url": "https://www.anthropic.com/research/claude-code-expertise",
-          "citationText": "Décisions de planification prises par l'utilisateur : environ 70 % (Anthropic, relevé du 28 décembre 2026). Source : https://www.anthropic.com/research/claude-code-expertise via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
-          "citationMarkdown": "[Décisions de planification prises par l'utilisateur : environ 70 %](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 28 décembre 2026)"
+          "citationText": "Décisions de planification prises par l'utilisateur : environ 70 % (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/research/claude-code-expertise via The Vibe Company, https://www.thevibecompany.co/fr/data/coding-agents",
+          "citationMarkdown": "[Décisions de planification prises par l'utilisateur : environ 70 %](https://www.thevibecompany.co/fr/data/coding-agents) (Anthropic, 1er janvier 2027)"
         }
       ]
     }
