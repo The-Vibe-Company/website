@@ -389,6 +389,10 @@
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://docs.grok.com/developers/models/grok-5-beta",
+          "article": {
+            "url": "/en/resources/articles/grok-5-beta",
+            "label": "Read the Grok 5 analysis"
+          },
           "citationText": "Grok 5 (beta): $1.00 input / $3.00 output per million tokens, promotional beta price, list price $2.00 / $6.00 (xAI (SpaceXSI), checked January 1, 2027). Source: https://docs.grok.com/developers/models/grok-5-beta via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
           "citationMarkdown": "[Grok 5 (beta): $1.00 / $3.00 per 1M tokens, beta price](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXSI), January 1, 2027)"
         },

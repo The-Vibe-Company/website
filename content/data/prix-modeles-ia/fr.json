@@ -392,6 +392,10 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://docs.grok.com/developers/models/grok-5-beta",
+          "article": {
+            "url": "/fr/resources/articles/grok-5",
+            "label": "Lire l'analyse de Grok 5"
+          },
           "citationText": "Grok 5 (beta) : 1,00 $ en entrée / 3,00 $ en sortie par million de tokens, tarif bêta promotionnel, prix catalogue 2,00 $ / 6,00 $ (xAI (SpaceXSI), relevé du 1er janvier 2027). Source : https://docs.grok.com/developers/models/grok-5-beta via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Grok 5 (beta) : 1,00 $ / 3,00 $ par 1M tokens, tarif bêta](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXSI), 1er janvier 2027)"
         },
