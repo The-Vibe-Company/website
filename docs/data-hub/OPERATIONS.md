@@ -283,6 +283,7 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
 
 5. If the row shown on a social card changed, or the number of figures did, follow the `data-og:generate` notes in [CLAUDE.md](../../CLAUDE.md).
 6. Open the pull request against `main`, and apply the approval table above.
+7. In every Data Hub data pull request, copy the latest `studies.csv` and `rejected.md` into `docs/data-hub/fact-check/`, after a secret scan.
 
 ## 9. Related documents
 
