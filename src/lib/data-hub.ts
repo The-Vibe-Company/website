@@ -52,7 +52,15 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
 export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
   stats: Stat[];
   /** The current prices a history leads to: the day each took effect or, for a capture, was read. */
-  anchors?: { id: string; effectiveDate: string; dateIsCapture: boolean }[];
+  anchors?: {
+    id: string;
+    effectiveDate: string;
+    dateIsCapture: boolean;
+    /** Its row holds a promotional price, as of a beta: its list price stands here. */
+    isPromotional?: boolean;
+    listInput?: number;
+    listOutput?: number;
+  }[];
 };
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
 export type Hub = typeof DATA_HUBS.fr;
@@ -155,6 +163,19 @@ export function priceDays(data: PublicDataset) {
       .flatMap(({ id, effectiveDate, dateIsCapture = false }) =>
         effectiveDate ? [[id, { effectiveDate, dateIsCapture }] as const] : [],
       ),
+  );
+}
+
+/** List price of each current price flagged as promotional: its row holds the promotional one. */
+export function listPrices(data: PublicDataset) {
+  return new Map(
+    data.chapters
+      .flatMap(({ anchors = [] }) => anchors)
+      .flatMap(({ id, isPromotional, listInput, listOutput }) => {
+        if (!isPromotional) return [];
+        if (!listInput || !listOutput) throw new Error(`No list price on ${id}`);
+        return [[id, { valueInput: listInput, valueOutput: listOutput }] as const];
+      }),
   );
 }
 

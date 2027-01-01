@@ -665,6 +665,13 @@
   display: none;
   font-style: normal;
 }
+/* A promotional price, under the list one: it shows at every width. Its tighter lines hold
+   in the room History.tsx gives them on the shortest plot. */
+.dh-history-end small[data-promo] {
+  display: block;
+  margin-block: -0.1rem;
+  grid-column: 1 / -1;
+}
 /* A price without a day, once picked, on the side of its column. */
 .dh-history-end[data-loose] {
   left: auto;
@@ -813,6 +820,11 @@
     font-size: inherit;
     letter-spacing: -0.03em;
     color: var(--muted-foreground);
+  }
+  /* "Promo 3,00 $" holds whole in the column. */
+  .dh-history-end small[data-promo] {
+    margin-block: 0;
+    font-size: 0.625rem;
   }
   /* On top of the prices too: a tooltip needs the whole width. */
   .dh-history .dh-tip:is([data-h], [data-beyond]) {

@@ -25,6 +25,10 @@
  *   read at its source, with `true` in `date_is_reading`. The page tells one from the
  *   other. The price must be the one of the page: when that changes, give the old one a
  *   line first.
+ * - One exception, behind a flag: `true` in `is_promotional` says that the page sells this
+ *   current price below its list price, for a beta or an offer. The line then holds the list
+ *   price, which the chart draws, and its `promo_` columns the price of the page. Such a row
+ *   never counts as the lowest price of its provider.
  * - A past price whose source gives no day leaves `effective_date` empty: the page
  *   then says that its date is not published, and draws it off the axis.
  * - A price read on an archived page may only have the day of that capture. The
@@ -59,7 +63,15 @@ type File = {
   chapters: { id: string; stats: Row[]; anchors?: Anchor[] }[];
 };
 /** A current price and its day: the one it took effect or, for a capture, the one it was read. */
-type Anchor = { id: string; effectiveDate: string; dateIsCapture: boolean };
+type Anchor = {
+  id: string;
+  effectiveDate: string;
+  dateIsCapture: boolean;
+  /** The row of the page holds a promotional price: this is its list price. */
+  isPromotional?: true;
+  listInput?: number;
+  listOutput?: number;
+};
 
 /** Lines of a CSV file, by the names of its header. */
 export function parseCsv(text: string): Line[] {
@@ -237,15 +249,28 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
   for (const line of lines)
     if (line.date_is_reading && !(line.date_is_reading === "true" && isCurrent(line)))
       throw new Error(`${line.id}: date_is_reading is true on a current price, or else empty`);
+  for (const line of lines) {
+    const promo = [line.promo_input_usd_per_1m, line.promo_output_usd_per_1m];
+    const both = [line.input_usd_per_1m, line.output_usd_per_1m, ...promo];
+    const right = line.is_promotional
+      ? line.is_promotional === "true" && isCurrent(line) && both.every((v) => Number(v) > 0)
+      : !promo.some(Boolean);
+    if (!right)
+      throw new Error(`${line.id}: is_promotional is true on a current price that gives its list and promo prices, or else all are empty`);
+  }
   for (const line of sorted.filter(isCurrent)) {
     const row = current.get(line.id);
+    // The page holds the price of the line or, under the flag alone, its promotional one.
+    const [input, output] = line.is_promotional
+      ? [line.promo_input_usd_per_1m, line.promo_output_usd_per_1m]
+      : [line.input_usd_per_1m, line.output_usd_per_1m];
     const same =
-      row?.valueInput === Number(line.input_usd_per_1m) &&
-      row.valueOutput === Number(line.output_usd_per_1m) &&
+      row?.valueInput === Number(input) &&
+      row.valueOutput === Number(output) &&
       row.provider === line.provider;
     if (!same)
       throw new Error(
-        `${line.id}: the page no longer holds ${line.input_usd_per_1m} / ${line.output_usd_per_1m}. ` +
+        `${line.id}: the page no longer holds ${input} / ${output}. ` +
           "Give this price a prix-hist line, and the current one its new day.",
       );
     if (!line.effective_date) throw new Error(`${line.id}: this line only gives a day, and has none`);
@@ -259,6 +284,11 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
           id: line.id,
           effectiveDate: line.effective_date,
           dateIsCapture: line.date_is_reading === "true",
+          ...(line.is_promotional && {
+            isPromotional: true,
+            listInput: Number(line.input_usd_per_1m),
+            listOutput: Number(line.output_usd_per_1m),
+          }),
         })),
       stats: sorted
         .filter((line) => !isCurrent(line))

@@ -7,7 +7,7 @@
   "seoTitle": "Prix des modèles IA en 2026 : API et abonnements comparés",
   "seoDescription": "Prix officiels des modèles IA en décembre 2026 : API par million de tokens, abonnements ChatGPT, Claude, Gemini, offres équipe et coding. Sources vérifiées.",
   "intro": "Cette page réunit les prix publics des principaux modèles d'IA. Les prix actuels ont été relevés entre le 28 et le 30 décembre 2026 sur les pages tarifaires, pages d'aide et annonces officielles d'OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity et GitHub. L'historique des prix API remonte à mars 2023. Chaque prix indique sa source, et chaque source a été rouverte et vérifiée avant publication. Les prix sont affichés dans la devise publiée par le fournisseur, en dollars US ou en euros : les prix grand public en euros sont TTC, les autres hors taxes quand la source l'indique.",
-  "verifiedBadge": "Vérifié les 28, 30 et 31 décembre 2026, 65 pages officielles",
+  "verifiedBadge": "Vérifié les 28, 30 et 31 décembre 2026 et le 1er janvier 2027, 66 pages officielles",
   "top6": [
     "prix-01",
     "prix-03",
@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque prix vient d'une page officielle du fournisseur, jamais d'un article tiers.",
-      "Chaque URL d'origine a été rouverte le 28, le 30 ou le 31 décembre 2026, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte le 28, le 30 ou le 31 décembre 2026, ou le 1er janvier 2027, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
       "Un prix absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix API sont des tarifs Standard par million de tokens, sauf mention contraire (Batch, heures creuses, tarif Short).",
       "Les prix sont ceux affichés par chaque fournisseur, en dollars US ou en euros, sans conversion.",
@@ -53,6 +53,7 @@
       "https://developers.googleblog.com/gemini-2-5-thinking-model-updates/",
       "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
       "https://developers.openai.com/api/docs/pricing",
+      "https://docs.grok.com/developers/models/grok-5-beta",
       "https://docs.x.ai/docs/models",
       "https://docs.x.ai/docs/models/grok-2",
       "https://docs.x.ai/x-subscription/pricing",
@@ -95,6 +96,10 @@
       "https://x.ai/news/grok-4-6"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "1 prix ajouté (Grok 5 (beta), tarif bêta promotionnel : 1,00 $ en entrée / 3,00 $ en sortie par million de tokens, prix catalogue 2,00 $ / 6,00 $)."
+      },
       {
         "date": "2026-12-31",
         "change": "Historique ajouté : 72 prix API de mars 2023 à octobre 2026, vérifiés le 31 décembre 2026 sur les annonces et les documentations officielles de 8 fournisseurs, dont 17 sur des captures archivées, dans un chapitre et une courbe à part. Les tarifs actuels ne changent pas."
@@ -369,6 +374,26 @@
           "url": "https://docs.x.ai/docs/models",
           "citationText": "Grok 4.7 : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens (xAI (SpaceXAI), relevé du 28 décembre 2026). Source : https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Grok 4.7 : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXAI), 28 décembre 2026)"
+        },
+        {
+          "id": "prix-43",
+          "provider": "xAI",
+          "model": "Grok 5 (beta)",
+          "kind": "api",
+          "figure": "1,00 $ en entrée / 3,00 $ en sortie par million de tokens",
+          "valueInput": 1.0,
+          "valueOutput": 3.0,
+          "unit": "USD / 1M tokens",
+          "label": "Prix API bêta de grok-5-beta, sous 256 000 tokens de prompt, par million de tokens",
+          "note": "Tarif bêta promotionnel, 50 % sous le prix catalogue (2,00 $ en entrée / 6,00 $ en sortie). À partir de 256 000 tokens de prompt : 2,00 $ en entrée / 6,00 $ en sortie en bêta, prix catalogue 4,00 $ / 12,00 $. Entrée en cache bêta : 0,10 $ sous 256 000 tokens. Accès API limité à certaines équipes entreprise pendant la bêta. Fenêtre de contexte de 576 000 tokens.",
+          "source": "xAI (SpaceXSI)",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "sans objet (tarif public)",
+          "country": "international (USD)",
+          "url": "https://docs.grok.com/developers/models/grok-5-beta",
+          "citationText": "Grok 5 (beta) : 1,00 $ en entrée / 3,00 $ en sortie par million de tokens, tarif bêta promotionnel, prix catalogue 2,00 $ / 6,00 $ (xAI (SpaceXSI), relevé du 1er janvier 2027). Source : https://docs.grok.com/developers/models/grok-5-beta via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
+          "citationMarkdown": "[Grok 5 (beta) : 1,00 $ / 3,00 $ par 1M tokens, tarif bêta](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXSI), 1er janvier 2027)"
         },
         {
           "id": "prix-08",
@@ -1161,6 +1186,14 @@
           "id": "prix-07",
           "effectiveDate": "2026-09-21",
           "dateIsCapture": false
+        },
+        {
+          "id": "prix-43",
+          "effectiveDate": "2027-01-01",
+          "dateIsCapture": true,
+          "isPromotional": true,
+          "listInput": 2,
+          "listOutput": 6
         },
         {
           "id": "prix-08",
@@ -2711,8 +2744,8 @@
       ]
     }
   ],
-  "statsCount": 114,
-  "sourcesCount": 65,
+  "statsCount": 115,
+  "sourcesCount": 66,
   "jsonLd": {
     "types": [
       "Dataset",

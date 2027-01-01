@@ -101,6 +101,9 @@ describe("layouts", () => {
     }
     expect(spread([10, 50, 90], 6)).toEqual([10, 50, 90]);
     expect(spread([50, 50], 10)).toEqual([45, 55]);
+    // The upper one takes 4 more under it, and the lowest one stays above the floor.
+    expect(spread([50, 51], 10, 0, 100, [0, 4])).toEqual([43.5, 57.5]);
+    expect(spread([2, 50], 10, 5, 100, [4, 0])).toEqual([9, 50]);
   });
 
   test("a name sits in the plot, off the other marks, or waits for a hover", () => {

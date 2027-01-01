@@ -9,7 +9,7 @@ import type { Row, RowsView } from "../kit/Rows";
 import { Bill, Rows } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
 import { planCharts, planTip } from "./plans";
-import { priceHistory } from "./price-history";
+import { betaPrice, priceHistory } from "./price-history";
 
 export function pricing(r: Reader): Section[] {
   const { t } = r;
@@ -335,13 +335,13 @@ export function pricing(r: Reader): Section[] {
             plate="A"
             rows={api.map((m) => m.id)}
             title={t(
-              "Dix-neuf modèles sur la même échelle",
-              "Nineteen models on the same ladder",
+              "Vingt modèles sur la même échelle",
+              "Twenty models on the same ladder",
             )}
-            note={t(
+            note={`${t(
               "Tarifs Standard par million de tokens. Les graduations sont des prix réels du jeu de données.",
               "Standard rates per million tokens. Axis ticks are actual prices from the dataset.",
-            )}
+            )} ${betaPrice(r)}`}
           >
             <Rows
               fr={r.fr}
@@ -562,8 +562,8 @@ export function pricing(r: Reader): Section[] {
             plate="E"
             rows={api.map((m) => m.id)}
             title={t(
-              "Dix-neuf factures pour le même travail",
-              "Nineteen bills for the same work",
+              "Vingt factures pour le même travail",
+              "Twenty bills for the same work",
             )}
             note={t(
               "Montants simulés : tarif publié x volume choisi.",
@@ -586,10 +586,10 @@ export function pricing(r: Reader): Section[] {
                 input: m.valueInput,
                 output: m.valueOutput,
               }))}
-              caveat={t(
+              caveat={`${t(
                 "Tarifs Standard vérifiés, hors remises cache et Batch et hors contexte long. DeepSeek au tarif des heures creuses.",
                 "Verified Standard rates, before cache and Batch discounts and long context. DeepSeek at off-peak rates.",
-              )}
+              )} ${betaPrice(r)}`}
             />
           </Fig>
         </>
