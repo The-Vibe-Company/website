@@ -406,8 +406,8 @@ describe("the last release", () => {
       a: "As of February 3, 2031, the latest major release is Model 5 and Model 4 on January 2, 2031, three days after Model 3 and Model 2 (December 30, 2030) and five days after Model 1 (December 28, 2030).",
     });
     expect(fr.intro).toContain("entre février 2019 et janvier 2031");
-    expect(fr.intro).toContain("pour les sorties de 2025 à 2031, le 3 février 2031 pour celles de 2019 à 2024.");
-    expect(en.intro).toContain("for the releases of 2025 to 2031, on February 3, 2031 for those of 2019 to 2024.");
+    expect(fr.intro).toContain("pour les sorties de 2025 à 2031 et pour celles de 2019 à 2024.");
+    expect(en.intro).toContain("for the releases of 2025 to 2031 and for those of 2019 to 2024.");
     expect(added("fr", 20310101, 20310102).faq[0].a).toContain("un jour après Model 1 (1er janvier)");
     expect(added("en", 20310101, 20310131).faq[0].a).toContain("30 days after Model 1 (January 1)");
   });

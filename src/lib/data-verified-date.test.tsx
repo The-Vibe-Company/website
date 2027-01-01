@@ -251,10 +251,11 @@ describe("introductions and descriptions", () => {
     const counts = [...`${intro} ${seoDescription}`.matchAll(COUNT)].map(([, n]) => Number(n));
     expect(counts).toEqual(Array(COUNTS[id] ?? 0).fill(all.length));
 
-    // The days of its figures, in the order of the sentences, and no other.
+    // The days of its figures, in the order of the sentences, and no other. Two groups
+    // read on the same days share them: they are given once.
     const days = (SPEAKS[id] ?? [() => true]).map((spoken) => read(all.filter(spoken)));
     let rest = intro;
-    for (const said of days.map((some) => dayList(some, fr))) {
+    for (const said of new Set(days.map((some) => dayList(some, fr)))) {
       expect(rest).toContain(said);
       const at = rest.indexOf(said);
       expect(rest.slice(0, at)).not.toMatch(day);
@@ -308,12 +309,47 @@ describe("introductions and descriptions", () => {
     });
   }
 
+  test("the releases give their reading days once when both groups share them", () => {
+    const ending = (locale: (typeof locales)[number], recent: string[], older: string[]) => {
+      const file: Dataset = JSON.parse(source("sorties-modeles-ia", locale));
+      const releases = rows(file).filter(({ kind }) => kind === "release");
+      for (const [days, group] of [
+        [recent, releases.filter(({ year }) => year! >= "2025")],
+        [older, releases.filter(({ year }) => year! < "2025")],
+      ] as const)
+        group.forEach((s, i) => (s.checkedAt = days[i % days.length]));
+      return told(file).intro.split(" : ").at(-1)!.split("announcements: ").at(-1);
+    };
+    const [both, older] = [
+      ["2026-12-31", "2027-01-01"],
+      ["2026-12-30", "2026-12-31"],
+    ];
+
+    // The same days, whichever row was read first.
+    for (const same of [both, both.toReversed()]) {
+      expect(ending("fr", both, same)).toBe(
+        "les 31 décembre 2026 et 1er janvier 2027 pour les sorties de 2025 et 2026 et pour celles de 2019 à 2024.",
+      );
+      expect(ending("en", both, same)).toBe(
+        "on December 31, 2026 and January 1, 2027 for the releases of 2025 and 2026 and for those of 2019 to 2024.",
+      );
+    }
+
+    // Days of their own, one of them shared: each group keeps its own.
+    expect(ending("fr", both, older)).toBe(
+      "les 31 décembre 2026 et 1er janvier 2027 pour les sorties de 2025 et 2026, les 30 et 31 décembre 2026 pour celles de 2019 à 2024.",
+    );
+    expect(ending("en", both, older)).toBe(
+      "on December 31, 2026 and January 1, 2027 for the releases of 2025 and 2026, on December 30 and 31, 2026 for those of 2019 to 2024.",
+    );
+  });
+
   test("a word its rows cannot fill stops the build, and none is published", () => {
     const file = DATASETS["coding-agents"].fr;
-    for (const word of ["{counts}", "{days:2031-2032}", "{day:today}", "{}"])
+    for (const word of ["{counts}", "{days:2031-2032}", "{day:today}", "{then}", "{}"])
       expect(() => told({ ...file, intro: `Relevées ${word}.` })).toThrow(word);
     for (const locale of locales)
-      expect(JSON.stringify(publicDataFor(locale))).not.toMatch(/\{(?:count|days?|month)\b/);
+      expect(JSON.stringify(publicDataFor(locale))).not.toMatch(/\{(?:count|days?|month|then)\b/);
   });
 });
 

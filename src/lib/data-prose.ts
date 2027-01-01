@@ -53,6 +53,9 @@ function spoken(rows: Read[], whom: string) {
  *   {days:current}     for the prices of today alone, without their history
  *   {days:2019-2024}   for the releases of these years alone, {days:-2024} and {days:2025-}
  *                      for those up to a year or since one
+ *   {then:2019-2024}   the days of a second group, right after the words of the first:
+ *                      ", les 30 et 31 décembre 2026" (", on December 30 and 31, 2026"),
+ *                      or " et" (" and") when they are the days already given
  *
  * `more` writes the words that take more than the rows of a sentence, as those of
  * data-live.ts do.
@@ -65,21 +68,26 @@ export function fill(
   fr: boolean,
   more: (what: string, whom: string) => string | undefined = () => undefined,
 ) {
+  let given: string | undefined;
   return text.replace(/\{([^{}]*)\}/g, (word, inside: string) => {
     const [what, whom = ""] = inside.split(":");
     const days = spoken(rows, whom).map(({ checkedAt }) => checkedAt).sort();
     const last = days.at(-1);
+    const list = last && dayList(days, fr);
+    const then = list === given ? (fr ? " et" : " and") : `, ${fr ? "" : "on "}${list}`;
     const said =
       (last
         ? new Map([
           ["count", String(days.length)],
-          ["days", dayList(days, fr)],
+          ["days", list],
+          ["then", given && then],
           ["day", longDate(last, fr)],
           ["month", longMonth(last, fr)],
         ]).get(what)
         : undefined) ??
       more(what, whom);
     if (said === undefined) throw new Error(`Nothing to write for ${word} in "${text}"`);
+    if (what === "days" || what === "then") given = list;
     return said;
   });
 }
