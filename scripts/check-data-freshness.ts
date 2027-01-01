@@ -124,26 +124,47 @@ function figures(text: string, locale: Locale) {
   }));
 }
 
-/** The figures of an answer with a token, in it or in its question, that the rows named do not hold. */
-function unsourced(q: string, a: string, id: string, locale: Locale, file: Dataset): string[] {
-  if (!/\{/.test(q + a)) return [];
-  const held = new Set(
-    [...a.matchAll(CITED)].flatMap(([, ids]) =>
-      ids.split(",").flatMap((name) => {
-        const [, from = locale, own] = /^(?:(fr|en)\/)?(.+)$/.exec(name.trim())!;
-        const source = from === locale ? file : template(id, from as Locale);
-        const row = rowsOf(source).find((one) => one.id === own);
-        if (!row) return [];
-        const blended = "blendedPrice" in row ? [row.blendedPrice, row.intelligenceIndex] : [];
-        return [
-          ...[row.valueInput, row.valueOutput, ...blended],
-          // The note of a discount quotes the full price, which has a row of its own.
-          ...figures([row.figure, row.label, row.kind === "batch" ? "" : row.note].join(" ; "), from as Locale).map(({ value }) => value),
-        ];
-      }),
-    ),
+/** The rows the tokens of an answer name, each with the language of its file. */
+const citedRows = (a: string, id: string, locale: Locale, file: Dataset) =>
+  [...a.matchAll(CITED)].flatMap(([, ids]) =>
+    ids.split(",").flatMap((name) => {
+      const [, other, own] = /^(?:(fr|en)\/)?(.+)$/.exec(name.trim())!;
+      const from = (other ?? locale) as Locale;
+      const row = rowsOf(from === locale ? file : template(id, from)).find((one) => one.id === own);
+      return row ? [{ row, from }] : [];
+    }),
   );
-  return figures(a, locale).filter(({ value }) => !held.has(value)).map(({ written }) => written);
+
+/**
+ * Where an answer with a token, in it or in its question, and the rows it names part ways: a
+ * figure none of them holds, or the price or score of one that the answer does not give. The
+ * second one counts when two rows share a number, and only one of them moves.
+ */
+function parted(q: string, a: string, id: string, locale: Locale, file: Dataset): string[] {
+  if (!/\{/.test(q + a)) return [];
+  const cited = citedRows(a, id, locale, file);
+  const held = new Set(
+    cited.flatMap(({ row, from }) => [
+      ...[row.valueInput, row.valueOutput],
+      ...("blendedPrice" in row ? [row.blendedPrice, row.intelligenceIndex] : []),
+      // The note of a discount quotes the full price, which has a row of its own.
+      ...figures([row.figure, row.label, row.kind === "batch" ? "" : row.note].join(" ; "), from).map(({ value }) => value),
+    ]),
+  );
+  const given = figures(a, locale);
+  const said = new Set<number | null>(given.map(({ value }) => value));
+  return [
+    ...given
+      .filter(({ value }) => !held.has(value))
+      .map(({ written }) => `"${written}" is in none of the rows its tokens name`),
+    ...cited.flatMap(({ row, from }) => {
+      const main = "blendedPrice" in row ? row.blendedPrice : row.valueInput;
+      // As the row shows it, which may be rounded: 71.2% for 71.21, 2.8T for 2800.
+      const shown = figures(row.figure, from)[0]?.value ?? main;
+      // The rows of the hardware chapter hold a count of GPUs, which the answer writes out.
+      return main === null || row.kind === "hardware" || said.has(main) || said.has(shown) ? [] : [`${row.id} is now ${main}, which it does not give`];
+    }),
+  ];
 }
 
 /** What is typed in a file and should come from its rows. */
@@ -190,7 +211,7 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     for (const season of text.match(SEASON) ?? [])
       if (
         !fixed ||
-        (!seasons.has(words(season)) &&
+        (!(field.endsWith("question") ? words(near).includes(words(season)) : seasons.has(words(season))) &&
           !close.some(({ month, year }) => year === season.slice(-4) && Math.floor(month / 4) === third(season)))
       )
         fail(season, fixed ? "is in no row of the page" : "is typed in, use {season}");
@@ -212,8 +233,7 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
   file.faq.forEach(({ q, a }, i) => {
     check(`faq ${i + 1} question`, q, true, a);
     check(`faq ${i + 1} answer`, a, true);
-    for (const figure of unsourced(q, a, id, locale, file))
-      found.push(`${id}/${locale}.json, faq ${i + 1} answer: "${figure}" is in none of the rows its tokens name`);
+    for (const gap of parted(q, a, id, locale, file)) found.push(`${id}/${locale}.json, faq ${i + 1} answer: ${gap}`);
   });
   return [...new Set(found)];
 }

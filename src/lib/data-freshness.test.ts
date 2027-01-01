@@ -229,6 +229,7 @@ describe("the check itself", () => {
     expect(faq("benchmarks-modeles-ia", "fr", "", "son annonce du 21 décembre 2026")).toBe("");
     expect(faq("benchmarks-modeles-ia", "en", "Which is the best in December 2026?", "")).toContain("{month}");
     expect(faq("ia-souveraine", "en", "How many at the end of 2026?", "")).toContain("the end of 2026");
+    expect(faq("modeles-open-weight", "en", "Which one leads in late 2026?", "Kimi K3.1 Pro")).toContain('"late 2026"');
     expect(faq("prix-modeles-ia", "en", "", "In 2031")).toContain('"2031"');
     expect(faq("prix-modeles-ia", "en", "How much in 2026?", "It costs $8.")).toContain("{year}");
     for (const day of ["Dec 28, 2026", "Dec. 28, 2026"])
@@ -247,6 +248,11 @@ describe("the check itself", () => {
       );
       expect(fell).toContain('faq 1 answer: "8" is in none of the rows its tokens name');
       expect(fell).toContain('faq 1 answer: "40"');
+      // Copilot Pro+ costs as much as Copilot Enterprise did: the old price is still in a row.
+      const seat = typed("coding-agents", locale, (file) =>
+        Object.assign(rows(file).find(({ id }) => id === "coding-17")!, { valueInput: 45, figure: "45" }),
+      );
+      expect(seat).toContain("coding-17 is now 45");
     }
   });
 
