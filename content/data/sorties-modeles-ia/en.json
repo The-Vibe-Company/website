@@ -97,6 +97,10 @@
     ],
     "changelog": [
       {
+        "date": "2027-01-01",
+        "change": "1 release added (Grok 5 (beta), December 31, 2026)."
+      },
+      {
         "date": "2026-12-31",
         "change": "36 releases added, from GPT-2 in February 2019 to DeepSeek-V3 in December 2024, checked on December 31, 2026 and gathered in two chapters. The timeline now covers 2019 to 2026, with a choice of period."
       },
@@ -1145,7 +1149,7 @@
     {
       "id": "frontier-2026",
       "question": "Which proprietary frontier models launched in 2026?",
-      "description": "OpenAI, Anthropic, Google DeepMind, and xAI accelerated launches in the second half of 2026, shipping flagship releases through December 21.",
+      "description": "OpenAI, Anthropic, Google DeepMind, and xAI accelerated launches in the second half of 2026, shipping flagship releases through December 31.",
       "stats": [
         {
           "id": "rel-10",

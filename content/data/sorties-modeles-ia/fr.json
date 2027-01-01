@@ -97,6 +97,10 @@
     ],
     "changelog": [
       {
+        "date": "2027-01-01",
+        "change": "1 sortie ajoutée (Grok 5 (beta), 31 décembre 2026)."
+      },
+      {
         "date": "2026-12-31",
         "change": "36 sorties ajoutées, de GPT-2 en février 2019 à DeepSeek-V3 en décembre 2024, vérifiées le 31 décembre 2026 et réunies en deux chapitres. La frise couvre désormais 2019 à 2026, avec un choix de période."
       },
@@ -1145,7 +1149,7 @@
     {
       "id": "frontiere-2026",
       "question": "Quels modèles frontières propriétaires sont sortis en 2026 ?",
-      "description": "OpenAI, Anthropic, Google DeepMind et xAI ont accéléré le rythme au second semestre 2026, avec des sorties majeures jusqu'au 21 décembre.",
+      "description": "OpenAI, Anthropic, Google DeepMind et xAI ont accéléré le rythme au second semestre 2026, avec des sorties majeures jusqu'au 31 décembre.",
       "stats": [
         {
           "id": "rel-10",
