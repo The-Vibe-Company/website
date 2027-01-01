@@ -1,3 +1,5 @@
+For any Data Hub work, read docs/data-hub/OPERATIONS.md first.
+
 ## Browser Automation
 
 Use `agent-browser` for testing the localhost website.
