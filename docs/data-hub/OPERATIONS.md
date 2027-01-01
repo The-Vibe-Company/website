@@ -203,7 +203,7 @@ Keep the tokens in place when refreshing a page. Never replace one with a typed 
 bun run data:freshness-check
 ```
 
-The command fails on a typed date, count or latest model, and on a title with the wrong year. It only warns when a page was last read more than 31 days ago. CI runs it on every pull request. Change `checkedAt` only after reading the figure again at its source.
+The command fails on a typed date, count or latest model, on a title with the wrong year, and on a social card drawn from older data. It only warns when a page was last read more than 31 days ago. CI runs it on every pull request. Change `checkedAt` only after reading the figure again at its source.
 
 ## 6. What runs outside this repository
 

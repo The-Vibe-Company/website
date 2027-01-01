@@ -12,7 +12,8 @@ import {
   template,
   TITLE_MAX,
 } from "../../scripts/check-data-freshness";
-import { dataFor, dataMetadata, dataSchemas, DATASETS, told, type Dataset, type Stat } from "./data-hub";
+import { recorded, staleCards } from "../../scripts/data-og-record";
+import { dataFor, dataMetadata, dataSchemas, DATASETS, hubFigure, told, type Dataset, type Stat } from "./data-hub";
 import { calendarDate, longDate, longMonth } from "./data-format";
 import { daysBetween, launches, META_MAX, releasesOf, spelled, titleYear } from "./data-live";
 import { KPIS } from "@/components/data/figures";
@@ -366,6 +367,10 @@ describe("the last release", () => {
     rows(data)
       .filter(({ kind }) => kind === "release")
       .reduce((a, b) => (b.valueInput! >= a.valueInput! ? b : a));
+  const first = (data: Dataset) =>
+    rows(data)
+      .filter(({ kind }) => kind === "release")
+      .reduce((a, b) => (b.valueInput! < a.valueInput! ? b : a));
 
   for (const locale of locales)
     test(`${locale}: the FAQ gives the one of the rows, on the page as in its JSON-LD`, () => {
@@ -414,19 +419,21 @@ describe("the last release", () => {
   });
 
   for (const locale of locales)
-    test(`${locale}: chapter E gives the one of its rows, and a newer row changes it`, () => {
+    test(`${locale}: chapter E gives the one of its rows, and the first one, and newer or older rows change them`, () => {
       const sentence = {
-        fr: (day: string) => `La première sortie retenue date du 9 juin 2026, la dernière du ${day}.`,
-        en: (day: string) => `The first release listed dates from Jun 9, 2026, the last from ${day}.`,
+        fr: (from: string, to: string) => `La première sortie retenue date du ${from}, la dernière du ${to}.`,
+        en: (from: string, to: string) => `The first release listed dates from ${from}, the last from ${to}.`,
       }[locale];
       const data = DATASETS[CALENDAR][locale];
-      const { id, valueInput } = last({ ...data, chapters: [data.chapters[3]] });
-      const today = calendarDate(String(valueInput).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"), locale === "fr");
-      expect(chapterE(data)).toMatchObject({ id, opens: today, said: sentence(today) });
+      const closed = { ...data, chapters: [data.chapters[3]] };
+      const [from, to] = [first(closed), last(closed)].map(({ valueInput }) =>
+        calendarDate(String(valueInput).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"), locale === "fr"),
+      );
+      expect(chapterE(data)).toMatchObject({ id: last(closed).id, opens: to, said: sentence(from, to) });
 
-      const day = locale === "fr" ? "2 janv. 2031" : "Jan 2, 2031";
-      const next = added(locale, 20310102, 20301230);
-      expect(chapterE(next)).toMatchObject({ id: "next-0", opens: day, said: sentence(day) });
+      const [older, newer] = locale === "fr" ? ["14 avr. 2026", "2 janv. 2031"] : ["Apr 14, 2026", "Jan 2, 2031"];
+      const next = added(locale, 20310102, 20301230, 20260414);
+      expect(chapterE(next)).toMatchObject({ id: "next-0", opens: newer, said: sentence(older, newer) });
       expect(disagreements(CALENDAR, locale, next).join()).not.toContain("chapter E");
     });
 
@@ -477,6 +484,48 @@ describe("the last release", () => {
     expect(en.intro).toContain("for the releases of 2025 to 2031 and for those of 2019 to 2024.");
     expect(added("fr", 20310101, 20310102).faq[0].a).toContain("un jour après Model 1 (1er janvier)");
     expect(added("en", 20310101, 20310131).faq[0].a).toContain("30 days after Model 1 (January 1)");
+  });
+});
+
+describe("the social cards", () => {
+  const drawn = recorded();
+
+  test("are all recorded, and the hub counts every row", () => {
+    const pages = locales.flatMap((locale) => [dataFor(locale).hub, ...dataFor(locale).datasets]);
+    expect(Object.keys(drawn).sort()).toEqual(pages.map(({ slug }) => `public/og${slug}.jpg`).sort());
+    for (const locale of locales) {
+      const count = ids.reduce((sum, id) => sum + rows(DATASETS[id][locale]).length, 0);
+      expect(hubFigure(locale)).toStartWith(`${count} `);
+    }
+  });
+
+  test("fail the check when a figure is added and the hub is not redrawn", () => {
+    const { fr } = DATASETS["benchmarks-modeles-ia"];
+    fr.statsCount += 1;
+    try {
+      const image = "public/og/fr/data.jpg";
+      expect(problems()).toContain(
+        `${image} says "${drawn[image].figure}", not "${hubFigure("fr")}": redraw it with bun run data-og:generate hub`,
+      );
+    } finally {
+      fr.statsCount -= 1;
+    }
+  });
+
+  test("are stale with an old text, another image or no record", () => {
+    const image = "public/og/en/data/ai-model-benchmarks.jpg";
+    const after = (change: (record: typeof drawn) => void) => {
+      const record = structuredClone(drawn);
+      change(record);
+      return staleCards(record).filter((line) => line.startsWith(image)).join("\n");
+    };
+    expect(after(() => {})).toBe("");
+    expect(after((record) => (record[image].label = "Score of an older model"))).toBe(
+      `${image} says "Score of an older model", not "${drawn[image].label}": redraw it with bun run data-og:generate benchmarks-modeles-ia`,
+    );
+    // As after a merge that keeps one side of the image and the other side of the record.
+    expect(after((record) => (record[image].sha256 = "0"))).toStartWith(`${image} is not the image `);
+    expect(after((record) => delete record[image])).toStartWith(`${image} is not in `);
   });
 });
 
