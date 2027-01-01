@@ -29,24 +29,27 @@
  * - a FAQ that ranks models no longer has the ones the rows put first;
  * - once its tokens are replaced, a title is over 60 characters;
  * - the image of a social card was drawn with another count, figure or text than the data now
- *   gives, or is not the one that was recorded (see `scripts/data-og-record.ts`).
+ *   gives, or is not the one that was recorded (see `scripts/data-og-record.ts`);
+ * - the social card of the release calendar, in its image or in one of its two alt texts, shows
+ *   another release than the last one of its rows.
  *
  * It also warns, without failing, when the last reading of a page, or an observation that
  * has no row, is more than 31 days old. Days are compared in UTC. The test suite runs the
  * same checks: `src/lib/data-freshness.test.ts`.
  */
 import { readFileSync } from "node:fs";
+import type { Metadata } from "next";
 import { Children, isValidElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MOMENTS } from "../src/components/data/moments";
 import { STORIES } from "../src/components/data/stories";
-import { calendarDate, FULL_MONTHS, monthNames } from "../src/lib/data-format";
-import { DATASETS, type Dataset, type Stat } from "../src/lib/data-hub";
+import { calendarDate, FULL_MONTHS, longDate, monthNames } from "../src/lib/data-format";
+import { dataMetadata, DATASETS, type Dataset, type Stat } from "../src/lib/data-hub";
 import { daysBetween, launches, releasesOf, titleYear } from "../src/lib/data-live";
 import { reader } from "../src/lib/data-reader";
 import { lastRead } from "../src/lib/data-viz";
 import { DATA_HUBS } from "../src/lib/site";
-import { staleCards } from "./data-og-record";
+import { recorded, staleCards } from "./data-og-record";
 
 export const TITLE_MAX = 60;
 export const STALE_AFTER = 31;
@@ -394,6 +397,37 @@ export function chapterE(data: Dataset) {
   return { id, opens: number + (r.fr ? " " : ", ") + after, title, said };
 }
 
+/** The alt text a page gives the image of its card, in its Open Graph or its Twitter tags. */
+function altOf(card: Metadata["openGraph"] | Metadata["twitter"]) {
+  const [image] = [card?.images].flat();
+  return image && typeof image === "object" && !(image instanceof URL) ? image.alt : undefined;
+}
+
+/**
+ * The social card of the release calendar, against the last release of its rows: what its image
+ * was drawn with, and its two alt texts. `staleCards` holds a card to the row `cardStat` picks,
+ * and finds nothing to say when that row is an older release.
+ */
+export function releaseCard(data: Dataset, drawn = recorded(), tags = dataMetadata(data)): string[] {
+  const [{ id, day }] = releasesOf(data);
+  const { label, source } = rowsOf(data).find((row) => row.id === id)!;
+  const figure = longDate(day, data.locale === "fr");
+  const image = `public/og${data.slug}.jpg`;
+  const was = drawn[image];
+  const said: [where: string, now: string | undefined, last: string][] = [
+    ["image", was && [was.figure, was.label, was.source].join(" · "), [figure, label, source].join(" · ")],
+    ["og:image:alt", altOf(tags.openGraph), `${label} · ${figure}`],
+    ["twitter:image:alt", altOf(tags.twitter), `${label} · ${figure}`],
+  ];
+  return said
+    .filter(([, now, last]) => now !== last)
+    .map(
+      ([where, now, last]) =>
+        `${image}, ${where}: ${now ? `"${now}"` : "nothing"} is not the last release, ${id}, "${last}": ` +
+        `cardStat in src/lib/data-hub.ts picks its row, bun run data-og:generate ${CALENDAR} draws it`,
+    );
+}
+
 /** What a page says once its tokens are replaced, against its rows. */
 export function disagreements(id: string, locale: Locale, data: Dataset): string[] {
   const found = years(id, locale, data);
@@ -472,6 +506,7 @@ function hubTexts(locale: Locale): string[] {
 export const problems = () => [
   ...LOCALES.flatMap(hubTexts),
   ...staleCards(),
+  ...LOCALES.flatMap((locale) => releaseCard(DATASETS[CALENDAR][locale])),
   ...Object.entries(DATASETS).flatMap(([id, files]) => [
     ...misdated(id, files),
     ...LOCALES.flatMap((locale) => [

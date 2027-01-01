@@ -7,13 +7,14 @@ import {
   misdated,
   OBSERVED,
   problems,
+  releaseCard,
   stale,
   STALE_AFTER,
   template,
   TITLE_MAX,
 } from "../../scripts/check-data-freshness";
 import { recorded, staleCards } from "../../scripts/data-og-record";
-import { dataFor, dataMetadata, dataSchemas, DATASETS, hubFigure, told, type Dataset, type Stat } from "./data-hub";
+import { cardStat, dataFor, dataMetadata, dataSchemas, DATASETS, hubFigure, told, type Dataset, type Stat } from "./data-hub";
 import { calendarDate, longDate, longMonth } from "./data-format";
 import { daysBetween, launches, META_MAX, releasesOf, spelled, titleYear } from "./data-live";
 import { KPIS } from "@/components/data/figures";
@@ -418,6 +419,61 @@ describe("the last release", () => {
     }
   });
 
+  for (const locale of locales) {
+    const data = DATASETS[CALENDAR][locale];
+    const image = `public/og${data.slug}.jpg`;
+    /** The alt texts of its card, in the Open Graph and the Twitter tags. */
+    const alts = (page: Dataset) => {
+      const { openGraph, twitter } = dataMetadata(page);
+      return [openGraph, twitter].map((card) => (card!.images as { alt: string }[])[0].alt);
+    };
+
+    test(`${locale}: is on the social card, in its image and its two alt texts, and a newer row takes its place`, () => {
+      const { figure, label, source } = last(data);
+      expect(recorded()[image]).toMatchObject({ figure, label, source });
+      expect(alts(data)).toEqual([`${label} · ${figure}`, `${label} · ${figure}`]);
+      expect(releaseCard(data)).toEqual([]);
+
+      const day = { fr: "2 janvier 2031", en: "January 2, 2031" }[locale];
+      const next = live(CALENDAR, locale, ({ chapters }) => {
+        const { stats } = chapters[3];
+        stats.push({ ...stats[0], id: "next", figure: day, label: "Model 1", source: "Lab 1", valueInput: 20310102 });
+        // Added after it, but released before.
+        stats.push({ ...stats[0], id: "before", valueInput: 20301230 });
+      });
+      expect(cardStat(next).id).toBe("next");
+      expect(alts(next)).toEqual([`Model 1 · ${day}`, `Model 1 · ${day}`]);
+      // The image waits for its redraw, and the check says so.
+      const found = releaseCard(next);
+      expect(found).toHaveLength(1);
+      expect(found[0]).toStartWith(
+        `${image}, image: "${figure} · ${label} · ${source}" is not the last release, next, "${day} · Model 1 · Lab 1": `,
+      );
+      expect(found[0]).toContain(`bun run data-og:generate ${CALENDAR}`);
+    });
+
+    test(`${locale}: fails the check when the card shows the release before it, even as recorded`, () => {
+      const older = live(CALENDAR, locale, ({ chapters }) => {
+        for (const chapter of chapters) chapter.stats = chapter.stats.filter(({ id }) => id !== last(data).id);
+      });
+      const { figure, label, source } = last(older);
+      const record = structuredClone(recorded());
+      Object.assign(record[image], { figure, label, source });
+      const [now, then] = [data, older].map(dataMetadata);
+      const where = (...found: Parameters<typeof releaseCard>) =>
+        releaseCard(...found).map((line) => line.slice(image.length + 2).split(": ")[0]);
+      // The card of the older release agrees with its record and its tags: only the rows tell.
+      expect(releaseCard(older, record, then)).toEqual([]);
+      expect(where(data, record, then)).toEqual(["image", "og:image:alt", "twitter:image:alt"]);
+      // Each of the three is held on its own.
+      expect(where(data, record, now)).toEqual(["image"]);
+      expect(where(data, recorded(), { ...now, openGraph: then.openGraph })).toEqual(["og:image:alt"]);
+      expect(where(data, recorded(), { ...now, twitter: then.twitter })).toEqual(["twitter:image:alt"]);
+      expect(where(data, recorded(), {})).toEqual(["og:image:alt", "twitter:image:alt"]);
+      expect(where(data, {}, now)).toEqual(["image"]);
+    });
+  }
+
   for (const locale of locales)
     test(`${locale}: chapter E gives the one of its rows, and the first one, and newer or older rows change them`, () => {
       const sentence = {
@@ -509,6 +565,19 @@ describe("the social cards", () => {
       );
     } finally {
       fr.statsCount -= 1;
+    }
+  });
+
+  test("fail the check when a release is added and the card of the calendar is not redrawn", () => {
+    const { fr } = DATASETS[CALENDAR];
+    const { stats } = fr.chapters[3];
+    stats.push({ ...stats[0], id: "next", figure: "2 janvier 2031", label: "Model 1", source: "Lab 1", valueInput: 20310102 });
+    try {
+      const expected = releaseCard(fr);
+      expect(expected).toHaveLength(1);
+      expect(problems()).toContain(expected[0]);
+    } finally {
+      stats.pop();
     }
   });
 

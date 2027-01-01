@@ -71,17 +71,17 @@
   },
   "public/og/fr/data/sorties-modeles-ia.jpg": {
     "title": "Sorties de modèles IA",
-    "figure": "21 décembre 2026",
-    "label": "Sortie de Claude Opus 5.6 et Claude Sonnet 5.6 au même prix par token que la série 5.5",
-    "source": "Anthropic",
-    "sha256": "4f93197c8e6bab8db8a5a64b351f0768ca588628b9399f14ed4ec0009bdd355a"
+    "figure": "31 décembre 2026",
+    "label": "Sortie en bêta de Grok 5",
+    "source": "xAI (SpaceXSI)",
+    "sha256": "0f2479d3694093a2a01bb41e9890d4734b0da09ec996a444379573f0c891a906"
   },
   "public/og/en/data/ai-model-releases.jpg": {
     "title": "AI model releases",
-    "figure": "December 21, 2026",
-    "label": "Release of Claude Opus 5.6 and Claude Sonnet 5.6 at the same per-token price as the 5.5 series",
-    "source": "Anthropic",
-    "sha256": "3a5af81056506cbfcf23afc46ce33c05737f9ba3668e49e6f6525ca73b626907"
+    "figure": "December 31, 2026",
+    "label": "Beta release of Grok 5",
+    "source": "xAI (SpaceXSI)",
+    "sha256": "3b6b9b8388a280bd073b14b2e6366385bbc5dc5baf095d574b2757071ea76810"
   },
   "public/og/fr/data/modeles-open-weight.jpg": {
     "title": "Modèles open-weight",
