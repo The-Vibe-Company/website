@@ -217,3 +217,26 @@ export function dayWords(row: Dated, fr: boolean) {
 /** The same day as a sentence writes it: "1er mars 2023", "March 1, 2023". */
 export const longDate = (iso: string, fr: boolean) =>
   calendarDate(iso, fr, FULL_MONTHS).replace(/^1 /, "1er ");
+/** Its month alone: "janvier 2027", "January 2027". */
+export const longMonth = (iso: string, fr: boolean) =>
+  longDate(iso, fr).replace(fr ? /^\S+ / : / \d+,/, "");
+
+/** "28, 30 et 31", "28, 30 and 31". */
+const series = (items: string[], fr: boolean) =>
+  [items.slice(0, -1).join(", "), ...items.slice(-1)].filter(Boolean).join(fr ? " et " : " and ");
+
+/**
+ * Some days as a sentence lists them, once each and month by month: "le 1er janvier
+ * 2027", "les 28 et 30 décembre 2026", "les 31 décembre 2026 et 1er janvier 2027". The
+ * French article goes with their number; English has "January 1, 2027", "December 28
+ * and 30, 2026".
+ */
+export function dayList(days: string[], fr: boolean) {
+  const sorted = [...new Set(days)].sort();
+  const months = [...new Set(sorted.map((day) => day.slice(0, 7)))].map((month) => {
+    const dates = sorted.filter((day) => day.startsWith(month)).map((day) => longDate(day, fr));
+    const numbers = dates.map((date) => /\d+(?:er)?/.exec(date)![0]);
+    return dates.at(-1)!.replace(numbers.at(-1)!, series(numbers, fr));
+  });
+  return (fr ? (sorted.length > 1 ? "les " : "le ") : "") + series(months, fr);
+}

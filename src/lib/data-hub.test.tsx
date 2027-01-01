@@ -464,7 +464,7 @@ for (const locale of ["fr", "en"]) {
           return;
         }
         if (data.slug.endsWith("/coding-agents")) {
-          const yearly = stats.filter((s) => s.unit === "EUR / an");
+          const yearly = stats.filter((s) => s.unit === (locale === "fr" ? "EUR / an" : "USD / an"));
           expect(yearly).toHaveLength(2);
           const off = html
             .split(locale === "fr" ? "Hors échelle" : "Off scale")[1]

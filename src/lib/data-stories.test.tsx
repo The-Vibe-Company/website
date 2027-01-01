@@ -391,7 +391,9 @@ test("both languages publish the same rows and the same values", () => {
     ),
   );
   // Only a plan sold in euros in France has another price, in dollars, in English.
-  const euros = fr.flat(2).filter((s) => s.unit === "EUR / mois");
+  const euros = fr.flat(2).filter((s) =>
+    ["EUR / mois", "EUR / siège / mois", "EUR / utilisateur / mois", "EUR / an"].includes(s.unit),
+  );
   const local = new Set(euros.map((s) => s.id));
   const shared = (datasets: typeof fr) =>
     datasets.map((chapters) =>
@@ -404,8 +406,24 @@ test("both languages publish the same rows and the same values", () => {
   expect(shared(fr)).toEqual(shared(en));
   for (const s of en.flat(2)) {
     expect(s.unit).not.toBe("EUR / mois");
-    if (local.has(s.id)) expect(s.unit).toBe("USD / mois");
+    if (local.has(s.id)) expect(s.unit).toBe(euros.find((e) => e.id === s.id)!.unit.replace("EUR", "USD"));
   }
+});
+
+test("a kind has one name in each language, on all its rows", () => {
+  const [fr, en] = locales.map((locale) =>
+    dataFor(locale).datasets.map((data) =>
+      data.chapters.flatMap((chapter) => (chapter.stats as Stat[]).map(({ kind }) => kind)),
+    ),
+  );
+  fr.forEach((kinds, i) => {
+    const named = new Map<string, string>();
+    kinds.forEach((kind, row) => {
+      const name = named.get(kind) ?? en[i][row];
+      named.set(kind, name);
+      expect({ kind, name: en[i][row] }).toEqual({ kind, name });
+    });
+  });
 });
 
 test("a euro price keeps its sign where a plan in dollars costs the same amount", () => {
@@ -472,6 +490,20 @@ test("the team simulator counts every offer of its chapter", () => {
       const own = counted.filter((item) => item.id.startsWith(id));
       expect(own.map((item) => item.price)).toContain(r.value(id));
     }
+  }
+});
+
+test("the model the budget opens on keeps its name out from under the tag", () => {
+  for (const locale of locales) {
+    const r = publicDataFor(locale).datasets.map(reader).find((r) => r.key === "prix-intelligence-ia")!;
+    const models = r.data.chapters.flatMap<Stat>(({ stats }) => stats);
+    const score = (s: Stat) => ("intelligenceIndex" in s && s.intelligenceIndex) || 0;
+    const best = models.reduce((a, b) => (score(b) > score(a) ? b : a));
+    // The tag hangs over the top left of its mark: the name stands beside it or below.
+    const [, side, narrow] = new RegExp(
+      `data-mark="${best.id}"[^>]* data-side="(\\w+)" data-narrow="(\\w+)"`,
+    ).exec(band(render(body(r.data.slug, locale), locale), "studio"))!;
+    for (const place of [side, narrow]) expect(["e", "w", "se", "s"]).toContain(place);
   }
 });
 

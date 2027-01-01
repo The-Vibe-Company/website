@@ -3,6 +3,7 @@ import { Fragment } from "react";
 
 import { FLAGSHIPS } from "@/components/data/hero/flagships";
 import { Hero } from "@/components/data/hero/Hero";
+import { Scenario, type ScenarioItem } from "@/components/data/kit/Scenario";
 import { Explorer } from "@/components/data/live";
 import { STORIES } from "@/components/data/stories";
 import { body, decoded, locales, render } from "./data-test-kit";
@@ -120,6 +121,111 @@ describe("a currency", () => {
   });
 });
 
+describe("a simulation", () => {
+  /** An offer per person, billed in one currency. */
+  const offer = (name: string, rate: number, currency: Money, more: Partial<ScenarioItem> = {}) => ({
+    id: name,
+    name,
+    rate,
+    currency,
+    ...more,
+  });
+  /** The offers as a page draws them, from the first line to the last. */
+  const lines = (html: string) =>
+    [...html.matchAll(/<li class="dh-row" data-tone="(\w+)" style="--i:(\d+);--v:([\d.]+)">(.*?)<\/li>/g)]
+      .sort(([, , a], [, , b]) => Number(a) - Number(b))
+      .map(([, tone, , share, line]) => {
+        const [name, track, value] = line.split(/<div[^>]*>|<\/div>/);
+        const plainly = (part: string) => plain(decoded(part.replace(/<[^>]+>/g, "")));
+        return {
+          name: plainly(name.replace(/<small>.*?<\/small>/, "")),
+          amount: plainly(value).trim(),
+          bar: track.includes("dh-bar") ? Number(share) : null,
+          lowest: tone === "focus",
+          says: plainly(track),
+        };
+      });
+  /** Twelve people to equip, in dollars unless an offer says otherwise. */
+  const simulated = (items: ScenarioItem[], locale: Locale = "fr") =>
+    lines(
+      render(
+        <Scenario
+          fr={locale === "fr"}
+          unit={USD}
+          dial={{ label: "", unit: "", min: 1, max: 50, start: 12 }}
+          items={items}
+          note=""
+        />,
+        locale,
+      ),
+    );
+
+  test("sorts, draws and flags the offers of each currency apart", () => {
+    const offers = [
+      offer("B", 30, EUR),
+      offer("D", 10, USD),
+      offer("C", 15, EUR),
+      offer("A", 20, USD),
+      offer("E", 1, EUR, { max: 5, beyond: "trop petit" }),
+    ];
+    expect(simulated(offers)).toEqual([
+      { name: "D", amount: "120 $", bar: 50, lowest: true, says: "" },
+      { name: "A", amount: "240 $", bar: 100, lowest: false, says: "" },
+      // Between the two in figures, after them in the other currency.
+      { name: "C", amount: "180 €", bar: 50, lowest: true, says: "" },
+      { name: "B", amount: "360 €", bar: 100, lowest: false, says: "" },
+      // Past its size, an offer is neither the lowest nor the scale of the others.
+      { name: "E", amount: "trop petit", bar: 0, lowest: false, says: "" },
+    ]);
+  });
+
+  test("compares an offer alone in its currency with nothing, and says so", () => {
+    const dollars = [offer("A", 20, USD), offer("D", 10, USD)];
+    const [alone, says] = [offer("C", 1, EUR), "seule offre en euros, non comparée"];
+    // The others are drawn as if it were not there, though its figure is the lowest.
+    expect(simulated([alone, ...dollars])).toEqual([
+      ...simulated(dollars),
+      { name: "C", amount: "12 €", bar: null, lowest: false, says },
+    ]);
+    expect(simulated([alone, ...dollars], "en").at(-1)).toEqual({
+      name: "C",
+      amount: "€12",
+      bar: null,
+      lowest: false,
+      says: "only offer in euros, not compared",
+    });
+    // So is the only one in the currency of the simulation, and one too small for the team.
+    const [first] = simulated([dollars[0], alone, offer("B", 2, EUR)]);
+    expect(first).toMatchObject({ bar: null, lowest: false, says: "seule offre en dollars, non comparée" });
+    const small = offer("C", 1, EUR, { max: 5, beyond: "trop petit" });
+    expect(simulated([small, ...dollars]).at(-1)).toEqual({
+      name: "C",
+      amount: "trop petit",
+      bar: null,
+      lowest: false,
+      says,
+    });
+  });
+
+  test("of one currency compares every offer, a single one included", () => {
+    expect(simulated([offer("A", 20, USD)])).toEqual([
+      { name: "A", amount: "240 $", bar: 100, lowest: true, says: "" },
+    ]);
+  });
+
+  test.each(locales)("of the team plans follows that rule on the page (%s)", (locale) => {
+    const { slug } = agents(locale);
+    const offers = lines(page(slug, locale));
+    expect(offers.length).toBeGreaterThan(5);
+    const sign = ({ amount }: (typeof offers)[number]) => /[$€]/.exec(amount)![0];
+    for (const one of offers) {
+      const alone = offers.filter((other) => sign(other) === sign(one)).length === 1;
+      expect([one.name, one.bar === null, one.says !== ""]).toEqual([one.name, alone, alone]);
+      if (alone) expect(one.lowest).toBe(false);
+    }
+  });
+});
+
 describe("the pages", () => {
   const [french, english] = locales.map((locale) => publicDataFor(locale));
   const pages = [french.hub, ...french.datasets].map(
@@ -233,11 +339,30 @@ describe("the pages", () => {
     expect(named({ ...reader(other), read, readIntro })).toEqual(["euros", "euros"]);
   });
 
+  test.each([...french.datasets, ...english.datasets].map((data) => [data.slug, data] as const))(
+    "the sentences of %s name no currency but those of its rows",
+    (_, data) => {
+      const file = JSON.stringify(data);
+      const units = data.chapters.flatMap<Stat>(({ stats }) => stats).map(({ unit }) => unit);
+      const held = units.flatMap((unit) => moneyOf(unit)?.currency ?? []);
+      // What a row says itself is in its file, word for word.
+      const ours = texts(page(data.slug, data.locale as Locale)).filter(
+        (text) => !file.includes(JSON.stringify(text).slice(1, -1)),
+      );
+      for (const text of ours)
+        for (const [word] of text.matchAll(/\b(?:euros|dollars)\b/g))
+          expect({ text, held }).toEqual({
+            text,
+            held: expect.arrayContaining([word === "euros" ? "EUR" : "USD"]),
+          });
+    },
+  );
+
   test.each([
     ["prix-01", "8,00 $", "$8.00"],
     ["coding-01", "17 $", "$17"],
     ["coding-04", "23 €", "$20"],
-    ["coding-12", "100 €", "€100"],
+    ["coding-12", "120 €", "$100"],
     ["ow-17", "1 000 M$", "$1,000M"],
     ["souv-02", "354,8 M€", "€354.8M"],
     ["souv-09", "200 Md€", "€200B"],

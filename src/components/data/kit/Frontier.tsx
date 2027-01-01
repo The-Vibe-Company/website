@@ -2,7 +2,7 @@
 import { useState, type CSSProperties } from "react";
 import { num, percent, price, type Currency } from "@/lib/data-format";
 import { axis } from "@/lib/data-axis";
-import { calibrate, frame, placeLabels, project } from "@/lib/data-scale";
+import { calibrate, frame, placeLabels, project, type Side } from "@/lib/data-scale";
 import {
   Chips,
   ScaleSwitch,
@@ -37,6 +37,8 @@ const WIDE = { width: 720, height: 500 };
 const NARROW = { width: 246, height: 400, char: 6.3 };
 /** The handle stands just past its price, so the models at that price stay clear. */
 const PAST = 1.7;
+/** Its tag hangs over the top left of the model it opens on: where that name can stand. */
+const CLEAR: Side[] = ["e", "w", "se", "s"];
 
 /**
  * Price against intelligence. The orange line joins the models nobody beats
@@ -61,9 +63,8 @@ export function Frontier({
   const [log, setLog] = useState(true);
   const [shown, setShown] = useState<string[]>([]);
   // Opens on the price of the best model: whatever costs more is in the shade.
-  const [budget, setBudget] = useState(
-    () => models.reduce((a, b) => (b.scores[0]! > a.scores[0]! ? b : a)).price,
-  );
+  const opening = models.reduce((a, b) => (b.scores[0]! > a.scores[0]! ? b : a));
+  const [budget, setBudget] = useState(opening.price);
   const [pins, setPins] = useState<string[]>([]);
 
   const money = (v: number) => price(v, fr, { currency, max: 4 });
@@ -116,7 +117,12 @@ export function Frontier({
         Number(b.frontier) - Number(a.frontier) ||
         b.scores[metric]! - a.scores[metric]!,
     )
-    .map((m) => ({ id: m.id, text: m.name, ...at.get(m.id)! }));
+    .map((m) => ({
+      id: m.id,
+      text: m.name,
+      ...at.get(m.id)!,
+      ...(m === opening && { must: true, sides: CLEAR }),
+    }));
   const ridge =
     metric === 0
       ? models
