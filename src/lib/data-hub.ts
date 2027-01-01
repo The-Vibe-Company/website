@@ -21,6 +21,7 @@ import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import { dayWords } from "./data-format";
+import { withLiveTexts } from "./data-live";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -99,6 +100,13 @@ export function dataFor(locale: string) {
     pricing: DATASETS["prix-modeles-ia"][lang],
   };
 }
+
+// The files hold their dates, counts and latest releases as tokens: see data-live.ts.
+for (const [id, files] of Object.entries(DATASETS))
+  DATASETS[id] = {
+    fr: withLiveTexts(files.fr, files.en),
+    en: withLiveTexts(files.en, files.fr),
+  };
 
 export function publicDataFor(locale: string) {
   const { hub, datasets } = dataFor(locale);

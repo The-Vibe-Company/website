@@ -3,11 +3,11 @@
   "slug": "/fr/data/sorties-modeles-ia",
   "alternate": "/en/data/ai-model-releases",
   "hub": "/fr/data",
-  "title": "Sorties de modèles IA 2019-2026 : chronologie et cadence",
-  "seoTitle": "Sorties de modèles IA 2019-2026 : chronologie vérifiée",
-  "seoDescription": "Chronologie vérifiée des sorties de modèles IA de 2019 à 2026 : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
-  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre février 2019 et décembre 2026, vérifiées sur les annonces primaires des laboratoires : entre le 28 et le 30 décembre 2026 pour les sorties de 2025 et 2026, le 31 décembre 2026 pour celles de 2019 à 2024.",
-  "verifiedBadge": "Vérifié les 31 décembre 2026 et 1er janvier 2027, 73 jalons sur 68 sources primaires",
+  "title": "Sorties de modèles IA {firstYear}-{year} : chronologie et cadence",
+  "seoTitle": "Sorties de modèles IA {firstYear}-{year} : chronologie vérifiée",
+  "seoDescription": "Chronologie vérifiée des sorties de modèles IA de {firstYear} à {year} : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
+  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre {firstMonth} et {lastMonth}, vérifiées sur les annonces primaires des laboratoires : {onRecent} pour les sorties de {recentYears}, {onHistory} pour celles de {historyYears}.",
+  "verifiedBadge": "Vérifié {days}, {count} jalons sur {sources} sources primaires",
   "top6": [
     "rel-19",
     "rel-18",
@@ -121,8 +121,8 @@
   "signature": "Stan Girard, fondateur de The Vibe Company",
   "faq": [
     {
-      "q": "Quel est le dernier modèle frontière sorti en 2026 ?",
-      "a": "Au 28 décembre 2026, la dernière sortie majeure est Claude Opus 5.6 et Claude Sonnet 5.6 le 21 décembre 2026, quatre jours après Mistral 5 Nano et Flash (17 décembre) et dix jours après GPT-6.3 Astra (11 décembre)."
+      "q": "Quel est le dernier modèle frontière sorti en {latestYear} ?",
+      "a": "Au {day}, la dernière sortie majeure est {latest} le {latestDay}, {after:1} et {after:2}."
     },
     {
       "q": "À quelle fréquence les laboratoires publient-ils désormais une nouvelle version ?",

@@ -56,7 +56,6 @@ type Line = Record<string, string>;
 type Row = { id: string; url: string; kind: string } & Record<string, unknown>;
 type File = {
   slug: string;
-  verifiedBadge: string;
   statsCount: number;
   sourcesCount: number;
   methodology: { sources: string[] };
@@ -348,9 +347,6 @@ export function build(key: (typeof HISTORIES)[number], locale: Locale, csv: stri
     .filter((url, _, all) => !(url.endsWith("/") && all.includes(url.slice(0, -1))));
   wanted.statsCount = rows.length;
   wanted.sourcesCount = wanted.methodology.sources.length;
-  wanted.verifiedBadge = file.verifiedBadge
-    .replace(/\d+(?= (?:jalons|milestones))/, String(wanted.statsCount))
-    .replace(/\d+(?= (?:pages officielles|official pages|sources primaires|primary sources))/, String(wanted.sourcesCount));
 
   let text = json;
   for (const { chapter, stats, anchors } of filled) {
@@ -358,7 +354,7 @@ export function build(key: (typeof HISTORIES)[number], locale: Locale, csv: stri
     text = put(text, "stats", stats, `"id": "${chapter}"`);
   }
   text = put(text, "sources", wanted.methodology.sources, '"methodology"');
-  for (const field of ["statsCount", "sourcesCount", "verifiedBadge"] as const)
+  for (const field of ["statsCount", "sourcesCount"] as const)
     text = put(text, field, wanted[field]);
   if (!isDeepStrictEqual(JSON.parse(text), wanted))
     throw new Error(`${key}/${locale}.json: more than the history would change`);

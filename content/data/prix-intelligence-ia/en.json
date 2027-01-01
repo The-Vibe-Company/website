@@ -4,10 +4,10 @@
   "alternate": "/fr/data/prix-intelligence-ia",
   "hub": "/en/data",
   "title": "AI price vs intelligence: Pareto frontier of AI models",
-  "seoTitle": "AI Price vs Intelligence: LLM Pareto Frontier 2026",
-  "seoDescription": "AI price vs intelligence in December 2026: official API cost blended 3:1 against the Artificial Analysis Intelligence Index, with the Pareto frontier. Checked.",
-  "intro": "This page pairs the official API price of 18 AI models with their score on the Artificial Analysis Intelligence Index v5.1.1, checked on December 28, 2026. The cost used is the 3:1 blended price, computed from the official prices with the formula (3 x input price + output price) / 4, per million tokens. A model sits on the Pareto frontier if no other compared model is both cheaper on the blended cost and higher scoring on the index. Each row cites the provider pricing page and the Artificial Analysis model page.",
-  "verifiedBadge": "Checked on January 1, 2027, 18 paired models from 27 source pages",
+  "seoTitle": "AI Price vs Intelligence: LLM Pareto Frontier {year}",
+  "seoDescription": "AI price vs intelligence in {month}: official API cost blended 3:1 against the Artificial Analysis Intelligence Index, with the Pareto frontier. Checked.",
+  "intro": "This page pairs the official API price of {count} AI models with their score on the Artificial Analysis Intelligence Index v5.1.1, checked {on}. The cost used is the 3:1 blended price, computed from the official prices with the formula (3 x input price + output price) / 4, per million tokens. A model sits on the Pareto frontier if no other compared model is both cheaper on the blended cost and higher scoring on the index. Each row cites the provider pricing page and the Artificial Analysis model page.",
+  "verifiedBadge": "Checked on {days}, {count} paired models from {sources} source pages",
   "top6": [
     "pareto-01",
     "pareto-04",
@@ -71,7 +71,7 @@
   "signature": "Stan Girard, founder of The Vibe Company",
   "faq": [
     {
-      "q": "Which AI model offers the best price to intelligence ratio in December 2026?",
+      "q": "Which AI model offers the best price to intelligence ratio in {month}?",
       "a": "There is no single winner: 7 models form the Pareto frontier, from cheapest to most intelligent: Claude Haiku 5.5 ($0.20, 34), DeepSeek V4.1 Flash ($0.2625, 40), Kimi K3.2 Flash ($0.525, 44), GPT-6.1 Terra ($2.00, 47), Gemini Helium ($3.00, 55), Claude Sonnet 5.6 ($4.00, 59), and Claude Opus 5.6 ($8.00, 65) (3:1 blended cost per million tokens, Artificial Analysis Intelligence Index v5.1.1 points). The choice depends on the intelligence level required and the budget."
     },
     {

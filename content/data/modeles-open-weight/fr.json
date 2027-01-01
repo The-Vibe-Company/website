@@ -3,11 +3,11 @@
   "slug": "/fr/data/modeles-open-weight",
   "alternate": "/en/data/open-weight-models",
   "hub": "/fr/data",
-  "title": "Modèles IA open-weight fin 2026 : paramètres, licences et scores",
-  "seoTitle": "Modèles IA open-weight 2026 : licences, paramètres, scores",
-  "seoDescription": "Comparatif sourcé des modèles IA open-weight fin 2026 : DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licences et coûts API.",
-  "intro": "Cette page compare les caractéristiques officielles des principaux modèles IA open-weight disponibles fin 2026 : paramètres totaux et actifs, licences exactes, scores Artificial Analysis v5.1.1, coûts API serverless et matériel GPU requis.",
-  "verifiedBadge": "Vérifié les 28 décembre 2026 et 1er janvier 2027, 35 données sur 23 sources primaires",
+  "title": "Modèles IA open-weight {season} : paramètres, licences et scores",
+  "seoTitle": "Modèles IA open-weight {year} : licences, paramètres, scores",
+  "seoDescription": "Comparatif sourcé des modèles IA open-weight {season} : DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licences et coûts API.",
+  "intro": "Cette page compare les caractéristiques officielles des principaux modèles IA open-weight disponibles {season} : paramètres totaux et actifs, licences exactes, scores Artificial Analysis v5.1.1, coûts API serverless et matériel GPU requis.",
+  "verifiedBadge": "Vérifié {days}, {count} données sur {sources} sources primaires",
   "top6": [
     "ow-20",
     "ow-21",
@@ -68,8 +68,8 @@
   "signature": "Stan Girard, fondateur de The Vibe Company",
   "faq": [
     {
-      "q": "Quel modèle open-weight obtient le meilleur score d'intelligence fin 2026 ?",
-      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 au 28 décembre 2026, Kimi K3.1 Pro atteint 43 points (2,8T paramètres), suivi de DeepSeek-V4.1-Flash à 40 points (552B) puis Mistral 5 Flash et GLM-5.4 à 37 points."
+      "q": "Quel modèle open-weight obtient le meilleur score d'intelligence {season} ?",
+      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 au {asOf:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro atteint 43 points (2,8T paramètres), suivi de DeepSeek-V4.1-Flash à 40 points (552B) puis Mistral 5 Flash et GLM-5.4 à 37 points."
     },
     {
       "q": "Quels grands modèles open-weight sont sous licence MIT ou Apache 2.0 sans seuil commercial ?",
@@ -80,7 +80,7 @@
       "a": "MIT et Apache 2.0 n'imposent aucun plafond de revenus ou d'utilisateurs. Les licences personnalisées de Meta (700M MAU), Z.ai (1 Md $ en MaaS), Moonshot AI (100M MAU / 20M $) et Mistral Ecosystem Open-Weight 5 ajoutent des obligations spécifiques pour les grands hébergeurs ou grandes plateformes."
     },
     {
-      "q": "Est-il possible d'héberger un modèle open-weight performant sur un seul GPU fin 2026 ?",
+      "q": "Est-il possible d'héberger un modèle open-weight performant sur un seul GPU {season} ?",
       "a": "Oui : Mistral 5 Nano (95B totaux / 7B actifs, 34 points sur l'indice AA) tourne sur un seul GPU NVIDIA Hopper, Llama 4 Scout sur un H100, gpt-oss-120b dans 80 Go de VRAM et gpt-oss-20b dans 16 Go en MXFP4."
     },
     {

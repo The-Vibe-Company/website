@@ -28,7 +28,8 @@
  *
  * Then reuses the existing gates instead of duplicating them: the explicit
  * `language` rule (`content:translations-check`), unique covers
- * (`content:covers-check`), and the SEO unit tests.
+ * (`content:covers-check`), the Data Hub texts tied to their rows
+ * (`data:freshness-check`), and the SEO unit tests.
  *
  * Exits non-zero with a readable report when anything fails.
  */
@@ -71,6 +72,7 @@ const ENTRY_LINK_COMPONENTS = [
 
 /** Existing gates, run as-is. */
 const GATES: { name: string; args: string[] }[] = [
+  { name: 'data:freshness-check', args: ['scripts/check-data-freshness.ts'] },
   { name: 'content:translations-check', args: ['scripts/validate-article-translations.ts'] },
   { name: 'content:covers-check', args: ['scripts/validate-unique-covers.ts'] },
   {
@@ -81,6 +83,7 @@ const GATES: { name: string; args: string[] }[] = [
       'src/lib/article-links.test.ts',
       'src/lib/site.test.ts',
       'src/lib/seo-titles.test.ts',
+      'src/lib/data-freshness.test.ts',
       'src/lib/structured-data.test.ts',
       'src/lib/favicons.test.ts',
     ],

@@ -4,10 +4,10 @@
   "alternate": "/en/data/ai-price-vs-intelligence",
   "hub": "/fr/data",
   "title": "Prix par intelligence IA : frontière de Pareto des modèles",
-  "seoTitle": "Prix par intelligence IA : frontière de Pareto 2026",
-  "seoDescription": "Prix par intelligence des modèles IA en décembre 2026 : coût API blendé 3:1 face à l'indice Artificial Analysis, avec la frontière de Pareto. Sources vérifiées.",
-  "intro": "Cette page croise le prix API officiel de 18 modèles d'IA avec leur score sur l'Artificial Analysis Intelligence Index v5.1.1, relevés le 28 décembre 2026. Le coût retenu est le prix blendé 3:1, calculé à partir des prix officiels selon la formule (3 x prix en entrée + prix en sortie) / 4, par million de tokens. Un modèle est sur la frontière de Pareto si aucun autre modèle comparé n'est à la fois moins cher en coût blendé et mieux noté sur l'indice. Chaque ligne cite la page tarifaire du fournisseur et la page Artificial Analysis du modèle.",
-  "verifiedBadge": "Vérifié le 1er janvier 2027, 18 modèles appariés sur 27 pages sources",
+  "seoTitle": "Prix par intelligence IA : frontière de Pareto {year}",
+  "seoDescription": "Prix par intelligence des modèles IA en {month} : coût API blendé 3:1 face à l'indice Artificial Analysis, avec la frontière de Pareto. Sources vérifiées.",
+  "intro": "Cette page croise le prix API officiel de {count} modèles d'IA avec leur score sur l'Artificial Analysis Intelligence Index v5.1.1, relevés {on}. Le coût retenu est le prix blendé 3:1, calculé à partir des prix officiels selon la formule (3 x prix en entrée + prix en sortie) / 4, par million de tokens. Un modèle est sur la frontière de Pareto si aucun autre modèle comparé n'est à la fois moins cher en coût blendé et mieux noté sur l'indice. Chaque ligne cite la page tarifaire du fournisseur et la page Artificial Analysis du modèle.",
+  "verifiedBadge": "Vérifié {days}, {count} modèles appariés sur {sources} pages sources",
   "top6": [
     "pareto-01",
     "pareto-04",
@@ -71,7 +71,7 @@
   "signature": "Stan Girard, fondateur de The Vibe Company",
   "faq": [
     {
-      "q": "Quel modèle d'IA offre le meilleur rapport entre prix et intelligence en décembre 2026 ?",
+      "q": "Quel modèle d'IA offre le meilleur rapport entre prix et intelligence en {month} ?",
       "a": "Il n'y a pas un seul gagnant : 7 modèles forment la frontière de Pareto, du moins cher au plus intelligent : Claude Haiku 5.5 (0,20 $, 34), DeepSeek V4.1 Flash (0,2625 $, 40), Kimi K3.2 Flash (0,525 $, 44), GPT-6.1 Terra (2,00 $, 47), Gemini Helium (3,00 $, 55), Claude Sonnet 5.6 (4,00 $, 59) et Claude Opus 5.6 (8,00 $, 65) (coût blendé 3:1 par million de tokens, points d'indice Artificial Analysis v5.1.1). Le choix dépend du niveau d'intelligence requis et du budget."
     },
     {

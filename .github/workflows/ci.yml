@@ -54,6 +54,10 @@ jobs:
       - name: Unit tests
         run: bun run test
 
+      # Fails on a date, a count or a model typed in; only warns about old readings.
+      - name: Check Data Hub freshness
+        run: bun run data:freshness-check
+
       - name: Typecheck performance guardrails
         run: bun run perf:typecheck
 
