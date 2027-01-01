@@ -53,6 +53,8 @@ class Reading:
     digest: list[dict[str, str]] = field(default_factory=list)
     evidence: str = ""
     incomplete: SourceFailure | None = None
+    # Some extractors report only a publication date, without the figures.
+    document: bytes | None = None
 
 
 @dataclass(frozen=True)
@@ -69,18 +71,20 @@ class Context:
 class Web:
     """The only code that touches the network. Tests replace it."""
 
+    archive_get = staticmethod(requests.get)
+
     def get(self, url: str, language: str = ENGLISH) -> Page:
         with contextlib.suppress(requests.RequestException):
-            page = self._get_once(url, language)
+            page = self.get_once(url, language)
             if not _is_transient(page.status):
                 return page
         time.sleep(2)
         try:
-            return self._get_once(url, language)
+            return self.get_once(url, language)
         except requests.RequestException as exc:
             raise SourceFailure("NETWORK", type(exc).__name__, transient=True) from exc
 
-    def _get_once(self, url: str, language: str) -> Page:
+    def get_once(self, url: str, language: str = ENGLISH) -> Page:
         headers = {"User-Agent": USER_AGENT, "Accept-Language": language}
         deadline = time.monotonic() + MAX_SECONDS
         with requests.get(url, headers=headers, timeout=(10, 25), stream=True) as response:
@@ -93,7 +97,8 @@ class Web:
                     message = f"lecture interrompue après {MAX_SECONDS} s"
                     raise SourceFailure("NETWORK", message, transient=True)
             content_type = response.headers.get("Content-Type", "")
-            return Page(response.url, response.status_code, bytes(body), content_type)
+            return Page(response.url, response.status_code, bytes(body), content_type,
+                        response.headers.get("Retry-After", ""))
 
     def render(self, url: str, language: str = ENGLISH) -> Page:
         """Headless Chrome, for the rare pages that print nothing without JavaScript."""
@@ -236,6 +241,8 @@ def read_page(source: dict[str, Any], previous: dict[str, Any] | None, context: 
     page, found = _read_version(source, versions, context)
     current = {"signals": found.signals, "missed": 0}
     reading = Reading({"versions": [current], "final_url": page.url}, evidence=found.text)
+    if source["extractor"] in {"pdf_date", "eurostat"}:
+        reading.document = page.content
     if not _same_page(page.url, source["url"]) and page.url != (previous or {}).get("final_url"):
         title = f"la page redirige vers {page.url} : adresse à vérifier dans le registre"
         reading.alerts.append(make_alert(source, "redirect", "P2", title, url=page.url))

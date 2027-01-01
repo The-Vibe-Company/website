@@ -54,3 +54,5 @@ next-env.d.ts
 /scripts/data-hub-watch/reports/
 __pycache__/
 *.py[cod]
+/.cache/data-hub-watch/
+/scripts/data-hub-watch/snapshots/

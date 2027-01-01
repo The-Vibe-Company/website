@@ -1,3 +1,4 @@
+import { archiveFields, archiveLabel, markdownArchive, type Archive } from "./data-archive";
 import type { Locale } from "@/i18n/routing";
 import { captureOf, formatUnit, longDate, markdownRow, noDay } from "./data-format";
 export { formatUnit };
@@ -38,7 +39,7 @@ import {
 
 type BaseChapter = (typeof fr)["chapters"][number];
 export type ParetoStat = (typeof paretoFr)["chapters"][number]["stats"][number];
-export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
+export type Stat = (BaseChapter["stats"][number] | ParetoStat) & Archive & {
   /**
    * Day a past price applies from, null when its source does not publish it: the
    * rows of kind "api-history" only.
@@ -76,7 +77,7 @@ export function toPublicDataset({
   return { ...data, license: DATA_LICENSE };
 }
 
-export const DATASETS: Record<string, Record<Locale, Dataset>> = {
+const originals: Record<string, Record<Locale, Dataset>> = {
   "prix-modeles-ia": { fr, en },
   "benchmarks-modeles-ia": { fr: benchFr, en: benchEn },
   "coding-agents": { fr: codingFr, en: codingEn },
@@ -87,6 +88,31 @@ export const DATASETS: Record<string, Record<Locale, Dataset>> = {
   "ia-souveraine": { fr: sovereignFr, en: sovereignEn },
   "cout-projet-ia": { fr: costFr, en: costEn },
 };
+
+// Build both citation formats from the same metadata for manual and CSV rows.
+function withArchives(data: Dataset): Dataset {
+  const fr = data.locale === "fr";
+  return {
+    ...data,
+    chapters: data.chapters.map((chapter) => ({
+      ...chapter,
+      stats: chapter.stats.map((row) => {
+        const proof = archiveFields(row, row.kind);
+        if (!proof.archive_url) return row;
+        const text = `${archiveLabel(proof, fr)} ${proof.archived_at} ${proof.archive_url}`;
+        return {
+          ...row,
+          citationText: row.citationText.replace(" via The Vibe Company", () => ` · ${text} via The Vibe Company`),
+          citationMarkdown: row.citationMarkdown + markdownArchive(proof, fr),
+        };
+      }),
+    })),
+  };
+}
+
+export const DATASETS: typeof originals = Object.fromEntries(
+  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: withArchives(fr), en: withArchives(en) }]),
+);
 
 export function dataFor(locale: string) {
   const lang = locale === "fr" ? "fr" : "en";
@@ -183,7 +209,7 @@ export function datasetToCsv(data: PublicDataset) {
   const pareto = "blendedPrice" in data.chapters[0].stats[0];
   const days = priceDays(data);
   const rows = [
-    "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url" +
+    "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url,archive_url,archived_at,archived_source" +
       (pareto
         ? ",blended_price,intelligence_index,hle_diamond,terminal_bench_41,arc_agi_2,pareto_frontier_weak,blended_formula"
         : "") +
@@ -207,6 +233,9 @@ export function datasetToCsv(data: PublicDataset) {
           s.source,
           s.checkedAt,
           s.url,
+          s.archive_url ?? "",
+          s.archived_at ?? "",
+          s.archived_source ?? false,
           ...("blendedPrice" in s
             ? [
                 s.blendedPrice,
@@ -292,7 +321,7 @@ export function datasetToMarkdown(data: PublicDataset) {
               s.terminalBench41,
               s.arcAgi2,
               String(s.paretoFrontierWeak),
-              `[${s.source}](${s.url})`,
+              `[${s.source}](${s.url})${markdownArchive(s, locale === "fr")}`,
             ]),
           );
       }
@@ -328,7 +357,7 @@ export function datasetToMarkdown(data: PublicDataset) {
           formatUnit(s.unit, locale),
           s.figure,
           s.checkedAt,
-          `[${s.source}](${s.url})`,
+          `[${s.source}](${s.url})${markdownArchive(s, locale === "fr")}`,
         ]),
       );
     lines.push("");

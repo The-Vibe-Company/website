@@ -3,12 +3,14 @@ import type { Stat } from "./data-hub";
 
 type Quoted = Pick<
   Stat,
-  "label" | "model" | "figure" | "source" | "url" | "checkedAt" | "effectiveDate"
+  "label" | "model" | "figure" | "source" | "url" | "checkedAt" | "effectiveDate" | "archive_url" | "archived_at"
 >;
 
 /** What a citation repeats of its row, by the name it crosses to the browser under. */
 const repeated = (row: Quoted, fr: boolean) =>
   Object.entries({
+    archive: row.archive_url,
+    archived: row.archived_at,
     label: row.label,
     model: row.model,
     figure: row.figure,

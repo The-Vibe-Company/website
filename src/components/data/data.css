@@ -670,6 +670,9 @@
   }
 }
 @media (min-width: 768px) {
+  .dh-data .dh-mobile-source {
+    display: none;
+  }
   .dh-data :is(summary, th, td) {
     padding-inline: 1.75rem 0.5rem;
   }

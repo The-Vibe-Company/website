@@ -1001,6 +1001,8 @@
           "sample": "official announcement",
           "country": "United States / international",
           "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+          "archive_url": "https://web.archive.org/web/20250901180204/https://www.anthropic.com/news/claude-3-7-sonnet",
+          "archived_at": "2025-09-01T18:02:04Z",
           "citationText": "Release of Claude 3.7 Sonnet, Anthropic's first hybrid reasoning model, alongside Claude Code preview : February 24, 2025 (Anthropic, checked December 28, 2026). Source : https://www.anthropic.com/news/claude-3-7-sonnet via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-releases",
           "citationMarkdown": "[Claude 3.7 Sonnet : February 24, 2025](https://www.thevibecompany.co/en/data/ai-model-releases) (Anthropic, December 28, 2026)"
         },
