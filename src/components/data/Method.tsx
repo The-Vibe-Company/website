@@ -1,4 +1,4 @@
-import { archiveFields, type Archive } from "@/lib/data-archive";
+import { archiveFields, archiveKey, type Archive } from "@/lib/data-archive";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { downloadUrl, extensions, pageCitation } from "@/lib/data-hub";
@@ -38,8 +38,9 @@ export function Method({ r }: { r: Reader }) {
   for (const row of data.chapters.flatMap((c) => c.stats)) {
     if (!row.archive_url) continue;
     const proofs = (archives[row.url.replace(/\/$/, "")] ??= []);
-    if (!proofs.some((proof) => proof.archive_url === row.archive_url))
-      proofs.push(archiveFields(row, row.kind));
+    const proof = archiveFields(row, row.kind);
+    const key = archiveKey(proof);
+    if (!proofs.some((entry) => archiveKey(entry) === key)) proofs.push(proof);
   }
   const facts: [string, ReactNode][] = [
     [t("Chiffres vérifiés", "Verified figures"), data.statsCount],

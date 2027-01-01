@@ -107,7 +107,7 @@ the registry or archive a new figure immediately after adding it.
 ```bash
 python3 scripts/data-hub-watch/backfill_archives.py --from-watch --dataset prix-modeles-ia
 python3 scripts/data-hub-watch/backfill_archives.py --dry-run --limit 4 --dataset prix-modeles-ia
-python3 scripts/data-hub-watch/backfill_archives.py --dataset prix-modeles-ia --id prix-hist-47
+python3 scripts/data-hub-watch/backfill_archives.py --dataset prix-modeles-ia --id prix-hist-45
 bun run data-history:build
 ```
 

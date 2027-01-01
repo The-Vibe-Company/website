@@ -2,6 +2,8 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { GET } from "@/app/api/data/[locale]/[file]/route";
 import { ArchiveLink } from "@/components/data/ArchiveLink";
+import { Method } from "@/components/data/Method";
+import { reader } from "./data-reader";
 import { build, parseCsv } from "../../scripts/data-history";
 import { archiveFields } from "./data-archive";
 import { citation } from "./data-citation";
@@ -25,6 +27,26 @@ test("archive fields must form a public replay and UTC pair, only history switch
 
 for (const locale of locales) {
   const fr = locale === "fr";
+  test(`${locale} Method labels a shared replay once per source role in either order`, () => {
+    const data = DATASETS["prix-modeles-ia"][locale];
+    const chapter = data.chapters[0];
+    const url = "https://www.anthropic.com/news/claude-3-7-sonnet";
+    const current = { ...chapter.stats[0], ...proof, url, kind: "api" };
+    const history = { ...current, id: "past", kind: "api-history", archived_source: true };
+    const duplicate = { ...current, id: "other", archived_source: false };
+    for (const stats of [[history, current, duplicate], [current, duplicate, history]]) {
+      const r = reader({
+        ...data,
+        chapters: [{ ...chapter, stats }],
+        methodology: { ...data.methodology, sources: [url] },
+      });
+      const sources = render(<Method r={r} />, locale).split("<h3>Sources</h3>")[1].split("</ol>")[0];
+      expect(sources.split(`href="${proof.archive_url}"`).length - 1).toBe(2);
+      expect(sources).toContain(">archive</a>");
+      expect(sources).toContain(fr ? ">source archivée</a>" : ">archived source</a>");
+    }
+  });
+
   test(`${locale} history keeps both dates and the primary URL when switching`, () => {
     const file = (name: string) => readFileSync("content/data/prix-modeles-ia/" + name, "utf8");
     const input = file("history.csv");

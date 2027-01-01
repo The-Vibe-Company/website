@@ -21,6 +21,10 @@ export function archiveFields(row: Archive, kind: string): Archive {
   return { archive_url, archived_at, ...(archived_source && { archived_source }) };
 }
 
+/** A replay can back a live source and replace a historical one. */
+export const archiveKey = (row: Archive) =>
+  JSON.stringify([row.archive_url, row.archived_at, !!row.archived_source]);
+
 export const archiveLabel = (row: Archive, fr: boolean) =>
   row.archived_source ? (fr ? "source archivée" : "archived source") : "archive";
 

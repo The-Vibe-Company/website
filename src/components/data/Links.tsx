@@ -1,5 +1,5 @@
 "use client";
-import type { Archive } from "@/lib/data-archive";
+import { archiveKey, type Archive } from "@/lib/data-archive";
 import { ArchiveLink } from "./ArchiveLink";
 
 /**
@@ -22,7 +22,7 @@ export function Links({ urls, archives, fr }: {
               <span>{(pathname + search).replace(/\/$/, "")}</span>
             </a>
             {archives[url.replace(/\/$/, "")]?.map((proof) => (
-              <ArchiveLink key={proof.archive_url} row={{ ...proof, source: host }} fr={fr} />
+              <ArchiveLink key={archiveKey(proof)} row={{ ...proof, source: host }} fr={fr} />
             ))}
           </li>
         );
