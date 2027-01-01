@@ -164,14 +164,16 @@ describe("the last release", () => {
   const last = (data: Dataset) =>
     rows(data)
       .filter(({ kind }) => kind === "release")
-      .reduce((a, b) => (b.valueInput! > a.valueInput! ? b : a));
+      .reduce((a, b) => (b.valueInput! >= a.valueInput! ? b : a));
 
   for (const locale of locales)
     test(`${locale}: the FAQ gives the one of the rows, on the page as in its JSON-LD`, () => {
       const data = DATASETS[CALENDAR][locale];
       const { model, figure } = last(data);
       const [{ q, a }] = data.faq;
-      expect(a).toContain(locale === "fr" ? `est ${model} le ${figure}` : `is ${model} on ${figure}`);
+      // Another model may share its day, and stand between its name and that day.
+      expect(a).toContain(locale === "fr" ? `la dernière sortie majeure est ${model} ` : `the latest major release is ${model} `);
+      expect(a).toContain(locale === "fr" ? ` le ${figure}, ` : ` on ${figure}, `);
       expect(q).toContain(figure.slice(-4));
       const faq = dataSchemas(data).find((schema) => schema && "@type" in schema && schema["@type"] === "FAQPage");
       expect(faq).toMatchObject({
@@ -188,14 +190,14 @@ describe("the last release", () => {
     });
 
   test("moves on with the rows, and the intervals with it", () => {
-    const [fr, en] = locales.map((locale) => added(locale, 20301230, 20310102, 20310102));
+    const [fr, en] = locales.map((locale) => added(locale, 20301228, 20301230, 20301230, 20310102, 20310102));
     expect(fr.faq[0]).toEqual({
       q: "Quel est le dernier modèle frontière sorti en 2031 ?",
-      a: "Au 3 février 2031, la dernière sortie majeure est Model 3 le 2 janvier 2031, le même jour que Model 2 et trois jours après Model 1 (30 décembre 2030).",
+      a: "Au 3 février 2031, la dernière sortie majeure est Model 5 et Model 4 le 2 janvier 2031, trois jours après Model 3 et Model 2 (30 décembre 2030) et cinq jours après Model 1 (28 décembre 2030).",
     });
     expect(en.faq[0]).toEqual({
       q: "What is the latest frontier AI model released in 2031?",
-      a: "As of February 3, 2031, the latest major release is Model 3 on January 2, 2031, on the same day as Model 2 and three days after Model 1 (December 30, 2030).",
+      a: "As of February 3, 2031, the latest major release is Model 5 and Model 4 on January 2, 2031, three days after Model 3 and Model 2 (December 30, 2030) and five days after Model 1 (December 28, 2030).",
     });
     expect(fr.intro).toContain("entre février 2019 et janvier 2031");
     expect(fr.intro).toContain("pour les sorties de 2025 à 2031, le 3 février 2031 pour celles de 2019 à 2024.");
@@ -228,20 +230,41 @@ describe("the check itself", () => {
     expect(faq("benchmarks-modeles-ia", "en", "Which is the best in December 2026?", "")).toContain("{month}");
     expect(faq("ia-souveraine", "en", "How many at the end of 2026?", "")).toContain("the end of 2026");
     expect(faq("prix-modeles-ia", "en", "", "In 2031")).toContain('"2031"');
+    expect(faq("prix-modeles-ia", "en", "How much in 2026?", "It costs $8.")).toContain("{year}");
+    for (const day of ["Dec 28, 2026", "Dec. 28, 2026"])
+      expect(faq("benchmarks-modeles-ia", "en", "", `Checked on ${day}`)).toContain("a day of reading");
+    expect(faq("benchmarks-modeles-ia", "fr", "", "relevé le 28 déc. 2026")).toContain("a day of reading");
+    expect(faq("benchmarks-modeles-ia", "en", "", "on Sept. 3, 2026")).toContain("in no row");
+  });
+
+  test("fails on a figure its rows no longer hold beside their new day", () => {
+    for (const locale of locales) {
+      const moved = (change: (row: Stat) => void) =>
+        typed("prix-modeles-ia", locale, (file) => change(rows(file).find(({ id }) => id === "prix-01")!));
+      expect(moved((row) => (row.checkedAt = "2027-02-01"))).toBe("");
+      const fell = moved((row) =>
+        Object.assign(row, { checkedAt: "2027-02-01", valueInput: 9, valueOutput: 45, figure: "9 / 45", label: "", note: "" }),
+      );
+      expect(fell).toContain('faq 1 answer: "8" is in none of the rows its tokens name');
+      expect(fell).toContain('faq 1 answer: "40"');
+    }
   });
 
   test("fails on a model no row knows, and on a last release typed in", () => {
     expect(typed("modeles-open-weight", "fr", (f) => (f.seoDescription = "Kimi K3.1, Llama 9"))).toBe(
-      'modeles-open-weight/fr.json, seoDescription: "Llama 9" is a model no row knows',
+      'modeles-open-weight/fr.json, seoDescription: "Llama 9" is a model no current row of the page knows',
     );
+    // Its price only stands in the history.
+    expect(typed("prix-modeles-ia", "en", (f) => (f.seoDescription = "Prices of GPT-4o"))).toContain('"GPT-4o"');
     expect(typed(CALENDAR, "en", (f) => (f.faq[0].a = "The latest is Claude Opus 5.6"))).toContain("{latest}");
   });
 
   test("fails when a FAQ no longer ranks first what the rows do", () => {
     const data = structuredClone(DATASETS["benchmarks-modeles-ia"].en);
     expect(disagreements("benchmarks-modeles-ia", "en", data)).toEqual([]);
-    data.chapters[0].stats[3].valueInput = 99;
-    expect(disagreements("benchmarks-modeles-ia", "en", data).join()).toContain("Gemini 4 Neon is missing");
+    const fourth = rows(data).slice(0, data.chapters[0].stats.length).sort((a, b) => b.valueInput! - a.valueInput!)[3];
+    fourth.valueInput = 999;
+    expect(disagreements("benchmarks-modeles-ia", "en", data).join()).toContain(`${fourth.model} is missing`);
     data.seoTitle = "x".repeat(TITLE_MAX + 1);
     expect(disagreements("benchmarks-modeles-ia", "en", data).join()).toContain("61 characters");
   });

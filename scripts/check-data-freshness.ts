@@ -10,8 +10,10 @@
  * - a FAQ gives a date, a year or a part of a year that no row of its page holds, or has
  *   typed in a day of reading or, in a question, a month: even right today, it would be
  *   wrong after the next refresh;
- * - one of these texts names a model that no row of the Data Hub knows, or the texts of
- *   the release calendar that announce the last release name one themselves;
+ * - a FAQ that has a token gives a figure its rows no longer hold. The rows are those its
+ *   tokens name, so that a new day of reading never stands beside an old price;
+ * - one of these texts names a model that no current row of its page knows, or the texts
+ *   of the release calendar that announce the last release name one themselves;
  * - a FAQ that ranks models no longer has the ones the rows put first;
  * - once its tokens are replaced, a title is over 60 characters.
  *
@@ -20,8 +22,8 @@
  * same checks: `src/lib/data-freshness.test.ts`.
  */
 import { readFileSync } from "node:fs";
-import { FULL_MONTHS } from "../src/lib/data-format";
-import { dataFor, DATASETS, type Dataset, type Stat } from "../src/lib/data-hub";
+import { FULL_MONTHS, monthNames } from "../src/lib/data-format";
+import { DATASETS, type Dataset, type Stat } from "../src/lib/data-hub";
 import { daysBetween, releasesOf } from "../src/lib/data-live";
 import { lastRead } from "../src/lib/data-viz";
 import { DATA_HUBS } from "../src/lib/site";
@@ -54,9 +56,18 @@ export const OBSERVED: { page: string; about: string; seen: string; texts: Recor
   },
 ];
 
+/** The months in full, then as short as a date may write them. */
+const MONTHS = {
+  fr: [...FULL_MONTHS.fr, ...monthNames(true)],
+  en: [...FULL_MONTHS.en, ...monthNames(false), ...monthNames(false).map((name) => name + "."), "Sept", "Sept."],
+};
+const monthIn = (name: string, locale: Locale) =>
+  /^sept/i.test(name) ? 8 : MONTHS[locale].findIndex((one) => one.toLowerCase() === name.toLowerCase()) % 12;
+const either = (locale: Locale) =>
+  MONTHS[locale].toSorted((a, b) => b.length - a.length).map((name) => name.replace(".", "\\.")).join("|");
 const DATE = {
-  fr: new RegExp(String.raw`(?:\b(\d{1,2})(?:er)?\s+)?\b(${FULL_MONTHS.fr.join("|")})\b(?:\s+(\d{4}))?`, "gi"),
-  en: new RegExp(String.raw`\b(${FULL_MONTHS.en.join("|")})\b(?:\s+(\d{1,2})(?!\d))?(?:,?\s+(\d{4}))?`, "g"),
+  fr: new RegExp(String.raw`(?:\b(\d{1,2})(?:er)?\s+)?(?<!\p{L})(${either("fr")})(?!\p{L})(?:\s+(\d{4}))?`, "giu"),
+  en: new RegExp(String.raw`(?<!\p{L})(${either("en")})(?!\p{L})(?:\s+(\d{1,2})(?!\d))?(?:,?\s+(\d{4}))?`, "gu"),
 };
 /** What comes just before the day of a reading. */
 const READING = {
@@ -70,7 +81,7 @@ const YEAR = /(?<![\d/])(?:19|20)\d\d(?![\d/])/g;
 const COUNT =
   /(?<![\d.,])\d+ (?:(?:AI|verified|official|public|primary|paired|source) )?(?:chiffres|statistiques|données|sources?|pages|jalons|scores|modèles|prix|figures|statistics|milestones|data points|models|prices)\b/gi;
 const MODEL =
-  /\b(?:Claude|GPT|Grok|Gemini|Gemma|Llama|Mistral|Mixtral|Kimi|GLM|DeepSeek|Qwen|Muse|MiniMax|PaLM)(?:[ -][A-Z][a-z]+)*[ -]?[A-Z]?\d[\d.]*\d?(?:[ -][A-Z][a-z]+)*|\bgpt-(?:oss-)?\d[\w.-]*/g;
+  /\b(?:Claude|GPT|Grok|Gemini|Gemma|Llama|Mistral|Mixtral|Kimi|GLM|DeepSeek|Qwen|Muse|MiniMax|PaLM)(?:[ -][A-Z][a-z]+)*[ -]?[A-Z]?\d{1,2}(?:\.\d+)*o?(?![\d.]*\d)(?:[ -][A-Z][a-z]+)*|\bgpt-(?:oss-)?\d[\w.-]*/g;
 
 type Day = { text: string; day?: number; month: number; year?: string; reading: boolean };
 function datesIn(text: string, locale: Locale): Day[] {
@@ -80,7 +91,7 @@ function datesIn(text: string, locale: Locale): Day[] {
     return {
       text: match[0].trim(),
       ...(day && { day: Number(day) }),
-      month: FULL_MONTHS[locale].indexOf(locale === "fr" ? name.toLowerCase() : name),
+      month: monthIn(name, locale),
       year,
       reading: READING[locale].test(text.slice(0, match.index)),
     };
@@ -89,22 +100,64 @@ function datesIn(text: string, locale: Locale): Day[] {
 
 const words = (text: string) => ` ${text.toLowerCase().replace(/[^\p{L}\d.]+/gu, " ").replace(/\.(?= |$)/g, "")} `;
 const rowsOf = (data: Dataset) => data.chapters.flatMap<Stat>(({ stats }) => stats);
-/** What the rows say, apart from the days they were read. */
-const told = (data: Dataset) =>
-  rowsOf(data).map((row) => [row.model, row.figure, row.label, row.note, row.sample, row.year].join(" ; "));
-
-const known = Object.fromEntries(
-  LOCALES.map((locale) => [locale, words(dataFor(locale).datasets.flatMap(told).join(" ; "))]),
-);
+/** What rows say, apart from the days they were read. */
+const told = (rows: Stat[]) =>
+  rows.map((row) => [row.model, row.figure, row.label, row.note, row.sample, row.year].join(" ; ")).join(" ; ");
 
 /** The file of a page, with its tokens. */
 export const template = (id: string, locale: Locale): Dataset =>
   JSON.parse(readFileSync(new URL(`../content/data/${id}/${locale}.json`, import.meta.url), "utf8"));
 
+const CITED = /\{(?:on|asOf|from):([^{}]*)\}/g;
+/** Not the digits of a name, as in H100. */
+const NUMBER = {
+  fr: /(?<![\p{L}\d.,])\d+(?: \d{3})*(?:,\d+)?/gu,
+  en: /(?<![\p{L}\d.,])\d+(?:,\d{3})*(?:\.\d+)?/gu,
+};
+/** Versions and names that hold digits without being figures. */
+const NAMED = /\bv\d[\d.]*|\b(?:Terminal-Bench|ARC-AGI)[- ]\d[\d.]*|\b3:1\b|(?<=\d)x\b/g;
+function figures(text: string, locale: Locale) {
+  const plain = text.replace(/\{[^{}]*\}/g, "·").replace(/\u00a0/g, " ").replace(NAMED, "·").replace(MODEL, "·").replace(DATE[locale], "·");
+  return (plain.match(NUMBER[locale]) ?? []).map((written) => ({
+    written,
+    value: Number(locale === "fr" ? written.replaceAll(" ", "").replace(",", ".") : written.replaceAll(",", "")),
+  }));
+}
+
+/** The figures of an answer with a token, in it or in its question, that the rows named do not hold. */
+function unsourced(q: string, a: string, id: string, locale: Locale, file: Dataset): string[] {
+  if (!/\{/.test(q + a)) return [];
+  const held = new Set(
+    [...a.matchAll(CITED)].flatMap(([, ids]) =>
+      ids.split(",").flatMap((name) => {
+        const [, from = locale, own] = /^(?:(fr|en)\/)?(.+)$/.exec(name.trim())!;
+        const source = from === locale ? file : template(id, from as Locale);
+        const row = rowsOf(source).find((one) => one.id === own);
+        if (!row) return [];
+        const blended = "blendedPrice" in row ? [row.blendedPrice, row.intelligenceIndex] : [];
+        return [
+          ...[row.valueInput, row.valueOutput, ...blended],
+          // The note of a discount quotes the full price, which has a row of its own.
+          ...figures([row.figure, row.label, row.kind === "batch" ? "" : row.note].join(" ; "), from as Locale).map(({ value }) => value),
+        ];
+      }),
+    ),
+  );
+  return figures(a, locale).filter(({ value }) => !held.has(value)).map(({ written }) => written);
+}
+
 /** What is typed in a file and should come from its rows. */
 export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
   const found: string[] = [];
-  const rows = told(file).join(" ; ");
+  const rows = told(rowsOf(file));
+  const current = rowsOf(file).filter(({ kind }) => kind !== "api-history");
+  /** A row may hold several names in one: "DeepSeek-V4.1-Flash, V4-Pro et R1". */
+  const known = (model: string) =>
+    current.some(
+      (row) =>
+        words(told([row])).includes(words(model)) ||
+        words(model).trim().split(" ").every((word) => words(row.model).includes(` ${word} `)),
+    );
   const facts = datesIn(rows, locale).filter(({ reading }) => !reading);
   const years = new Set(rows.match(YEAR));
   const seasons = new Set(rows.match(SEASON)?.map(words));
@@ -144,11 +197,14 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     // The year of a date or of a part of a year has just been checked with it.
     const rest = dates.reduce((left, date) => left.replace(date.text, "·"), text).replace(SEASON, "·");
     for (const year of rest.match(YEAR) ?? [])
-      if (!fixed || !years.has(year)) fail(year, fixed ? "is in no row of the page" : "is typed in, use a token");
+      if (!fixed) fail(year, "is typed in, use a token");
+      else if (!years.has(year)) fail(year, "is in no row of the page");
+      // "… in 2026?" holds as long as the answer is about that year.
+      else if (field.endsWith("question") && !near.includes(year)) fail(year, "is not in the answer, use {year}");
     if (!fixed) for (const count of text.match(COUNT) ?? []) fail(count, "is typed in, use {count} or {sources}");
     for (const model of text.match(MODEL) ?? []) {
       if (id === CALENDAR && (!fixed || field.startsWith("faq 1 "))) fail(model, "is typed in, use {latest} or {after:…}");
-      else if (!known[locale].includes(words(model))) fail(model, "is a model no row knows");
+      else if (!known(model)) fail(model, "is a model no current row of the page knows");
     }
   };
   for (const field of ["title", "seoTitle", "seoDescription", "intro", "verifiedBadge"] as const)
@@ -156,6 +212,8 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
   file.faq.forEach(({ q, a }, i) => {
     check(`faq ${i + 1} question`, q, true, a);
     check(`faq ${i + 1} answer`, a, true);
+    for (const figure of unsourced(q, a, id, locale, file))
+      found.push(`${id}/${locale}.json, faq ${i + 1} answer: "${figure}" is in none of the rows its tokens name`);
   });
   return [...new Set(found)];
 }

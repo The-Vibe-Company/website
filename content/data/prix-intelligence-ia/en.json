@@ -72,7 +72,7 @@
   "faq": [
     {
       "q": "Which AI model offers the best price to intelligence ratio in {month}?",
-      "a": "There is no single winner: 7 models form the Pareto frontier, from cheapest to most intelligent: Claude Haiku 5.5 ($0.20, 34), DeepSeek V4.1 Flash ($0.2625, 40), Kimi K3.2 Flash ($0.525, 44), GPT-6.1 Terra ($2.00, 47), Gemini Helium ($3.00, 55), Claude Sonnet 5.6 ($4.00, 59), and Claude Opus 5.6 ($8.00, 65) (3:1 blended cost per million tokens, Artificial Analysis Intelligence Index v5.1.1 points). The choice depends on the intelligence level required and the budget."
+      "a": "There is no single winner: {frontier} models form the Pareto frontier, from cheapest to most intelligent: Claude Haiku 5.5 ($0.20, 34), DeepSeek V4.1 Flash ($0.2625, 40), Kimi K3.2 Flash ($0.525, 44), GPT-6.1 Terra ($2.00, 47), Gemini Helium ($3.00, 55), Claude Sonnet 5.6 ($4.00, 59), and Claude Opus 5.6 ($8.00, 65) (3:1 blended cost per million tokens, Artificial Analysis Intelligence Index v5.1.1 points). The choice depends on the intelligence level required and the budget.{from:pareto-01,pareto-04,pareto-06,pareto-10,pareto-11,pareto-13,pareto-16}"
     },
     {
       "q": "How is the 3:1 blended cost calculated?",
@@ -80,7 +80,7 @@
     },
     {
       "q": "What is the price and intelligence Pareto frontier?",
-      "a": "It is the set of models that no other model dominates, meaning no other model achieves an equal or higher Artificial Analysis Intelligence Index score at an equal or lower 3:1 blended cost (with at least one dimension strictly better). The 7 frontier models represent the optimal trade-off at each budget tier."
+      "a": "It is the set of models that no other model dominates, meaning no other model achieves an equal or higher Artificial Analysis Intelligence Index score at an equal or lower 3:1 blended cost (with at least one dimension strictly better). The {frontier} frontier models represent the optimal trade-off at each budget tier."
     },
     {
       "q": "Which is the most intelligent model and how much does its API cost?",

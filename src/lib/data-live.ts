@@ -17,17 +17,20 @@ import { iso, lastRead } from "./data-viz";
  *   {on} {on:a,b}          when all the rows, or those ones, were read: "le 1er janvier 2027",
  *                          "entre le 28 et le 30 décembre 2026"
  *   {asOf:a,b}             the day all of those rows had been read by
+ *   {from:a,b}             nothing: names the rows of figures the sentence gives without a day,
+ *                          for the check of scripts/check-data-freshness.ts
  *   {onCurrent}            {on}, for the current prices of the pricing page
  *   {historyMonth}         month of its oldest price
+ *   {frontier}             models on the Pareto frontier, on the page of price and intelligence
  *
  * On the releases page:
  *
  *   {firstYear} {firstMonth} {lastMonth}   of the releases listed
  *   {onRecent} {recentYears}               readings and years of the releases since 2025
  *   {onHistory} {historyYears}             and of the earlier ones
- *   {latest} {latestDay} {latestYear}      the last release
+ *   {latest} {latestDay} {latestYear}      the last release, or all those of its day
  *   {after:1} {after:2}                    "dix jours après Claude Opus 5.6 et Sonnet 5.6 (21 décembre)":
- *                                          from the release one or two places before it
+ *                                          since the last release day but one, but two
  *   {newest}                               names of the last three, or fewer to keep to META_MAX
  *
  * A row is named by its id, with "en/" before it when the sentence quotes the other
@@ -118,6 +121,7 @@ function values(data: Dataset, other: Dataset): Record<string, (ids: string) => 
     },
     on: (ids: string) => span(read(ids ? named(ids) : rows), fr),
     asOf: (ids: string) => longDate(lastRead(named(ids)), fr),
+    from: (ids: string) => named(ids).map(() => "").join(""),
   };
 
   const past = rows.flatMap(({ kind, effectiveDate }) =>
@@ -130,6 +134,7 @@ function values(data: Dataset, other: Dataset): Record<string, (ids: string) => 
       onCurrent: () => span(read(rows.filter(({ kind }) => kind !== "api-history")), fr),
       historyMonth: () => monthOf(past.toSorted()[0], fr),
     }),
+    ...(rows.some((row) => "blendedPrice" in row) && { frontier: () => String(data.chapters[0].stats.length) }),
     ...(releases.length && releaseValues(releases, fr)),
   };
 }
@@ -144,6 +149,9 @@ function releaseValues(releases: ReturnType<typeof releasesOf>, fr: boolean) {
     if (from === to) return from;
     return [from, to].join(pair && Number(to) - Number(from) === 1 ? (fr ? " et " : " and ") : fr ? " à " : " to ");
   };
+  /** The days something came out, the last one first, and what did. */
+  const days = [...new Set(releases.map(({ day }) => day))];
+  const names = (day: string) => list(releases.filter((one) => one.day === day).map(({ name }) => name), fr);
   const on = (some: typeof releases) => span(some.map(({ checkedAt }) => checkedAt), fr);
   return {
     firstYear: () => first.day.slice(0, 4),
@@ -153,18 +161,17 @@ function releaseValues(releases: ReturnType<typeof releasesOf>, fr: boolean) {
     recentYears: () => years(recent, true),
     onHistory: () => on(history),
     historyYears: () => years(history),
-    latest: () => latest.name,
+    latest: () => names(latest.day),
     latestDay: () => longDate(latest.day, fr),
     latestYear: () => latest.day.slice(0, 4),
     after: (place: string) => {
-      const before = releases[Number(place)];
-      const gap = daysBetween(before.day, latest.day);
+      const before = days[Number(place)];
+      const gap = daysBetween(before, latest.day);
       const count = WORDS[fr ? "fr" : "en"][gap] ?? String(gap);
       const unit = (fr ? "jour" : "day") + (gap > 1 ? "s" : "");
-      const same = before.day.slice(0, 4) === latest.day.slice(0, 4);
-      const day = same ? dayOnly(before.day, fr) : longDate(before.day, fr);
-      if (!gap) return `${fr ? "le même jour que" : "on the same day as"} ${before.name}`;
-      return `${count} ${unit} ${fr ? "après" : "after"} ${before.name} (${day})`;
+      const same = before.slice(0, 4) === latest.day.slice(0, 4);
+      const day = same ? dayOnly(before, fr) : longDate(before, fr);
+      return `${count} ${unit} ${fr ? "après" : "after"} ${names(before)} (${day})`;
     },
   };
 }

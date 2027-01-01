@@ -63,11 +63,11 @@
     },
     {
       "q": "What are the GPT-6.3 Astra benchmark scores?",
-      "a": "GPT-6.3 Astra (Max) scores 61 on the Artificial Analysis Intelligence Index, 73.9% on HLE-Diamond and 66.2% on Terminal-Bench 4.1, according to the Artificial Analysis pages checked {on:bench-03,bench-13,bench-22}. On the ARC Prize leaderboard, its best ARC-AGI-2 score is 95.8% and its ARC-AGI-3 Standard score is 83.0%."
+      "a": "GPT-6.3 Astra (Max) scores 61 on the Artificial Analysis Intelligence Index, 73.9% on HLE-Diamond and 66.2% on Terminal-Bench 4.1, according to the Artificial Analysis pages checked {on:bench-03,bench-13,bench-22}. On the ARC Prize leaderboard, its best ARC-AGI-2 score is 95.8% and its ARC-AGI-3 Standard score is 83.0%.{from:bench-28,bench-33}"
     },
     {
       "q": "What are the Claude Opus 5.6 benchmark scores?",
-      "a": "Claude Opus 5.6 (Max, Default Fallback) scores 65 on the Artificial Analysis Intelligence Index, 75.9% on HLE-Diamond and 73.7% on Terminal-Bench 4.1, according to Artificial Analysis {on:bench-01,bench-12,bench-19}. Anthropic separately reports 73.0% on Terminal-Bench 4.1 in its December 21, 2026 announcement."
+      "a": "Claude Opus 5.6 (Max, Default Fallback) scores 65 on the Artificial Analysis Intelligence Index, 75.9% on HLE-Diamond and 73.7% on Terminal-Bench 4.1, according to Artificial Analysis {on:bench-01,bench-12,bench-19}. Anthropic separately reports 73.0% on Terminal-Bench 4.1 in its December 21, 2026 announcement.{from:bench-35}"
     },
     {
       "q": "Why does the same model show different scores across sites?",

@@ -76,7 +76,7 @@
     },
     {
       "q": "Combien coûte Codex ?",
-      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée {on:coding-40,coding-41}. Aux États-Unis, sur la page tarifaire Codex consultée {on:en/coding-04,en/coding-05}, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel."
+      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée {on:coding-40,coding-41}. Aux États-Unis, sur la page tarifaire Codex consultée {on:en/coding-04,en/coding-05}, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel.{from:coding-15}"
     },
     {
       "q": "Combien coûte GitHub Copilot ?",

@@ -69,7 +69,7 @@
   "faq": [
     {
       "q": "Which open-weight model holds the highest intelligence score in {season}?",
-      "a": "On the Artificial Analysis Intelligence Index v5.1.1 as of {asOf:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro leads at 43 points (2.8T parameters), followed by DeepSeek-V4.1-Flash at 40 points (552B), and Mistral 5 Flash and GLM-5.4 tied at 37 points."
+      "a": "On the Artificial Analysis Intelligence Index v5.1.1 as of {asOf:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro leads at 43 points (2.8T parameters), followed by DeepSeek-V4.1-Flash at 40 points (552B), and Mistral 5 Flash and GLM-5.4 tied at 37 points.{from:ow-01,ow-05}"
     },
     {
       "q": "Which major open-weight models use MIT or Apache 2.0 without commercial caps?",
@@ -81,7 +81,7 @@
     },
     {
       "q": "Can a high-scoring open-weight model run on a single GPU in {season}?",
-      "a": "Yes: Mistral 5 Nano (95B total / 7B active, 34 points on the AA index) runs on a single NVIDIA Hopper GPU, Llama 4 Scout fits on one H100, gpt-oss-120b fits in 80 GB VRAM, and gpt-oss-20b fits in 16 GB in MXFP4."
+      "a": "Yes: Mistral 5 Nano (95B total / 7B active, 34 points on the AA index) runs on a single NVIDIA Hopper GPU, Llama 4 Scout fits on one H100, gpt-oss-120b fits in 80 GB VRAM, and gpt-oss-20b fits in 16 GB in MXFP4.{from:ow-09,ow-24,ow-32,ow-33,ow-34}"
     },
     {
       "q": "Why is DeepSeek-V4.1-Flash so cheap to serve via API despite 552B total parameters?",

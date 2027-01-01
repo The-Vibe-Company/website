@@ -72,7 +72,7 @@
   "faq": [
     {
       "q": "Quel modèle d'IA offre le meilleur rapport entre prix et intelligence en {month} ?",
-      "a": "Il n'y a pas un seul gagnant : 7 modèles forment la frontière de Pareto, du moins cher au plus intelligent : Claude Haiku 5.5 (0,20 $, 34), DeepSeek V4.1 Flash (0,2625 $, 40), Kimi K3.2 Flash (0,525 $, 44), GPT-6.1 Terra (2,00 $, 47), Gemini Helium (3,00 $, 55), Claude Sonnet 5.6 (4,00 $, 59) et Claude Opus 5.6 (8,00 $, 65) (coût blendé 3:1 par million de tokens, points d'indice Artificial Analysis v5.1.1). Le choix dépend du niveau d'intelligence requis et du budget."
+      "a": "Il n'y a pas un seul gagnant : {frontier} modèles forment la frontière de Pareto, du moins cher au plus intelligent : Claude Haiku 5.5 (0,20 $, 34), DeepSeek V4.1 Flash (0,2625 $, 40), Kimi K3.2 Flash (0,525 $, 44), GPT-6.1 Terra (2,00 $, 47), Gemini Helium (3,00 $, 55), Claude Sonnet 5.6 (4,00 $, 59) et Claude Opus 5.6 (8,00 $, 65) (coût blendé 3:1 par million de tokens, points d'indice Artificial Analysis v5.1.1). Le choix dépend du niveau d'intelligence requis et du budget.{from:pareto-01,pareto-04,pareto-06,pareto-10,pareto-11,pareto-13,pareto-16}"
     },
     {
       "q": "Comment est calculé le coût blendé 3:1 ?",
@@ -80,7 +80,7 @@
     },
     {
       "q": "Qu'est-ce que la frontière de Pareto prix et intelligence ?",
-      "a": "C'est l'ensemble des modèles qu'aucun autre modèle ne domine, c'est-à-dire qu'aucun autre modèle n'obtient un score supérieur ou égal sur l'Artificial Analysis Intelligence Index pour un coût blendé 3:1 inférieur ou égal (avec au moins un des deux critères strictement meilleur). Les 7 modèles de la frontière offrent le meilleur compromis à chaque palier de budget."
+      "a": "C'est l'ensemble des modèles qu'aucun autre modèle ne domine, c'est-à-dire qu'aucun autre modèle n'obtient un score supérieur ou égal sur l'Artificial Analysis Intelligence Index pour un coût blendé 3:1 inférieur ou égal (avec au moins un des deux critères strictement meilleur). Les {frontier} modèles de la frontière offrent le meilleur compromis à chaque palier de budget."
     },
     {
       "q": "Quel est le modèle le plus intelligent et combien coûte son API ?",
