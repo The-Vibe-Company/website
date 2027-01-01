@@ -159,6 +159,7 @@ export const GENERATIONS: Record<string, Generation[]> = {
     { lead: "Grok ", name: "2", models: ["Grok-2 (grok-2-1212)"] },
     { lead: "Grok ", name: "3", models: ["Grok 3"] },
     { lead: "Grok ", name: "4", models: ["Grok 4 (grok-4-0709)", "Grok 4.6", "Grok 4.7"] },
+    { lead: "Grok ", name: "5", models: ["Grok 5 (beta)"] },
   ],
   "Moonshot AI": [
     { lead: "moonshot-", name: "v1", models: ["moonshot-v1-8k", "moonshot-v1-32k"] },

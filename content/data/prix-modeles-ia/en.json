@@ -7,7 +7,7 @@
   "seoTitle": "AI Model Pricing 2026: API and Subscriptions Compared",
   "seoDescription": "Official AI model prices in December 2026: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
   "intro": "This page gathers the public prices of the main AI models. Current prices were checked between December 28 and 30, 2026 on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. The history of API prices goes back to March 2023. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. Consumer prices in euros, shown on the French page, include taxes, and other prices exclude taxes when the source says so.",
-  "verifiedBadge": "Checked on December 28, 30 and 31, 2026, 66 official pages",
+  "verifiedBadge": "Checked on December 28, 30 and 31, 2026, 67 official pages",
   "top6": [
     "prix-01",
     "prix-03",
@@ -54,6 +54,7 @@
       "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
       "https://developers.openai.com/api/docs/pricing",
       "https://developers.openai.com/codex/pricing/",
+      "https://docs.grok.com/developers/models/grok-5-beta",
       "https://docs.x.ai/docs/models",
       "https://docs.x.ai/docs/models/grok-2",
       "https://docs.x.ai/x-subscription/pricing",
@@ -96,6 +97,10 @@
       "https://x.ai/news/grok-4-6"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "1 price added (Grok 5 (beta), promotional beta price: $1.00 input / $3.00 output per million tokens, list price $2.00 / $6.00)."
+      },
       {
         "date": "2026-12-31",
         "change": "History added: 72 API prices from March 2023 to October 2026, checked on December 31, 2026 in the official announcements and documentation of 8 providers, 17 of them in archived captures, in a chapter and a curve of their own. Current prices do not change."
@@ -366,6 +371,26 @@
           "url": "https://docs.x.ai/docs/models",
           "citationText": "Grok 4.7: $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), checked December 28, 2026). Source: https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
           "citationMarkdown": "[Grok 4.7: $2.00 input / $6.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 28, 2026)"
+        },
+        {
+          "id": "prix-43",
+          "provider": "xAI",
+          "model": "Grok 5 (beta)",
+          "kind": "api",
+          "figure": "$1.00 input / $3.00 output per million tokens",
+          "valueInput": 1.0,
+          "valueOutput": 3.0,
+          "unit": "USD / 1M tokens",
+          "label": "Beta API price of grok-5-beta, below 256k prompt tokens, per million tokens",
+          "note": "Promotional beta price, 50% below the list price ($2.00 input / $6.00 output). From 256k prompt tokens: $2.00 input / $6.00 output during the beta, list price $4.00 / $12.00. Beta cached input: $0.10 below 256k tokens. API access is limited to selected enterprise teams during the beta. Context window of 576,000 tokens.",
+          "source": "xAI (SpaceXSI)",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "not applicable (public price list)",
+          "country": "international (USD)",
+          "url": "https://docs.grok.com/developers/models/grok-5-beta",
+          "citationText": "Grok 5 (beta): $1.00 input / $3.00 output per million tokens, promotional beta price, list price $2.00 / $6.00 (xAI (SpaceXSI), checked January 1, 2027). Source: https://docs.grok.com/developers/models/grok-5-beta via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok 5 (beta): $1.00 / $3.00 per 1M tokens, beta price](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXSI), January 1, 2027)"
         },
         {
           "id": "prix-08",
@@ -1158,6 +1183,11 @@
           "id": "prix-07",
           "effectiveDate": "2026-09-21",
           "dateIsCapture": false
+        },
+        {
+          "id": "prix-43",
+          "effectiveDate": "2027-01-01",
+          "dateIsCapture": true
         },
         {
           "id": "prix-08",
@@ -2708,8 +2738,8 @@
       ]
     }
   ],
-  "statsCount": 114,
-  "sourcesCount": 66,
+  "statsCount": 115,
+  "sourcesCount": 67,
   "jsonLd": {
     "types": [
       "Dataset",

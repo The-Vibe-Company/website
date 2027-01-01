@@ -70,8 +70,11 @@ const CLOSE: { sides: Side[]; mark: number; slide: true } = {
 };
 /** Half the room of a mark that stays in the background, in pixels. */
 const FAINT = 3;
-/** Half the height of the tick on a price that stands on the day it was read, in pixels. */
-const TICK = 14;
+/**
+ * Half the height names leave to the tick on a price that stands on the day it was read, in
+ * pixels: 14 as drawn, and 2 more since a line is sampled short of its ends.
+ */
+const TICK = 16;
 /**
  * Percent of the height a label takes past the axis, then where the lowest one stands,
  * for all of it to stay above the axis: with its second line, else without.
@@ -97,8 +100,11 @@ const stairs = (path: { x: number; y: number }[]) =>
  */
 const newest = <T extends { rankDay: string }>(prices: T[]) =>
   prices.reduce<T | undefined>((last, p) => (last && p.rankDay < last.rankDay ? last : p), undefined);
-/** The name at the end of a line: what it says in brackets is in the table and the tooltip. */
-const plain = (name: string) => name.replace(/ \(.*\)$/, "");
+/**
+ * The name at the end of a line: what it says in brackets is in the table and the tooltip.
+ * A beta says so there too: its price may not last.
+ */
+const plain = (name: string) => name.replace(/ \((?!beta\)).*\)$/, "");
 /** What a phone keeps of it: a long one goes without its brand, which the colour tells. */
 const onPhone = (name: string, short?: string) => {
   const own = plain(name);

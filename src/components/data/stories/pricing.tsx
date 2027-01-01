@@ -335,8 +335,8 @@ export function pricing(r: Reader): Section[] {
             plate="A"
             rows={api.map((m) => m.id)}
             title={t(
-              "Dix-neuf modèles sur la même échelle",
-              "Nineteen models on the same ladder",
+              "Vingt modèles sur la même échelle",
+              "Twenty models on the same ladder",
             )}
             note={t(
               "Tarifs Standard par million de tokens. Les graduations sont des prix réels du jeu de données.",
@@ -562,8 +562,8 @@ export function pricing(r: Reader): Section[] {
             plate="E"
             rows={api.map((m) => m.id)}
             title={t(
-              "Dix-neuf factures pour le même travail",
-              "Nineteen bills for the same work",
+              "Vingt factures pour le même travail",
+              "Twenty bills for the same work",
             )}
             note={t(
               "Montants simulés : tarif publié x volume choisi.",

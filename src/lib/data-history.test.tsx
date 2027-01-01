@@ -98,10 +98,11 @@ describe("the spreadsheets of the history", () => {
 
   test("tell a price read on its day from one that took effect on it by a flag, never by the day", () => {
     const csv = file(PRICES, "history.csv");
-    // Of these three, the spreadsheet only holds the day they were read.
+    // Of these four, the spreadsheet only holds the day they were read.
     const flagged = parseCsv(csv).filter((line) => line.date_is_reading);
     expect(flagged.map(({ model, effective_date }) => `${model}, ${effective_date}`)).toEqual([
       "Gemini 4 Hydrogen, 2026-12-28",
+      "Grok 5 (beta), 2027-01-01",
       "Kimi K3.2 Flash, 2026-12-28",
       "MiniMax-M4, 2026-12-28",
     ]);
@@ -514,8 +515,8 @@ for (const locale of locales) {
       const [, x, y] = new RegExp(`data-mark="${row.id}"[^>]*--x:([\\d.]+);--y:([\\d.]+)`).exec(html)!;
       return { x: Number(x), y: Number(y), at: `${x} ${+(100 - Number(y)).toFixed(2)}` };
     };
-    /** A name at the end of a line: its brackets are in the tooltip and the table. */
-    const plain = ({ row }: Point) => row.model.replace(/ \(.*\)$/, "");
+    /** A name at the end of a line: its brackets are in the tooltip and the table, but for a beta. */
+    const plain = ({ row }: Point) => row.model.replace(/ \((?!beta\)).*\)$/, "");
     /** Letters as wide as in a browser, in ems: "M4" takes 16px there and "4o-mini" 39, at 11px. */
     const wide = (text: string) =>
       [...text].reduce((sum, c) => sum + (/[MWm]/.test(c) ? 9.7 : /[ilj.,:\s]/.test(c) ? 3 : /[trf-]/.test(c) ? 4 : /[A-Zw]/.test(c) ? 7.8 : 6.3), 0) / 11;
@@ -609,7 +610,7 @@ for (const locale of locales) {
         ["Google", "Gemini 4 Neon", "2026-11-18", "sorties"],
         ["Mistral AI", "Mistral 5 Flash", "2026-12-17", "sorties"],
         ["DeepSeek", "DeepSeek V4.1 Flash", "2026-09-10", "sorties"],
-        ["xAI", "Grok 4.7", "2026-09-21", "sorties"],
+        ["xAI", "Grok 5 (beta)", "2026-12-31", "sorties"],
         ["Moonshot AI", "Kimi K3.2 Flash", "2026-12-28", "relevé"],
         ["MiniMax", "MiniMax-M4", "2026-12-28", "relevé"],
       ]);
