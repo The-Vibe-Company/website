@@ -6,11 +6,11 @@
 //
 // Writes public/og/<locale>/data.jpg or public/og/<locale>/data/<slug>.jpg for
 // both languages. The figure of a dataset, its label and its source are those of
-// the row `cardStat` picks in src/lib/data-hub.ts; the hub counts every figure
-// (`hubFigure`). The alt text of the card reads the same ones. Geist comes from
-// Google Fonts, so this needs the network. What each card was drawn with goes to
-// src/generated/data-og.json, to commit with the images: data:freshness-check
-// fails when the data has moved since.
+// the row `cardStat` picks in src/lib/data-hub.ts, which is the last release for
+// the release calendar; the hub counts every figure (`hubFigure`). The alt text of
+// the card reads the same ones. Geist comes from Google Fonts, so this needs the
+// network. What each card was drawn with goes to src/generated/data-og.json, to
+// commit with the images: data:freshness-check fails when the data has moved since.
 import { ImageResponse } from 'next/og'
 import sharp from 'sharp'
 import { DATASETS } from '../src/lib/data-hub'

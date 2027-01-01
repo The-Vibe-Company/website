@@ -478,14 +478,18 @@ export function dataAlternates({
 }
 
 /** Social cards that open on another row than the first highlight, by French id. */
-const CARD_ROWS: Record<string, string> = { "coding-agents": "coding-01" };
+const CARD_ROWS: Record<string, (data: PublicDataset) => string> = {
+  "coding-agents": () => "coding-01",
+  // The last release of the calendar, worked out from its rows: a newer one takes the card.
+  "sorties-modeles-ia": (data) => releasesOf(data)[0].id,
+};
 
 /** The row a dataset's social card shows: scripts/generate-data-og.tsx draws it. */
 export function cardStat(data: PublicDataset): Stat {
   const key = Object.keys(DATASETS).find((id) =>
     Object.values(DATASETS[id]).some((d) => d.slug === data.slug),
   )!;
-  const id = CARD_ROWS[key];
+  const id = CARD_ROWS[key]?.(data);
   if (!id) return highlights(data)[0];
   const stat = data.chapters.flatMap<Stat>((c) => c.stats).find((s) => s.id === id);
   if (!stat) throw new Error(`Missing card row: ${id}`);
