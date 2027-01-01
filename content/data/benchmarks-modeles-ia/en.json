@@ -38,6 +38,7 @@
       "https://artificialanalysis.ai/models/gemini-helium",
       "https://artificialanalysis.ai/models/gpt-6-2-sol",
       "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "https://artificialanalysis.ai/models/grok-5",
       "https://artificialanalysis.ai/models/kimi-k3-1-pro",
       "https://artificialanalysis.ai/models/mistral-5-0-flash",
       "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
@@ -46,6 +47,10 @@
       "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Added Grok 5 (beta), Max configuration: 3 Artificial Analysis scores checked on January 1, 2027."
+      },
       {
         "date": "2027-01-01",
         "change": "Monthly review: 40 figures checked against primary sources on January 1, 2027."
@@ -214,6 +219,26 @@
           "archived_at": "2027-01-01T12:51:51Z",
           "citationText": "GPT-6.3 Astra score on the Artificial Analysis Intelligence Index, Max configuration: 61 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
           "citationMarkdown": "[GPT-6.3 Astra: 61 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
+        },
+        {
+          "id": "bench-41",
+          "provider": "xAI",
+          "model": "Grok 5 (beta)",
+          "kind": "index",
+          "figure": "60 points",
+          "valueInput": 60,
+          "valueOutput": null,
+          "unit": "points (AA index)",
+          "label": "Grok 5 (beta) score on the Artificial Analysis Intelligence Index, Max configuration",
+          "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
+          "source": "Artificial Analysis",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "9 aggregated evaluations",
+          "country": "international",
+          "url": "https://artificialanalysis.ai/models/grok-5",
+          "citationText": "Grok 5 (beta) score on the Artificial Analysis Intelligence Index, Max configuration: 60 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/grok-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Grok 5 (beta): 60 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-04",
@@ -509,6 +534,26 @@
           "citationMarkdown": "[Claude Sonnet 5.6: 65.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
+          "id": "bench-42",
+          "provider": "xAI",
+          "model": "Grok 5 (beta)",
+          "kind": "benchmark",
+          "figure": "60.2%",
+          "valueInput": 60.2,
+          "valueOutput": null,
+          "unit": "%",
+          "label": "Grok 5 (beta) accuracy on HLE-Diamond, measured by Artificial Analysis, Max configuration",
+          "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
+          "source": "Artificial Analysis",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "1,000 questions",
+          "country": "international",
+          "url": "https://artificialanalysis.ai/models/grok-5",
+          "citationText": "Grok 5 (beta) accuracy on HLE-Diamond, measured by Artificial Analysis, Max configuration: 60.2% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/grok-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Grok 5 (beta): 60.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
+        },
+        {
           "id": "bench-17",
           "provider": "Anthropic",
           "model": "Claude Fable 5.2",
@@ -602,6 +647,26 @@
           "archived_at": "2026-12-23T08:41:24Z",
           "citationText": "Kimi K3.1 Pro score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration: 69.2% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
           "citationMarkdown": "[Kimi K3.1 Pro: 69.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
+        },
+        {
+          "id": "bench-43",
+          "provider": "xAI",
+          "model": "Grok 5 (beta)",
+          "kind": "benchmark",
+          "figure": "67.7%",
+          "valueInput": 67.7,
+          "valueOutput": null,
+          "unit": "%",
+          "label": "Grok 5 (beta) score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration",
+          "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
+          "source": "Artificial Analysis",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "66 tasks",
+          "country": "international",
+          "url": "https://artificialanalysis.ai/models/grok-5",
+          "citationText": "Grok 5 (beta) score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration: 67.7% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/grok-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Grok 5 (beta): 67.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-21",
@@ -1060,8 +1125,8 @@
       ]
     }
   ],
-  "statsCount": 40,
-  "sourcesCount": 16,
+  "statsCount": 43,
+  "sourcesCount": 17,
   "jsonLd": {
     "types": [
       "Dataset",

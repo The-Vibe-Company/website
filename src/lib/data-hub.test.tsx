@@ -436,12 +436,12 @@ for (const locale of ["fr", "en"]) {
           }
         }
         if (stats.every((s) => "blendedPrice" in s)) {
-          expect(stats).toHaveLength(18);
+          expect(stats).toHaveLength(19);
           expect(datasetToCsv(data)).toContain(
             "blended_price,intelligence_index",
           );
           expect(datasetToMarkdown(data)).toContain("ARC-AGI-2 (%)");
-          expect(stats.filter((s) => s.paretoFrontierWeak)).toHaveLength(7);
+          expect(stats.filter((s) => s.paretoFrontierWeak)).toHaveLength(6);
           // Every model is a button, and the plot is one stop of the Tab key.
           expect(marks(html, "studio").sort()).toEqual(
             stats.map((s) => s.id).sort(),
@@ -449,11 +449,11 @@ for (const locale of ["fr", "en"]) {
           const buttons = band(html, "studio").match(
             /<button[^>]*data-mark="[^>]*>/g,
           )!;
-          expect(buttons).toHaveLength(18);
+          expect(buttons).toHaveLength(19);
           expect(buttons.filter((b) => /tabindex="0"/i.test(b))).toHaveLength(1);
           const points =
             html.match(/<polyline[^>]*points="([^"]+)"/)?.[1].split(" ") ?? [];
-          expect(points).toHaveLength(7);
+          expect(points).toHaveLength(6);
           const prices = points.map((p) => Number(p.split(",")[0]));
           expect(prices).toEqual([...prices].sort((a, b) => a - b));
           expect(html).toContain(

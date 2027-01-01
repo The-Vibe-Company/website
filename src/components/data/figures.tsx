@@ -16,9 +16,9 @@ export { iso, short };
 
 /** Rows of each test, as measured by the same evaluator. */
 export const TESTS = {
-  index: ["bench-01", "bench-02", "bench-03", "bench-04", "bench-05", "bench-06", "bench-07", "bench-08", "bench-09", "bench-10"],
-  hle: ["bench-11", "bench-12", "bench-13", "bench-14", "bench-15", "bench-16"],
-  terminal: ["bench-19", "bench-20", "bench-21", "bench-22", "bench-23", "bench-24"],
+  index: ["bench-01", "bench-02", "bench-03", "bench-41", "bench-04", "bench-05", "bench-06", "bench-07", "bench-08", "bench-09", "bench-10"],
+  hle: ["bench-11", "bench-12", "bench-13", "bench-14", "bench-15", "bench-16", "bench-42"],
+  terminal: ["bench-19", "bench-20", "bench-43", "bench-21", "bench-22", "bench-23", "bench-24"],
   frontier: ["bench-25", "bench-26", "bench-27"],
   arc2: ["bench-28", "bench-29", "bench-30", "bench-31"],
   arc3: ["bench-32", "bench-33", "bench-34"],

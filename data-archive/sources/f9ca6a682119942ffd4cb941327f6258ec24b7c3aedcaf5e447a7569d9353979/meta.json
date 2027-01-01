@@ -2,11 +2,24 @@
   "original_url": "https://docs.grok.com/developers/models/grok-5-beta",
   "final_url": "https://docs.grok.com/developers/models/grok-5-beta",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:37.232550Z",
-  "content_sha256": "2efdb7318e503f48fe24685ebb35a3ac598f5e82bf6682cdb0ddbb50675ee040",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-01T19:30:25.711297Z",
+  "content_sha256": "f8b3136c7a1bf134a4807b8a4c996215b20ca108f5e7118a4671f7e7944919fb",
+  "file": "2027-01-01-002.html.gz",
+  "history": [
+    {
+      "original_url": "https://docs.grok.com/developers/models/grok-5-beta",
+      "final_url": "https://docs.grok.com/developers/models/grok-5-beta",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:37.232550Z",
+      "content_sha256": "2efdb7318e503f48fe24685ebb35a3ac598f5e82bf6682cdb0ddbb50675ee040",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "prix-43"
+      ]
+    }
+  ],
   "figure_ids": [
+    "pareto-19",
     "prix-43"
   ]
 }

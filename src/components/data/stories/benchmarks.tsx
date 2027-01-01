@@ -162,8 +162,8 @@ export function benchmarks(r: Reader): Section[] {
             plate="A"
             rows={Object.values(TESTS).flat()}
             title={t(
-              "Onze modèles face à six épreuves",
-              "Eleven models against six tests",
+              "Douze modèles face à six épreuves",
+              "Twelve models against six tests",
             )}
             note={t(
               "Scores mesurés par un tiers, hors annonces des laboratoires.",
