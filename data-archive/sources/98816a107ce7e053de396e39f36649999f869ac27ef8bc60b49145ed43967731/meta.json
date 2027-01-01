@@ -1,0 +1,14 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/grok-5",
+  "final_url": "https://artificialanalysis.ai/models/grok-5",
+  "http_status": 200,
+  "captured_at": "2027-01-01T19:30:25.435236Z",
+  "content_sha256": "adcb6e39b7a249d6dffb6b1438363d9674218b4dd8357f12554c9dec3e74887d",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-41",
+    "bench-42",
+    "bench-43"
+  ]
+}

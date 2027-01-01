@@ -513,7 +513,7 @@ describe("the check itself", () => {
   test("fails when a FAQ no longer ranks first what the rows do", () => {
     const data = structuredClone(DATASETS["benchmarks-modeles-ia"].en);
     expect(disagreements("benchmarks-modeles-ia", "en", data)).toEqual([]);
-    const fourth = rows(data).slice(0, data.chapters[0].stats.length).sort((a, b) => b.valueInput! - a.valueInput!)[3];
+    const fourth = rows(data).find(({ id }) => id === "bench-04")!;
     fourth.valueInput = 999;
     expect(disagreements("benchmarks-modeles-ia", "en", data).join()).toContain(`${fourth.model} is missing`);
     const scores = structuredClone(DATASETS["modeles-open-weight"].fr);

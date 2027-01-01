@@ -11,11 +11,11 @@
   "verifiedBadge": "Vérifié {days}, {count} modèles appariés sur {sources} pages sources",
   "top6": [
     "pareto-01",
-    "pareto-04",
-    "pareto-06",
     "pareto-10",
     "pareto-11",
-    "pareto-13"
+    "pareto-13",
+    "pareto-16",
+    "pareto-19"
   ],
   "methodology": {
     "title": "Méthode de vérification",
@@ -47,11 +47,13 @@
       "https://artificialanalysis.ai/models/gpt-6-3-astra",
       "https://artificialanalysis.ai/models/gpt-6-luna",
       "https://artificialanalysis.ai/models/grok-4-7",
+      "https://artificialanalysis.ai/models/grok-5",
       "https://artificialanalysis.ai/models/kimi-k3-1-pro",
       "https://artificialanalysis.ai/models/kimi-k3-2-flash",
       "https://artificialanalysis.ai/models/mistral-5-0-flash",
       "https://artificialanalysis.ai/models/qwen4-max",
       "https://developers.openai.com/api/docs/pricing",
+      "https://docs.grok.com/developers/models/grok-5-beta",
       "https://docs.mistral.ai/inference/pricing",
       "https://docs.x.ai/docs/models",
       "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -59,6 +61,10 @@
       "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Ajout de Grok 5 (beta), configuration Max, au prix catalogue et recalcul de la frontière de Pareto : 19 modèles, 6 sur la frontière."
+      },
       {
         "date": "2027-01-01",
         "change": "Revue mensuelle : 18 chiffres vérifiés sur les sources primaires le 1er janvier 2027."
@@ -73,7 +79,7 @@
   "faq": [
     {
       "q": "Quel modèle d'IA offre le meilleur rapport entre prix et intelligence en {month} ?",
-      "a": "Il n'y a pas un seul gagnant : {frontier} modèles forment la frontière de Pareto, du moins cher au plus intelligent : Claude Haiku 5.5 (0,20 $, 34), DeepSeek V4.1 Flash (0,2625 $, 40), Kimi K3.2 Flash (0,525 $, 44), GPT-6.1 Terra (2,00 $, 47), Gemini Helium (3,00 $, 55), Claude Sonnet 5.6 (4,00 $, 59) et Claude Opus 5.6 (8,00 $, 65) (coût blendé 3:1 par million de tokens, points d'indice Artificial Analysis v5.1.1). Le choix dépend du niveau d'intelligence requis et du budget.{from:pareto-01,pareto-04,pareto-06,pareto-10,pareto-11,pareto-13,pareto-16}"
+      "a": "Il n'y a pas un seul gagnant : {frontier} modèles forment la frontière de Pareto, du moins cher au plus intelligent : Claude Haiku 5.5 (0,20 $, 34), DeepSeek V4.1 Flash (0,2625 $, 40), Kimi K3.2 Flash (0,525 $, 44), GPT-6.1 Terra (2,00 $, 47), Grok 5 (beta) (3,00 $, 60) et Claude Opus 5.6 (8,00 $, 65) (coût blendé 3:1 par million de tokens, points d'indice Artificial Analysis v5.1.1). Le choix dépend du niveau d'intelligence requis et du budget.{from:pareto-01,pareto-10,pareto-11,pareto-13,pareto-16,pareto-19}"
     },
     {
       "q": "Comment est calculé le coût blendé 3:1 ?",
@@ -205,74 +211,34 @@
           "weaklyDominatedBy": []
         },
         {
-          "id": "pareto-04",
-          "provider": "Anthropic",
-          "model": "Claude Sonnet 5.6",
+          "id": "pareto-19",
+          "provider": "xAI",
+          "model": "Grok 5 (beta)",
           "kind": "pareto",
-          "figure": "4,00 $ blendé 3:1 par million de tokens pour 59 points d'indice",
+          "figure": "3,00 $ blendé 3:1 par million de tokens pour 60 points d'indice",
           "valueInput": 2.0,
-          "valueOutput": 10.0,
+          "valueOutput": 6.0,
           "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
-          "label": "Prix API officiel et score d'intelligence de Claude Sonnet 5.6 : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens, 59 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Max, Default Fallback",
-          "note": "Tokens de base. Coût blendé 3:1 = (3 x 2,00 $ + 10,00 $) / 4 = 4,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto : aucun autre modèle comparé n'est à la fois moins cher en coût blendé 3:1 et plus élevé sur l'indice. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 65,7 %, Terminal-Bench 4.1 62,6 % ; meilleur score ARC-AGI-2 92,1 % (ARC Prize).",
-          "source": "Anthropic ; Artificial Analysis",
+          "label": "Prix API officiel et score d'intelligence de Grok 5 (beta) : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens, 60 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Max",
+          "note": "Prix catalogue en dessous de 256 000 tokens de prompt. À partir de 256 000 tokens de prompt : prix catalogue 4,00 $ en entrée / 12,00 $ en sortie, appliqué à tous les tokens de la requête. Tarif bêta promotionnel en dessous de 256 000 tokens de prompt : 1,00 $ en entrée / 3,00 $ en sortie (50 % sous le prix catalogue), exclu du coût blendé et du calcul de la frontière de Pareto. Accès API limité à certaines équipes entreprise pendant la bêta. Coût blendé 3:1 = (3 x 2,00 $ + 6,00 $) / 4 = 3,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto : aucun autre modèle comparé n'est à la fois moins cher en coût blendé 3:1 et plus élevé sur l'indice. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 60,2 %, Terminal-Bench 4.1 67,7 % ; pas de ligne ARC-AGI-2 pour ce modèle sur le leaderboard ARC Prize.",
+          "source": "xAI ; Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
           "sample": "sans objet (tarif public et évaluation indépendante)",
           "country": "international (USD)",
-          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
-          "archived_at": "2026-12-24T12:59:47Z",
-          "citationText": "Claude Sonnet 5.6 : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens, coût blendé 3:1 de 4,00 $, 59 points sur l'Artificial Analysis Intelligence Index v5.1.1 (prix Anthropic, score Artificial Analysis, relevé du 1er janvier 2027). Sources : https://platform.claude.com/docs/en/about-claude/pricing et https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-intelligence-ia",
-          "citationMarkdown": "[Claude Sonnet 5.6 : 4,00 $ blendé 3:1 par million de tokens, 59 points](https://www.thevibecompany.co/fr/data/prix-intelligence-ia) (Anthropic, Artificial Analysis, 1er janvier 2027)",
-          "blendedPrice": 4.0,
-          "blendedFormula": "(3 x input + output) / 4",
-          "priceCondition": "Tokens de base.",
-          "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "intelligenceIndex": 59,
-          "intelligenceIndexName": "Artificial Analysis Intelligence Index v5.1.1",
-          "intelligenceConfig": "Max, Default Fallback",
-          "intelligenceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
-          "hleDiamond": 65.7,
-          "terminalBench41": 62.6,
-          "arcAgi2": 92.1,
-          "arcAgi2Url": "https://arcprize.org/leaderboard",
-          "paretoFrontier": true,
-          "paretoFrontierWeak": true,
-          "dominatedBy": [],
-          "weaklyDominatedBy": []
-        },
-        {
-          "id": "pareto-06",
-          "provider": "Google",
-          "model": "Gemini Helium",
-          "kind": "pareto",
-          "figure": "3,00 $ blendé 3:1 par million de tokens pour 55 points d'indice",
-          "valueInput": 1.5,
-          "valueOutput": 7.5,
-          "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
-          "label": "Prix API officiel et score d'intelligence de Gemini Helium : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens, 55 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Xhigh",
-          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 1,50 $ + 7,50 $) / 4 = 3,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto : aucun autre modèle comparé n'est à la fois moins cher en coût blendé 3:1 et plus élevé sur l'indice. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 64,7 %, Terminal-Bench 4.1 62,1 % ; pas de ligne ARC-AGI-2 pour ce modèle sur le leaderboard ARC Prize.",
-          "source": "Google ; Artificial Analysis",
-          "year": "2026",
-          "checkedAt": "2027-01-01",
-          "sample": "sans objet (tarif public et évaluation indépendante)",
-          "country": "international (USD)",
-          "url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
-          "archived_at": "2026-11-02T11:21:27Z",
-          "citationText": "Gemini Helium : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens, coût blendé 3:1 de 3,00 $, 55 points sur l'Artificial Analysis Intelligence Index v5.1.1 (prix Google, score Artificial Analysis, relevé du 1er janvier 2027). Sources : https://ai.google.dev/gemini-api/docs/pricing et https://artificialanalysis.ai/models/gemini-helium via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-intelligence-ia",
-          "citationMarkdown": "[Gemini Helium : 3,00 $ blendé 3:1 par million de tokens, 55 points](https://www.thevibecompany.co/fr/data/prix-intelligence-ia) (Google, Artificial Analysis, 1er janvier 2027)",
+          "url": "https://docs.grok.com/developers/models/grok-5-beta",
+          "citationText": "Grok 5 (beta) : prix catalogue 2,00 $ en entrée / 6,00 $ en sortie par million de tokens, coût blendé 3:1 de 3,00 $, 60 points sur l'Artificial Analysis Intelligence Index v5.1.1 (prix xAI, score Artificial Analysis, relevé du 1er janvier 2027). Sources : https://docs.grok.com/developers/models/grok-5-beta et https://artificialanalysis.ai/models/grok-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-intelligence-ia",
+          "citationMarkdown": "[Grok 5 (beta) : 3,00 $ blendé 3:1 par million de tokens, 60 points](https://www.thevibecompany.co/fr/data/prix-intelligence-ia) (xAI, Artificial Analysis, 1er janvier 2027)",
           "blendedPrice": 3.0,
           "blendedFormula": "(3 x input + output) / 4",
-          "priceCondition": "Tarif Standard payant, sortie thinking tokens inclus.",
-          "priceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-          "intelligenceIndex": 55,
+          "priceCondition": "Prix catalogue en dessous de 256 000 tokens de prompt. À partir de 256 000 tokens de prompt : prix catalogue 4,00 $ en entrée / 12,00 $ en sortie, appliqué à tous les tokens de la requête. Tarif bêta promotionnel en dessous de 256 000 tokens de prompt : 1,00 $ en entrée / 3,00 $ en sortie (50 % sous le prix catalogue), exclu du coût blendé et du calcul de la frontière de Pareto. Accès API limité à certaines équipes entreprise pendant la bêta.",
+          "priceUrl": "https://docs.grok.com/developers/models/grok-5-beta",
+          "intelligenceIndex": 60,
           "intelligenceIndexName": "Artificial Analysis Intelligence Index v5.1.1",
-          "intelligenceConfig": "Xhigh",
-          "intelligenceUrl": "https://artificialanalysis.ai/models/gemini-helium",
-          "hleDiamond": 64.7,
-          "terminalBench41": 62.1,
+          "intelligenceConfig": "Max",
+          "intelligenceUrl": "https://artificialanalysis.ai/models/grok-5",
+          "hleDiamond": 60.2,
+          "terminalBench41": 67.7,
           "arcAgi2": null,
           "arcAgi2Url": null,
           "paretoFrontier": true,
@@ -525,6 +491,48 @@
           ]
         },
         {
+          "id": "pareto-04",
+          "provider": "Anthropic",
+          "model": "Claude Sonnet 5.6",
+          "kind": "pareto",
+          "figure": "4,00 $ blendé 3:1 par million de tokens pour 59 points d'indice",
+          "valueInput": 2.0,
+          "valueOutput": 10.0,
+          "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
+          "label": "Prix API officiel et score d'intelligence de Claude Sonnet 5.6 : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens, 59 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Max, Default Fallback",
+          "note": "Tokens de base. Coût blendé 3:1 = (3 x 2,00 $ + 10,00 $) / 4 = 4,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Grok 5 (beta), à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 65,7 %, Terminal-Bench 4.1 62,6 % ; meilleur score ARC-AGI-2 92,1 % (ARC Prize).",
+          "source": "Anthropic ; Artificial Analysis",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "sans objet (tarif public et évaluation indépendante)",
+          "country": "international (USD)",
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
+          "citationText": "Claude Sonnet 5.6 : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens, coût blendé 3:1 de 4,00 $, 59 points sur l'Artificial Analysis Intelligence Index v5.1.1 (prix Anthropic, score Artificial Analysis, relevé du 1er janvier 2027). Sources : https://platform.claude.com/docs/en/about-claude/pricing et https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-intelligence-ia",
+          "citationMarkdown": "[Claude Sonnet 5.6 : 4,00 $ blendé 3:1 par million de tokens, 59 points](https://www.thevibecompany.co/fr/data/prix-intelligence-ia) (Anthropic, Artificial Analysis, 1er janvier 2027)",
+          "blendedPrice": 4.0,
+          "blendedFormula": "(3 x input + output) / 4",
+          "priceCondition": "Tokens de base.",
+          "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "intelligenceIndex": 59,
+          "intelligenceIndexName": "Artificial Analysis Intelligence Index v5.1.1",
+          "intelligenceConfig": "Max, Default Fallback",
+          "intelligenceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+          "hleDiamond": 65.7,
+          "terminalBench41": 62.6,
+          "arcAgi2": 92.1,
+          "arcAgi2Url": "https://arcprize.org/leaderboard",
+          "paretoFrontier": false,
+          "paretoFrontierWeak": false,
+          "dominatedBy": [
+            "Grok 5 (beta)"
+          ],
+          "weaklyDominatedBy": [
+            "Grok 5 (beta)"
+          ]
+        },
+        {
           "id": "pareto-05",
           "provider": "Google",
           "model": "Gemini 4 Neon",
@@ -534,7 +542,7 @@
           "valueOutput": 15.0,
           "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
           "label": "Prix API officiel et score d'intelligence de Gemini 4 Neon : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens, 59 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Xhigh",
-          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 3,00 $ + 15,00 $) / 4 = 6,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto au sens strict (aucun autre modèle à la fois moins cher et mieux noté), mais dominé au sens large par Claude Sonnet 5.6, à coût blendé égal ou inférieur et score supérieur ou égal. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 71,3 %, Terminal-Bench 4.1 65,2 % ; meilleur score ARC-AGI-2 93,8 % (ARC Prize).",
+          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 3,00 $ + 15,00 $) / 4 = 6,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Grok 5 (beta), à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 71,3 %, Terminal-Bench 4.1 65,2 % ; meilleur score ARC-AGI-2 93,8 % (ARC Prize).",
           "source": "Google ; Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -557,11 +565,54 @@
           "terminalBench41": 65.2,
           "arcAgi2": 93.8,
           "arcAgi2Url": "https://arcprize.org/leaderboard",
+          "paretoFrontier": false,
+          "paretoFrontierWeak": false,
+          "dominatedBy": [
+            "Grok 5 (beta)"
+          ],
+          "weaklyDominatedBy": [
+            "Claude Sonnet 5.6",
+            "Grok 5 (beta)"
+          ]
+        },
+        {
+          "id": "pareto-06",
+          "provider": "Google",
+          "model": "Gemini Helium",
+          "kind": "pareto",
+          "figure": "3,00 $ blendé 3:1 par million de tokens pour 55 points d'indice",
+          "valueInput": 1.5,
+          "valueOutput": 7.5,
+          "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
+          "label": "Prix API officiel et score d'intelligence de Gemini Helium : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens, 55 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Xhigh",
+          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 1,50 $ + 7,50 $) / 4 = 3,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto au sens strict (aucun autre modèle à la fois moins cher et mieux noté), mais dominé au sens large par Grok 5 (beta), à coût blendé égal ou inférieur et score supérieur ou égal. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 64,7 %, Terminal-Bench 4.1 62,1 % ; pas de ligne ARC-AGI-2 pour ce modèle sur le leaderboard ARC Prize.",
+          "source": "Google ; Artificial Analysis",
+          "year": "2026",
+          "checkedAt": "2027-01-01",
+          "sample": "sans objet (tarif public et évaluation indépendante)",
+          "country": "international (USD)",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
+          "archived_at": "2026-11-02T11:21:27Z",
+          "citationText": "Gemini Helium : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens, coût blendé 3:1 de 3,00 $, 55 points sur l'Artificial Analysis Intelligence Index v5.1.1 (prix Google, score Artificial Analysis, relevé du 1er janvier 2027). Sources : https://ai.google.dev/gemini-api/docs/pricing et https://artificialanalysis.ai/models/gemini-helium via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-intelligence-ia",
+          "citationMarkdown": "[Gemini Helium : 3,00 $ blendé 3:1 par million de tokens, 55 points](https://www.thevibecompany.co/fr/data/prix-intelligence-ia) (Google, Artificial Analysis, 1er janvier 2027)",
+          "blendedPrice": 3.0,
+          "blendedFormula": "(3 x input + output) / 4",
+          "priceCondition": "Tarif Standard payant, sortie thinking tokens inclus.",
+          "priceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+          "intelligenceIndex": 55,
+          "intelligenceIndexName": "Artificial Analysis Intelligence Index v5.1.1",
+          "intelligenceConfig": "Xhigh",
+          "intelligenceUrl": "https://artificialanalysis.ai/models/gemini-helium",
+          "hleDiamond": 64.7,
+          "terminalBench41": 62.1,
+          "arcAgi2": null,
+          "arcAgi2Url": null,
           "paretoFrontier": true,
           "paretoFrontierWeak": false,
           "dominatedBy": [],
           "weaklyDominatedBy": [
-            "Claude Sonnet 5.6"
+            "Grok 5 (beta)"
           ]
         },
         {
@@ -574,7 +625,7 @@
           "valueOutput": 20.0,
           "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
           "label": "Prix API officiel et score d'intelligence de Gemini 4 Carbon : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens, 55 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration High",
-          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 4,00 $ + 20,00 $) / 4 = 8,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Gemini 4 Neon, Claude Sonnet 5.6, à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 69,1 %, Terminal-Bench 4.1 66,7 % ; meilleur score ARC-AGI-2 94,2 % (ARC Prize).",
+          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 4,00 $ + 20,00 $) / 4 = 8,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Claude Sonnet 5.6, Gemini 4 Neon, Grok 5 (beta), à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 69,1 %, Terminal-Bench 4.1 66,7 % ; meilleur score ARC-AGI-2 94,2 % (ARC Prize).",
           "source": "Google ; Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -600,14 +651,16 @@
           "paretoFrontier": false,
           "paretoFrontierWeak": false,
           "dominatedBy": [
+            "Claude Sonnet 5.6",
             "Gemini 4 Neon",
-            "Claude Sonnet 5.6"
+            "Grok 5 (beta)"
           ],
           "weaklyDominatedBy": [
             "Claude Opus 5.6",
-            "Gemini 4 Neon",
             "Claude Sonnet 5.6",
-            "Gemini Helium"
+            "Gemini 4 Neon",
+            "Gemini Helium",
+            "Grok 5 (beta)"
           ]
         },
         {
@@ -620,7 +673,7 @@
           "valueOutput": 10.0,
           "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
           "label": "Prix API officiel et score d'intelligence de GPT-6.2 Sol : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens, 54 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Max",
-          "note": "Tarif Standard, Short. Coût blendé 3:1 = (3 x 2,00 $ + 10,00 $) / 4 = 4,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Gemini Helium, à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 64,0 %, Terminal-Bench 4.1 60,1 % ; meilleur score ARC-AGI-2 85,8 % (ARC Prize).",
+          "note": "Tarif Standard, Short. Coût blendé 3:1 = (3 x 2,00 $ + 10,00 $) / 4 = 4,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Gemini Helium, Grok 5 (beta), à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 64,0 %, Terminal-Bench 4.1 60,1 % ; meilleur score ARC-AGI-2 85,8 % (ARC Prize).",
           "source": "OpenAI ; Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -646,11 +699,13 @@
           "paretoFrontier": false,
           "paretoFrontierWeak": false,
           "dominatedBy": [
-            "Gemini Helium"
+            "Gemini Helium",
+            "Grok 5 (beta)"
           ],
           "weaklyDominatedBy": [
             "Claude Sonnet 5.6",
-            "Gemini Helium"
+            "Gemini Helium",
+            "Grok 5 (beta)"
           ]
         },
         {
@@ -663,7 +718,7 @@
           "valueOutput": 7.5,
           "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
           "label": "Prix API officiel et score d'intelligence de Gemini 4 Hydrogen : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens, 51 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Xhigh",
-          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 1,50 $ + 7,50 $) / 4 = 3,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto au sens strict (aucun autre modèle à la fois moins cher et mieux noté), mais dominé au sens large par Gemini Helium, à coût blendé égal ou inférieur et score supérieur ou égal. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 58,8 %, Terminal-Bench 4.1 56,1 % ; meilleur score ARC-AGI-2 92,5 % (ARC Prize).",
+          "note": "Tarif Standard payant, sortie thinking tokens inclus. Coût blendé 3:1 = (3 x 1,50 $ + 7,50 $) / 4 = 3,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Sur la frontière de Pareto au sens strict (aucun autre modèle à la fois moins cher et mieux noté), mais dominé au sens large par Gemini Helium, Grok 5 (beta), à coût blendé égal ou inférieur et score supérieur ou égal. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 58,8 %, Terminal-Bench 4.1 56,1 % ; meilleur score ARC-AGI-2 92,5 % (ARC Prize).",
           "source": "Google ; Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -690,7 +745,8 @@
           "paretoFrontierWeak": false,
           "dominatedBy": [],
           "weaklyDominatedBy": [
-            "Gemini Helium"
+            "Gemini Helium",
+            "Grok 5 (beta)"
           ]
         }
       ]
@@ -878,7 +934,8 @@
             "DeepSeek V4.1 Flash",
             "Qwen4 Max",
             "Mistral 5 Flash",
-            "Claude Haiku 5.5"
+            "Claude Haiku 5.5",
+            "Grok 5 (beta)"
           ]
         },
         {
@@ -891,7 +948,7 @@
           "valueOutput": 10.0,
           "unit": "USD / 1M tokens (blendé 3:1) et points (indice AA)",
           "label": "Prix API officiel et score d'intelligence de Kimi K3.1 Pro : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens, 43 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Max",
-          "note": "Tokens de base, entrée hors cache. Coût blendé 3:1 = (3 x 2,00 $ + 10,00 $) / 4 = 4,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Gemini Helium, Gemini 4 Hydrogen, GPT-6.1 Terra, Kimi K3.2 Flash, à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 37,3 %, Terminal-Bench 4.1 69,2 % ; pas de ligne ARC-AGI-2 pour ce modèle sur le leaderboard ARC Prize.",
+          "note": "Tokens de base, entrée hors cache. Coût blendé 3:1 = (3 x 2,00 $ + 10,00 $) / 4 = 4,00 $ par million de tokens, ratio 3:1 entrée/sortie d'Artificial Analysis, calculé à partir des prix officiels. Hors frontière de Pareto : dominé par Gemini Helium, Gemini 4 Hydrogen, GPT-6.1 Terra, Kimi K3.2 Flash, Grok 5 (beta), à la fois moins cher en coût blendé 3:1 et mieux noté. Scores complémentaires mesurés par Artificial Analysis : HLE-Diamond 37,3 %, Terminal-Bench 4.1 69,2 % ; pas de ligne ARC-AGI-2 pour ce modèle sur le leaderboard ARC Prize.",
           "source": "Moonshot AI ; Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -920,7 +977,8 @@
             "Gemini Helium",
             "Gemini 4 Hydrogen",
             "GPT-6.1 Terra",
-            "Kimi K3.2 Flash"
+            "Kimi K3.2 Flash",
+            "Grok 5 (beta)"
           ],
           "weaklyDominatedBy": [
             "Claude Sonnet 5.6",
@@ -928,14 +986,15 @@
             "GPT-6.2 Sol",
             "Gemini 4 Hydrogen",
             "GPT-6.1 Terra",
-            "Kimi K3.2 Flash"
+            "Kimi K3.2 Flash",
+            "Grok 5 (beta)"
           ]
         }
       ]
     }
   ],
-  "statsCount": 18,
-  "sourcesCount": 27,
+  "statsCount": 19,
+  "sourcesCount": 29,
   "jsonLd": {
     "types": [
       "Dataset",

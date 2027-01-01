@@ -116,8 +116,8 @@ export function priceIntelligence(r: Reader): Section[] {
             plate="A"
             rows={all}
             title={t(
-              "Dix-huit modèles, une seule ligne de crête",
-              "Eighteen models, a single ridge line",
+              "Dix-neuf modèles, une seule ligne de crête",
+              "Nineteen models, a single ridge line",
             )}
             note={t(
               "Les graduations sont des valeurs réelles du jeu de données.",
