@@ -68,6 +68,16 @@ Claude devance Grok sur d’autres épreuves. Sur Terminal-Bench 4.1, le tableau
 
 Sur HLE-Diamond, Grok 5 max obtient 60,2 % selon SpaceX. Opus 5.6 max atteint 75,9 %, [GPT-6.3 Astra](/fr/resources/articles/gpt-6-3-astra) max 73,9 % et Gemini 4 Neon xhigh 71,3 %.
 
+## Quels sont les premiers retours sur Grok 5 publiés sur X ?
+
+Sur X, des testeurs qui ont eu accès à Grok 5 en avant-première montrent les jeux qu’ils disent avoir créés avec lui. Elon Musk a relayé la plupart de ces publications. Sur leur profil, [Jason Ginsberg](https://x.com/JasonBud/status/2138740997534212226), [Netto Farah](https://x.com/nettofarah/status/2138746628949639177) et [Fatih Arslan](https://x.com/fatih/status/2138746436816666768) indiquent travailler chez SpaceXSI, [Yun-Ta Tsai](https://x.com/yunta_tsai/status/2138757094245318975) chez Tesla.
+
+Pour reconstituer Manhattan, raconte Ginsberg, Grok s’est même servi des permis délivrés par la ville pour savoir où placer les échafaudages. Farah dit avoir créé Grand Detour, son jeu de course, en une seule session. Pour Ultora, son jeu de cartes, Arslan dit avoir envoyé environ 90 messages à Grok pour le guider. Il y travaille encore.
+
+Sur GDPx Cybersecurity, [SemiAnalysis](https://x.com/SemiAnalysis_/status/2138743160742289667) donne 59,3 % à Grok 5. Aucun modèle généraliste de son classement ne fait mieux. Quand [SemiAnalysis](https://x.com/SemiAnalysis_/status/2138743162076033420) écarte les épreuves de cybersécurité, de biologie et d’alignement, Grok 5 arrive quatrième avec 27,8 %.
+
+[Trevin Chow](https://x.com/trevin/status/2138757442515476783), d’Asana, signalait que la bêta restait peu accessible, même aux abonnés Ultra. [Adam Holter](https://x.com/AdamHoltererer/status/2138779947195916392) disait être passé à Ultra pour essayer Grok 5. Il attendait toujours son accès.
+
 ## Grok 5 vaut-il le coup en entreprise face à Claude, GPT et Gemini ?
 
 Si votre équipe a accès à l’API, commencez par tester Grok 5 en mode high. Parmi les modèles ci-dessous, c’est celui qui coûte le moins cher par tâche dans le [classement Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) du 1er janvier 2027.

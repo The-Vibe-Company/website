@@ -68,6 +68,16 @@ Opus pulls ahead elsewhere. SpaceX gives Opus max 73.7% on Terminal-Bench 4.1 ag
 
 On HLE-Diamond, SpaceX reports 60.2% for Grok 5 max. Opus 5.6 max reaches 75.9%, GPT-6.3 Astra max scores 73.9% and Gemini 4 Neon xhigh gets 71.3%.
 
+## What are the first reactions to Grok 5 on X?
+
+On X, people who got early access to Grok 5 showed off games they said they’d built with it. Elon Musk shared most of those posts. [Jason Ginsberg](https://x.com/JasonBud/status/2138740997534212226), [Netto Farah](https://x.com/nettofarah/status/2138746628949639177) and [Fatih Arslan](https://x.com/fatih/status/2138746436816666768) list SpaceXSI as their employer on X. [Yun-Ta Tsai](https://x.com/yunta_tsai/status/2138757094245318975) lists Tesla.
+
+Ginsberg says Grok even used city permit records to figure out where to put scaffolding in its recreation of Manhattan. Farah says he built his racing game, Grand Detour, in a single session. Arslan says he sent Grok around 90 messages to steer development of his card game, Ultora. He’s still working on it.
+
+[SemiAnalysis](https://x.com/SemiAnalysis_/status/2138743160742289667) puts Grok 5 at 59.3% on GDPx Cybersecurity, the highest score of any general-purpose model on its leaderboard. When [SemiAnalysis](https://x.com/SemiAnalysis_/status/2138743162076033420) leaves out cybersecurity, biology and alignment, Grok 5 ranks fourth at 27.8%.
+
+Asana’s [Trevin Chow](https://x.com/trevin/status/2138757442515476783) said the beta still wasn’t widely available even to Ultra subscribers. [Adam Holter](https://x.com/AdamHoltererer/status/2138779947195916392) said he’d upgraded to Ultra specifically to try Grok 5. He was still waiting for access.
+
 ## Is Grok 5 worth trying alongside Claude, GPT and Gemini at work?
 
 If your team has API access, try Grok 5 at high reasoning effort first. It has the lowest cost per task among these models on the January 1, 2027 [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models).
