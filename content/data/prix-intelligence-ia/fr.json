@@ -403,7 +403,7 @@
     {
       "id": "hors-frontiere-haut-indice",
       "question": "Quels modèles à indice élevé sont hors de la frontière de Pareto ?",
-      "description": "Modèles notés 50 points ou plus sur l'indice, dominés par au moins un modèle à la fois moins cher et mieux noté.",
+      "description": "Modèles notés 50 points ou plus sur l'indice, dominés par un modèle qui fait au moins aussi bien sans coûter plus cher.",
       "stats": [
         {
           "id": "pareto-02",
