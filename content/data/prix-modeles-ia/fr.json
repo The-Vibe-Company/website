@@ -257,6 +257,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing",
+          "archived_at": "2026-12-31T19:05:45Z",
           "citationText": "GPT-6.3 Astra : 8,00 $ en entrée / 40,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GPT-6.3 Astra : 8,00 $ en entrée / 40,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -277,6 +279,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing",
+          "archived_at": "2026-12-31T19:05:45Z",
           "citationText": "GPT-6.2 Sol : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GPT-6.2 Sol : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -297,6 +301,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude Opus 5.6 : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Opus 5.6 : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -317,6 +323,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude Fable 5.2 : 8,00 $ en entrée / 40,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Fable 5.2 : 8,00 $ en entrée / 40,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -337,6 +345,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
+          "archived_at": "2026-11-02T11:21:27Z",
           "citationText": "Gemini 4 Carbon : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 4 Carbon : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -357,6 +367,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
+          "archived_at": "2026-11-02T11:21:27Z",
           "citationText": "Gemini 4 Neon : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 4 Neon : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -377,6 +389,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://docs.x.ai/docs/models",
+          "archive_url": "https://web.archive.org/web/20260204041847/https://docs.x.ai/docs/models",
+          "archived_at": "2026-02-04T04:18:47Z",
           "citationText": "Grok 4.7 : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens (xAI (SpaceXAI), relevé du 1er janvier 2027). Source : https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Grok 4.7 : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXAI), 1er janvier 2027)"
         },
@@ -421,6 +435,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.moonshot.ai/docs/pricing/chat",
+          "archive_url": "https://web.archive.org/web/20260330194820/https://platform.moonshot.ai/docs/pricing/chat",
+          "archived_at": "2026-03-30T19:48:20Z",
           "citationText": "Kimi K3.1 Pro : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens (Moonshot AI (Kimi), relevé du 1er janvier 2027). Source : https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Kimi K3.1 Pro : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Moonshot AI (Kimi), 1er janvier 2027)"
         }
@@ -448,6 +464,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing",
+          "archived_at": "2026-12-31T19:05:45Z",
           "citationText": "GPT-6.1 Terra : 1,00 $ en entrée / 5,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GPT-6.1 Terra : 1,00 $ en entrée / 5,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -468,6 +486,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing",
+          "archived_at": "2026-12-31T19:05:45Z",
           "citationText": "GPT-6 Luna : 0,10 $ en entrée / 0,50 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GPT-6 Luna : 0,10 $ en entrée / 0,50 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -488,6 +508,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude Sonnet 5.6 : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Sonnet 5.6 : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -508,6 +530,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude Haiku 5.5 : 0,10 $ en entrée / 0,50 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Haiku 5.5 : 0,10 $ en entrée / 0,50 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -528,6 +552,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
+          "archived_at": "2026-11-02T11:21:27Z",
           "citationText": "Gemini Helium : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini Helium : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -548,6 +574,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
+          "archived_at": "2026-11-02T11:21:27Z",
           "citationText": "Gemini 4 Hydrogen : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 4 Hydrogen : 1,50 $ en entrée / 7,50 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -568,6 +596,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
+          "archive_url": "https://web.archive.org/web/20270101113300/https://api-docs.deepseek.com/quick_start/pricing/",
+          "archived_at": "2027-01-01T11:33:00Z",
           "citationText": "DeepSeek V4 Pro : 0,66 $ en entrée / 1,98 $ en sortie par million de tokens (DeepSeek, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[DeepSeek V4 Pro : 0,66 $ en entrée / 1,98 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (DeepSeek, 1er janvier 2027)"
         },
@@ -588,6 +618,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
+          "archive_url": "https://web.archive.org/web/20270101113300/https://api-docs.deepseek.com/quick_start/pricing/",
+          "archived_at": "2027-01-01T11:33:00Z",
           "citationText": "DeepSeek V4.1 Flash : 0,15 $ en entrée / 0,60 $ en sortie par million de tokens (DeepSeek, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[DeepSeek V4.1 Flash : 0,15 $ en entrée / 0,60 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (DeepSeek, 1er janvier 2027)"
         },
@@ -608,6 +640,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.moonshot.ai/docs/pricing/chat",
+          "archive_url": "https://web.archive.org/web/20260330194820/https://platform.moonshot.ai/docs/pricing/chat",
+          "archived_at": "2026-03-30T19:48:20Z",
           "citationText": "Kimi K3.2 Flash : 0,30 $ en entrée / 1,20 $ en sortie par million de tokens (Moonshot AI (Kimi), relevé du 1er janvier 2027). Source : https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Kimi K3.2 Flash : 0,30 $ en entrée / 1,20 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Moonshot AI (Kimi), 1er janvier 2027)"
         },
@@ -628,6 +662,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.minimax.io/docs/pricing/overview",
+          "archive_url": "https://web.archive.org/web/20261223030609/https://platform.minimax.io/docs/pricing/overview",
+          "archived_at": "2026-12-23T03:06:09Z",
           "citationText": "MiniMax-M4 : 0,80 $ en entrée / 3,10 $ en sortie par million de tokens (MiniMax, relevé du 1er janvier 2027). Source : https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[MiniMax-M4 : 0,80 $ en entrée / 3,10 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (MiniMax, 1er janvier 2027)"
         },
@@ -648,6 +684,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-5/",
+          "archive_url": "https://web.archive.org/web/20261223223455/https://mistral.ai/news/mistral-5/",
+          "archived_at": "2026-12-23T22:34:55Z",
           "citationText": "Mistral 5 Flash : 0,21 $ en entrée / 0,60 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral 5 Flash : 0,21 $ en entrée / 0,60 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         }
@@ -675,6 +713,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing",
+          "archived_at": "2026-12-31T19:05:45Z",
           "citationText": "GPT-6.3 Astra (Batch) : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GPT-6.3 Astra (Batch) : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -695,6 +735,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude (Batch) : 50 % de remise (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude (Batch) : 50 % de remise](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -715,6 +757,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "archive_url": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing",
+          "archived_at": "2026-11-02T11:21:27Z",
           "citationText": "Gemini (Batch) : 50 % de réduction (Google, relevé du 1er janvier 2027). Source : https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini (Batch) : 50 % de réduction](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         }
@@ -802,6 +846,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Pro : 17 $ par mois en annuel, 20 $ en mensuel (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Pro : 17 $ par mois en annuel, 20 $ en mensuel](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -822,6 +868,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Max : 100 $ par mois (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Max : 100 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -842,6 +890,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Ultra : 200 $ par mois (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Ultra : 200 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -862,6 +912,8 @@
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://gemini.google/subscriptions/",
+          "archive_url": "https://web.archive.org/web/20270101101544/https://gemini.google/subscriptions/",
+          "archived_at": "2027-01-01T10:15:44Z",
           "citationText": "Google AI Plus : 4,99 € TTC par mois (Google, relevé du 1er janvier 2027). Source : https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Google AI Plus : 4,99 € TTC par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -902,6 +954,8 @@
           "sample": "sans objet (tarif public)",
           "country": "France (EUR)",
           "url": "https://gemini.google/subscriptions/",
+          "archive_url": "https://web.archive.org/web/20270101101544/https://gemini.google/subscriptions/",
+          "archived_at": "2027-01-01T10:15:44Z",
           "citationText": "Google AI Ultra : 99,99 € (5x) ou 219,99 € (20x) TTC par mois (Google, relevé du 1er janvier 2027). Source : https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Google AI Ultra : 99,99 € (5x) ou 219,99 € (20x) TTC par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -922,6 +976,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (EUR)",
           "url": "https://mistral.ai/pricing/",
+          "archive_url": "https://web.archive.org/web/20261224121410/https://mistral.ai/pricing/",
+          "archived_at": "2026-12-24T12:14:10Z",
           "citationText": "Mistral Pro : 14,99 € HT par mois (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Pro : 14,99 € HT par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -942,6 +998,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (EUR)",
           "url": "https://mistral.ai/pricing/",
+          "archive_url": "https://web.archive.org/web/20261224121410/https://mistral.ai/pricing/",
+          "archived_at": "2026-12-24T12:14:10Z",
           "citationText": "Mistral Max : 74,99 € HT par mois (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Max : 74,99 € HT par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -962,6 +1020,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.perplexity.ai/pro",
+          "archive_url": "https://web.archive.org/web/20261223070714/https://www.perplexity.ai/pro",
+          "archived_at": "2026-12-23T07:07:14Z",
           "citationText": "Perplexity Pro et Max : 17 $ ou 167 $ par mois (facturé annuellement) (Perplexity, relevé du 1er janvier 2027). Source : https://www.perplexity.ai/pro via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Perplexity Pro et Max : 17 $ ou 167 $ par mois (facturé annuellement)](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Perplexity, 1er janvier 2027)"
         },
@@ -982,6 +1042,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://docs.x.ai/x-subscription/pricing",
+          "archive_url": "https://web.archive.org/web/20261118090506/https://docs.x.ai/x-subscription/pricing",
+          "archived_at": "2026-11-18T09:05:06Z",
           "citationText": "The X Subscription : 8 $, 30 $, 100 $ ou 200 $ HT par mois (xAI (SpaceXSI), relevé du 1er janvier 2027). Source : https://docs.x.ai/x-subscription/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[The X Subscription : 8 $, 30 $, 100 $ ou 200 $ HT par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXSI), 1er janvier 2027)"
         }
@@ -1029,6 +1091,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Team (siège Standard) : 20 $ par siège et par mois en annuel, 25 $ en mensuel (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Team (siège Standard) : 20 $ par siège et par mois en annuel, 25 $ en mensuel](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1049,6 +1113,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
+          "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing",
+          "archived_at": "2027-01-01T00:34:30Z",
           "citationText": "Claude Enterprise : 20 $ par siège et par mois + taxes, facturé annuellement, minimum 20 sièges (Anthropic, relevé du 1er janvier 2027). Source : https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Enterprise : 20 $ par siège et par mois + taxes, facturé annuellement, minimum 20 sièges](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1069,6 +1135,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (EUR)",
           "url": "https://mistral.ai/pricing",
+          "archive_url": "https://web.archive.org/web/20261224121410/https://mistral.ai/pricing/",
+          "archived_at": "2026-12-24T12:14:10Z",
           "citationText": "Mistral Team : 24,99 € HT par utilisateur et par mois (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Team : 24,99 € HT par utilisateur et par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         }
@@ -1096,6 +1164,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
+          "archive_url": "https://web.archive.org/web/20270101113347/https://github.com/features/copilot/plans",
+          "archived_at": "2027-01-01T11:33:47Z",
           "citationText": "GitHub Copilot Pro : 10 $ par mois (GitHub, relevé du 1er janvier 2027). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GitHub Copilot Pro : 10 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (GitHub, 1er janvier 2027)"
         },
@@ -1116,6 +1186,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
+          "archive_url": "https://web.archive.org/web/20270101113347/https://github.com/features/copilot/plans",
+          "archived_at": "2027-01-01T11:33:47Z",
           "citationText": "GitHub Copilot Pro+ : 39 $ par mois (GitHub, relevé du 1er janvier 2027). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GitHub Copilot Pro+ : 39 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (GitHub, 1er janvier 2027)"
         },
@@ -1136,6 +1208,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
+          "archive_url": "https://web.archive.org/web/20270101113347/https://github.com/features/copilot/plans",
+          "archived_at": "2027-01-01T11:33:47Z",
           "citationText": "GitHub Copilot Max : 100 $ par mois (GitHub, relevé du 1er janvier 2027). Source : https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[GitHub Copilot Max : 100 $ par mois](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (GitHub, 1er janvier 2027)"
         }
@@ -1239,6 +1313,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+          "archive_url": "https://web.archive.org/web/20261221142730/https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+          "archived_at": "2026-12-21T14:27:30Z",
           "citationText": "gpt-3.5-turbo (1er mars 2023) : 2,00 $ en entrée / 2,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-chatgpt-and-whisper-apis/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-3.5-turbo (2023-03-01) : 2,00 $ / 2,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1260,6 +1336,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-research/",
+          "archive_url": "https://web.archive.org/web/20261223211102/https://openai.com/index/gpt-4-research/",
+          "archived_at": "2026-12-23T21:11:02Z",
           "citationText": "gpt-4 (8K) (14 mars 2023) : 30,00 $ en entrée / 60,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4 (8K) (2023-03-14) : 30,00 $ / 60,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1281,6 +1359,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-research/",
+          "archive_url": "https://web.archive.org/web/20261223211102/https://openai.com/index/gpt-4-research/",
+          "archived_at": "2026-12-23T21:11:02Z",
           "citationText": "gpt-4-32k (14 mars 2023) : 60,00 $ en entrée / 120,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4-32k (2023-03-14) : 60,00 $ / 120,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1302,6 +1382,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/function-calling-and-other-api-updates/",
+          "archive_url": "https://web.archive.org/web/20261220205806/https://openai.com/index/function-calling-and-other-api-updates/",
+          "archived_at": "2026-12-20T20:58:06Z",
           "citationText": "gpt-3.5-turbo (0613) (13 juin 2023) : 1,50 $ en entrée / 2,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/function-calling-and-other-api-updates/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-3.5-turbo (0613) (2023-06-13) : 1,50 $ / 2,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1323,6 +1405,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+          "archive_url": "https://web.archive.org/web/20261223200415/https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+          "archived_at": "2026-12-23T20:04:15Z",
           "citationText": "gpt-4-turbo (1106) (6 novembre 2023) : 10,00 $ en entrée / 30,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4-turbo (1106) (2023-11-06) : 10,00 $ / 30,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1344,6 +1428,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+          "archive_url": "https://web.archive.org/web/20261223200415/https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+          "archived_at": "2026-12-23T20:04:15Z",
           "citationText": "gpt-3.5-turbo-1106 (6 novembre 2023) : 1,00 $ en entrée / 2,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-3.5-turbo-1106 (2023-11-06) : 1,00 $ / 2,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1365,6 +1451,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/new-embedding-models-and-api-updates/",
+          "archive_url": "https://web.archive.org/web/20261222225948/https://openai.com/index/new-embedding-models-and-api-updates/",
+          "archived_at": "2026-12-22T22:59:48Z",
           "citationText": "gpt-3.5-turbo-0125 (25 janvier 2024) : 0,50 $ en entrée / 1,50 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/new-embedding-models-and-api-updates/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-3.5-turbo-0125 (2024-01-25) : 0,50 $ / 1,50 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1386,6 +1474,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+          "archive_url": "https://web.archive.org/web/20261221142117/https://openai.com/index/introducing-structured-outputs-in-the-api/",
+          "archived_at": "2026-12-21T14:21:17Z",
           "citationText": "gpt-4o (2024-05-13) (13 mai 2024) : 5,00 $ en entrée / 15,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-structured-outputs-in-the-api/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4o (2024-05-13) (2024-05-13) : 5,00 $ / 15,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1407,6 +1497,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+          "archive_url": "https://web.archive.org/web/20261222095625/https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+          "archived_at": "2026-12-22T09:56:25Z",
           "citationText": "gpt-4o-mini (18 juillet 2024) : 0,15 $ en entrée / 0,60 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4o-mini (2024-07-18) : 0,15 $ / 0,60 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1428,6 +1520,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+          "archive_url": "https://web.archive.org/web/20261221142117/https://openai.com/index/introducing-structured-outputs-in-the-api/",
+          "archived_at": "2026-12-21T14:21:17Z",
           "citationText": "gpt-4o (2024-08-06) (6 août 2024) : 2,50 $ en entrée / 10,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-structured-outputs-in-the-api/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4o (2024-08-06) (2024-08-06) : 2,50 $ / 10,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1449,6 +1543,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/api-prompt-caching/",
+          "archive_url": "https://web.archive.org/web/20261221164828/https://openai.com/index/api-prompt-caching/",
+          "archived_at": "2026-12-21T16:48:28Z",
           "citationText": "o1-preview (12 septembre 2024) : 15,00 $ en entrée / 60,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/api-prompt-caching/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[o1-preview (2024-09-12) : 15,00 $ / 60,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1470,6 +1566,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/api-prompt-caching/",
+          "archive_url": "https://web.archive.org/web/20261221164828/https://openai.com/index/api-prompt-caching/",
+          "archived_at": "2026-12-21T16:48:28Z",
           "citationText": "o1-mini (12 septembre 2024) : 3,00 $ en entrée / 12,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/api-prompt-caching/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[o1-mini (2024-09-12) : 3,00 $ / 12,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1491,6 +1589,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-1/",
+          "archive_url": "https://web.archive.org/web/20261220154123/https://openai.com/index/gpt-4-1/",
+          "archived_at": "2026-12-20T15:41:23Z",
           "citationText": "gpt-4.1 (14 avril 2025) : 2,00 $ en entrée / 8,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4-1/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4.1 (2025-04-14) : 2,00 $ / 8,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1512,6 +1612,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-1/",
+          "archive_url": "https://web.archive.org/web/20261220154123/https://openai.com/index/gpt-4-1/",
+          "archived_at": "2026-12-20T15:41:23Z",
           "citationText": "gpt-4.1-nano (14 avril 2025) : 0,10 $ en entrée / 0,40 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4-1/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-4.1-nano (2025-04-14) : 0,10 $ / 0,40 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1533,6 +1635,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-gpt-5-for-developers/",
+          "archive_url": "https://web.archive.org/web/20261221224148/https://openai.com/index/introducing-gpt-5-for-developers/",
+          "archived_at": "2026-12-21T22:41:48Z",
           "citationText": "gpt-5 (7 août 2025) : 1,25 $ en entrée / 10,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-gpt-5-for-developers/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-5 (2025-08-07) : 1,25 $ / 10,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1554,6 +1658,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-5-6/",
+          "archive_url": "https://web.archive.org/web/20261223125610/https://openai.com/index/gpt-5-6/",
+          "archived_at": "2026-12-23T12:56:10Z",
           "citationText": "gpt-5.6 (9 juillet 2026) : 5,00 $ en entrée / 30,00 $ en sortie par million de tokens (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-5-6/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[gpt-5.6 (2026-07-09) : 5,00 $ / 30,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1685,6 +1791,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-family",
+          "archive_url": "https://web.archive.org/web/20261226171803/https://www.anthropic.com/news/claude-3-family",
+          "archived_at": "2026-12-26T17:18:03Z",
           "citationText": "Claude 3 Opus (4 mars 2024) : 15,00 $ en entrée / 75,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude 3 Opus (2024-03-04) : 15,00 $ / 75,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1706,6 +1814,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-family",
+          "archive_url": "https://web.archive.org/web/20261226171803/https://www.anthropic.com/news/claude-3-family",
+          "archived_at": "2026-12-26T17:18:03Z",
           "citationText": "Claude 3 Sonnet (4 mars 2024) : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude 3 Sonnet (2024-03-04) : 3,00 $ / 15,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1727,6 +1837,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-family",
+          "archive_url": "https://web.archive.org/web/20261226171803/https://www.anthropic.com/news/claude-3-family",
+          "archived_at": "2026-12-26T17:18:03Z",
           "citationText": "Claude 3 Haiku (4 mars 2024) : 0,25 $ en entrée / 1,25 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude 3 Haiku (2024-03-04) : 0,25 $ / 1,25 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1748,6 +1860,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+          "archive_url": "https://web.archive.org/web/20261223044534/https://www.anthropic.com/news/claude-3-5-sonnet",
+          "archived_at": "2026-12-23T04:45:34Z",
           "citationText": "Claude 3.5 Sonnet (20 juin 2024) : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-3-5-sonnet via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude 3.5 Sonnet (2024-06-20) : 3,00 $ / 15,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1769,6 +1883,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+          "archive_url": "https://web.archive.org/web/20261222145433/https://www.anthropic.com/news/3-5-models-and-computer-use",
+          "archived_at": "2026-12-22T14:54:33Z",
           "citationText": "Claude 3.5 Haiku (3 décembre 2024) : 0,80 $ en entrée / 4,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/3-5-models-and-computer-use via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude 3.5 Haiku (2024-12-03) : 0,80 $ / 4,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1790,6 +1906,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+          "archive_url": "https://web.archive.org/web/20261223001133/https://www.anthropic.com/news/claude-3-7-sonnet",
+          "archived_at": "2026-12-23T00:11:33Z",
           "citationText": "Claude 3.7 Sonnet (24 février 2025) : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-3-7-sonnet via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude 3.7 Sonnet (2025-02-24) : 3,00 $ / 15,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1811,6 +1929,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-4",
+          "archive_url": "https://web.archive.org/web/20261221211405/https://www.anthropic.com/news/claude-4",
+          "archived_at": "2026-12-21T21:14:05Z",
           "citationText": "Claude Opus 4 (22 mai 2025) : 15,00 $ en entrée / 75,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Opus 4 (2025-05-22) : 15,00 $ / 75,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1832,6 +1952,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-4",
+          "archive_url": "https://web.archive.org/web/20261221211405/https://www.anthropic.com/news/claude-4",
+          "archived_at": "2026-12-21T21:14:05Z",
           "citationText": "Claude Sonnet 4 (22 mai 2025) : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Sonnet 4 (2025-05-22) : 3,00 $ / 15,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1853,6 +1975,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+          "archive_url": "https://web.archive.org/web/20261224085045/https://www.anthropic.com/news/claude-sonnet-4-5",
+          "archived_at": "2026-12-24T08:50:45Z",
           "citationText": "Claude Sonnet 4.5 (29 septembre 2025) : 3,00 $ en entrée / 15,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-sonnet-4-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Sonnet 4.5 (2025-09-29) : 3,00 $ / 15,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1874,6 +1998,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-haiku-4-5",
+          "archive_url": "https://web.archive.org/web/20261218145903/https://www.anthropic.com/news/claude-haiku-4-5",
+          "archived_at": "2026-12-18T14:59:03Z",
           "citationText": "Claude Haiku 4.5 (15 octobre 2025) : 1,00 $ en entrée / 5,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-haiku-4-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Haiku 4.5 (2025-10-15) : 1,00 $ / 5,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1895,6 +2021,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-opus-4-5",
+          "archive_url": "https://web.archive.org/web/20261230024557/https://www.anthropic.com/news/claude-opus-4-5",
+          "archived_at": "2026-12-30T02:45:57Z",
           "citationText": "Claude Opus 4.5 (24 novembre 2025) : 5,00 $ en entrée / 25,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-opus-4-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Opus 4.5 (2025-11-24) : 5,00 $ / 25,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1916,6 +2044,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude Fable 5 (9 juin 2026) : 10,00 $ en entrée / 50,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Fable 5 (2026-06-09) : 10,00 $ / 50,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1937,6 +2067,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "archive_url": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing",
+          "archived_at": "2026-12-24T12:59:47Z",
           "citationText": "Claude Sonnet 5 (30 juin 2026) : 2,00 $ en entrée / 10,00 $ en sortie par million de tokens (Anthropic, relevé du 1er janvier 2027). Source : https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Claude Sonnet 5 (2026-06-30) : 2,00 $ / 10,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -2068,6 +2200,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.googleblog.com/gemini-15-flash-updates-google-ai-studio-gemini-api/",
+          "archive_url": "https://web.archive.org/web/20260529194105/https://developers.googleblog.com/gemini-15-flash-updates-google-ai-studio-gemini-api/",
+          "archived_at": "2026-05-29T19:41:05Z",
           "citationText": "Gemini 1.5 Flash (12 août 2024) : 0,075 $ en entrée / 0,30 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://developers.googleblog.com/gemini-15-flash-updates-google-ai-studio-gemini-api/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 1.5 Flash (2024-08-12) : 0,075 $ / 0,30 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -2111,6 +2245,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
+          "archive_url": "https://web.archive.org/web/20260813174824/https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
+          "archived_at": "2026-08-13T17:48:24Z",
           "citationText": "Gemini 2.0 Flash (5 février 2025) : 0,10 $ en entrée / 0,40 $ en sortie par million de tokens (Google, relevé du 31 décembre 2026). Source : https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 2.0 Flash (2025-02-05) : 0,10 $ / 0,40 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 31 décembre 2026)"
         },
@@ -2132,6 +2268,9 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
+          "archive_url": "https://web.archive.org/web/20261028104833/https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
+          "archived_at": "2026-10-28T10:48:33Z",
+          "archived_source": true,
           "citationText": "Gemini 2.5 Pro (17 juin 2025) : 1,25 $ en entrée / 10,00 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 2.5 Pro (2025-06-17) : 1,25 $ / 10,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -2153,6 +2292,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://developers.googleblog.com/gemini-2-5-thinking-model-updates/",
+          "archive_url": "https://web.archive.org/web/20261207202519/https://developers.googleblog.com/gemini-2-5-thinking-model-updates/",
+          "archived_at": "2026-12-07T20:25:19Z",
           "citationText": "Gemini 2.5 Flash (17 juin 2025) : 0,30 $ en entrée / 2,50 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://developers.googleblog.com/gemini-2-5-thinking-model-updates/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 2.5 Flash (2025-06-17) : 0,30 $ / 2,50 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -2196,6 +2337,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/",
+          "archive_url": "https://web.archive.org/web/20261223202220/https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/",
+          "archived_at": "2026-12-23T20:22:20Z",
           "citationText": "Gemini 3 Flash (17 décembre 2025) : 0,50 $ en entrée / 3,00 $ en sortie par million de tokens (Google, relevé du 1er janvier 2027). Source : https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Gemini 3 Flash (2025-12-17) : 0,50 $ / 3,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Google, 1er janvier 2027)"
         },
@@ -2261,6 +2404,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
+          "archive_url": "https://web.archive.org/web/20261202152424/https://mistral.ai/news/september-24-release/",
+          "archived_at": "2026-12-02T15:24:24Z",
           "citationText": "Mistral Large 2 (tarif initial) (24 juillet 2024) : 3,00 $ en entrée / 9,00 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Large 2 (tarif initial) (2024-07-24) : 3,00 $ / 9,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2282,6 +2427,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
+          "archive_url": "https://web.archive.org/web/20261202152424/https://mistral.ai/news/september-24-release/",
+          "archived_at": "2026-12-02T15:24:24Z",
           "citationText": "Mistral Small (avant baisse) (24 juillet 2024) : 1,00 $ en entrée / 3,00 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Small (avant baisse) (2024-07-24) : 1,00 $ / 3,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2303,6 +2450,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
+          "archive_url": "https://web.archive.org/web/20261202152424/https://mistral.ai/news/september-24-release/",
+          "archived_at": "2026-12-02T15:24:24Z",
           "citationText": "Mistral Nemo (tarif initial) (24 juillet 2024) : 0,30 $ en entrée / 0,30 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Nemo (tarif initial) (2024-07-24) : 0,30 $ / 0,30 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2324,6 +2473,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
+          "archive_url": "https://web.archive.org/web/20261202152424/https://mistral.ai/news/september-24-release/",
+          "archived_at": "2026-12-02T15:24:24Z",
           "citationText": "Mistral Large 2 (17 septembre 2024) : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Large 2 (2024-09-17) : 2,00 $ / 6,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2345,6 +2496,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
+          "archive_url": "https://web.archive.org/web/20261202152424/https://mistral.ai/news/september-24-release/",
+          "archived_at": "2026-12-02T15:24:24Z",
           "citationText": "Mistral Small (17 septembre 2024) : 0,20 $ en entrée / 0,60 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Small (2024-09-17) : 0,20 $ / 0,60 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2366,6 +2519,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
+          "archive_url": "https://web.archive.org/web/20261202152424/https://mistral.ai/news/september-24-release/",
+          "archived_at": "2026-12-02T15:24:24Z",
           "citationText": "Mistral Nemo (17 septembre 2024) : 0,15 $ en entrée / 0,15 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Nemo (2024-09-17) : 0,15 $ / 0,15 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2387,6 +2542,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-medium-3",
+          "archive_url": "https://web.archive.org/web/20261223215617/https://mistral.ai/news/mistral-medium-3/",
+          "archived_at": "2026-12-23T21:56:17Z",
           "citationText": "Mistral Medium 3 (7 mai 2025) : 0,40 $ en entrée / 2,00 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-medium-3 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Medium 3 (2025-05-07) : 0,40 $ / 2,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2408,6 +2565,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-small-4/",
+          "archive_url": "https://web.archive.org/web/20261223092941/https://mistral.ai/news/mistral-small-4/",
+          "archived_at": "2026-12-23T09:29:41Z",
           "citationText": "Mistral Small 4 (16 mars 2026) : 0,15 $ en entrée / 0,60 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-small-4/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Small 4 (2026-03-16) : 0,15 $ / 0,60 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2429,6 +2588,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-large-4/",
+          "archive_url": "https://web.archive.org/web/20261217220151/https://mistral.ai/news/mistral-large-4/",
+          "archived_at": "2026-12-17T22:01:51Z",
           "citationText": "Mistral Large 4 (6 octobre 2026) : 0,70 $ en entrée / 2,10 $ en sortie par million de tokens (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-large-4/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Mistral Large 4 (2026-10-06) : 0,70 $ / 2,10 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -2450,6 +2611,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/news/news0802/",
+          "archive_url": "https://web.archive.org/web/20261221103941/https://api-docs.deepseek.com/news/news0802/",
+          "archived_at": "2026-12-21T10:39:41Z",
           "citationText": "DeepSeek-V2 (2 août 2024) : 0,14 $ en entrée / 0,28 $ en sortie par million de tokens (DeepSeek, relevé du 31 décembre 2026). Source : https://api-docs.deepseek.com/news/news0802/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[DeepSeek-V2 (2024-08-02) : 0,14 $ / 0,28 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (DeepSeek, 31 décembre 2026)"
         },
@@ -2471,6 +2634,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/news/news250120/",
+          "archive_url": "https://web.archive.org/web/20261221222420/https://api-docs.deepseek.com/news/news250120/",
+          "archived_at": "2026-12-21T22:24:20Z",
           "citationText": "DeepSeek-R1 (20 janvier 2025) : 0,55 $ en entrée / 2,19 $ en sortie par million de tokens (DeepSeek, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/news/news250120/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[DeepSeek-R1 (2025-01-20) : 0,55 $ / 2,19 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (DeepSeek, 1er janvier 2027)"
         },
@@ -2492,6 +2657,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/news/news1226/",
+          "archive_url": "https://web.archive.org/web/20261213105221/https://api-docs.deepseek.com/news/news1226/",
+          "archived_at": "2026-12-13T10:52:21Z",
           "citationText": "DeepSeek-V3 (8 février 2025) : 0,27 $ en entrée / 1,10 $ en sortie par million de tokens (DeepSeek, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/news/news1226/ via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[DeepSeek-V3 (2025-02-08) : 0,27 $ / 1,10 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (DeepSeek, 1er janvier 2027)"
         },
@@ -2600,6 +2767,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://x.ai/news/grok-4-6",
+          "archive_url": "https://web.archive.org/web/20261118161821/https://x.ai/news/grok-4-6",
+          "archived_at": "2026-11-18T16:18:21Z",
           "citationText": "Grok 4.6 (12 août 2026) : 2,00 $ en entrée / 6,00 $ en sortie par million de tokens (xAI (SpaceXAI), relevé du 1er janvier 2027). Source : https://x.ai/news/grok-4-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[Grok 4.6 (2026-08-12) : 2,00 $ / 6,00 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (xAI (SpaceXAI), 1er janvier 2027)"
         },
@@ -2684,6 +2853,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://www.minimax.io/news/minimax-01-series-2",
+          "archive_url": "https://web.archive.org/web/20261207093409/https://www.minimax.io/news/minimax-01-series-2",
+          "archived_at": "2026-12-07T09:34:09Z",
           "citationText": "MiniMax-Text-01 (15 janvier 2025) : 0,20 $ en entrée / 1,10 $ en sortie par million de tokens (MiniMax, relevé du 1er janvier 2027). Source : https://www.minimax.io/news/minimax-01-series-2 via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[MiniMax-Text-01 (2025-01-15) : 0,20 $ / 1,10 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (MiniMax, 1er janvier 2027)"
         },
@@ -2747,6 +2918,8 @@
           "sample": "sans objet (tarif public)",
           "country": "international (USD)",
           "url": "https://platform.minimax.io/docs/pricing/overview",
+          "archive_url": "https://web.archive.org/web/20261223030609/https://platform.minimax.io/docs/pricing/overview",
+          "archived_at": "2026-12-23T03:06:09Z",
           "citationText": "MiniMax-M3 (1er juin 2026) : 0,30 $ en entrée / 1,20 $ en sortie par million de tokens (MiniMax, relevé du 1er janvier 2027). Source : https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/fr/data/prix-modeles-ia",
           "citationMarkdown": "[MiniMax-M3 (2026-06-01) : 0,30 $ / 1,20 $ par 1M tokens](https://www.thevibecompany.co/fr/data/prix-modeles-ia) (MiniMax, 1er janvier 2027)"
         }

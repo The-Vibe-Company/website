@@ -216,6 +216,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/better-language-models/",
+          "archive_url": "https://web.archive.org/web/20261221144900/https://openai.com/index/better-language-models/",
+          "archived_at": "2026-12-21T14:49:00Z",
           "citationText": "Annonce officielle de GPT-2 (1,5 milliard de paramètres), publié progressivement en poids ouverts : 14 février 2019 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/better-language-models/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-2 : 14 février 2019](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -237,6 +239,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://arxiv.org/abs/2005.14165",
+          "archive_url": "https://web.archive.org/web/20261231224349/https://arxiv.org/abs/2005.14165",
+          "archived_at": "2026-12-31T22:43:49Z",
           "citationText": "Publication de GPT-3 (175 milliards de paramètres), modèle propriétaire présenté dans un article de recherche : 28 mai 2020 (OpenAI (arXiv), relevé du 1er janvier 2027). Source : https://arxiv.org/abs/2005.14165 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-3 : 28 mai 2020](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI (arXiv), 1er janvier 2027)"
         },
@@ -258,6 +262,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/openai-codex/",
+          "archive_url": "https://web.archive.org/web/20261223210031/https://openai.com/index/openai-codex/",
+          "archived_at": "2026-12-23T21:00:31Z",
           "citationText": "Annonce officielle d'OpenAI Codex (12 milliards de paramètres), modèle de génération de code dérivé de GPT-3 : 10 août 2021 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/openai-codex/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[OpenAI Codex : 10 août 2021](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -279,6 +285,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/instruction-following/",
+          "archive_url": "https://web.archive.org/web/20261224060951/https://openai.com/index/instruction-following/",
+          "archived_at": "2026-12-24T06:09:51Z",
           "citationText": "Annonce officielle d'InstructGPT (1,3B, 6B et 175B paramètres), aligné par RLHF : 27 janvier 2022 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/instruction-following/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[InstructGPT : 27 janvier 2022](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -300,6 +308,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://arxiv.org/abs/2204.02311",
+          "archive_url": "https://web.archive.org/web/20261223211115/https://arxiv.org/abs/2204.02311",
+          "archived_at": "2026-12-23T21:11:15Z",
           "citationText": "Publication de PaLM (540 milliards de paramètres), le Pathways Language Model de Google : 5 avril 2022 (Google (arXiv), relevé du 1er janvier 2027). Source : https://arxiv.org/abs/2204.02311 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[PaLM : 5 avril 2022](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google (arXiv), 1er janvier 2027)"
         },
@@ -321,6 +331,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/chatgpt/",
+          "archive_url": "https://web.archive.org/web/20261231224320/https://openai.com/index/chatgpt/",
+          "archived_at": "2026-12-31T22:43:20Z",
           "citationText": "Lancement public de ChatGPT, interface conversationnelle basée sur la série GPT-3.5 : 30 novembre 2022 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/chatgpt/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[ChatGPT (GPT-3.5) : 30 novembre 2022](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         }
@@ -349,6 +361,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/",
+          "archive_url": "https://web.archive.org/web/20261220062947/https://ai.meta.com/blog/large-language-model-llama-meta-ai/",
+          "archived_at": "2026-12-20T06:29:47Z",
           "citationText": "Annonce officielle de LLaMA (7B, 13B, 33B et 65B paramètres), poids ouverts pour la recherche : 24 février 2023 (Meta AI, relevé du 1er janvier 2027). Source : https://ai.meta.com/blog/large-language-model-llama-meta-ai/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[LLaMA : 24 février 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         },
@@ -370,6 +384,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+          "archive_url": "https://web.archive.org/web/20261221142730/https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+          "archived_at": "2026-12-21T14:27:30Z",
           "citationText": "Ouverture de l'API ChatGPT avec GPT-3.5 Turbo : 1er mars 2023 (OpenAI, relevé du 31 décembre 2026). Source : https://openai.com/index/introducing-chatgpt-and-whisper-apis/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-3.5 Turbo (API) : 1er mars 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 31 décembre 2026)"
         },
@@ -391,6 +407,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/gpt-4-research/",
+          "archive_url": "https://web.archive.org/web/20261223211102/https://openai.com/index/gpt-4-research/",
+          "archived_at": "2026-12-23T21:11:02Z",
           "citationText": "Sortie de GPT-4, modèle multimodal (texte et image en entrée), contextes 8K et 32K : 14 mars 2023 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-4 : 14 mars 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -412,6 +430,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/introducing-claude",
+          "archive_url": "https://web.archive.org/web/20261215025002/https://www.anthropic.com/news/introducing-claude",
+          "archived_at": "2026-12-15T02:50:02Z",
           "citationText": "Lancement public de Claude et de Claude Instant : 14 mars 2023 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/introducing-claude via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude : 14 mars 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -433,6 +453,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/",
+          "archive_url": "https://web.archive.org/web/20261221224946/https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/",
+          "archived_at": "2026-12-21T22:49:46Z",
           "citationText": "Annonce de PaLM 2 à Google I/O 2023, dans les tailles Gecko, Otter, Bison et Unicorn : 10 mai 2023 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/innovation-and-ai/products/google-palm-2-ai-large-language-model/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[PaLM 2 : 10 mai 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -475,6 +497,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+          "archive_url": "https://web.archive.org/web/20261217041126/https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+          "archived_at": "2026-12-17T04:11:26Z",
           "citationText": "Sortie de Llama 2 (7B, 13B et 70B paramètres), poids ouverts avec usage commercial autorisé : 18 juillet 2023 (Meta AI, relevé du 1er janvier 2027). Source : https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Llama 2 : 18 juillet 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         },
@@ -496,6 +520,8 @@
           "sample": "annonce officielle",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/announcing-mistral-7b",
+          "archive_url": "https://web.archive.org/web/20261219173209/https://mistral.ai/news/announcing-mistral-7b/",
+          "archived_at": "2026-12-19T17:32:09Z",
           "citationText": "Sortie de Mistral 7B (7,3 milliards de paramètres), premier modèle de Mistral AI, sous licence Apache 2.0 : 27 septembre 2023 (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/announcing-mistral-7b via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral 7B : 27 septembre 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -517,6 +543,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://x.ai/news/grok",
+          "archive_url": "https://web.archive.org/web/20261129114308/https://x.ai/news/grok",
+          "archived_at": "2026-11-29T11:43:08Z",
           "citationText": "Annonce de Grok-1 (314 milliards de paramètres), dont les poids sont ouverts depuis le 17 mars 2024 : 3 novembre 2023 (xAI, relevé du 1er janvier 2027). Source : https://x.ai/news/grok via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Grok-1 : 3 novembre 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (xAI, 1er janvier 2027)"
         },
@@ -538,6 +566,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+          "archive_url": "https://web.archive.org/web/20261223200415/https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+          "archived_at": "2026-12-23T20:04:15Z",
           "citationText": "Annonce de GPT-4 Turbo à la DevDay, contexte de 128K tokens : 6 novembre 2023 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-4 Turbo : 6 novembre 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -559,6 +589,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-2-1",
+          "archive_url": "https://web.archive.org/web/20261218051956/https://www.anthropic.com/news/claude-2-1",
+          "archived_at": "2026-12-18T05:19:56Z",
           "citationText": "Sortie de Claude 2.1, contexte porté à 200K tokens : 21 novembre 2023 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-2-1 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude 2.1 : 21 novembre 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -580,6 +612,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/intl/en-in/company-news/technology/introducing-gemini-our-largest-and-most-capable-ai-model/",
+          "archive_url": "https://web.archive.org/web/20260906070609/https://blog.google/intl/en-in/company-news/technology/introducing-gemini-our-largest-and-most-capable-ai-model/",
+          "archived_at": "2026-09-06T07:06:09Z",
           "citationText": "Annonce de Gemini 1.0 (Ultra, Pro et Nano), première génération Gemini, nativement multimodale : 6 décembre 2023 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/intl/en-in/company-news/technology/introducing-gemini-our-largest-and-most-capable-ai-model/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 1.0 : 6 décembre 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -601,6 +635,8 @@
           "sample": "annonce officielle",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mixtral-of-experts/",
+          "archive_url": "https://web.archive.org/web/20261222112156/https://mistral.ai/news/mixtral-of-experts/",
+          "archived_at": "2026-12-22T11:21:56Z",
           "citationText": "Sortie de Mixtral 8x7B (46,7B paramètres, 12,9B actifs), architecture Sparse Mixture-of-Experts : 11 décembre 2023 (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mixtral-of-experts/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mixtral 8x7B : 11 décembre 2023](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -622,6 +658,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+          "archive_url": "https://web.archive.org/web/20260105063618/https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+          "archived_at": "2026-01-05T06:36:18Z",
           "citationText": "Annonce de Gemini 1.5 Pro, architecture MoE et fenêtre de contexte jusqu'à 1M puis 2M tokens : 15 février 2024 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 1.5 Pro : 15 février 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -643,6 +681,8 @@
           "sample": "annonce officielle",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-large/",
+          "archive_url": "https://web.archive.org/web/20261207071437/https://mistral.ai/news/mistral-large/",
+          "archived_at": "2026-12-07T07:14:37Z",
           "citationText": "Sortie de Mistral Large, premier modèle frontière propriétaire de Mistral AI : 26 février 2024 (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-large/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral Large : 26 février 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -664,6 +704,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-3-family",
+          "archive_url": "https://web.archive.org/web/20261226171803/https://www.anthropic.com/news/claude-3-family",
+          "archived_at": "2026-12-26T17:18:03Z",
           "citationText": "Sortie de la famille Claude 3 (Haiku, Sonnet, Opus), avec vision et contexte 200K : 4 mars 2024 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude 3 (Haiku, Sonnet, Opus) : 4 mars 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -685,6 +727,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://ai.meta.com/blog/meta-llama-3/",
+          "archive_url": "https://web.archive.org/web/20261221120605/https://ai.meta.com/blog/meta-llama-3/",
+          "archived_at": "2026-12-21T12:06:05Z",
           "citationText": "Sortie de Llama 3 (8B et 70B paramètres), poids ouverts, entraîné sur 15 000 milliards de tokens : 18 avril 2024 (Meta AI, relevé du 1er janvier 2027). Source : https://ai.meta.com/blog/meta-llama-3/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Llama 3 : 18 avril 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         },
@@ -706,6 +750,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://arxiv.org/abs/2405.04434",
+          "archive_url": "https://web.archive.org/web/20261223075957/https://arxiv.org/abs/2405.04434",
+          "archived_at": "2026-12-23T07:59:57Z",
           "citationText": "Publication de DeepSeek-V2 (236B paramètres, 21B actifs), poids ouverts, avec Multi-head Latent Attention : 7 mai 2024 (DeepSeek (arXiv), relevé du 1er janvier 2027). Source : https://arxiv.org/abs/2405.04434 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[DeepSeek-V2 : 7 mai 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (DeepSeek (arXiv), 1er janvier 2027)"
         },
@@ -727,6 +773,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/hello-gpt-4o/",
+          "archive_url": "https://web.archive.org/web/20261226172058/https://openai.com/index/hello-gpt-4o/",
+          "archived_at": "2026-12-26T17:20:58Z",
           "citationText": "Sortie de GPT-4o, modèle omni nativement multimodal (texte, audio, vision) : 13 mai 2024 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/hello-gpt-4o/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-4o : 13 mai 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -748,6 +796,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://qwenlm.github.io/blog/qwen2/",
+          "archive_url": "https://web.archive.org/web/20261223210324/https://qwenlm.github.io/blog/qwen2/",
+          "archived_at": "2026-12-23T21:03:24Z",
           "citationText": "Sortie de la famille open-weight Qwen2 (0,5B, 1,5B, 7B, 57B-A14B et 72B) : 6 juin 2024 (Qwen Team, relevé du 1er janvier 2027). Source : https://qwenlm.github.io/blog/qwen2/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Qwen2 : 6 juin 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Qwen Team, 1er janvier 2027)"
         },
@@ -769,6 +819,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+          "archive_url": "https://web.archive.org/web/20261223044534/https://www.anthropic.com/news/claude-3-5-sonnet",
+          "archived_at": "2026-12-23T04:45:34Z",
           "citationText": "Sortie de Claude 3.5 Sonnet, qui surpasse Claude 3 Opus au tarif Sonnet : 20 juin 2024 (Anthropic, relevé du 31 décembre 2026). Source : https://www.anthropic.com/news/claude-3-5-sonnet via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude 3.5 Sonnet : 20 juin 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 31 décembre 2026)"
         },
@@ -790,6 +842,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+          "archive_url": "https://web.archive.org/web/20261222095625/https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+          "archived_at": "2026-12-22T09:56:25Z",
           "citationText": "Sortie de GPT-4o mini, qui remplace GPT-3.5 Turbo : 18 juillet 2024 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-4o mini : 18 juillet 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -811,6 +865,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://ai.meta.com/blog/meta-llama-3-1/",
+          "archive_url": "https://web.archive.org/web/20261226171938/https://ai.meta.com/blog/meta-llama-3-1/",
+          "archived_at": "2026-12-26T17:19:38Z",
           "citationText": "Sortie de Llama 3.1 (8B, 70B et 405B paramètres), premier modèle open-weight frontière à 405B : 23 juillet 2024 (Meta AI, relevé du 1er janvier 2027). Source : https://ai.meta.com/blog/meta-llama-3-1/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Llama 3.1 : 23 juillet 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         },
@@ -832,6 +888,8 @@
           "sample": "annonce officielle",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-large-2407/",
+          "archive_url": "https://web.archive.org/web/20261218051948/https://mistral.ai/news/mistral-large-2407/",
+          "archived_at": "2026-12-18T05:19:48Z",
           "citationText": "Sortie de Mistral Large 2 (123 milliards de paramètres), poids ouverts sous Mistral Research License : 24 juillet 2024 (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-large-2407/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral Large 2 : 24 juillet 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -853,6 +911,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://x.ai/news/grok-2",
+          "archive_url": "https://web.archive.org/web/20261126083759/https://x.ai/news/grok-2",
+          "archived_at": "2026-11-26T08:37:59Z",
           "citationText": "Sortie en bêta de Grok-2 et de Grok-2 mini : 13 août 2024 (xAI, relevé du 1er janvier 2027). Source : https://x.ai/news/grok-2 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Grok-2 : 13 août 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (xAI, 1er janvier 2027)"
         },
@@ -874,6 +934,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/introducing-openai-o1-preview/",
+          "archive_url": "https://web.archive.org/web/20261223021042/https://openai.com/index/introducing-openai-o1-preview/",
+          "archived_at": "2026-12-23T02:10:42Z",
           "citationText": "Sortie d'OpenAI o1-preview et o1-mini, première série de modèles de raisonnement : 12 septembre 2024 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-openai-o1-preview/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[OpenAI o1-preview et o1-mini : 12 septembre 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -895,6 +957,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://qwenlm.github.io/blog/qwen2.5/",
+          "archive_url": "https://web.archive.org/web/20261208110017/https://qwenlm.github.io/blog/qwen2.5/",
+          "archived_at": "2026-12-08T11:00:17Z",
           "citationText": "Sortie de la famille open-weight Qwen2.5 (0,5B à 72B) : 19 septembre 2024 (Qwen Team, relevé du 1er janvier 2027). Source : https://qwenlm.github.io/blog/qwen2.5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Qwen2.5 : 19 septembre 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Qwen Team, 1er janvier 2027)"
         },
@@ -916,6 +980,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+          "archive_url": "https://web.archive.org/web/20261222145433/https://www.anthropic.com/news/3-5-models-and-computer-use",
+          "archived_at": "2026-12-22T14:54:33Z",
           "citationText": "Annonce de Claude 3.5 Sonnet (v2) et de Claude 3.5 Haiku, avec Computer Use en bêta : 22 octobre 2024 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/3-5-models-and-computer-use via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude 3.5 Sonnet (v2) et Claude 3.5 Haiku : 22 octobre 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -937,6 +1003,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/",
+          "archive_url": "https://web.archive.org/web/20261221230249/https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/",
+          "archived_at": "2026-12-21T23:02:49Z",
           "citationText": "Annonce de Gemini 2.0 Flash, début de la génération agentique Gemini 2.0 : 11 décembre 2024 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 2.0 Flash : 11 décembre 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -958,6 +1026,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://api-docs.deepseek.com/news/news1226/",
+          "archive_url": "https://web.archive.org/web/20261213105221/https://api-docs.deepseek.com/news/news1226/",
+          "archived_at": "2026-12-13T10:52:21Z",
           "citationText": "Sortie de DeepSeek-V3 (671B paramètres, 37B actifs), modèle MoE open-weight : 26 décembre 2024 (DeepSeek API Docs, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/news/news1226/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[DeepSeek-V3 : 26 décembre 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (DeepSeek API Docs, 1er janvier 2027)"
         }
@@ -985,6 +1055,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://api-docs.deepseek.com/news/news250120/",
+          "archive_url": "https://web.archive.org/web/20261221222420/https://api-docs.deepseek.com/news/news250120/",
+          "archived_at": "2026-12-21T22:24:20Z",
           "citationText": "Sortie officielle de DeepSeek-R1, modèle de raisonnement open-weight sous licence MIT : 20 janvier 2025 (DeepSeek API Docs, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/news/news250120/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[DeepSeek-R1 : 20 janvier 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (DeepSeek API Docs, 1er janvier 2027)"
         },
@@ -1027,6 +1099,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "archive_url": "https://web.archive.org/web/20261225213600/https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "archived_at": "2026-12-25T21:36:00Z",
           "citationText": "Sortie de Llama 4 Scout (109B / 17B actifs) et Llama 4 Maverick (400B / 17B actifs), premiers Llama multimodaux MoE : 5 avril 2025 (Meta AI, relevé du 1er janvier 2027). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Llama 4 Scout et Maverick : 5 avril 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         },
@@ -1047,6 +1121,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://qwenlm.github.io/blog/qwen3/",
+          "archive_url": "https://web.archive.org/web/20261221092014/https://qwenlm.github.io/blog/qwen3/",
+          "archived_at": "2026-12-21T09:20:14Z",
           "citationText": "Sortie de la famille open-weight Qwen3 : 2 modèles MoE et 6 modèles denses sous licence Apache 2.0 : 29 avril 2025 (Qwen Team, relevé du 1er janvier 2027). Source : https://qwenlm.github.io/blog/qwen3/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Qwen3 (235B-A22B et 30B-A3B) : 29 avril 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Qwen Team, 1er janvier 2027)"
         },
@@ -1067,6 +1143,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-4",
+          "archive_url": "https://web.archive.org/web/20261221211405/https://www.anthropic.com/news/claude-4",
+          "archived_at": "2026-12-21T21:14:05Z",
           "citationText": "Sortie de la génération Claude 4 (Opus 4 et Sonnet 4) avec réflexion étendue et appel d'outils en bêta : 22 mai 2025 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Opus 4 et Sonnet 4 : 22 mai 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1087,6 +1165,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://x.ai/news/grok-4",
+          "archive_url": "https://web.archive.org/web/20261129090253/https://x.ai/news/grok-4",
+          "archived_at": "2026-11-29T09:02:53Z",
           "citationText": "Sortie de Grok 4 avec usage natif d'outils, recherche temps réel et offre SuperGrok Heavy : 9 juillet 2025 (xAI (SpaceXSI), relevé du 1er janvier 2027). Source : https://x.ai/news/grok-4 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Grok 4 et Grok 4 Heavy : 9 juillet 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (xAI (SpaceXSI), 1er janvier 2027)"
         },
@@ -1107,6 +1187,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
+          "archive_url": "https://web.archive.org/web/20261218115322/https://openai.com/index/introducing-gpt-oss/",
+          "archived_at": "2026-12-18T11:53:22Z",
           "citationText": "Sortie de gpt-oss-120b et gpt-oss-20b, modèles open-weight d'OpenAI sous licence Apache 2.0 : 5 août 2025 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[gpt-oss-120b et gpt-oss-20b : 5 août 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1127,6 +1209,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/introducing-gpt-5/",
+          "archive_url": "https://web.archive.org/web/20261222200425/https://openai.com/index/introducing-gpt-5/",
+          "archived_at": "2026-12-22T20:04:25Z",
           "citationText": "Sortie de GPT-5, système unifié avec routeur temps réel vers GPT-5 thinking et mode GPT-5 pro : 7 août 2025 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/introducing-gpt-5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-5 : 7 août 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1147,6 +1231,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
+          "archive_url": "https://web.archive.org/web/20261222132732/https://blog.google/products-and-platforms/products/gemini/gemini-3/",
+          "archived_at": "2026-12-22T13:27:32Z",
           "citationText": "Sortie de Gemini 3, nouvelle génération multimodale et de raisonnement de Google DeepMind : 18 novembre 2025 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/products-and-platforms/products/gemini/gemini-3/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 3 : 18 novembre 2025](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         }
@@ -1174,6 +1260,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+          "archive_url": "https://web.archive.org/web/20261224013441/https://www.anthropic.com/news/claude-fable-5-mythos-5",
+          "archived_at": "2026-12-24T01:34:41Z",
           "citationText": "Lancement de Claude Fable 5 (classe Mythos) avec garde-fous cybersécurité pour usage général : 9 juin 2026 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-fable-5-mythos-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Fable 5 et Mythos 5 : 9 juin 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1194,6 +1282,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-sonnet-5",
+          "archive_url": "https://web.archive.org/web/20261223125610/https://www.anthropic.com/news/claude-sonnet-5",
+          "archived_at": "2026-12-23T12:56:10Z",
           "citationText": "Sortie de Claude Sonnet 5, modèle agentique autonome (navigateur et terminal) proche d'Opus 4.8 : 30 juin 2026 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-sonnet-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Sonnet 5 : 30 juin 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1214,6 +1304,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/gpt-5-6/",
+          "archive_url": "https://web.archive.org/web/20261223125610/https://openai.com/index/gpt-5-6/",
+          "archived_at": "2026-12-23T12:56:10Z",
           "citationText": "Sortie de GPT-5.6, dernière grande itération de la série GPT-5 avant la génération GPT-6 : 9 juillet 2026 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-5-6/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-5.6 : 9 juillet 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1234,6 +1326,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/news/claude-opus-5",
+          "archive_url": "https://web.archive.org/web/20261223215623/https://www.anthropic.com/news/claude-opus-5",
+          "archived_at": "2026-12-23T21:56:23Z",
           "citationText": "Sortie de Claude Opus 5, niveau proche de Claude Fable 5 à moitié prix : 24 juillet 2026 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/news/claude-opus-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Opus 5 : 24 juillet 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1254,6 +1348,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://x.ai/news/grok-4-7",
+          "archive_url": "https://web.archive.org/web/20261130154447/https://x.ai/news/grok-4-7",
+          "archived_at": "2026-11-30T15:44:47Z",
           "citationText": "Sortie de Grok 4.7, modèle orienté code long et travail intellectuel, 40 jours après Grok 4.6 : 21 septembre 2026 (xAI (SpaceXSI), relevé du 1er janvier 2027). Source : https://x.ai/news/grok-4-7 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Grok 4.7 : 21 septembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (xAI (SpaceXSI), 1er janvier 2027)"
         },
@@ -1274,6 +1370,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/claude-haiku-5-5",
+          "archive_url": "https://web.archive.org/web/20261231191120/https://www.anthropic.com/claude-haiku-5-5",
+          "archived_at": "2026-12-31T19:11:20Z",
           "citationText": "Sortie de Claude Haiku 5.5, modèle rapide environ 75 % moins cher que Haiku 4.5 : 7 octobre 2026 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/claude-haiku-5-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Haiku 5.5 : 7 octobre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1294,6 +1392,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+          "archive_url": "https://web.archive.org/web/20261231170156/https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+          "archived_at": "2026-12-31T17:01:56Z",
           "citationText": "Sortie de Gemini 4 Carbon, modèle frontière de Google pour la cybersécurité et les tâches longues : 28 octobre 2026 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 4 Carbon : 28 octobre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -1314,6 +1414,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "archive_url": "https://web.archive.org/web/20261229052728/https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "archived_at": "2026-12-29T05:27:28Z",
           "citationText": "Sortie de Gemini 4 Neon, 6 jours après Gemini 4 Hydrogen (12 novembre 2026) : 18 novembre 2026 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 4 Neon : 18 novembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -1334,6 +1436,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/gpt-6-astra/",
+          "archive_url": "https://web.archive.org/web/20261224020214/https://openai.com/index/gpt-6-astra/",
+          "archived_at": "2026-12-24T02:02:14Z",
           "citationText": "Sortie de GPT-6.3 Astra, troisième itération de la famille GPT-6 depuis septembre 2026 : 11 décembre 2026 (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-6-astra/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GPT-6.3 Astra : 11 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1354,6 +1458,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "archive_url": "https://web.archive.org/web/20261231161453/https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "archived_at": "2026-12-31T16:14:53Z",
           "citationText": "Sortie de Claude Opus 5.6 et Claude Sonnet 5.6 au même prix par token que la série 5.5 : 21 décembre 2026 (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Opus 5.6 et Sonnet 5.6 : 21 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1401,6 +1507,8 @@
           "sample": "annonce officielle",
           "country": "États-Unis / international",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+          "archive_url": "https://web.archive.org/web/20261223125610/https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+          "archived_at": "2026-12-23T12:56:10Z",
           "citationText": "Sortie de la famille open-weight multimodale Gemma 4 sous licence Apache 2.0 : 2 avril 2026 (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemma 4 : 2 avril 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -1421,6 +1529,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://api-docs.deepseek.com/news/news260424/",
+          "archive_url": "https://web.archive.org/web/20261219120249/https://api-docs.deepseek.com/news/news260424/",
+          "archived_at": "2026-12-19T12:02:49Z",
           "citationText": "Lancement open-weight de DeepSeek-V4-Pro (1,6T / 49B actifs) et V4-Flash (284B / 13B actifs) à contexte 1M : 24 avril 2026 (DeepSeek API Docs, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/news/news260424/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[DeepSeek-V4 Preview (Pro et Flash) : 24 avril 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (DeepSeek API Docs, 1er janvier 2027)"
         },
@@ -1441,6 +1551,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://api-docs.deepseek.com/news/news260910/",
+          "archive_url": "https://web.archive.org/web/20261220164914/https://api-docs.deepseek.com/news/news260910/",
+          "archived_at": "2026-12-20T16:49:14Z",
           "citationText": "Sortie de DeepSeek-V4.1-Flash (552B MoE asymétrique, vision native), mis à jour en version 1214 en décembre : 10 septembre 2026 (DeepSeek API Docs, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/news/news260910/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[DeepSeek-V4.1-Flash : 10 septembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (DeepSeek API Docs, 1er janvier 2027)"
         },
@@ -1461,6 +1573,8 @@
           "sample": "annonce officielle",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-large-4/",
+          "archive_url": "https://web.archive.org/web/20261217220151/https://mistral.ai/news/mistral-large-4/",
+          "archived_at": "2026-12-17T22:01:51Z",
           "citationText": "Preview publique de Mistral Large 4 (1T paramètres, 52B actifs), suivie de la publication des poids ouverts : 6 octobre 2026 (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-large-4/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral Large 4 (Le Chonk) : 6 octobre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -1481,6 +1595,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://www.kimi.com/news/kimi-k3-1-pro",
+          "archive_url": "https://web.archive.org/web/20261119160706/https://www.kimi.com/news/kimi-k3-1-pro",
+          "archived_at": "2026-11-19T16:07:06Z",
           "citationText": "Sortie de Kimi K3.1 Pro, modèle agentique open-weight de 2,8T paramètres (104B actifs) à contexte 1M : 24 octobre 2026 (Moonshot AI (Kimi), relevé du 1er janvier 2027). Source : https://www.kimi.com/news/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Kimi K3.1 Pro : 24 octobre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Moonshot AI (Kimi), 1er janvier 2027)"
         },
@@ -1501,6 +1617,8 @@
           "sample": "annonce officielle",
           "country": "international",
           "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "archive_url": "https://web.archive.org/web/20261231184842/https://thinkingmachines.ai/news/inkling-2-mini/",
+          "archived_at": "2026-12-31T18:48:42Z",
           "citationText": "Annonce d'Inkling 2 Mini par Thinking Machines (Apache 2.0, image-text-to-text, plus de 5 000 likes sur Hugging Face) : 20 novembre 2026 (Thinking Machines, relevé du 1er janvier 2027). Source : https://thinkingmachines.ai/news/inkling-2-mini/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Inkling 2 Mini : 20 novembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Thinking Machines, 1er janvier 2027)"
         },
@@ -1521,6 +1639,8 @@
           "sample": "annonce officielle",
           "country": "Chine / international",
           "url": "https://z.ai/blog/glm-5.4",
+          "archive_url": "https://web.archive.org/web/20261224073126/https://z.ai/blog/glm-5.4",
+          "archived_at": "2026-12-24T07:31:26Z",
           "citationText": "Sortie de GLM-5.4, premier modèle phare open-weight en architecture Loop Transformer (754B / 40B actifs) : 23 novembre 2026 (Z.ai, relevé du 1er janvier 2027). Source : https://z.ai/blog/glm-5.4 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[GLM-5.4 : 23 novembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Z.ai, 1er janvier 2027)"
         },
@@ -1541,6 +1661,8 @@
           "sample": "annonce officielle",
           "country": "international",
           "url": "https://www.aboutamazon.com/amazon-ergo",
+          "archive_url": "https://web.archive.org/web/20261223225915/https://www.aboutamazon.com/amazon-ergo",
+          "archived_at": "2026-12-23T22:59:15Z",
           "citationText": "Annonce officielle d'Amazon Ergo (Amazon-FMR/Ergo), modèle open-weight text-generation dépassant 3 470 likes sur Hugging Face : 1er décembre 2026 (Amazon, relevé du 1er janvier 2027). Source : https://www.aboutamazon.com/amazon-ergo via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Amazon Ergo : 1er décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Amazon, 1er janvier 2027)"
         },
@@ -1561,6 +1683,8 @@
           "sample": "annonce officielle",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
+          "archive_url": "https://web.archive.org/web/20261223223455/https://mistral.ai/news/mistral-5/",
+          "archived_at": "2026-12-23T22:34:55Z",
           "citationText": "Sortie de Mistral 5 Nano (95B / 7B actifs) et Mistral 5 Flash (422B / 24B actifs), co-développés avec NVIDIA : 17 décembre 2026 (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral 5 Nano et Flash : 17 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         },
@@ -1581,6 +1705,8 @@
           "sample": "annonce officielle",
           "country": "international",
           "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "archive_url": "https://web.archive.org/web/20261231211803/https://research.meta.ai/blog/muse-glimmer-1-5",
+          "archived_at": "2026-12-31T21:18:03Z",
           "citationText": "Annonce officielle de Meta Muse Glimmer 1.5 (30B, Apache 2.0), modèle multimodal agentique open-weight conçu pour l'exécution locale : 18 décembre 2026 (Meta AI, relevé du 1er janvier 2027). Source : https://research.meta.ai/blog/muse-glimmer-1-5 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Muse Glimmer 1.5 : 18 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         }
@@ -1608,6 +1734,8 @@
           "sample": "calcul sur dates officielles",
           "country": "États-Unis / international",
           "url": "https://openai.com/index/gpt-6-astra/",
+          "archive_url": "https://web.archive.org/web/20261224020214/https://openai.com/index/gpt-6-astra/",
+          "archived_at": "2026-12-24T02:02:14Z",
           "citationText": "Écart entre GPT-6.2 Astra/Sol (17 novembre 2026) et GPT-6.3 Astra (11 décembre 2026) : 24 jours (OpenAI, relevé du 1er janvier 2027). Source : https://openai.com/index/gpt-6-astra/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Famille GPT-6 : 24 jours](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (OpenAI, 1er janvier 2027)"
         },
@@ -1628,6 +1756,8 @@
           "sample": "calcul sur dates officielles",
           "country": "États-Unis / international",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "archive_url": "https://web.archive.org/web/20261229052728/https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "archived_at": "2026-12-29T05:27:28Z",
           "citationText": "Un an exact entre Gemini 3 et Gemini 4 Neon, mais 21 jours entre Gemini 4 Carbon et Neon : 365 jours (21 jours entre Carbon et Neon) (Google Blog, relevé du 1er janvier 2027). Source : https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemini 3 à Gemini 4 Neon : 365 jours (21 jours entre Carbon et Neon)](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google Blog, 1er janvier 2027)"
         },
@@ -1648,6 +1778,8 @@
           "sample": "calcul sur dates officielles",
           "country": "États-Unis / international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "archive_url": "https://web.archive.org/web/20261231161453/https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "archived_at": "2026-12-31T16:14:53Z",
           "citationText": "Écart entre Claude Opus 5 (24 juillet 2026) et Claude Opus 5.6 (21 décembre 2026) : 150 jours (Anthropic, relevé du 1er janvier 2027). Source : https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Opus 5 à Opus 5.6 : 150 jours](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 1er janvier 2027)"
         },
@@ -1668,6 +1800,8 @@
           "sample": "calcul sur dates officielles",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
+          "archive_url": "https://web.archive.org/web/20261223223455/https://mistral.ai/news/mistral-5/",
+          "archived_at": "2026-12-23T22:34:55Z",
           "citationText": "Écart entre la preview de Mistral Large 4 (6 octobre 2026) et Mistral 5 Nano/Flash (17 décembre 2026) : 72 jours (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Mistral Large 4 à Mistral 5 : 72 jours](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Mistral AI, 1er janvier 2027)"
         }
@@ -1695,6 +1829,8 @@
           "sample": "spécification officielle",
           "country": "États-Unis / international",
           "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "archive_url": "https://web.archive.org/web/20261225213600/https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "archived_at": "2026-12-25T21:36:00Z",
           "citationText": "Plus grande fenêtre de contexte annoncée sur un modèle open-weight en 2025 (Llama 4 Scout) : 10M tokens (Meta AI, relevé du 1er janvier 2027). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Llama 4 Scout : 10M tokens](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Meta AI, 1er janvier 2027)"
         },
@@ -1715,6 +1851,8 @@
           "sample": "documentation API officielle",
           "country": "international",
           "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "archive_url": "https://web.archive.org/web/20270101113300/https://api-docs.deepseek.com/quick_start/pricing/",
+          "archived_at": "2027-01-01T11:33:00Z",
           "citationText": "Standard de contexte devenu commun aux grandes sorties open-weight de fin 2026 (avec 384K en sortie max sur DeepSeek) : 1M tokens (DeepSeek API Docs, relevé du 1er janvier 2027). Source : https://api-docs.deepseek.com/quick_start/pricing/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Modèles majeurs fin 2026 : 1M tokens](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (DeepSeek API Docs, 1er janvier 2027)"
         },
@@ -1735,6 +1873,8 @@
           "sample": "carte modèle officielle",
           "country": "international",
           "url": "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
+          "archive_url": "https://web.archive.org/web/20260513031635/https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
+          "archived_at": "2026-05-13T03:16:35Z",
           "citationText": "Fenêtre de contexte des modèles compacts Gemma 4 (256K pour 12B à 31B, 128K pour E2B et E4B) : 256K tokens (Google DeepMind (Hugging Face), relevé du 1er janvier 2027). Source : https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Gemma 4 (12B, 26B-A4B, 31B) : 256K tokens](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Google DeepMind (Hugging Face), 1er janvier 2027)"
         }
