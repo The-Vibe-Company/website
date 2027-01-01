@@ -30,14 +30,14 @@ for (const locale of locales) {
     const input = file("history.csv");
     const csv = input.trimEnd().split("\n").map((line, i) => line + (
       !i ? ",archive_url,archived_at,archived_source" :
-      line.startsWith("prix-hist-47,") ? ",https://web.archive.org/web/20250901180204/https://docs.x.ai/docs/models/grok-2," + proof.archived_at + ",true" : ",,,"
+      line.startsWith("prix-hist-45,") ? ",https://web.archive.org/web/20250901180204/https://api-docs.deepseek.com/news/news250120/," + proof.archived_at + ",true" : ",,,"
     )).join("\n");
     const page = JSON.parse(build("prix-modeles-ia", locale, csv, file(locale + ".json")));
     const row = page.chapters.flatMap((c: { stats: unknown[] }) => c.stats)
-      .find((s: { id: string }) => s.id === "prix-hist-47");
+      .find((s: { id: string }) => s.id === "prix-hist-45");
     expect(row).toMatchObject({
       archived_at: proof.archived_at, archived_source: true,
-      url: "https://docs.x.ai/docs/models/grok-2", effectiveDate: "2024-12-12",
+      url: "https://api-docs.deepseek.com/news/news250120/", effectiveDate: "2025-01-20",
     });
     const html = render(<ArchiveLink row={row} fr={fr} />, locale);
     expect(html).toContain(fr ? ">source archivée<" : ">archived source<");
