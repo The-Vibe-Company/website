@@ -3,11 +3,12 @@
   "slug": "/en/data/open-weight-models",
   "alternate": "/fr/data/modeles-open-weight",
   "hub": "/en/data",
-  "title": "Open-weight AI models in late 2026: parameters, licenses & scores",
-  "seoTitle": "Open-Weight AI Models 2026: Licenses, Params & Scores",
-  "seoDescription": "Sourced comparison of late-2026 open-weight AI models: DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licenses, scores & API costs.",
-  "intro": "This page compares official specifications for leading open-weight AI models as of late 2026: total and active parameters, exact licenses, Artificial Analysis v5.1.1 scores, serverless API costs, and official GPU hardware requirements.",
-  "verifiedBadge": "Checked on December 28, 2026 and January 1, 2027, 35 data points from 23 primary sources",
+  "titleYearSource": "reading",
+  "title": "Open-weight AI models in {season}: parameters, licenses & scores",
+  "seoTitle": "Open-Weight AI Models {year}: Licenses, Params & Scores",
+  "seoDescription": "Sourced comparison of {seasonal} open-weight AI models: DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licenses, scores & API costs.",
+  "intro": "This page compares official specifications for leading open-weight AI models as of {season}: total and active parameters, exact licenses, Artificial Analysis v5.1.1 scores, serverless API costs, and official GPU hardware requirements.",
+  "verifiedBadge": "Checked on {days}, {count} data points from {sources} primary sources",
   "top6": [
     "ow-20",
     "ow-21",
@@ -20,7 +21,7 @@
     "title": "Verification method",
     "points": [
       "Every parameter count, exact license name, and GPU requirement comes directly from the official Hugging Face repository, LICENSE file, or lab launch post.",
-      "All intelligence scores come from the same version (Artificial Analysis Intelligence Index v5.1.1), checked on December 28, 2026 to avoid mixing index versions.",
+      "All intelligence scores come from the same version (Artificial Analysis Intelligence Index v5.1.1), checked on {days:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} to avoid mixing index versions.",
       "Models without publicly downloadable weights (such as MiniMax M4 or Qwen4-Max) or showing N/A on index v5.1.1 are recorded in rejected.md.",
       "Commercial thresholds in custom licenses (Mistral, GLM-5.4, Kimi K3.1 Pro, Llama 4) are verified directly inside each official license text.",
       "This page is re-verified monthly and upon every major open-weight release at the same URL."
@@ -68,8 +69,8 @@
   "signature": "Stan Girard, founder of The Vibe Company",
   "faq": [
     {
-      "q": "Which open-weight model holds the highest intelligence score in late 2026?",
-      "a": "On the Artificial Analysis Intelligence Index v5.1.1 as of December 28, 2026, Kimi K3.1 Pro leads at 43 points (2.8T parameters), followed by DeepSeek-V4.1-Flash at 40 points (552B), and Mistral 5 Flash and GLM-5.4 tied at 37 points."
+      "q": "Which open-weight model holds the highest intelligence score in {season}?",
+      "a": "On the Artificial Analysis Intelligence Index v5.1.1 as of {day:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro leads at 43 points (2.8T parameters), followed by DeepSeek-V4.1-Flash at 40 points (552B), and Mistral 5 Flash and GLM-5.4 tied at 37 points.{from:ow-01,ow-05}"
     },
     {
       "q": "Which major open-weight models use MIT or Apache 2.0 without commercial caps?",
@@ -80,8 +81,8 @@
       "a": "MIT and Apache 2.0 carry no revenue or user ceiling. Custom licenses from Meta (700M MAU), Z.ai ($1B MaaS revenue), Moonshot AI (100M MAU / $20M), and Mistral Ecosystem Open-Weight 5 add specific clauses for large hosters or platforms."
     },
     {
-      "q": "Can a high-scoring open-weight model run on a single GPU in late 2026?",
-      "a": "Yes: Mistral 5 Nano (95B total / 7B active, 34 points on the AA index) runs on a single NVIDIA Hopper GPU, Llama 4 Scout fits on one H100, gpt-oss-120b fits in 80 GB VRAM, and gpt-oss-20b fits in 16 GB in MXFP4."
+      "q": "Can a high-scoring open-weight model run on a single GPU in {season}?",
+      "a": "Yes: Mistral 5 Nano (95B total / 7B active, 34 points on the AA index) runs on a single NVIDIA Hopper GPU, Llama 4 Scout fits on one H100, gpt-oss-120b fits in 80 GB VRAM, and gpt-oss-20b fits in 16 GB in MXFP4.{from:ow-09,ow-24,ow-32,ow-33,ow-34}"
     },
     {
       "q": "Why is DeepSeek-V4.1-Flash so cheap to serve via API despite 552B total parameters?",
@@ -89,7 +90,7 @@
     },
     {
       "q": "Why are Gemma 4 and Llama 4 Maverick missing from the AA Intelligence Index chapter?",
-      "a": "As of December 28, 2026, their Artificial Analysis pages list N/A for index v5.1.1. Both remain covered in the parameters, license, and hardware chapters, and the omission is logged in rejected.md."
+      "a": "As of January 1, 2027, their Artificial Analysis pages list N/A for index v5.1.1. Both remain covered in the parameters, license, and hardware chapters, and the omission is logged in rejected.md."
     }
   ],
   "cta": {
@@ -128,7 +129,7 @@
       },
       {
         "url": "/en/data/ai-price-vs-intelligence",
-        "anchor": "late-2026 open-weight AI models",
+        "anchor": "{seasonal} open-weight AI models",
         "why": "explains Pareto performance of DeepSeek V4.1 and Mistral 5"
       },
       {
@@ -143,7 +144,7 @@
     {
       "id": "parameters-architecture",
       "question": "How many total and active parameters do open-weight models carry?",
-      "description": "Mixture-of-Experts (MoE) architectures dominate late-2026 open-weight models, spanning 35B to 2.8T total parameters with 3B to 104B active per token.",
+      "description": "Mixture-of-Experts (MoE) architectures dominate {seasonal} open-weight models, spanning 35B to 2.8T total parameters with 3B to 104B active per token.",
       "stats": [
         {
           "id": "ow-01",
@@ -592,8 +593,8 @@
     },
     {
       "id": "intelligence-benchmarks",
-      "question": "What intelligence scores do open-weight models reach in late 2026?",
-      "description": "Scores checked on December 28, 2026 on the Artificial Analysis Intelligence Index v5.1.1 (9 composite evaluations).",
+      "question": "What intelligence scores do open-weight models reach in {season}?",
+      "description": "Scores checked on {days} on the Artificial Analysis Intelligence Index v5.1.1 (9 composite evaluations).",
       "stats": [
         {
           "id": "ow-20",
@@ -605,7 +606,7 @@
           "valueOutput": 35,
           "unit": "points (AA index v5.1.1)",
           "label": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (35 tok/s)",
-          "note": "Highest score observed among open-weight models evaluated on AA Intelligence Index v5.1.1 as of December 28, 2026 (average cost per task: $4.55).",
+          "note": "Highest score observed among open-weight models evaluated on AA Intelligence Index v5.1.1 as of {day:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} (average cost per task: $4.55).",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -754,7 +755,7 @@
     {
       "id": "serverless-api-costs",
       "question": "How much does serverless API inference cost for open-weight models?",
-      "description": "Comparison of official per-million-token API rates (input / output) and average cost per Intelligence Index task in December 2026.",
+      "description": "Comparison of official per-million-token API rates (input / output) and average cost per Intelligence Index task in {month}.",
       "stats": [
         {
           "id": "ow-27",
@@ -766,7 +767,7 @@
           "valueOutput": 0.36,
           "unit": "$ / 1M tokens (input / output)",
           "label": "Observed serverless API pricing for Qwen4-35B-A3B: $0.06 input and $0.36 output per million tokens",
-          "note": "Yields an average cost of $0.24 per Artificial Analysis Intelligence Index task, the lowest in this late-2026 comparison.",
+          "note": "Yields an average cost of $0.24 per Artificial Analysis Intelligence Index task, the lowest in this {seasonal} comparison.",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",

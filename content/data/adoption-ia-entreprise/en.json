@@ -3,11 +3,12 @@
   "slug": "/en/data/enterprise-ai-adoption",
   "alternate": "/fr/data/adoption-ia-entreprise",
   "hub": "/en/data",
+  "titleYearSource": "study",
   "title": "Enterprise AI adoption: France, Europe and global figures",
-  "seoTitle": "Enterprise AI adoption in 2026: EU, France & global data",
-  "seoDescription": "{count} verified figures on enterprise AI adoption in 2026: Eurostat and Insee rates, SME vs large-firm gaps, AI agents in production, barriers and productivity.",
+  "seoTitle": "Enterprise AI adoption in {year}: EU, France & global data",
+  "seoDescription": "{count} verified figures on enterprise AI adoption in {year}: Eurostat and Insee rates, SME vs large-firm gaps, AI agents in production, barriers and productivity.",
   "intro": "This page brings together {count} public statistics checked on {days} on enterprise AI adoption across France, the European Union and the OECD: adoption rates by country, company size and industry, production use cases and AI agents, reported barriers and measured productivity gains. Every figure links to its official primary source.",
-  "verifiedBadge": "Checked on January 1, 2027, 12 primary sources",
+  "verifiedBadge": "Checked on {days}, {sources} primary sources",
   "top6": [
     "adopt-01",
     "adopt-02",
@@ -20,7 +21,7 @@
     "title": "Verification method",
     "points": [
       "Every figure comes from an official primary source: Eurostat (news release and isoc_e_aits dataset), Insee, France Num (DGE), OECD, Stanford HAI, Bpifrance, Deloitte, OpenAI or Anthropic.",
-      "Every origin URL was reopened and verified on December 28, 2026 to check the exact figure, statistical scope and reference year.",
+      "Every origin URL was reopened and verified {eitherDay} to check the exact figure, statistical scope and reference year.",
       "Figures from secondary aggregators or paywalled reports are excluded and logged in rejected.md.",
       "Survey scopes (enterprises with 10+ employees, French VSEs/SMEs, EMEA executives) are stated explicitly on each entry to prevent misleading comparisons.",
       "The page is re-checked every month and updated on the same URL whenever Eurostat, Insee, France Num or Stanford HAI publish a new edition."
@@ -818,6 +819,7 @@
           "note": "Unlike cloud computing where smaller firms are expected to close the gap by 2030, the OECD projects the AI size divide to persist.",
           "source": "OECD (Digital Economy and Society Outlook 2026)",
           "year": "2026",
+          "forecast": true,
           "checkedAt": "2027-01-01",
           "sample": "OECD projections across member economies",
           "country": "OECD member countries",

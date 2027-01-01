@@ -221,9 +221,17 @@ export const longDate = (iso: string, fr: boolean) =>
 export const longMonth = (iso: string, fr: boolean) =>
   longDate(iso, fr).replace(fr ? /^\S+ / : / \d+,/, "");
 
-/** "28, 30 et 31", "28, 30 and 31". */
-const series = (items: string[], fr: boolean) =>
-  [items.slice(0, -1).join(", "), ...items.slice(-1)].filter(Boolean).join(fr ? " et " : " and ");
+/** "28, 30 et 31", "28, 30 and 31", or with another word before the last one. */
+const series = (items: string[], fr: boolean, link = fr ? " et " : " and ") =>
+  [items.slice(0, -1).join(", "), ...items.slice(-1)].filter(Boolean).join(link);
+
+/** Each of some days once, in order, month by month. */
+function byMonth(days: string[]) {
+  const sorted = [...new Set(days)].sort();
+  return [...new Set(sorted.map((day) => day.slice(0, 7)))].map((month) =>
+    sorted.filter((day) => day.startsWith(month)),
+  );
+}
 
 /**
  * Some days as a sentence lists them, once each and month by month: "le 1er janvier
@@ -232,11 +240,29 @@ const series = (items: string[], fr: boolean) =>
  * and 30, 2026".
  */
 export function dayList(days: string[], fr: boolean) {
-  const sorted = [...new Set(days)].sort();
-  const months = [...new Set(sorted.map((day) => day.slice(0, 7)))].map((month) => {
-    const dates = sorted.filter((day) => day.startsWith(month)).map((day) => longDate(day, fr));
+  const months = byMonth(days).map((some) => {
+    const dates = some.map((day) => longDate(day, fr));
     const numbers = dates.map((date) => /\d+(?:er)?/.exec(date)![0]);
     return dates.at(-1)!.replace(numbers.at(-1)!, series(numbers, fr));
   });
-  return (fr ? (sorted.length > 1 ? "les " : "le ") : "") + series(months, fr);
+  return (fr ? (new Set(days).size > 1 ? "les " : "le ") : "") + series(months, fr);
+}
+
+/**
+ * The same days for what happened on one of them, as each address is opened on a single
+ * day: "le 28, le 30 ou le 31 décembre 2026, ou le 1er janvier 2027", "on December 28, 30
+ * or 31, 2026, or on January 1, 2027". English has its "on" in, which comes back.
+ */
+export function dayChoice(days: string[], fr: boolean) {
+  const or = fr ? " ou " : " or ";
+  const months = byMonth(days);
+  const said = months.map((some) => {
+    const dates = some.map((day) => longDate(day, fr));
+    const numbers = dates.map((date) => (fr ? "le " : "") + /\d+(?:er)?/.exec(date)![0]);
+    const last = dates.at(-1)!;
+    return fr
+      ? last.replace(/^\S+/, series(numbers, fr, or))
+      : `on ${last.replace(/\d+/, series(numbers, fr, or))}`;
+  });
+  return series(said, fr, months.some(({ length }) => length > 1) ? `,${or}` : or);
 }

@@ -3,11 +3,12 @@
   "slug": "/en/data/ai-price-vs-intelligence",
   "alternate": "/fr/data/prix-intelligence-ia",
   "hub": "/en/data",
+  "titleYearSource": "reading",
   "title": "AI price vs intelligence: Pareto frontier of AI models",
-  "seoTitle": "AI Price vs Intelligence: LLM Pareto Frontier 2026",
+  "seoTitle": "AI Price vs Intelligence: LLM Pareto Frontier {year}",
   "seoDescription": "AI price vs intelligence in {month}: official API cost blended 3:1 against the Artificial Analysis Intelligence Index, with the Pareto frontier. Checked.",
   "intro": "This page pairs the official API price of {count} AI models with their score on the Artificial Analysis Intelligence Index v5.1.1, checked on {days}. The cost used is the 3:1 blended price, computed from the official prices with the formula (3 x input price + output price) / 4, per million tokens. A model sits on the Pareto frontier if no other compared model is both cheaper on the blended cost and higher scoring on the index. Each row cites the provider pricing page and the Artificial Analysis model page.",
-  "verifiedBadge": "Checked on January 1, 2027, 18 paired models from 27 source pages",
+  "verifiedBadge": "Checked on {days}, {count} paired models from {sources} source pages",
   "top6": [
     "pareto-01",
     "pareto-04",
@@ -20,7 +21,7 @@
     "title": "Verification method",
     "points": [
       "Every price comes from the provider's official pricing page, never from a third-party article, and every intelligence score comes from the model page on Artificial Analysis.",
-      "Every origin URL was reopened on December 28, 2026, and the price, unit, conditions, score and configuration were compared word for word.",
+      "Every origin URL was reopened {eitherDay}, and the price, unit, conditions, score and configuration were compared word for word.",
       "The 3:1 blended cost follows the Artificial Analysis 3:1 input/output ratio: (3 x input price + output price) / 4, per million tokens, computed only from verified official prices.",
       "API prices are Standard rates per million tokens, unless stated otherwise. For DeepSeek V4.1 Flash, the off-peak rate is used, as on the AI model pricing page.",
       "Pareto frontier: a model is on it if no other compared model is both cheaper on the 3:1 blended cost and higher on the Artificial Analysis Intelligence Index v5.1.1. The paretoFrontierWeak field applies the weak definition, where an equal cost is enough to dominate.",
@@ -71,8 +72,8 @@
   "signature": "Stan Girard, founder of The Vibe Company",
   "faq": [
     {
-      "q": "Which AI model offers the best price to intelligence ratio in December 2026?",
-      "a": "There is no single winner: 7 models form the Pareto frontier, from cheapest to most intelligent: Claude Haiku 5.5 ($0.20, 34), DeepSeek V4.1 Flash ($0.2625, 40), Kimi K3.2 Flash ($0.525, 44), GPT-6.1 Terra ($2.00, 47), Gemini Helium ($3.00, 55), Claude Sonnet 5.6 ($4.00, 59), and Claude Opus 5.6 ($8.00, 65) (3:1 blended cost per million tokens, Artificial Analysis Intelligence Index v5.1.1 points). The choice depends on the intelligence level required and the budget."
+      "q": "Which AI model offers the best price to intelligence ratio in {month}?",
+      "a": "There is no single winner: {frontier} models form the Pareto frontier, from cheapest to most intelligent: Claude Haiku 5.5 ($0.20, 34), DeepSeek V4.1 Flash ($0.2625, 40), Kimi K3.2 Flash ($0.525, 44), GPT-6.1 Terra ($2.00, 47), Gemini Helium ($3.00, 55), Claude Sonnet 5.6 ($4.00, 59), and Claude Opus 5.6 ($8.00, 65) (3:1 blended cost per million tokens, Artificial Analysis Intelligence Index v5.1.1 points). The choice depends on the intelligence level required and the budget.{from:pareto-01,pareto-04,pareto-06,pareto-10,pareto-11,pareto-13,pareto-16}"
     },
     {
       "q": "How is the 3:1 blended cost calculated?",
@@ -80,7 +81,7 @@
     },
     {
       "q": "What is the price and intelligence Pareto frontier?",
-      "a": "It is the set of models that no other model dominates, meaning no other model achieves an equal or higher Artificial Analysis Intelligence Index score at an equal or lower 3:1 blended cost (with at least one dimension strictly better). The 7 frontier models represent the optimal trade-off at each budget tier."
+      "a": "It is the set of models that no other model dominates, meaning no other model achieves an equal or higher Artificial Analysis Intelligence Index score at an equal or lower 3:1 blended cost (with at least one dimension strictly better). The {frontier} frontier models represent the optimal trade-off at each budget tier."
     },
     {
       "q": "Which is the most intelligent model and how much does its API cost?",

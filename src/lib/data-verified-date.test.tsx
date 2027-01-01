@@ -2,9 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 
 import sitemap from "@/app/sitemap";
-import { iso } from "@/components/data/figures";
 import { Fig } from "@/components/data/parts";
-import { calendarDate, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
+import { calendarDate, dayChoice, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
 import {
   dataFor,
   dataSchemas,
@@ -16,6 +15,7 @@ import {
   type Dataset,
   type Stat,
 } from "./data-hub";
+import { releasesOf } from "./data-live";
 import { reader } from "./data-reader";
 import { band, body, decoded, locales, render } from "./data-test-kit";
 import { absoluteUrl } from "./site";
@@ -104,6 +104,24 @@ describe("verified date", () => {
     expect([true, false].map((fr) => longMonth("2027-01-01", fr))).toEqual([
       "janvier 2027",
       "January 2027",
+    ]);
+  });
+
+  test("is one of those a page may have been opened on", () => {
+    const either = (...days: string[]) => [dayChoice(days, true), dayChoice(days, false)];
+    expect(either("2027-01-01", "2027-01-01")).toEqual(["le 1er janvier 2027", "on January 1, 2027"]);
+    expect(either("2026-12-30", "2026-12-28")).toEqual([
+      "le 28 ou le 30 décembre 2026",
+      "on December 28 or 30, 2026",
+    ]);
+    expect(either("2026-12-31", "2027-01-01")).toEqual([
+      "le 31 décembre 2026 ou le 1er janvier 2027",
+      "on December 31, 2026 or on January 1, 2027",
+    ]);
+    // As the pricing page wrote it by hand.
+    expect(either("2027-01-01", "2026-12-31", "2026-12-30", "2026-12-28")).toEqual([
+      "le 28, le 30 ou le 31 décembre 2026, ou le 1er janvier 2027",
+      "on December 28, 30 or 31, 2026, or on January 1, 2027",
     ]);
   });
 
@@ -401,9 +419,9 @@ for (const locale of locales)
   test(`${locale}: the last release is set large, its full stop beside its month`, () => {
     const { hub, datasets } = dataFor(locale);
     const releases = datasets.find((data) =>
-      data.chapters.some(({ stats }) => stats.some(({ id }) => id === "rel-19")),
+      data.chapters.some(({ stats }) => stats.some(({ kind }) => kind === "release")),
     )!;
-    const expected = calendarDate(iso(reader(releases).row("rel-19")), locale === "fr");
+    const expected = calendarDate(releasesOf(releases)[0].day, locale === "fr");
     for (const { slug } of [hub, releases]) {
       // In mono a full stop takes a cell of its own: it carries a mark to close up.
       const large = render(body(slug, locale), locale)

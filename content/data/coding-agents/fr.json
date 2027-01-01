@@ -3,11 +3,12 @@
   "slug": "/fr/data/coding-agents",
   "alternate": "/en/data/coding-agents",
   "hub": "/fr/data",
+  "titleYearSource": "reading",
   "title": "Coding agents IA : prix, benchmarks et adoption",
-  "seoTitle": "Coding agents IA en 2026 : prix, benchmarks, adoption",
-  "seoDescription": "Données 2026 sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",
+  "seoTitle": "Coding agents IA en {year} : prix, benchmarks, adoption",
+  "seoDescription": "Données {year} sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",
   "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées {days} : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
-  "verifiedBadge": "Vérifié le 1er janvier 2027, 21 sources primaires",
+  "verifiedBadge": "Vérifié {days}, {sources} sources primaires",
   "top6": [
     "coding-06",
     "coding-01",
@@ -20,7 +21,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque chiffre vient d'une page officielle : page tarifaire de l'éditeur, dépôt GitHub, classement de benchmark ou publication de l'organisme qui a mené l'étude.",
-      "Chaque URL d'origine a été rouverte le 28 ou le 30 décembre 2026, et le chiffre, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le chiffre, l'unité et les conditions ont été comparés mot pour mot.",
       "Un chiffre absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix sont ceux affichés par chaque éditeur, en dollars US ou en euros, sans conversion.",
       "Les scores de benchmark dépendent de l'agent utilisé autant que du modèle : chaque score cite le couple modèle et agent.",
@@ -72,19 +73,19 @@
   "faq": [
     {
       "q": "Combien coûte Claude Code ?",
-      "a": "Claude Code est inclus dans toutes les offres Claude payantes. Selon claude.com/pricing consulté le 28 décembre 2026, Claude Pro coûte 17 $ par mois en annuel (200 $ facturés d'avance) ou 20 $ en mensuel, Claude Max 100 $ par mois et Claude Ultra 200 $ par mois."
+      "a": "Claude Code est inclus dans toutes les offres Claude payantes. Selon claude.com/pricing consulté {days:coding-01,coding-02,coding-03}, Claude Pro coûte 17 $ par mois en annuel (200 $ facturés d'avance) ou 20 $ en mensuel, Claude Max 100 $ par mois et Claude Ultra 200 $ par mois."
     },
     {
       "q": "Combien coûte Codex ?",
-      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. Aux États-Unis, sur la page tarifaire Codex consultée le 28 décembre 2026, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel."
+      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée {days:coding-40,coding-41}. Aux États-Unis, sur la page tarifaire Codex consultée {days:en/coding-04,en/coding-05}, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel.{from:coding-15}"
     },
     {
       "q": "Combien coûte GitHub Copilot ?",
-      "a": "Sur la page des offres GitHub Copilot consultée le 28 décembre 2026, Copilot Pro coûte 10 $ par mois, Pro+ 39 $ et Max 100 $. Pour les organisations, Copilot Business coûte 19 $ par siège attribué et par mois, et Copilot Enterprise 39 $."
+      "a": "Sur la page des offres GitHub Copilot consultée {days:coding-06,coding-07,coding-08,coding-16,coding-17}, Copilot Pro coûte 10 $ par mois, Pro+ 39 $ et Max 100 $. Pour les organisations, Copilot Business coûte 19 $ par siège attribué et par mois, et Copilot Enterprise 39 $."
     },
     {
       "q": "Quel coding agent est en tête de Terminal-Bench ?",
-      "a": "Sur le classement Terminal-Bench 4.1 consulté le 28 décembre 2026, Copilot Fusion avec l'agent GitHub Copilot est premier avec 71,2 % de résolution, devant Claude Opus 5.6 avec Claude Code (70,3 %) et Claude Sonnet 5.6 avec Claude Code (69,4 %)."
+      "a": "Sur le classement Terminal-Bench 4.1 consulté {days:coding-23,coding-24,coding-25}, Copilot Fusion avec l'agent GitHub Copilot est premier avec 71,2 % de résolution, devant Claude Opus 5.6 avec Claude Code (70,3 %) et Claude Sonnet 5.6 avec Claude Code (69,4 %)."
     },
     {
       "q": "Quels coding agents les développeurs utilisent-ils le plus ?",
@@ -92,7 +93,7 @@
     },
     {
       "q": "Que sont devenus les prix de Cursor et de Windsurf (Grok Build, Devin) ?",
-      "a": "Le 28 décembre 2026, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine. Grok Build (ex-Cursor) figure maintenant sous The X Subscription, et les prix de Windsurf restent écartés."
+      "a": "Le 1er janvier 2027, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine. Grok Build (ex-Cursor) figure maintenant sous The X Subscription, et les prix de Windsurf restent écartés."
     }
   ],
   "cta": {

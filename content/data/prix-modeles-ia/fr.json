@@ -3,11 +3,12 @@
   "slug": "/fr/data/prix-modeles-ia",
   "alternate": "/en/data/ai-model-pricing",
   "hub": "/fr/data",
+  "titleYearSource": "reading",
   "title": "Prix des modèles IA : API et abonnements comparés",
-  "seoTitle": "Prix des modèles IA en 2026 : API et abonnements comparés",
+  "seoTitle": "Prix des modèles IA en {year} : API et abonnements comparés",
   "seoDescription": "Prix officiels des modèles IA en {month:current} : API par million de tokens, abonnements ChatGPT, Claude, Gemini, offres équipe et coding. Sources vérifiées.",
-  "intro": "Cette page réunit les prix publics des principaux modèles d'IA. Les prix actuels ont été relevés {days:current} sur les pages tarifaires, pages d'aide et annonces officielles d'OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity et GitHub. L'historique des prix API remonte à mars 2023. Chaque prix indique sa source, et chaque source a été rouverte et vérifiée avant publication. Les prix sont affichés dans la devise publiée par le fournisseur, en dollars US ou en euros : les prix grand public en euros sont TTC, les autres hors taxes quand la source l'indique.",
-  "verifiedBadge": "Vérifié les 31 décembre 2026 et 1er janvier 2027, 67 pages officielles",
+  "intro": "Cette page réunit les prix publics des principaux modèles d'IA. Les prix actuels ont été relevés {days:current} sur les pages tarifaires, pages d'aide et annonces officielles d'OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity et GitHub. L'historique des prix API remonte à {historyMonth}. Chaque prix indique sa source, et chaque source a été rouverte et vérifiée avant publication. Les prix sont affichés dans la devise publiée par le fournisseur, en dollars US ou en euros : les prix grand public en euros sont TTC, les autres hors taxes quand la source l'indique.",
+  "verifiedBadge": "Vérifié {days}, {sources} pages officielles",
   "top6": [
     "prix-01",
     "prix-03",
@@ -20,7 +21,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque prix vient d'une page officielle du fournisseur, jamais d'un article tiers.",
-      "Chaque URL d'origine a été rouverte le 28, le 30 ou le 31 décembre 2026, ou le 1er janvier 2027, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
       "Un prix absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix API sont des tarifs Standard par million de tokens, sauf mention contraire (Batch, heures creuses, tarif Short).",
       "Les prix sont ceux affichés par chaque fournisseur, en dollars US ou en euros, sans conversion.",
@@ -127,23 +128,23 @@
   "faq": [
     {
       "q": "Quel est le prix de l'API GPT-6.3 Astra ?",
-      "a": "Sur la page tarifaire d'OpenAI consultée le 28 décembre 2026, gpt-6.3-astra coûte 8 $ par million de tokens en entrée et 40 $ par million de tokens en sortie au tarif Standard Short. En Batch, le prix descend à 4 $ et 20 $."
+      "a": "Sur la page tarifaire d'OpenAI consultée {days:prix-01,prix-18}, gpt-6.3-astra coûte 8 $ par million de tokens en entrée et 40 $ par million de tokens en sortie au tarif Standard Short. En Batch, le prix descend à 4 $ et 20 $."
     },
     {
       "q": "Quel est le prix de l'API Claude Opus 5.6 ?",
-      "a": "Anthropic affiche 4 $ par million de tokens en entrée et 20 $ par million de tokens en sortie pour Claude Opus 5.6, au tarif de base, page consultée le 28 décembre 2026."
+      "a": "Anthropic affiche 4 $ par million de tokens en entrée et 20 $ par million de tokens en sortie pour Claude Opus 5.6, au tarif de base, page consultée {days:prix-03}."
     },
     {
       "q": "Combien coûte ChatGPT Plus ?",
-      "a": "ChatGPT Plus coûte 23 € TTC par mois en France, selon la page des tarifs ChatGPT consultée le 30 décembre 2026. ChatGPT Go coûte 8 € TTC et ChatGPT Pro démarre à 103 € TTC par mois. Aux États-Unis, ChatGPT Plus coûte 20 $ par mois, ChatGPT Go 8 $ et ChatGPT Pro à partir de 100 $, selon chatgpt.com/pricing consulté le 28 décembre 2026."
+      "a": "ChatGPT Plus coûte 23 € TTC par mois en France, selon la page des tarifs ChatGPT consultée {days:prix-21,prix-22,prix-23}. ChatGPT Go coûte 8 € TTC et ChatGPT Pro démarre à 103 € TTC par mois. Aux États-Unis, ChatGPT Plus coûte 20 $ par mois, ChatGPT Go 8 $ et ChatGPT Pro à partir de 100 $, selon chatgpt.com/pricing consulté {days:en/prix-21,en/prix-22,en/prix-23}."
     },
     {
       "q": "Combien coûte Claude Pro ?",
-      "a": "Claude Pro coûte 17 $ par mois avec l'abonnement annuel (200 $ facturés d'avance) et 20 $ par mois en facturation mensuelle, selon claude.com/pricing consulté le 28 décembre 2026."
+      "a": "Claude Pro coûte 17 $ par mois avec l'abonnement annuel (200 $ facturés d'avance) et 20 $ par mois en facturation mensuelle, selon claude.com/pricing consulté {days:prix-24}."
     },
     {
       "q": "Quel modèle d'IA est le moins cher en API ?",
-      "a": "Parmi les prix relevés le 28 décembre 2026, gpt-6-luna et Claude Haiku 5.5 (prompts jusqu'à 100 000 tokens) sont à 0,10 $ en entrée et 0,50 $ en sortie par million de tokens. DeepSeek facture deepseek-flash 0,15 $ en entrée (cache miss) et 0,60 $ en sortie en heures creuses."
+      "a": "Parmi les prix relevés {days:prix-10,prix-12,prix-16}, gpt-6-luna et Claude Haiku 5.5 (prompts jusqu'à 100 000 tokens) sont à 0,10 $ en entrée et 0,50 $ en sortie par million de tokens. DeepSeek facture deepseek-flash 0,15 $ en entrée (cache miss) et 0,60 $ en sortie en heures creuses."
     },
     {
       "q": "Les prix sont-ils en euros ?",

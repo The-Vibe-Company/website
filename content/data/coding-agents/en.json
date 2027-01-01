@@ -3,11 +3,12 @@
   "slug": "/en/data/coding-agents",
   "alternate": "/fr/data/coding-agents",
   "hub": "/en/data",
+  "titleYearSource": "reading",
   "title": "AI coding agents: prices, benchmarks and adoption",
-  "seoTitle": "AI Coding Agents 2026: Prices, Benchmarks, Adoption",
-  "seoDescription": "2026 data on AI coding agents: Claude Code, Codex, Copilot and Devin prices, Terminal-Bench and SWE-bench scores, and developer adoption. Checked sources.",
+  "seoTitle": "AI Coding Agents {year}: Prices, Benchmarks, Adoption",
+  "seoDescription": "{year} data on AI coding agents: Claude Code, Codex, Copilot and Devin prices, Terminal-Bench and SWE-bench scores, and developer adoption. Checked sources.",
   "intro": "This page gathers public data on AI coding agents, checked on {days}: individual and team plan prices, GitHub following of open-source agents, Terminal-Bench and SWE-bench scores, and developer adoption studies. Each figure shows its source, and each source was reopened and checked before publication.",
-  "verifiedBadge": "Checked on January 1, 2027, 20 primary sources",
+  "verifiedBadge": "Checked on {days}, {sources} primary sources",
   "top6": [
     "coding-06",
     "coding-01",
@@ -20,7 +21,7 @@
     "title": "Verification method",
     "points": [
       "Each figure comes from an official page: the vendor's pricing page, a GitHub repository, a benchmark leaderboard, or the publication of the organization that ran the study.",
-      "Each origin URL was reopened on December 28 or 30, 2026, and the figure, unit and conditions were compared word for word.",
+      "Each origin URL was reopened {eitherDay}, and the figure, unit and conditions were compared word for word.",
       "A figure missing from the origin page, or whose page redirects elsewhere, is dropped and logged.",
       "Prices are the ones each vendor displays, in US dollars or euros, with no currency conversion.",
       "Benchmark scores depend on the agent as much as on the model, so each score names the model and agent pair.",
@@ -71,19 +72,19 @@
   "faq": [
     {
       "q": "How much does Claude Code cost?",
-      "a": "Claude Code is included in all paid Claude plans. According to claude.com/pricing checked on December 28, 2026, Claude Pro costs $17 per month billed annually ($200 billed up front) or $20 billed monthly, Claude Max $100 per month and Claude Ultra $200 per month."
+      "a": "Claude Code is included in all paid Claude plans. According to claude.com/pricing checked on {days:coding-01,coding-02,coding-03}, Claude Pro costs $17 per month billed annually ($200 billed up front) or $20 billed monthly, Claude Max $100 per month and Claude Ultra $200 per month."
     },
     {
       "q": "How much does Codex cost?",
-      "a": "Codex is included in ChatGPT plans. On the Codex pricing page checked on December 30, 2026, ChatGPT Free ($0) and ChatGPT Go ($8 per month) include Codex in the desktop app, ChatGPT Plus costs $20 per month and ChatGPT Pro starts at $100 per month. ChatGPT Business costs $20 per user per month billed annually, $25 billed monthly."
+      "a": "Codex is included in ChatGPT plans. On the Codex pricing page checked on {days:coding-40,coding-41,coding-04,coding-05,coding-15}, ChatGPT Free ($0) and ChatGPT Go ($8 per month) include Codex in the desktop app, ChatGPT Plus costs $20 per month and ChatGPT Pro starts at $100 per month. ChatGPT Business costs $20 per user per month billed annually, $25 billed monthly."
     },
     {
       "q": "How much does GitHub Copilot cost?",
-      "a": "On the GitHub Copilot plans page checked on December 28, 2026, Copilot Pro costs $10 per month, Pro+ $39 and Max $100. For organizations, Copilot Business costs $19 per granted seat per month, and Copilot Enterprise $39."
+      "a": "On the GitHub Copilot plans page checked on {days:coding-06,coding-07,coding-08,coding-16,coding-17}, Copilot Pro costs $10 per month, Pro+ $39 and Max $100. For organizations, Copilot Business costs $19 per granted seat per month, and Copilot Enterprise $39."
     },
     {
       "q": "Which coding agent leads Terminal-Bench?",
-      "a": "On the Terminal-Bench 4.1 leaderboard checked on December 28, 2026, Copilot Fusion with the GitHub Copilot agent ranks first with a 71.2% resolution rate, ahead of Claude Opus 5.6 with Claude Code (70.3%) and Claude Sonnet 5.6 with Claude Code (69.4%)."
+      "a": "On the Terminal-Bench 4.1 leaderboard checked on {days:coding-23,coding-24,coding-25}, Copilot Fusion with the GitHub Copilot agent ranks first with a 71.2% resolution rate, ahead of Claude Opus 5.6 with Claude Code (70.3%) and Claude Sonnet 5.6 with Claude Code (69.4%)."
     },
     {
       "q": "Which coding agents do developers use most?",
@@ -91,7 +92,7 @@
     },
     {
       "q": "What happened to Cursor and Windsurf prices (Grok Build, Devin)?",
-      "a": "On December 28, 2026, cursor.com/pricing redirects to grok.com/pricing and windsurf.com/pricing redirects to devin.ai/pricing. Cursor and Windsurf prices are no longer readable on their origin URL. Grok Build (formerly Cursor) is now listed under The X Subscription, and Windsurf prices are still left out."
+      "a": "On January 1, 2027, cursor.com/pricing redirects to grok.com/pricing and windsurf.com/pricing redirects to devin.ai/pricing. Cursor and Windsurf prices are no longer readable on their origin URL. Grok Build (formerly Cursor) is now listed under The X Subscription, and Windsurf prices are still left out."
     }
   ],
   "cta": {

@@ -3,11 +3,12 @@
   "slug": "/en/data/ai-model-releases",
   "alternate": "/fr/data/sorties-modeles-ia",
   "hub": "/en/data",
-  "title": "AI model releases 2019-2026: verified timeline and cadence",
-  "seoTitle": "AI Model Releases 2019-2026: Verified Timeline & Cadence",
-  "seoDescription": "Verified timeline of major AI model releases from 2019 to 2026: official launch dates from OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI, and cadence.",
-  "intro": "This page tracks official release dates for major frontier and open-weight AI models between February 2019 and December 2026, checked across primary lab announcements: on {days:2025-2026} for the releases of 2025 and 2026{then:2019-2024} for those of 2019 to 2024.",
-  "verifiedBadge": "Checked on December 31, 2026 and January 1, 2027, 73 milestones from 68 primary sources",
+  "titleYearSource": "release",
+  "title": "AI model releases {firstYear}-{year}: verified timeline and cadence",
+  "seoTitle": "AI Model Releases: Latest Dates (Updated {month})",
+  "seoDescription": "Latest AI model releases: {newest}. Official launch dates and cadence since {firstYear}.",
+  "intro": "This page tracks official release dates for major frontier and open-weight AI models between {firstMonth} and {lastMonth}, checked across primary lab announcements: on {days:2025-} for the releases of {recentYears}{then:-2024} for those of {historyYears}.",
+  "verifiedBadge": "Checked on {days}, {count} milestones from {sources} primary sources",
   "top6": [
     "rel-19",
     "rel-18",
@@ -20,7 +21,7 @@
     "title": "Verification method",
     "points": [
       "Every release date comes from the lab's official blog post, research paper, API documentation, or Hugging Face model card, never from a secondary aggregator.",
-      "Every origin URL was reopened on December 28, 30 or 31, 2026 to verify the exact date, model name, context window, and announced modalities.",
+      "Every origin URL was reopened {eitherDay} to verify the exact date, model name, context window, and announced modalities.",
       "Release cadence intervals in days are calculated strictly from official publication dates verified on primary pages.",
       "Models lacking an exact day-level release date on a primary source are excluded or restricted to dated milestones and logged in rejected.md.",
       "This page is updated on each major launch and re-verified monthly at the same URL."
@@ -121,8 +122,8 @@
   "signature": "Stan Girard, founder of The Vibe Company",
   "faq": [
     {
-      "q": "What is the latest frontier AI model released in 2026?",
-      "a": "As of December 28, 2026, the latest major release is Claude Opus 5.6 and Claude Sonnet 5.6 on December 21, 2026, four days after Mistral 5 Nano and Flash (December 17) and ten days after GPT-6.3 Astra (December 11)."
+      "q": "What is the latest frontier AI model released in {latestYear}?",
+      "a": "As of {day}, the latest major release is {latest} on {latestDay}, {after:1} and {after:2}."
     },
     {
       "q": "How frequently are leading labs shipping major updates?",

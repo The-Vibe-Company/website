@@ -3,11 +3,12 @@
   "slug": "/fr/data/modeles-open-weight",
   "alternate": "/en/data/open-weight-models",
   "hub": "/fr/data",
-  "title": "Modèles IA open-weight fin 2026 : paramètres, licences et scores",
-  "seoTitle": "Modèles IA open-weight 2026 : licences, paramètres, scores",
-  "seoDescription": "Comparatif sourcé des modèles IA open-weight fin 2026 : DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licences et coûts API.",
-  "intro": "Cette page compare les caractéristiques officielles des principaux modèles IA open-weight disponibles fin 2026 : paramètres totaux et actifs, licences exactes, scores Artificial Analysis v5.1.1, coûts API serverless et matériel GPU requis.",
-  "verifiedBadge": "Vérifié les 28 décembre 2026 et 1er janvier 2027, 35 données sur 23 sources primaires",
+  "titleYearSource": "reading",
+  "title": "Modèles IA open-weight {season} : paramètres, licences et scores",
+  "seoTitle": "Modèles IA open-weight {year} : licences, paramètres, scores",
+  "seoDescription": "Comparatif sourcé des modèles IA open-weight {season} : DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licences et coûts API.",
+  "intro": "Cette page compare les caractéristiques officielles des principaux modèles IA open-weight disponibles {season} : paramètres totaux et actifs, licences exactes, scores Artificial Analysis v5.1.1, coûts API serverless et matériel GPU requis.",
+  "verifiedBadge": "Vérifié {days}, {count} données sur {sources} sources primaires",
   "top6": [
     "ow-20",
     "ow-21",
@@ -20,7 +21,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque nombre de paramètres, licence exacte et exigence GPU provient directement du dépôt Hugging Face officiel, du fichier LICENSE ou du billet d'annonce du laboratoire.",
-      "Les scores d'intelligence proviennent tous de la même version (Artificial Analysis Intelligence Index v5.1.1), relevée le 28 décembre 2026 afin d'éviter tout mélange de versions d'indice.",
+      "Les scores d'intelligence proviennent tous de la même version (Artificial Analysis Intelligence Index v5.1.1), relevée {days:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} afin d'éviter tout mélange de versions d'indice.",
       "Les modèles sans poids publics téléchargeables (comme MiniMax M4 ou Qwen4-Max) ou affichant N/A sur l'indice v5.1.1 sont consignés dans rejected.md.",
       "Les conditions commerciales des licences personnalisées (Mistral, GLM-5.4, Kimi K3.1 Pro, Llama 4) sont vérifiées directement dans les textes de licence officiels.",
       "La page est revérifiée chaque mois et à chaque publication open-weight majeure sur la même URL."
@@ -68,8 +69,8 @@
   "signature": "Stan Girard, fondateur de The Vibe Company",
   "faq": [
     {
-      "q": "Quel modèle open-weight obtient le meilleur score d'intelligence fin 2026 ?",
-      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 au 28 décembre 2026, Kimi K3.1 Pro atteint 43 points (2,8T paramètres), suivi de DeepSeek-V4.1-Flash à 40 points (552B) puis Mistral 5 Flash et GLM-5.4 à 37 points."
+      "q": "Quel modèle open-weight obtient le meilleur score d'intelligence {season} ?",
+      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 au {day:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro atteint 43 points (2,8T paramètres), suivi de DeepSeek-V4.1-Flash à 40 points (552B) puis Mistral 5 Flash et GLM-5.4 à 37 points.{from:ow-01,ow-05}"
     },
     {
       "q": "Quels grands modèles open-weight sont sous licence MIT ou Apache 2.0 sans seuil commercial ?",
@@ -80,8 +81,8 @@
       "a": "MIT et Apache 2.0 n'imposent aucun plafond de revenus ou d'utilisateurs. Les licences personnalisées de Meta (700M MAU), Z.ai (1 Md $ en MaaS), Moonshot AI (100M MAU / 20M $) et Mistral Ecosystem Open-Weight 5 ajoutent des obligations spécifiques pour les grands hébergeurs ou grandes plateformes."
     },
     {
-      "q": "Est-il possible d'héberger un modèle open-weight performant sur un seul GPU fin 2026 ?",
-      "a": "Oui : Mistral 5 Nano (95B totaux / 7B actifs, 34 points sur l'indice AA) tourne sur un seul GPU NVIDIA Hopper, Llama 4 Scout sur un H100, gpt-oss-120b dans 80 Go de VRAM et gpt-oss-20b dans 16 Go en MXFP4."
+      "q": "Est-il possible d'héberger un modèle open-weight performant sur un seul GPU {season} ?",
+      "a": "Oui : Mistral 5 Nano (95B totaux / 7B actifs, 34 points sur l'indice AA) tourne sur un seul GPU NVIDIA Hopper, Llama 4 Scout sur un H100, gpt-oss-120b dans 80 Go de VRAM et gpt-oss-20b dans 16 Go en MXFP4.{from:ow-09,ow-24,ow-32,ow-33,ow-34}"
     },
     {
       "q": "Pourquoi DeepSeek-V4.1-Flash coûte-t-il moins cher à servir que des modèles plus petits ?",
@@ -89,7 +90,7 @@
     },
     {
       "q": "Pourquoi Gemma 4 ou Llama 4 Maverick n'ont-ils pas de score dans le chapitre indice AA ?",
-      "a": "Au 28 décembre 2026, leurs fiches Artificial Analysis affichent N/A sur la version v5.1.1 de l'indice. Ils restent inclus dans les chapitres paramètres, licences et matériel, et cette absence est consignée dans rejected.md."
+      "a": "Au 1er janvier 2027, leurs fiches Artificial Analysis affichent N/A sur la version v5.1.1 de l'indice. Ils restent inclus dans les chapitres paramètres, licences et matériel, et cette absence est consignée dans rejected.md."
     }
   ],
   "cta": {
@@ -128,7 +129,7 @@
       },
       {
         "url": "/fr/data/prix-intelligence-ia",
-        "anchor": "modèles IA open-weight fin 2026",
+        "anchor": "modèles IA open-weight {season}",
         "why": "explique les performances Pareto de DeepSeek V4.1 et Mistral 5"
       },
       {
@@ -143,7 +144,7 @@
     {
       "id": "parametres-architecture",
       "question": "Combien de paramètres totaux et actifs embarquent les modèles open-weight ?",
-      "description": "L'architecture Mixture-of-Experts (MoE) domine presque tout le spectre open-weight fin 2026, de 35B à 2,8T paramètres totaux pour 3B à 104B actifs.",
+      "description": "L'architecture Mixture-of-Experts (MoE) domine presque tout le spectre open-weight {season}, de 35B à 2,8T paramètres totaux pour 3B à 104B actifs.",
       "stats": [
         {
           "id": "ow-01",
@@ -592,8 +593,8 @@
     },
     {
       "id": "intelligence-benchmarks",
-      "question": "Quels scores d'intelligence atteignent les modèles open-weight fin 2026 ?",
-      "description": "Scores relevés le 28 décembre 2026 sur l'Artificial Analysis Intelligence Index v5.1.1 (9 évaluations composites).",
+      "question": "Quels scores d'intelligence atteignent les modèles open-weight {season} ?",
+      "description": "Scores relevés {days} sur l'Artificial Analysis Intelligence Index v5.1.1 (9 évaluations composites).",
       "stats": [
         {
           "id": "ow-20",
@@ -605,7 +606,7 @@
           "valueOutput": 35,
           "unit": "points (indice AA v5.1.1)",
           "label": "Score de Kimi K3.1 Pro sur l'Artificial Analysis Intelligence Index (35 tok/s)",
-          "note": "Score le plus élevé relevé parmi les modèles open-weight évalués sur l'indice AA v5.1.1 au 28 décembre 2026 (coût moyen par tâche : 4,55 $).",
+          "note": "Score le plus élevé relevé parmi les modèles open-weight évalués sur l'indice AA v5.1.1 au {day:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} (coût moyen par tâche : 4,55 $).",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -754,7 +755,7 @@
     {
       "id": "couts-api-serverless",
       "question": "Combien coûte l'inférence API serverless des modèles open-weight ?",
-      "description": "Comparatif des tarifs officiels par million de tokens (entrée / sortie) et du coût moyen par tâche observé en décembre 2026.",
+      "description": "Comparatif des tarifs officiels par million de tokens (entrée / sortie) et du coût moyen par tâche observé en {month}.",
       "stats": [
         {
           "id": "ow-27",
@@ -766,7 +767,7 @@
           "valueOutput": 0.36,
           "unit": "$ / 1M tokens (entrée / sortie)",
           "label": "Tarif API serverless relevé pour Qwen4-35B-A3B : 0,06 $ en entrée et 0,36 $ en sortie par million de tokens",
-          "note": "Soit un coût moyen de 0,24 $ par tâche sur l'Artificial Analysis Intelligence Index, le plus bas de la sélection fin 2026.",
+          "note": "Soit un coût moyen de 0,24 $ par tâche sur l'Artificial Analysis Intelligence Index, le plus bas de la sélection {season}.",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",

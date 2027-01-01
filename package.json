@@ -20,6 +20,7 @@
     "cover:generate": "bun scripts/generate-cover.ts",
     "data-og:generate": "bun scripts/generate-data-og.tsx",
     "data-history:build": "bun scripts/data-history.ts",
+    "data:freshness-check": "bun scripts/check-data-freshness.ts",
     "favicons:generate": "bun scripts/generate-favicons.ts",
     "images:optimize": "bun scripts/optimize-images.ts",
     "images:check": "bun scripts/optimize-images.ts --check",

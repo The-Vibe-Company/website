@@ -103,6 +103,8 @@ When planning, always create a graph of tasks and dependencies between them.
 
 `bun run dial:check` (`scripts/check-hub-dial.ts`) reads every figure of the Data Hub dial in Chrome, in French and in English, at phone to desktop sizes, against a running local server: each one must be whole and inside the disc. CI runs it on the build.
 
+`bun run data:freshness-check` (`scripts/check-data-freshness.ts`) fails when a title, meta, introduction, FAQ, method point, chapter heading or description, link anchor or row note of the Data Hub has a date, a count or a latest model typed in instead of a token (`{month}`, `{days:prix-01}`, `{latest}`…, listed in `src/lib/data-prose.ts` and `src/lib/data-live.ts`) or when the year of a title does not follow the `titleYearSource` of its page (`reading`, `release` or `study`; a projection in a study page is marked `"forecast": true`), and warns when a page was last read more than 31 days ago. CI runs it.
+
 `./scripts/screenshot-pages.sh <out-dir> /fr /fr/portfolio …` takes full-page agent-browser screenshots of local pages (scrolled first so reveal animations have played); `WIDTH=390 HEIGHT=844` for a phone.
 
 `bun run indexnow:submit-all --dry-run` runs `scripts/indexnow.ts` to inspect production sitemap URLs and IndexNow payloads without submitting (see `docs/indexnow.md`).
@@ -227,7 +229,7 @@ Data Hub social cards: `bun run data-og:generate coding-agents` redraws `public/
 
 Data Hub history: `bun run data-history:build` fills the past prices and the releases before 2025 in `content/data/{prix-modeles-ia,sorties-modeles-ia}/{fr,en}.json` from the `history.csv` beside them (`scripts/data-history.ts` documents the columns). To add a point, add its line, run it and commit both files; no chart needs a change, except for a model whose price is new to the file (its generation, in `src/lib/data-generations.ts`) or a lab seen for the first time (the script says what each one needs), and a test fails when a JSON file is behind its CSV.
 
-Data Hub counts and reading dates: in `content/data/<slug>/{fr,en}.json`, the introduction, the meta description and the GitHub stars chapter hold a word (`{count}`, `{days}`, `{day}`, `{month}`) where they say how many figures there are or when they were read. `src/lib/data-hub.ts` fills it from the rows; `fill` in `src/lib/data-prose.ts` lists the words, and any chapter description can use them. Leave them in place when you refresh a page: a test fails when a count or a date typed by hand takes their place. `verifiedBadge` is still typed by hand, and a test holds it to the days of its rows.
+Data Hub counts and reading dates: in `content/data/<slug>/{fr,en}.json`, the titles, the introduction, the meta description, the badge, the FAQ and the GitHub stars chapter hold a word (`{count}`, `{days}`, `{day}`, `{month}`) where they say how many figures there are or when they were read. `src/lib/data-hub.ts` fills it from the rows; `fill` in `src/lib/data-prose.ts` and `src/lib/data-live.ts` list the words, and any chapter description can use them. Leave them in place when you refresh a page: a test fails when a count or a date typed by hand takes their place.
 
 Favicons: `bun run favicons:generate` regenerates `public/favicon.ico`, `favicon-{48,96,192}.png`, `apple-touch-icon.png` and `icon.png` (512, also the Organization logo) from `public/favicon.svg`; they are declared through `SITE_ICONS` in `src/lib/site.ts` and `src/app/manifest.ts`.
 

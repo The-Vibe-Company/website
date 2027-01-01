@@ -23,6 +23,7 @@ import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import { dayWords } from "./data-format";
 import { fill } from "./data-prose";
+import { META_MAX, releasesOf, wordsFor } from "./data-live";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -51,6 +52,11 @@ export type Stat = (WithOptionalArchive<BaseChapter["stats"][number]> | ParetoSt
   effectiveDate?: string | null;
   /** That day is the one the page was archived or read: the price may be older. */
   dateIsCapture?: boolean;
+  /**
+   * A projection or a date still to come, not something observed: it never sets the year of a
+   * title. False on a row that speaks of a later year beside what was observed.
+   */
+  forecast?: boolean;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
   /** Our article about the model, linked from its row in the explorer. */
@@ -74,12 +80,14 @@ export type Hub = typeof DATA_HUBS.fr;
 
 export const DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/";
 
-export type PublicDataset = Omit<Dataset, "internalLinks">;
+export type PublicDataset = Omit<Dataset, "internalLinks" | "titleYearSource">;
 export function toPublicDataset({
   internalLinks: _private,
+  titleYearSource: _source,
   ...data
 }: Dataset): PublicDataset & { license: typeof DATA_LICENSE } {
   void _private;
+  void _source;
   return { ...data, license: DATA_LICENSE };
 }
 
@@ -117,19 +125,41 @@ function withArchives(data: Dataset): Dataset {
 }
 
 /**
- * A file as it is published: where its introduction, its meta description or a chapter
- * holds a word in place of a count or a reading day, the rows give it.
+ * A file as it is published: where its titles, its texts, its FAQ, its method, a chapter, a note or the anchor of a link to it hold a word
+ * in place of a count, a reading day or a last release, the rows give it. Pages, metadata,
+ * JSON-LD and exports all read this one. `other` is the same page in the other language.
  */
-export function told(file: Dataset): Dataset {
+export function told(
+  file: Dataset,
+  other = Object.values(originals).flatMap(Object.values<Dataset>).find(({ slug }) => slug === file.alternate)!,
+): Dataset {
   const fr = file.locale === "fr";
   const rows = file.chapters.flatMap(({ stats }) => stats);
+  const more = wordsFor(file, other);
+  const say = (text: string) => fill(text, rows, fr, more);
+  /** The names of the last releases, as many as the description has room for. */
+  const described = [3, 2, 1].map((n) => {
+    const names = releasesOf(file).slice(0, n).map(({ name }) => name);
+    return say(file.seoDescription.replace("{newest}", names.join(", ") || "{newest}"));
+  });
   return {
     ...file,
-    seoDescription: fill(file.seoDescription, rows, fr),
-    intro: fill(file.intro, rows, fr),
+    title: say(file.title),
+    seoTitle: say(file.seoTitle),
+    seoDescription: described.find(({ length }) => length <= META_MAX) ?? described[2],
+    intro: say(file.intro),
+    verifiedBadge: say(file.verifiedBadge),
+    methodology: { ...file.methodology, points: file.methodology.points.map(say) },
+    faq: file.faq.map(({ q, a }) => ({ q: say(q), a: say(a) })),
+    internalLinks: {
+      ...file.internalLinks,
+      toThisPage: file.internalLinks.toThisPage.map((link) => ({ ...link, anchor: say(link.anchor) })),
+    },
     chapters: file.chapters.map((chapter) => ({
       ...chapter,
-      description: fill(chapter.description, chapter.stats, fr),
+      question: fill(chapter.question, chapter.stats, fr, more),
+      description: fill(chapter.description, chapter.stats, fr, more),
+      stats: chapter.stats.map((row) => ({ ...row, note: say(row.note) })),
     })),
   };
 }

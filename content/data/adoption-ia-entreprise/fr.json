@@ -3,11 +3,12 @@
   "slug": "/fr/data/adoption-ia-entreprise",
   "alternate": "/en/data/enterprise-ai-adoption",
   "hub": "/fr/data",
+  "titleYearSource": "study",
   "title": "Adoption de l'IA en entreprise : chiffres France, Europe et monde",
-  "seoTitle": "Adoption IA en entreprise 2026 : chiffres France et UE",
-  "seoDescription": "{count} chiffres vérifiés sur l'adoption de l'IA en entreprise en 2026 : taux Eurostat et Insee, TPE-PME vs grands groupes, agents IA, freins et productivité.",
+  "seoTitle": "Adoption IA en entreprise {year} : chiffres France et UE",
+  "seoDescription": "{count} chiffres vérifiés sur l'adoption de l'IA en entreprise en {year} : taux Eurostat et Insee, TPE-PME vs grands groupes, agents IA, freins et productivité.",
   "intro": "Cette page rassemble {count} statistiques publiques vérifiées {days} sur l'adoption de l'intelligence artificielle en entreprise en France, dans l'Union européenne et dans l'OCDE : taux d'équipement par pays, taille et secteur, usages réels et déploiement d'agents IA, freins déclarés et gains de productivité mesurés. Chaque chiffre renvoie vers sa source primaire officielle.",
-  "verifiedBadge": "Vérifié le 1er janvier 2027, 12 sources primaires",
+  "verifiedBadge": "Vérifié {days}, {sources} sources primaires",
   "top6": [
     "adopt-01",
     "adopt-02",
@@ -20,7 +21,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque chiffre provient d'une source primaire officielle : Eurostat (communiqué et base isoc_e_aits), Insee, DGE France Num, OCDE, Stanford HAI, Bpifrance, Deloitte, OpenAI ou Anthropic.",
-      "Chaque URL d'origine a été ouverte et vérifiée le 28 décembre 2026 pour contrôler le chiffre exact, le champ statistique et l'année de mesure.",
+      "Chaque URL d'origine a été ouverte et vérifiée {eitherDay} pour contrôler le chiffre exact, le champ statistique et l'année de mesure.",
       "Les données issues d'agrégateurs secondaires ou de rapports derrière paywall sont écartées et consignées dans rejected.md.",
       "Les périmètres d'enquête (entreprises de 10 salariés ou plus, TPE-PME, dirigeants EMEA) sont systématiquement précisés pour éviter toute comparaison trompeuse.",
       "La page est vérifiée chaque mois et actualisée à chaque nouvelle vague Eurostat, Insee, France Num ou Stanford HAI sur la même URL."
@@ -818,6 +819,7 @@
           "note": "Contrairement au cloud où les PME rattrapent leur retard d'ici 2030, l'OCDE anticipe la persistance du fossé IA entre grandes entreprises et PME.",
           "source": "OCDE (Digital Economy and Society Outlook 2026)",
           "year": "2026",
+          "forecast": true,
           "checkedAt": "2027-01-01",
           "sample": "projections OCDE sur les économies membres",
           "country": "pays membres de l'OCDE",

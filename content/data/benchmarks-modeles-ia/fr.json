@@ -3,11 +3,12 @@
   "slug": "/fr/data/benchmarks-modeles-ia",
   "alternate": "/en/data/ai-model-benchmarks",
   "hub": "/fr/data",
+  "titleYearSource": "reading",
   "title": "Benchmarks des modèles IA : classements et scores comparés",
-  "seoTitle": "Benchmarks des modèles IA 2026 : scores et classements",
+  "seoTitle": "Benchmarks des modèles IA {year} : scores et classements",
   "seoDescription": "Benchmarks des modèles IA en {month} : indice Artificial Analysis, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI et scores des laboratoires. Sources vérifiées.",
   "intro": "Cette page réunit les scores de benchmarks des principaux modèles d'IA, relevés {days} sur les leaderboards indépendants d'Artificial Analysis, d'ARC Prize et de Scale Labs, ainsi que dans les annonces officielles d'Anthropic, d'OpenAI et de Google. Chaque score indique l'évaluateur, le benchmark, la configuration d'effort quand elle est publiée et sa source. Un même modèle peut obtenir des scores différents selon l'évaluateur et le niveau d'effort : les scores se comparent au sein d'un même benchmark et d'un même évaluateur.",
-  "verifiedBadge": "Vérifié le 1er janvier 2027, 40 scores sur 16 pages sources",
+  "verifiedBadge": "Vérifié {days}, {count} scores sur {sources} pages sources",
   "top6": [
     "bench-01",
     "bench-03",
@@ -20,7 +21,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque score vient d'un leaderboard indépendant ou de l'annonce officielle du laboratoire, jamais d'un article tiers.",
-      "Chaque URL d'origine a été rouverte le 28 décembre 2026, et le score, le nom du modèle, le benchmark et la configuration ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le score, le nom du modèle, le benchmark et la configuration ont été comparés mot pour mot.",
       "Un score absent de la page d'origine, ou dont la page n'est pas lisible sans navigateur, est écarté et consigné.",
       "Les scores d'évaluateurs différents ne sont pas fusionnés : HLE-Diamond mesuré par Artificial Analysis et par Scale Labs apparaît séparément.",
       "Les scores publiés par les laboratoires sont regroupés dans un chapitre distinct, car leur protocole peut différer de celui des évaluateurs indépendants.",
@@ -58,16 +59,16 @@
   "signature": "Stan Girard, fondateur de The Vibe Company",
   "faq": [
     {
-      "q": "Quel est le meilleur modèle d'IA selon les benchmarks en décembre 2026 ?",
-      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 relevé le 28 décembre 2026, Claude Opus 5.6 (Max, Default Fallback) arrive en tête avec 65 points, devant Claude Fable 5.2 (Max, Default Fallback) à 62 et GPT-6.3 Astra (Max) à 61. Le classement change selon le benchmark : Claude Fable 5.2 obtient 80,2 % sur HLE-Diamond mesuré par Artificial Analysis."
+      "q": "Quel est le meilleur modèle d'IA selon les benchmarks en {month} ?",
+      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 relevé {days:bench-01,bench-02,bench-03,bench-11}, Claude Opus 5.6 (Max, Default Fallback) arrive en tête avec 65 points, devant Claude Fable 5.2 (Max, Default Fallback) à 62 et GPT-6.3 Astra (Max) à 61. Le classement change selon le benchmark : Claude Fable 5.2 obtient 80,2 % sur HLE-Diamond mesuré par Artificial Analysis."
     },
     {
       "q": "Quel est le score de GPT-6.3 Astra sur les benchmarks ?",
-      "a": "GPT-6.3 Astra (Max) obtient 61 points sur l'Artificial Analysis Intelligence Index, 73,9 % sur HLE-Diamond et 66,2 % sur Terminal-Bench 4.1, selon les pages Artificial Analysis consultées le 28 décembre 2026. Sur le leaderboard ARC Prize, son meilleur score ARC-AGI-2 est de 95,8 % et son score ARC-AGI-3 Standard de 83,0 %."
+      "a": "GPT-6.3 Astra (Max) obtient 61 points sur l'Artificial Analysis Intelligence Index, 73,9 % sur HLE-Diamond et 66,2 % sur Terminal-Bench 4.1, selon les pages Artificial Analysis consultées {days:bench-03,bench-13,bench-22}. Sur le leaderboard ARC Prize, son meilleur score ARC-AGI-2 est de 95,8 % et son score ARC-AGI-3 Standard de 83,0 %.{from:bench-28,bench-33}"
     },
     {
       "q": "Quel est le score de Claude Opus 5.6 sur les benchmarks ?",
-      "a": "Claude Opus 5.6 (Max, Default Fallback) obtient 65 points sur l'Artificial Analysis Intelligence Index, 75,9 % sur HLE-Diamond et 73,7 % sur Terminal-Bench 4.1, selon Artificial Analysis au 28 décembre 2026. Anthropic publie de son côté 73,0 % sur Terminal-Bench 4.1 dans son annonce du 21 décembre 2026."
+      "a": "Claude Opus 5.6 (Max, Default Fallback) obtient 65 points sur l'Artificial Analysis Intelligence Index, 75,9 % sur HLE-Diamond et 73,7 % sur Terminal-Bench 4.1, selon Artificial Analysis au {day:bench-01,bench-12,bench-19}. Anthropic publie de son côté 73,0 % sur Terminal-Bench 4.1 dans son annonce du 21 décembre 2026.{from:bench-35}"
     },
     {
       "q": "Pourquoi un même modèle a-t-il des scores différents selon les sites ?",
