@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  chapterE,
   disagreements,
   hardCoded,
   misdated,
@@ -12,7 +13,7 @@ import {
   TITLE_MAX,
 } from "../../scripts/check-data-freshness";
 import { dataFor, dataMetadata, dataSchemas, DATASETS, told, type Dataset, type Stat } from "./data-hub";
-import { longDate, longMonth } from "./data-format";
+import { calendarDate, longDate, longMonth } from "./data-format";
 import { daysBetween, META_MAX, releasesOf, titleYear } from "./data-live";
 import { KPIS } from "@/components/data/figures";
 import { reader } from "./data-reader";
@@ -394,6 +395,23 @@ describe("the last release", () => {
       });
     }
   });
+
+  for (const locale of locales)
+    test(`${locale}: chapter E gives the one of its rows, and a newer row changes it`, () => {
+      const sentence = {
+        fr: (day: string) => `La première sortie retenue date du 9 juin 2026, la dernière du ${day}.`,
+        en: (day: string) => `The first release listed dates from Jun 9, 2026, the last from ${day}.`,
+      }[locale];
+      const data = DATASETS[CALENDAR][locale];
+      const { id, valueInput } = last({ ...data, chapters: [data.chapters[3]] });
+      const today = calendarDate(String(valueInput).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"), locale === "fr");
+      expect(chapterE(data)).toEqual({ id, opens: today, said: sentence(today) });
+
+      const day = locale === "fr" ? "2 janv. 2031" : "Jan 2, 2031";
+      const next = added(locale, 20310102, 20301230);
+      expect(chapterE(next)).toEqual({ id: "next-0", opens: day, said: sentence(day) });
+      expect(disagreements(CALENDAR, locale, next).join()).not.toContain("chapter E");
+    });
 
   test("moves on with the rows, and the intervals with it", () => {
     const [fr, en] = locales.map((locale) => added(locale, 20301228, 20301230, 20301230, 20310102, 20310102));

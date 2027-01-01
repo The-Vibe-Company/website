@@ -1,3 +1,4 @@
+import { lastRelease } from "@/lib/data-live";
 import type { Reader } from "@/lib/data-reader";
 import { inBillions, iso, tokens } from "./figures";
 import { split, type Split } from "./parts";
@@ -98,7 +99,7 @@ export const MOMENTS: Record<string, (r: Reader) => Record<string, Moment>> = {
       "pionniers-2019-2022": day("rel-42"),
       "expansion-2023-2024": day("rel-45"),
       "vague-2025": day("rel-09"),
-      "frontiere-2026": day("rel-19"),
+      "frontiere-2026": day(lastRelease({ chapters: [r.chapter("frontiere-2026")] }, r.fr).id),
       "open-weight-2026": day("rel-24"),
       "cadence-generations": amount("rel-27", { unit: r.t("jours", "days") }),
       "fenetres-contexte": {

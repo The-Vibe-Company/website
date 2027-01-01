@@ -1,4 +1,5 @@
 import { dayOf, fromZero, logAndLinear, yearly } from "@/lib/data-axis";
+import { lastRelease } from "@/lib/data-live";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
@@ -32,6 +33,7 @@ export function releases(r: Reader): Section[] {
     ...open2026,
   ];
   const all = [...past, ...recent];
+  const lastClosed = lastRelease({ chapters: [r.chapter("frontiere-2026")] }, r.fr);
   const isOpen = (s: Stat) =>
     s.openWeights ?? (OPEN_2025.includes(s.id) || open2026.includes(s));
   const OPEN = t("Poids ouverts", "Open weights");
@@ -466,11 +468,11 @@ export function releases(r: Reader): Section[] {
             t(
               <>
                 La première sortie retenue date du <N>{date(r.row("rel-10"))}</N>, la
-                dernière du <N>{date(r.row("rel-19"))}</N>.
+                dernière du <N>{r.date(lastClosed.day)}</N>.
               </>,
               <>
                 The first release listed dates from <N>{date(r.row("rel-10"))}</N>, the
-                last from <N>{date(r.row("rel-19"))}</N>.
+                last from <N>{r.date(lastClosed.day)}</N>.
               </>,
             ),
           )}
