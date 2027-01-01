@@ -23,6 +23,8 @@
  *   tokens name, so that a new day of reading never stands beside an old price;
  * - one of these texts names a model that no current row of its page knows, or the texts
  *   of the release calendar that announce the last release name one themselves;
+ * - chapter E of the release calendar (its closed models) does not open on its last release,
+ *   or its sentence gives another day;
  * - a FAQ that ranks models no longer has the ones the rows put first;
  * - once its tokens are replaced, a title is over 60 characters.
  *
@@ -31,9 +33,14 @@
  * same checks: `src/lib/data-freshness.test.ts`.
  */
 import { readFileSync } from "node:fs";
-import { FULL_MONTHS, monthNames } from "../src/lib/data-format";
+import { Children, isValidElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MOMENTS } from "../src/components/data/moments";
+import { STORIES } from "../src/components/data/stories";
+import { calendarDate, FULL_MONTHS, monthNames } from "../src/lib/data-format";
 import { DATASETS, type Dataset, type Stat } from "../src/lib/data-hub";
 import { daysBetween, releasesOf, titleYear } from "../src/lib/data-live";
+import { reader } from "../src/lib/data-reader";
 import { lastRead } from "../src/lib/data-viz";
 import { DATA_HUBS } from "../src/lib/site";
 
@@ -356,6 +363,30 @@ export function misdated(id: string, files: Record<Locale, Dataset>): string[] {
   ];
 }
 
+/** The release calendar's chapter of closed models, plate E, by its French id. */
+const CLOSED = "frontiere-2026";
+
+/** The sentence over the plate of this letter, somewhere in what a chapter draws. */
+function ledeOf(plate: string, node: ReactNode): ReactNode {
+  for (const child of Children.toArray(node)) {
+    if (!isValidElement<{ plate?: string; lede?: ReactNode; children?: ReactNode }>(child)) continue;
+    const found = child.props.plate === plate ? child.props.lede : ledeOf(plate, child.props.children);
+    if (found) return found;
+  }
+}
+
+/**
+ * What chapter E shows of its last release: the row and the day it opens on, and its
+ * sentence. Read from what the page draws, so that an id typed in is caught.
+ */
+export function chapterE(data: Dataset) {
+  const r = reader(data);
+  const { id, number, after } = MOMENTS[CALENDAR](r)[CLOSED];
+  const { body } = STORIES[CALENDAR](r).find((section) => section.id === CLOSED)!;
+  const said = renderToStaticMarkup(ledeOf("E", body)).replace(/<[^>]*>/g, "");
+  return { id, opens: number + (r.fr ? " " : ", ") + after, said };
+}
+
 /** What a page says once its tokens are replaced, against its rows. */
 export function disagreements(id: string, locale: Locale, data: Dataset): string[] {
   const found = years(id, locale, data);
@@ -381,6 +412,11 @@ export function disagreements(id: string, locale: Locale, data: Dataset): string
   if (id === CALENDAR) {
     const [{ name }] = releasesOf(data);
     if (!data.faq[0].a.includes(name)) found.push(`${where}, faq 1: ${name}, the last release, is missing`);
+    const last = releasesOf({ chapters: [reader(data).chapter(CLOSED)] })[0];
+    const day = calendarDate(last.day, locale === "fr");
+    const { id: row, opens, said } = chapterE(data);
+    if (row !== last.id || opens !== day) found.push(`${where}, chapter E: opens on ${row}, ${opens}, not on ${last.id}, ${day}`);
+    if (!said.endsWith(` ${day}.`)) found.push(`${where}, chapter E: "${said}" does not end on ${day}, the day of ${last.name}`);
   }
   return found;
 }
