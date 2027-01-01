@@ -1,4 +1,4 @@
-import { dayChoice, dayList, longDate, longMonth } from "./data-format";
+import { dayChoice, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
 import type { Dataset, Stat } from "./data-hub";
 import { iso, lastRead } from "./data-viz";
 
@@ -39,9 +39,26 @@ export const META_MAX = 160;
 const HISTORY_END = "2025";
 
 const WORDS = {
-  fr: ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"],
-  en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"],
+  fr: ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"],
+  en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
 };
+const TENS = {
+  fr: ["vingt", "trente", "quarante", "cinquante", "soixante"],
+  en: ["twenty", "thirty", "forty", "fifty", "sixty"],
+};
+/** Past this many days, an interval is written in figures. */
+const DAYS_IN_WORDS = 16;
+
+/** "onze", "vingt et un", "eleven", "twenty-one": a count in words up to 69, in figures past it. */
+export function spelled(count: number, fr: boolean) {
+  const lang = fr ? "fr" : "en";
+  if (count < 20) return WORDS[lang][count];
+  const ten = TENS[lang][Math.floor(count / 10) - 2];
+  if (!ten) return String(count);
+  const unit = count % 10;
+  if (!unit) return ten;
+  return ten + (fr && unit === 1 ? " et " : "-") + WORDS[lang][unit];
+}
 
 /** Whole days from one ISO day to a later one. */
 export const daysBetween = (from: string, to: string) =>
@@ -75,6 +92,17 @@ export function lastRelease(data: Pick<Dataset, "chapters">, fr: boolean) {
   const releases = releasesOf(data);
   const [{ id, day }] = releases;
   return { id, day, names: list(releases.filter((one) => one.day === day).map(({ name }) => name), fr) };
+}
+
+/** "De juin à décembre, onze lancements", "From June to December, eleven launches": how many releases, and over which months. */
+export function launches(data: Pick<Dataset, "chapters">, fr: boolean) {
+  const releases = releasesOf(data);
+  const [from, to] = [releases.at(-1)!, releases[0]].map(
+    ({ day }) => FULL_MONTHS[fr ? "fr" : "en"][Number(day.slice(5, 7)) - 1],
+  );
+  const count = `${spelled(releases.length, fr)} ${fr ? "lancement" : "launch"}${releases.length > 1 ? (fr ? "s" : "es") : ""}`;
+  if (from === to) return `${fr ? "En" : "In"} ${from}, ${count}`;
+  return fr ? `${/^[ao]/.test(from) ? "D’" : "De "}${from} à ${to}, ${count}` : `From ${from} to ${to}, ${count}`;
 }
 
 /** The last of some years, none when there are none. */
@@ -162,7 +190,7 @@ function releaseValues(releases: ReturnType<typeof releasesOf>, fr: boolean) {
     after: (place: string) => {
       const before = days[Number(place)];
       const gap = daysBetween(before, latest.day);
-      const count = WORDS[fr ? "fr" : "en"][gap] ?? String(gap);
+      const count = gap > DAYS_IN_WORDS ? String(gap) : spelled(gap, fr);
       const unit = (fr ? "jour" : "day") + (gap > 1 ? "s" : "");
       const same = before.slice(0, 4) === latest.day.slice(0, 4);
       const day = same ? dayOnly(before, fr) : longDate(before, fr);

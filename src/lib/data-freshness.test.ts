@@ -14,7 +14,7 @@ import {
 } from "../../scripts/check-data-freshness";
 import { dataFor, dataMetadata, dataSchemas, DATASETS, told, type Dataset, type Stat } from "./data-hub";
 import { calendarDate, longDate, longMonth } from "./data-format";
-import { daysBetween, META_MAX, releasesOf, titleYear } from "./data-live";
+import { daysBetween, launches, META_MAX, releasesOf, spelled, titleYear } from "./data-live";
 import { KPIS } from "@/components/data/figures";
 import { reader } from "./data-reader";
 import { lastRead } from "./data-viz";
@@ -343,6 +343,23 @@ describe("the part of the year on the open-weight page", () => {
   }
 });
 
+describe("a count in words", () => {
+  const WORDS = {
+    fr: "un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt vingt_et_un vingt-deux vingt-trois vingt-quatre vingt-cinq vingt-six vingt-sept vingt-huit vingt-neuf trente",
+    en: "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight twenty-nine thirty",
+  };
+  for (const locale of locales)
+    test(`${locale}: from 1 to 30, then up to 69, and in figures past it`, () => {
+      const fr = locale === "fr";
+      const words = WORDS[locale].split(" ").map((word) => word.replaceAll("_", " "));
+      expect(words).toHaveLength(30);
+      expect(words.map((_, i) => spelled(i + 1, fr))).toEqual(words);
+      expect([31, 42, 69, 70].map((count) => spelled(count, fr))).toEqual(
+        fr ? ["trente et un", "quarante-deux", "soixante-neuf", "70"] : ["thirty-one", "forty-two", "sixty-nine", "70"],
+      );
+    });
+});
+
 describe("the last release", () => {
   /** Read straight from the rows, without the code under test. */
   const last = (data: Dataset) =>
@@ -405,13 +422,45 @@ describe("the last release", () => {
       const data = DATASETS[CALENDAR][locale];
       const { id, valueInput } = last({ ...data, chapters: [data.chapters[3]] });
       const today = calendarDate(String(valueInput).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"), locale === "fr");
-      expect(chapterE(data)).toEqual({ id, opens: today, said: sentence(today) });
+      expect(chapterE(data)).toMatchObject({ id, opens: today, said: sentence(today) });
 
       const day = locale === "fr" ? "2 janv. 2031" : "Jan 2, 2031";
       const next = added(locale, 20310102, 20301230);
-      expect(chapterE(next)).toEqual({ id: "next-0", opens: day, said: sentence(day) });
+      expect(chapterE(next)).toMatchObject({ id: "next-0", opens: day, said: sentence(day) });
       expect(disagreements(CALENDAR, locale, next).join()).not.toContain("chapter E");
     });
+
+  for (const locale of locales) {
+    const fr = locale === "fr";
+    test(`${locale}: the title of plate E counts the releases of its rows, and a newer row changes it`, () => {
+      expect(chapterE(DATASETS[CALENDAR][locale]).title).toBe(
+        fr ? "De juin à décembre, onze lancements" : "From June to December, eleven launches",
+      );
+      const one = added(locale, 20261231);
+      expect(chapterE(one).title).toBe(fr ? "De juin à décembre, douze lancements" : "From June to December, twelve launches");
+      expect(disagreements(CALENDAR, locale, one).join()).not.toContain("chapter E");
+      // Its months are those of the first release and of the last.
+      expect(chapterE(added(locale, 20260414, 20261231)).title).toBe(
+        fr ? "D’avril à décembre, treize lancements" : "From April to December, thirteen launches",
+      );
+      // An open-weight release belongs to another chapter.
+      const open = live(CALENDAR, locale, ({ chapters }) => {
+        const { stats } = chapters[4];
+        stats.push({ ...stats[0], id: "next-open", valueInput: 20261231 });
+      });
+      expect(chapterE(open).title).toBe(chapterE(DATASETS[CALENDAR][locale]).title);
+    });
+
+    test(`${locale}: the title of plate E agrees with a single release, or a single month`, () => {
+      const data = DATASETS[CALENDAR][locale];
+      const some = (...days: number[]) => {
+        const chapter = data.chapters[3];
+        return { chapters: [{ ...chapter, stats: days.map((valueInput) => ({ ...chapter.stats[0], valueInput })) }] };
+      };
+      expect(launches(some(20261231), fr)).toBe(fr ? "En décembre, un lancement" : "In December, one launch");
+      expect(launches(some(20261201, 20261231), fr)).toBe(fr ? "En décembre, deux lancements" : "In December, two launches");
+    });
+  }
 
   test("moves on with the rows, and the intervals with it", () => {
     const [fr, en] = locales.map((locale) => added(locale, 20301228, 20301230, 20301230, 20310102, 20310102));
