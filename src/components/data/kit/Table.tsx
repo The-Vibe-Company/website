@@ -1,4 +1,5 @@
 "use client";
+import { ArchiveLink } from "../ArchiveLink";
 import { Plus } from "lucide-react";
 import type { ExplorerRow } from "@/lib/data-explorer";
 import { dayWords } from "@/lib/data-format";
@@ -44,13 +45,18 @@ export function Table({
                 <th scope="row">
                   <a href={"#" + id}>{label}</a>
                   {day && <small>{day}</small>}
+                  {row.archive_url && (
+                    <small className="dh-mobile-source">
+                      {source}<ArchiveLink row={row} fr={fr} />
+                    </small>
+                  )}
                   {/* Some charts draw figures only the note gives. */}
                   {digits(note).some(
                     (n) => !digits(label + " " + figure).includes(n),
                   ) && <small>{note}</small>}
                 </th>
                 <td>{figure}</td>
-                <td>{source}</td>
+                <td>{source}<ArchiveLink row={row} fr={fr} /></td>
               </tr>
             );
           })}

@@ -12,6 +12,9 @@ const FIELDS = [
   "note",
   "source",
   "url",
+  "archive_url",
+  "archived_at",
+  "archived_source",
   "checkedAt",
   "unit",
   "valueInput",
@@ -62,7 +65,7 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
         stats.filter((peer) => peer.unit === stat.unit).length > 1;
       return {
         ...Object.fromEntries(
-          fields.map((key) => [key, stat[key as keyof Stat]]),
+          fields.filter((key) => key in stat).map((key) => [key, stat[key as keyof Stat]]),
         ),
         ...(stat.kind === "api" && days.get(stat.id)),
         chapter: chapter.id,

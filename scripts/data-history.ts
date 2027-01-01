@@ -47,6 +47,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { capture, captureOf, longDate, noDay, price } from "../src/lib/data-format";
+import { archiveFields } from "../src/lib/data-archive";
 import { generationOf } from "../src/lib/data-generations";
 
 const SITE = "https://www.thevibecompany.co";
@@ -127,6 +128,17 @@ function written(line: Line, fr: boolean, page: string) {
   };
 }
 
+/** Optional columns beside source_url. Older spreadsheets have no archive fields. */
+function archive(line: Line, kind: string) {
+  if (line.archived_source && !["true", "false"].includes(line.archived_source))
+    throw new Error(`${line.id}: invalid archived_source`);
+  return archiveFields({
+    archive_url: line.archive_url,
+    archived_at: line.archived_at,
+    archived_source: line.archived_source === "true",
+  }, kind);
+}
+
 function pricePoint(line: Line, fr: boolean, page: string): Row {
   if (line.currency !== "USD") throw new Error(`${line.id}: ${line.currency}, never converted`);
   const { model, label, note, source, checkedAt, url, citation, markdown } = written(line, fr, page);
@@ -167,6 +179,7 @@ function pricePoint(line: Line, fr: boolean, page: string): Row {
     sample: fr ? "sans objet (tarif public)" : "not applicable (public rate)",
     country: "international (USD)",
     url,
+    ...archive(line, "api-history"),
     citationText: citation(`${model} (${quoted(day)})${fr ? " : " : ": "}${figure}`),
     citationMarkdown: markdown(
       fr
@@ -222,6 +235,7 @@ function release(line: Line, fr: boolean, page: string): Row {
     sample: fr ? "annonce officielle" : "official announcement",
     country: home[fr ? 0 : 1],
     url,
+    ...archive(line, "release"),
     citationText: citation(label + colon + day),
     citationMarkdown: markdown(model + colon + day),
   };
@@ -272,6 +286,10 @@ function prices(lines: Line[], file: File, fr: boolean): Filled[] {
         `${line.id}: the page no longer holds ${input} / ${output}. ` +
           "Give this price a prix-hist line, and the current one its new day.",
       );
+    const proof = archive(line, "api");
+    if (proof.archive_url && (row.url !== line.source_url ||
+        row.archive_url !== proof.archive_url || row.archived_at !== proof.archived_at))
+      throw new Error(`${line.id}: current price and spreadsheet archives disagree`);
     if (!line.effective_date) throw new Error(`${line.id}: this line only gives a day, and has none`);
   }
   return [

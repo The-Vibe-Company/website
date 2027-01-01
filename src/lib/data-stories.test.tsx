@@ -105,7 +105,7 @@ async function texts(html: string) {
  * It also carries the day it was checked, which no chart writes.
  */
 const SILENT = new Set(
-  "id ids key href url chapter className style shape d viewBox date checkedAt effectiveDate rankDay focus beatenBy r".split(" "),
+  "id ids key href url archive_url archived_at chapter className style shape d viewBox date checkedAt effectiveDate rankDay focus beatenBy r".split(" "),
 );
 const entries = (node: object) =>
   Object.entries(isValidElement(node) ? (node.props as object) : node);

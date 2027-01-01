@@ -1,6 +1,6 @@
 # Data Hub watch
 
-Follows the 72 sources of the [Data Hub](https://www.thevibecompany.co/en/data): vendor pages, feeds, independent rankings and two aggregators. Compares each one with its last valid reading and queues what changed. Python only: no LLM call, no paid API, about 15 seconds a day. It never edits `content/data`.
+Follows the 72 sources of the [Data Hub](https://www.thevibecompany.co/en/data): vendor pages, feeds, independent rankings and two aggregators. Compares each one with its last valid reading and queues what changed. Python only: no LLM call, no paid API, with a paced archive queue. It never edits `content/data`.
 
 Rules, scope and publication gate: [`docs/data-hub-watch/METHODOLOGY.md`](../../docs/data-hub-watch/METHODOLOGY.md).
 
@@ -81,3 +81,56 @@ Offline: any real connection fails the test.
 ```bash
 python3 -m unittest discover -s scripts/data-hub-watch/tests
 ```
+
+## Archive each reading
+
+Every accepted page reading, including unchanged and monthly readings, gets a
+gzip copy of the extracted text (full document for PDF and Eurostat metadata checks) under `$DATA_HUB_WATCH_RUNTIME/snapshots/`.
+Metadata records the source, final URL, UTC reading time, SHA-256 of the
+**uncompressed** bytes and, when confirmed, the replay and its own UTC timestamp.
+Back up this directory with the state. Feed titles and discovery APIs are leads.
+Archive the actual source when adding a figure.
+
+The watch submits public proof URLs to Wayback Save Page Now after collection.
+One consumer spaces requests per host by at least two seconds and backs off
+exponentially on 429/503. It respects Retry-After (seconds or HTTP date), deferring
+long waits. Pending saves retry on a subsequent healthy reading. A missing replay
+location, challenge or quota cannot erase an earlier capture. No credentials are
+needed. The watch only writes runtime files.
+
+### Monthly inventory and new figures
+
+Run these from the repository root in the refresh branch before closing the
+inventory. Import the watch readings offline, then probe publications outside
+the registry or archive a new figure immediately after adding it.
+
+```bash
+python3 scripts/data-hub-watch/backfill_archives.py --from-watch --dataset prix-modeles-ia
+python3 scripts/data-hub-watch/backfill_archives.py --dry-run --limit 4 --dataset prix-modeles-ia
+python3 scripts/data-hub-watch/backfill_archives.py --dataset prix-modeles-ia --id prix-hist-47
+bun run data-history:build
+```
+
+Omit filters for the full inventory. Repeat `--url` (exact published URL) or
+`--id` to narrow the selection. The limit counts distinct source URLs. Dry runs
+probe and search only, with no saves, snapshots or edits. A live run saves a
+local copy even if Wayback fails. Check “local only” results and retry. Review
+the diff before publishing. The writer adds optional `archive_url`, `archived_at`
+(UTC ISO 8601) and `archived_source` columns to the relevant history.csv on
+first use and updates matching FR and EN rows. Keep original URLs, effective
+dates and reading dates intact. Hub listings refer to datasets, not sources.
+
+### When a source or figure disappears
+
+* For a **current price**, check the official page and flag the missing price
+  for removal. A replay cannot establish a current price. Retry transient errors.
+* For **history**, always retain the figure. Search the stored copy and the
+  Wayback CDX, Arquivo.pt and archive.ph candidates printed by the backfill.
+  For a line missing from a live page add `--missing-value` with a dataset and
+  one ID. A successful response or a shared URL cannot prove a particular value.
+  Check the model, amount, unit and date in the replay, then rerun the same
+  command with `--verified '<exact replay URL>'`. Only this row switches to
+  `archived_source: true`. The site labels its replay in the reader's language.
+  If a provider is down, blocked or returns no matching candidate, leave the
+  row in place and investigate other dates and prior official URLs. Consider
+  manual removal only after documenting that no archive shows the value.
