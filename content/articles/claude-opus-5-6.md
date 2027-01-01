@@ -23,7 +23,7 @@ Claude Opus 5.6, sorti le 21 décembre 2026 par Anthropic, coûte 4 $ par millio
 
 Anthropic a lancé Claude Opus 5.6 et Claude Sonnet 5.6 le même jour, d'après [son annonce officielle](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) (lue le 22 décembre 2026). La [fiche technique du modèle](https://platform.claude.com/docs/en/models/opus-5-6/overview) (lue le 22 décembre 2026) indique une fenêtre de contexte de 1 000 000 tokens et une sortie maximale de 128 000 tokens. Le prix par token reste celui d'Opus 5.5.
 
-La [chronologie des sorties de modèles IA](/fr/data/sorties-modeles-ia) situe ce lancement par rapport aux annonces concurrentes.
+La [chronologie des sorties de modèles IA](/fr/data/sorties-modeles-ia) situe ce lancement par rapport aux annonces concurrentes. Pour un autre point de comparaison, consultez le dossier sur [l'accès, le prix et les benchmarks de Grok 5](/fr/resources/articles/grok-5).
 
 Anthropic vise le code agentique de longue durée et le travail documentaire dense, en finance ou en droit. L'identifiant API est `claude-opus-5-6` ; Amazon Bedrock utilise `global.anthropic.claude-opus-5-6`. Le [guide des prix et de l'accès entreprise à l'API Claude](/fr/resources/articles/claude-api-prix-acces-entreprise) détaille les modalités d'accès.
 
