@@ -7,7 +7,7 @@ import { iso, lastRead } from "./data-viz";
  * for the titles, metas, introductions, badges, FAQs, methods and notes of the Data Hub. In the examples,
  * the rows were last read on 2027-01-01.
  *
- *   {year}                 2027: the year of the last reading
+ *   {year}                 2027: the year the page is about, as its `titleYearSource` tells (see titleYear)
  *   {season} {seasonal}    début 2027, early 2027 · early-2027, before a noun in English
  *   {sources}              primary sources of the page
  *   {days:a,b} {day:a,b}   {days} and {day}, for the rows of these ids
@@ -60,15 +60,47 @@ function season(day: string, fr: boolean) {
 const list = (items: string[], fr: boolean) =>
   items.length < 2 ? items.join() : `${items.slice(0, -1).join(", ")} ${fr ? "et" : "and"} ${items.at(-1)}`;
 
-const rowsOf = (data: Dataset) => data.chapters.flatMap<Stat>(({ stats }) => stats);
+const rowsOf = (data: Pick<Dataset, "chapters">) => data.chapters.flatMap<Stat>(({ stats }) => stats);
 
 /** The releases of a dataset, the last one first. Of two on one day, the one added last. */
-export const releasesOf = (data: Dataset) =>
+export const releasesOf = (data: Pick<Dataset, "chapters">) =>
   rowsOf(data)
     .filter(({ kind }) => kind === "release")
-    .map((row) => ({ name: row.model, day: iso(row) }))
+    .map((row) => ({ id: row.id, name: row.model, day: iso(row) }))
     .reverse()
     .sort((a, b) => b.day.localeCompare(a.day));
+
+/** The last day something was released: what came out, and the row of the one added last. */
+export function lastRelease(data: Pick<Dataset, "chapters">, fr: boolean) {
+  const releases = releasesOf(data);
+  const [{ id, day }] = releases;
+  return { id, day, names: list(releases.filter((one) => one.day === day).map(({ name }) => name), fr) };
+}
+
+/** The last of some years, none when there are none. */
+const latestYear = (years: string[]) => years.toSorted().at(-1);
+
+/**
+ * Where a page takes the year of its title and its meta from: its `titleYearSource`.
+ *
+ *   reading   a state of things today (prices, scores): the year of the last reading
+ *   release   the calendar of releases: the year of the last one listed
+ *   study     surveys and official figures: the `year` of the most recent row. A row marked
+ *             `forecast` (a projection, a date still to come) does not count, nor does a year
+ *             after the one its row was read in: neither has been observed.
+ */
+const TITLE_YEARS: Record<string, (data: Dataset) => string | undefined> = {
+  reading: (data) => lastRead(rowsOf(data)).slice(0, 4),
+  release: (data) => latestYear(releasesOf(data).map(({ day }) => day.slice(0, 4))),
+  study: (data) =>
+    latestYear(
+      rowsOf(data).flatMap(({ year, forecast, checkedAt }) =>
+        year && !forecast && year <= checkedAt.slice(0, 4) ? [year] : [],
+      ),
+    ),
+};
+export const titleYear = (data: Dataset) =>
+  Object.hasOwn(TITLE_YEARS, data.titleYearSource) ? TITLE_YEARS[data.titleYearSource](data) : undefined;
 
 /** What each word stands for on one page. `other` is that page in the other language. */
 export function wordsFor(data: Dataset, other: Dataset) {
@@ -87,8 +119,8 @@ export function wordsFor(data: Dataset, other: Dataset) {
     kind === "api-history" && effectiveDate ? [effectiveDate] : [],
   );
   const releases = releasesOf(data);
-  const words: Record<string, (ids: string) => string> = {
-    year: () => last.slice(0, 4),
+  const words: Record<string, (ids: string) => string | undefined> = {
+    year: () => titleYear(data),
     season: () => season(last, fr),
     seasonal: () => season(last, fr).replace(" ", "-"),
     sources: () => String(data.methodology.sources.length),

@@ -3,6 +3,7 @@
   "slug": "/en/data/ai-model-releases",
   "alternate": "/fr/data/sorties-modeles-ia",
   "hub": "/en/data",
+  "titleYearSource": "release",
   "title": "AI model releases {firstYear}-{year}: verified timeline and cadence",
   "seoTitle": "AI Model Releases: Latest Dates (Updated {month})",
   "seoDescription": "Latest AI model releases: {newest}. Official launch dates and cadence since {firstYear}.",

@@ -3,6 +3,7 @@
   "slug": "/fr/data/sorties-modeles-ia",
   "alternate": "/en/data/ai-model-releases",
   "hub": "/fr/data",
+  "titleYearSource": "release",
   "title": "Sorties de modèles IA {firstYear}-{year} : chronologie et cadence",
   "seoTitle": "Sorties de modèles IA {firstYear}-{year} : chronologie vérifiée",
   "seoDescription": "Chronologie vérifiée des sorties de modèles IA de {firstYear} à {year} : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",

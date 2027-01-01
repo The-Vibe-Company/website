@@ -3,6 +3,7 @@
   "slug": "/fr/data/coding-agents",
   "alternate": "/en/data/coding-agents",
   "hub": "/fr/data",
+  "titleYearSource": "reading",
   "title": "Coding agents IA : prix, benchmarks et adoption",
   "seoTitle": "Coding agents IA en {year} : prix, benchmarks, adoption",
   "seoDescription": "Données {year} sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",

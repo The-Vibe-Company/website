@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 
 import sitemap from "@/app/sitemap";
-import { iso } from "@/components/data/figures";
 import { Fig } from "@/components/data/parts";
 import { calendarDate, dayChoice, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
 import {
@@ -16,6 +15,7 @@ import {
   type Dataset,
   type Stat,
 } from "./data-hub";
+import { releasesOf } from "./data-live";
 import { reader } from "./data-reader";
 import { band, body, decoded, locales, render } from "./data-test-kit";
 import { absoluteUrl } from "./site";
@@ -383,9 +383,9 @@ for (const locale of locales)
   test(`${locale}: the last release is set large, its full stop beside its month`, () => {
     const { hub, datasets } = dataFor(locale);
     const releases = datasets.find((data) =>
-      data.chapters.some(({ stats }) => stats.some(({ id }) => id === "rel-19")),
+      data.chapters.some(({ stats }) => stats.some(({ kind }) => kind === "release")),
     )!;
-    const expected = calendarDate(iso(reader(releases).row("rel-19")), locale === "fr");
+    const expected = calendarDate(releasesOf(releases)[0].day, locale === "fr");
     for (const { slug } of [hub, releases]) {
       // In mono a full stop takes a cell of its own: it carries a mark to close up.
       const large = render(body(slug, locale), locale)

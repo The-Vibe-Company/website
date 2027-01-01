@@ -3,6 +3,7 @@
   "slug": "/fr/data/modeles-open-weight",
   "alternate": "/en/data/open-weight-models",
   "hub": "/fr/data",
+  "titleYearSource": "reading",
   "title": "Modèles IA open-weight {season} : paramètres, licences et scores",
   "seoTitle": "Modèles IA open-weight {year} : licences, paramètres, scores",
   "seoDescription": "Comparatif sourcé des modèles IA open-weight {season} : DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licences et coûts API.",
@@ -128,7 +129,7 @@
       },
       {
         "url": "/fr/data/prix-intelligence-ia",
-        "anchor": "modèles IA open-weight fin 2026",
+        "anchor": "modèles IA open-weight {season}",
         "why": "explique les performances Pareto de DeepSeek V4.1 et Mistral 5"
       },
       {
@@ -143,7 +144,7 @@
     {
       "id": "parametres-architecture",
       "question": "Combien de paramètres totaux et actifs embarquent les modèles open-weight ?",
-      "description": "L'architecture Mixture-of-Experts (MoE) domine presque tout le spectre open-weight fin 2026, de 35B à 2,8T paramètres totaux pour 3B à 104B actifs.",
+      "description": "L'architecture Mixture-of-Experts (MoE) domine presque tout le spectre open-weight {season}, de 35B à 2,8T paramètres totaux pour 3B à 104B actifs.",
       "stats": [
         {
           "id": "ow-01",
@@ -556,7 +557,7 @@
     },
     {
       "id": "intelligence-benchmarks",
-      "question": "Quels scores d'intelligence atteignent les modèles open-weight fin 2026 ?",
+      "question": "Quels scores d'intelligence atteignent les modèles open-weight {season} ?",
       "description": "Scores relevés {days} sur l'Artificial Analysis Intelligence Index v5.1.1 (9 évaluations composites).",
       "stats": [
         {
@@ -716,7 +717,7 @@
           "valueOutput": 0.36,
           "unit": "$ / 1M tokens (entrée / sortie)",
           "label": "Tarif API serverless relevé pour Qwen4-35B-A3B : 0,06 $ en entrée et 0,36 $ en sortie par million de tokens",
-          "note": "Soit un coût moyen de 0,24 $ par tâche sur l'Artificial Analysis Intelligence Index, le plus bas de la sélection fin 2026.",
+          "note": "Soit un coût moyen de 0,24 $ par tâche sur l'Artificial Analysis Intelligence Index, le plus bas de la sélection {season}.",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",

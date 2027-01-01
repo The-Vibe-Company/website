@@ -1,5 +1,6 @@
 import type { ParetoStat, Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
+import { lastRelease } from "@/lib/data-live";
 import { iso, short } from "@/lib/data-viz";
 import type { Area } from "./kit/Areas";
 import type { Size } from "./kit/Sizes";
@@ -357,13 +358,14 @@ export const KPIS: Record<string, (r: Reader) => Kpi[]> = {
 
   "sorties-modeles-ia": (r) => {
     const { t } = r;
+    const last = lastRelease(r.data, r.fr);
     return [
       {
-        id: "rel-19",
-        value: <BigDay iso={iso(r.row("rel-19"))} fr={r.fr} />,
+        id: last.id,
+        value: <BigDay iso={last.day} fr={r.fr} />,
         label: t(
-          "Claude Opus 5.6 et Sonnet 5.6, la sortie la plus récente",
-          "Claude Opus 5.6 and Sonnet 5.6, the most recent release",
+          `${last.names}, la sortie la plus récente`,
+          `${last.names}, the most recent release`,
         ),
       },
       {

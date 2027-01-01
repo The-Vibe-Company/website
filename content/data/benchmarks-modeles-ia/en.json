@@ -3,6 +3,7 @@
   "slug": "/en/data/ai-model-benchmarks",
   "alternate": "/fr/data/benchmarks-modeles-ia",
   "hub": "/en/data",
+  "titleYearSource": "reading",
   "title": "AI model benchmarks: leaderboards and scores compared",
   "seoTitle": "AI Model Benchmarks {year}: Scores and Leaderboards",
   "seoDescription": "AI model benchmarks in {month}: Artificial Analysis index, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI and scores published by the labs. Checked sources.",

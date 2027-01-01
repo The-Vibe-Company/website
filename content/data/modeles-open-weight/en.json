@@ -3,6 +3,7 @@
   "slug": "/en/data/open-weight-models",
   "alternate": "/fr/data/modeles-open-weight",
   "hub": "/en/data",
+  "titleYearSource": "reading",
   "title": "Open-weight AI models in {season}: parameters, licenses & scores",
   "seoTitle": "Open-Weight AI Models {year}: Licenses, Params & Scores",
   "seoDescription": "Sourced comparison of {seasonal} open-weight AI models: DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licenses, scores & API costs.",
@@ -128,7 +129,7 @@
       },
       {
         "url": "/en/data/ai-price-vs-intelligence",
-        "anchor": "late-2026 open-weight AI models",
+        "anchor": "{seasonal} open-weight AI models",
         "why": "explains Pareto performance of DeepSeek V4.1 and Mistral 5"
       },
       {
@@ -143,7 +144,7 @@
     {
       "id": "parameters-architecture",
       "question": "How many total and active parameters do open-weight models carry?",
-      "description": "Mixture-of-Experts (MoE) architectures dominate late-2026 open-weight models, spanning 35B to 2.8T total parameters with 3B to 104B active per token.",
+      "description": "Mixture-of-Experts (MoE) architectures dominate {seasonal} open-weight models, spanning 35B to 2.8T total parameters with 3B to 104B active per token.",
       "stats": [
         {
           "id": "ow-01",
@@ -556,7 +557,7 @@
     },
     {
       "id": "intelligence-benchmarks",
-      "question": "What intelligence scores do open-weight models reach in late 2026?",
+      "question": "What intelligence scores do open-weight models reach in {season}?",
       "description": "Scores checked on {days} on the Artificial Analysis Intelligence Index v5.1.1 (9 composite evaluations).",
       "stats": [
         {
@@ -716,7 +717,7 @@
           "valueOutput": 0.36,
           "unit": "$ / 1M tokens (input / output)",
           "label": "Observed serverless API pricing for Qwen4-35B-A3B: $0.06 input and $0.36 output per million tokens",
-          "note": "Yields an average cost of $0.24 per Artificial Analysis Intelligence Index task, the lowest in this late-2026 comparison.",
+          "note": "Yields an average cost of $0.24 per Artificial Analysis Intelligence Index task, the lowest in this {seasonal} comparison.",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",

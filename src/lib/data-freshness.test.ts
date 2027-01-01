@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import {
   disagreements,
   hardCoded,
+  misdated,
   OBSERVED,
   problems,
   stale,
@@ -11,8 +12,10 @@ import {
   TITLE_MAX,
 } from "../../scripts/check-data-freshness";
 import { dataFor, dataMetadata, dataSchemas, DATASETS, told, type Dataset, type Stat } from "./data-hub";
-import { longDate } from "./data-format";
-import { daysBetween, META_MAX, releasesOf } from "./data-live";
+import { longDate, longMonth } from "./data-format";
+import { daysBetween, META_MAX, releasesOf, titleYear } from "./data-live";
+import { KPIS } from "@/components/data/figures";
+import { reader } from "./data-reader";
 import { lastRead } from "./data-viz";
 import { absoluteUrl } from "./site";
 
@@ -60,7 +63,10 @@ describe("the texts of the Data Hub", () => {
         const { title, seoTitle, seoDescription, intro } = next;
         // "Gartner 2026-2027" is the scope of a forecast, "France 2030" a programme.
         const said = [title, seoTitle, seoDescription].join(" ").replace("Gartner 2026-2027", "");
-        for (const year of said.match(/\b20\d\d\b/g) ?? []) expect(["2019", "2031"]).toContain(year);
+        // A new reading is neither a new release nor a new study: only the date of an update moves there.
+        const own = next.titleYearSource === "reading" ? "2031" : titleYear(DATASETS[id][locale])!;
+        const dated = said.replace("Updated September 2031", "");
+        for (const year of dated.match(/\b20\d\d\b/g) ?? []) expect(["2019", own]).toContain(year);
         // The introduction of the open-weight page only gives the part of the year.
         const day = id === "modeles-open-weight" ? { fr: "fin 2031", en: "late 2031" } : { fr: "1er septembre 2031", en: "September 1, 2031" };
         expect(intro).toContain(day[locale]);
@@ -87,7 +93,7 @@ describe("the texts of the Data Hub", () => {
         const next = live(id, locale, readOn("2031-09-01"));
         const said = [next.methodology.points, next.chapters.map(({ description }) => description)].flat();
         for (const [i, text] of held.entries())
-          if (/\{/.test(text)) expect(said[i]).toMatch(locale === "fr" ? /(1er )?septembre 2031/ : /September (1, )?2031/);
+          if (/\{/.test(text)) expect(said[i]).toMatch(locale === "fr" ? /(1er )?septembre 2031|fin 2031/ : /September (1, )?2031|late-2031/);
       }
     const either = (id: string, locale: Locale) => live(id, locale, readOn("2031-03-02", "2031-03-04")).methodology.points[1];
     expect(either("coding-agents", "fr")).toContain("a été rouverte le 2 ou le 4 mars 2031, et le chiffre");
@@ -192,6 +198,150 @@ describe("titles and metas", () => {
   });
 });
 
+describe("the year of a title", () => {
+  const SOURCES: Record<string, string> = {
+    "prix-modeles-ia": "reading",
+    "prix-intelligence-ia": "reading",
+    "benchmarks-modeles-ia": "reading",
+    "coding-agents": "reading",
+    "modeles-open-weight": "reading",
+    [CALENDAR]: "release",
+    "adoption-ia-entreprise": "study",
+    "cout-projet-ia": "study",
+    "ia-souveraine": "study",
+  };
+  const studies = ids.filter((id) => SOURCES[id] === "study");
+  const titles = ({ title, seoTitle, seoDescription }: Dataset) => [title, seoTitle, seoDescription].join(" ; ");
+
+  test("comes from what each page is about", () => {
+    for (const id of ids)
+      for (const locale of locales) expect([id, DATASETS[id][locale].titleYearSource]).toEqual([id, SOURCES[id]]);
+    // Read straight from the rows, without the code under test. None of these files holds a later year.
+    const last = (values: (string | null | undefined)[]) => values.map(String).sort().at(-1)!.slice(0, 4);
+    for (const id of ids)
+      for (const locale of locales) {
+        const data = DATASETS[id][locale];
+        const expected = {
+          reading: () => last(rows(data).map(({ checkedAt }) => checkedAt)),
+          release: () => last(rows(data).filter(({ kind }) => kind === "release").map(({ valueInput }) => String(valueInput))),
+          study: () => last(rows(data).filter(({ forecast }) => !forecast).map(({ year }) => year)),
+        }[SOURCES[id]]!();
+        // The English calendar says when it was updated, and no other year.
+        if (id === CALENDAR && locale === "en")
+          expect(data.seoTitle).toBe(`AI Model Releases: Latest Dates (Updated ${longMonth(lastRead(rows(data)), false)})`);
+        else expect(data.seoTitle).toContain(expected);
+        if (id === CALENDAR && locale === "fr") {
+          expect(data.seoTitle).toBe(`Sorties de modèles IA 2019-${expected} : chronologie vérifiée`);
+          expect(data.seoDescription).toContain(`de 2019 à ${expected} :`);
+        }
+      }
+  });
+
+  test("moves on the calendar with a release, not with a reading", () => {
+    const next = (day?: number) =>
+      live(CALENDAR, "fr", (file) => {
+        readOn("2031-03-01")(file);
+        const { stats } = file.chapters[3];
+        if (day) stats.push({ ...stats[0], id: "next", model: "Model 1", valueInput: day });
+      });
+    expect(titles(next())).toBe(titles(DATASETS[CALENDAR].fr));
+    expect(next(20310215).seoTitle).toBe("Sorties de modèles IA 2019-2031 : chronologie vérifiée");
+    expect(next(20310215).seoDescription).toContain("de 2019 à 2031 :");
+  });
+
+  test("moves on a page of studies with a new study, not with a forecast or a later date", () => {
+    for (const id of studies)
+      for (const locale of locales) {
+        const next = (row: Partial<Stat>) =>
+          live(id, locale, (file) => {
+            readOn("2031-03-01")(file);
+            const { stats } = file.chapters[0];
+            stats.push({ ...stats[0], forecast: undefined, checkedAt: "2031-03-01", id: "next", ...row } as Stat);
+          });
+        expect(next({ year: "2031" }).seoTitle).toContain("2031");
+        for (const row of [{ year: "2025" }, { year: "2031", forecast: true }, { year: "2032" }])
+          expect(next(row).seoTitle).toBe(DATASETS[id][locale].seoTitle);
+      }
+  });
+
+  test("stops the build when its source is unknown", () => {
+    expect(titleYear({ ...template("ia-souveraine", "fr"), titleYearSource: "toString" })).toBeUndefined();
+    expect(() => live("ia-souveraine", "fr", (file) => (file.titleYearSource = "lecture"))).toThrow("{year}");
+  });
+
+  test("is held by the check", () => {
+    const said = (id: string, locale: Locale, change: Partial<Dataset>) =>
+      disagreements(id, locale, { ...DATASETS[id][locale], ...change }).join("\n");
+    const wrong = '"2031" is not ';
+    const now = titleYear(DATASETS["adoption-ia-entreprise"].fr);
+    expect(said("adoption-ia-entreprise", "fr", { seoTitle: "Adoption IA 2031" })).toContain(wrong + now);
+    expect(said("adoption-ia-entreprise", "fr", { seoTitle: `Adoption IA ${now} (mis à jour en janvier 2031)` })).toBe("");
+    expect(said("cout-projet-ia", "en", { seoDescription: "Costs in January 2031" })).toContain(wrong);
+    expect(said(CALENDAR, "fr", { seoTitle: "Sorties 2019-2031" })).toContain(wrong);
+    expect(said("coding-agents", "en", { seoTitle: "Coding agents 2031" })).toContain(wrong);
+
+    const pair = (change: (row: Stat) => void, only?: Locale) => {
+      const files = structuredClone(DATASETS["cout-projet-ia"]);
+      for (const locale of locales) if (!only || only === locale) change(rows(files[locale]).find(({ id }) => id === "cout-01")!);
+      return misdated("cout-projet-ia", files).join("\n");
+    };
+    expect(pair(() => {})).toBe("");
+    expect(pair((row) => (row.forecast = undefined))).toContain('say "forecast": true');
+    // Whatever the words, a year after the reading has to be explained.
+    const said2099 = (forecast?: boolean) => pair((row) => Object.assign(row, { forecast, figure: "6 000 en 2099", label: "", sample: "" }));
+    expect(said2099()).toContain('say "forecast": true');
+    for (const forecast of [true, false]) expect(said2099(forecast)).toBe("");
+    expect(pair((row) => (row.year = "2024"), "en")).toContain("not the same year");
+    expect(pair((row) => (row.year = "2099"))).toContain("after its reading");
+    const law = structuredClone(DATASETS["ia-souveraine"]);
+    for (const locale of locales)
+      Object.assign(rows(law[locale]).find(({ id }) => id === "souv-21")!, { forecast: undefined, checkedAt: "2027-01-01" });
+    expect(misdated("ia-souveraine", law)).toHaveLength(2);
+  });
+});
+
+describe("the part of the year on the open-weight page", () => {
+  const texts = (data: Dataset) => [
+    data.chapters[0].description,
+    data.chapters[2].question,
+    rows(data).find(({ id }) => id === "ow-27")!.note,
+    data.internalLinks.toThisPage[1].anchor,
+  ];
+  const said = { fr: ["début 2027", "fin 2031"], en: [/early[ -]2027/, /late[ -]2031/] };
+  for (const locale of locales) {
+    test(`${locale}: follows the last reading in the heading, the description, the note and the anchor`, () => {
+      const [early, later] = said[locale];
+      for (const text of texts(live("modeles-open-weight", locale, readOn("2027-01-01")))) expect(text).toMatch(early);
+      for (const text of texts(live("modeles-open-weight", locale, readOn("2031-09-01")))) expect(text).toMatch(later);
+    });
+
+    test(`${locale}: fails the check when typed in`, () => {
+      const old = locale === "fr" ? "fin 2026" : "late 2026";
+      const changes: ((file: Dataset) => void)[] = [
+        (file) => (file.chapters[0].description = old),
+        (file) => (file.chapters[2].question = old),
+        (file) => (rows(file).find(({ id }) => id === "ow-27")!.note = old),
+        (file) => (file.internalLinks.toThisPage[1].anchor = old),
+      ];
+      const where = ["description of ", "heading of ", "note of ow-27", "anchor 2"];
+      changes.forEach((change, i) => {
+        const file = template("modeles-open-weight", locale);
+        readOn("2027-01-01")(file);
+        change(file);
+        // Another note may hold a part of a year that was past when it was written.
+        const found = hardCoded("modeles-open-weight", locale, file).filter((line) => line.includes(where[i]) && line.includes(old));
+        expect(found).toHaveLength(1);
+        expect(found[0]).toContain(`"${old}"`);
+      });
+      // An older one dates an event, whatever the last reading.
+      const past = template("modeles-open-weight", locale);
+      readOn("2027-01-01")(past);
+      rows(past).find(({ id }) => id === "ow-27")!.note = locale === "fr" ? "Sorti fin 2025." : "First released in late 2025.";
+      expect(hardCoded("modeles-open-weight", locale, past).join()).not.toContain("note of ow-27");
+    });
+  }
+});
+
 describe("the last release", () => {
   /** Read straight from the rows, without the code under test. */
   const last = (data: Dataset) =>
@@ -221,6 +371,29 @@ describe("the last release", () => {
       for (const [i, day] of days.entries())
         stats.push({ ...stats[0], id: `next-${i}`, model: `Model ${i + 1}`, valueInput: day });
     });
+
+  test("leads the key figures, its name and its day both read from the rows", () => {
+    const says = { fr: ", la sortie la plus récente", en: ", the most recent release" };
+    for (const locale of locales) {
+      const lead = (data: Dataset) => KPIS[CALENDAR]({ ...reader(DATASETS[CALENDAR][locale]), data })[0];
+      const data = DATASETS[CALENDAR][locale];
+      const { id, valueInput } = last(data);
+      // Several may share the last day: the one added last comes first.
+      const names = rows(data).filter((row) => row.kind === "release" && row.valueInput === valueInput).map(({ model }) => model).reverse();
+      const now = lead(data);
+      expect(now.id).toBe(id);
+      expect(now.label).toStartWith(names[0]);
+      expect(now.label).toEndWith(names.at(-1) + says[locale]);
+      const day = String(valueInput).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3");
+      expect(now.value).toMatchObject({ props: { iso: day, fr: locale === "fr" } });
+      const next = lead(added(locale, 20310102, 20310102));
+      expect(next).toMatchObject({
+        id: "next-1",
+        label: (locale === "fr" ? "Model 2 et Model 1" : "Model 2 and Model 1") + says[locale],
+        value: { props: { iso: "2031-01-02" } },
+      });
+    }
+  });
 
   test("moves on with the rows, and the intervals with it", () => {
     const [fr, en] = locales.map((locale) => added(locale, 20301228, 20301230, 20301230, 20310102, 20310102));

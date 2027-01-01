@@ -4,14 +4,20 @@
  *   bun run data:freshness-check
  *
  * It reads the title, meta description, introduction, badge, FAQ, method points, chapter
- * descriptions and row notes of each page as `content/data` holds them, tokens included (see `src/lib/data-live.ts`), and fails when:
+ * questions and descriptions, row notes and the anchors of the links to each page as `content/data` holds them, tokens included (see `src/lib/data-live.ts`), and fails when:
  *
  * - a title, a meta, an introduction or a badge has a year, a month or a count typed in;
  * - a FAQ gives a date, a year or a part of a year that no row of its page holds, or has
  *   typed in a day of reading or, in a question, a month: even right today, it would be
  *   wrong after the next refresh;
- * - a method point or a chapter description does the same, or a note has typed in a day of
- *   reading. Its other dates are facts of its own row;
+ * - a method point, a chapter question or description, or an anchor does the same, or a
+ *   note has typed in a day of reading. Its other dates are facts of its own row;
+ * - on a page about the present state, a note has typed in the part of the year of the last
+ *   reading, or the one before it ("fin 2026"). An older one is a fact of its row;
+ * - a title or a meta gives another year than the one its `titleYearSource` names (the last
+ *   reading, the last release, the last study), but for the month of an update;
+ * - on a page of studies, a row that speaks of a projection or of a year still to come does
+ *   not say whether it is a `forecast`, or the two languages do not date or mark it alike;
  * - a note says its row has the highest score, and another one of its kind is above;
  * - a FAQ that has a token gives a figure its rows no longer hold. The rows are those its
  *   tokens name, so that a new day of reading never stands beside an old price;
@@ -27,7 +33,7 @@
 import { readFileSync } from "node:fs";
 import { FULL_MONTHS, monthNames } from "../src/lib/data-format";
 import { DATASETS, type Dataset, type Stat } from "../src/lib/data-hub";
-import { daysBetween, releasesOf } from "../src/lib/data-live";
+import { daysBetween, releasesOf, titleYear } from "../src/lib/data-live";
 import { lastRead } from "../src/lib/data-viz";
 import { DATA_HUBS } from "../src/lib/site";
 
@@ -80,6 +86,8 @@ const READING = {
 const SEASON = /\b(?:début|mi|fin|early|mid|late|the end of)[ -]20\d\d\b/gi;
 /** Which third of its year a part of a year is: "fin 2026" is the last one. */
 const third = (season: string) => (/^(?:début|early)/i.test(season) ? 0 : /^mi/i.test(season) ? 1 : 2);
+/** Parts of a year counted one after the other, to tell how far apart two are. */
+const seasonAt = (season: string) => Number(season.slice(-4)) * 3 + third(season);
 const YEAR = /(?<![\d/])(?:19|20)\d\d(?![\d/])/g;
 const COUNT =
   /(?<![\d.,])\d+ (?:(?:AI|verified|official|public|primary|paired|source) )?(?:chiffres|statistiques|données|sources?|pages|jalons|scores|modèles|prix|figures|statistics|milestones|data points|models|prices)\b/gi;
@@ -238,6 +246,8 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     if (field.startsWith("method") && text.includes("rejected.md")) return;
     for (const model of text.match(MODEL) ?? []) {
       if (id === CALENDAR && (!fixed || field.startsWith("faq 1 "))) fail(model, "is typed in, use {latest} or {after:…}");
+      // The question of a chapter on past prices names a model of its history.
+      else if (field.startsWith("heading") && words(rows).includes(words(model))) continue;
       else if (!known(model)) fail(model, "is a model no current row of the page knows");
     }
   };
@@ -249,12 +259,21 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     for (const gap of parted(q, a, id, locale, file)) found.push(`${id}/${locale}.json, faq ${i + 1} answer: ${gap}`);
   });
   file.methodology.points.forEach((point, i) => check(`method point ${i + 1}`, point, true));
-  for (const { id: chapter, description, stats } of file.chapters) {
+  const [year, month] = lastRead(rowsOf(file)).split("-").map(Number);
+  const now = year * 3 + Math.floor((month - 1) / 4);
+  for (const { id: chapter, question, description, stats } of file.chapters) {
+    check(`heading of ${chapter}`, question, true);
     check(`description of ${chapter}`, description, true);
-    for (const { id: row, note } of stats)
+    for (const { id: row, note } of stats) {
+      if (file.titleYearSource === "reading")
+        for (const season of plain(note).match(SEASON) ?? [])
+          if ([0, 1].includes(now - seasonAt(season)))
+            found.push(`${id}/${locale}.json, note of ${row}: "${season}" is typed in, use {season}, or the month of a past event`);
       for (const { text, reading } of datesIn(plain(note), locale))
         if (reading) found.push(`${id}/${locale}.json, note of ${row}: "${text}" is a day of reading, use {days:…} or {day:…} with its rows`);
+    }
   }
+  file.internalLinks.toThisPage.forEach(({ anchor }, i) => check(`anchor ${i + 1}`, anchor, true));
   return [...new Set(found)];
 }
 
@@ -281,9 +300,65 @@ const RANKED: { page: string; faq: number; of: (data: Dataset) => Stat[] }[] = [
 ];
 const highest = (rows: Stat[]) => rows.toSorted((a, b) => b.valueInput! - a.valueInput!);
 
+/** "Updated January 2027", "mis à jour en janvier 2027": the day of a reading, whatever the page is about. */
+const UPDATE = {
+  fr: new RegExp(String.raw`mise?s? à jour (?:en|le)(?: \d{1,2}(?:er)?)? (?:${either("fr")}) \d{4}`, "giu"),
+  en: new RegExp(String.raw`updated (?:in |on )?(?:${either("en")})(?: \d{1,2},)? \d{4}`, "giu"),
+};
+
+/** The years of a title and a meta, against the one the page takes from its `titleYearSource`. */
+function years(id: string, locale: Locale, data: Dataset): string[] {
+  const where = `${id}/${locale}.json`;
+  const year = titleYear(data);
+  if (!year) return [`${where}: no year for the titleYearSource "${data.titleYearSource}"`];
+  const first = data.titleYearSource === "release" ? releasesOf(data).at(-1)!.day.slice(0, 4) : year;
+  return (["title", "seoTitle", "seoDescription"] as const).flatMap((field) =>
+    (data[field].replace(SCOPES, "·").replace(UPDATE[locale], "·").match(YEAR) ?? [])
+      .filter((one) => one !== year && one !== first)
+      .map((one) => `${where}, ${field}: "${one}" is not ${year}, the year of its last ${data.titleYearSource}`),
+  );
+}
+
+/** What says that a row may be about what has not happened yet. */
+const AHEAD =
+  /(?<!\p{L})(?:prévisions?|prévue?s?|projections?|extrapolations?|projetée?s?|attendue?s?|forecasts?|projected|expected|will)(?!\p{L})/iu;
+
+/** On a page of studies, the rows that would set its year wrongly, or not in both languages. */
+export function misdated(id: string, files: Record<Locale, Dataset>): string[] {
+  if (files.fr.titleYearSource !== files.en.titleYearSource) return [`${id}: not the same titleYearSource in both languages`];
+  if (files.fr.titleYearSource !== "study") return [];
+  const other = new Map(rowsOf(files.en).map((row) => [row.id, row]));
+  return [
+    ...rowsOf(files.fr).flatMap((row) => {
+      const twin = other.get(row.id);
+      return twin?.year === row.year && Boolean(twin?.forecast) === Boolean(row.forecast)
+        ? []
+        : [`${id}, ${row.id}: not the same year or forecast in both languages`];
+    }),
+    ...LOCALES.flatMap((locale) =>
+      rowsOf(files[locale]).flatMap((row) => {
+        const where = `${id}/${locale}.json, ${row.id}`;
+        if (!row.year) return [`${where}: a figure of a study needs its year`];
+        if (row.year > row.checkedAt.slice(0, 4)) return [`${where}: its year, ${row.year}, is after its reading`];
+        // The mark is a decision: `false` is for what was observed beside a target, as money spent.
+        if (row.forecast !== undefined) return [];
+        const ahead = [row.figure, row.label, row.sample].join(" ; ").replace(SCOPES, "·");
+        const later = ahead.match(YEAR)?.some((one) => one > row.checkedAt.slice(0, 4));
+        const late = datesIn(row.figure, locale).some(
+          ({ day = 1, month, year }) =>
+            year && [year, String(month + 1).padStart(2, "0"), String(day).padStart(2, "0")].join("-") > row.checkedAt,
+        );
+        return late || later || AHEAD.test(ahead)
+          ? [`${where}: speaks of what is to come, say "forecast": true, or false if its figure was observed`]
+          : [];
+      }),
+    ),
+  ];
+}
+
 /** What a page says once its tokens are replaced, against its rows. */
 export function disagreements(id: string, locale: Locale, data: Dataset): string[] {
-  const found: string[] = [];
+  const found = years(id, locale, data);
   const where = `${id}/${locale}.json`;
   const length = [...data.seoTitle].length;
   if (length > TITLE_MAX) found.push(`${where}: the title is ${length} characters long: ${data.seoTitle}`);
@@ -336,7 +411,8 @@ function hubTexts(locale: Locale): string[] {
     verifiedBadge: "",
     faq: [],
     methodology: { ...methodology, points: [] },
-    chapters: chapters.map((chapter) => ({ ...chapter, description: "" })),
+    internalLinks: { ...file.internalLinks, toThisPage: [] },
+    chapters: chapters.map((chapter) => ({ ...chapter, question: "", description: "" })),
   };
   const length = [...seoTitle].length;
   return [
@@ -347,12 +423,13 @@ function hubTexts(locale: Locale): string[] {
 
 export const problems = () => [
   ...LOCALES.flatMap(hubTexts),
-  ...Object.entries(DATASETS).flatMap(([id, files]) =>
-    LOCALES.flatMap((locale) => [
+  ...Object.entries(DATASETS).flatMap(([id, files]) => [
+    ...misdated(id, files),
+    ...LOCALES.flatMap((locale) => [
       ...hardCoded(id, locale, template(id, locale)),
       ...disagreements(id, locale, files[locale]),
     ]),
-  ),
+  ]),
 ];
 
 if (import.meta.main) {
