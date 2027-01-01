@@ -437,10 +437,12 @@ describe("the last release", () => {
       const day = { fr: "2 janvier 2031", en: "January 2, 2031" }[locale];
       const next = live(CALENDAR, locale, ({ chapters }) => {
         const { stats } = chapters[3];
+        stats.push({ ...stats[0], id: "same-day", valueInput: 20310102 });
         stats.push({ ...stats[0], id: "next", figure: day, label: "Model 1", source: "Lab 1", valueInput: 20310102 });
-        // Added after it, but released before.
+        // Added after them, but released before.
         stats.push({ ...stats[0], id: "before", valueInput: 20301230 });
       });
+      // Of two on one day, the one added last.
       expect(cardStat(next).id).toBe("next");
       expect(alts(next)).toEqual([`Model 1 · ${day}`, `Model 1 · ${day}`]);
       // The image waits for its redraw, and the check says so.
@@ -568,18 +570,19 @@ describe("the social cards", () => {
     }
   });
 
-  test("fail the check when a release is added and the card of the calendar is not redrawn", () => {
-    const { fr } = DATASETS[CALENDAR];
-    const { stats } = fr.chapters[3];
-    stats.push({ ...stats[0], id: "next", figure: "2 janvier 2031", label: "Model 1", source: "Lab 1", valueInput: 20310102 });
-    try {
-      const expected = releaseCard(fr);
-      expect(expected).toHaveLength(1);
-      expect(problems()).toContain(expected[0]);
-    } finally {
-      stats.pop();
-    }
-  });
+  for (const locale of locales)
+    test(`${locale}: fail the check when a release is added and the card of the calendar is not redrawn`, () => {
+      const data = DATASETS[CALENDAR][locale];
+      const { stats } = data.chapters[3];
+      stats.push({ ...stats[0], id: "next", figure: longDate("2031-01-02", locale === "fr"), valueInput: 20310102 });
+      try {
+        const expected = releaseCard(data);
+        expect(expected).toHaveLength(1);
+        expect(problems()).toContain(expected[0]);
+      } finally {
+        stats.pop();
+      }
+    });
 
   test("are stale with an old text, another image or no record", () => {
     const image = "public/og/en/data/ai-model-benchmarks.jpg";
