@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { fold, matcher } from "@/lib/data-search";
+import { fold, searchHub } from "@/lib/data-search";
 
 /** One verified figure, as a ray of the dial. */
 export type Ray = {
@@ -69,19 +69,19 @@ export function HubState({
   const [topic, setTopic] = useState("");
   const index = useMemo(
     () => ({
-      rays: rays.map((ray) => fold(`${ray.about} ${ray.figure} ${ray.label}`)),
-      sets: sets.map((set) => fold(`${set.title} ${set.text}`)),
+      rays: rays.map(({ set, about, figure, label }) => ({
+        set,
+        text: fold(`${about} ${figure} ${label}`),
+      })),
+      sets: sets.map(({ topic, title, text }) => ({
+        topic,
+        text: fold(`${title} ${text}`),
+      })),
     }),
     [rays, sets],
   );
-  const value = useMemo(() => {
-    const found = matcher(query);
-    const asked = query.trim() !== "";
-    const open = sets.map((set) => !topic || set.topic === topic);
-    const named = index.sets.map((text, i) => open[i] && found(text));
-    const own = index.rays.map((text, i) => open[rays[i].set] && found(text));
-    const lit = rays.map((ray, i) => own[i] || named[ray.set]);
-    return {
+  const value = useMemo(
+    () => ({
       fr,
       rays,
       sets,
@@ -90,13 +90,9 @@ export function HubState({
       setQuery,
       topic,
       setTopic,
-      lit,
-      shown: sets.map(
-        (_, i) => named[i] || rays.some((ray, k) => ray.set === i && lit[k]),
-      ),
-      hits: asked ? rays.flatMap((_, i) => (own[i] ? [i] : [])) : [],
-      narrowed: asked || topic !== "",
-    };
-  }, [fr, rays, sets, topics, index, query, topic]);
+      ...searchHub(index, query, topic),
+    }),
+    [fr, rays, sets, topics, index, query, topic],
+  );
   return <Context value={value}>{children}</Context>;
 }

@@ -77,17 +77,33 @@ for (const locale of ["fr", "en"]) {
       }
     }
   });
-  test(locale + " every figure is cited from one anchor, with a link to its own page", () => {
+  test(locale + " every citation links to the unique row in its own language", () => {
     for (const data of datasets) {
       const html = page(data.slug, locale);
-      const url = absoluteUrl(data.slug);
+      const markdown = datasetToMarkdown(data);
       for (const s of data.chapters.flatMap<Stat>((c) => c.stats)) {
+        const url = absoluteUrl(`${data.slug}#${s.id}`);
         // In the HTML of the server, once on the page, on the row that gets the buttons.
         expect(html.split(` id="${s.id}"`)).toHaveLength(2);
         expect(html).toContain(`<tr id="${s.id}"`);
         // What those buttons copy leads back there, in the same language.
         expect(s.citationText).toEndWith(url);
         expect(s.citationMarkdown).toContain(`](${url})`);
+        expect(markdown).toContain(`[The Vibe Company](${url})`);
+      }
+    }
+  });
+  test(locale + " study citations distinguish the population, study year and retrieval date", () => {
+    const fr = locale === "fr";
+    for (const data of datasets.filter((d) => d.titleYearSource === "study")) {
+      for (const row of data.chapters.flatMap<Stat>((c) => c.stats)) {
+        const checked = (fr ? "relevé du " : "checked ") + longDate(row.checkedAt, fr);
+        for (const text of [row.citationText, row.citationMarkdown]) {
+          for (const part of [row.label, row.figure, row.country, row.sample, row.url, checked])
+            expect(text).toContain(part);
+          expect(text).toContain(`${row.source}, ${row.year}`);
+          if (row.forecast) expect(text).toContain(fr ? "Prévision" : "Forecast");
+        }
       }
     }
   });
@@ -227,6 +243,9 @@ for (const locale of ["fr", "en"]) {
     }
   });
   test(locale + " publishes reciprocal metadata and structured sources", () => {
+    expect(dataMetadata(hub).alternates?.types).toEqual({
+      [formats.json]: absoluteUrl(`/api/data/${locale}`),
+    });
     for (const page of [hub, ...datasets]) {
       const meta = dataMetadata(page);
       expect(meta.title).toEqual({ absolute: page.seoTitle });
@@ -252,7 +271,7 @@ for (const locale of ["fr", "en"]) {
           contentUrl: absoluteUrl(downloadUrl(pricing, ext)),
           encodingFormat: formats[ext],
         })),
-        temporalCoverage: pricing.version.slice(0, 7),
+        temporalCoverage: "2023-03-01/" + stats.filter((s) => s.kind === "api").map((s) => s.checkedAt).sort().at(-1),
         isAccessibleForFree: true,
       },
       {
@@ -264,6 +283,22 @@ for (const locale of ["fr", "en"]) {
       },
       { "@type": "Article", author: { name: "Stan Girard" } },
     ]);
+  });
+  test(locale + " the collection and detail pages describe the same observed periods", () => {
+    const collection = dataSchemas(hub).slice(2);
+    for (const [i, data] of datasets.entries()) {
+      const schema = dataSchemas(data)[1];
+      expect(collection[i]).toEqual(schema);
+      if (data.titleYearSource === "release") {
+        const dates = data.chapters.flatMap((c) => c.stats)
+          .filter((s) => s.kind === "release" && !s.forecast)
+          .map((s) => String(s.valueInput).replace(/^(....)(..)(..)$/, "$1-$2-$3"))
+          .sort();
+        expect(schema).toMatchObject({ temporalCoverage: dates[0] + "/" + dates.at(-1) });
+      } else if (data !== pricing) {
+        expect(schema).not.toHaveProperty("temporalCoverage");
+      }
+    }
   });
 }
 const privateKeys = /internalLinks|toThisPage|impressions|clicks/i;

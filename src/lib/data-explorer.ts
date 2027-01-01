@@ -1,6 +1,7 @@
 import { packCitation } from "./data-citation";
 import { priceDays, type ParetoStat, type PublicDataset, type Stat } from "./data-hub";
-import { barFraction, isDated, isPareto } from "./data-viz";
+import { barFraction, barScale, isDated, isPareto } from "./data-viz";
+import { absoluteUrl } from "./site";
 
 const FIELDS = [
   "id",
@@ -40,6 +41,7 @@ export type ExplorerRow = Pick<Stat, (typeof FIELDS)[number] | "effectiveDate" |
   };
 export type ExplorerProps = {
   fr: boolean;
+  canonical: string;
   chapters: { id: string; name: string; question: string }[];
   rows: ExplorerRow[];
 };
@@ -50,8 +52,10 @@ export type ExplorerProps = {
  */
 export function explorerRows(data: PublicDataset): ExplorerRow[] {
   const days = priceDays(data);
-  return data.chapters.flatMap((chapter) =>
-    (chapter.stats as Stat[]).map((stat, _, stats) => {
+  return data.chapters.flatMap((chapter) => {
+    const stats = chapter.stats as Stat[];
+    const scale = barScale(stats);
+    return stats.map((stat) => {
       const fields = [
         ...FIELDS,
         ...(isPareto(stat) ? PARETO_FIELDS : []),
@@ -62,7 +66,7 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
       const dated = isDated(stat);
       const comparable =
         stat.unit.startsWith("%") ||
-        stats.filter((peer) => peer.unit === stat.unit).length > 1;
+        (scale.counts.get(stat.unit) ?? 0) > 1;
       return {
         ...Object.fromEntries(
           fields.filter((key) => key in stat).map((key) => [key, stat[key as keyof Stat]]),
@@ -73,10 +77,10 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
         quoteMarkdown: packCitation(stat.citationMarkdown, stat, data.locale === "fr"),
         dated,
         share:
-          dated || !comparable ? null : +barFraction(stat, stats).toFixed(3),
+          dated || !comparable ? null : +barFraction(stat, scale).toFixed(3),
       } as ExplorerRow;
-    }),
-  );
+    });
+  });
 }
 
 export function explorerProps(
@@ -86,6 +90,7 @@ export function explorerProps(
 ): ExplorerProps {
   return {
     fr: data.locale === "fr",
+    canonical: absoluteUrl(data.slug),
     chapters: data.chapters.map(({ id, question }) => ({
       id,
       question,

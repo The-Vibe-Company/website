@@ -193,6 +193,26 @@
   text-align: center;
   color: var(--muted-foreground);
 }
+.dh-target-citation {
+  display: none;
+}
+@media (max-width: 767px) {
+  .dh-target-citation {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+    max-width: 10rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .dh-target-citation strong {
+    color: var(--focus-text);
+    font-size: 0.875rem;
+  }
+  .dh-target-citation .dh-btn {
+    min-height: 2.75rem;
+  }
+}
 /* On a phone the subject stays put while the values scroll under a thumb. */
 @media (max-width: 767px) {
   .dh-table :is(thead th:first-child, tbody tr:not(.dh-table-group) > th) {

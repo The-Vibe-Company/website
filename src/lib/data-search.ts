@@ -25,3 +25,27 @@ export function matcher(query: string) {
   const words = fold(query).split(/\s+/).filter(Boolean);
   return (folded: string) => words.every((word) => folded.includes(word));
 }
+
+/** Search folded labels once. A matching dataset is a suggestion, not a match
+ * for each of its figures. Only the matching rays light up on the dial. */
+export function searchHub(
+  index: {
+    sets: { topic: string; text: string }[];
+    rays: { set: number; text: string }[];
+  },
+  query: string,
+  topic: string,
+) {
+  const found = matcher(query);
+  const asked = query.trim() !== "";
+  const open = index.sets.map((set) => !topic || set.topic === topic);
+  const shown = index.sets.map(({ text }, i) => open[i] && found(text));
+  const hits: number[] = [];
+  const lit = index.rays.map(({ set, text }, i) => {
+    if (!open[set] || !found(text)) return false;
+    shown[set] = true;
+    if (asked) hits.push(i);
+    return true;
+  });
+  return { lit, shown, hits, narrowed: asked || topic !== "" };
+}

@@ -24,6 +24,7 @@ import en from "../../content/data/prix-modeles-ia/en.json";
 import { dayWords } from "./data-format";
 import { fill } from "./data-prose";
 import { META_MAX, releasesOf, wordsFor } from "./data-live";
+import { iso } from "./data-viz";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -103,21 +104,50 @@ const originals: Record<string, Record<Locale, Dataset>> = {
   "cout-projet-ia": { fr: costFr, en: costEn },
 };
 
-// Build both citation formats from the same metadata for manual and CSV rows.
-function withArchives(data: Dataset): Dataset {
+/** Preserve the measurement period in the label. The source year can be different. */
+function studyCitation(row: Stat, url: string, fr: boolean) {
+  const day = longDate(row.checkedAt, fr);
+  const title = [
+    row.forecast && (fr ? "Prévision" : "Forecast"),
+    row.label,
+    row.figure,
+  ].filter(Boolean).join(" · ");
+  const context = [
+    row.country,
+    row.sample,
+    fr ? `relevé du ${day}` : `checked ${day}`,
+  ].filter(Boolean).join(" · ");
+  const source = [row.source, row.year].filter(Boolean).join(", ");
+  return {
+    citationText: `${title} (${source} · ${context}). ${row.url} via ${SITE_NAME}, ${url}`,
+    citationMarkdown: `[${title}](${url}) ([${source}](${row.url}) · ${context})`,
+  };
+}
+
+// Keep the wording of price histories and multi-source benchmarks. Both formats
+// point to the exact row even when there is no public replay of its source.
+function withCitations(data: Dataset): Dataset {
   const fr = data.locale === "fr";
+  const page = absoluteUrl(data.slug);
   return {
     ...data,
     chapters: data.chapters.map((chapter) => ({
       ...chapter,
       stats: chapter.stats.map((row) => {
         const proof = archiveFields(row, row.kind);
-        if (!proof.archive_url) return row;
+        const url = `${page}#${row.id}`;
+        const { citationText, citationMarkdown } = data.titleYearSource === "study"
+          ? studyCitation(row, url, fr)
+          : {
+              citationText: row.citationText.endsWith(page) ? `${row.citationText}#${row.id}` : row.citationText,
+              citationMarkdown: row.citationMarkdown.replace(`](${page})`, `](${url})`),
+            };
+        if (!proof.archive_url) return { ...row, citationText, citationMarkdown };
         const text = `${archiveLabel(proof, fr)} ${proof.archived_at} ${proof.archive_url}`;
         return {
           ...row,
-          citationText: row.citationText.replace(" via The Vibe Company", () => ` · ${text} via The Vibe Company`),
-          citationMarkdown: row.citationMarkdown + markdownArchive(proof, fr),
+          citationText: citationText.replace(` via ${SITE_NAME}`, () => ` · ${text} via ${SITE_NAME}`),
+          citationMarkdown: citationMarkdown + markdownArchive(proof, fr),
         };
       }),
     })),
@@ -165,7 +195,7 @@ export function told(
 }
 
 export const DATASETS: typeof originals = Object.fromEntries(
-  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: withArchives(told(fr)), en: withArchives(told(en)) }]),
+  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: withCitations(told(fr)), en: withCitations(told(en)) }]),
 );
 
 export function dataFor(locale: string) {
@@ -317,6 +347,8 @@ export function datasetToCsv(data: PublicDataset) {
 export function datasetToMarkdown(data: PublicDataset) {
   const locale = data.locale === "fr" ? "fr" : "en";
   const canonical = absoluteUrl(data.slug);
+  const source = (row: Stat) =>
+    `[${row.source}](${row.url})${markdownArchive(row, locale === "fr")} · [${SITE_NAME}](${canonical}#${row.id})`;
   const meta = {
     title: data.title,
     canonical_url: canonical,
@@ -375,7 +407,7 @@ export function datasetToMarkdown(data: PublicDataset) {
               s.terminalBench41,
               s.arcAgi2,
               String(s.paretoFrontierWeak),
-              `[${s.source}](${s.url})${markdownArchive(s, locale === "fr")}`,
+              source(s),
             ]),
           );
       }
@@ -411,7 +443,7 @@ export function datasetToMarkdown(data: PublicDataset) {
           formatUnit(s.unit, locale),
           s.figure,
           s.checkedAt,
-          `[${s.source}](${s.url})${markdownArchive(s, locale === "fr")}`,
+          source(s),
         ]),
       );
     lines.push("");
@@ -524,17 +556,11 @@ export function dataMetadata(page: Hub | PublicDataset): Metadata {
     description,
     alternates: {
       ...dataAlternates(page),
-      types: Object.fromEntries(
-        extensions.map((ext) => [
-          formats[ext],
-          absoluteUrl(
-            downloadUrl(
-              "chapters" in page ? page : publicDataFor(locale).datasets[0],
-              ext,
-            ),
-          ),
-        ]),
-      ),
+      types: "chapters" in page
+        ? Object.fromEntries(
+            extensions.map((ext) => [formats[ext], absoluteUrl(downloadUrl(page, ext))]),
+          )
+        : { [formats.json]: absoluteUrl(`/api/data/${locale}`) },
     },
     ...social,
     twitter: {
@@ -590,9 +616,28 @@ export function dataSchemas(page: Hub | PublicDataset) {
   ];
 }
 
+/** Only prices and releases have an explicit time axis. A survey's edition
+ * year, a forecast or the changelog date cannot describe the observation period. */
+function temporalCoverage(page: PublicDataset) {
+  let first = "", last = "";
+  for (const { stats } of page.chapters) {
+    for (const row of stats) {
+      if (row.forecast) continue;
+      const day = row.kind === "release" ? iso(row)
+        : row.kind === "api-history" ? row.effectiveDate
+        : row.kind === "api" ? row.checkedAt : null;
+      if (!day) continue;
+      if (!first || day < first) first = day;
+      if (day > last) last = day;
+    }
+  }
+  return first === last ? first : `${first}/${last}`;
+}
+
 function datasetSchema(page: PublicDataset) {
   const { locale, title: name, seoDescription: description } = page;
   const url = absoluteUrl(page.slug);
+  const coverage = temporalCoverage(page);
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -611,7 +656,7 @@ function datasetSchema(page: PublicDataset) {
     })),
     variableMeasured: page.chapters.map((chapter) => chapter.question),
     measurementTechnique: page.methodology.points.join(" "),
-    temporalCoverage: page.version.slice(0, 7),
+    ...(coverage && { temporalCoverage: coverage }),
     isAccessibleForFree: true,
     isBasedOn: page.methodology.sources,
   };

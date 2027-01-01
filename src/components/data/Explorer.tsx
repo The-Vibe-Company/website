@@ -2,6 +2,7 @@
 import {
   Fragment,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -58,7 +59,7 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
     return money ? price(v, fr, { ...money, min, max: 4 }) : num(v, fr, min, 4);
   };
   const max = (pick: (row: Row) => number | null | undefined) =>
-    Math.max(...rows.map((row) => pick(row) ?? 0));
+    rows.reduce((top, row) => Math.max(top, pick(row) ?? 0), 0);
   const ratio =
     (pick: (row: Row) => number | null | undefined, top: number) =>
     (row: Row) => {
@@ -96,7 +97,20 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
       score("arcAgi2", "ARC-2"),
     ];
   }
-  if (rows.some((row) => row.kind === "api"))
+  if (rows.some((row) => row.kind === "api")) {
+    // Past prices do not set the scale for today's prices. Keep both
+    // denominators by unit, independent of the current search and sort.
+    const current = new Map<string, { valueInput: number; valueOutput: number }>();
+    const history = new Map<string, { valueInput: number; valueOutput: number }>();
+    const group = (row: Row) => row.kind === "api-history" ? history : current;
+    for (const row of rows) {
+      const peers = group(row);
+      const top = peers.get(row.unit);
+      peers.set(row.unit, {
+        valueInput: Math.max(top?.valueInput ?? 0, row.valueInput ?? 0),
+        valueOutput: Math.max(top?.valueOutput ?? 0, row.valueOutput ?? 0),
+      });
+    }
     return (["valueInput", "valueOutput"] as const).map((key) => ({
       key,
       label:
@@ -110,15 +124,11 @@ function columnsOf(rows: Row[], fr: boolean): Column[] {
       value: (row) => row[key],
       text: (row) => written(row, row[key], 2),
       bar: (row) => {
-        // Past prices share a scale of their own: they never shorten today's bars.
-        const past = (one: Row) => one.kind === "api-history";
-        const peers = rows.filter(
-          (peer) => peer.unit === row.unit && past(peer) === past(row),
-        );
-        const top = Math.max(...peers.map((peer) => peer[key] ?? 0));
+        const top = group(row).get(row.unit)![key];
         return row[key] === null || !top ? null : row[key]! / top;
       },
     }));
+  }
   return [
     {
       key: "valueInput",
@@ -140,16 +150,27 @@ type Sort = { key: string; desc: boolean };
  * sortable on several columns at once and quotable. Each new sort keeps the
  * previous ones as tie-breakers, as a spreadsheet does.
  */
-export function Explorer({ fr, chapters, rows }: ExplorerProps) {
+export function Explorer({ fr, canonical, chapters, rows }: ExplorerProps) {
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const [provider, setProvider] = useState("");
   const [sorts, setSorts] = useState<Sort[]>([]);
   const [pins, setPins] = useState<string[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [target, setTarget] = useState("");
   const t = (french: string, english: string) => (fr ? french : english);
   const locale = fr ? "fr" : "en";
-  const values = columnsOf(rows, fr);
+  const values = useMemo(() => columnsOf(rows, fr), [rows, fr]);
+  const index = useMemo(() => {
+    const counts = new Map<string, number>();
+    const providers = new Set<string>();
+    const labels = rows.map((row) => {
+      counts.set(row.chapter, (counts.get(row.chapter) ?? 0) + 1);
+      providers.add(row.provider);
+      return fold([row.model, row.provider, row.figure, row.label, row.note, row.source].join(" "));
+    });
+    return { counts, labels, providers: [...providers].sort() };
+  }, [rows]);
   // With several values per row, the wording moves to the note.
   const dense = values.length > 1;
   const columns: Column[] = [
@@ -169,14 +190,10 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
 
   const found = matcher(query);
   const results = rows.filter(
-    (row) =>
+    (row, i) =>
       (!picked.length || picked.includes(row.chapter)) &&
       (!provider || row.provider === provider) &&
-      found(
-        fold(
-          [row.model, row.provider, row.figure, row.label, row.note, row.source].join(" "),
-        ),
-      ),
+      found(index.labels[i]),
   );
   if (sorts.length)
     results.sort((a, b) => {
@@ -212,16 +229,25 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
 
   // A link to a row must land on it, whatever the filters hide.
   useEffect(() => {
+    let frame: number;
     const land = () => {
+      cancelAnimationFrame(frame);
       const id = location.hash.slice(1);
+      setTarget(id);
       if (!rows.some((row) => row.id === id)) return;
       if (!document.getElementById(id)) reset();
-      requestAnimationFrame(() =>
-        document.getElementById(id)?.scrollIntoView({ block: "center" }),
+      frame = requestAnimationFrame(() =>
+        document.getElementById(id)?.scrollIntoView({ block: "center", behavior: "instant" }),
       );
     };
+    // The browser may have used the estimated heights of the offscreen charts
+    // before the table hydrated. Re-align the initial target as well.
+    land();
     addEventListener("hashchange", land);
-    return () => removeEventListener("hashchange", land);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("hashchange", land);
+    };
   }, [rows]);
 
   const compared = pins.map((id) => rows.find((row) => row.id === id)!);
@@ -241,6 +267,8 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
     [t("Fournisseur ou source", "Provider or publisher"), ...compared.map((row) => row.provider)],
     ...measures.map(({ label, text }) => [label, ...compared.map(text)]),
     ["Source", ...compared.map((row) => `[${row.source}](${row.url})${markdownArchive(row, fr)}`)],
+    [t("Vérifié le", "Checked"), ...compared.map((row) => row.checkedAt)],
+    ["The Vibe Company", ...compared.map((row) => `[${row.id}](${canonical}#${row.id})`)],
   ]
     .map(markdownRow)
     .join("\n");
@@ -268,7 +296,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
           <option value="">
             {t("Tous les fournisseurs et sources", "All providers and publishers")}
           </option>
-          {[...new Set(rows.map((row) => row.provider))].sort().map((name) => (
+          {index.providers.map((name) => (
             <option key={name}>{name}</option>
           ))}
         </select>
@@ -278,7 +306,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
         items={chapters.map(({ id, name }) => ({
           key: id,
           label: name,
-          count: rows.filter((row) => row.chapter === id).length,
+          count: index.counts.get(id) ?? 0,
         }))}
         value={picked}
         onChange={setPicked}
@@ -387,6 +415,14 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                           <small>
                             <a href={row.article.url}>{row.article.label}</a>
                           </small>
+                        )}
+                        {target === row.id && (
+                          <span className="dh-target-citation">
+                            <strong>{row.figure}</strong>
+                            <Copy small fr={fr} label={t("Citer", "Cite")}
+                              name={t("Citer ce chiffre", "Cite this figure")}
+                              value={citation(row.quote, row, fr)} />
+                          </span>
                         )}
                       </th>
                       {values.map((column) => {

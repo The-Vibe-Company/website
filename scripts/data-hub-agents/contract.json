@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Data Hub observation request v1",
+  "description": "Choose a cell. The verifier obtains its value, unit, proof and localized display from the registered series.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "metric", "geo", "size", "year", "expected"],
+  "properties": {
+    "v": { "const": 1 },
+    "metric": { "const": "enterprise.ai_use", "description": "Eurostat ISOC_E_AITS, annual, PC_ENT, C10-T951_X_L" },
+    "geo": { "type": "string", "pattern": "^([A-Z]{2}|EU27_2020)$" },
+    "size": { "enum": ["10-49","50-249","GE250","GE10","10-249"] },
+    "year": { "type": "integer", "minimum": 1000, "maximum": 9999 },
+    "tech": { "enum": ["ANY","TM","ASR","NLG","PVSG","IR","ML","RPA","AR","GE2","GE3"], "default": "ANY" },
+    "expected": { "description": "Last batch of this cell, null for a new observation.", "type": ["null","string"], "pattern": "^[0-9a-f]{64}$" }
+  },
+  "examples": [{"v":1,"metric":"enterprise.ai_use","geo":"ES","size":"GE10","year":2026,"expected":null}]
+}

@@ -1,3 +1,7 @@
+import { comparisonYear, EU, type Slice, type Coordinate } from "@/lib/enterprise-series";
+import { readSeries, sliceOf } from "@/lib/enterprise-series-store";
+import { absoluteUrl } from "@/lib/site";
+import { EnterpriseSeries } from "../EnterpriseSeries";
 import { around, fromZero } from "@/lib/data-axis";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
@@ -6,6 +10,33 @@ import type { Place } from "../kit/Facades";
 import type { Row, RowsView } from "../kit/Rows";
 import { Facades, Rows, Scenario, Slopes, Units } from "../live";
 import { Big, Fig, Head, N, Reads, type Section } from "../parts";
+
+function comparison(r: Reader) {
+  const series = readSeries();
+  if (!series) throw Error("Missing enterprise adoption series");
+  const year = comparisonYear(r.row("adopt-08").year, r.row("adopt-09").year, r.row("adopt-10").year);
+  return sliceOf(series, { geo: "FR", year, tech: "ANY" });
+}
+
+function seriesValue(data: Slice, geo: string, size: Coordinate["size"]) {
+  const row = data.rows.find((cell) => cell.geo === geo && cell.size === size);
+  if (!row) throw Error("Missing adoption figure " + geo + " " + size);
+  return row.value;
+}
+
+function EnterpriseComparison({ r }: { r: Reader }) {
+  const { geos, years } = readSeries()!;
+  const labels = new Intl.DisplayNames([r.data.locale], { type: "region" });
+  const country = (id: string) => {
+    if (id === EU) return r.t("UE à 27", "EU 27");
+    if (id === "EA") return r.t("Zone euro", "Euro area");
+    return labels.of(id === "EL" ? "GR" : id) ?? id;
+  };
+  const names = [...geos].map((id) => [id, country(id)] as const)
+    .sort((a,b) => a[1].localeCompare(b[1], r.data.locale));
+  return <EnterpriseSeries initial={comparison(r)} countries={Object.fromEntries(names)}
+    years={years} fr={r.fr} page={absoluteUrl(r.data.slug)} />;
+}
 
 export function adoption(r: Reader): Section[] {
   const { t } = r;
@@ -51,12 +82,10 @@ export function adoption(r: Reader): Section[] {
   const [firms] = r.read("adopt-07", "note", "En 2025, # % des entreprises françaises");
 
   // Size classes, France against the Union.
-  const [euMid, euSmall] = r.read(
-    "adopt-08",
-    "note",
-    "Contre # % chez les entreprises de 50 à 249 salariés et # % chez",
-  );
-  const frMid = one("adopt-10", "note", "les 50-249 salariés atteignent # %");
+  const initial = comparison(r);
+  const euMid = seriesValue(initial, EU, "50-249");
+  const euSmall = seriesValue(initial, EU, "10-49");
+  const frMid = seriesValue(initial, "FR", "50-249");
   const classes = ["10-49", "50-249", "250+"];
   const bySize = [
     { id: "adopt-10", name: "France", tone: "focus" as const, values: [r.value("adopt-10"), frMid, r.value("adopt-09")] },
@@ -454,6 +483,7 @@ export function adoption(r: Reader): Section[] {
               }))}
             />
           </Fig>
+          <EnterpriseComparison r={r} />
           <Fig
             r={r}
             plate="E"
