@@ -5,9 +5,9 @@ slug: ai-native-agency
 translationKey: ai-native-agency
 language: en
 summary: "AI-native agency: what Y Combinator (Aaron Epstein, 2026) and Sequoia say, how it differs from an AI-native company, and 4 buyer tests."
-seoDescription: "An AI-native agency uses software in-house to deliver finished work. What Y Combinator (Aaron Epstein, 2026) says, and 4 tests to vet one before you sign."
+seoDescription: "An AI-native agency sells finished work produced with its own software. See how it differs from AI-enabled agencies, and 4 tests to use before you sign."
 publishedAt: 2026-10-13
-dateModified: 2026-11-24
+dateModified: 2027-01-01
 complexity: beginner
 topics: AI Adoption, AI Agents, Engineering
 coverImage: /images/resources/agence-ia-native/cover-mascotte.webp
@@ -25,6 +25,8 @@ Search Google in French for "agence ia native" and the top results mostly discus
 - According to Sequoia, every dollar of software comes with six dollars of services.
 - 4 observable tests let you vet an agency before you sign.
 :::
+
+*Updated January 1, 2027.*
 
 ## AI-native agency vs AI-native company: two different buying questions
 
@@ -64,6 +66,8 @@ A classic agency grows by hiring, with low margins. With a [classic agency or an
 
 For an AI-native agency, producing costs less. It bills for what gets delivered: a product that runs. So it can show something concrete very early, often before the scope is locked.
 
+[PixelMojo](https://www.pixelmojo.io/blogs/what-is-an-ai-native-agency-definition-guide) puts the AI-enabled agency in the middle. Its writers might use ChatGPT for a first draft. The agency still bills by the hour or by headcount. Try the first two tests together. Ask the agency to show you the tool at work on your project. Then read the quote. Does it say what you'll get and when you'll see it?
+
 ## How does an AI-native agency work in practice?
 
 An AI-native agency organizes its production around agents, not around billable hours. The work follows four steps:
@@ -98,11 +102,19 @@ The third test protects quality. Moving fast does not mean shipping unchecked. S
 
 This teardown is written by an AI-native agency, and therefore by an interested party. A mid-size company (an ETI, in French) or a large enterprise can put the 4 tests to The Vibe Company, as to any other provider.
 
+## Which companies should hire an AI-native agency?
+
+An AI-native agency suits companies that already outsource work and want to pay for a finished product. As Sequoia points out, you can switch suppliers and keep your team in place.
+
+Use the four tests to decide. For a software project, ask to see the agency's own tools at work. When can you see the first deliverable? Who reviews it? At handover, who owns the code, prompts, evals and documentation?
+
 ## Are AI-native agencies a real business model or hype?
 
 The sources of this teardown are theses. YC publishes a request for startups, Sequoia an investor essay. Neither counts AI-native agencies or measures their margins.
 
 The CNBC figures cover YC startups from winter 2025. They say nothing about agencies. So go back to the opening question: a buyer judges an AI-native agency on what it delivers, using the 4 tests.
+
+The team at [Ryzo](https://www.ryzo.nl/blog/building-ai-native-agency) spent weeks setting up agents and review procedures before its first client delivery. An agent can turn in a polished draft with a made-up statistic. At Ryzo, a person checks every piece of work before the client sees it.
 
 The model breaks in two places, which tests 3 and 4 target: when nobody reviews what the agents produce, and when the client owns neither the code nor the instructions at the end of the project.
 
@@ -110,6 +122,9 @@ The model breaks in two places, which tests 3 and 4 target: when nobody reviews 
 
 **Is an AI-native agency just an agency that uses ChatGPT?**
 No. At an AI-native agency, AI is at the core of production. Coding agents produce every day, and the team is organized around them to scope, review and sign off. Test 1 in the grid is to ask for a demo of the tool or agent that produces the deliverable, on a real case.
+
+**Which services can an AI-native agency handle?**
+In YC's examples, a design studio creates custom work before signing. An ad agency makes videos without a shoot. A law firm drafts documents in minutes. The Vibe Company builds software. For Quivr V2, an orchestrator assigned tickets to sub-agents, and the team reviewed their work.
 
 **How do you make an agency AI-native?**
 By putting agents at the core of production: scope every need in writing, split it into tickets, hand those tickets to orchestrated agents, and keep a named human review before every delivery. Then bill for the deliverable.

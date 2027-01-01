@@ -106,7 +106,7 @@ Pour situer ces montants face à un outil concurrent, voyez le [prix de Claude C
 
 ## Face à Gemini 4 Neon et Claude Fable 5.2, où se situe GPT-6.3 Astra ?
 
-Astra se classe deuxième à l'indice d'Artificial Analysis, derrière Claude Fable 5.2 d'Anthropic et devant Gemini 4 Neon de Google. Son coût par tâche est proche de celui de Neon.
+Astra se classe deuxième à l'indice d'Artificial Analysis, derrière Claude Fable 5.2 d'Anthropic et devant Gemini 4 Neon de Google. Son coût par tâche est proche de celui de Neon. Pour comparer GPT, Claude et Gemini à [Grok 5, sorti en bêta le 31 décembre 2026](/fr/resources/articles/grok-5), consultez les benchmarks.
 
 | Modèle | AA Intelligence Index (The Decoder, 11/12/2026) | Coût par tâche AA | Terminal-Bench 4.1 selon OpenAI (score, coût par tâche) |
 | --- | --- | --- | --- |

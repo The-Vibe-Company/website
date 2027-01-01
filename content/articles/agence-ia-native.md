@@ -5,9 +5,9 @@ slug: agence-ia-native
 translationKey: ai-native-agency
 language: fr
 summary: "Agence IA native : ce que disent Y Combinator (Aaron Epstein, 2026) et Sequoia, ce qui la distingue d'une entreprise AI-native, et 4 tests acheteur."
-seoDescription: "Agence IA native ou AI-native : ce que dit Y Combinator, comment elle travaille au quotidien avec ses agents, et 4 tests pour la vérifier avant de signer."
+seoDescription: "Agence IA native : comment la distinguer d'une agence qui utilise seulement l'IA, pour qui elle convient et 4 tests à faire avant de signer le contrat."
 publishedAt: 2026-10-13
-dateModified: 2026-11-24
+dateModified: 2027-01-01
 complexity: beginner
 topics: AI Adoption, AI Agents, Engineering
 coverImage: /images/resources/agence-ia-native/cover-mascotte.webp
@@ -25,6 +25,8 @@ Tapez « agence ia native » dans Google : le haut des résultats parle surtout 
 - Selon Sequoia, chaque dollar de logiciel s'accompagne de six dollars de services.
 - 4 tests observables permettent de vérifier une agence avant de signer.
 :::
+
+*Mis à jour le 1er janvier 2027.*
 
 ## Agence IA native et entreprise AI-native : deux questions d'achat différentes
 
@@ -64,6 +66,8 @@ Une agence classique grandit en embauchant, avec des marges faibles. Avec une [a
 
 Pour une agence IA native, produire coûte moins cher. Elle facture ce qui est livré : un produit qui tourne. Elle peut donc montrer quelque chose de concret très tôt, souvent avant de figer le périmètre.
 
+Entre les deux, [PixelMojo](https://www.pixelmojo.io/blogs/what-is-an-ai-native-agency-definition-guide) distingue l'agence assistée par l'IA. Elle peut confier un premier jet à ChatGPT et continuer à facturer à l'heure ou au nombre de personnes mobilisées. Pour la repérer, combinez les deux premiers tests. Demandez à l'agence de vous montrer son outil sur votre projet. Puis relisez le devis. Quel résultat l'agence s'engage-t-elle à livrer et quand pourrez-vous le voir ?
+
 ## Comment fonctionne une agence IA native, concrètement ?
 
 Une agence IA native organise sa production autour d'agents, pas autour d'heures facturées. Le travail suit quatre étapes :
@@ -98,18 +102,26 @@ Le troisième test protège la qualité. Aller vite ne veut pas dire livrer sans
 
 Ce démontage est écrit par une agence IA native, donc par une partie intéressée. Une ETI ou un grand compte peut poser les 4 tests à The Vibe Company comme à n'importe quel prestataire.
 
+## Quelles entreprises ont intérêt à choisir une agence IA native ?
+
+Si vous confiez déjà une prestation à un tiers et souhaitez payer pour le produit fini, une agence IA native peut vous convenir. Comme le souligne Sequoia, vous changez de prestataire et gardez votre équipe en place.
+
+Pour trancher, appliquez les quatre tests à votre projet logiciel. Demandez une démo de l'outil interne de l'agence. Quand verrez-vous le premier livrable ? Qui le relit ? À qui appartiendront le code, les prompts, les évaluations et la documentation en fin de mission ?
+
 ## Agence IA native : vrai modèle économique ou effet de mode ?
 
 Les sources de ce démontage sont des thèses. YC publie un appel à projets, Sequoia un essai d'investisseur. Aucune ne compte les agences IA natives ni ne mesure leurs marges.
 
 Les chiffres de CNBC portent sur les startups YC de l'hiver 2025. Ils ne disent rien des agences. Revenez donc à la question du début : un acheteur juge une agence IA native sur ce qu'elle livre, avec les 4 tests.
 
+L'équipe de [Ryzo](https://www.ryzo.nl/blog/building-ai-native-agency) a passé des semaines à préparer ses agents et à organiser les contrôles avant sa première livraison à un client. Même un texte qui se lit très bien peut contenir une statistique inventée par un agent. Chez Ryzo, un membre de l'équipe relit chaque livrable avant de l'envoyer au client.
+
 Le modèle casse à deux endroits, que les tests 3 et 4 visent : quand personne ne relit ce que les agents produisent, et quand le client ne possède ni le code ni les consignes à la fin du projet.
 
 ## FAQ
 
 **Une agence IA native, c'est juste une agence qui utilise ChatGPT ?**
-Non. Chez une agence IA native, l'IA est au cœur de la production. Des agents de code produisent chaque jour, et l'équipe s'organise autour d'eux pour cadrer, relire et valider. Le test 1 de la grille consiste à demander une démo de l'outil ou de l'agent qui produit le livrable, sur un cas réel.
+Non. Chez une agence IA native, l'IA est au cœur de la production. Des agents de code produisent chaque jour, et l'équipe s'organise autour d'eux pour cadrer, relire et valider. Le test 1 de la grille consiste à demander une démo de l'outil ou de l'agent qui produit le livrable, sur un cas réel. Si ChatGPT rédige le premier jet et que l'agence facture toujours à l'heure, c'est une agence assistée par l'IA.
 
 **Agence IA native ou agence AI-native : quelle différence ?**
 Aucune. AI-native est le terme anglais, repris tel quel par Y Combinator. Les deux désignent un prestataire qui utilise l'IA en interne pour livrer le travail fini.

@@ -143,6 +143,8 @@ These rules apply at design time. Cost is decided first in orchestration. The sa
 
 In December 2026, the Claude API is billed per million tokens. Claude Fable 5.2 costs $8 for input and $40 for output. Claude Opus 5.6 costs $4 and $20. Claude Sonnet 5.6 costs $2 and $10. Claude Haiku 5.5 starts at $0.10 and $0.50 for prompts up to 100,000 tokens. The Batch API cuts those prices in half.
 
+To compare API costs, see [SpaceX's Grok 5 beta and its API price](/en/resources/articles/grok-5-beta).
+
 ### Where do I get a Claude API key?
 
 You create the key in the Claude Console at platform.claude.com. Open an account first, then generate the key from the interface. You can test prompts in the Console playground without writing code. The first call then goes to the POST /v1/messages endpoint. A new organization may start in an Evaluation tier with lower limits.

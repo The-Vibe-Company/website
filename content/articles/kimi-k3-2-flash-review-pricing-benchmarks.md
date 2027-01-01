@@ -25,7 +25,7 @@ Kimi K3.2 Flash is Moonshot AI's first Flash model: smaller, built for speed and
 
 [Moonshot AI's announcement](https://www.kimi.ai/blog/kimi-k3-2-flash) landed on December 22, 2026, with a rollout spread over twelve hours. The spec sheet is short. A context window of one million tokens. Native text, image, and video input, with text output only. Moonshot also says the model has been adapted to several chips, including the Huawei Ascend 950DT and the T-Head Zhenwu M890.
 
-The [AI model release timeline](/en/data/ai-model-releases) shows how often each provider announces new models.
+The [AI model release timeline](/en/data/ai-model-releases) shows how often each provider announces new models. The guide to [Grok 5's access, pricing and benchmarks](/en/resources/articles/grok-5-beta) covers another December release.
 
 Access is the weak spot. As of December 24, 2026, the model runs in Kimi.ai, in the mobile app (iOS, Android, HarmonyOS), in Kimi Work on Windows and macOS, and in Kimi Code through the `/model` command. API access and open weights are promised "in the coming weeks". No date.
 

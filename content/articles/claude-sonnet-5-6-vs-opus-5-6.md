@@ -23,7 +23,7 @@ Claude Sonnet 5.6, released on December 21, 2026, targets well-scoped tasks and 
 
 Anthropic launched Sonnet 5.6 on December 21, 2026, per [its official announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) (read 2026-12-22). The [model overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) (read 2026-12-22) sets no retirement before December 21, 2027.
 
-The [AI model timeline](/en/data/ai-model-releases) tracks successive Claude releases.
+The [AI model timeline](/en/data/ai-model-releases) tracks successive Claude releases. For benchmarks beyond the Claude lineup, see [Grok 5, released in beta on December 31, 2026](/en/resources/articles/grok-5-beta).
 
 Sonnet 5.6 becomes the default model on the claude.ai Free plan, on web and on mobile (iOS, Android). Opus 5.6 stays on paid plans only. Sonnet 5.6 combines speed and intelligence for well-scoped coding, agent, and enterprise workloads. Anthropic describes it as more dependable on high-volume work. According to early testers, its everyday responses are clearer and easier to read than those of Sonnet 5.5.
 
