@@ -1,0 +1,17 @@
+{
+  "original_url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+  "final_url": "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:18.514037Z",
+  "content_sha256": "69b0b08e37231655cebd26b354ee45c4185c0c5b77c37668dbfdc706fd7a24cc",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "adopt-02",
+    "adopt-03",
+    "adopt-08",
+    "adopt-09",
+    "adopt-10"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101124657/https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en"
+}

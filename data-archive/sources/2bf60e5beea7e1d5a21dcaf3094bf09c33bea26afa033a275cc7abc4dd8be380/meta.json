@@ -1,0 +1,15 @@
+{
+  "original_url": "https://survey.stackoverflow.co/2026/ai",
+  "final_url": "https://survey.stackoverflow.co/2026/ai",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:32.469697Z",
+  "content_sha256": "8d4c91e212ce01c0f3800153af82fed1ff7885bf1bf838186e47494643ef4b3b",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "coding-29",
+    "coding-30",
+    "coding-31"
+  ],
+  "archive_url": "https://web.archive.org/web/20261219113240/https://survey.stackoverflow.co/2026/ai"
+}

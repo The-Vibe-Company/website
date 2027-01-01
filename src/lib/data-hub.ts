@@ -39,8 +39,11 @@ import {
 } from "./structured-data";
 
 type BaseChapter = (typeof fr)["chapters"][number];
-export type ParetoStat = (typeof paretoFr)["chapters"][number]["stats"][number];
-export type Stat = (BaseChapter["stats"][number] | ParetoStat) & Archive & {
+// Concrete JSON rows can all have a replay in one chapter. Keep those
+// fields optional on every member of the shared row union.
+type WithOptionalArchive<T> = T extends unknown ? Omit<T, keyof Archive> & Archive : never;
+export type ParetoStat = WithOptionalArchive<(typeof paretoFr)["chapters"][number]["stats"][number]>;
+export type Stat = (WithOptionalArchive<BaseChapter["stats"][number]> | ParetoStat) & {
   /**
    * Day a past price applies from, null when its source does not publish it: the
    * rows of kind "api-history" only.

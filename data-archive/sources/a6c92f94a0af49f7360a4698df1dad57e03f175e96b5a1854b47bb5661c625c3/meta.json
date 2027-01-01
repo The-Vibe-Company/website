@@ -1,0 +1,18 @@
+{
+  "original_url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+  "final_url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:30.652833Z",
+  "content_sha256": "237439a7ac2566e6e57bf58010059e5ae863fd1a1b4b2bdeb1f5d228b9ccf06b",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-22",
+    "rel-02"
+  ],
+  "archive_url": "https://web.archive.org/web/20250901180204/https://www.anthropic.com/news/claude-3-7-sonnet",
+  "archive_urls": [
+    "https://web.archive.org/web/20250901180204/https://www.anthropic.com/news/claude-3-7-sonnet",
+    "https://web.archive.org/web/20261223001133/https://www.anthropic.com/news/claude-3-7-sonnet"
+  ]
+}

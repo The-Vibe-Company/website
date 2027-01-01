@@ -1,0 +1,15 @@
+{
+  "original_url": "https://gemini.google/subscriptions/",
+  "final_url": "https://gemini.google/subscriptions/",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:28.794572Z",
+  "content_sha256": "4bb3a7c52cc3fc1577a1d07953bb2c3fbd21fc5a6cfce65f93125c34e8fcbaf7",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-27",
+    "prix-28",
+    "prix-29"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101101544/https://gemini.google/subscriptions/"
+}

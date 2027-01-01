@@ -1,0 +1,14 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+  "final_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:32.528761Z",
+  "content_sha256": "67a43d047f8e9ae94465efa74b334ebeb97a8e5a913ee4e16790c55b7dbd7275",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-09",
+    "ow-21"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101125210/https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+}

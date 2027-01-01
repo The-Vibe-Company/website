@@ -1,0 +1,16 @@
+{
+  "original_url": "https://www.anthropic.com/research/estimating-productivity-gains",
+  "final_url": "https://www.anthropic.com/research/estimating-productivity-gains",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:16.777591Z",
+  "content_sha256": "b4930a38cd06cc5bb5b0123648c0c4ace4eb18c3f60ec2146631476fb7dce95e",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "adopt-28",
+    "cout-25",
+    "cout-26",
+    "cout-27"
+  ],
+  "archive_url": "https://web.archive.org/web/20261223075913/https://www.anthropic.com/research/estimating-productivity-gains"
+}

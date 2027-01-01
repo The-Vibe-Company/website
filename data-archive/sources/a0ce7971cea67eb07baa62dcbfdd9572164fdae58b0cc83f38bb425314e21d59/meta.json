@@ -1,0 +1,13 @@
+{
+  "original_url": "https://x.ai/news/grok",
+  "final_url": "https://spacexsi.com/news/grok",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:18.893500Z",
+  "content_sha256": "6d35924bd1957adc3c3e00ee3a1f1199cad443fe8b44fcd646939394a623f859",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "rel-51"
+  ],
+  "archive_url": "https://web.archive.org/web/20261129114308/https://x.ai/news/grok"
+}

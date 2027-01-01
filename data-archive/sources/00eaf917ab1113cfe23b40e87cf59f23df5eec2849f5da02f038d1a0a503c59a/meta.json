@@ -1,0 +1,21 @@
+{
+  "original_url": "https://developers.openai.com/api/docs/pricing",
+  "final_url": "https://developers.openai.com/api/docs/pricing",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:24.664211Z",
+  "content_sha256": "ca6586d616630d39d11e74cea5242164bc3e3925333fd238e314f88b854dc73c",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "pareto-03",
+    "pareto-08",
+    "pareto-10",
+    "pareto-18",
+    "prix-01",
+    "prix-02",
+    "prix-09",
+    "prix-10",
+    "prix-18"
+  ],
+  "archive_url": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing"
+}

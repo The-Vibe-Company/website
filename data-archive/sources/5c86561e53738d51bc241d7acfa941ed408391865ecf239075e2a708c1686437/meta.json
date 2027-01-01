@@ -1,0 +1,15 @@
+{
+  "original_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
+  "final_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:33.275729Z",
+  "content_sha256": "5aff70e86c3ff5a1264a28aa1d33ff95bf14d7ecd035d073bb584ad33f9aeaa2",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "souv-22",
+    "souv-23",
+    "souv-24"
+  ],
+  "archive_url": "https://web.archive.org/web/20261206023917/https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99"
+}

@@ -1,0 +1,19 @@
+{
+  "original_url": "https://arcprize.org/leaderboard",
+  "final_url": "https://arcprize.org/leaderboard",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:31.917907Z",
+  "content_sha256": "aa702998b60e5f20ca4b6a59491ab72f1094aba634e028ba00c4113e771be1d2",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-28",
+    "bench-29",
+    "bench-30",
+    "bench-31",
+    "bench-32",
+    "bench-33",
+    "bench-34"
+  ],
+  "archive_url": "https://web.archive.org/web/20261222161108/https://arcprize.org/leaderboard"
+}

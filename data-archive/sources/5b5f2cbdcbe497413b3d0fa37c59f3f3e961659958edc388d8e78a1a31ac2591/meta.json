@@ -1,0 +1,13 @@
+{
+  "original_url": "https://openai.com/fr-FR/business/pricing/",
+  "final_url": "https://openai.com/fr-FR/business/pricing/",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:24.475965Z",
+  "content_sha256": "d5f6aacce80de07c3a19b353696425d37e8b039ae0aa6cbdc1e83f31daf35c51",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "coding-15",
+    "prix-31"
+  ]
+}

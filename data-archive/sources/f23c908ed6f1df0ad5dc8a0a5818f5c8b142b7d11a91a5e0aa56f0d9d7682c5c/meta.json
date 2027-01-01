@@ -1,0 +1,12 @@
+{
+  "original_url": "https://www.anthropic.com/research/claude-2",
+  "final_url": "https://www.anthropic.com/news/claude-2",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:42.862270Z",
+  "content_sha256": "12dfaa606d433f915e9dfdf733f0a8bc521a78815d20a38c82fc46ff73bad33b",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "rel-48"
+  ]
+}

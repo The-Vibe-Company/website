@@ -10,6 +10,7 @@ import socket
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -113,6 +114,7 @@ class WatchCase(unittest.TestCase):
     def setUp(self) -> None:
         self.runtime = Path(tempfile.mkdtemp(prefix="data-hub-watch-"))
         self.addCleanup(shutil.rmtree, self.runtime)
+        self.enterContext(patch("source_store.SOURCES", self.runtime / "sources"))
         self.web = FakeWeb()
         self.now = TUESDAY
 

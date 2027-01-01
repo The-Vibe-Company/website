@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 import requests
 from support import WatchCase, down, price_page, source
 
+import source_store
 from archives import Queue, WAYBACK, guidance, lookup, policy, retry_after, save
 from backfill_archives import inventory, main, probe
 
@@ -145,6 +146,9 @@ class ArchiveTests(WatchCase):
         entry = self.state["sources"]["stars"]
         self.assertEqual(list(entry["captures"]), urls)
         self.assertEqual(list(entry["snapshots"]), urls)
+        for url in urls:
+            copy, = source_store.folder(url).glob("*.html.gz")
+            self.assertEqual(gzip.decompress(copy.read_bytes()), b'{"stargazerCount":123}')
 
     def test_vendor_backoff(self):
         from extractors import Page
@@ -164,6 +168,7 @@ class ArchiveTests(WatchCase):
         self.assertEqual(policy({"kind": "api-history"}), "keep and verify archives")
 
     def fixture(self):
+        self.web.serve(REPLAY, price_page(Plus="$20"))
         self.data = self.runtime / "content"
         folder = self.data / "prices"
         folder.mkdir(parents=True)
@@ -192,13 +197,20 @@ class ArchiveTests(WatchCase):
             self.assertEqual(historical["url"], URL)
             self.assertNotIn("archive_url", current)
         self.assertIn(REPLAY, (self.data / "prices/history.csv").read_text())
+        record = json.loads((source_store.folder(URL) / "meta.json").read_text())
+        self.assertEqual(record["original_url"], URL)
+        self.assertEqual(record["final_url"], REPLAY)
+        self.assertEqual(record["figure_ids"], ["prix-01", "prix-hist-01"])
 
     def test_dry_run_and_live_write(self):
         self.fixture()
         self.web.serve(URL, "price")
         self.run_backfill(self.queue(), "--dry-run", "--limit", "1", "--url", URL)
         self.assertFalse((self.runtime / "snapshots").exists())
+        self.assertFalse(source_store.folder(URL).exists())
         self.run_backfill(self.queue(response(200, **{"Content-Location": f"/web/{DATE}/{URL}"})))
+        copy, = source_store.folder(URL).glob("*.html.gz")
+        self.assertEqual(gzip.decompress(copy.read_bytes()), b"price")
         self.web.serve(URL, "", status=503)
         self.run_backfill(self.queue(*[response(404)] * 3))
         self.assertNotIn("archived_source", inventory(self.data)[URL]["prices", "prix-hist-01"])

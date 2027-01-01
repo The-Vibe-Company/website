@@ -1,0 +1,13 @@
+{
+  "original_url": "https://www.anthropic.com/claude-haiku-5-5",
+  "final_url": "https://www.anthropic.com/claude-haiku-5-5",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:52.625164Z",
+  "content_sha256": "28dde6980cfde65d5361a48165b413f1eab4824d76ff68b431507e403b46f5f5",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "rel-15"
+  ],
+  "archive_url": "https://web.archive.org/web/20261231191120/https://www.anthropic.com/claude-haiku-5-5"
+}

@@ -1,0 +1,15 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+  "final_url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:24.608300Z",
+  "content_sha256": "5c29cf75a1385673275af422c39936951713c32e92fce33a2f5cec5f635757aa",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-05",
+    "bench-16",
+    "bench-24"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101125155/https://artificialanalysis.ai/models/claude-sonnet-5-6"
+}

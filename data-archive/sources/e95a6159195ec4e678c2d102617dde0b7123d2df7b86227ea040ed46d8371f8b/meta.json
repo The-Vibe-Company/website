@@ -1,0 +1,22 @@
+{
+  "original_url": "https://www.insee.fr/fr/statistiques/9025878",
+  "final_url": "https://www.insee.fr/fr/statistiques/9025878",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:29.116511Z",
+  "content_sha256": "0ebe32fda3eb45cc0b179352ecae156cac3d9879f09a6c0b8b680c76a6c82ded",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "adopt-07",
+    "adopt-13",
+    "adopt-14",
+    "adopt-21",
+    "adopt-22",
+    "adopt-23",
+    "adopt-24",
+    "adopt-25",
+    "cout-23",
+    "souv-30"
+  ],
+  "archive_url": "https://web.archive.org/web/20270101124751/https://www.insee.fr/fr/statistiques/9025878"
+}

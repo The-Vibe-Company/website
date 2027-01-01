@@ -1,0 +1,16 @@
+{
+  "original_url": "https://platform.moonshot.ai/docs/pricing/chat",
+  "final_url": "https://platform.kimi.ai/docs/pricing/chat",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:37.162836Z",
+  "content_sha256": "212bc4a5d1023a3e195c56363adb8541344ec10ad89e84ef70db3fd09c4a2f09",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "pareto-11",
+    "pareto-12",
+    "prix-08",
+    "prix-17"
+  ],
+  "archive_url": "https://web.archive.org/web/20260330194820/https://platform.moonshot.ai/docs/pricing/chat"
+}

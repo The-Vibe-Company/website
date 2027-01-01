@@ -1,0 +1,14 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+  "final_url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+  "http_status": 200,
+  "captured_at": "2027-01-01T12:47:34.555855Z",
+  "content_sha256": "61c8c4a042cebf881a147ed980fdb47f7147bc7749a91ee8295c8f15bef956e6",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": [
+    "bench-10",
+    "ow-22"
+  ],
+  "archive_url": "https://web.archive.org/web/20261222173246/https://artificialanalysis.ai/models/mistral-5-0-flash"
+}
