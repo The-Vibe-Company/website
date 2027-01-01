@@ -38,6 +38,8 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+import archives
+
 from collectors import COLLECTORS, Context, Reading, SourceFailure, Web, make_alert
 from extractors import EXTRACTOR_NAMES, PRICE_RE
 
@@ -424,6 +426,8 @@ def _render_alerts(pending: list[tuple[str, dict[str, Any]]]) -> Iterator[str]:
             again = f" (réouverte {alert['reopened']}x)" if alert["reopened"] else ""
             yield f"  [{key}] {alert['priority']} {alert['source']}{again} : {alert['title'][:MAX_WIDTH]}"
             yield f"    {','.join(alert['datasets'])} | {alert['url']}"
+            for line in alert.get("guidance", []):
+                yield "    " + line
             yield from _render_changes(alert)
         if len(alerts) > MAX_ALERTS_PER_GROUP:
             yield f"  +{len(alerts) - MAX_ALERTS_PER_GROUP} autre(s) : --list"
@@ -592,6 +596,9 @@ def watch(args: argparse.Namespace, runtime: Runtime, web: Web, now: datetime) -
             apply_failure(state, source, result, now)
         else:
             apply_reading(state, source, result, now, args.init, archive)
+    if not args.dry_run:
+        queue = archives.Queue(get=web.archive_get, deadline=context.deadline)
+        archives.record_readings(runtime.root, now, selected, results, state, queue)
     run = {"at": now.isoformat(), "read": len(selected), "ok": ok, "outage": outage, "geo_issue": state["geo_issue"]}
     if not args.filtered or not state["last_run"]:
         state["last_run"] = run

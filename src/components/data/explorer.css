@@ -396,36 +396,35 @@
   color: var(--muted-foreground);
   pointer-events: none;
 }
-.dh-note[data-index] a {
+.dh-note[data-index] li > a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 0.75rem;
-  height: 100%;
   align-content: start;
   padding: 0.7rem 1.1rem 0.7rem 3.6rem;
   font: 0.75rem/1.5 var(--mono);
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
 }
-.dh-note[data-index] a > b {
+.dh-note[data-index] li > a > b {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--foreground);
 }
-.dh-note[data-index] a > span {
+.dh-note[data-index] li > a > span {
   grid-row: 2;
 }
-.dh-note[data-index] a::after {
+.dh-note[data-index] li > a::after {
   content: "";
   width: 14px;
   height: 14px;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E");
 }
-.dh-note[data-index] a:hover > b {
+.dh-note[data-index] li > a:hover > b {
   color: var(--focus-text);
 }
-.dh-note[data-index] a:hover::after {
+.dh-note[data-index] li > a:hover::after {
   background: var(--focus-text);
 }
 .dh-note time {
@@ -648,4 +647,20 @@
     grid-column: 2;
     grid-row: 1;
   }
+}
+
+.dh-archive {
+  font: 0.75rem/1.5 var(--mono);
+  color: var(--muted-foreground);
+}
+.dh-archive a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.dh-archive a:hover {
+  color: var(--focus-text);
+}
+.dh-note[data-index] .dh-archive {
+  display: block;
+  padding: 0 1.1rem 0.7rem 3.6rem;
 }

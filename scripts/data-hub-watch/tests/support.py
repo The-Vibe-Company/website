@@ -46,6 +46,11 @@ class FakeWeb:
         self.languages: dict[str, str] = {}
         self.serve(daily_watch.GEO_URL, "FR")
 
+    @staticmethod
+    def archive_get(url, **kwargs):
+        from types import SimpleNamespace
+        return SimpleNamespace(status_code=429, headers={"Retry-After": "120"})
+
     def serve(self, url: str, *bodies: str | bytes | BaseException, **fields: Any) -> None:
         self.answers[url] = [
             body if isinstance(body, BaseException) else page(url, body, **fields) for body in bodies
@@ -60,6 +65,7 @@ class FakeWeb:
             raise answer
         return answer
 
+    get_once = get
     render = get
 
 

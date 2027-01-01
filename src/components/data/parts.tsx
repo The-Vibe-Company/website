@@ -1,3 +1,4 @@
+import { ArchiveLink } from "./ArchiveLink";
 import type { ReactNode } from "react";
 import { BrandSquare } from "@/components/BrandSquare";
 import { amount, calendarDate, type Money } from "@/lib/data-format";
@@ -199,8 +200,8 @@ function Sources({ r, ids }: { r: Reader; ids: string[] }) {
   const sources = new Map(
     ids
       .map((id) => r.row(id))
-      .flatMap(({ source, url }) =>
-        source.split(/\s*;\s*/).map((name, i) => [name, i ? "" : url] as const),
+      .flatMap((row) =>
+        row.source.split(/\s*;\s*/).map((name, i) => [name, i ? undefined : row] as const),
       )
       .sort((a, b) => Number(Boolean(a[1])) - Number(Boolean(b[1]))),
   );
@@ -210,10 +211,10 @@ function Sources({ r, ids }: { r: Reader; ids: string[] }) {
     <span>
       {all.length > 1 ? "Sources" : "Source"}
       {r.t(" : ", ": ")}
-      {list.map(([name, url], i) => (
+      {list.map(([name, row], i) => (
         <span key={name}>
           {i > 0 && ", "}
-          {url ? <a href={url}>{name}</a> : name}
+          {row ? <><a href={row.url}>{name}</a><ArchiveLink row={row} fr={r.fr} /></> : name}
         </span>
       ))}
       {list.length < all.length && (

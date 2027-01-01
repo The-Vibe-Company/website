@@ -1,3 +1,4 @@
+import { archiveFields, type Archive } from "@/lib/data-archive";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { downloadUrl, extensions, pageCitation } from "@/lib/data-hub";
@@ -33,6 +34,13 @@ const ARTICLES: Record<string, ReactNode> = {
 export function Method({ r }: { r: Reader }) {
   const { t, fr, data } = r;
   const { methodology: m } = data;
+  const archives: Record<string, Archive[]> = {};
+  for (const row of data.chapters.flatMap((c) => c.stats)) {
+    if (!row.archive_url) continue;
+    const proofs = (archives[row.url.replace(/\/$/, "")] ??= []);
+    if (!proofs.some((proof) => proof.archive_url === row.archive_url))
+      proofs.push(archiveFields(row, row.kind));
+  }
   const facts: [string, ReactNode][] = [
     [t("Chiffres vérifiés", "Verified figures"), data.statsCount],
     [t("Sources primaires", "Primary sources"), data.sourcesCount],
@@ -70,7 +78,7 @@ export function Method({ r }: { r: Reader }) {
       </section>
       <section className="dh-note dh-frame" data-index>
         <h3>Sources</h3>
-        <Links urls={m.sources} />
+        <Links urls={m.sources} archives={archives} fr={fr} />
       </section>
       <section className="dh-note dh-frame" data-log>
         <h3>{t("Journal des modifications", "Changelog")}</h3>

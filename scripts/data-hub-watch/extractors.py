@@ -32,6 +32,7 @@ class Page:
     status: int
     content: bytes
     content_type: str = ""
+    retry_after: str = ""
 
     @property
     def text(self) -> str:

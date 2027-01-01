@@ -8,6 +8,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { ArchiveLink } from "./ArchiveLink";
+import { markdownArchive } from "@/lib/data-archive";
 import { citation } from "@/lib/data-citation";
 import type { ExplorerProps, ExplorerRow as Row } from "@/lib/data-explorer";
 import {
@@ -238,7 +240,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
     ["---", ...compared.map(() => "---")],
     [t("Fournisseur ou source", "Provider or publisher"), ...compared.map((row) => row.provider)],
     ...measures.map(({ label, text }) => [label, ...compared.map(text)]),
-    ["Source", ...compared.map((row) => `[${row.source}](${row.url})`)],
+    ["Source", ...compared.map((row) => `[${row.source}](${row.url})${markdownArchive(row, fr)}`)],
   ]
     .map(markdownRow)
     .join("\n");
@@ -420,6 +422,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                       </td>
                       <td>
                         <a href={row.url}>{row.source.replaceAll(" ; ", ", ")}</a>
+                        <ArchiveLink row={row} fr={fr} />
                         <small>
                           <time dateTime={row.checkedAt}>{row.checkedAt}</time>
                         </small>
@@ -546,6 +549,7 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                       <a className="dh-link" href={row.url}>
                         {row.source}
                       </a>
+                      <ArchiveLink row={row} fr={fr} />
                       , {row.checkedAt}
                     </td>
                   ))}
