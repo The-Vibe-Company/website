@@ -6,7 +6,7 @@
   "title": "Sorties de modèles IA 2019-2026 : chronologie et cadence",
   "seoTitle": "Sorties de modèles IA 2019-2026 : chronologie vérifiée",
   "seoDescription": "Chronologie vérifiée des sorties de modèles IA de 2019 à 2026 : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
-  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre février 2019 et décembre 2026, vérifiées sur les annonces primaires des laboratoires : {days:2025-2026} pour les sorties de 2025 et 2026, {days:2019-2024} pour celles de 2019 à 2024.",
+  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre février 2019 et décembre 2026, vérifiées sur les annonces primaires des laboratoires : {days:2025-2026} pour les sorties de 2025 et 2026{then:2019-2024} pour celles de 2019 à 2024.",
   "verifiedBadge": "Vérifié les 31 décembre 2026 et 1er janvier 2027, 73 jalons sur 68 sources primaires",
   "top6": [
     "rel-19",
