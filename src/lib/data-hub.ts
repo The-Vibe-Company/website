@@ -20,6 +20,7 @@ import codingFr from "../../content/data/coding-agents/fr.json";
 import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
+import { dayWords } from "./data-format";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -43,15 +44,15 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
    * rows of kind "api-history" only.
    */
   effectiveDate?: string | null;
-  /** That day is the one an archive kept the page: the price may be older. */
+  /** That day is the one the page was archived or read: the price may be older. */
   dateIsCapture?: boolean;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
 };
 export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
   stats: Stat[];
-  /** The current prices a history leads to, and the day each applies from. */
-  anchors?: { id: string; effectiveDate: string }[];
+  /** The current prices a history leads to: the day each took effect or, for a capture, was read. */
+  anchors?: { id: string; effectiveDate: string; dateIsCapture: boolean }[];
 };
 export type Dataset = Omit<typeof fr, "chapters"> & { chapters: Chapter[] };
 export type Hub = typeof DATA_HUBS.fr;
@@ -146,25 +147,26 @@ export function pageCitation(page: PublicDataset) {
 }
 
 /** Day each price applies from: a past one holds it, a history lists the current ones. */
-export function effectiveDates(data: PublicDataset) {
+export function priceDays(data: PublicDataset) {
+  // With whether the page was archived or read on that day: the price may be older.
   return new Map(
     data.chapters
-      .flatMap(({ anchors = [], stats }) => [...anchors, ...stats])
-      .flatMap(({ id, effectiveDate }) =>
-        effectiveDate ? [[id, effectiveDate] as const] : [],
+      .flatMap(({ anchors = [], stats }) => [...anchors, ...(stats as Stat[])])
+      .flatMap(({ id, effectiveDate, dateIsCapture = false }) =>
+        effectiveDate ? [[id, { effectiveDate, dateIsCapture }] as const] : [],
       ),
   );
 }
 
 export function datasetToCsv(data: PublicDataset) {
   const pareto = "blendedPrice" in data.chapters[0].stats[0];
-  const days = effectiveDates(data);
+  const days = priceDays(data);
   const rows = [
     "id,chapter_id,provider,model,kind,value_input,value_output,unit,figure,label,note,source,checked_at,url" +
       (pareto
         ? ",blended_price,intelligence_index,hle_diamond,terminal_bench_41,arc_agi_2,pareto_frontier_weak,blended_formula"
         : "") +
-      (days.size ? ",effective_date" : ""),
+      (days.size ? ",effective_date,date_is_capture" : ""),
   ];
   for (const chapter of data.chapters)
     for (const s of chapter.stats) {
@@ -195,7 +197,7 @@ export function datasetToCsv(data: PublicDataset) {
                 s.blendedFormula,
               ]
             : []),
-          ...(days.size ? [days.get(s.id)] : []),
+          ...(days.size ? [days.get(s.id)?.effectiveDate, days.get(s.id)?.dateIsCapture] : []),
         ]
           .map((v) =>
             typeof v === "string"
@@ -231,6 +233,7 @@ export function datasetToMarkdown(data: PublicDataset) {
   const pricing = data.chapters.some((c) =>
     c.stats.some((s) => s.kind === "api"),
   );
+  const days = priceDays(data);
   const lines = [
     "---",
     ...Object.entries(meta)
@@ -276,13 +279,14 @@ export function datasetToMarkdown(data: PublicDataset) {
       continue;
     }
     const past = chapter.stats.some((s) => s.effectiveDate !== undefined);
+    const current = !past && chapter.stats.some((s) => days.has(s.id));
     lines.push(
       "## " + chapter.question,
       "",
       pricing
-        ? `| Provider | Model | Type |${past ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
+        ? `| Provider | Model | Type |${past || current ? " Effective |" : ""} Input | Output | Unit | Figure | Verified | Source |`
         : "| Provider | Model | Type | Value | Metric | Unit | Figure | Verified | Source |",
-      (past ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      (past || current ? "| --- " : "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     );
     for (const s of chapter.stats)
       lines.push(
@@ -297,6 +301,7 @@ export function datasetToMarkdown(data: PublicDataset) {
                   : (s.effectiveDate ?? noDay(locale === "fr")),
               ]
             : []),
+          ...(current ? [dayWords({ ...s, ...days.get(s.id) }, locale === "fr") || null] : []),
           s.valueInput,
           pricing ? s.valueOutput : s.label,
           formatUnit(s.unit, locale),

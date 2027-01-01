@@ -1114,55 +1114,68 @@
       "anchors": [
         {
           "id": "prix-01",
-          "effectiveDate": "2026-12-11"
+          "effectiveDate": "2026-12-11",
+          "dateIsCapture": false
         },
         {
           "id": "prix-12",
-          "effectiveDate": "2026-10-07"
+          "effectiveDate": "2026-10-07",
+          "dateIsCapture": false
         },
         {
           "id": "prix-03",
-          "effectiveDate": "2026-12-21"
+          "effectiveDate": "2026-12-21",
+          "dateIsCapture": false
         },
         {
           "id": "prix-05",
-          "effectiveDate": "2026-10-28"
+          "effectiveDate": "2026-10-28",
+          "dateIsCapture": false
         },
         {
           "id": "prix-06",
-          "effectiveDate": "2026-11-18"
+          "effectiveDate": "2026-11-18",
+          "dateIsCapture": false
         },
         {
           "id": "prix-14",
-          "effectiveDate": "2026-12-28"
+          "effectiveDate": "2026-12-28",
+          "dateIsCapture": true
         },
         {
           "id": "prix-42",
-          "effectiveDate": "2026-12-17"
+          "effectiveDate": "2026-12-17",
+          "dateIsCapture": false
         },
         {
           "id": "prix-15",
-          "effectiveDate": "2026-08-13"
+          "effectiveDate": "2026-08-13",
+          "dateIsCapture": false
         },
         {
           "id": "prix-16",
-          "effectiveDate": "2026-12-14"
+          "effectiveDate": "2026-12-14",
+          "dateIsCapture": false
         },
         {
           "id": "prix-07",
-          "effectiveDate": "2026-09-21"
+          "effectiveDate": "2026-09-21",
+          "dateIsCapture": false
         },
         {
           "id": "prix-08",
-          "effectiveDate": "2026-10-24"
+          "effectiveDate": "2026-10-24",
+          "dateIsCapture": false
         },
         {
           "id": "prix-17",
-          "effectiveDate": "2026-12-28"
+          "effectiveDate": "2026-12-28",
+          "dateIsCapture": true
         },
         {
           "id": "prix-41",
-          "effectiveDate": "2026-12-28"
+          "effectiveDate": "2026-12-28",
+          "dateIsCapture": true
         }
       ],
       "stats": [

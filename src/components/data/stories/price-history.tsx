@@ -1,8 +1,9 @@
 import { axis, dayOf, yearly } from "@/lib/data-axis";
-import { calendarDate, monthNames } from "@/lib/data-format";
+import { monthNames } from "@/lib/data-format";
 import { GENERATIONS, fullName, generationOf } from "@/lib/data-generations";
-import { effectiveDates, type Stat } from "@/lib/data-hub";
+import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
+import { rankDays } from "@/lib/data-releases";
 import { frame, project } from "@/lib/data-scale";
 import { apiPrice, labTone, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
@@ -43,10 +44,9 @@ export function priceHistory(r: Reader): Section {
   const currency = r.currency(...prices);
   const price = (v: number, min = 2) => r.price(v, { currency }, min, 3);
 
-  // A price goes by the day it applies from. Those without one stand off the axis:
-  // the day a price was read says nothing of it.
-  const since = effectiveDates(r.data);
-  const days = prices.flatMap((m) => since.get(m.id) ?? []).map(dayOf);
+  // A price goes by the day it took effect or, for want of it, the one its page was
+  // archived or read. Those without any stand off the axis.
+  const days = prices.flatMap((m) => r.sent.get(m.id)!.effectiveDate ?? []).map(dayOf);
   const off = days.length < prices.length;
   const domain = frame(days, false, 0.015);
   const ends = [Math.min(...days), Math.max(...days)].map((day) => {
@@ -81,13 +81,17 @@ export function priceHistory(r: Reader): Section {
       axis(prices.map((m) => m[field]), (v) => price(v, 0), frame(values, log, 0.04), 8),
     ),
   }));
-  const points = prices.map((m): HistoryPoint => ({
-    row: r.sent.get(m.id)!,
-    of: fullName(generationOf(m.provider, m.model)),
-    ...(apiPrice(m) && { since: since.get(m.id) }),
-    ...(LANDMARKS.includes(m.id) && { landmark: true }),
-    ...(SHORT[m.id] && { short: SHORT[m.id] }),
-  }));
+  const rankOf = rankDays(prices.map((m) => r.sent.get(m.id)!));
+  const points = prices.map((m): HistoryPoint => {
+    const rankDay = rankOf(m);
+    return {
+      row: r.sent.get(m.id)!,
+      of: fullName(generationOf(m.provider, m.model)),
+      ...(rankDay && { rankDay }),
+      ...(LANDMARKS.includes(m.id) && { landmark: true }),
+      ...(SHORT[m.id] && { short: SHORT[m.id] }),
+    };
+  });
   // In the order of the table: the longest rows of the filter share its first column.
   const providers = Object.entries(GENERATIONS).map(([name, generations]): HistoryGroup => ({
     key: name,
@@ -113,21 +117,14 @@ export function priceHistory(r: Reader): Section {
           r={r}
           plate="K"
           rows={prices.map((m) => m.id)}
-          // The day of a current price is in the history chapter, not on its row.
-          quoted={current
-            .filter((m) => since.has(m.id))
-            .map((m) => ({
-              label: `${m.model}, ${t("date d’effet", "effective date")}`,
-              figure: calendarDate(since.get(m.id)!, fr),
-              source: m.source,
-            }))}
+          dated
           read={lastRead(prices)}
           title={t("Le prix du million de tokens, modèle par modèle", "The price of a million tokens, model by model")}
           lede={
             <>
               {t(
-                "Chaque signe est un prix publié, à sa date d’effet ou, à défaut, à celle où sa page a été archivée.",
-                "Each sign is a published price, on the day it took effect or, failing that, on the day its page was archived.",
+                "Chaque signe est un prix publié, à sa date d’effet ou, à défaut, au jour où sa page a été archivée ou son prix relevé.",
+                "Each sign is a published price, on the day it took effect or, failing that, on the day its page was archived or its price read.",
               )}{" "}
               {off &&
                 t(
@@ -135,14 +132,14 @@ export function priceHistory(r: Reader): Section {
                   "Without a date, it stands to the right, off the axis. ",
                 )}
               {t(
-                "La ligne d’un fournisseur relie le premier prix connu de chaque génération, puis s’arrête à son dernier modèle daté, dont le prix est écrit au bout. Choisissez une ou plusieurs générations pour les comparer.",
-                "A provider’s line links the first known price of each generation, then stops at its latest dated model, whose price is written at the end. Pick one or more generations to compare them.",
+                "La ligne d’un fournisseur suit son prix le plus bas à date : elle descend d’une marche à chaque nouveau plancher. À droite se lisent le dernier modèle de chaque fournisseur et son prix, puis le prix le plus bas atteint. Choisissez une ou plusieurs générations pour les comparer.",
+                "A provider’s line follows its lowest price to date: it goes down one step at each new low. On the right stand the latest model of each provider and its price, then the lowest price reached. Pick one or more generations to compare them.",
               )}
             </>
           }
           note={t(
-            "Si plusieurs modèles partagent ce premier jour, la ligne passe par le plus cher.",
-            "If several models share that first day, the line goes through the most expensive one.",
+            "Avec les prix bruts, la ligne relie le premier prix connu de chaque génération, le plus cher si plusieurs modèles partagent ce jour, jusqu’au dernier modèle du fournisseur, dont le prix est écrit au bout. Ce dernier modèle est le plus récent par sa date de sortie, celle de la page des sorties, ou à défaut par la date d’effet de son premier prix. Sans l’une ni l’autre, le jour où son prix a été relevé ou sa page archivée sert seulement à le classer : ce n’est pas une date de sortie.",
+            "With raw prices, the line links the first known price of each generation, the most expensive one if several models share that day, up to the latest model of the provider, whose price is written at the end. That model is the latest by release date, the one on the releases page, or failing that by the day its first price took effect. With neither, the day its price was read or its page archived only ranks it: it is not a release date.",
           )}
         >
           <History

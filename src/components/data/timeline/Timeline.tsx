@@ -1,24 +1,23 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
-import { spread } from "@/lib/data-scale";
 import { labName, labTone } from "@/lib/data-viz";
 import { iso } from "../figures";
 import { Entries, Filters } from "../live";
-import type { Entry } from "./Entries";
+import type { Entry, Month } from "./Entries";
 import type { Kind, Period } from "./Filters";
 
 /** A word in the margin, beside a release or some days after it. */
 export type Aside = { at: string; after?: number; title: string; text: ReactNode };
 
 const DAY = 86_400_000;
-/** Height of a day on a wide screen, in rem, then of a card and of a marker. */
-const REM = 0.5;
-const CARD = 10;
-const MARK = 3;
-/** A tightened year: room left around its cards, and the least it takes. */
-const AIR = 1.25;
-const LEAST = 18;
+/** On a wide screen, in rem: a card with the air under it, then what parts two dates. */
+const CARD = 11.5;
+const STEP = 3.25;
+/** Room above the first card of a month. */
+const TOP = 1.9;
+/** The least a year takes: its name, then its count under it. */
+const LEAST = 17;
 /** Up to this many releases, a year is told in the margin, without its large count. */
 const FEW = 3;
 
@@ -28,14 +27,14 @@ const brand = (name: string) => name.replace(/^Alibaba | AI$/g, "");
 const time = (date: string) => Date.parse(date) / DAY;
 
 /**
- * Every release at its own date: closed models on one side of the spine, open
- * weights on the other. The recent years give every day the same height; those
- * before `recent` are drawn tighter, each as tall as its cards need. Cards that
- * would touch step aside, and so do markers a few days apart: an arm ties both to
- * their exact date. A lab has one colour and one sign, the same as in the filters;
- * a marker is full for a closed model, hollow for open weights. On a phone the
- * same list runs down one side. The filters are plain checkboxes read by the
- * stylesheet, so the whole timeline works from the HTML alone.
+ * Every release in date order: closed models on one side of the spine, open
+ * weights on the other. On a wide screen a month is a strip that holds its own
+ * releases, so its name in the margin is always theirs; from one release to the
+ * next, on either side, the eye only goes down. A month without any has no strip.
+ * A quiet year has no months, only its cards. A lab has one colour and one
+ * sign, the same as in the filters; a marker is full for a closed model, hollow for
+ * open weights. On a phone the same list runs down one side. The filters are plain
+ * checkboxes read by the stylesheet, so the whole timeline works from the HTML alone.
  */
 export function Timeline({
   r,
@@ -50,7 +49,7 @@ export function Timeline({
   releases: Stat[];
   isOpen: (s: Stat) => boolean;
   asides: Aside[];
-  /** First of the years drawn at full scale. */
+  /** Where the second of the two periods starts. */
   recent: string;
   /** What the reader can choose to see: every year, or one side of `recent`. */
   periods: { key: Period; label: string }[];
@@ -73,15 +72,15 @@ export function Timeline({
   const dates = sorted.map(iso);
   const names = [...new Set(dates.map((date) => date.slice(0, 4)))];
   const years = names.map((year) => {
-    const start = time(`${year}-01-01`);
-    const days = time(`${Number(year) + 1}-01-01`) - start;
     const releases = sorted.filter((s) => iso(s).startsWith(year));
+    const month = (day: number) => new Date(day * DAY).getUTCMonth();
     const items = [
       ...releases.map((s) => {
         const i = sorted.indexOf(s);
         return {
+          id: s.id,
           right: isOpen(s),
-          day: time(iso(s)) - start,
+          day: time(iso(s)),
           entry: {
             row: r.sent.get(s.id)!,
             open: isOpen(s),
@@ -96,49 +95,50 @@ export function Timeline({
           // Beside its release, or further down on the side of its release.
           const right = isOpen(r.row(at)) === Boolean(after);
           return {
+            id: at,
             right,
-            day: time(iso(r.row(at))) - start + after,
+            day: time(iso(r.row(at))) + after,
             entry: { title, text, right, below: Boolean(after) },
           };
         }),
     ].sort((a, b) => a.day - b.day || Number("title" in a.entry) - Number("title" in b.entry));
 
-    const sides = [false, true].map((side) => items.filter(({ right }) => right === side));
-    const rem =
-      year < recent
-        ? Math.max(LEAST, AIR * CARD * Math.max(...sides.map((side) => side.length))) / days
-        : REM;
-    const height = days * rem;
-    // Cards stay in their year. Those of the last one may run past it.
-    const last = year === names[names.length - 1];
-    /** How far each one steps aside, to stand `gap` away from its neighbours. */
-    const aside = (sides: (typeof items)[], gap: number, end: number) =>
-      new Map(
-        sides.flatMap((side) => {
-          const at = spread(side.map(({ day }) => day * rem), gap, 0, end);
-          return side.map((item, i) => [item, +(at[i] - item.day * rem).toFixed(2)] as const);
-        }),
-      );
-    const shift = aside(sides, CARD, last ? height + CARD : height - CARD);
-    const marks = sides.map((side) => side.filter(({ entry }) => !("title" in entry)));
-    const nudge = aside(marks, MARK, height);
-    const entries = items.map(
-      (item): Entry => ({
-        ...item.entry,
-        day: item.day,
-        shift: shift.get(item)!,
-        nudge: nudge.get(item) ?? 0,
-      }),
+    const quiet = releases.length <= FEW;
+    /** Where each release stands, where each side is free again, and the last release. */
+    const at = new Map<string, number>();
+    const free = [0, 0];
+    let last = 0;
+    const end = () => +Math.max(...free).toFixed(2);
+    const starts: Omit<Month, "h">[] = [];
+    const entries: Entry[] = [];
+    for (const { id, right, day, entry } of items) {
+      const word = "title" in entry;
+      // Only a release opens a month: a word that falls later stays in the one before.
+      if (!word && starts.at(-1)?.m !== month(day)) starts.push({ m: month(day), y: end() });
+      const side = Number(right);
+      const beside = word ? (entry.below ? 0 : at.get(id)!) : at.size && last + STEP;
+      const top = +Math.max(starts.at(-1)!.y + TOP, free[side], beside).toFixed(2);
+      free[side] = top + CARD;
+      if (!word) at.set(id, (last = top));
+      entries.push({ ...entry, y: top });
+    }
+    const months = starts.map(
+      ({ m, y }, i): Month => ({ m, y, h: +((starts[i + 1]?.y ?? end()) - y).toFixed(2) }),
     );
-    /** How far the last card runs past the year, its neighbours pushing it down. */
-    const over = Math.max(0, ...entries.map((e) => e.day * rem + e.shift + CARD - height));
-    return { year, days, rem, releases, entries, over };
+    return {
+      year,
+      releases,
+      quiet,
+      months: quiet ? undefined : months,
+      height: quiet ? Math.max(LEAST, end()) : end(),
+      entries,
+    };
   });
 
   const total = (list: Stat[], k: Kind) => list.filter((s) => kind(s) === k).length;
 
   return (
-    <div className="dh-tl" style={vars({ "--over": years[years.length - 1].over })}>
+    <div className="dh-tl">
       <Filters
         fr={fr}
         next={next}
@@ -154,7 +154,7 @@ export function Timeline({
         }))}
         releases={sorted.map((s) => [kind(s), labOf(s), period(s)])}
       />
-      {years.map(({ year, days, rem, releases, entries }) => {
+      {years.map(({ year, releases, quiet, months, height, entries }) => {
         const [closed, open] = [total(releases, "closed"), total(releases, "open")];
         const one = releases.length === 1;
         return (
@@ -162,15 +162,10 @@ export function Timeline({
             key={year}
             className="dh-tl-year"
             data-period={year < recent ? "past" : "recent"}
-            data-few={releases.length <= FEW || undefined}
-            data-start={`${year}-01-01`}
-            data-days={days}
-            style={vars({ "--n": days, "--rem": +rem.toFixed(4), "--k": releases.length })}
+            data-few={quiet || undefined}
+            style={vars({ "--h": height, "--k": releases.length })}
           >
-            <div className="dh-tl-now">
-              <h3>{year}</h3>
-              <span aria-hidden />
-            </div>
+            <h3 className="dh-tl-name">{year}</h3>
             <p className="dh-tl-sum">
               <b>{releases.length}</b>
               <span>
@@ -189,7 +184,7 @@ export function Timeline({
                 )}
               </span>
             </p>
-            <Entries fr={fr} year={Number(year)} shapes={shapes} entries={entries} />
+            <Entries fr={fr} shapes={shapes} months={months} entries={entries} />
           </section>
         );
       })}

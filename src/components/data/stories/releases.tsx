@@ -284,8 +284,8 @@ export function releases(r: Reader): Section[] {
             </>,
           )}
           lede={t(
-            `Chaque point est une sortie, posée à sa date. Sa couleur et son signe désignent le laboratoire ; il est plein pour un modèle propriétaire, creux pour des poids ouverts. Les années avant ${recentYears[0]} sont dessinées plus serrées.`,
-            `Every dot is a release, set at its date. Its color and its sign stand for the lab; it is solid for a proprietary model, hollow for open weights. The years before ${recentYears[0]} are drawn tighter.`,
+            "Chaque point est une sortie, dans l’ordre des dates. Sa couleur et son signe désignent le laboratoire ; il est plein pour un modèle propriétaire, creux pour des poids ouverts.",
+            "Every dot is a release, in date order. Its color and its sign stand for the lab; it is solid for a proprietary model, hollow for open weights.",
           )}
         />
       ),

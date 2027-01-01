@@ -87,13 +87,17 @@ const BEARABLE = 2 * MARK;
  */
 export function placeLabels(
   points: Anchor[],
-  { width, height, char = 6.7, line = 16, mark, path = [], others = [], sides = SIDES, slide, wider }: {
+  { width, height, char = 6.7, line = 16, mark, air = 0, clear = 2, path = [], others = [], sides = SIDES, slide, wider }: {
     width: number;
     height: number;
     char?: number;
     line?: number;
     /** Half the room a mark keeps for itself, in pixels: its own size by default. */
     mark?: number;
+    /** More room between a name and its own mark, in pixels. */
+    air?: number;
+    /** Half the room a line keeps for itself, in pixels. */
+    clear?: number;
     /** A drawn line the names should not sit on. */
     path?: { x: number; y: number }[];
     /** More of them, or marks that carry no name: a line of one point, `r` its room. */
@@ -101,35 +105,36 @@ export function placeLabels(
     sides?: Side[];
     /** A name above or below its mark moves left to stay on the plot. */
     slide?: boolean;
-    /** The plot can be wider than that: a mark hidden beside another then comes out. */
-    wider?: boolean;
+    /**
+     * The most the plot can widen to. Names keep their size while marks and lines spread
+     * out: what stands beside a mark, or behind it, may come out under its name.
+     */
+    wider?: number;
   },
 ) {
+  const most = wider ?? width;
+  /** In pixels, down from the top of the plot, and across from the middle of a mark. */
   type Box = [number, number, number, number];
-  const around = (x: number, y: number, r: number): Box => [x - r, y - r, x + r, y + r];
-  const px = points.map((p) => ({
-    ...p,
-    cx: (p.x / 100) * width,
-    cy: height - (p.y / 100) * height,
-    r: Math.max(7, p.r ?? 0),
-  }));
-  const taken: { id: string; box: Box; cost: number }[] = px.map((p) => ({
+  const down = (y: number) => height - (y / 100) * height;
+  const around = (y: number, r: number): Box => [-r, down(y) - r, r, down(y) + r];
+  const px = points.map((p) => ({ ...p, cy: down(p.y), r: Math.max(7, p.r ?? 0) }));
+  const taken: { id: string; x: number; box: Box; cost: number }[] = px.map((p) => ({
     id: p.id,
-    box: around(p.cx, p.cy, mark ?? p.r),
+    x: p.x,
+    box: around(p.y, mark ?? p.r),
     cost: MARK,
   }));
   [path, ...others].forEach((drawn: { x: number; y: number; r?: number }[], n) => {
     // Marks that share a spot are one for the eye: they count once.
     const id = drawn.length === 1 ? `spot ${drawn[0].x} ${drawn[0].y}` : `other ${n}`;
-    const block = (at: { x: number; y: number }, r: number, cost: number) => {
-      const [x, y] = [(at.x / 100) * width, height - (at.y / 100) * height];
-      taken.push({ id, box: around(x, y, r), cost });
+    const block = ({ x, y }: { x: number; y: number }, r: number, cost: number) => {
+      taken.push({ id, x, box: around(y, r), cost });
     };
     if (drawn.length === 1) block(drawn[0], drawn[0].r ?? mark ?? 7, MARK);
     for (let i = 1; i < drawn.length; i++) {
       const [a, b] = [drawn[i - 1], drawn[i]];
       for (let k = 1; k < 24; k++)
-        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, 2, 1);
+        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, clear, 1);
     }
   });
   const placed: Record<string, Side> = {};
@@ -137,29 +142,41 @@ export function placeLabels(
     a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   for (const p of px) {
     const w = p.text.length * char;
-    const offset = p.r + 2;
-    const corner = p.r * 0.7;
-    const middle = slide ? Math.min(p.cx, width - w / 2) : p.cx;
+    const offset = p.r + 2 + air;
+    const corner = p.r * 0.7 + air;
+    // Room on each side of the mark, on the narrowest plot, then on the widest.
+    const [left, right] = [(p.x / 100) * width, (1 - p.x / 100) * width];
+    const slid = (room: number) => (slide ? Math.min(0, room - w / 2) : 0);
+    const [first, last] = [slid(right), slid((1 - p.x / 100) * most)];
     const boxes: Record<Side, Box> = {
-      e: [p.cx + offset, p.cy - line / 2, p.cx + offset + w, p.cy + line / 2],
-      w: [p.cx - offset - w, p.cy - line / 2, p.cx - offset, p.cy + line / 2],
-      n: [middle - w / 2, p.cy - offset - line, middle + w / 2, p.cy - offset],
-      s: [middle - w / 2, p.cy + offset, middle + w / 2, p.cy + offset + line],
-      se: [p.cx + corner, p.cy + corner, p.cx + corner + w, p.cy + corner + line],
-      nw: [p.cx - corner - w, p.cy - corner - line, p.cx - corner, p.cy - corner],
-      ne: [p.cx + corner, p.cy - corner - line, p.cx + corner + w, p.cy - corner],
-      sw: [p.cx - corner - w, p.cy + corner, p.cx - corner, p.cy + corner + line],
+      e: [offset, p.cy - line / 2, offset + w, p.cy + line / 2],
+      w: [-offset - w, p.cy - line / 2, -offset, p.cy + line / 2],
+      n: [first - w / 2, p.cy - offset - line, last + w / 2, p.cy - offset],
+      s: [first - w / 2, p.cy + offset, last + w / 2, p.cy + offset + line],
+      se: [corner, p.cy + corner, corner + w, p.cy + corner + line],
+      nw: [-corner - w, p.cy - corner - line, -corner, p.cy - corner],
+      ne: [corner, p.cy - corner - line, corner + w, p.cy - corner],
+      sw: [-corner - w, p.cy + corner, -corner, p.cy + corner + line],
     };
     const inside = sides.filter((side) => {
-      const box = boxes[side];
-      return box[0] >= 0 && box[2] <= width && box[1] >= 0 && box[3] <= height;
+      const [from, top, to, bottom] = boxes[side];
+      // One that slides never leaves by the right.
+      const slides = slide && (side === "n" || side === "s");
+      return from >= -left && (slides || to <= right) && top >= 0 && bottom <= height;
     });
-    // Only what stands around the point can be in the way of its name.
-    const reach = around(p.cx, p.cy, offset + w + line);
-    const near = taken.filter((t) => t.id !== p.id && hits(reach, t.box));
-    // Up to the middle of its own mark, where another one can hide.
-    const whole = ([left, top, right, bottom]: Box): Box =>
-      wider ? [Math.min(left, p.cx), top, Math.max(right, p.cx), bottom] : [left, top, right, bottom];
+    // Only what stands around the point can be in the way of its name, at any width.
+    const far = offset + w + line;
+    const near: { id: string; box: Box; cost: number }[] = [];
+    for (const { id, x, box, cost } of taken) {
+      if (id === p.id || box[3] <= p.cy - far || box[1] >= p.cy + far) continue;
+      const apart = (x - p.x) / 100;
+      const from = Math.min(apart * width, apart * most) + box[0];
+      const to = Math.max(apart * width, apart * most) + box[2];
+      if (from < far && to > -far) near.push({ id, box: [from, box[1], to, box[3]], cost });
+    }
+    // Up to the middle of its own mark: another one between the two would take the name.
+    const whole = ([from, top, to, bottom]: Box): Box =>
+      wider ? [Math.min(from, 0), top, Math.max(to, 0), bottom] : [from, top, to, bottom];
     // A line counts once, however long it runs under the name: less than a mark.
     const covers = (side: Side) => {
       const box = boxes[side];
@@ -173,7 +190,7 @@ export function placeLabels(
     }
     if (!best) continue;
     placed[p.id] = best;
-    taken.push({ id: p.id + ":label", box: boxes[best], cost: Infinity });
+    taken.push({ id: p.id + ":label", x: p.x, box: boxes[best], cost: Infinity });
   }
   return placed;
 }

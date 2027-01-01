@@ -1,11 +1,10 @@
-/* Every release, a day at a time. The list reads top to bottom on a phone; a
-   wide screen gives every day of a year the same height, so a pause is a pause
-   and a rush is a rush. The recent years share one scale, the earlier ones are
-   drawn tighter: each year brings its own. */
+/* Every release, in date order. The list reads top to bottom on a phone; on a wide
+   screen each month that has some is a strip as tall as they are. */
 
 .dh-tl {
   --arm: 5.5rem;
-  --months: clamp(8.5rem, 14.5vw, 13.5rem);
+  /* The margin of a wide screen, where the year stands. */
+  --year: clamp(8.5rem, 14.5vw, 13.5rem);
   /* On a phone, where the spine runs, then where every word starts. */
   --spine: 1.2rem;
   --words: 3.6rem;
@@ -192,14 +191,13 @@
   display: none;
 }
 
-/* A year: its name and the day being read stay at the top of the margin. */
+/* A year: its name stays at the top of the margin. */
 .dh-tl-year {
-  --day: calc(var(--rem) * 1rem);
   position: relative;
   scroll-margin-top: calc(var(--nav) + 2.75rem);
 }
 /* A phone reads the year in the count below; the title is there for the outline. */
-.dh-tl-now {
+.dh-tl-name {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -322,9 +320,6 @@
 [data-kind="open"] > .dh-tl-dot::before {
   content: none;
 }
-.dh-tl-item > svg {
-  display: none;
-}
 .dh-tl-when {
   display: flex;
   flex-wrap: wrap;
@@ -391,8 +386,7 @@
 .dh-tl-bar:has([name="lab"]:checked):not(:has([value="9"]:checked)) ~ .dh-tl-year [data-lab="9"],
 .dh-tl-bar:has([name="lab"]:checked):not(:has([value="10"]:checked)) ~ .dh-tl-year [data-lab="10"],
 .dh-tl-bar:has([name="lab"]:checked):not(:has([value="11"]:checked)) ~ .dh-tl-year [data-lab="11"] {
-  .dh-tl-card,
-  > svg {
+  .dh-tl-card {
     visibility: hidden;
     opacity: 0;
   }
@@ -454,7 +448,7 @@
     padding-inline: 4rem;
   }
   .dh-tl::after {
-    height: calc(var(--over) * 1rem + 10.5rem);
+    height: 9rem;
   }
   /* Two rows: twelve labs, the count and the way out do not fit in one. */
   .dh-tl-bar {
@@ -476,46 +470,38 @@
     border: 0;
     border-top: 1px solid var(--line);
   }
-  /* Room for the count, above the first of January. */
+  /* A year opens on its name and its count, then come its months. */
   .dh-tl-year {
-    height: calc(var(--n) * var(--day));
-    margin-top: 17rem;
-    scroll-margin-top: calc(var(--nav) + 17rem);
+    --head: 18rem;
+    --stick: calc(var(--nav) + 2.75rem);
+    height: calc(var(--head) + var(--h) * 1rem);
+    scroll-margin-top: var(--nav);
   }
   .dh-tl-year[data-few] {
-    margin-top: 0;
-    scroll-margin-top: calc(var(--nav) + 2.75rem);
+    --head: 0rem;
   }
-  .dh-tl-now {
+  .dh-tl-name {
     position: sticky;
     z-index: 2;
-    top: calc(var(--nav) + 2.75rem);
-    width: var(--months);
-    height: 9.5rem;
+    top: var(--stick);
+    width: var(--year);
+    /* All else in a year stands out of the flow: its end pushes its name away whole. */
+    height: 7.5rem;
     overflow: visible;
     clip-path: none;
-    margin-bottom: -9.5rem;
     padding-top: 1.5rem;
     background: linear-gradient(#0c0c0d 78%, transparent);
-  }
-  .dh-tl-now h3 {
     font-size: clamp(3.2rem, 5.6vw, 5.2rem);
     font-weight: 700;
     line-height: 0.82;
     letter-spacing: -0.07em;
   }
-  .dh-tl-now span {
-    display: block;
-    min-height: 1.2rem;
-    margin-top: 0.8rem;
-    font: 500 0.8125rem/1.2 var(--mono);
-    color: var(--focus-text);
-  }
   .dh-tl-sum {
     position: absolute;
-    left: var(--months);
+    left: var(--year);
     right: 0;
-    top: -15rem;
+    top: 0;
+    height: var(--head);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0;
@@ -547,7 +533,8 @@
     left: 0;
     right: auto;
     top: 8.5rem;
-    width: calc(var(--months) - 1rem);
+    height: auto;
+    width: calc(var(--year) - 1rem);
     display: block;
     padding: 0;
     font-size: 0.9375rem;
@@ -568,23 +555,29 @@
     margin-top: 0.4rem;
   }
 
-  /* The months, large and grey, each with its rule. */
+  /* The months, large and grey, each with its rule: what follows is theirs. */
   .dh-tl-months {
-    position: absolute;
-    inset: 0;
     display: block;
   }
   .dh-tl-months li {
     position: absolute;
-    top: calc(var(--d) * var(--day));
+    top: calc(var(--head) + var(--y) * 1rem);
     inset-inline: 0;
-    padding-top: 0.7rem;
+    height: calc(var(--h) * 1rem);
     border-top: 1px solid rgb(244 243 239 / 0.09);
     font-size: clamp(2rem, 3.1vw, 2.9rem);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.05em;
     color: #77756f;
+  }
+  /* Its name stays under the year for as long as its releases are on the screen. */
+  .dh-tl-months span {
+    position: sticky;
+    top: calc(var(--stick) + 6.4rem);
+    display: block;
+    width: fit-content;
+    padding-block: 0.7rem 0.4rem;
   }
   .dh-tl-months li::before {
     content: "";
@@ -595,43 +588,24 @@
     height: 1px;
     background: rgb(244 243 239 / 0.6);
   }
-  /* Months too short for their name: a rule per quarter, clear of the margin. */
-  [data-few] > .dh-tl-months li {
-    left: var(--months);
-    padding: 0;
-    font-size: 0;
-  }
-  [data-few] > .dh-tl-months :is(li:not(:nth-child(3n + 1)), li::before) {
-    display: none;
-  }
 
   .dh-tl-year::before,
   .dh-tl-year::after {
-    left: calc(50% + var(--months) / 2);
-  }
-  /* A tick per day, or per week where days are too thin. */
-  .dh-tl-year::before {
-    width: 7px;
-    margin-left: -3px;
-    background:
-      linear-gradient(rgb(244 243 239 / 0.3) 0 0) 50% / 1px 100% no-repeat,
-      repeating-linear-gradient(rgb(244 243 239 / 0.34) 0 1px, transparent 1px var(--step, var(--day)));
-  }
-  [data-period="past"] {
-    --step: calc(7 * var(--day));
+    left: calc(50% + var(--year) / 2);
+    top: var(--head);
   }
   .dh-tl-list > li {
     position: absolute;
-    top: calc(var(--d) * var(--day));
-    left: var(--months);
-    width: calc(50% - var(--months) / 2);
+    top: calc(var(--head) + var(--y) * 1rem);
+    left: var(--year);
+    width: calc(50% - var(--year) / 2);
     padding: 0;
   }
   .dh-tl-list > li[data-side="right"] {
-    left: calc(50% + var(--months) / 2);
+    left: calc(50% + var(--year) / 2);
   }
   .dh-tl-dot {
-    top: calc(var(--m) * 1rem);
+    top: 0;
     left: auto;
     right: 0;
     width: 2.6rem;
@@ -652,49 +626,36 @@
     z-index: 2;
     scale: 1.14;
   }
-  .dh-tl-item:is(:hover, :focus-within) > svg path {
-    stroke-width: 3px;
-  }
-  /* The arm: straight to its card, or round a neighbour. */
-  .dh-tl-item > svg {
-    position: absolute;
-    display: block;
-    top: -6rem;
-    right: 0;
-    width: var(--arm);
-    height: 12rem;
-    overflow: visible;
-    fill: none;
-    stroke: var(--tone);
-    pointer-events: none;
-    scale: -1 1;
-    transition: opacity 200ms, visibility 200ms;
-  }
-  .dh-tl-item > svg path {
-    stroke-width: 1.5px;
-    vector-effect: non-scaling-stroke;
-  }
-  [data-side="right"] > svg {
-    left: 0;
-    right: auto;
-    scale: 1;
-  }
+  /* From the spine, through its marker, a release hangs from one line. */
   .dh-tl-card {
     position: relative;
-    top: calc(var(--s) * 1rem);
     margin-right: var(--arm);
     padding-top: 0.6rem;
     border-top: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
     transition: opacity 200ms, visibility 200ms;
   }
+  .dh-tl-card::before {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: -1px;
+    width: var(--arm);
+    height: 1px;
+    background: color-mix(in srgb, var(--tone) 70%, transparent);
+  }
+  .dh-tl-item:is(:hover, :focus-within) > .dh-tl-card::before {
+    height: 3px;
+    translate: 0 -1px;
+    background: var(--tone);
+  }
   [data-side="right"] > .dh-tl-card {
     margin: 0 0 0 var(--arm);
   }
+  [data-side="right"] > .dh-tl-card::before {
+    left: calc(-1 * var(--arm));
+  }
   .dh-tl-when {
     justify-content: space-between;
-  }
-  .dh-tl-aside {
-    padding-top: calc(var(--s) * 1rem) !important;
   }
   .dh-tl-aside > p {
     max-width: 23rem;
@@ -707,7 +668,7 @@
   .dh-tl-aside svg {
     left: auto;
     right: 2.6rem;
-    top: calc(var(--s) * 1rem - 0.4rem);
+    top: -0.4rem;
     width: 3rem;
     height: 3rem;
     stroke-width: 1.6;
@@ -733,8 +694,8 @@
   }
 }
 @media (min-width: 1280px) {
-  .dh-tl-now {
-    top: var(--nav);
+  .dh-tl-year {
+    --stick: var(--nav);
   }
   /* The chapter rail passes under. */
   .dh-tl {

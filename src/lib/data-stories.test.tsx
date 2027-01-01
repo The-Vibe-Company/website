@@ -99,9 +99,12 @@ async function texts(html: string) {
   return found;
 }
 
-/** Props that address a row or shape a drawing, and the dataset itself. */
+/**
+ * Props that address a row or shape a drawing, and the dataset itself. A row carries its
+ * day to charts that do not draw it: the one that does writes it in the label of the mark.
+ */
 const SILENT = new Set(
-  "id ids key href url chapter className style shape d viewBox date focus beatenBy r".split(" "),
+  "id ids key href url chapter className style shape d viewBox date effectiveDate rankDay focus beatenBy r".split(" "),
 );
 const entries = (node: object) =>
   Object.entries(isValidElement(node) ? (node.props as object) : node);

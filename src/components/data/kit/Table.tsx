@@ -1,6 +1,7 @@
 "use client";
 import { Plus } from "lucide-react";
 import type { ExplorerRow } from "@/lib/data-explorer";
+import { dayWords } from "@/lib/data-format";
 
 const digits = (text: string): string[] => text.match(/\d[\d.,]*/g) ?? [];
 
@@ -12,10 +13,13 @@ export function Table({
   fr,
   rows,
   quoted = [],
+  dated,
 }: {
   fr: boolean;
   rows: ExplorerRow[];
   quoted?: Quoted[];
+  /** The drawing sets each price on its day: a current one, whose label has none, says it. */
+  dated?: boolean;
 }) {
   return (
     <details className="dh-data">
@@ -32,19 +36,24 @@ export function Table({
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ id, label, figure, note, source }) => (
-            <tr key={id}>
-              <th scope="row">
-                <a href={"#" + id}>{label}</a>
-                {/* Some charts draw figures only the note gives. */}
-                {digits(note).some(
-                  (n) => !digits(label + " " + figure).includes(n),
-                ) && <small>{note}</small>}
-              </th>
-              <td>{figure}</td>
-              <td>{source}</td>
-            </tr>
-          ))}
+          {rows.map((row) => {
+            const { id, label, figure, note, source } = row;
+            const day = dated && row.kind === "api" && dayWords(row, fr);
+            return (
+              <tr key={id}>
+                <th scope="row">
+                  <a href={"#" + id}>{label}</a>
+                  {day && <small>{day}</small>}
+                  {/* Some charts draw figures only the note gives. */}
+                  {digits(note).some(
+                    (n) => !digits(label + " " + figure).includes(n),
+                  ) && <small>{note}</small>}
+                </th>
+                <td>{figure}</td>
+                <td>{source}</td>
+              </tr>
+            );
+          })}
           {quoted.map(({ label, figure, source }) => (
             <tr key={label}>
               <th scope="row">{label}</th>
