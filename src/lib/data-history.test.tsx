@@ -23,7 +23,7 @@ import {
   type Stat,
 } from "./data-hub";
 import { reader } from "./data-reader";
-import { releaseDays } from "./data-releases";
+import { rankDays } from "./data-releases";
 import { band, body, colourOf, decoded, locales, marks, render } from "./data-test-kit";
 import { project } from "./data-scale";
 import { apiPrice, isDated, labTone, pastPrice } from "./data-viz";
@@ -295,30 +295,34 @@ describe("the spreadsheets of the history", () => {
   });
 });
 
-describe("the day a model came out", () => {
+describe("the day that ranks a model", () => {
   const page = DATASETS[RELEASES].fr;
   const [chapter] = page.chapters;
-  /** A releases page that lists these models alone. */
-  const listing = (...lines: [provider: string, model: string, day: string][]) => ({
+  type Says = Partial<Pick<Stat, "kind" | "label" | "note">>;
+  /** A releases page that lists these models alone, and what their rows say. */
+  const listing = (...lines: [provider: string, model: string, day: string, says?: Says][]) => ({
     ...page,
     chapters: [
       {
         ...chapter,
-        stats: lines.map(([provider, model, day]) => ({
+        stats: lines.map(([provider, model, day, says]) => ({
           ...chapter.stats[0],
           provider,
           model,
           valueInput: Number(day.replaceAll("-", "")),
+          label: "",
+          note: "",
+          ...says,
         })),
       },
     ],
   });
 
-  test("is the one of the releases page, else the first one of its prices, never a capture", () => {
+  test("is the one of the releases page, else the first its prices took effect, else the first they were read", () => {
     const releases = listing(["Google DeepMind", "Gemini 4 Neon", "2026-11-18"]);
     const day = (model: string, ...prices: [effectiveDate: string, dateIsCapture?: boolean][]) => {
       const own = { provider: "Google", model };
-      return releaseDays(
+      return rankDays(
         prices.map(([effectiveDate, dateIsCapture]) => ({ ...own, effectiveDate, dateIsCapture })),
         releases,
       )(own);
@@ -330,10 +334,51 @@ describe("the day a model came out", () => {
     // Not listed: a later price is a change of price.
     expect(day("Gemini 4 Hydrogen", ["2026-11-12"])).toBe("2026-11-12");
     expect(day("Gemini 4 Hydrogen", ["2027-01-15"], ["2026-11-12"])).toBe("2026-11-12");
-    // The day of a reading or of an archived page tells nothing.
-    expect(day("Gemini 4 Hydrogen", ["2026-12-28", true])).toBeUndefined();
+    // The day of a reading or of an archived page is the last resort, even when it comes first.
     expect(day("Gemini 4 Hydrogen", ["2026-11-01", true], ["2026-11-12"])).toBe("2026-11-12");
+    expect(day("Gemini 4 Hydrogen", ["2026-12-28", true])).toBe("2026-12-28");
+    expect(day("Gemini 4 Hydrogen", ["2026-12-28", true], ["2026-12-20", true])).toBe("2026-12-20");
     expect(day("Gemini 4 Hydrogen")).toBeUndefined();
+  });
+
+  test("may stand in a sentence of the releases page, when the model has no row there", () => {
+    const named = (provider: string, model: string, says: Says) =>
+      rankDays(
+        [{ provider, model, effectiveDate: "2026-12-28" }],
+        listing(["Google DeepMind", "Gemini 4 Neon", "2026-11-18", says]),
+      )({ provider, model });
+    const hydrogen = (says: Says) => named("Google", "Gemini 4 Hydrogen", says);
+    const label = "Sortie de Gemini 4 Neon, 6 jours après Gemini 4 Hydrogen (12 novembre 2026)";
+    // Ahead of the day of its price, in either text of any row.
+    expect(hydrogen({ label })).toBe("2026-11-12");
+    expect(hydrogen({ note: label.replaceAll(" ", "\u00a0") })).toBe("2026-11-12");
+    expect(hydrogen({ kind: "cadence", label })).toBe("2026-11-12");
+    expect(hydrogen({ label: label.replace("12 novembre", "1er décembre") })).toBe("2026-12-01");
+    // The first day a model is given is the one it came out.
+    expect(hydrogen({ label: "Gemini 4 Hydrogen (3 décembre 2026)", note: label })).toBe("2026-11-12");
+    // A row says more than a sentence.
+    expect(named("Google", "Gemini 4 Neon", { note: "Gemini 4 Neon (2 novembre 2026)" })).toBe("2026-11-18");
+    // Short of its year, or among other words, a day is left alone.
+    expect(hydrogen({ label: label.replace(" 2026", "") })).toBe("2026-12-28");
+    expect(hydrogen({ label: label.replace("(12", "(annoncé le 12") })).toBe("2026-12-28");
+    expect(hydrogen({ label: label.replace("2026)", "2026, en bêta)") })).toBe("2026-12-28");
+    // Names are whole, as both files write them, whichever lab the row is about.
+    for (const [provider, model, text, expected] of [
+      ["xAI", "Grok 4.6", "Plus grand que Grok 4.6 (12 août 2026) et Grok 4.5 (22 juillet 2026).", "2026-08-12"],
+      ["xAI", "Grok 4.5", "Plus grand que Grok 4.6 (12 août 2026) et Grok 4.5 (22 juillet 2026).", "2026-07-22"],
+      ["DeepSeek", "DeepSeek V4.1 Flash", "Suit DeepSeek-V4.1-Flash (10 septembre 2026).", "2026-09-10"],
+      ["OpenAI", "o1-mini", "Suit la sortie d'o1-mini (12 septembre 2024).", "2024-09-12"],
+      ["OpenAI", "o1-mini", "Suit la sortie d’o1-mini (12 septembre 2024).", "2024-09-12"],
+      ["OpenAI", "o1-mini", "Suit OpenAI o1-mini (12 septembre 2024).", "2024-09-12"],
+      ["xAI", "Grok 4 (grok-4-0709)", "Suit Grok 4 (9 juillet 2025).", "2025-07-09"],
+      ["OpenAI", "GPT-6.2 Astra", "Suit GPT-6.2 Astra/Sol (17 novembre 2026).", "2026-11-17"],
+      ["OpenAI", "GPT-6.2 Sol", "Suit GPT-6.2 Astra/Sol (17 novembre 2026).", "2026-11-17"],
+      ["OpenAI", "GPT-6.2", "Suit GPT-6.2 Astra/Sol (17 novembre 2026).", undefined],
+      ["Google", "Gemini 4 Hydrogen", "Suit Gemini 4 Hydrogen Lite (12 novembre 2026).", undefined],
+      ["Google", "Gemini 4 Hydrogen", "Suit Gemini 4 Carbon et Hydrogen (12 novembre 2026).", undefined],
+      ["OpenAI", "gpt-4", "Suit ChatGPT-4 (12 novembre 2026).", undefined],
+    ] as const)
+      expect([text, named(provider, model, { note: text })]).toEqual([text, expected ?? "2026-12-28"]);
   });
 
   test("goes by whole names, as both files write them", () => {
@@ -347,8 +392,9 @@ describe("the day a model came out", () => {
       ["DeepSeek", "DeepSeek-V4.1-Flash", "2026-09-10"],
       ["xAI (SpaceXSI)", "Grok 4 et Grok 4 Heavy", "2025-07-09"],
       ["Google DeepMind", "Gemini 3", "2025-11-18"],
+      ["Anthropic", "Claude 2", "2023-07-11"],
     );
-    const day = releaseDays([], releases);
+    const day = rankDays([], releases);
     for (const [provider, model, expected] of [
       ["Mistral AI", "Mistral 5 Nano", "2026-12-17"],
       ["Mistral AI", "Mistral 5 Flash", "2026-12-17"],
@@ -362,7 +408,9 @@ describe("the day a model came out", () => {
       ["OpenAI", "o1-mini", "2024-09-12"],
       ["DeepSeek", "DeepSeek V4.1 Flash", "2026-09-10"],
       ["xAI", "Grok 4 (grok-4-0709)", "2025-07-09"],
+      ["Anthropic", "Claude 2.0", "2023-07-11"],
       // Close is not the same, nor is the same name at another lab.
+      ["Anthropic", "Claude 2.1", undefined],
       ["Google", "Gemini 3 Flash", undefined],
       ["Anthropic", "Claude 3", undefined],
       ["Mistral AI", "Mistral 5", undefined],
@@ -510,10 +558,10 @@ for (const locale of locales) {
             .map(({ id }) => id),
         }));
     };
-    /** The latest model of a provider: the last one released and, on one day, the last price. */
+    /** The latest model of a provider: the last one ranked and, on one day, the last price. */
     const latestOf = (provider: string) =>
       dated(provider)
-        .toSorted((a, b) => (a.released ?? "").localeCompare(b.released ?? ""))
+        .toSorted((a, b) => (a.rankDay ?? "").localeCompare(b.rankDay ?? ""))
         .at(-1)!;
     const pointOf = (id: string) => chart.points.find(({ row }) => row.id === id)!;
     const written = (value: number) =>
@@ -546,14 +594,15 @@ for (const locale of locales) {
       expect(chart.groups.filter(({ key }) => stepsOf(key, "valueOutput").length > 2).length).toBeGreaterThan(2);
     });
 
-    test("rank the models of a provider by release, as both files stand", () => {
-      const listed = releaseDays([]);
+    test("rank the models of a provider by release, then by price, as both files stand", () => {
+      const all = chart.points.map((point) => point.row);
+      const [released, known, rankOf] = [[], all.filter((row) => !row.dateIsCapture), all].map((some) => rankDays(some));
       const latest = chart.groups.map(({ key }) => {
-        const { row, released } = latestOf(key);
-        return [key, row.model, released, listed(row) ? "sorties" : "effective_date"];
+        const { row, rankDay } = latestOf(key);
+        return [key, row.model, rankDay, released(row) ? "sorties" : known(row) ? "effective_date" : "relevé"];
       });
-      // MiniMax-M4 and Kimi K3.2 Flash are newer, but the releases page does not list them and
-      // their prices only have the day they were read. Once listed, each takes its place here.
+      // The releases page gives no day for Kimi K3.2 Flash nor for MiniMax-M4, and their prices
+      // only have the one they were read. Once it does, that one takes its place here.
       expect(latest).toEqual([
         ["OpenAI", "GPT-6.3 Astra", "2026-12-11", "sorties"],
         ["Anthropic", "Claude Opus 5.6", "2026-12-21", "sorties"],
@@ -561,18 +610,24 @@ for (const locale of locales) {
         ["Mistral AI", "Mistral 5 Flash", "2026-12-17", "sorties"],
         ["DeepSeek", "DeepSeek V4.1 Flash", "2026-09-10", "sorties"],
         ["xAI", "Grok 4.7", "2026-09-21", "sorties"],
-        ["Moonshot AI", "Kimi K3.1 Pro", "2026-10-24", "sorties"],
-        ["MiniMax", "MiniMax-M3", "2026-06-01", "effective_date"],
+        ["Moonshot AI", "Kimi K3.2 Flash", "2026-12-28", "relevé"],
+        ["MiniMax", "MiniMax-M4", "2026-12-28", "relevé"],
       ]);
       const { row } = latestOf("Google");
       expect([row.valueInput, row.valueOutput]).toEqual([3, 15]);
-      const releaseDay = releaseDays(chart.points.map((point) => point.row));
+      // Read on the same day as these two, Gemini 4 Hydrogen came out before Gemini 4 Neon: a
+      // sentence of the releases page says so.
+      const hydrogen = pointOf("prix-14");
+      expect([hydrogen.row.model, dayAt(hydrogen), hydrogen.rankDay]).toEqual(["Gemini 4 Hydrogen", "2026-12-28", "2026-11-12"]);
+      expect(released(hydrogen.row)).toBe("2026-11-12");
       for (const { key } of chart.groups) {
-        const { released } = latestOf(key);
+        const last = latestOf(key).rankDay!;
         for (const point of chart.points.filter((one) => one.row.provider === key)) {
-          expect(point.released).toBe(releaseDay(point.row));
+          expect(point.rankDay).toBe(rankOf(point.row));
           // Nor did a model without a price day, off the axis where no ring goes, come out later.
-          if (point.released) expect(point.released <= released!).toBe(true);
+          if (point.rankDay) expect(point.rankDay <= last).toBe(true);
+          // Only a price without a day has no rank: the last check of its page does not give one.
+          else expect(dayAt(point)).toBe("");
         }
       }
     });
@@ -725,7 +780,7 @@ for (const locale of locales) {
               (day <= dayAt(latest) && own.findLast((point) => dayAt(point) === day && start.get(point.of) === day)) || [],
           );
           const path = [...new Set([...corners, latest])].map((point) => spot(html, point).at);
-          expect(path.length).toBeGreaterThanOrEqual(2);
+          expect(path.length).toBeGreaterThanOrEqual(3);
           expect(paths.filter(([, of]) => of === tone).map(([, , tie = "", d]) => tie + d)).toEqual([
             `M${path.join("L")}`,
             // Then to the end of the axis, where its price is written: dotted, for a past one.
@@ -906,20 +961,23 @@ for (const locale of locales) {
       }
     });
 
-    test("move the ring, the label and the end of the raw line with a release, never with a price", () => {
+    test("move the ring, the label and the end of the raw line with a rank, which is never written", () => {
       const [neon, hydrogen, m3, m4] = ["prix-06", "prix-14", "prix-hist-55", "prix-41"].map(pointOf);
-      const legend =
+      const claude2 = chart.points.filter(({ of }) => of === "Claude 2");
+      expect(claude2.map(({ row }) => row.model).sort()).toEqual(["Claude 2", "Claude 2.0", "Claude 2.1"]);
+      const legend = (picked: boolean) =>
         locale === "fr"
-          ? "Dernier modèle du fournisseur, par date de sortie connue"
-          : "Latest model of the provider, by known release date";
+          ? `Dernier modèle du fournisseur${picked ? " parmi ceux choisis" : ""}, par date de sortie, sinon d’effet, sinon de capture ou de relevé`
+          : `Latest model of the provider${picked ? " among those picked" : ""}, by release date, else effective date, else capture or reading date`;
       for (const raw of [false, true]) {
         const view = (days: [Point, string][] = [], start: string[] = []) => {
-          const known = new Map(days);
-          const points = chart.points.map((point) => ({ ...point, released: known.get(point) ?? point.released }));
+          const ranks = new Map(days);
+          const points = chart.points.map((point) => ({ ...point, rankDay: ranks.get(point) ?? point.rankDay }));
           const html = render(<History {...chart} points={points} raw={raw} start={start} />, locale);
-          expect(html).toContain(legend);
+          expect(html).toContain(`>${legend(start.length > 0)}<`);
+          expect(html).not.toContain("2031");
           return {
-            ringed: [neon, hydrogen, m3, m4].filter(({ row }) =>
+            ringed: [neon, hydrogen, m3, m4, ...claude2].filter(({ row }) =>
               new RegExp(`<button[^>]*data-mark="${row.id}"[^>]*data-ring="true"`).test(html),
             ),
             labels: readings(html).map(({ text }) => text),
@@ -928,20 +986,22 @@ for (const locale of locales) {
           };
         };
         const label = (point: Point) => `${written(point.row.valueOutput!)} ${plain(point)}`;
-        // Read after the others, both stand further right, and wear no ring.
+        // Gemini 4 Hydrogen stands further right than Gemini 4 Neon, and wears no ring: it came
+        // out before. Nothing says when MiniMax-M4 did, so that its reading ranks it.
         const now = view();
-        expect(now.ringed).toEqual([neon, m3]);
-        expect(now.labels).toEqual(expect.arrayContaining([label(neon), label(m3)]));
-        expect([now.traits, now.line]).toEqual(['data-tone="minimax" data-past="true" ', false]);
-        // Out before the latest one, a model leaves the ring where it is.
-        expect(view([[hydrogen, "2026-11-12"]]).ringed).toEqual([neon, m3]);
-        // Out after it, it takes the ring, the label and, with a new generation, the line.
-        const next = view([[hydrogen, "2026-11-19"], [m4, "2026-11-30"]]);
-        expect(next.ringed).toEqual([hydrogen, m4]);
-        expect(next.labels).toEqual(expect.arrayContaining([label(hydrogen), label(m4)]));
-        expect([next.traits, next.line]).toEqual(['data-tone="minimax" ', raw]);
-        // Picked alone, the last price is all there is to name.
-        expect(view([], ["Gemini 4", "M4"]).ringed).toEqual([neon, m4]);
+        expect(now.ringed).toEqual([neon, m4]);
+        expect(now.labels).toEqual(expect.arrayContaining([label(neon), label(m4)]));
+        expect([now.traits, now.line]).toEqual(['data-tone="minimax" ', raw]);
+        // Out after the latest one, a model takes the ring and the label. Out before it, it gives
+        // them back, and the line no longer goes as far.
+        const next = view([[hydrogen, "2031-07-23"], [m4, "2026-05-31"]]);
+        expect(next.ringed).toEqual([hydrogen, m3]);
+        expect(next.labels).toEqual(expect.arrayContaining([label(hydrogen), label(m3)]));
+        expect([next.traits, next.line]).toEqual(['data-tone="minimax" data-past="true" ', false]);
+        // Among those picked, the last one ranked.
+        expect(view([], ["Gemini 4", "M3"]).ringed).toEqual([neon, m3]);
+        // Claude 2.0 is the Claude 2 of the releases page, at a new price: Claude 2.1 came later.
+        expect(view([], ["Claude 2"]).ringed.map(({ row }) => row.model)).toEqual(["Claude 2.1"]);
       }
     });
 

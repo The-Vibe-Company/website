@@ -33,8 +33,12 @@ export type HistoryPoint = {
   row: ExplorerRow;
   /** Its generation, by its full name. */
   of: string;
-  /** The day its model came out, when the site knows it: the last one is the latest model. */
-  released?: string;
+  /**
+   * The day that ranks its model among those of its provider: the last one is the latest. It
+   * may be no more than the day a price was read or its page archived, so it is never written
+   * as a release.
+   */
+  rankDay?: string;
   /** A landmark, named among the raw prices from the start. */
   landmark?: true;
   /** The part of its name a phone has room for. */
@@ -88,11 +92,11 @@ const stairs = (path: { x: number; y: number }[]) =>
     ? [...path.flatMap((p, i) => (i ? [{ x: p.x, y: path[i - 1].y }, p] : [p])), { x: 100, y: path.at(-1)!.y }]
     : [];
 /**
- * The latest model of some prices, given day by day: the last one released. Several on one
- * day, or none with a known release, leave it to the last price.
+ * The latest model of some prices, given day by day: the last one by the day that ranks it.
+ * Several on one day leave it to the last price.
  */
-const newest = <T extends { released: string }>(prices: T[]) =>
-  prices.reduce<T | undefined>((last, p) => (last && p.released < last.released ? last : p), undefined);
+const newest = <T extends { rankDay: string }>(prices: T[]) =>
+  prices.reduce<T | undefined>((last, p) => (last && p.rankDay < last.rankDay ? last : p), undefined);
 /** The name at the end of a line: what it says in brackets is in the table and the tooltip. */
 const plain = (name: string) => name.replace(/ \(.*\)$/, "");
 /** What a phone keeps of it: a long one goes without its brand, which the colour tells. */
@@ -190,8 +194,9 @@ function Picks({
  * to date: level, then one step down the day it publishes a lower one. Among the raw
  * prices it links the first known price of each generation, the dearest when they
  * share a day, then stops at the latest model.
- * That one is the last released, not the last price: either way it is ringed, and past
- * the end of the axis stand its price and its name, on an outline if it is a past one.
+ * That one is the last by its `rankDay`, not by the day of its price: either way it is
+ * ringed, and past the end of the axis stand its price and its name, on an outline if it is
+ * a past one.
  * The lowest price to date comes under them, for as long as every label has the room.
  * A current price stands on the day it took effect. Known only from the day it was read,
  * which may come later, it wears a small vertical tick, and its tooltip says so.
@@ -236,10 +241,10 @@ export function History({
       (a, b) =>
         Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
     )
-    .map(({ row, of, released = "", since, landmark, short }, i) => ({
+    .map(({ row, of, rankDay = "", since, landmark, short }, i) => ({
       row,
       of,
-      released,
+      rankDay,
       id: row.id,
       name: row.model,
       group: groups.find(({ key }) => key === row.provider)!,
@@ -557,9 +562,8 @@ export function History({
       <p className="dh-key dh-history-key">
         <span data-sign="ring">
           {fr
-            ? "Dernier modèle du fournisseur, par date de sortie connue"
-            : "Latest model of the provider, by known release date"}
-          {!all && (fr ? ", parmi ceux choisis" : ", among those picked")}
+            ? `Dernier modèle du fournisseur${all ? "" : " parmi ceux choisis"}, par date de sortie, sinon d’effet, sinon de capture ou de relevé`
+            : `Latest model of the provider${all ? "" : " among those picked"}, by release date, else effective date, else capture or reading date`}
         </span>
         {drawn.some((p) => p.read) && (
           <span data-sign="tick">

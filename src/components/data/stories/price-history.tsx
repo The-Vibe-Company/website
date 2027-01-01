@@ -3,7 +3,7 @@ import { monthNames } from "@/lib/data-format";
 import { GENERATIONS, fullName, generationOf } from "@/lib/data-generations";
 import type { Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
-import { releaseDays } from "@/lib/data-releases";
+import { rankDays } from "@/lib/data-releases";
 import { frame, project } from "@/lib/data-scale";
 import { apiPrice, labTone, lastRead, pastPrice, type ApiPrice } from "@/lib/data-viz";
 import { ChapterHead } from "../chapter";
@@ -81,13 +81,13 @@ export function priceHistory(r: Reader): Section {
       axis(prices.map((m) => m[field]), (v) => price(v, 0), frame(values, log, 0.04), 8),
     ),
   }));
-  const releaseDay = releaseDays(prices.map((m) => r.sent.get(m.id)!));
+  const rankOf = rankDays(prices.map((m) => r.sent.get(m.id)!));
   const points = prices.map((m): HistoryPoint => {
-    const released = releaseDay(m);
+    const rankDay = rankOf(m);
     return {
       row: r.sent.get(m.id)!,
       of: fullName(generationOf(m.provider, m.model)),
-      ...(released && { released }),
+      ...(rankDay && { rankDay }),
       ...(LANDMARKS.includes(m.id) && { landmark: true }),
       ...(SHORT[m.id] && { short: SHORT[m.id] }),
     };
@@ -138,8 +138,8 @@ export function priceHistory(r: Reader): Section {
             </>
           }
           note={t(
-            "Avec les prix bruts, la ligne relie le premier prix connu de chaque génération, le plus cher si plusieurs modèles partagent ce jour, jusqu’au dernier modèle du fournisseur, dont le prix est écrit au bout. Ce dernier modèle est le plus récent par sa date de sortie, celle de la page des sorties ou, à défaut, la date d’effet de son premier prix : un jour de relevé ou de capture ne compte pas.",
-            "With raw prices, the line links the first known price of each generation, the most expensive one if several models share that day, up to the latest model of the provider, whose price is written at the end. That model is the latest by release date, the one on the releases page or, failing that, the day its first price took effect: the day a price was read or archived does not count.",
+            "Avec les prix bruts, la ligne relie le premier prix connu de chaque génération, le plus cher si plusieurs modèles partagent ce jour, jusqu’au dernier modèle du fournisseur, dont le prix est écrit au bout. Ce dernier modèle est le plus récent par sa date de sortie, celle de la page des sorties, ou à défaut par la date d’effet de son premier prix. Sans l’une ni l’autre, le jour où son prix a été relevé ou sa page archivée sert seulement à le classer : ce n’est pas une date de sortie.",
+            "With raw prices, the line links the first known price of each generation, the most expensive one if several models share that day, up to the latest model of the provider, whose price is written at the end. That model is the latest by release date, the one on the releases page, or failing that by the day its first price took effect. With neither, the day its price was read or its page archived only ranks it: it is not a release date.",
           )}
         >
           <History

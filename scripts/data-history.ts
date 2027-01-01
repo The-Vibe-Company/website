@@ -31,9 +31,9 @@
  *   script knows it when the address of the archive holds the same day: the row
  *   is marked, and both notes have to say it.
  * - The latest model of a provider is the last one released, on the day the releases page
- *   gives (`src/lib/data-releases.ts`) or, for a model it does not list, on its first
- *   `effective_date`. The day of a reading or of a capture is not one of release: a model
- *   that has no other cannot be the latest until the releases page lists it.
+ *   gives in a row or in a sentence (`src/lib/data-releases.ts`) or, for want of it, on its
+ *   first `effective_date`. For want of both, the day of its reading or of its capture
+ *   ranks it, and does nothing else: the page still calls that day what it is.
  * - `model_en` is for a name that holds French words. `label_fr` and `label_en`
  *   replace the usual sentence of a price.
  *
