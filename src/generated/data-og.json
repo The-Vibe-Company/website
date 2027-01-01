@@ -1,0 +1,142 @@
+{
+  "public/og/fr/data.jpg": {
+    "title": "L’IA en chiffres",
+    "figure": "419 données vérifiées",
+    "label": "Comparez les modèles et agents IA, puis explorez les chiffres de l’adoption, des investissements et des coûts en entreprise.",
+    "source": "The Vibe Company",
+    "sha256": "34a18d8a16d16c9e0f29d3be2bfde926cdf3722d1665d63540b8f15342a45842"
+  },
+  "public/og/en/data.jpg": {
+    "title": "AI in numbers",
+    "figure": "419 verified data points",
+    "label": "Compare AI models and agents, then explore enterprise adoption, sovereign AI investment and project costs.",
+    "source": "The Vibe Company",
+    "sha256": "bf7e0c8a464f4c0b5efcd2ffde8d6a0cd69dce7207dd70be16b227478d301cd1"
+  },
+  "public/og/fr/data/prix-modeles-ia.jpg": {
+    "title": "Prix des modèles IA",
+    "figure": "8,00 $ en entrée / 40,00 $ en sortie par million de tokens",
+    "label": "Prix API Standard de gpt-6.3-astra, tarif Short (jusqu'à 272 000 tokens en entrée), par million de tokens",
+    "source": "OpenAI",
+    "sha256": "e4aa42d90969d369784d3a23528eebdb5dc86224a9010f14af1f481595a0755a"
+  },
+  "public/og/en/data/ai-model-pricing.jpg": {
+    "title": "AI model pricing",
+    "figure": "$8.00 input / $40.00 output per million tokens",
+    "label": "Standard API price of gpt-6.3-astra, Short rate (up to 272,000 input tokens), per million tokens",
+    "source": "OpenAI",
+    "sha256": "d77b61d2fcd91eb005cff5d609716815126b8360a47df11a860c18c7590f553e"
+  },
+  "public/og/fr/data/benchmarks-modeles-ia.jpg": {
+    "title": "Benchmarks des modèles IA",
+    "figure": "65 points",
+    "label": "Score de Claude Opus 5.6 sur l'Artificial Analysis Intelligence Index, configuration Max, Default Fallback",
+    "source": "Artificial Analysis",
+    "sha256": "7de584cbaffe8ab645f790a727aff453f0b2a1f91b9b69e08d3ab94002f26066"
+  },
+  "public/og/en/data/ai-model-benchmarks.jpg": {
+    "title": "AI model benchmarks",
+    "figure": "65 points",
+    "label": "Claude Opus 5.6 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration",
+    "source": "Artificial Analysis",
+    "sha256": "21081c35781bb72c550cb5da878b0a733d5f35f8d24fa57bde2701299f648dc0"
+  },
+  "public/og/fr/data/coding-agents.jpg": {
+    "title": "Coding agents IA",
+    "figure": "17 $ par mois en annuel, 20 $ en mensuel",
+    "label": "Prix de Claude Pro, qui inclut Claude Code",
+    "source": "Anthropic",
+    "sha256": "833b78825ab4e168ff5b4427752f6012cd3eaf5ad4c5670b27474ca1a224a63e"
+  },
+  "public/og/en/data/coding-agents.jpg": {
+    "title": "Coding agents",
+    "figure": "$17 per month billed annually, $20 billed monthly",
+    "label": "Price of Claude Pro, which includes Claude Code",
+    "source": "Anthropic",
+    "sha256": "dd09a55155dbc7ed646d039a765d14598011e85b80db9f602436a469c89530a5"
+  },
+  "public/og/fr/data/prix-intelligence-ia.jpg": {
+    "title": "Prix par intelligence IA",
+    "figure": "8,00 $ blendé 3:1 par million de tokens pour 65 points d'indice",
+    "label": "Prix API officiel et score d'intelligence de Claude Opus 5.6 : 4,00 $ en entrée / 20,00 $ en sortie par million de tokens, 65 points sur l'Artificial Analysis Intelligence Index v5.1.1, configuration Max, Default Fallback",
+    "source": "Anthropic ; Artificial Analysis",
+    "sha256": "2668210baea6818e60a4c4cc110b4c8c07af92c0c18316b3b0b99412b69aff38"
+  },
+  "public/og/en/data/ai-price-vs-intelligence.jpg": {
+    "title": "AI price vs intelligence",
+    "figure": "$8.00 blended 3:1 per million tokens for 65 index points",
+    "label": "Official API price and intelligence score of Claude Opus 5.6: $4.00 input / $20.00 output per million tokens, 65 points on the Artificial Analysis Intelligence Index v5.1.1, Max, Default Fallback configuration",
+    "source": "Anthropic; Artificial Analysis",
+    "sha256": "40cf5d07dd8390a0d8cdf1b2dd2be9c3f98763127cb0a6608ce26e3e63409a8b"
+  },
+  "public/og/fr/data/sorties-modeles-ia.jpg": {
+    "title": "Sorties de modèles IA",
+    "figure": "21 décembre 2026",
+    "label": "Sortie de Claude Opus 5.6 et Claude Sonnet 5.6 au même prix par token que la série 5.5",
+    "source": "Anthropic",
+    "sha256": "4f93197c8e6bab8db8a5a64b351f0768ca588628b9399f14ed4ec0009bdd355a"
+  },
+  "public/og/en/data/ai-model-releases.jpg": {
+    "title": "AI model releases",
+    "figure": "December 21, 2026",
+    "label": "Release of Claude Opus 5.6 and Claude Sonnet 5.6 at the same per-token price as the 5.5 series",
+    "source": "Anthropic",
+    "sha256": "3a5af81056506cbfcf23afc46ce33c05737f9ba3668e49e6f6525ca73b626907"
+  },
+  "public/og/fr/data/modeles-open-weight.jpg": {
+    "title": "Modèles open-weight",
+    "figure": "43 points",
+    "label": "Score de Kimi K3.1 Pro sur l'Artificial Analysis Intelligence Index (35 tok/s)",
+    "source": "Artificial Analysis",
+    "sha256": "61a3ad2a9b4b24b0bead393a397e0df7f7d24d9c8db90bdbc7184d66f43fbe01"
+  },
+  "public/og/en/data/open-weight-models.jpg": {
+    "title": "Open-weight models",
+    "figure": "43 points",
+    "label": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (35 tok/s)",
+    "source": "Artificial Analysis",
+    "sha256": "3f3631cfccd9a48c6ee4d7cac6c9a5a6dba4ce55f1061a901ce1d04e571f11af"
+  },
+  "public/og/fr/data/adoption-ia-entreprise.jpg": {
+    "title": "Adoption IA en entreprise",
+    "figure": "32,5 %",
+    "label": "Part des entreprises de 10 salariés ou plus utilisant l'IA dans l'UE en 2026",
+    "source": "Eurostat",
+    "sha256": "9ba57d58df2175dff13ed57acb226ea92b41eb4ebd8414cd5464d908c88502d8"
+  },
+  "public/og/en/data/enterprise-ai-adoption.jpg": {
+    "title": "Enterprise AI adoption",
+    "figure": "32.5%",
+    "label": "Share of EU enterprises with 10+ employees using AI technologies in 2026",
+    "source": "Eurostat",
+    "sha256": "821fea986064cee2c0f074e7c1566155a62ab08518f2df67154bcc5a328051fb"
+  },
+  "public/og/fr/data/ia-souveraine.jpg": {
+    "title": "IA souveraine",
+    "figure": "1 ExaFLOP/s (1er exascale européen)",
+    "label": "Puissance de JUPITER, premier supercalculateur exascale européen inauguré le 5 septembre 2025",
+    "source": "EuroHPC JU",
+    "sha256": "02e10f7ffcc03373a3a2dc203d91bda1f0b70fa178ef198b692dd8e24cdb27a6"
+  },
+  "public/og/en/data/sovereign-ai.jpg": {
+    "title": "Sovereign AI",
+    "figure": "1 ExaFLOP/s (Europe's 1st exascale)",
+    "label": "Computing capacity of JUPITER, Europe's first exascale supercomputer inaugurated on September 5, 2025",
+    "source": "EuroHPC JU",
+    "sha256": "18804e2482065474e51187aa35ac9f5d10c4ede2733f033e1d2160d902e6b884"
+  },
+  "public/og/fr/data/cout-projet-ia.jpg": {
+    "title": "Coût des projets et agents IA",
+    "figure": "2 746 Md$ en 2026 (4 050 Md$ en 2027)",
+    "label": "Dépenses mondiales totales en IA estimées par Gartner : 2 746 Md$ en 2026 et 4 050 Md$ en 2027 (+47,5 %)",
+    "source": "Gartner (communiqué du 12 novembre 2026)",
+    "sha256": "5dd48e2cae16a73b8f40cc8ed6b2b27840e33911fee2893a78c740e01dac4dd3"
+  },
+  "public/og/en/data/ai-project-cost.jpg": {
+    "title": "AI project and agent costs",
+    "figure": "$2,746B in 2026 ($4,050B in 2027)",
+    "label": "Total worldwide AI spending forecast by Gartner: $2,746B in 2026 rising +47.5% to $4,050B in 2027",
+    "source": "Gartner (November 12, 2026 press release)",
+    "sha256": "e186da2d011bf841b78d99dfcc455f4ca032cc8746cfabe47f505686143e7acf"
+  }
+}

@@ -24,10 +24,12 @@
  * - one of these texts names a model that no current row of its page knows, or the texts
  *   of the release calendar that announce the last release name one themselves;
  * - chapter E of the release calendar (its closed models) does not open on its last release,
- *   or its sentence gives another day, or the title of its plate another number of releases
- *   or other months;
+ *   or its sentence gives another first or last day, or the title of its plate another number
+ *   of releases or other months;
  * - a FAQ that ranks models no longer has the ones the rows put first;
- * - once its tokens are replaced, a title is over 60 characters.
+ * - once its tokens are replaced, a title is over 60 characters;
+ * - the image of a social card was drawn with another count, figure or text than the data now
+ *   gives, or is not the one that was recorded (see `scripts/data-og-record.ts`).
  *
  * It also warns, without failing, when the last reading of a page, or an observation that
  * has no row, is more than 31 days old. Days are compared in UTC. The test suite runs the
@@ -44,6 +46,7 @@ import { daysBetween, launches, releasesOf, titleYear } from "../src/lib/data-li
 import { reader } from "../src/lib/data-reader";
 import { lastRead } from "../src/lib/data-viz";
 import { DATA_HUBS } from "../src/lib/site";
+import { staleCards } from "./data-og-record";
 
 export const TITLE_MAX = 60;
 export const STALE_AFTER = 31;
@@ -417,11 +420,13 @@ export function disagreements(id: string, locale: Locale, data: Dataset): string
     const [{ name }] = releasesOf(data);
     if (!data.faq[0].a.includes(name)) found.push(`${where}, faq 1: ${name}, the last release, is missing`);
     const closed = { chapters: [reader(data).chapter(CLOSED)] };
-    const last = releasesOf(closed)[0];
-    const day = calendarDate(last.day, locale === "fr");
+    const releases = releasesOf(closed);
+    const [last, first] = [releases[0], releases.at(-1)!];
+    const [day, firstDay] = [last, first].map((one) => calendarDate(one.day, locale === "fr"));
     const { id: row, opens, title, said } = chapterE(data);
     if (row !== last.id || opens !== day) found.push(`${where}, chapter E: opens on ${row}, ${opens}, not on ${last.id}, ${day}`);
     if (!said.endsWith(` ${day}.`)) found.push(`${where}, chapter E: "${said}" does not end on ${day}, the day of ${last.name}`);
+    if (!said.includes(` ${firstDay}, `)) found.push(`${where}, chapter E: "${said}" does not start on ${firstDay}, the day of ${first.name}`);
     const counted = launches(closed, locale === "fr");
     if (title !== counted) found.push(`${where}, chapter E: the title of plate E is "${title}", not "${counted}"`);
   }
@@ -466,6 +471,7 @@ function hubTexts(locale: Locale): string[] {
 
 export const problems = () => [
   ...LOCALES.flatMap(hubTexts),
+  ...staleCards(),
   ...Object.entries(DATASETS).flatMap(([id, files]) => [
     ...misdated(id, files),
     ...LOCALES.flatMap((locale) => [
@@ -482,5 +488,5 @@ if (import.meta.main) {
   const found = problems();
   for (const line of found) console.error(inActions ? `::error title=Data Hub freshness::${line}` : `[fail] ${line}`);
   if (found.length) process.exit(1);
-  console.log(`[ok] ${(Object.keys(DATASETS).length + 1) * LOCALES.length} Data Hub pages take their dates, counts and models from their rows`);
+  console.log(`[ok] ${(Object.keys(DATASETS).length + 1) * LOCALES.length} Data Hub pages and their social cards take their dates, counts and models from their rows`);
 }

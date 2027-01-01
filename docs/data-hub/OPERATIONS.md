@@ -203,7 +203,7 @@ Keep the tokens in place when refreshing a page. Never replace one with a typed 
 bun run data:freshness-check
 ```
 
-The command fails on a typed date, count or latest model, and on a title with the wrong year. It only warns when a page was last read more than 31 days ago. CI runs it on every pull request. Change `checkedAt` only after reading the figure again at its source.
+The command fails on a typed date, count or latest model, on a title with the wrong year, and on a social card drawn from older data. It only warns when a page was last read more than 31 days ago. CI runs it on every pull request. Change `checkedAt` only after reading the figure again at its source.
 
 ## 6. What runs outside this repository
 
@@ -271,7 +271,8 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
    - Past price or release before 2025: add its line to `history.csv`, then run `bun run data-history:build`.
    - Current API price that also has a line in `prix-modeles-ia/history.csv`: do both. Give the old price a new `prix-hist-NN` line, update the line of the current price, edit both JSON files, then run the build command. It stops when the CSV and the page disagree.
 3. Archive the source and commit the new files of `data-archive/`.
-4. Run the checks:
+4. If the row shown on a social card changed, or the number of figures did, follow the `data-og:generate` notes in [CLAUDE.md](../../CLAUDE.md).
+5. Run the checks:
 
    ```bash
    bun run data:freshness-check
@@ -281,7 +282,6 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
    bun run build
    ```
 
-5. If the row shown on a social card changed, or the number of figures did, follow the `data-og:generate` notes in [CLAUDE.md](../../CLAUDE.md).
 6. Open the pull request against `main`, and apply the approval table above.
 7. In every Data Hub data pull request, copy the latest `studies.csv` and `rejected.md` into `docs/data-hub/fact-check/`, after a secret scan.
 
