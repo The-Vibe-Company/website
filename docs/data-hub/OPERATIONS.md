@@ -271,7 +271,8 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
    - Past price or release before 2025: add its line to `history.csv`, then run `bun run data-history:build`.
    - Current API price that also has a line in `prix-modeles-ia/history.csv`: do both. Give the old price a new `prix-hist-NN` line, update the line of the current price, edit both JSON files, then run the build command. It stops when the CSV and the page disagree.
 3. Archive the source and commit the new files of `data-archive/`.
-4. Run the checks:
+4. If the row shown on a social card changed, or the number of figures did, follow the `data-og:generate` notes in [CLAUDE.md](../../CLAUDE.md).
+5. Run the checks:
 
    ```bash
    bun run data:freshness-check
@@ -281,7 +282,6 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
    bun run build
    ```
 
-5. If the row shown on a social card changed, or the number of figures did, follow the `data-og:generate` notes in [CLAUDE.md](../../CLAUDE.md).
 6. Open the pull request against `main`, and apply the approval table above.
 7. In every Data Hub data pull request, copy the latest `studies.csv` and `rejected.md` into `docs/data-hub/fact-check/`, after a secret scan.
 

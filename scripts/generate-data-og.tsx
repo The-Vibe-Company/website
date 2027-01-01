@@ -31,12 +31,16 @@ async function geist(weight: (typeof WEIGHTS)[number]) {
 // Words are placed one by one and measured without their kerning, which leaves
 // uneven gaps between them: a line set whole has none to place.
 const whole = (text: string) => text.replaceAll(' ', '\u00a0')
-/** A sentence in lines the card can hold. */
-const lines = (text: string) => text.match(/\S.{0,65}(?=\s|$)/g)!.map(whole)
+/** A label in lines the card can hold, and their size: over two lines, it is set smaller. */
+function lines(text: string): [lines: string[], size: number] {
+  const large = text.match(/\S.{0,65}(?=\s|$)/g)!
+  return large.length > 2 ? [text.match(/\S.{0,114}(?=\s|$)/g)!, 21] : [large, 33]
+}
 
 function Card(props: CardProps) {
   // A short figure stands on one line, a longer one on two, cut at its comma.
   const size = props.size ?? (props.figure.length <= 18 ? 100 : 62)
+  const [label, labelSize] = lines(props.label)
   return (
     <div style={{ width: 1200, height: 630, display: 'flex', background: PAPER, color: INK, fontFamily: 'Geist', letterSpacing: '-0.012em' }}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 244, background: INK }} />
@@ -63,11 +67,11 @@ function Card(props: CardProps) {
       <div
         style={{
           position: 'absolute', left: 64, top: 450, width: 1073, height: 76, display: 'flex',
-          flexDirection: 'column', justifyContent: 'center', fontSize: 33, lineHeight: 1.1,
+          flexDirection: 'column', justifyContent: 'center', fontSize: labelSize, lineHeight: 1.1,
         }}
       >
-        {lines(props.label).map((line) => (
-          <div key={line}>{line}</div>
+        {label.map((line) => (
+          <div key={line}>{whole(line)}</div>
         ))}
       </div>
       <div style={{ position: 'absolute', left: 64, top: 553, width: 1073, height: 1, background: '#b9b8b3' }} />
