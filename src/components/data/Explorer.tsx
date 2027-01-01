@@ -381,6 +381,11 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                             dayWords(row, fr)
                           )}
                         </small>
+                        {row.article && (
+                          <small>
+                            <a href={row.article.url}>{row.article.label}</a>
+                          </small>
+                        )}
                       </th>
                       {values.map((column) => {
                         const bar = column.bar!(row);
@@ -399,11 +404,6 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                       <td className="dh-table-figure">
                         <p>{row.figure}</p>
                         {!dense && <small>{row.label}</small>}
-                        {row.article && (
-                          <small>
-                            <a href={row.article.url}>{row.article.label}</a>
-                          </small>
-                        )}
                         <details>
                           <summary>Note</summary>
                           {dense && <p>{row.label}</p>}

@@ -130,15 +130,16 @@ for (const locale of ["fr", "en"]) {
       }
     }
   });
-  test(locale + " Grok 5 row links its article in plain sight, outside the note", () => {
+  test(locale + " Grok 5 row links its article under the model name, outside the note", () => {
     const fr = locale === "fr";
     const [, rest] = decoded(page(pricing.slug, locale)).split('<tr id="prix-43"');
-    const [shown, note] = rest.split("</tr>")[0].split("<details>");
+    // The subject stays in sight on a phone, where the other columns scroll.
+    const [subject, others] = rest.split("</tr>")[0].split("</th>");
     const link = fr
       ? `<a href="/fr/resources/articles/grok-5">Lire l'analyse de Grok 5</a>`
       : `<a href="/en/resources/articles/grok-5-beta">Read the Grok 5 analysis</a>`;
-    expect(shown).toContain(link);
-    expect(note).not.toContain("/resources/articles/");
+    expect(subject).toContain(link);
+    expect(others).not.toContain("/resources/articles/");
   });
   test(locale + " catalogue agrees with the versioned data", () => {
     expect(hub.pages).toHaveLength(9);
