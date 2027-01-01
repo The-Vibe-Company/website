@@ -30,6 +30,17 @@ const SHORT: Record<string, string> = {
 /** Room two dates need on a phone, in percent of an axis that shares its width with the prices. */
 const NARROW = 35;
 
+/** What sets the price of Grok 5 (beta) apart, for the charts that draw it. */
+export function betaPrice(r: Reader) {
+  const [input, output] = r
+    .read("prix-43", "note", "prix catalogue (# $ en entrée / # $ en sortie)")
+    .map((v) => r.price(v, r.money("prix-43")));
+  return r.t(
+    `Grok 5 (beta) est à son tarif bêta promotionnel, prix catalogue ${input} en entrée et ${output} en sortie.`,
+    `Grok 5 (beta) is at its promotional beta price, list price ${input} input and ${output} output.`,
+  );
+}
+
 /**
  * What a million tokens has cost since GPT-3.5. Past prices come from their own
  * chapter, today's from theirs: each provider's line runs from the first to the
@@ -137,10 +148,10 @@ export function priceHistory(r: Reader): Section {
               )}
             </>
           }
-          note={t(
+          note={`${t(
             "Avec les prix bruts, la ligne relie le premier prix connu de chaque génération, le plus cher si plusieurs modèles partagent ce jour, jusqu’au dernier modèle du fournisseur, dont le prix est écrit au bout. Ce dernier modèle est le plus récent par sa date de sortie, celle de la page des sorties, ou à défaut par la date d’effet de son premier prix. Sans l’une ni l’autre, le jour où son prix a été relevé ou sa page archivée sert seulement à le classer : ce n’est pas une date de sortie.",
             "With raw prices, the line links the first known price of each generation, the most expensive one if several models share that day, up to the latest model of the provider, whose price is written at the end. That model is the latest by release date, the one on the releases page, or failing that by the day its first price took effect. With neither, the day its price was read or its page archived only ranks it: it is not a release date.",
-          )}
+          )} ${betaPrice(r)}`}
         >
           <History
             fr={fr}
