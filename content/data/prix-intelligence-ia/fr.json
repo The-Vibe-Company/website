@@ -6,7 +6,7 @@
   "title": "Prix par intelligence IA : frontière de Pareto des modèles",
   "seoTitle": "Prix par intelligence IA : frontière de Pareto {year}",
   "seoDescription": "Prix par intelligence des modèles IA en {month} : coût API blendé 3:1 face à l'indice Artificial Analysis, avec la frontière de Pareto. Sources vérifiées.",
-  "intro": "Cette page croise le prix API officiel de {count} modèles d'IA avec leur score sur l'Artificial Analysis Intelligence Index v5.1.1, relevés {on}. Le coût retenu est le prix blendé 3:1, calculé à partir des prix officiels selon la formule (3 x prix en entrée + prix en sortie) / 4, par million de tokens. Un modèle est sur la frontière de Pareto si aucun autre modèle comparé n'est à la fois moins cher en coût blendé et mieux noté sur l'indice. Chaque ligne cite la page tarifaire du fournisseur et la page Artificial Analysis du modèle.",
+  "intro": "Cette page croise le prix API officiel de {count} modèles d'IA avec leur score sur l'Artificial Analysis Intelligence Index v5.1.1, relevés {days}. Le coût retenu est le prix blendé 3:1, calculé à partir des prix officiels selon la formule (3 x prix en entrée + prix en sortie) / 4, par million de tokens. Un modèle est sur la frontière de Pareto si aucun autre modèle comparé n'est à la fois moins cher en coût blendé et mieux noté sur l'indice. Chaque ligne cite la page tarifaire du fournisseur et la page Artificial Analysis du modèle.",
   "verifiedBadge": "Vérifié {days}, {count} modèles appariés sur {sources} pages sources",
   "top6": [
     "pareto-01",

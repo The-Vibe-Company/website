@@ -6,7 +6,7 @@
   "title": "Coding agents IA : prix, benchmarks et adoption",
   "seoTitle": "Coding agents IA en {year} : prix, benchmarks, adoption",
   "seoDescription": "Données {year} sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",
-  "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées {on} : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
+  "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées {days} : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
   "verifiedBadge": "Vérifié {days}, {sources} sources primaires",
   "top6": [
     "coding-06",
@@ -72,19 +72,19 @@
   "faq": [
     {
       "q": "Combien coûte Claude Code ?",
-      "a": "Claude Code est inclus dans toutes les offres Claude payantes. Selon claude.com/pricing consulté {on:coding-01,coding-02,coding-03}, Claude Pro coûte 17 $ par mois en annuel (200 $ facturés d'avance) ou 20 $ en mensuel, Claude Max 100 $ par mois et Claude Ultra 200 $ par mois."
+      "a": "Claude Code est inclus dans toutes les offres Claude payantes. Selon claude.com/pricing consulté {days:coding-01,coding-02,coding-03}, Claude Pro coûte 17 $ par mois en annuel (200 $ facturés d'avance) ou 20 $ en mensuel, Claude Max 100 $ par mois et Claude Ultra 200 $ par mois."
     },
     {
       "q": "Combien coûte Codex ?",
-      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée {on:coding-40,coding-41}. Aux États-Unis, sur la page tarifaire Codex consultée {on:en/coding-04,en/coding-05}, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel.{from:coding-15}"
+      "a": "Codex est inclus dans les offres ChatGPT. En France, ChatGPT Free (0 €) et ChatGPT Go (8 € TTC par mois) donnent un accès limité à Codex sur ordinateur, selon la page des tarifs ChatGPT consultée {days:coding-40,coding-41}. Aux États-Unis, sur la page tarifaire Codex consultée {days:en/coding-04,en/coding-05}, ChatGPT Plus coûte 20 $ par mois et ChatGPT Pro démarre à 100 $ par mois. En France, ChatGPT Business coûte 21 € par utilisateur et par mois en annuel, 26 € en mensuel.{from:coding-15}"
     },
     {
       "q": "Combien coûte GitHub Copilot ?",
-      "a": "Sur la page des offres GitHub Copilot consultée {on:coding-06,coding-07,coding-08,coding-16,coding-17}, Copilot Pro coûte 10 $ par mois, Pro+ 39 $ et Max 100 $. Pour les organisations, Copilot Business coûte 19 $ par siège attribué et par mois, et Copilot Enterprise 39 $."
+      "a": "Sur la page des offres GitHub Copilot consultée {days:coding-06,coding-07,coding-08,coding-16,coding-17}, Copilot Pro coûte 10 $ par mois, Pro+ 39 $ et Max 100 $. Pour les organisations, Copilot Business coûte 19 $ par siège attribué et par mois, et Copilot Enterprise 39 $."
     },
     {
       "q": "Quel coding agent est en tête de Terminal-Bench ?",
-      "a": "Sur le classement Terminal-Bench 4.1 consulté {on:coding-23,coding-24,coding-25}, Copilot Fusion avec l'agent GitHub Copilot est premier avec 71,2 % de résolution, devant Claude Opus 5.6 avec Claude Code (70,3 %) et Claude Sonnet 5.6 avec Claude Code (69,4 %)."
+      "a": "Sur le classement Terminal-Bench 4.1 consulté {days:coding-23,coding-24,coding-25}, Copilot Fusion avec l'agent GitHub Copilot est premier avec 71,2 % de résolution, devant Claude Opus 5.6 avec Claude Code (70,3 %) et Claude Sonnet 5.6 avec Claude Code (69,4 %)."
     },
     {
       "q": "Quels coding agents les développeurs utilisent-ils le plus ?",
@@ -667,7 +667,7 @@
     {
       "id": "open-source",
       "question": "Quels agents de code open source sont les plus suivis sur GitHub ?",
-      "description": "Nombre d'étoiles GitHub des principaux agents de code open source, relevé le 28 décembre 2026.",
+      "description": "Nombre d'étoiles GitHub des principaux agents de code open source, relevé le {day}.",
       "stats": [
         {
           "id": "coding-19",

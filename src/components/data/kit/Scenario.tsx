@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState, type CSSProperties } from "react";
-import { num, price, type Money } from "@/lib/data-format";
+import { inWords, num, price, type Money } from "@/lib/data-format";
 import { closest, readings } from "@/lib/data-viz";
 import { Dial, Glyph, Segments, room, wraps } from "./core";
 
@@ -15,7 +15,10 @@ export type ScenarioItem = {
   /** Largest size the offer covers, and what to say beyond it. */
   max?: number;
   beyond?: string;
-  /** Currency of this offer when a simulation holds several currencies. No conversion. */
+  /**
+   * Currency of this offer when a simulation holds several currencies. No conversion:
+   * an offer is compared with those that share its own, and says when none does.
+   */
   currency?: Money;
 };
 
@@ -154,9 +157,11 @@ export function Scenario({
                 : amount(item)
               : amount(order[0]);
             const scale = mixed && group.length ? Math.max(...group.map(amount)) : most;
+            const own = currencyKey(item);
+            const alone = own !== "h" && mixed && peers(item).length === 1;
             const lit = focus
               ? item.id === focus
-              : amount(item) === lowest && (!mixed || ok);
+              : !alone && amount(item) === lowest && (!mixed || ok);
             return (
               <li
                 key={item.id}
@@ -165,7 +170,7 @@ export function Scenario({
                 style={
                   {
                     "--i": i,
-                    "--v": ok ? (100 * amount(item)) / scale : 0,
+                    "--v": ok && !alone ? (100 * amount(item)) / scale : 0,
                   } as CSSProperties
                 }
               >
@@ -176,9 +181,19 @@ export function Scenario({
                     {item.sub && <small>{item.sub}</small>}
                   </span>
                 </p>
-                <div aria-hidden className="dh-track">
-                  <i className="dh-bar" />
-                </div>
+                {alone ? (
+                  <div className="dh-track">
+                    <small>
+                      {fr
+                        ? `seule offre ${inWords(own, fr)}, non comparée`
+                        : `only offer ${inWords(own, fr)}, not compared`}
+                    </small>
+                  </div>
+                ) : (
+                  <div aria-hidden className="dh-track">
+                    <i className="dh-bar" />
+                  </div>
+                )}
                 <p className="dh-value">
                   {ok ? (
                     <>

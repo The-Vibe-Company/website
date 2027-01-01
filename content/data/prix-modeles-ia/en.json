@@ -5,8 +5,8 @@
   "hub": "/en/data",
   "title": "AI model pricing: API and subscription prices compared",
   "seoTitle": "AI Model Pricing {year}: API and Subscriptions Compared",
-  "seoDescription": "Official AI model prices in {month}: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
-  "intro": "This page gathers the public prices of the main AI models. Current prices were checked {onCurrent} on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. The history of API prices goes back to {historyMonth}. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. Consumer prices in euros, shown on the French page, include taxes, and other prices exclude taxes when the source says so.",
+  "seoDescription": "Official AI model prices in {month:current}: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
+  "intro": "This page gathers the public prices of the main AI models. Current prices were checked on {days:current} on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. The history of API prices goes back to {historyMonth}. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. Consumer prices in euros, shown on the French page, include taxes, and other prices exclude taxes when the source says so.",
   "verifiedBadge": "Checked on {days}, {sources} official pages",
   "top6": [
     "prix-01",
@@ -124,23 +124,23 @@
   "faq": [
     {
       "q": "What is the GPT-6.3 Astra API price?",
-      "a": "On the OpenAI pricing page checked {on:prix-01,prix-18}, gpt-6.3-astra costs $8 per million input tokens and $40 per million output tokens at the Standard Short rate. With the Batch API, the price drops to $4 and $20."
+      "a": "On the OpenAI pricing page checked on {days:prix-01,prix-18}, gpt-6.3-astra costs $8 per million input tokens and $40 per million output tokens at the Standard Short rate. With the Batch API, the price drops to $4 and $20."
     },
     {
       "q": "What is the Claude Opus 5.6 API price?",
-      "a": "Anthropic lists $4 per million input tokens and $20 per million output tokens for Claude Opus 5.6 at base rates, page checked {on:prix-03}."
+      "a": "Anthropic lists $4 per million input tokens and $20 per million output tokens for Claude Opus 5.6 at base rates, page checked on {days:prix-03}."
     },
     {
       "q": "What is the price of ChatGPT Plus?",
-      "a": "ChatGPT Plus costs $20 per month on the ChatGPT pricing page checked {on:prix-21,prix-22,prix-23}. ChatGPT Go costs $8 per month and ChatGPT Pro starts at $100 per month."
+      "a": "ChatGPT Plus costs $20 per month on the ChatGPT pricing page checked on {days:prix-21,prix-22,prix-23}. ChatGPT Go costs $8 per month and ChatGPT Pro starts at $100 per month."
     },
     {
       "q": "What is the price of Claude Pro?",
-      "a": "Claude Pro costs $17 per month with an annual subscription ($200 billed up front) and $20 if billed monthly, according to claude.com/pricing checked {on:prix-24}."
+      "a": "Claude Pro costs $17 per month with an annual subscription ($200 billed up front) and $20 if billed monthly, according to claude.com/pricing checked on {days:prix-24}."
     },
     {
       "q": "Which AI model has the cheapest API?",
-      "a": "Among the prices checked {on:prix-10,prix-12,prix-16}, gpt-6-luna and Claude Haiku 5.5 (prompts up to 100,000 tokens) cost $0.10 input and $0.50 output per million tokens. DeepSeek bills deepseek-flash at $0.15 input (cache miss) and $0.60 output in off-peak hours."
+      "a": "Among the prices checked on {days:prix-10,prix-12,prix-16}, gpt-6-luna and Claude Haiku 5.5 (prompts up to 100,000 tokens) cost $0.10 input and $0.50 output per million tokens. DeepSeek bills deepseek-flash at $0.15 input (cache miss) and $0.60 output in off-peak hours."
     },
     {
       "q": "Are prices shown in euros?",

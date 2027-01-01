@@ -21,7 +21,8 @@ import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import { dayWords } from "./data-format";
-import { withLiveTexts } from "./data-live";
+import { fill } from "./data-prose";
+import { META_MAX, releasesOf, wordsFor } from "./data-live";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -79,7 +80,7 @@ export function toPublicDataset({
   return { ...data, license: DATA_LICENSE };
 }
 
-export const DATASETS: Record<string, Record<Locale, Dataset>> = {
+const originals: Record<string, Record<Locale, Dataset>> = {
   "prix-modeles-ia": { fr, en },
   "benchmarks-modeles-ia": { fr: benchFr, en: benchEn },
   "coding-agents": { fr: codingFr, en: codingEn },
@@ -91,6 +92,43 @@ export const DATASETS: Record<string, Record<Locale, Dataset>> = {
   "cout-projet-ia": { fr: costFr, en: costEn },
 };
 
+/**
+ * A file as it is published: where its titles, its texts, its FAQ or a chapter hold a word
+ * in place of a count, a reading day or a last release, the rows give it. Pages, metadata,
+ * JSON-LD and exports all read this one. `other` is the same page in the other language.
+ */
+export function told(
+  file: Dataset,
+  other = Object.values(originals).flatMap(Object.values<Dataset>).find(({ slug }) => slug === file.alternate)!,
+): Dataset {
+  const fr = file.locale === "fr";
+  const rows = file.chapters.flatMap(({ stats }) => stats);
+  const more = wordsFor(file, other);
+  const say = (text: string) => fill(text, rows, fr, more);
+  /** The names of the last releases, as many as the description has room for. */
+  const described = [3, 2, 1].map((n) => {
+    const names = releasesOf(file).slice(0, n).map(({ name }) => name);
+    return say(file.seoDescription.replace("{newest}", names.join(", ") || "{newest}"));
+  });
+  return {
+    ...file,
+    title: say(file.title),
+    seoTitle: say(file.seoTitle),
+    seoDescription: described.find(({ length }) => length <= META_MAX) ?? described[2],
+    intro: say(file.intro),
+    verifiedBadge: say(file.verifiedBadge),
+    faq: file.faq.map(({ q, a }) => ({ q: say(q), a: say(a) })),
+    chapters: file.chapters.map((chapter) => ({
+      ...chapter,
+      description: fill(chapter.description, chapter.stats, fr),
+    })),
+  };
+}
+
+export const DATASETS: typeof originals = Object.fromEntries(
+  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: told(fr), en: told(en) }]),
+);
+
 export function dataFor(locale: string) {
   const lang = locale === "fr" ? "fr" : "en";
   const datasets = DATA_HUBS[lang].pages.map(({ id }) => DATASETS[id][lang]);
@@ -100,13 +138,6 @@ export function dataFor(locale: string) {
     pricing: DATASETS["prix-modeles-ia"][lang],
   };
 }
-
-// The files hold their dates, counts and latest releases as tokens: see data-live.ts.
-for (const [id, files] of Object.entries(DATASETS))
-  DATASETS[id] = {
-    fr: withLiveTexts(files.fr, files.en),
-    en: withLiveTexts(files.en, files.fr),
-  };
 
 export function publicDataFor(locale: string) {
   const { hub, datasets } = dataFor(locale);

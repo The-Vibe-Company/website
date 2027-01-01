@@ -108,7 +108,7 @@ const told = (rows: Stat[]) =>
 export const template = (id: string, locale: Locale): Dataset =>
   JSON.parse(readFileSync(new URL(`../content/data/${id}/${locale}.json`, import.meta.url), "utf8"));
 
-const CITED = /\{(?:on|asOf|from):([^{}]*)\}/g;
+const CITED = /\{(?:days?|from):([^{}]*)\}/g;
 /** Not the digits of a name, as in H100. */
 const NUMBER = {
   fr: /(?<![\p{L}\d.,])\d+(?: \d{3})*(?:,\d+)?/gu,
@@ -197,7 +197,7 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     for (const date of dates) {
       if (!fixed) fail(date.text, "is typed in, use a token");
       else if (!date.day && field.endsWith("question")) fail(date.text, "is typed in, use {month}");
-      else if (date.reading) fail(date.text, "is a day of reading, use {on:…} or {asOf:…}");
+      else if (date.reading) fail(date.text, "is a day of reading, use {days:…} or {day:…} with its rows");
       else if (
         !facts.some(
           (fact) =>

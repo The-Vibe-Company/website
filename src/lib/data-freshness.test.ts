@@ -10,8 +10,8 @@ import {
   template,
   TITLE_MAX,
 } from "../../scripts/check-data-freshness";
-import { dataFor, dataMetadata, dataSchemas, DATASETS, type Dataset, type Stat } from "./data-hub";
-import { daysBetween, META_MAX, releasesOf, withLiveTexts } from "./data-live";
+import { dataFor, dataMetadata, dataSchemas, DATASETS, told, type Dataset, type Stat } from "./data-hub";
+import { daysBetween, META_MAX, releasesOf } from "./data-live";
 import { lastRead } from "./data-viz";
 import { absoluteUrl } from "./site";
 
@@ -24,7 +24,7 @@ const rows = (data: Dataset) => data.chapters.flatMap<Stat>(({ stats }) => stats
 function live(id: string, locale: Locale, change: (file: Dataset) => void = () => {}) {
   const [own, other] = [template(id, locale), template(id, locale === "fr" ? "en" : "fr")];
   [own, other].forEach(change);
-  return withLiveTexts(own, other);
+  return told(own, other);
 }
 const readOn = (...days: string[]) => (file: Dataset) =>
   rows(file).forEach((row, i) => (row.checkedAt = days[i % days.length]));
@@ -44,7 +44,7 @@ describe("the texts of the Data Hub", () => {
     expect(wrong("{mois}")).toThrow("{mois}");
     expect(wrong("{toString}")).toThrow("{toString}");
     expect(wrong("{latest}")).toThrow("{latest}");
-    expect(wrong("{on:souv-99}")).toThrow("souv-99");
+    expect(wrong("{days:souv-99}")).toThrow("souv-99");
   });
 
   test("follow the next refresh, wherever they give the month or the year", () => {
@@ -66,17 +66,16 @@ describe("the texts of the Data Hub", () => {
       }
   });
 
-  test("say when rows were not all read on one day", () => {
-    const intro = (locale: Locale, ...days: string[]) => live("coding-agents", locale, readOn(...days)).intro;
-    expect(intro("fr", "2026-12-28", "2026-12-30")).toContain("relevées entre le 28 et le 30 décembre 2026 :");
-    expect(intro("en", "2026-12-28", "2026-12-30")).toContain("checked between December 28 and 30, 2026:");
-    expect(intro("fr", "2026-11-30", "2026-12-01")).toContain("entre le 30 novembre et le 1er décembre 2026 :");
-    expect(intro("en", "2026-11-30", "2026-12-01")).toContain("between November 30 and December 1, 2026:");
-    expect(intro("fr", "2026-12-31", "2027-01-01")).toContain("entre le 31 décembre 2026 et le 1er janvier 2027 :");
-    expect(intro("en", "2026-12-31", "2027-01-01")).toContain("between December 31, 2026 and January 1, 2027:");
-    const badge = (locale: Locale) => live("coding-agents", locale, readOn("2026-12-30", "2026-12-31", "2027-01-01")).verifiedBadge;
-    expect(badge("fr")).toStartWith("Vérifié les 30 décembre 2026, 31 décembre 2026 et 1er janvier 2027, ");
-    expect(badge("en")).toStartWith("Checked on December 30, 2026, December 31, 2026 and January 1, 2027, ");
+  test("date a FAQ answer from the rows it names, in the other language too", () => {
+    const codex = (locale: Locale) =>
+      live("coding-agents", locale, (file) => {
+        readOn("2031-03-04")(file);
+        const day = file.locale === "en" ? "2031-03-01" : "2031-03-02";
+        for (const row of rows(file)) if (/^coding-(04|05)$/.test(row.id)) row.checkedAt = day;
+      }).faq[1].a;
+    expect(codex("fr")).toContain("page des tarifs ChatGPT consultée le 4 mars 2031.");
+    expect(codex("fr")).toContain("page tarifaire Codex consultée le 1er mars 2031,");
+    expect(codex("en")).toContain("checked on March 1 and 4, 2031,");
   });
 
   test("count the rows and the sources of the page", () => {

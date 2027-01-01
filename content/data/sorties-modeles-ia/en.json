@@ -6,7 +6,7 @@
   "title": "AI model releases {firstYear}-{year}: verified timeline and cadence",
   "seoTitle": "AI Model Releases: Latest Dates (Updated {month})",
   "seoDescription": "Latest AI model releases: {newest}. Official launch dates and cadence since {firstYear}.",
-  "intro": "This page tracks official release dates for major frontier and open-weight AI models between {firstMonth} and {lastMonth}, checked across primary lab announcements: {onRecent} for the releases of {recentYears}, {onHistory} for those of {historyYears}.",
+  "intro": "This page tracks official release dates for major frontier and open-weight AI models between {firstMonth} and {lastMonth}, checked across primary lab announcements: on {days:2025-} for the releases of {recentYears}, on {days:-2024} for those of {historyYears}.",
   "verifiedBadge": "Checked on {days}, {count} milestones from {sources} primary sources",
   "top6": [
     "rel-19",

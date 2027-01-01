@@ -1,3 +1,5 @@
+import { dayList, longDate, longMonth } from "./data-format";
+
 /**
  * Many of the most telling figures live in the sentences of a row (its note,
  * its label) rather than in a numeric field. The charts read them from there at
@@ -29,4 +31,55 @@ export function pick(
   return match
     .slice(1)
     .map((raw) => Number(raw.replaceAll(group, "").replace(point, ".")));
+}
+
+type Read = { kind: string; year?: string | null; checkedAt: string };
+
+/** The rows a sentence speaks for: all it is given, or those its word names. */
+function spoken(rows: Read[], whom: string) {
+  if (!whom) return rows;
+  if (whom === "current") return rows.filter(({ kind }) => kind !== "api-history");
+  const [from, to] = whom.split("-");
+  return rows.filter(({ kind, year }) => kind === "release" && year && from <= year && (!to || year <= to));
+}
+
+/**
+ * The other way round: what a sentence says of its own rows, how many they are and when
+ * they were read, is written in from the rows. The files hold a word in its place:
+ *
+ *   {count}            how many figures there are
+ *   {days}             every day one was read: "le 1er janvier 2027" ("January 1, 2027")
+ *   {day}, {month}     the last of these days, its month: "1er janvier 2027", "janvier 2027"
+ *   {days:current}     for the prices of today alone, without their history
+ *   {days:2019-2024}   for the releases of these years alone, {days:-2024} and {days:2025-}
+ *                      for those up to a year or since one
+ *
+ * `more` writes the words that take more than the rows of a sentence, as those of
+ * data-live.ts do.
+ *
+ * A word that means nothing, or names no row, stops the build.
+ */
+export function fill(
+  text: string,
+  rows: Read[],
+  fr: boolean,
+  more: (what: string, whom: string) => string | undefined = () => undefined,
+) {
+  return text.replace(/\{([^{}]*)\}/g, (word, inside: string) => {
+    const [what, whom = ""] = inside.split(":");
+    const days = spoken(rows, whom).map(({ checkedAt }) => checkedAt).sort();
+    const last = days.at(-1);
+    const said =
+      (last
+        ? new Map([
+          ["count", String(days.length)],
+          ["days", dayList(days, fr)],
+          ["day", longDate(last, fr)],
+          ["month", longMonth(last, fr)],
+        ]).get(what)
+        : undefined) ??
+      more(what, whom);
+    if (said === undefined) throw new Error(`Nothing to write for ${word} in "${text}"`);
+    return said;
+  });
 }

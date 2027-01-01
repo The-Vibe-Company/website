@@ -6,7 +6,7 @@
   "title": "Sorties de modèles IA {firstYear}-{year} : chronologie et cadence",
   "seoTitle": "Sorties de modèles IA {firstYear}-{year} : chronologie vérifiée",
   "seoDescription": "Chronologie vérifiée des sorties de modèles IA de {firstYear} à {year} : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
-  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre {firstMonth} et {lastMonth}, vérifiées sur les annonces primaires des laboratoires : {onRecent} pour les sorties de {recentYears}, {onHistory} pour celles de {historyYears}.",
+  "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre {firstMonth} et {lastMonth}, vérifiées sur les annonces primaires des laboratoires : {days:2025-} pour les sorties de {recentYears}, {days:-2024} pour celles de {historyYears}.",
   "verifiedBadge": "Vérifié {days}, {count} jalons sur {sources} sources primaires",
   "top6": [
     "rel-19",

@@ -69,7 +69,7 @@
   "faq": [
     {
       "q": "Quel modèle open-weight obtient le meilleur score d'intelligence {season} ?",
-      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 au {asOf:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro atteint 43 points (2,8T paramètres), suivi de DeepSeek-V4.1-Flash à 40 points (552B) puis Mistral 5 Flash et GLM-5.4 à 37 points.{from:ow-01,ow-05}"
+      "a": "Sur l'Artificial Analysis Intelligence Index v5.1.1 au {day:ow-20,ow-21,ow-22,ow-23}, Kimi K3.1 Pro atteint 43 points (2,8T paramètres), suivi de DeepSeek-V4.1-Flash à 40 points (552B) puis Mistral 5 Flash et GLM-5.4 à 37 points.{from:ow-01,ow-05}"
     },
     {
       "q": "Quels grands modèles open-weight sont sous licence MIT ou Apache 2.0 sans seuil commercial ?",

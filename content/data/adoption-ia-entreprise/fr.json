@@ -6,7 +6,7 @@
   "title": "Adoption de l'IA en entreprise : chiffres France, Europe et monde",
   "seoTitle": "Adoption IA en entreprise {year} : chiffres France et UE",
   "seoDescription": "{count} chiffres vérifiés sur l'adoption de l'IA en entreprise en {year} : taux Eurostat et Insee, TPE-PME vs grands groupes, agents IA, freins et productivité.",
-  "intro": "Cette page rassemble {count} statistiques publiques vérifiées {on} sur l'adoption de l'intelligence artificielle en entreprise en France, dans l'Union européenne et dans l'OCDE : taux d'équipement par pays, taille et secteur, usages réels et déploiement d'agents IA, freins déclarés et gains de productivité mesurés. Chaque chiffre renvoie vers sa source primaire officielle.",
+  "intro": "Cette page rassemble {count} statistiques publiques vérifiées {days} sur l'adoption de l'intelligence artificielle en entreprise en France, dans l'Union européenne et dans l'OCDE : taux d'équipement par pays, taille et secteur, usages réels et déploiement d'agents IA, freins déclarés et gains de productivité mesurés. Chaque chiffre renvoie vers sa source primaire officielle.",
   "verifiedBadge": "Vérifié {days}, {sources} sources primaires",
   "top6": [
     "adopt-01",
@@ -768,22 +768,22 @@
         {
           "id": "adopt-32",
           "provider": "Anthropic",
-          "model": "Productivité déclarée par les travailleurs",
+          "model": "Productivité déclarée (métiers plus exposés à l'IA)",
           "kind": "productivite",
           "figure": "84 % (contre 73 % en avril)",
           "valueInput": 84,
           "valueOutput": 73,
-          "unit": "% des travailleurs interrogés",
-          "label": "Part des travailleurs occupant des emplois les plus exposés à l'IA déclarant en octobre que l'IA augmente beaucoup ou énormément leur productivité",
-          "note": "Mêmes travailleurs interrogés en avril et en octobre. Rapport publié le 15 décembre 2026.",
+          "unit": "% des répondants (métiers plus exposés à l'IA)",
+          "label": "Part des personnes interrogées exerçant un métier plus exposé à l'IA que la moyenne qui répondent « beaucoup » ou « énormément », en octobre 2026, quand on leur demande si l'IA a augmenté leur productivité au travail",
+          "note": "Enquête mensuelle auprès d'utilisateurs de Claude avec un abonnement personnel (Anthropic Economic Index Survey). La comparaison porte sur environ 650 personnes en emploi, tous métiers confondus, qui ont répondu en avril et en octobre 2026. Rapport publié le 15 décembre 2026.",
           "source": "Anthropic (Economic Index report: Undercurrents)",
           "year": "2026",
           "checkedAt": "2027-01-01",
-          "sample": "entretiens Anthropic auprès de travailleurs",
+          "sample": "environ 650 utilisateurs de Claude en emploi, avec un abonnement personnel, qui ont répondu en avril et en octobre 2026",
           "country": "international",
           "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
-          "citationText": "Productivité déclarée par les travailleurs : 84 % (contre 73 % en avril) (Anthropic (Economic Index report: Undercurrents), relevé du 1er janvier 2027). Source : https://www.anthropic.com/research/economic-index-december-2026-report via The Vibe Company, https://www.thevibecompany.co/fr/data/adoption-ia-entreprise",
-          "citationMarkdown": "[Productivité déclarée par les travailleurs : 84 % (contre 73 % en avril)](https://www.thevibecompany.co/fr/data/adoption-ia-entreprise) (Anthropic (Economic Index report: Undercurrents), 1er janvier 2027)"
+          "citationText": "Productivité déclarée (métiers plus exposés à l'IA) : 84 % (contre 73 % en avril) des répondants exerçant ces métiers disent en octobre 2026 que l'IA a « beaucoup » ou « énormément » augmenté leur productivité au travail, enquête auprès d'environ 650 utilisateurs de Claude en emploi, avec un abonnement personnel (Anthropic (Economic Index report: Undercurrents), relevé du 1er janvier 2027). Source : https://www.anthropic.com/research/economic-index-december-2026-report via The Vibe Company, https://www.thevibecompany.co/fr/data/adoption-ia-entreprise",
+          "citationMarkdown": "[Productivité déclarée (métiers plus exposés à l'IA) : 84 % (contre 73 % en avril) des répondants exerçant ces métiers, utilisateurs de Claude en emploi](https://www.thevibecompany.co/fr/data/adoption-ia-entreprise) (Anthropic (Economic Index report: Undercurrents), 1er janvier 2027)"
         }
       ]
     }

@@ -6,7 +6,7 @@
   "title": "Enterprise AI adoption: France, Europe and global figures",
   "seoTitle": "Enterprise AI adoption in {year}: EU, France & global data",
   "seoDescription": "{count} verified figures on enterprise AI adoption in {year}: Eurostat and Insee rates, SME vs large-firm gaps, AI agents in production, barriers and productivity.",
-  "intro": "This page brings together {count} public statistics checked {on} on enterprise AI adoption across France, the European Union and the OECD: adoption rates by country, company size and industry, production use cases and AI agents, reported barriers and measured productivity gains. Every figure links to its official primary source.",
+  "intro": "This page brings together {count} public statistics checked on {days} on enterprise AI adoption across France, the European Union and the OECD: adoption rates by country, company size and industry, production use cases and AI agents, reported barriers and measured productivity gains. Every figure links to its official primary source.",
   "verifiedBadge": "Checked on {days}, {sources} primary sources",
   "top6": [
     "adopt-01",
@@ -768,22 +768,22 @@
         {
           "id": "adopt-32",
           "provider": "Anthropic",
-          "model": "Productivity reported by workers",
-          "kind": "productivite",
+          "model": "Reported productivity (more AI-exposed jobs)",
+          "kind": "productivity",
           "figure": "84% (up from 73% in April)",
           "valueInput": 84,
           "valueOutput": 73,
-          "unit": "% of workers surveyed",
-          "label": "Share of workers in more AI-exposed jobs saying in October that AI raises their productivity a lot or enormously",
-          "note": "Same workers interviewed in April and October. Report published on December 15, 2026.",
+          "unit": "% of respondents (more AI-exposed jobs)",
+          "label": "Share of respondents in occupations with above-average AI exposure who answered \"a lot\" or \"enormously\" in October 2026 when asked whether AI had increased their productivity at work",
+          "note": "Monthly survey of Claude users on personal subscription plans (Anthropic Economic Index Survey). The comparison covers about 650 employed people, across all occupations, who answered in both April and October 2026. Report published on December 15, 2026.",
           "source": "Anthropic (Economic Index report: Undercurrents)",
           "year": "2026",
           "checkedAt": "2027-01-01",
-          "sample": "Anthropic interviews with workers",
+          "sample": "about 650 employed Claude users on personal subscription plans who answered in both April and October 2026",
           "country": "international",
           "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
-          "citationText": "Productivity reported by workers: 84% (up from 73% in April) (Anthropic (Economic Index report: Undercurrents), checked January 1, 2027). Source: https://www.anthropic.com/research/economic-index-december-2026-report via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
-          "citationMarkdown": "[Productivity reported by workers: 84% (up from 73% in April)](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Anthropic (Economic Index report: Undercurrents), January 1, 2027)"
+          "citationText": "Reported productivity (more AI-exposed jobs): 84% (up from 73% in April) of respondents in these jobs said in October 2026 that AI had increased their productivity at work \"a lot\" or \"enormously\", survey of about 650 employed Claude users on personal subscription plans (Anthropic (Economic Index report: Undercurrents), checked January 1, 2027). Source: https://www.anthropic.com/research/economic-index-december-2026-report via The Vibe Company, https://www.thevibecompany.co/en/data/enterprise-ai-adoption",
+          "citationMarkdown": "[Reported productivity (more AI-exposed jobs): 84% (up from 73% in April) of respondents in these jobs, employed Claude users](https://www.thevibecompany.co/en/data/enterprise-ai-adoption) (Anthropic (Economic Index report: Undercurrents), January 1, 2027)"
         }
       ]
     }

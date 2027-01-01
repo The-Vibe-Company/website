@@ -6,7 +6,7 @@
   "title": "Coût des projets et agents IA : budgets, postes de dépense et ROI",
   "seoTitle": "Coût projet IA et agents en {year} : budgets, postes et ROI",
   "seoDescription": "{count} chiffres vérifiés sur le coût des projets et agents IA en {year} : dépenses Gartner 2026-2027, chute API, délais ROI Deloitte, repères Bpifrance et gains.",
-  "intro": "Cette page réunit {count} statistiques primaires vérifiées {on} sur l'économie des projets et agents IA en entreprise : évolution des budgets IT, ventilation des postes de coût (infrastructure, intégration, données, cybersécurité, inférence API), délais réels de retour sur investissement et valeur économique mesurée. Pour situer l'accompagnement sur mesure, les projets réalisés par The Vibe Company s'échelonnent de 10 000 à 300 000-400 000 € selon la complexité et l'intégration SI.",
+  "intro": "Cette page réunit {count} statistiques primaires vérifiées {days} sur l'économie des projets et agents IA en entreprise : évolution des budgets IT, ventilation des postes de coût (infrastructure, intégration, données, cybersécurité, inférence API), délais réels de retour sur investissement et valeur économique mesurée. Pour situer l'accompagnement sur mesure, les projets réalisés par The Vibe Company s'échelonnent de 10 000 à 300 000-400 000 € selon la complexité et l'intégration SI.",
   "verifiedBadge": "Vérifié {days}, {sources} sources primaires",
   "top6": [
     "cout-01",
