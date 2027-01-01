@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque prix vient d'une page officielle du fournisseur, jamais d'un article tiers.",
-      "Chaque URL d'origine a été rouverte le 28, le 30 ou le 31 décembre 2026, ou le 1er janvier 2027, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le prix, l'unité et les conditions ont été comparés mot pour mot.",
       "Un prix absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix API sont des tarifs Standard par million de tokens, sauf mention contraire (Batch, heures creuses, tarif Short).",
       "Les prix sont ceux affichés par chaque fournisseur, en dollars US ou en euros, sans conversion.",

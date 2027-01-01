@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque chiffre vient d'une page officielle : page tarifaire de l'éditeur, dépôt GitHub, classement de benchmark ou publication de l'organisme qui a mené l'étude.",
-      "Chaque URL d'origine a été rouverte le 28 ou le 30 décembre 2026, et le chiffre, l'unité et les conditions ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le chiffre, l'unité et les conditions ont été comparés mot pour mot.",
       "Un chiffre absent de la page d'origine, ou dont la page redirige ailleurs, est écarté et consigné.",
       "Les prix sont ceux affichés par chaque éditeur, en dollars US ou en euros, sans conversion.",
       "Les scores de benchmark dépendent de l'agent utilisé autant que du modèle : chaque score cite le couple modèle et agent.",
@@ -92,7 +92,7 @@
     },
     {
       "q": "Que sont devenus les prix de Cursor et de Windsurf (Grok Build, Devin) ?",
-      "a": "Le 28 décembre 2026, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine. Grok Build (ex-Cursor) figure maintenant sous The X Subscription, et les prix de Windsurf restent écartés."
+      "a": "Le 1er janvier 2027, cursor.com/pricing redirige vers grok.com/pricing et windsurf.com/pricing redirige vers devin.ai/pricing. Les prix de Cursor et de Windsurf ne sont donc plus lisibles sur leur URL d'origine. Grok Build (ex-Cursor) figure maintenant sous The X Subscription, et les prix de Windsurf restent écartés."
     }
   ],
   "cta": {

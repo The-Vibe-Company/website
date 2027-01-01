@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque nombre de paramètres, licence exacte et exigence GPU provient directement du dépôt Hugging Face officiel, du fichier LICENSE ou du billet d'annonce du laboratoire.",
-      "Les scores d'intelligence proviennent tous de la même version (Artificial Analysis Intelligence Index v5.1.1), relevée le 28 décembre 2026 afin d'éviter tout mélange de versions d'indice.",
+      "Les scores d'intelligence proviennent tous de la même version (Artificial Analysis Intelligence Index v5.1.1), relevée {days:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} afin d'éviter tout mélange de versions d'indice.",
       "Les modèles sans poids publics téléchargeables (comme MiniMax M4 ou Qwen4-Max) ou affichant N/A sur l'indice v5.1.1 sont consignés dans rejected.md.",
       "Les conditions commerciales des licences personnalisées (Mistral, GLM-5.4, Kimi K3.1 Pro, Llama 4) sont vérifiées directement dans les textes de licence officiels.",
       "La page est revérifiée chaque mois et à chaque publication open-weight majeure sur la même URL."
@@ -89,7 +89,7 @@
     },
     {
       "q": "Pourquoi Gemma 4 ou Llama 4 Maverick n'ont-ils pas de score dans le chapitre indice AA ?",
-      "a": "Au 28 décembre 2026, leurs fiches Artificial Analysis affichent N/A sur la version v5.1.1 de l'indice. Ils restent inclus dans les chapitres paramètres, licences et matériel, et cette absence est consignée dans rejected.md."
+      "a": "Au 1er janvier 2027, leurs fiches Artificial Analysis affichent N/A sur la version v5.1.1 de l'indice. Ils restent inclus dans les chapitres paramètres, licences et matériel, et cette absence est consignée dans rejected.md."
     }
   ],
   "cta": {
@@ -557,7 +557,7 @@
     {
       "id": "intelligence-benchmarks",
       "question": "Quels scores d'intelligence atteignent les modèles open-weight fin 2026 ?",
-      "description": "Scores relevés le 28 décembre 2026 sur l'Artificial Analysis Intelligence Index v5.1.1 (9 évaluations composites).",
+      "description": "Scores relevés {days} sur l'Artificial Analysis Intelligence Index v5.1.1 (9 évaluations composites).",
       "stats": [
         {
           "id": "ow-20",
@@ -569,7 +569,7 @@
           "valueOutput": 35,
           "unit": "points (indice AA v5.1.1)",
           "label": "Score de Kimi K3.1 Pro sur l'Artificial Analysis Intelligence Index (35 tok/s)",
-          "note": "Score le plus élevé relevé parmi les modèles open-weight évalués sur l'indice AA v5.1.1 au 28 décembre 2026 (coût moyen par tâche : 4,55 $).",
+          "note": "Score le plus élevé relevé parmi les modèles open-weight évalués sur l'indice AA v5.1.1 au {day:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} (coût moyen par tâche : 4,55 $).",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -704,7 +704,7 @@
     {
       "id": "couts-api-serverless",
       "question": "Combien coûte l'inférence API serverless des modèles open-weight ?",
-      "description": "Comparatif des tarifs officiels par million de tokens (entrée / sortie) et du coût moyen par tâche observé en décembre 2026.",
+      "description": "Comparatif des tarifs officiels par million de tokens (entrée / sortie) et du coût moyen par tâche observé en {month}.",
       "stats": [
         {
           "id": "ow-27",

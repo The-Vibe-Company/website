@@ -20,7 +20,7 @@
     "title": "Verification method",
     "points": [
       "Every figure comes from an official primary source: Eurostat (news release and isoc_e_aits dataset), Insee, France Num (DGE), OECD, Stanford HAI, Bpifrance, Deloitte, OpenAI or Anthropic.",
-      "Every origin URL was reopened and verified on December 28, 2026 to check the exact figure, statistical scope and reference year.",
+      "Every origin URL was reopened and verified {eitherDay} to check the exact figure, statistical scope and reference year.",
       "Figures from secondary aggregators or paywalled reports are excluded and logged in rejected.md.",
       "Survey scopes (enterprises with 10+ employees, French VSEs/SMEs, EMEA executives) are stated explicitly on each entry to prevent misleading comparisons.",
       "The page is re-checked every month and updated on the same URL whenever Eurostat, Insee, France Num or Stanford HAI publish a new edition."

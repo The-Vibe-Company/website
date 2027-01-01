@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque score vient d'un leaderboard indépendant ou de l'annonce officielle du laboratoire, jamais d'un article tiers.",
-      "Chaque URL d'origine a été rouverte le 28 décembre 2026, et le score, le nom du modèle, le benchmark et la configuration ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le score, le nom du modèle, le benchmark et la configuration ont été comparés mot pour mot.",
       "Un score absent de la page d'origine, ou dont la page n'est pas lisible sans navigateur, est écarté et consigné.",
       "Les scores d'évaluateurs différents ne sont pas fusionnés : HLE-Diamond mesuré par Artificial Analysis et par Scale Labs apparaît séparément.",
       "Les scores publiés par les laboratoires sont regroupés dans un chapitre distinct, car leur protocole peut différer de celui des évaluateurs indépendants.",

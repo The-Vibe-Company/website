@@ -11,6 +11,7 @@ import {
   TITLE_MAX,
 } from "../../scripts/check-data-freshness";
 import { dataFor, dataMetadata, dataSchemas, DATASETS, told, type Dataset, type Stat } from "./data-hub";
+import { longDate } from "./data-format";
 import { daysBetween, META_MAX, releasesOf } from "./data-live";
 import { lastRead } from "./data-viz";
 import { absoluteUrl } from "./site";
@@ -76,6 +77,39 @@ describe("the texts of the Data Hub", () => {
     expect(codex("fr")).toContain("page des tarifs ChatGPT consultée le 4 mars 2031.");
     expect(codex("fr")).toContain("page tarifaire Codex consultée le 1er mars 2031,");
     expect(codex("en")).toContain("checked on March 1 and 4, 2031,");
+  });
+
+  test("date the method, the chapters and a note from the rows too", () => {
+    for (const id of ids)
+      for (const locale of locales) {
+        const { methodology, chapters } = template(id, locale);
+        const held = [methodology.points, chapters.map(({ description }) => description)].flat();
+        const next = live(id, locale, readOn("2031-09-01"));
+        const said = [next.methodology.points, next.chapters.map(({ description }) => description)].flat();
+        for (const [i, text] of held.entries())
+          if (/\{/.test(text)) expect(said[i]).toMatch(locale === "fr" ? /(1er )?septembre 2031/ : /September (1, )?2031/);
+      }
+    const either = (id: string, locale: Locale) => live(id, locale, readOn("2031-03-02", "2031-03-04")).methodology.points[1];
+    expect(either("coding-agents", "fr")).toContain("a été rouverte le 2 ou le 4 mars 2031, et le chiffre");
+    expect(either("coding-agents", "en")).toContain("was reopened on March 2 or 4, 2031, and the figure");
+  });
+
+  test("date the open-weight scores from all of them, and nothing else", () => {
+    for (const locale of locales) {
+      const file = template("modeles-open-weight", locale);
+      const scores = rows(file).filter(({ kind }) => kind === "index").map(({ id }) => id);
+      const note = rows(file).find(({ id }) => id === "ow-20")!.note;
+      for (const text of [file.methodology.points[1], note])
+        expect(/\{days?:([^{}]*)\}/.exec(text)![1].split(",")).toEqual(scores);
+      const next = live("modeles-open-weight", locale, (data) => {
+        readOn("2031-04-09")(data);
+        for (const row of rows(data)) if (row.kind === "index") row.checkedAt = "2031-02-03";
+      });
+      const day = locale === "fr" ? "3 février 2031" : "February 3, 2031";
+      const [scored, priced] = next.chapters.slice(2, 4);
+      for (const text of [next.methodology.points[1], scored.description, scored.stats[0].note]) expect(text).toContain(day);
+      expect(priced.description).toEndWith(locale === "fr" ? "observé en avril 2031." : "in April 2031.");
+    }
   });
 
   test("count the rows and the sources of the page", () => {
@@ -237,6 +271,27 @@ describe("the check itself", () => {
     expect(faq("benchmarks-modeles-ia", "en", "", "on Sept. 3, 2026")).toContain("in no row");
   });
 
+  test("fails on a day of reading typed in a method point, a chapter or a note", () => {
+    const says = (locale: Locale, text: string) => [
+      typed("modeles-open-weight", locale, (f) => (f.methodology.points[1] = text)),
+      typed("modeles-open-weight", locale, (f) => (f.chapters[2].description = text)),
+      typed("modeles-open-weight", locale, (f) => (f.chapters[2].stats[0].note = text)),
+    ];
+    for (const text of ["Scores relevés le 28 décembre 2026", "rouverte le 28 ou le 30 décembre 2026", "évalués au 28 décembre 2026", "coût observé en décembre 2026"]) {
+      const [point, chapter, note] = says("fr", text);
+      expect(point).toContain("method point 2: ");
+      expect(chapter).toContain("description of intelligence-benchmarks: ");
+      expect(note).toContain("note of ow-20: ");
+      for (const found of [point, chapter, note]) expect(found).toContain("is a day of reading");
+    }
+    for (const text of ["reopened on December 28 or 30, 2026", "evaluated as of December 28, 2026"])
+      for (const found of says("en", text)) expect(found).toContain("is a day of reading");
+    // No verb of reading, but no row has that month either.
+    expect(typed("modeles-open-weight", "en", (f) => (f.chapters[3].description = "cost per task in December 2026"))).toContain("in no row");
+    // What a source says of itself stays.
+    expect(typed("adoption-ia-entreprise", "fr", (f) => (f.chapters[0].stats[0].note = "Étude publiée le 15 décembre 2026."))).toBe("");
+  });
+
   test("fails on a figure its rows no longer hold beside their new day", () => {
     for (const locale of locales) {
       const moved = (change: (row: Stat) => void) =>
@@ -270,6 +325,9 @@ describe("the check itself", () => {
     const fourth = rows(data).slice(0, data.chapters[0].stats.length).sort((a, b) => b.valueInput! - a.valueInput!)[3];
     fourth.valueInput = 999;
     expect(disagreements("benchmarks-modeles-ia", "en", data).join()).toContain(`${fourth.model} is missing`);
+    const scores = structuredClone(DATASETS["modeles-open-weight"].fr);
+    rows(scores).find(({ id }) => id === "ow-21")!.valueInput = 999;
+    expect(disagreements("modeles-open-weight", "fr", scores).join()).toContain("note of ow-20: DeepSeek-V4.1-Flash");
     data.seoTitle = "x".repeat(TITLE_MAX + 1);
     expect(disagreements("benchmarks-modeles-ia", "en", data).join()).toContain("61 characters");
   });
@@ -290,9 +348,11 @@ describe("the check itself", () => {
       expect(lastRead(rows(files.fr))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  test("still finds on the pages what no row can date", () => {
-    for (const { page, texts } of OBSERVED)
-      for (const locale of locales)
+  test("still finds on the pages what no row can date, on the day it was seen", () => {
+    for (const { page, seen, texts } of OBSERVED)
+      for (const locale of locales) {
+        expect(texts[locale]).toContain(longDate(seen, locale === "fr"));
         expect(DATASETS[page][locale].faq.some(({ a }) => a.includes(texts[locale]))).toBe(true);
+      }
   });
 });

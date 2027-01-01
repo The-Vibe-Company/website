@@ -20,7 +20,7 @@
     "title": "Verification method",
     "points": [
       "Every release date comes from the lab's official blog post, research paper, API documentation, or Hugging Face model card, never from a secondary aggregator.",
-      "Every origin URL was reopened on December 28, 30 or 31, 2026 to verify the exact date, model name, context window, and announced modalities.",
+      "Every origin URL was reopened {eitherDay} to verify the exact date, model name, context window, and announced modalities.",
       "Release cadence intervals in days are calculated strictly from official publication dates verified on primary pages.",
       "Models lacking an exact day-level release date on a primary source are excluded or restricted to dated milestones and logged in rejected.md.",
       "This page is updated on each major launch and re-verified monthly at the same URL."

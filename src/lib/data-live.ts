@@ -1,16 +1,18 @@
-import { dayList, longDate, longMonth } from "./data-format";
+import { dayChoice, dayList, longDate, longMonth } from "./data-format";
 import type { Dataset, Stat } from "./data-hub";
 import { iso, lastRead } from "./data-viz";
 
 /**
  * The words that `fill` (data-prose.ts) does not write from the rows of a sentence alone,
- * for the titles, metas, introductions, badges and FAQs of the Data Hub. In the examples,
+ * for the titles, metas, introductions, badges, FAQs, methods and notes of the Data Hub. In the examples,
  * the rows were last read on 2027-01-01.
  *
  *   {year}                 2027: the year of the last reading
  *   {season} {seasonal}    début 2027, early 2027 · early-2027, before a noun in English
  *   {sources}              primary sources of the page
  *   {days:a,b} {day:a,b}   {days} and {day}, for the rows of these ids
+ *   {eitherDay}            {days}, when each row was read on one of them: "le 28 ou le 30
+ *                          décembre 2026", "on December 28 or 30, 2026"
  *   {from:a,b}             nothing: names the rows of figures the sentence gives without a day,
  *                          for the check of scripts/check-data-freshness.ts
  *   {historyMonth}         month of the oldest price of the pricing page
@@ -92,6 +94,7 @@ export function wordsFor(data: Dataset, other: Dataset) {
     sources: () => String(data.methodology.sources.length),
     days: (ids) => dayList(named(ids).map(({ checkedAt }) => checkedAt), fr),
     day: (ids) => longDate(lastRead(named(ids)), fr),
+    eitherDay: () => dayChoice(rows.map(({ checkedAt }) => checkedAt), fr),
     from: (ids) => named(ids).map(() => "").join(""),
     ...(past.length && { historyMonth: () => longMonth(past.toSorted()[0], fr) }),
     ...(rows.some((row) => "blendedPrice" in row) && { frontier: () => String(data.chapters[0].stats.length) }),

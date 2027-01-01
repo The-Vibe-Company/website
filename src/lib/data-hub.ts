@@ -93,7 +93,7 @@ const originals: Record<string, Record<Locale, Dataset>> = {
 };
 
 /**
- * A file as it is published: where its titles, its texts, its FAQ or a chapter hold a word
+ * A file as it is published: where its titles, its texts, its FAQ, its method, a chapter or a note hold a word
  * in place of a count, a reading day or a last release, the rows give it. Pages, metadata,
  * JSON-LD and exports all read this one. `other` is the same page in the other language.
  */
@@ -117,10 +117,12 @@ export function told(
     seoDescription: described.find(({ length }) => length <= META_MAX) ?? described[2],
     intro: say(file.intro),
     verifiedBadge: say(file.verifiedBadge),
+    methodology: { ...file.methodology, points: file.methodology.points.map(say) },
     faq: file.faq.map(({ q, a }) => ({ q: say(q), a: say(a) })),
     chapters: file.chapters.map((chapter) => ({
       ...chapter,
       description: fill(chapter.description, chapter.stats, fr),
+      stats: chapter.stats.map((row) => ({ ...row, note: say(row.note) })),
     })),
   };
 }

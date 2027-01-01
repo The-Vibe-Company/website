@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque date de sortie provient du billet officiel du laboratoire, de son article de recherche, de sa documentation API ou de sa carte modèle Hugging Face, jamais d'un agrégateur secondaire.",
-      "Chaque URL d'origine a été ouverte le 28, le 30 ou le 31 décembre 2026 pour vérifier la date exacte, le nom du modèle, la fenêtre de contexte et les modalités annoncées.",
+      "Chaque URL d'origine a été ouverte {eitherDay} pour vérifier la date exacte, le nom du modèle, la fenêtre de contexte et les modalités annoncées.",
       "Les écarts de cadence en jours sont calculés exclusivement à partir de dates de publication officiellement constatées sur les pages sources.",
       "Les modèles dont la date de sortie exacte au jour près n'apparaît pas sur la source primaire sont écartés ou limités aux jalons datés, et consignés dans rejected.md.",
       "La page est mise à jour à chaque sortie majeure et revérifiée chaque mois sur la même URL."

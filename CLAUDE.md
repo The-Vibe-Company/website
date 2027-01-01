@@ -103,7 +103,7 @@ When planning, always create a graph of tasks and dependencies between them.
 
 `bun run dial:check` (`scripts/check-hub-dial.ts`) reads every figure of the Data Hub dial in Chrome, in French and in English, at phone to desktop sizes, against a running local server: each one must be whole and inside the disc. CI runs it on the build.
 
-`bun run data:freshness-check` (`scripts/check-data-freshness.ts`) fails when a title, meta, introduction or FAQ of the Data Hub has a date, a count or a latest model typed in instead of a token (`{month}`, `{days:prix-01}`, `{latest}`…, listed in `src/lib/data-prose.ts` and `src/lib/data-live.ts`), and warns when a page was last read more than 31 days ago. CI runs it.
+`bun run data:freshness-check` (`scripts/check-data-freshness.ts`) fails when a title, meta, introduction, FAQ, method point, chapter description or row note of the Data Hub has a date, a count or a latest model typed in instead of a token (`{month}`, `{days:prix-01}`, `{latest}`…, listed in `src/lib/data-prose.ts` and `src/lib/data-live.ts`), and warns when a page was last read more than 31 days ago. CI runs it.
 
 `./scripts/screenshot-pages.sh <out-dir> /fr /fr/portfolio …` takes full-page agent-browser screenshots of local pages (scrolled first so reveal animations have played); `WIDTH=390 HEIGHT=844` for a phone.
 

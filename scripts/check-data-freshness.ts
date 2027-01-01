@@ -3,13 +3,16 @@
  *
  *   bun run data:freshness-check
  *
- * It reads the title, meta description, introduction, badge and FAQ of each page as
- * `content/data` holds them, tokens included (see `src/lib/data-live.ts`), and fails when:
+ * It reads the title, meta description, introduction, badge, FAQ, method points, chapter
+ * descriptions and row notes of each page as `content/data` holds them, tokens included (see `src/lib/data-live.ts`), and fails when:
  *
  * - a title, a meta, an introduction or a badge has a year, a month or a count typed in;
  * - a FAQ gives a date, a year or a part of a year that no row of its page holds, or has
  *   typed in a day of reading or, in a question, a month: even right today, it would be
  *   wrong after the next refresh;
+ * - a method point or a chapter description does the same, or a note has typed in a day of
+ *   reading. Its other dates are facts of its own row;
+ * - a note says its row has the highest score, and another one of its kind is above;
  * - a FAQ that has a token gives a figure its rows no longer hold. The rows are those its
  *   tokens name, so that a new day of reading never stands beside an old price;
  * - one of these texts names a model that no current row of its page knows, or the texts
@@ -45,14 +48,14 @@ export const OBSERVED: { page: string; about: string; seen: string; texts: Recor
   {
     page: "coding-agents",
     about: "cursor.com/pricing and windsurf.com/pricing redirect elsewhere",
-    seen: "2026-12-28",
-    texts: { fr: "Le 28 décembre 2026, cursor.com/pricing", en: "On December 28, 2026, cursor.com/pricing" },
+    seen: "2027-01-01",
+    texts: { fr: "Le 1er janvier 2027, cursor.com/pricing", en: "On January 1, 2027, cursor.com/pricing" },
   },
   {
     page: "modeles-open-weight",
     about: "Artificial Analysis lists N/A for Gemma 4 and Llama 4 Maverick",
-    seen: "2026-12-28",
-    texts: { fr: "Au 28 décembre 2026, leurs fiches", en: "As of December 28, 2026, their Artificial Analysis" },
+    seen: "2027-01-01",
+    texts: { fr: "Au 1er janvier 2027, leurs fiches", en: "As of January 1, 2027, their Artificial Analysis" },
   },
 ];
 
@@ -71,8 +74,8 @@ const DATE = {
 };
 /** What comes just before the day of a reading. */
 const READING = {
-  fr: /(?:(?:vérifi|relev|consult|rouvert|ouvert)\S*\s+(?:entre\s+)?(?:les?|au)|\bau)\s*$/i,
-  en: /(?:(?:checked|read|verified|reopened)(?:\s+(?:on|between))?|\bas of)\s*$/i,
+  fr: /(?:(?:vérifi|relev|consult|rouvert|ouvert|observ)\S*\s+(?:entre\s+)?(?:les?|au|en)(?:\s+\d{1,2}(?:er)?(?:,|\s+et|\s+ou)(?:\s+le)?)*|(?<!jusqu['’])\bau)\s*$/i,
+  en: /(?:(?:checked|read|verified|reopened|observed)(?:\s+(?:on|between|in))?|\bas of)\s*$/i,
 };
 const SEASON = /\b(?:début|mi|fin|early|mid|late|the end of)[ -]20\d\d\b/gi;
 /** Which third of its year a part of a year is: "fin 2026" is the last one. */
@@ -179,7 +182,14 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
         words(told([row])).includes(words(model)) ||
         words(model).trim().split(" ").every((word) => words(row.model).includes(` ${word} `)),
     );
-  const facts = datesIn(rows, locale).filter(({ reading }) => !reading);
+  const facts = [
+    ...datesIn([rows, ...rowsOf(file).map(({ source }) => source)].join(" ; "), locale).filter(({ reading }) => !reading),
+    // The day a price took effect is a fact too, which a row may hold as an ISO date alone.
+    ...rowsOf(file).flatMap(({ effectiveDate }) => {
+      const [year, month, day] = effectiveDate?.split("-") ?? [];
+      return year ? [{ day: Number(day), month: Number(month) - 1, year }] : [];
+    }),
+  ];
   const years = new Set(rows.match(YEAR));
   const seasons = new Set(rows.match(SEASON)?.map(words));
   const plain = (text: string) => text.replace(/\{[^{}]*\}/g, "·").replace(SCOPES, "·");
@@ -192,7 +202,8 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     const fail = (what: string, why: string) =>
       found.push(`${id}/${locale}.json, ${field}: "${what}" ${why}`);
 
-    for (const iso of text.match(/\b\d{4}-\d{2}-\d{2}\b|\b\d{2}\/\d{2}\/\d{4}\b/g) ?? []) fail(iso, "is typed in");
+    for (const iso of text.match(/\b\d{4}-\d{2}-\d{2}\b|\b\d{2}\/\d{2}\/\d{4}\b/g) ?? [])
+      if (!fixed || !rows.includes(iso)) fail(iso, "is typed in");
     const dates = datesIn(text, locale);
     for (const date of dates) {
       if (!fixed) fail(date.text, "is typed in, use a token");
@@ -223,6 +234,8 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
       // "… in 2026?" holds as long as the answer is about that year.
       else if (field.endsWith("question") && !near.includes(year)) fail(year, "is not in the answer, use {year}");
     if (!fixed) for (const count of text.match(COUNT) ?? []) fail(count, "is typed in, use {count} or {sources}");
+    // A method point names what was left out, which no row holds: that list is in rejected.md.
+    if (field.startsWith("method") && text.includes("rejected.md")) return;
     for (const model of text.match(MODEL) ?? []) {
       if (id === CALENDAR && (!fixed || field.startsWith("faq 1 "))) fail(model, "is typed in, use {latest} or {after:…}");
       else if (!known(model)) fail(model, "is a model no current row of the page knows");
@@ -235,6 +248,13 @@ export function hardCoded(id: string, locale: Locale, file: Dataset): string[] {
     check(`faq ${i + 1} answer`, a, true);
     for (const gap of parted(q, a, id, locale, file)) found.push(`${id}/${locale}.json, faq ${i + 1} answer: ${gap}`);
   });
+  file.methodology.points.forEach((point, i) => check(`method point ${i + 1}`, point, true));
+  for (const { id: chapter, description, stats } of file.chapters) {
+    check(`description of ${chapter}`, description, true);
+    for (const { id: row, note } of stats)
+      for (const { text, reading } of datesIn(plain(note), locale))
+        if (reading) found.push(`${id}/${locale}.json, note of ${row}: "${text}" is a day of reading, use {days:…} or {day:…} with its rows`);
+  }
   return [...new Set(found)];
 }
 
@@ -277,6 +297,12 @@ export function disagreements(id: string, locale: Locale, data: Dataset): string
     if (places.some(({ at }) => at < places[0].at))
       found.push(`${where}, faq ${faq}: ${places[0].name} should come first`);
   }
+  for (const row of rowsOf(data))
+    if (/^(?:Score le plus élevé|Highest score)/.test(row.note)) {
+      const [first] = highest(rowsOf(data).filter(({ kind }) => kind === row.kind));
+      if (first.valueInput! > row.valueInput!)
+        found.push(`${where}, note of ${row.id}: ${first.model} has a higher score`);
+    }
   if (id === CALENDAR) {
     const [{ name }] = releasesOf(data);
     if (!data.faq[0].a.includes(name)) found.push(`${where}, faq 1: ${name}, the last release, is missing`);
@@ -303,7 +329,15 @@ export function stale(today: string, pages = DATASETS, observed = OBSERVED): str
 /** The texts of the hub have no tokens: a date, a count or a model in them would be typed in. */
 function hubTexts(locale: Locale): string[] {
   const { title, seoTitle, seoDescription } = DATA_HUBS[locale];
-  const empty = { ...template(CALENDAR, locale), intro: "", verifiedBadge: "", faq: [] };
+  const { methodology, chapters, ...file } = template(CALENDAR, locale);
+  const empty = {
+    ...file,
+    intro: "",
+    verifiedBadge: "",
+    faq: [],
+    methodology: { ...methodology, points: [] },
+    chapters: chapters.map((chapter) => ({ ...chapter, description: "" })),
+  };
   const length = [...seoTitle].length;
   return [
     ...hardCoded("hub", locale, { ...empty, title, seoTitle, seoDescription }),

@@ -20,7 +20,7 @@
     "title": "Verification method",
     "points": [
       "Each score comes from an independent leaderboard or from the lab's official announcement, never from a third-party article.",
-      "Each origin URL was reopened on December 28, 2026, and the score, model name, benchmark and configuration were compared word for word.",
+      "Each origin URL was reopened {eitherDay}, and the score, model name, benchmark and configuration were compared word for word.",
       "A score missing from the origin page, or whose page cannot be read without a browser, is dropped and logged.",
       "Scores from different evaluators are not merged: HLE-Diamond measured by Artificial Analysis and by Scale Labs appears separately.",
       "Scores published by the labs are grouped in a separate chapter, because their protocol may differ from that of independent evaluators.",

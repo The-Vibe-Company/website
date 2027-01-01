@@ -4,7 +4,7 @@ import { describe, expect, test } from "bun:test";
 import sitemap from "@/app/sitemap";
 import { iso } from "@/components/data/figures";
 import { Fig } from "@/components/data/parts";
-import { calendarDate, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
+import { calendarDate, dayChoice, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
 import {
   dataFor,
   dataSchemas,
@@ -104,6 +104,24 @@ describe("verified date", () => {
     expect([true, false].map((fr) => longMonth("2027-01-01", fr))).toEqual([
       "janvier 2027",
       "January 2027",
+    ]);
+  });
+
+  test("is one of those a page may have been opened on", () => {
+    const either = (...days: string[]) => [dayChoice(days, true), dayChoice(days, false)];
+    expect(either("2027-01-01", "2027-01-01")).toEqual(["le 1er janvier 2027", "on January 1, 2027"]);
+    expect(either("2026-12-30", "2026-12-28")).toEqual([
+      "le 28 ou le 30 décembre 2026",
+      "on December 28 or 30, 2026",
+    ]);
+    expect(either("2026-12-31", "2027-01-01")).toEqual([
+      "le 31 décembre 2026 ou le 1er janvier 2027",
+      "on December 31, 2026 or on January 1, 2027",
+    ]);
+    // As the pricing page wrote it by hand.
+    expect(either("2027-01-01", "2026-12-31", "2026-12-30", "2026-12-28")).toEqual([
+      "le 28, le 30 ou le 31 décembre 2026, ou le 1er janvier 2027",
+      "on December 28, 30 or 31, 2026, or on January 1, 2027",
     ]);
   });
 

@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque chiffre provient d'une source primaire officielle : Eurostat (communiqué et base isoc_e_aits), Insee, DGE France Num, OCDE, Stanford HAI, Bpifrance, Deloitte, OpenAI ou Anthropic.",
-      "Chaque URL d'origine a été ouverte et vérifiée le 28 décembre 2026 pour contrôler le chiffre exact, le champ statistique et l'année de mesure.",
+      "Chaque URL d'origine a été ouverte et vérifiée {eitherDay} pour contrôler le chiffre exact, le champ statistique et l'année de mesure.",
       "Les données issues d'agrégateurs secondaires ou de rapports derrière paywall sont écartées et consignées dans rejected.md.",
       "Les périmètres d'enquête (entreprises de 10 salariés ou plus, TPE-PME, dirigeants EMEA) sont systématiquement précisés pour éviter toute comparaison trompeuse.",
       "La page est vérifiée chaque mois et actualisée à chaque nouvelle vague Eurostat, Insee, France Num ou Stanford HAI sur la même URL."

@@ -20,7 +20,7 @@
     "title": "Verification method",
     "points": [
       "Every price comes from the provider's official pricing page, never from a third-party article, and every intelligence score comes from the model page on Artificial Analysis.",
-      "Every origin URL was reopened on December 28, 2026, and the price, unit, conditions, score and configuration were compared word for word.",
+      "Every origin URL was reopened {eitherDay}, and the price, unit, conditions, score and configuration were compared word for word.",
       "The 3:1 blended cost follows the Artificial Analysis 3:1 input/output ratio: (3 x input price + output price) / 4, per million tokens, computed only from verified official prices.",
       "API prices are Standard rates per million tokens, unless stated otherwise. For DeepSeek V4.1 Flash, the off-peak rate is used, as on the AI model pricing page.",
       "Pareto frontier: a model is on it if no other compared model is both cheaper on the 3:1 blended cost and higher on the Artificial Analysis Intelligence Index v5.1.1. The paretoFrontierWeak field applies the weak definition, where an equal cost is enough to dominate.",

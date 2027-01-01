@@ -20,7 +20,7 @@
     "title": "Méthode de vérification",
     "points": [
       "Chaque prix vient de la page tarifaire officielle du fournisseur, jamais d'un article tiers, et chaque score d'intelligence vient de la page du modèle sur Artificial Analysis.",
-      "Chaque URL d'origine a été rouverte le 28 décembre 2026, et le prix, l'unité, les conditions, le score et la configuration ont été comparés mot pour mot.",
+      "Chaque URL d'origine a été rouverte {eitherDay}, et le prix, l'unité, les conditions, le score et la configuration ont été comparés mot pour mot.",
       "Le coût blendé 3:1 suit le ratio entrée/sortie 3:1 d'Artificial Analysis : (3 x prix en entrée + prix en sortie) / 4, par million de tokens, calculé uniquement à partir des prix officiels vérifiés.",
       "Les prix API sont des tarifs Standard par million de tokens, sauf mention contraire. Pour DeepSeek V4.1 Flash, le tarif des heures creuses est retenu, comme sur la page prix des modèles IA.",
       "Frontière de Pareto : un modèle y figure si aucun autre modèle comparé n'est à la fois moins cher en coût blendé 3:1 et plus élevé sur l'Artificial Analysis Intelligence Index v5.1.1. Le champ paretoFrontierWeak applique la définition large, où un coût égal suffit à dominer.",

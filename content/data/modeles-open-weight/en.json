@@ -20,7 +20,7 @@
     "title": "Verification method",
     "points": [
       "Every parameter count, exact license name, and GPU requirement comes directly from the official Hugging Face repository, LICENSE file, or lab launch post.",
-      "All intelligence scores come from the same version (Artificial Analysis Intelligence Index v5.1.1), checked on December 28, 2026 to avoid mixing index versions.",
+      "All intelligence scores come from the same version (Artificial Analysis Intelligence Index v5.1.1), checked on {days:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} to avoid mixing index versions.",
       "Models without publicly downloadable weights (such as MiniMax M4 or Qwen4-Max) or showing N/A on index v5.1.1 are recorded in rejected.md.",
       "Commercial thresholds in custom licenses (Mistral, GLM-5.4, Kimi K3.1 Pro, Llama 4) are verified directly inside each official license text.",
       "This page is re-verified monthly and upon every major open-weight release at the same URL."
@@ -89,7 +89,7 @@
     },
     {
       "q": "Why are Gemma 4 and Llama 4 Maverick missing from the AA Intelligence Index chapter?",
-      "a": "As of December 28, 2026, their Artificial Analysis pages list N/A for index v5.1.1. Both remain covered in the parameters, license, and hardware chapters, and the omission is logged in rejected.md."
+      "a": "As of January 1, 2027, their Artificial Analysis pages list N/A for index v5.1.1. Both remain covered in the parameters, license, and hardware chapters, and the omission is logged in rejected.md."
     }
   ],
   "cta": {
@@ -557,7 +557,7 @@
     {
       "id": "intelligence-benchmarks",
       "question": "What intelligence scores do open-weight models reach in late 2026?",
-      "description": "Scores checked on December 28, 2026 on the Artificial Analysis Intelligence Index v5.1.1 (9 composite evaluations).",
+      "description": "Scores checked on {days} on the Artificial Analysis Intelligence Index v5.1.1 (9 composite evaluations).",
       "stats": [
         {
           "id": "ow-20",
@@ -569,7 +569,7 @@
           "valueOutput": 35,
           "unit": "points (AA index v5.1.1)",
           "label": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (35 tok/s)",
-          "note": "Highest score observed among open-weight models evaluated on AA Intelligence Index v5.1.1 as of December 28, 2026 (average cost per task: $4.55).",
+          "note": "Highest score observed among open-weight models evaluated on AA Intelligence Index v5.1.1 as of {day:ow-20,ow-21,ow-22,ow-23,ow-24,ow-25,ow-26} (average cost per task: $4.55).",
           "source": "Artificial Analysis",
           "year": "2026",
           "checkedAt": "2027-01-01",
@@ -704,7 +704,7 @@
     {
       "id": "serverless-api-costs",
       "question": "How much does serverless API inference cost for open-weight models?",
-      "description": "Comparison of official per-million-token API rates (input / output) and average cost per Intelligence Index task in December 2026.",
+      "description": "Comparison of official per-million-token API rates (input / output) and average cost per Intelligence Index task in {month}.",
       "stats": [
         {
           "id": "ow-27",
