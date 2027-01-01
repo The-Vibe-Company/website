@@ -7,7 +7,7 @@
   "seoTitle": "Sorties de modèles IA 2019-2026 : chronologie vérifiée",
   "seoDescription": "Chronologie vérifiée des sorties de modèles IA de 2019 à 2026 : dates officielles OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI et cadences.",
   "intro": "Cette page recense les dates officielles de sortie des principaux modèles d'IA frontières et open-weight entre février 2019 et décembre 2026, vérifiées sur les annonces primaires des laboratoires : entre le 28 et le 30 décembre 2026 pour les sorties de 2025 et 2026, le 31 décembre 2026 pour celles de 2019 à 2024.",
-  "verifiedBadge": "Vérifié les 28, 30 et 31 décembre 2026, 72 jalons sur 67 sources primaires",
+  "verifiedBadge": "Vérifié les 28, 30 et 31 décembre 2026, 73 jalons sur 68 sources primaires",
   "top6": [
     "rel-19",
     "rel-18",
@@ -92,9 +92,14 @@
       "https://x.ai/news/grok-2",
       "https://x.ai/news/grok-4",
       "https://x.ai/news/grok-4-7",
+      "https://x.com/SpaceXSI/status/2138737888007487986",
       "https://z.ai/blog/glm-5.4"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "1 sortie ajoutée (Grok 5 (beta), 31 décembre 2026)."
+      },
       {
         "date": "2026-12-31",
         "change": "36 sorties ajoutées, de GPT-2 en février 2019 à DeepSeek-V3 en décembre 2024, vérifiées le 31 décembre 2026 et réunies en deux chapitres. La frise couvre désormais 2019 à 2026, avec un choix de période."
@@ -1144,7 +1149,7 @@
     {
       "id": "frontiere-2026",
       "question": "Quels modèles frontières propriétaires sont sortis en 2026 ?",
-      "description": "OpenAI, Anthropic, Google DeepMind et xAI ont accéléré le rythme au second semestre 2026, avec des sorties majeures jusqu'au 21 décembre.",
+      "description": "OpenAI, Anthropic, Google DeepMind et xAI ont accéléré le rythme au second semestre 2026, avec des sorties majeures jusqu'au 31 décembre.",
       "stats": [
         {
           "id": "rel-10",
@@ -1345,6 +1350,26 @@
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "citationText": "Sortie de Claude Opus 5.6 et Claude Sonnet 5.6 au même prix par token que la série 5.5 : 21 décembre 2026 (Anthropic, relevé du 28 décembre 2026). Source : https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude Opus 5.6 et Sonnet 5.6 : 21 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 28 décembre 2026)"
+        },
+        {
+          "id": "rel-73",
+          "provider": "xAI (SpaceXSI)",
+          "model": "Grok 5 (beta)",
+          "kind": "release",
+          "figure": "31 décembre 2026",
+          "valueInput": 20261231,
+          "valueOutput": null,
+          "unit": "date de sortie",
+          "label": "Sortie en bêta de Grok 5",
+          "note": "Identifiant API : grok-5-beta.",
+          "source": "xAI (SpaceXSI)",
+          "year": "2026",
+          "checkedAt": "2026-12-31",
+          "sample": "annonce officielle",
+          "country": "États-Unis / international",
+          "url": "https://x.com/SpaceXSI/status/2138737888007487986",
+          "citationText": "Sortie en bêta de Grok 5 : 31 décembre 2026 (xAI (SpaceXSI), relevé du 31 décembre 2026). Source : https://x.com/SpaceXSI/status/2138737888007487986 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
+          "citationMarkdown": "[Grok 5 (beta) : 31 décembre 2026](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (xAI (SpaceXSI), 31 décembre 2026)"
         }
       ]
     },
@@ -1710,8 +1735,8 @@
       ]
     }
   ],
-  "statsCount": 72,
-  "sourcesCount": 67,
+  "statsCount": 73,
+  "sourcesCount": 68,
   "jsonLd": {
     "types": [
       "Dataset",
