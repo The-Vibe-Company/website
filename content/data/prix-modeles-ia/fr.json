@@ -1190,7 +1190,10 @@
         {
           "id": "prix-43",
           "effectiveDate": "2027-01-01",
-          "dateIsCapture": true
+          "dateIsCapture": true,
+          "isPromotional": true,
+          "listInput": 2,
+          "listOutput": 6
         },
         {
           "id": "prix-08",

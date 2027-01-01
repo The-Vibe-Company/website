@@ -83,8 +83,8 @@ describe("the spreadsheets of the history", () => {
       for (const line of lines) {
         const row = all.get(line.id)!;
         expect([row.valueInput, row.valueOutput]).toEqual([
-          Number(line.input_usd_per_1m),
-          Number(line.output_usd_per_1m),
+          Number(line.promo_input_usd_per_1m || line.input_usd_per_1m),
+          Number(line.promo_output_usd_per_1m || line.output_usd_per_1m),
         ]);
         expect(row.provider).toBe(line.provider);
         expect(row.url).toBe(line.source_url);
@@ -296,6 +296,125 @@ describe("the spreadsheets of the history", () => {
   });
 });
 
+describe("a promotional price", () => {
+  const csv = file(PRICES, "history.csv");
+  const line = csv.split("\n").find((one) => one.startsWith("prix-43,"))!;
+  const list = ",2.00,6.00,USD,";
+  const promo = ",true,1.00,3.00";
+
+  test("may differ from the page through its flag alone, and both prices are checked", () => {
+    expect(parseCsv(csv).filter((one) => one.is_promotional).map(({ id }) => id)).toEqual(["prix-43"]);
+    expect(line).toContain(list);
+    expect(line).toEndWith(promo);
+    const change = (from: string, to: string) => () =>
+      build(PRICES, "fr", csv.replace(line, line.replace(from, to)), file(PRICES, "fr.json"));
+    // Without the flag, the list price is not the one of the page.
+    expect(change(promo, ",,,")).toThrow("no longer holds");
+    expect(change(promo, ",,1.00,3.00")).toThrow("is_promotional");
+    // With it, the promotional price still has to be.
+    expect(change(promo, ",true,1.00,4.00")).toThrow("no longer holds");
+    expect(change(promo, ",true,,")).toThrow("is_promotional");
+    expect(change(promo, ",oui,1.00,3.00")).toThrow("is_promotional");
+    const past = csv.split("\n").find((one) => one.startsWith("prix-hist-48,"))!;
+    expect(() =>
+      build(PRICES, "fr", csv.replace(past, past.replace(/,,,$/, ",true,1.00,3.00")), file(PRICES, "fr.json")),
+    ).toThrow("is_promotional");
+  });
+
+  for (const locale of locales) {
+    const fr = locale === "fr";
+    const chartOf = (from: string) => {
+      const { chapters } = JSON.parse(build(PRICES, locale, from, file(PRICES, `${locale}.json`)));
+      return only(story({ ...dataset(PRICES, locale), chapters } as Data).map(({ body }) => body), History);
+    };
+    type Chart = ReturnType<typeof chartOf>;
+    /** What stands at the right of xAI in each direction, without its tags. */
+    const label = (chart: Chart, key: "valueInput" | "valueOutput", start: string[] = [], raw = false) => {
+      const measures = chart.measures.toSorted((a) => (a.key === key ? -1 : 1));
+      const html = render(<History {...chart} measures={measures} start={start} raw={raw} />, locale);
+      const own = html.split('class="dh-history-end" data-tone="xai"')[1].split(/<span aria-hidden|<\/div>/)[0];
+      const steps = [...html.split('class="dh-canvas"')[1].split("</svg>")[0].matchAll(/<path data-tone="xai" d="([^"]+)"/g)];
+      return {
+        html,
+        steps: steps.map(([, d]) => d),
+        text: decoded(own.replace(/<em>.*?<\/em>/g, "").replace(/<\/(?:b|small)>|<small/g, " $&").replace(/<[^>]+>/g, "").replace(/^[^>]*>/, ""))
+          .replace(/\s+/g, " ")
+          .trim(),
+      };
+    };
+    const usd = (value: number) => price(value, fr, { currency: "USD", min: 2, max: 3 }).replace(/\s/g, " ");
+    const [low, offer] = fr ? ["Plus bas : ", "Promotionnel : "] : ["Lowest: ", "Promotional: "];
+
+    test(`never makes the lowest price of xAI, ${locale}`, () => {
+      const now = chartOf(csv);
+      // The same lines without the promotional one: what xAI showed before it.
+      const before = chartOf(csv.replace(`${line}\n`, ""));
+      // A list price lower than ever does not count either, as long as the flag is there.
+      const lower = chartOf(csv.replace(line, line.replace(list, ",1.50,4.00,USD,")));
+      // Without the flag, the very same price would: the flag alone keeps it out.
+      const bare = chartOf(csv.replace(line, line.replace(promo, ",,,").replace(list, ",1.00,3.00,USD,")));
+      for (const [key, least, beta] of [["valueInput", 2, 1], ["valueOutput", 6, 3]] as const) {
+        for (const start of [[], ["Grok 4", "Grok 5"], GENERATIONS.xAI.map(fullName)]) {
+          const shown = label(now, key, start);
+          expect(shown.text).toStartWith(`${usd(least)} Grok 5 (beta)`);
+          expect(shown.text).toContain(offer + usd(beta));
+          expect(shown.text).toContain(low + usd(least));
+          expect(shown.text).not.toContain(low + usd(beta));
+          expect(label(lower, key, start).text).toContain(low + usd(least));
+          expect(label(lower, key, start).steps).toHaveLength(1);
+          expect(label(bare, key, start).text).toContain(low + usd(beta));
+        }
+        // The steps follow the others alone: a lower list price leaves them where they were.
+        const corners = (chart: Chart) => label(chart, key).steps[0].match(/[MV]/g);
+        expect(corners(now)).toEqual(corners(before));
+        expect(corners(lower)).toEqual(corners(before));
+        expect(corners(bare)).toHaveLength(corners(before)!.length + 1);
+        // Picked alone it has no lowest price at all, rather than a promotional one.
+        const alone = label(now, key, ["Grok 5"]);
+        expect(alone.steps).toEqual([]);
+        expect(alone.text).toContain(offer + usd(beta));
+        expect(alone.text).not.toContain(low);
+      }
+    });
+
+    test(`leaves the other providers their lowest price, ${locale}`, () => {
+      const chart = chartOf(csv);
+      // Ten labels, the most that hold a second line: eight providers and two prices without a day.
+      const start = ["GPT-5", "Claude 5", "Gemini 4", "Mistral 5", "V4", "Kimi K3", "M4"];
+      const count = (picks: string[]) => label(chart, "valueOutput", picks).html.split(`<i>${low}</i>`).length - 1;
+      expect(label(chart, "valueOutput", [...start, "Grok 5"]).html.match(/class="dh-history-end"/g)).toHaveLength(10);
+      expect(count([...start, "Grok 4"])).toBe(8);
+      // Grok 5 has none of its own, and takes none from the others.
+      expect(count([...start, "Grok 5"])).toBe(7);
+    });
+
+    test(`is written under the list price, in the column and in the tooltip, ${locale}`, () => {
+      const chart = chartOf(csv);
+      const { row, list: drawn } = chart.points.find((point) => point.row.id === "prix-43")!;
+      expect([row.valueInput, row.valueOutput, drawn]).toEqual([1, 3, { valueInput: 2, valueOutput: 6 }]);
+      expect(chart.points.filter((point) => point.list)).toHaveLength(1);
+      // The note of the row names the same list price.
+      expect(row.note.replace(/\s/g, " ")).toContain(
+        fr ? `prix catalogue (${usd(2)} en entrée / ${usd(6)} en sortie)` : `list price (${usd(2)} input / ${usd(6)} output)`,
+      );
+      for (const raw of [false, true])
+        for (const [key, main, beta] of [["valueInput", 2, 1], ["valueOutput", 6, 3]] as const) {
+          const { html, text } = label(chart, key, [], raw);
+          expect(text).toStartWith(`${usd(main)} Grok 5 (beta) ${offer}${usd(beta)}`);
+          expect(html.match(/<small data-promo/g)).toHaveLength(1);
+          // A phone says it shorter, for want of room.
+          expect(decoded(html).replace(/\s/g, " ")).toContain(`<em>Promo </em>${usd(beta)}</small>`);
+          const [button] = /<button[^>]*data-mark="prix-43"[^>]*>/.exec(html)!;
+          const tip = decoded(/aria-label="([^"]*)"/.exec(button)![1]).replace(/\s/g, " ");
+          for (const words of fr
+            ? [`Entrée: ${usd(2)}`, `Sortie: ${usd(6)}`, `Tarif promotionnel (entrée / sortie): ${usd(1)} / ${usd(3)}`]
+            : [`Input: ${usd(2)}`, `Output: ${usd(6)}`, `Promotional price (input / output): ${usd(1)} / ${usd(3)}`])
+            expect(tip).toContain(`, ${words}, `);
+        }
+    });
+  }
+});
+
 describe("the day that ranks a model", () => {
   const page = DATASETS[RELEASES].fr;
   const [chapter] = page.chapters;
@@ -505,7 +624,9 @@ for (const locale of locales) {
     const chart = only(chapter.body, History);
     type Point = (typeof chart.points)[number];
     const dayAt = ({ row }: Point) => row.effectiveDate ?? "";
-    const both = ({ row }: Point) => row.valueInput! + row.valueOutput!;
+    /** The price a point stands at: its list price when its own is promotional. */
+    const at = ({ row, list = row }: Point, key: Field) => list[key]!;
+    const both = (point: Point) => at(point, "valueInput") + at(point, "valueOutput");
     /** The dated prices of a provider, day by day, the dearest last. */
     const dated = (provider: string) =>
       chart.points
@@ -524,7 +645,7 @@ for (const locale of locales) {
     const readings = (html: string) =>
       [
         ...html.matchAll(
-          /<span aria-hidden="true" class="dh-history-end" ([^>]*)style="--y:([\d.]+)">(<b>.*?<\/b><span>.*?<\/span>)(?:<small>(.*?)<\/small>)?<\/span>/g,
+          /<span aria-hidden="true" class="dh-history-end" ([^>]*)style="--y:([\d.]+)">(<b>.*?<\/b><span>.*?<\/span>)(?:<small data-promo="true">.*?<\/small>)?(?:<small>(.*?)<\/small>)?<\/span>/g,
         ),
       ].map(([, traits, y, first, second = ""]) => {
         const text = (words: string) => decoded(words.replace(/<\/b>/g, " ").replace(/<[^>]+>/g, ""));
@@ -544,7 +665,7 @@ for (const locale of locales) {
     const stepsOf = (provider: string, key: Field) => {
       const column = key === "valueInput" ? "input_usd_per_1m" : "output_usd_per_1m";
       const own = parseCsv(file(PRICES, "history.csv")).filter(
-        (line) => line.provider === provider && line.effective_date,
+        (line) => line.provider === provider && line.effective_date && !line.is_promotional,
       );
       const days = [...new Set(own.map((line) => line.effective_date))].toSorted();
       const lowest = (day: string) =>
@@ -649,9 +770,9 @@ for (const locale of locales) {
               const latest = latestOf(provider);
               const { id, kind } = latest.row;
               const line = lines.find((one) => one.id === id)!;
-              expect(latest.row[key]).toBe(Number(line[key === "valueInput" ? "input_usd_per_1m" : "output_usd_per_1m"]));
+              expect(at(latest, key)).toBe(Number(line[key === "valueInput" ? "input_usd_per_1m" : "output_usd_per_1m"]));
               const label = labels[i];
-              expect(label.text).toBe(`${written(latest.row[key]!)} ${plain(latest)}`);
+              expect(label.text).toBe(`${written(at(latest, key))} ${plain(latest)}`);
               // Filled in the colour of the provider, on an outline for a past price.
               expect(label.traits).toBe(`data-tone="${tone}" ${kind === "api" ? "" : 'data-past="true" '}`);
               // A ring on its mark, then a line of its own to the label: never the end of the steps.
@@ -770,7 +891,7 @@ for (const locale of locales) {
           for (const point of own) {
             const { x, y } = spot(html, point);
             expect(x).toBe(project(dayOf(dayAt(point)), chart.time.domain));
-            expect(y).toBe(project(point.row[key]!, scales[0].domain));
+            expect(y).toBe(project(at(point, key), scales[0].domain));
           }
           const start = new Map(own.toReversed().map((point) => [point.of, dayAt(point)]));
           const latest = latestOf(provider);
@@ -941,7 +1062,12 @@ for (const locale of locales) {
         expect(new RegExp(`<tr id="${id}".*?<small>(.*?)</small>`).exec(explorer)![1]).toBe(
           `${provider}, <time dateTime="${day}">${said}</time>`,
         );
-        expect(published.find((one) => one.id === id)).toEqual({ id, effectiveDate: day, dateIsCapture: read });
+        expect(published.find((one) => one.id === id)).toEqual({
+          id,
+          effectiveDate: day,
+          dateIsCapture: read,
+          ...(point.list && { isPromotional: true, listInput: point.list.valueInput!, listOutput: point.list.valueOutput! }),
+        });
         const line = csv.split("\r\n").filter((one) => one.startsWith(`"${id}",`));
         expect(line.map((one) => one.endsWith(`,"${day}",${read}`))).toEqual([true]);
         expect(md.split("\n").filter((one) => one.startsWith(`| ${provider} | ${point.row.model} | api | ${said} |`))).toHaveLength(1);
@@ -1116,7 +1242,7 @@ for (const locale of locales) {
       for (const { key } of chart.groups) {
         expect(text).toContain(`d="${stepPath(key, "valueOutput", chart.measures[0].scales[0].domain)}"`);
         const latest = latestOf(key);
-        expect(text).toContain(`${written(latest.row.valueOutput!)}</b><span>${plain(latest)}</span><small>`);
+        expect(text).toContain(`${written(at(latest, "valueOutput"))}</b><span>${plain(latest)}</span><small`);
       }
       const table = html.split("<table>")[1];
       for (const s of [...past, ...current]) {

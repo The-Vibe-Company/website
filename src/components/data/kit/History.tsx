@@ -31,6 +31,11 @@ import type { Scale } from "./Rows";
 export type HistoryPoint = {
   /** Its provider is the key of a group. */
   row: ExplorerRow;
+  /**
+   * The list price of a row whose own price is flagged as promotional. It is the one drawn,
+   * the other is written under it, and the row never counts as a lowest price.
+   */
+  list?: Pick<ExplorerRow, "valueInput" | "valueOutput">;
   /** Its generation, by its full name. */
   of: string;
   /**
@@ -81,8 +86,15 @@ const TICK = 16;
  */
 const TALL = { gap: 9, floor: 7 };
 const SHORT = { gap: 8, floor: 6 };
-/** Whether so many labels stand one under the other. */
-const fit = (n: number, { gap, floor }: typeof TALL) => n * gap <= 100 - floor;
+/**
+ * What the line of a promotional price adds to its label, in the same percent: less when the
+ * labels are many, so that it does not cost the others their second line.
+ */
+const PROMO = { most: 4.2, least: 3 };
+const promos = (labels: { promo: boolean }[]) => labels.filter(({ promo }) => promo).length;
+/** Whether these labels stand one under the other. */
+const fit = (labels: { promo: boolean }[], { gap, floor }: typeof TALL) =>
+  labels.length * gap + promos(labels) * PROMO.least <= 100 - floor;
 /** The longest second line that holds beside the column of those without a day. */
 const SECOND = 36;
 /** Places prices without a day take in turn in their column, so that equal ones both show. */
@@ -204,6 +216,8 @@ function Picks({
  * ringed, and past the end of the axis stand its price and its name, on an outline if it is
  * a past one.
  * The lowest price to date comes under them, for as long as every label has the room.
+ * A promotional price never makes one: its model stands at its list price, and the
+ * promotional one is written under it, as such.
  * A current price stands on the day it took effect. Known only from the day it was read,
  * which may come later, it wears a small vertical tick, and its tooltip says so.
  * A price without a day is never given one: it stands in a column of its own,
@@ -239,7 +253,8 @@ export function History({
   const [picked, setPicked] = useState(start);
   const { scales, axis } = measures[measure];
   const y = scales[log ? 0 : scales.length - 1];
-  const both = ({ row }: HistoryPoint) => row.valueInput! + row.valueOutput!;
+  const both = ({ row, list = row }: HistoryPoint) => list.valueInput! + list.valueOutput!;
+  const amount = (value: number) => price(value, fr, { currency, min: 2, max: 3 });
   // Day by day, then those without one, by price.
   const sorted = points
     .map((point) => ({ ...point, since: point.row.effectiveDate ?? "" }))
@@ -247,7 +262,7 @@ export function History({
       (a, b) =>
         Number(!a.since) - Number(!b.since) || a.since.localeCompare(b.since) || both(a) - both(b),
     )
-    .map(({ row, of, rankDay = "", since, landmark, short }, i) => ({
+    .map(({ row, list = row, of, rankDay = "", since, landmark, short }, i) => ({
       row,
       of,
       rankDay,
@@ -258,9 +273,12 @@ export function History({
       x: since ? project(dayOf(since), time.domain) : 100 + TURNS[i % TURNS.length],
       day: since && calendarDate(since, fr),
       cells: measures.map(({ key }) => ({
-        value: row[key]!,
-        text: price(row[key]!, fr, { currency, min: 2, max: 3 }),
+        value: list[key]!,
+        text: amount(list[key]!),
+        // What the row sells for, when that is a promotion.
+        promo: amount(row[key]!),
       })),
+      promo: list !== row,
       landmark,
       short,
       current: row.kind === "api",
@@ -275,7 +293,8 @@ export function History({
   const drawn = sorted.map((p, i) => ({ ...p, at: { x: p.x, y: glide[i] }, rest: { x: p.x, y: heights[i] } }));
   type Mark = (typeof drawn)[number];
 
-  const floor = (own: Mark[]) => lows(own, ({ x }) => x, ({ cells }) => cells[measure].value);
+  const floor = (own: Mark[]) =>
+    lows(own.filter(({ promo }) => !promo), ({ x }) => x, ({ cells }) => cells[measure].value);
   const lines = groups.flatMap((group) => {
     // Its own prices alone, day after day: a line never turns back.
     const own = drawn.filter((p) => p.group === group && p.day);
@@ -300,16 +319,23 @@ export function History({
   // picked.
   const tags = lines.flatMap(({ last }) => last ?? []);
   const loose = all ? [] : drawn.filter((p) => !p.day && kept(p));
-  const read = fit(tags.length + loose.length, SHORT) ? [...tags, ...loose] : tags;
-  const room = fit(read.length, TALL) ? TALL : SHORT;
-  const ends = spread(read.map(({ at }) => at.y), room.gap, room.floor);
+  const read = fit([...tags, ...loose], SHORT) ? [...tags, ...loose] : tags;
+  const room = fit(read, TALL) ? TALL : SHORT;
+  const left = (100 - room.floor - read.length * room.gap) / promos(read);
+  const ends = spread(
+    read.map(({ at }) => at.y),
+    room.gap,
+    room.floor,
+    100,
+    read.map(({ promo }) => (promo ? Math.min(PROMO.most, left) : 0)),
+  );
   /** The lowest price of its line, under it, and the model that set it when it is another. */
   const second = (p: Mark) => {
     const low = !raw && room === TALL && lines.find(({ last }) => last === p)?.shown.at(-1);
     if (!low) return null;
-    const [lead, amount] = [fr ? "Plus bas : " : "Lowest: ", low.cells[measure].text];
+    const [lead, least] = [fr ? "Plus bas : " : "Lowest: ", low.cells[measure].text];
     const by = low === p ? "" : `, ${plain(low.name)}`;
-    return { lead, amount, by: (lead + amount + by).length > SECOND ? "" : by };
+    return { lead, least, by: (lead + least + by).length > SECOND ? "" : by };
   };
 
   const order = sorted.filter(kept).map((p) => p.id);
@@ -380,6 +406,14 @@ export function History({
       rows: [
         ...(day ? [[what, day] as TipRow] : []),
         ...measures.map((m, i): TipRow => [m.label, p.cells[i].text]).reverse(),
+        ...(p.promo
+          ? [
+              [
+                fr ? "Tarif promotionnel (entrée / sortie)" : "Promotional price (input / output)",
+                [p.row.valueInput!, p.row.valueOutput!].map(amount).join("\u00a0/\u00a0"),
+              ] as TipRow,
+            ]
+          : []),
       ],
     };
   };
@@ -529,11 +563,18 @@ export function History({
               <span>
                 <Cut name={plain(p.name)} to={onPhone(p.name)} />
               </span>
+              {p.promo && (
+                <small data-promo>
+                  <i>{fr ? "Promotionnel : " : "Promotional: "}</i>
+                  <em>Promo </em>
+                  {p.cells[measure].promo}
+                </small>
+              )}
               {low && (
                 <small>
                   <i>{low.lead}</i>
                   <em>Min. </em>
-                  {low.amount}
+                  {low.least}
                   {low.by && <i>{low.by}</i>}
                 </small>
               )}

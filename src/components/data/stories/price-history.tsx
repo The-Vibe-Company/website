@@ -1,7 +1,7 @@
 import { axis, dayOf, yearly } from "@/lib/data-axis";
 import { monthNames } from "@/lib/data-format";
 import { GENERATIONS, fullName, generationOf } from "@/lib/data-generations";
-import type { Stat } from "@/lib/data-hub";
+import { listPrices, type Stat } from "@/lib/data-hub";
 import type { Reader } from "@/lib/data-reader";
 import { rankDays } from "@/lib/data-releases";
 import { frame, project } from "@/lib/data-scale";
@@ -54,6 +54,10 @@ export function priceHistory(r: Reader): Section {
   const prices: ApiPrice[] = [...past, ...current];
   const currency = r.currency(...prices);
   const price = (v: number, min = 2) => r.price(v, { currency }, min, 3);
+  // A price flagged as promotional is drawn at its list price.
+  const lists = listPrices(r.data);
+  const promotional = prices.filter((m) => lists.has(m.id));
+  const drawn = prices.map((m) => lists.get(m.id) ?? m);
 
   // A price goes by the day it took effect or, for want of it, the one its page was
   // archived or read. Those without any stand off the axis.
@@ -83,20 +87,22 @@ export function priceHistory(r: Reader): Section {
 
   // One height for both directions: from output to input, the prices come down.
   const fields = ["valueOutput", "valueInput"] as const;
-  const values = prices.flatMap((m) => fields.map((field) => m[field]));
+  const values = drawn.flatMap((m) => fields.map((field) => m[field]));
   const measures = fields.map((field) => ({
     key: field,
     label: field === "valueInput" ? t("Entrée", "Input") : t("Sortie", "Output"),
     axis: t("Par million de tokens", "Per million tokens"),
     scales: [true, false].map((log) =>
-      axis(prices.map((m) => m[field]), (v) => price(v, 0), frame(values, log, 0.04), 8),
+      axis(drawn.map((m) => m[field]), (v) => price(v, 0), frame(values, log, 0.04), 8),
     ),
   }));
   const rankOf = rankDays(prices.map((m) => r.sent.get(m.id)!));
   const points = prices.map((m): HistoryPoint => {
     const rankDay = rankOf(m);
+    const list = lists.get(m.id);
     return {
       row: r.sent.get(m.id)!,
+      ...(list && { list }),
       of: fullName(generationOf(m.provider, m.model)),
       ...(rankDay && { rankDay }),
       ...(LANDMARKS.includes(m.id) && { landmark: true }),
@@ -151,7 +157,14 @@ export function priceHistory(r: Reader): Section {
           note={`${t(
             "Avec les prix bruts, la ligne relie le premier prix connu de chaque génération, le plus cher si plusieurs modèles partagent ce jour, jusqu’au dernier modèle du fournisseur, dont le prix est écrit au bout. Ce dernier modèle est le plus récent par sa date de sortie, celle de la page des sorties, ou à défaut par la date d’effet de son premier prix. Sans l’une ni l’autre, le jour où son prix a été relevé ou sa page archivée sert seulement à le classer : ce n’est pas une date de sortie.",
             "With raw prices, the line links the first known price of each generation, the most expensive one if several models share that day, up to the latest model of the provider, whose price is written at the end. That model is the latest by release date, the one on the releases page, or failing that by the day its first price took effect. With neither, the day its price was read or its page archived only ranks it: it is not a release date.",
-          )} ${betaPrice(r)}`}
+          )}${promotional
+            .map(({ model, valueInput, valueOutput }) =>
+              t(
+                ` ${model} est à son prix catalogue. Son tarif promotionnel, ${price(valueInput)} en entrée et ${price(valueOutput)} en sortie, est écrit à part et ne compte pas dans le prix le plus bas.`,
+                ` ${model} is at its list price. Its promotional price, ${price(valueInput)} input and ${price(valueOutput)} output, is written apart and does not count as a lowest price.`,
+              ),
+            )
+            .join("")}`}
         >
           <History
             fr={fr}

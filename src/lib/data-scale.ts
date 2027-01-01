@@ -197,13 +197,16 @@ export function placeLabels(
 
 /**
  * Keeps labels at least `gap` apart while moving each as little as possible:
- * neighbours that collide are pooled and share their average position.
+ * neighbours that collide are pooled and share their average position. A taller label
+ * gives in `more` the room it takes under it on top of the gap.
  */
-export function spread(ys: number[], gap: number, min = 0, max = 100) {
+export function spread(ys: number[], gap: number, min = 0, max = 100, more: number[] = []) {
   const order = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y);
+  let under = 0;
+  const offsets = order.map(({ i }, k) => k * gap + (under += more[i] ?? 0));
   const pools: { mean: number; n: number }[] = [];
   order.forEach(({ y }, k) => {
-    let pool = { mean: y - k * gap, n: 1 };
+    let pool = { mean: y - offsets[k], n: 1 };
     while (pools.length && pools[pools.length - 1].mean > pool.mean) {
       const { mean, n } = pools.pop()!;
       pool = {
@@ -213,14 +216,14 @@ export function spread(ys: number[], gap: number, min = 0, max = 100) {
     }
     pools.push(pool);
   });
-  const top = max - (ys.length - 1) * gap;
+  const top = max - (offsets.at(-1) ?? 0);
   const placed: number[] = [];
   let k = 0;
   for (const { mean, n } of pools)
     for (let j = 0; j < n; j++, k++)
       placed[order[k].i] = +(
         Math.max(min, Math.min(top, mean)) +
-        k * gap
+        offsets[k]
       ).toFixed(3);
   return placed;
 }
