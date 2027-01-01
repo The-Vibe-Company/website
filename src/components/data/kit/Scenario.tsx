@@ -15,6 +15,8 @@ export type ScenarioItem = {
   /** Largest size the offer covers, and what to say beyond it. */
   max?: number;
   beyond?: string;
+  /** Currency of this offer when a simulation holds several currencies. No conversion. */
+  currency?: Money;
 };
 
 /**
@@ -79,10 +81,31 @@ export function Scenario({
   };
   const inside = (item: ScenarioItem) => !item.max || size <= item.max;
   const most = Math.max(...items.filter(inside).map(amount));
+  const mainCurrency = unit === "h" ? "h" : unit.currency;
+  const currencyKey = (item: ScenarioItem) =>
+    item.currency ? item.currency.currency : mainCurrency;
+  const mixed = items.some((item) => currencyKey(item) !== mainCurrency);
   const order = [...items].sort(
     (a, b) =>
-      Number(inside(b)) - Number(inside(a)) || amount(a) - amount(b),
+      Number(inside(b)) - Number(inside(a)) ||
+      (mixed
+        ? Number(currencyKey(a) !== mainCurrency) -
+            Number(currencyKey(b) !== mainCurrency) ||
+          currencyKey(a).localeCompare(currencyKey(b))
+        : 0) ||
+      amount(a) - amount(b),
   );
+  const peers = (item: ScenarioItem) =>
+    mixed ? items.filter((other) => currencyKey(other) === currencyKey(item)) : items;
+  const itemMoney = (item: ScenarioItem, v: number) => {
+    if (!mixed || !item.currency || unit === "h" || currencyKey(item) === mainCurrency)
+      return money(v);
+    const own = item.currency;
+    if (!own.scale || (v >= 1 && v < 1000)) return price(v, fr, { ...own, min: 0 });
+    return v < 1
+      ? price(v * 1000, fr, { ...own, scale: "k", min: 0, max: 0 })
+      : price(v / 1000, fr, { ...own, scale: "B", min: 0 });
+  };
   // With no unit of its own, the dial is turned in the same money.
   const text = dial.unit ? `${num(size, fr, 0, 0)} ${dial.unit}` : money(size);
 
@@ -124,9 +147,16 @@ export function Scenario({
           {items.map((item) => {
             const i = mode === "max" ? items.indexOf(item) : order.indexOf(item);
             const ok = inside(item);
+            const group = peers(item).filter(inside);
+            const lowest = mixed
+              ? group.length
+                ? Math.min(...group.map(amount))
+                : amount(item)
+              : amount(order[0]);
+            const scale = mixed && group.length ? Math.max(...group.map(amount)) : most;
             const lit = focus
               ? item.id === focus
-              : amount(item) === amount(order[0]);
+              : amount(item) === lowest && (!mixed || ok);
             return (
               <li
                 key={item.id}
@@ -135,7 +165,7 @@ export function Scenario({
                 style={
                   {
                     "--i": i,
-                    "--v": ok ? (100 * amount(item)) / most : 0,
+                    "--v": ok ? (100 * amount(item)) / scale : 0,
                   } as CSSProperties
                 }
               >
@@ -152,7 +182,7 @@ export function Scenario({
                 <p className="dh-value">
                   {ok ? (
                     <>
-                      <b>{money(amount(item))}</b> {after}
+                      <b>{itemMoney(item, amount(item))}</b> {after}
                     </>
                   ) : (
                     item.beyond
@@ -163,7 +193,13 @@ export function Scenario({
           })}
         </ul>
       </div>
-      <p className="dh-hint">{note}</p>
+      <p className="dh-hint">
+        {note}
+        {mixed &&
+          (fr
+            ? " Montants dans la devise de chaque offre, sans conversion. Tri, barres et minimum calculés séparément pour chaque devise."
+            : " Amounts in the currency of each offer, without conversion. Sorting, bars and minimums are separate for each currency.")}
+      </p>
     </div>
   );
 }

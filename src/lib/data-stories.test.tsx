@@ -391,7 +391,9 @@ test("both languages publish the same rows and the same values", () => {
     ),
   );
   // Only a plan sold in euros in France has another price, in dollars, in English.
-  const euros = fr.flat(2).filter((s) => s.unit === "EUR / mois");
+  const euros = fr.flat(2).filter((s) =>
+    ["EUR / mois", "EUR / siège / mois", "EUR / utilisateur / mois", "EUR / an"].includes(s.unit),
+  );
   const local = new Set(euros.map((s) => s.id));
   const shared = (datasets: typeof fr) =>
     datasets.map((chapters) =>
@@ -404,7 +406,7 @@ test("both languages publish the same rows and the same values", () => {
   expect(shared(fr)).toEqual(shared(en));
   for (const s of en.flat(2)) {
     expect(s.unit).not.toBe("EUR / mois");
-    if (local.has(s.id)) expect(s.unit).toBe("USD / mois");
+    if (local.has(s.id)) expect(s.unit).toBe(euros.find((e) => e.id === s.id)!.unit.replace("EUR", "USD"));
   }
 });
 

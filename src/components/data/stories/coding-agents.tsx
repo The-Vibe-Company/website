@@ -136,12 +136,15 @@ export function codingAgents(r: Reader): Section[] {
     };
   });
 
+  const mixedTeamCurrency =
+    new Set(r.rows("prix-equipes").map((s) => r.money(s.id).currency)).size > 1;
   const seat = (id: string, rate: number, name = r.row(id).model.replace(/ \(.*\)$/, "")) => ({
     id: id + name,
     name,
     sub: t(`${r.paid(id, rate)} par personne`, `${r.paid(id, rate)} per person`),
     shape: r.shape(r.row(id).provider),
     rate,
+    ...(mixedTeamCurrency ? { currency: r.money(id) } : {}),
   });
   /** A seat sold at several levels counts at the first one. */
   const firstSeat = (id: string) => ({
@@ -386,7 +389,7 @@ export function codingAgents(r: Reader): Section[] {
           >
             <Scenario
               fr={r.fr}
-              unit={{ currency: r.currency(...r.rows("prix-equipes")) }}
+              unit={{ currency: mixedTeamCurrency ? r.currency("coding-14") : r.currency(...r.rows("prix-equipes")) }}
               after={t("/ mois", "/ month")}
               dial={{
                 label: t("Personnes à équiper", "People to equip"),

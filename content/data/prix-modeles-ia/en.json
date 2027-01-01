@@ -7,7 +7,7 @@
   "seoTitle": "AI Model Pricing 2026: API and Subscriptions Compared",
   "seoDescription": "Official AI model prices in December 2026: API price per million tokens, ChatGPT, Claude and Gemini subscriptions, team and coding plans. Checked sources.",
   "intro": "This page gathers the public prices of the main AI models. Current prices were checked between December 28 and 30, 2026 on the official pricing pages and announcements of OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot AI, Mistral AI, MiniMax, Perplexity and GitHub. The history of API prices goes back to March 2023. Each price shows its source, and each source was reopened and checked before publication. Prices are in US dollars, as the providers display them. Consumer prices in euros, shown on the French page, include taxes, and other prices exclude taxes when the source says so.",
-  "verifiedBadge": "Checked on December 28, 30 and 31, 2026 and January 1, 2027, 67 official pages",
+  "verifiedBadge": "Checked on December 31, 2026, January 1, 2027, 68 official pages",
   "top6": [
     "prix-01",
     "prix-03",
@@ -39,12 +39,15 @@
       "https://archive.ph/2024.04.02-200912/https://docs.mistral.ai/platform/pricing/",
       "https://archive.ph/2024.05.14-202426/https://ai.google.dev/pricing",
       "https://archive.ph/2024.06.05-210835/https://mistral.ai/technology/",
+      "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
       "https://arquivo.pt/wayback/20240809074540id_/https://ai.google.dev/pricing",
       "https://arquivo.pt/wayback/20241014222419id_/https://ai.google.dev/pricing",
+      "https://arquivo.pt/wayback/20241222215913id_/https://x.ai/blog/grok-1212",
       "https://arquivo.pt/wayback/20250906164204id_/https://docs.x.ai/docs/models/grok-4-0709",
       "https://arquivo.pt/wayback/20250906164456id_/https://docs.x.ai/docs/models",
       "https://arquivo.pt/wayback/20250930183344id_/https://api-docs.deepseek.com/quick_start/pricing",
       "https://arquivo.pt/wayback/20251206141435id_/https://ai.google.dev/gemini-api/docs/pricing",
+      "https://arquivo.pt/wayback/20251229072316id_/https://www.minimax.io/news/minimax-m2",
       "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/",
       "https://chatgpt.com/pricing/",
       "https://claude.com/pricing",
@@ -56,7 +59,6 @@
       "https://developers.openai.com/codex/pricing/",
       "https://docs.grok.com/developers/models/grok-5-beta",
       "https://docs.x.ai/docs/models",
-      "https://docs.x.ai/docs/models/grok-2",
       "https://docs.x.ai/x-subscription/pricing",
       "https://gemini.google/subscriptions/",
       "https://gemini.google/us/subscriptions/?hl=en",
@@ -80,9 +82,9 @@
       "https://openai.com/index/new-embedding-models-and-api-updates/",
       "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
       "https://platform.claude.com/docs/en/about-claude/pricing",
-      "https://platform.minimax.io/docs/faq/history-modelinfo.md",
       "https://platform.minimax.io/docs/pricing/overview",
       "https://platform.moonshot.ai/docs/pricing/chat",
+      "https://web.archive.org/web/20260413211724id_/https://platform.minimax.io/docs/faq/history-modelinfo",
       "https://www.anthropic.com/news/3-5-models-and-computer-use",
       "https://www.anthropic.com/news/claude-3-5-sonnet",
       "https://www.anthropic.com/news/claude-3-7-sonnet",
@@ -92,11 +94,14 @@
       "https://www.anthropic.com/news/claude-opus-4-5",
       "https://www.anthropic.com/news/claude-sonnet-4-5",
       "https://www.minimax.io/news/minimax-01-series-2",
-      "https://www.minimax.io/price",
       "https://www.perplexity.ai/pro",
       "https://x.ai/news/grok-4-6"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Monthly review: 101 figures checked against primary sources on January 1, 2027. 13 figures not fully rechecked keep their previous dates. 6 historical prices retained (Grok-2, moonshot-v1-8k, moonshot-v1-32k, kimi-k2, MiniMax-M1, MiniMax-M2), sourced from archived captures of official pages."
+      },
       {
         "date": "2027-01-01",
         "change": "1 price added (Grok 5 (beta), promotional beta price: $1.00 input / $3.00 output per million tokens, list price $2.00 / $6.00)."
@@ -225,7 +230,7 @@
       }
     ]
   },
-  "version": "2026-12-28",
+  "version": "2027-01-01",
   "chapters": [
     {
       "id": "api-frontieres",
@@ -245,12 +250,12 @@
           "note": "Short rate. Above 272,000 input tokens, the Long rate applies: $16 input and $60 output.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "citationText": "GPT-6.3 Astra: $8.00 input / $40.00 output per million tokens (OpenAI, checked December 28, 2026). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GPT-6.3 Astra: $8.00 input / $40.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra: $8.00 input / $40.00 output per million tokens (OpenAI, checked January 1, 2027). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GPT-6.3 Astra: $8.00 input / $40.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-02",
@@ -265,12 +270,12 @@
           "note": "Short rate. Long rate: $4 input and $15 output.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "citationText": "GPT-6.2 Sol: $2.00 input / $10.00 output per million tokens (OpenAI, checked December 28, 2026). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GPT-6.2 Sol: $2.00 input / $10.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6.2 Sol: $2.00 input / $10.00 output per million tokens (OpenAI, checked January 1, 2027). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GPT-6.2 Sol: $2.00 input / $10.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-03",
@@ -285,12 +290,12 @@
           "note": "5-minute cache write: $5; cache hit: $0.20.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude Opus 5.6: $4.00 input / $20.00 output per million tokens (Anthropic, checked December 28, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Opus 5.6: $4.00 input / $20.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Opus 5.6: $4.00 input / $20.00 output per million tokens (Anthropic, checked January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Opus 5.6: $4.00 input / $20.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-04",
@@ -305,12 +310,12 @@
           "note": "Described for demanding reasoning and long-horizon agentic work.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude Fable 5.2: $8.00 input / $40.00 output per million tokens (Anthropic, checked December 28, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Fable 5.2: $8.00 input / $40.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Fable 5.2: $8.00 input / $40.00 output per million tokens (Anthropic, checked January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Fable 5.2: $8.00 input / $40.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-05",
@@ -325,12 +330,12 @@
           "note": "Output includes thinking tokens. Not available on the Free tier.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "citationText": "Gemini 4 Carbon: $4.00 input / $20.00 output per million tokens (Google, checked December 28, 2026). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 4 Carbon: $4.00 input / $20.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Gemini 4 Carbon: $4.00 input / $20.00 output per million tokens (Google, checked January 1, 2027). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 4 Carbon: $4.00 input / $20.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-06",
@@ -345,12 +350,12 @@
           "note": "Output includes thinking tokens. Not available on the Free tier.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "citationText": "Gemini 4 Neon: $3.00 input / $15.00 output per million tokens (Google, checked December 28, 2026). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 4 Neon: $3.00 input / $15.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Gemini 4 Neon: $3.00 input / $15.00 output per million tokens (Google, checked January 1, 2027). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 4 Neon: $3.00 input / $15.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-07",
@@ -365,12 +370,12 @@
           "note": "Context window of 500k tokens on the same page.",
           "source": "xAI (SpaceXAI)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://docs.x.ai/docs/models",
-          "citationText": "Grok 4.7: $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), checked December 28, 2026). Source: https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Grok 4.7: $2.00 input / $6.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 28, 2026)"
+          "citationText": "Grok 4.7: $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), checked January 1, 2027). Source: https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok 4.7: $2.00 input / $6.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), January 1, 2027)"
         },
         {
           "id": "prix-43",
@@ -409,12 +414,12 @@
           "note": "Cached input: $0.20. K3 series models have a 1,048,576-token context window.",
           "source": "Moonshot AI (Kimi)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.moonshot.ai/docs/pricing/chat",
-          "citationText": "Kimi K3.1 Pro: $2.00 input / $10.00 output per million tokens (Moonshot AI (Kimi), checked December 28, 2026). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Kimi K3.1 Pro: $2.00 input / $10.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), December 28, 2026)"
+          "citationText": "Kimi K3.1 Pro: $2.00 input / $10.00 output per million tokens (Moonshot AI (Kimi), checked January 1, 2027). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Kimi K3.1 Pro: $2.00 input / $10.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), January 1, 2027)"
         }
       ]
     },
@@ -436,12 +441,12 @@
           "note": "Short rate.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "citationText": "GPT-6.1 Terra: $1.00 input / $5.00 output per million tokens (OpenAI, checked December 28, 2026). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GPT-6.1 Terra: $1.00 input / $5.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6.1 Terra: $1.00 input / $5.00 output per million tokens (OpenAI, checked January 1, 2027). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GPT-6.1 Terra: $1.00 input / $5.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-10",
@@ -456,12 +461,12 @@
           "note": "Short rate.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "citationText": "GPT-6 Luna: $0.10 input / $0.50 output per million tokens (OpenAI, checked December 28, 2026). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GPT-6 Luna: $0.10 input / $0.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6 Luna: $0.10 input / $0.50 output per million tokens (OpenAI, checked January 1, 2027). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GPT-6 Luna: $0.10 input / $0.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-11",
@@ -476,12 +481,12 @@
           "note": "Described as the best combination of speed and intelligence.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude Sonnet 5.6: $2.00 input / $10.00 output per million tokens (Anthropic, checked December 28, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Sonnet 5.6: $2.00 input / $10.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Sonnet 5.6: $2.00 input / $10.00 output per million tokens (Anthropic, checked January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Sonnet 5.6: $2.00 input / $10.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-12",
@@ -496,12 +501,12 @@
           "note": "Above 100,000 prompt tokens: $0.50 input and $2.50 output.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude Haiku 5.5: $0.10 input / $0.50 output per million tokens (Anthropic, checked December 28, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Haiku 5.5: $0.10 input / $0.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Haiku 5.5: $0.10 input / $0.50 output per million tokens (Anthropic, checked January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Haiku 5.5: $0.10 input / $0.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-13",
@@ -516,12 +521,12 @@
           "note": "Output includes thinking tokens.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "citationText": "Gemini Helium: $1.50 input / $7.50 output per million tokens (Google, checked December 28, 2026). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini Helium: $1.50 input / $7.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Gemini Helium: $1.50 input / $7.50 output per million tokens (Google, checked January 1, 2027). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini Helium: $1.50 input / $7.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-14",
@@ -536,12 +541,12 @@
           "note": "Output includes thinking tokens.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "citationText": "Gemini 4 Hydrogen: $1.50 input / $7.50 output per million tokens (Google, checked December 28, 2026). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 4 Hydrogen: $1.50 input / $7.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Gemini 4 Hydrogen: $1.50 input / $7.50 output per million tokens (Google, checked January 1, 2027). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 4 Hydrogen: $1.50 input / $7.50 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-15",
@@ -556,12 +561,12 @@
           "note": "Peak hours: $1.32 input (cache miss) and $3.96 output. Off-peak rates are half of peak rates.",
           "source": "DeepSeek",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
-          "citationText": "DeepSeek V4 Pro: $0.66 input / $1.98 output per million tokens (DeepSeek, checked December 28, 2026). Source: https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[DeepSeek V4 Pro: $0.66 input / $1.98 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, December 28, 2026)"
+          "citationText": "DeepSeek V4 Pro: $0.66 input / $1.98 output per million tokens (DeepSeek, checked January 1, 2027). Source: https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[DeepSeek V4 Pro: $0.66 input / $1.98 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, January 1, 2027)"
         },
         {
           "id": "prix-16",
@@ -576,12 +581,12 @@
           "note": "Peak hours: $0.30 input (cache miss) and $1.20 output.",
           "source": "DeepSeek",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/quick_start/pricing",
-          "citationText": "DeepSeek V4.1 Flash: $0.15 input / $0.60 output per million tokens (DeepSeek, checked December 28, 2026). Source: https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[DeepSeek V4.1 Flash: $0.15 input / $0.60 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, December 28, 2026)"
+          "citationText": "DeepSeek V4.1 Flash: $0.15 input / $0.60 output per million tokens (DeepSeek, checked January 1, 2027). Source: https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[DeepSeek V4.1 Flash: $0.15 input / $0.60 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, January 1, 2027)"
         },
         {
           "id": "prix-17",
@@ -596,12 +601,12 @@
           "note": "Cached input: $0.006.",
           "source": "Moonshot AI (Kimi)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.moonshot.ai/docs/pricing/chat",
-          "citationText": "Kimi K3.2 Flash: $0.30 input / $1.20 output per million tokens (Moonshot AI (Kimi), checked December 28, 2026). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Kimi K3.2 Flash: $0.30 input / $1.20 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), December 28, 2026)"
+          "citationText": "Kimi K3.2 Flash: $0.30 input / $1.20 output per million tokens (Moonshot AI (Kimi), checked January 1, 2027). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Kimi K3.2 Flash: $0.30 input / $1.20 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), January 1, 2027)"
         },
         {
           "id": "prix-41",
@@ -616,12 +621,12 @@
           "note": "Excluding tax.",
           "source": "MiniMax",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.minimax.io/docs/pricing/overview",
-          "citationText": "MiniMax-M4: $0.80 input / $3.10 output per million tokens (MiniMax, checked December 30, 2026). Source: https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[MiniMax-M4: $0.80 input / $3.10 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, December 30, 2026)"
+          "citationText": "MiniMax-M4: $0.80 input / $3.10 output per million tokens (MiniMax, checked January 1, 2027). Source: https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[MiniMax-M4: $0.80 input / $3.10 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, January 1, 2027)"
         },
         {
           "id": "prix-42",
@@ -636,12 +641,12 @@
           "note": "Excluding tax.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Mistral 5 Flash: $0.21 input / $0.60 output per million tokens (Mistral AI, checked December 30, 2026). Source: https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral 5 Flash: $0.21 input / $0.60 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 30, 2026)"
+          "citationText": "Mistral 5 Flash: $0.21 input / $0.60 output per million tokens (Mistral AI, checked January 1, 2027). Source: https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral 5 Flash: $0.21 input / $0.60 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         }
       ]
     },
@@ -663,12 +668,12 @@
           "note": "Half of the Standard Short rate ($8 / $40).",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "citationText": "GPT-6.3 Astra (Batch): $4.00 input / $20.00 output per million tokens (OpenAI, checked December 28, 2026). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GPT-6.3 Astra (Batch): $4.00 input / $20.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra (Batch): $4.00 input / $20.00 output per million tokens (OpenAI, checked January 1, 2027). Source: https://developers.openai.com/api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GPT-6.3 Astra (Batch): $4.00 input / $20.00 output per million tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-19",
@@ -683,12 +688,12 @@
           "note": "Asynchronous processing of large volumes.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude (Batch): 50% discount (Anthropic, checked December 28, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude (Batch): 50% discount](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude (Batch): 50% discount (Anthropic, checked January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude (Batch): 50% discount](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-20",
@@ -703,12 +708,12 @@
           "note": "Listed among the options on the pricing page.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://ai.google.dev/gemini-api/docs/pricing",
-          "citationText": "Gemini (Batch): 50% cost reduction (Google, checked December 28, 2026). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini (Batch): 50% cost reduction](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Gemini (Batch): 50% cost reduction (Google, checked January 1, 2027). Source: https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini (Batch): 50% cost reduction](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         }
       ]
     },
@@ -730,12 +735,12 @@
           "note": "This plan may include ads.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://chatgpt.com/pricing/",
-          "citationText": "ChatGPT Go: $8 per month (OpenAI, checked December 28, 2026). Source: https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[ChatGPT Go: $8 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "ChatGPT Go: $8 per month (OpenAI, checked January 1, 2027). Source: https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[ChatGPT Go: $8 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-22",
@@ -750,12 +755,12 @@
           "note": "Includes GPT-6.3 Astra according to the comparison table on the page.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://chatgpt.com/pricing/",
-          "citationText": "ChatGPT Plus: $20 per month (OpenAI, checked December 28, 2026). Source: https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[ChatGPT Plus: $20 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "ChatGPT Plus: $20 per month (OpenAI, checked January 1, 2027). Source: https://chatgpt.com/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[ChatGPT Plus: $20 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-23",
@@ -770,12 +775,12 @@
           "note": "No 5-hour limit. Pro 200 adds Ultrafast on GPT-6.2 Sol Work (GPT-6.2 Sol in Codex); Pro 500 adds Ultrafast on up to 3 additional models.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://developers.openai.com/codex/pricing/",
-          "citationText": "ChatGPT Pro: $100, $200, or $500 per month (OpenAI, checked December 30, 2026). Source: https://developers.openai.com/codex/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[ChatGPT Pro: $100, $200, or $500 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 30, 2026)"
+          "citationText": "ChatGPT Pro: $100, $200, or $500 per month (OpenAI, checked January 1, 2027). Source: https://developers.openai.com/codex/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[ChatGPT Pro: $100, $200, or $500 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-24",
@@ -790,12 +795,12 @@
           "note": "$200 billed up front on the annual plan.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Pro: $17 per month billed annually, $20 billed monthly (Anthropic, checked December 28, 2026). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Pro: $17 per month billed annually, $20 billed monthly](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Pro: $17 per month billed annually, $20 billed monthly (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Pro: $17 per month billed annually, $20 billed monthly](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-25",
@@ -810,12 +815,12 @@
           "note": "5x Pro usage every 5 hours and every week.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Max: $100 per month (Anthropic, checked December 28, 2026). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Max: $100 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Max: $100 per month (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Max: $100 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-26",
@@ -830,12 +835,12 @@
           "note": "No 5-hour limit.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Ultra: $200 per month (Anthropic, checked December 28, 2026). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Ultra: $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Ultra: $200 per month (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Ultra: $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-27",
@@ -850,12 +855,12 @@
           "note": "",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://gemini.google/subscriptions/",
-          "citationText": "Google AI Plus: $4.99 per month (Google, checked December 28, 2026). Source: https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Google AI Plus: $4.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Google AI Plus: $4.99 per month (Google, checked January 1, 2027). Source: https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Google AI Plus: $4.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-28",
@@ -870,12 +875,12 @@
           "note": "",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "United States (USD)",
           "url": "https://gemini.google/us/subscriptions/?hl=en",
-          "citationText": "Google AI Pro: $19.99 per month (Google, checked December 30, 2026). Source: https://gemini.google/us/subscriptions/?hl=en via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Google AI Pro: $19.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 30, 2026)"
+          "citationText": "Google AI Pro: $19.99 per month (Google, checked January 1, 2027). Source: https://gemini.google/us/subscriptions/?hl=en via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Google AI Pro: $19.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-29",
@@ -890,12 +895,12 @@
           "note": "5x and 20x tiers relative to the Pro plan.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://gemini.google/subscriptions/",
-          "citationText": "Google AI Ultra: $99.99 per month (5x) or $199.99 per month (20x) (Google, checked December 28, 2026). Source: https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Google AI Ultra: $99.99 per month (5x) or $199.99 per month (20x)](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 28, 2026)"
+          "citationText": "Google AI Ultra: $99.99 per month (5x) or $199.99 per month (20x) (Google, checked January 1, 2027). Source: https://gemini.google/subscriptions/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Google AI Ultra: $99.99 per month (5x) or $199.99 per month (20x)](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-30",
@@ -910,12 +915,12 @@
           "note": "Includes Mistral 5 Flash and Nano.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://mistral.ai/pricing",
-          "citationText": "Mistral Pro: $14.99 per month excluding taxes (Mistral AI, checked December 28, 2026). Source: https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Pro: $14.99 per month excluding taxes](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 28, 2026)"
+          "citationText": "Mistral Pro: $14.99 per month excluding taxes (Mistral AI, checked January 1, 2027). Source: https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Pro: $14.99 per month excluding taxes](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-38",
@@ -930,12 +935,12 @@
           "note": "",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://mistral.ai/pricing/",
-          "citationText": "Mistral Max: $74.99 per month (Mistral AI, checked December 30, 2026). Source: https://mistral.ai/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Max: $74.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 30, 2026)"
+          "citationText": "Mistral Max: $74.99 per month (Mistral AI, checked January 1, 2027). Source: https://mistral.ai/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Max: $74.99 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-39",
@@ -950,12 +955,12 @@
           "note": "",
           "source": "Perplexity",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://www.perplexity.ai/pro",
-          "citationText": "Perplexity Pro and Max: $17 or $167 per month (billed annually) (Perplexity, checked December 30, 2026). Source: https://www.perplexity.ai/pro via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Perplexity Pro and Max: $17 or $167 per month (billed annually)](https://www.thevibecompany.co/en/data/ai-model-pricing) (Perplexity, December 30, 2026)"
+          "citationText": "Perplexity Pro and Max: $17 or $167 per month (billed annually) (Perplexity, checked January 1, 2027). Source: https://www.perplexity.ai/pro via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Perplexity Pro and Max: $17 or $167 per month (billed annually)](https://www.thevibecompany.co/en/data/ai-model-pricing) (Perplexity, January 1, 2027)"
         },
         {
           "id": "prix-40",
@@ -970,12 +975,12 @@
           "note": "",
           "source": "xAI (SpaceXSI)",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://docs.x.ai/x-subscription/pricing",
-          "citationText": "The X Subscription: $8, $30, $100, or $200 per month (xAI (SpaceXSI), checked December 30, 2026). Source: https://docs.x.ai/x-subscription/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[The X Subscription: $8, $30, $100, or $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXSI), December 30, 2026)"
+          "citationText": "The X Subscription: $8, $30, $100, or $200 per month (xAI (SpaceXSI), checked January 1, 2027). Source: https://docs.x.ai/x-subscription/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[The X Subscription: $8, $30, $100, or $200 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXSI), January 1, 2027)"
         }
       ]
     },
@@ -997,12 +1002,12 @@
           "note": "Premium seat: $100 annually, $125 monthly.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://openai.com/business/pricing/",
-          "citationText": "ChatGPT Business (Standard seat): $20 per seat per month billed annually, $25 billed monthly (OpenAI, checked December 28, 2026). Source: https://openai.com/business/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[ChatGPT Business (Standard seat): $20 per seat per month billed annually, $25 billed monthly](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 28, 2026)"
+          "citationText": "ChatGPT Business (Standard seat): $20 per seat per month billed annually, $25 billed monthly (OpenAI, checked January 1, 2027). Source: https://openai.com/business/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[ChatGPT Business (Standard seat): $20 per seat per month billed annually, $25 billed monthly](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-32",
@@ -1017,12 +1022,12 @@
           "note": "Premium seat: $100 annually, $125 monthly.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Team (Standard seat): $20 per seat per month billed annually, $25 billed monthly (Anthropic, checked December 28, 2026). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Team (Standard seat): $20 per seat per month billed annually, $25 billed monthly](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Team (Standard seat): $20 per seat per month billed annually, $25 billed monthly (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Team (Standard seat): $20 per seat per month billed annually, $25 billed monthly](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-33",
@@ -1037,12 +1042,12 @@
           "note": "Usage cost scales with model and task.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://claude.com/pricing",
-          "citationText": "Claude Enterprise: US$20 per seat per month + tax, billed annually, 20 seat minimum (Anthropic, checked December 28, 2026). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Enterprise: US$20 per seat per month + tax, billed annually, 20 seat minimum](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Enterprise: US$20 per seat per month + tax, billed annually, 20 seat minimum (Anthropic, checked January 1, 2027). Source: https://claude.com/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Enterprise: US$20 per seat per month + tax, billed annually, 20 seat minimum](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-34",
@@ -1057,12 +1062,12 @@
           "note": "",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://mistral.ai/pricing",
-          "citationText": "Mistral Team: $24.99 per user per month excluding taxes (Mistral AI, checked December 28, 2026). Source: https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Team: $24.99 per user per month excluding taxes](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 28, 2026)"
+          "citationText": "Mistral Team: $24.99 per user per month excluding taxes (Mistral AI, checked January 1, 2027). Source: https://mistral.ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Team: $24.99 per user per month excluding taxes](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         }
       ]
     },
@@ -1084,12 +1089,12 @@
           "note": "Includes $15 monthly total GitHub AI Credits.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
-          "citationText": "GitHub Copilot Pro: $10 per month (GitHub, checked December 28, 2026). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GitHub Copilot Pro: $10 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (GitHub, December 28, 2026)"
+          "citationText": "GitHub Copilot Pro: $10 per month (GitHub, checked January 1, 2027). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GitHub Copilot Pro: $10 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (GitHub, January 1, 2027)"
         },
         {
           "id": "prix-36",
@@ -1104,12 +1109,12 @@
           "note": "Includes $70 monthly total GitHub AI Credits.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
-          "citationText": "GitHub Copilot Pro+: $39 per month (GitHub, checked December 28, 2026). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GitHub Copilot Pro+: $39 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (GitHub, December 28, 2026)"
+          "citationText": "GitHub Copilot Pro+: $39 per month (GitHub, checked January 1, 2027). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GitHub Copilot Pro+: $39 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (GitHub, January 1, 2027)"
         },
         {
           "id": "prix-37",
@@ -1124,12 +1129,12 @@
           "note": "Includes $200 monthly total GitHub AI Credits.",
           "source": "GitHub",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public price list)",
           "country": "international (USD)",
           "url": "https://github.com/features/copilot/plans",
-          "citationText": "GitHub Copilot Max: $100 per month (GitHub, checked December 28, 2026). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[GitHub Copilot Max: $100 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (GitHub, December 28, 2026)"
+          "citationText": "GitHub Copilot Max: $100 per month (GitHub, checked January 1, 2027). Source: https://github.com/features/copilot/plans via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[GitHub Copilot Max: $100 per month](https://www.thevibecompany.co/en/data/ai-model-pricing) (GitHub, January 1, 2027)"
         }
       ]
     },
@@ -1227,12 +1232,12 @@
           "note": "Flat rate of $0.002 per 1,000 tokens, 10x cheaper than text-davinci-003.",
           "source": "OpenAI",
           "year": "2023",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
-          "citationText": "gpt-3.5-turbo (March 1, 2023): $2.00 input / $2.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/introducing-chatgpt-and-whisper-apis/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-3.5-turbo (2023-03-01): $2.00 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-3.5-turbo (March 1, 2023): $2.00 input / $2.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/introducing-chatgpt-and-whisper-apis/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-3.5-turbo (2023-03-01): $2.00 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-02",
@@ -1248,12 +1253,12 @@
           "note": "$0.03 per 1,000 prompt tokens and $0.06 per 1,000 completion tokens, 8,192-token context.",
           "source": "OpenAI",
           "year": "2023",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-research/",
-          "citationText": "gpt-4 (8K) (March 14, 2023): $30.00 input / $60.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4 (8K) (2023-03-14): $30.00 / $60.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4 (8K) (March 14, 2023): $30.00 input / $60.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4 (8K) (2023-03-14): $30.00 / $60.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-03",
@@ -1269,12 +1274,12 @@
           "note": "$0.06 per 1,000 prompt tokens and $0.12 per 1,000 completion tokens, 32,768-token context.",
           "source": "OpenAI",
           "year": "2023",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-research/",
-          "citationText": "gpt-4-32k (March 14, 2023): $60.00 input / $120.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4-32k (2023-03-14): $60.00 / $120.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4-32k (March 14, 2023): $60.00 input / $120.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/gpt-4-research/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4-32k (2023-03-14): $60.00 / $120.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-04",
@@ -1290,12 +1295,12 @@
           "note": "25% cut on input ($0.0015 per 1,000 tokens). 16K variant at $3.00 input and $4.00 output.",
           "source": "OpenAI",
           "year": "2023",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/function-calling-and-other-api-updates/",
-          "citationText": "gpt-3.5-turbo (0613) (June 13, 2023): $1.50 input / $2.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/function-calling-and-other-api-updates/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-3.5-turbo (0613) (2023-06-13): $1.50 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-3.5-turbo (0613) (June 13, 2023): $1.50 input / $2.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/function-calling-and-other-api-updates/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-3.5-turbo (0613) (2023-06-13): $1.50 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-05",
@@ -1311,12 +1316,12 @@
           "note": "DevDay: 3x cheaper on input and 2x cheaper on output than GPT-4 8K, 128K-token context.",
           "source": "OpenAI",
           "year": "2023",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
-          "citationText": "gpt-4-turbo (1106) (November 6, 2023): $10.00 input / $30.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4-turbo (1106) (2023-11-06): $10.00 / $30.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4-turbo (1106) (November 6, 2023): $10.00 input / $30.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4-turbo (1106) (2023-11-06): $10.00 / $30.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-06",
@@ -1332,12 +1337,12 @@
           "note": "DevDay: $0.001 input and $0.002 output per 1,000 tokens, 16K-token context.",
           "source": "OpenAI",
           "year": "2023",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
-          "citationText": "gpt-3.5-turbo-1106 (November 6, 2023): $1.00 input / $2.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-3.5-turbo-1106 (2023-11-06): $1.00 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-3.5-turbo-1106 (November 6, 2023): $1.00 input / $2.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/new-models-and-developer-products-announced-at-devday/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-3.5-turbo-1106 (2023-11-06): $1.00 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-07",
@@ -1353,12 +1358,12 @@
           "note": "50% cut on input ($0.0005 per 1,000 tokens) and 25% cut on output ($0.0015 per 1,000 tokens).",
           "source": "OpenAI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/new-embedding-models-and-api-updates/",
-          "citationText": "gpt-3.5-turbo-0125 (January 25, 2024): $0.50 input / $1.50 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/new-embedding-models-and-api-updates/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-3.5-turbo-0125 (2024-01-25): $0.50 / $1.50 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-3.5-turbo-0125 (January 25, 2024): $0.50 input / $1.50 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/new-embedding-models-and-api-updates/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-3.5-turbo-0125 (2024-01-25): $0.50 / $1.50 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-08",
@@ -1374,12 +1379,12 @@
           "note": "Launch price confirmed by the official post of August 6, 2024, which announces a 50% cut on input ($2.50) and a 33% cut on output ($10.00).",
           "source": "OpenAI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
-          "citationText": "gpt-4o (2024-05-13) (May 13, 2024): $5.00 input / $15.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/introducing-structured-outputs-in-the-api/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4o (2024-05-13) (2024-05-13): $5.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4o (2024-05-13) (May 13, 2024): $5.00 input / $15.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/introducing-structured-outputs-in-the-api/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4o (2024-05-13) (2024-05-13): $5.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-09",
@@ -1395,12 +1400,12 @@
           "note": "15 cents per million input tokens, 60 cents per million output tokens.",
           "source": "OpenAI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
-          "citationText": "gpt-4o-mini (July 18, 2024): $0.15 input / $0.60 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4o-mini (2024-07-18): $0.15 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4o-mini (July 18, 2024): $0.15 input / $0.60 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4o-mini (2024-07-18): $0.15 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-10",
@@ -1416,12 +1421,12 @@
           "note": "50% cheaper on input and 33% cheaper on output than gpt-4o-2024-05-13.",
           "source": "OpenAI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
-          "citationText": "gpt-4o (2024-08-06) (August 6, 2024): $2.50 input / $10.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/introducing-structured-outputs-in-the-api/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4o (2024-08-06) (2024-08-06): $2.50 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4o (2024-08-06) (August 6, 2024): $2.50 input / $10.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/introducing-structured-outputs-in-the-api/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4o (2024-08-06) (2024-08-06): $2.50 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-11",
@@ -1437,12 +1442,12 @@
           "note": "Price confirmed in the official Prompt Caching table (cached input: $7.50).",
           "source": "OpenAI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/api-prompt-caching/",
-          "citationText": "o1-preview (September 12, 2024): $15.00 input / $60.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/api-prompt-caching/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[o1-preview (2024-09-12): $15.00 / $60.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "o1-preview (September 12, 2024): $15.00 input / $60.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/api-prompt-caching/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[o1-preview (2024-09-12): $15.00 / $60.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-12",
@@ -1458,12 +1463,12 @@
           "note": "Price confirmed in the official Prompt Caching table (cached input: $1.50).",
           "source": "OpenAI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/api-prompt-caching/",
-          "citationText": "o1-mini (September 12, 2024): $3.00 input / $12.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/api-prompt-caching/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[o1-mini (2024-09-12): $3.00 / $12.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "o1-mini (September 12, 2024): $3.00 input / $12.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/api-prompt-caching/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[o1-mini (2024-09-12): $3.00 / $12.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-13",
@@ -1479,12 +1484,12 @@
           "note": "GPT-4.1 family: the mini version is at $0.40 input and $1.60 output.",
           "source": "OpenAI",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-1/",
-          "citationText": "gpt-4.1 (April 14, 2025): $2.00 input / $8.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/gpt-4-1/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4.1 (2025-04-14): $2.00 / $8.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4.1 (April 14, 2025): $2.00 input / $8.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/gpt-4-1/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4.1 (2025-04-14): $2.00 / $8.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-14",
@@ -1500,12 +1505,12 @@
           "note": "Cheapest model of the GPT-4.1 family.",
           "source": "OpenAI",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-4-1/",
-          "citationText": "gpt-4.1-nano (April 14, 2025): $0.10 input / $0.40 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/gpt-4-1/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-4.1-nano (2025-04-14): $0.10 / $0.40 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-4.1-nano (April 14, 2025): $0.10 input / $0.40 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/gpt-4-1/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-4.1-nano (2025-04-14): $0.10 / $0.40 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-15",
@@ -1521,12 +1526,12 @@
           "note": "GPT-5 mini at $0.25 input and $2.00 output, GPT-5 nano at $0.05 and $0.40.",
           "source": "OpenAI",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/introducing-gpt-5-for-developers/",
-          "citationText": "gpt-5 (August 7, 2025): $1.25 input / $10.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/introducing-gpt-5-for-developers/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-5 (2025-08-07): $1.25 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-5 (August 7, 2025): $1.25 input / $10.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/introducing-gpt-5-for-developers/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-5 (2025-08-07): $1.25 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-16",
@@ -1542,12 +1547,12 @@
           "note": "Terra at $2.50 input and $15.00 output, Luna at $1.00 and $6.00.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://openai.com/index/gpt-5-6/",
-          "citationText": "gpt-5.6 (July 9, 2026): $5.00 input / $30.00 output per million tokens (OpenAI, verified December 31, 2026). Source: https://openai.com/index/gpt-5-6/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[gpt-5.6 (2026-07-09): $5.00 / $30.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, December 31, 2026)"
+          "citationText": "gpt-5.6 (July 9, 2026): $5.00 input / $30.00 output per million tokens (OpenAI, verified January 1, 2027). Source: https://openai.com/index/gpt-5-6/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[gpt-5.6 (2026-07-09): $5.00 / $30.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (OpenAI, January 1, 2027)"
         },
         {
           "id": "prix-hist-56",
@@ -1673,12 +1678,12 @@
           "note": "200K-token context.",
           "source": "Anthropic",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-family",
-          "citationText": "Claude 3 Opus (March 4, 2024): $15.00 input / $75.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude 3 Opus (2024-03-04): $15.00 / $75.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude 3 Opus (March 4, 2024): $15.00 input / $75.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude 3 Opus (2024-03-04): $15.00 / $75.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-18",
@@ -1694,12 +1699,12 @@
           "note": "200K-token context.",
           "source": "Anthropic",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-family",
-          "citationText": "Claude 3 Sonnet (March 4, 2024): $3.00 input / $15.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude 3 Sonnet (2024-03-04): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude 3 Sonnet (March 4, 2024): $3.00 input / $15.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude 3 Sonnet (2024-03-04): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-19",
@@ -1715,12 +1720,12 @@
           "note": "Fast model of the Claude 3 family.",
           "source": "Anthropic",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-family",
-          "citationText": "Claude 3 Haiku (March 4, 2024): $0.25 input / $1.25 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude 3 Haiku (2024-03-04): $0.25 / $1.25 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude 3 Haiku (March 4, 2024): $0.25 input / $1.25 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-3-family via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude 3 Haiku (2024-03-04): $0.25 / $1.25 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-20",
@@ -1736,12 +1741,12 @@
           "note": "Same price as Claude 3 Sonnet, with performance above Opus.",
           "source": "Anthropic",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
-          "citationText": "Claude 3.5 Sonnet (June 20, 2024): $3.00 input / $15.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-3-5-sonnet via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude 3.5 Sonnet (2024-06-20): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude 3.5 Sonnet (June 20, 2024): $3.00 input / $15.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-3-5-sonnet via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude 3.5 Sonnet (2024-06-20): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-21",
@@ -1757,12 +1762,12 @@
           "note": "Announced on October 22, 2024, price officially revised on December 3, 2024 to $0.80 input and $4.00 output.",
           "source": "Anthropic",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
-          "citationText": "Claude 3.5 Haiku (December 3, 2024): $0.80 input / $4.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/3-5-models-and-computer-use via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude 3.5 Haiku (2024-12-03): $0.80 / $4.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude 3.5 Haiku (December 3, 2024): $0.80 input / $4.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/3-5-models-and-computer-use via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude 3.5 Haiku (2024-12-03): $0.80 / $4.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-22",
@@ -1778,12 +1783,12 @@
           "note": "Thinking tokens included in the output price.",
           "source": "Anthropic",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
-          "citationText": "Claude 3.7 Sonnet (February 24, 2025): $3.00 input / $15.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-3-7-sonnet via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude 3.7 Sonnet (2025-02-24): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude 3.7 Sonnet (February 24, 2025): $3.00 input / $15.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-3-7-sonnet via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude 3.7 Sonnet (2025-02-24): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-23",
@@ -1799,12 +1804,12 @@
           "note": "Same price as Claude 3 Opus.",
           "source": "Anthropic",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-4",
-          "citationText": "Claude Opus 4 (May 22, 2025): $15.00 input / $75.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Opus 4 (2025-05-22): $15.00 / $75.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Opus 4 (May 22, 2025): $15.00 input / $75.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Opus 4 (2025-05-22): $15.00 / $75.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-24",
@@ -1820,12 +1825,12 @@
           "note": "Same price as Claude 3.7 Sonnet.",
           "source": "Anthropic",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-4",
-          "citationText": "Claude Sonnet 4 (May 22, 2025): $3.00 input / $15.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Sonnet 4 (2025-05-22): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Sonnet 4 (May 22, 2025): $3.00 input / $15.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-4 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Sonnet 4 (2025-05-22): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-25",
@@ -1841,12 +1846,12 @@
           "note": "Price held at $3 input and $15 output.",
           "source": "Anthropic",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
-          "citationText": "Claude Sonnet 4.5 (September 29, 2025): $3.00 input / $15.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-sonnet-4-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Sonnet 4.5 (2025-09-29): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Sonnet 4.5 (September 29, 2025): $3.00 input / $15.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-sonnet-4-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Sonnet 4.5 (2025-09-29): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-26",
@@ -1862,12 +1867,12 @@
           "note": "Also confirmed on platform.claude.com/docs/en/about-claude/pricing.",
           "source": "Anthropic",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-haiku-4-5",
-          "citationText": "Claude Haiku 4.5 (October 15, 2025): $1.00 input / $5.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-haiku-4-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Haiku 4.5 (2025-10-15): $1.00 / $5.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Haiku 4.5 (October 15, 2025): $1.00 input / $5.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-haiku-4-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Haiku 4.5 (2025-10-15): $1.00 / $5.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-27",
@@ -1883,12 +1888,12 @@
           "note": "67% cheaper than Claude Opus 4 ($15 input, $75 output).",
           "source": "Anthropic",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.anthropic.com/news/claude-opus-4-5",
-          "citationText": "Claude Opus 4.5 (November 24, 2025): $5.00 input / $25.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://www.anthropic.com/news/claude-opus-4-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Opus 4.5 (2025-11-24): $5.00 / $25.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Opus 4.5 (November 24, 2025): $5.00 input / $25.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://www.anthropic.com/news/claude-opus-4-5 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Opus 4.5 (2025-11-24): $5.00 / $25.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-28",
@@ -1904,12 +1909,12 @@
           "note": "Released on June 9, 2026, price confirmed on the official page.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude Fable 5 (June 9, 2026): $10.00 input / $50.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Fable 5 (2026-06-09): $10.00 / $50.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Fable 5 (June 9, 2026): $10.00 input / $50.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Fable 5 (2026-06-09): $10.00 / $50.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-29",
@@ -1925,12 +1930,12 @@
           "note": "33% cheaper than Sonnet 4.6 ($3 input, $15 output).",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-          "citationText": "Claude Sonnet 5 (June 30, 2026): $2.00 input / $10.00 output per million tokens (Anthropic, verified December 31, 2026). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Claude Sonnet 5 (2026-06-30): $2.00 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, December 31, 2026)"
+          "citationText": "Claude Sonnet 5 (June 30, 2026): $2.00 input / $10.00 output per million tokens (Anthropic, verified January 1, 2027). Source: https://platform.claude.com/docs/en/about-claude/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Claude Sonnet 5 (2026-06-30): $2.00 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Anthropic, January 1, 2027)"
         },
         {
           "id": "prix-hist-61",
@@ -2035,12 +2040,12 @@
           "note": "Prompts up to 128K tokens. The page announces the cut of August 12, 2024, to $0.075 input and $0.30 output. Output stood at $0.53 on May 14, 2024. Date = archived capture.",
           "source": "Google",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://arquivo.pt/wayback/20240809074540id_/https://ai.google.dev/pricing",
-          "citationText": "Gemini 1.5 Flash (before the August 12 cut) (archived capture of August 9, 2024): $0.35 input / $1.05 output per million tokens (Google, verified December 31, 2026). Source: https://arquivo.pt/wayback/20240809074540id_/https://ai.google.dev/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 1.5 Flash (before the August 12 cut) (archived capture of 2024-08-09): $0.35 / $1.05 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 1.5 Flash (before the August 12 cut) (archived capture of August 9, 2024): $0.35 input / $1.05 output per million tokens (Google, verified January 1, 2027). Source: https://arquivo.pt/wayback/20240809074540id_/https://ai.google.dev/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 1.5 Flash (before the August 12 cut) (archived capture of 2024-08-09): $0.35 / $1.05 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-30",
@@ -2056,12 +2061,12 @@
           "note": "78% cut on input and 71% cut on output for prompts up to 128K tokens.",
           "source": "Google",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://developers.googleblog.com/gemini-15-flash-updates-google-ai-studio-gemini-api/",
-          "citationText": "Gemini 1.5 Flash (August 12, 2024): $0.075 input / $0.30 output per million tokens (Google, verified December 31, 2026). Source: https://developers.googleblog.com/gemini-15-flash-updates-google-ai-studio-gemini-api/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 1.5 Flash (2024-08-12): $0.075 / $0.30 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 1.5 Flash (August 12, 2024): $0.075 input / $0.30 output per million tokens (Google, verified January 1, 2027). Source: https://developers.googleblog.com/gemini-15-flash-updates-google-ai-studio-gemini-api/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 1.5 Flash (2024-08-12): $0.075 / $0.30 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-66",
@@ -2078,12 +2083,12 @@
           "note": "Prompts up to 128K tokens (above: $2.50 input and $10.00 output). Date = archived capture.",
           "source": "Google",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://arquivo.pt/wayback/20241014222419id_/https://ai.google.dev/pricing",
-          "citationText": "Gemini 1.5 Pro (after the cut) (archived capture of October 14, 2024): $1.25 input / $5.00 output per million tokens (Google, verified December 31, 2026). Source: https://arquivo.pt/wayback/20241014222419id_/https://ai.google.dev/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 1.5 Pro (after the cut) (archived capture of 2024-10-14): $1.25 / $5.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 1.5 Pro (after the cut) (archived capture of October 14, 2024): $1.25 input / $5.00 output per million tokens (Google, verified January 1, 2027). Source: https://arquivo.pt/wayback/20241014222419id_/https://ai.google.dev/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 1.5 Pro (after the cut) (archived capture of 2024-10-14): $1.25 / $5.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-31",
@@ -2120,12 +2125,12 @@
           "note": "Prompts up to 200K tokens (above: $2.50 input and $15.00 output). General availability on June 17, 2025.",
           "source": "Google",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
-          "citationText": "Gemini 2.5 Pro (June 17, 2025): $1.25 input / $10.00 output per million tokens (Google, verified December 31, 2026). Source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 2.5 Pro (2025-06-17): $1.25 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 2.5 Pro (June 17, 2025): $1.25 input / $10.00 output per million tokens (Google, verified January 1, 2027). Source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 2.5 Pro (2025-06-17): $1.25 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-33",
@@ -2141,12 +2146,12 @@
           "note": "Single price at general availability, replacing $0.15 input and $3.50 output in preview.",
           "source": "Google",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://developers.googleblog.com/gemini-2-5-thinking-model-updates/",
-          "citationText": "Gemini 2.5 Flash (June 17, 2025): $0.30 input / $2.50 output per million tokens (Google, verified December 31, 2026). Source: https://developers.googleblog.com/gemini-2-5-thinking-model-updates/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 2.5 Flash (2025-06-17): $0.30 / $2.50 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 2.5 Flash (June 17, 2025): $0.30 input / $2.50 output per million tokens (Google, verified January 1, 2027). Source: https://developers.googleblog.com/gemini-2-5-thinking-model-updates/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 2.5 Flash (2025-06-17): $0.30 / $2.50 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-67",
@@ -2163,12 +2168,12 @@
           "note": "Prompts up to 200K tokens (above: $4.00 input and $18.00 output). Date = archived capture, after the release of November 18, 2025.",
           "source": "Google",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://arquivo.pt/wayback/20251206141435id_/https://ai.google.dev/gemini-api/docs/pricing",
-          "citationText": "Gemini 3 Pro Preview (archived capture of December 6, 2025): $2.00 input / $12.00 output per million tokens (Google, verified December 31, 2026). Source: https://arquivo.pt/wayback/20251206141435id_/https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 3 Pro Preview (archived capture of 2025-12-06): $2.00 / $12.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 3 Pro Preview (archived capture of December 6, 2025): $2.00 input / $12.00 output per million tokens (Google, verified January 1, 2027). Source: https://arquivo.pt/wayback/20251206141435id_/https://ai.google.dev/gemini-api/docs/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 3 Pro Preview (archived capture of 2025-12-06): $2.00 / $12.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-34",
@@ -2184,12 +2189,12 @@
           "note": "Text price: $0.50 input and $3.00 output per million tokens.",
           "source": "Google",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/",
-          "citationText": "Gemini 3 Flash (December 17, 2025): $0.50 input / $3.00 output per million tokens (Google, verified December 31, 2026). Source: https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Gemini 3 Flash (2025-12-17): $0.50 / $3.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, December 31, 2026)"
+          "citationText": "Gemini 3 Flash (December 17, 2025): $0.50 input / $3.00 output per million tokens (Google, verified January 1, 2027). Source: https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Gemini 3 Flash (2025-12-17): $0.50 / $3.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Google, January 1, 2027)"
         },
         {
           "id": "prix-hist-68",
@@ -2249,12 +2254,12 @@
           "note": "Previous official price, as listed in the comparison table of September 2024.",
           "source": "Mistral AI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
-          "citationText": "Mistral Large 2 (initial price) (July 24, 2024): $3.00 input / $9.00 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Large 2 (initial price) (2024-07-24): $3.00 / $9.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Large 2 (initial price) (July 24, 2024): $3.00 input / $9.00 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Large 2 (initial price) (2024-07-24): $3.00 / $9.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-36",
@@ -2270,12 +2275,12 @@
           "note": "Previous official price, as listed in the comparison table of September 2024.",
           "source": "Mistral AI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
-          "citationText": "Mistral Small (before the cut) (July 24, 2024): $1.00 input / $3.00 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Small (before the cut) (2024-07-24): $1.00 / $3.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Small (before the cut) (July 24, 2024): $1.00 input / $3.00 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Small (before the cut) (2024-07-24): $1.00 / $3.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-37",
@@ -2291,12 +2296,12 @@
           "note": "Previous official price, as listed in the comparison table of September 2024.",
           "source": "Mistral AI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
-          "citationText": "Mistral Nemo (initial price) (July 24, 2024): $0.30 input / $0.30 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Nemo (initial price) (2024-07-24): $0.30 / $0.30 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Nemo (initial price) (July 24, 2024): $0.30 input / $0.30 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Nemo (initial price) (2024-07-24): $0.30 / $0.30 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-38",
@@ -2312,12 +2317,12 @@
           "note": "33% cut on Mistral Large 2 (from $3 / $9 to $2 / $6).",
           "source": "Mistral AI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
-          "citationText": "Mistral Large 2 (September 17, 2024): $2.00 input / $6.00 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Large 2 (2024-09-17): $2.00 / $6.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Large 2 (September 17, 2024): $2.00 input / $6.00 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Large 2 (2024-09-17): $2.00 / $6.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-39",
@@ -2333,12 +2338,12 @@
           "note": "80% cut (from $1 / $3 to $0.20 / $0.60). Codestral at the same price.",
           "source": "Mistral AI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
-          "citationText": "Mistral Small (September 17, 2024): $0.20 input / $0.60 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Small (2024-09-17): $0.20 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Small (September 17, 2024): $0.20 input / $0.60 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Small (2024-09-17): $0.20 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-40",
@@ -2354,12 +2359,12 @@
           "note": "50% cut (from $0.30 to $0.15).",
           "source": "Mistral AI",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/september-24-release",
-          "citationText": "Mistral Nemo (September 17, 2024): $0.15 input / $0.15 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Nemo (2024-09-17): $0.15 / $0.15 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Nemo (September 17, 2024): $0.15 input / $0.15 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/september-24-release via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Nemo (2024-09-17): $0.15 / $0.15 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-41",
@@ -2375,12 +2380,12 @@
           "note": "Official price announced at launch.",
           "source": "Mistral AI",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-medium-3",
-          "citationText": "Mistral Medium 3 (May 7, 2025): $0.40 input / $2.00 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/mistral-medium-3 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Medium 3 (2025-05-07): $0.40 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Medium 3 (May 7, 2025): $0.40 input / $2.00 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/mistral-medium-3 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Medium 3 (2025-05-07): $0.40 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-42",
@@ -2396,12 +2401,12 @@
           "note": "Model mistral-small-2603.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-small-4/",
-          "citationText": "Mistral Small 4 (March 16, 2026): $0.15 input / $0.60 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/mistral-small-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Small 4 (2026-03-16): $0.15 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Small 4 (March 16, 2026): $0.15 input / $0.60 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/mistral-small-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Small 4 (2026-03-16): $0.15 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-43",
@@ -2417,12 +2422,12 @@
           "note": "Cached input at $0.07 per million tokens.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://mistral.ai/news/mistral-large-4/",
-          "citationText": "Mistral Large 4 (October 6, 2026): $0.70 input / $2.10 output per million tokens (Mistral AI, verified December 31, 2026). Source: https://mistral.ai/news/mistral-large-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Mistral Large 4 (2026-10-06): $0.70 / $2.10 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, December 31, 2026)"
+          "citationText": "Mistral Large 4 (October 6, 2026): $0.70 input / $2.10 output per million tokens (Mistral AI, verified January 1, 2027). Source: https://mistral.ai/news/mistral-large-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Mistral Large 4 (2026-10-06): $0.70 / $2.10 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "prix-hist-44",
@@ -2459,12 +2464,12 @@
           "note": "Cache-hit input at $0.14 per million tokens.",
           "source": "DeepSeek",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/news/news250120/",
-          "citationText": "DeepSeek-R1 (January 20, 2025): $0.55 input / $2.19 output per million tokens (DeepSeek, verified December 31, 2026). Source: https://api-docs.deepseek.com/news/news250120/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[DeepSeek-R1 (2025-01-20): $0.55 / $2.19 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, December 31, 2026)"
+          "citationText": "DeepSeek-R1 (January 20, 2025): $0.55 input / $2.19 output per million tokens (DeepSeek, verified January 1, 2027). Source: https://api-docs.deepseek.com/news/news250120/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[DeepSeek-R1 (2025-01-20): $0.55 / $2.19 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, January 1, 2027)"
         },
         {
           "id": "prix-hist-46",
@@ -2480,12 +2485,12 @@
           "note": "End of the promotional period at the V2 price. Cache hit at $0.07 per million tokens.",
           "source": "DeepSeek",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://api-docs.deepseek.com/news/news1226/",
-          "citationText": "DeepSeek-V3 (February 8, 2025): $0.27 input / $1.10 output per million tokens (DeepSeek, verified December 31, 2026). Source: https://api-docs.deepseek.com/news/news1226/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[DeepSeek-V3 (2025-02-08): $0.27 / $1.10 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, December 31, 2026)"
+          "citationText": "DeepSeek-V3 (February 8, 2025): $0.27 input / $1.10 output per million tokens (DeepSeek, verified January 1, 2027). Source: https://api-docs.deepseek.com/news/news1226/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[DeepSeek-V3 (2025-02-08): $0.27 / $1.10 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, January 1, 2027)"
         },
         {
           "id": "prix-hist-70",
@@ -2502,12 +2507,12 @@
           "note": "Version served by deepseek-chat and deepseek-reasoner. Cache-miss input, cache hit at $0.028 per million tokens. Announced on September 29, 2025. Date = archived capture.",
           "source": "DeepSeek",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://arquivo.pt/wayback/20250930183344id_/https://api-docs.deepseek.com/quick_start/pricing",
-          "citationText": "DeepSeek-V3.2-Exp (archived capture of September 30, 2025): $0.28 input / $0.42 output per million tokens (DeepSeek, verified December 31, 2026). Source: https://arquivo.pt/wayback/20250930183344id_/https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[DeepSeek-V3.2-Exp (archived capture of 2025-09-30): $0.28 / $0.42 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, December 31, 2026)"
+          "citationText": "DeepSeek-V3.2-Exp (archived capture of September 30, 2025): $0.28 input / $0.42 output per million tokens (DeepSeek, verified January 1, 2027). Source: https://arquivo.pt/wayback/20250930183344id_/https://api-docs.deepseek.com/quick_start/pricing via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[DeepSeek-V3.2-Exp (archived capture of 2025-09-30): $0.28 / $0.42 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (DeepSeek, January 1, 2027)"
         },
         {
           "id": "prix-hist-47",
@@ -2520,15 +2525,15 @@
           "valueOutput": 10,
           "unit": "USD / 1M tokens",
           "label": "API pricing for Grok-2 (grok-2-1212) on December 12, 2024, per million tokens",
-          "note": "131,072-token context.",
+          "note": "131,072-token context. Source: archived capture of the official xAI announcement by arquivo.pt on December 22, 2024, as the initial documentation page no longer shows this price.",
           "source": "xAI (SpaceXAI)",
           "year": "2024",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://docs.x.ai/docs/models/grok-2",
-          "citationText": "Grok-2 (grok-2-1212) (December 12, 2024): $2.00 input / $10.00 output per million tokens (xAI (SpaceXAI), verified December 31, 2026). Source: https://docs.x.ai/docs/models/grok-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Grok-2 (grok-2-1212) (2024-12-12): $2.00 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 31, 2026)"
+          "url": "https://arquivo.pt/wayback/20241222215913id_/https://x.ai/blog/grok-1212",
+          "citationText": "Grok-2 (grok-2-1212) (December 12, 2024): $2.00 input / $10.00 output per million tokens (xAI (SpaceXAI), verified January 1, 2027). Source: https://arquivo.pt/wayback/20241222215913id_/https://x.ai/blog/grok-1212 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok-2 (grok-2-1212) (2024-12-12): $2.00 / $10.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), January 1, 2027)"
         },
         {
           "id": "prix-hist-71",
@@ -2545,12 +2550,12 @@
           "note": "The order, input then output, is confirmed by the official page of grok-4-0709. Date = archived capture, after the release of April 2025.",
           "source": "xAI (SpaceXAI)",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://arquivo.pt/wayback/20250906164456id_/https://docs.x.ai/docs/models",
-          "citationText": "Grok 3 (archived capture of September 6, 2025): $3.00 input / $15.00 output per million tokens (xAI (SpaceXAI), verified December 31, 2026). Source: https://arquivo.pt/wayback/20250906164456id_/https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Grok 3 (archived capture of 2025-09-06): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 31, 2026)"
+          "citationText": "Grok 3 (archived capture of September 6, 2025): $3.00 input / $15.00 output per million tokens (xAI (SpaceXAI), verified January 1, 2027). Source: https://arquivo.pt/wayback/20250906164456id_/https://docs.x.ai/docs/models via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok 3 (archived capture of 2025-09-06): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), January 1, 2027)"
         },
         {
           "id": "prix-hist-72",
@@ -2567,12 +2572,12 @@
           "note": "Cached input at $0.75 per million tokens. Date = archived capture.",
           "source": "xAI (SpaceXAI)",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://arquivo.pt/wayback/20250906164204id_/https://docs.x.ai/docs/models/grok-4-0709",
-          "citationText": "Grok 4 (grok-4-0709) (archived capture of September 6, 2025): $3.00 input / $15.00 output per million tokens (xAI (SpaceXAI), verified December 31, 2026). Source: https://arquivo.pt/wayback/20250906164204id_/https://docs.x.ai/docs/models/grok-4-0709 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Grok 4 (grok-4-0709) (archived capture of 2025-09-06): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 31, 2026)"
+          "citationText": "Grok 4 (grok-4-0709) (archived capture of September 6, 2025): $3.00 input / $15.00 output per million tokens (xAI (SpaceXAI), verified January 1, 2027). Source: https://arquivo.pt/wayback/20250906164204id_/https://docs.x.ai/docs/models/grok-4-0709 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok 4 (grok-4-0709) (archived capture of 2025-09-06): $3.00 / $15.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), January 1, 2027)"
         },
         {
           "id": "prix-hist-48",
@@ -2588,12 +2593,12 @@
           "note": "Short context, under 200K tokens. From 200K tokens: $4 input and $12 output.",
           "source": "xAI (SpaceXAI)",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://x.ai/news/grok-4-6",
-          "citationText": "Grok 4.6 (August 12, 2026): $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), verified December 31, 2026). Source: https://x.ai/news/grok-4-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[Grok 4.6 (2026-08-12): $2.00 / $6.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), December 31, 2026)"
+          "citationText": "Grok 4.6 (August 12, 2026): $2.00 input / $6.00 output per million tokens (xAI (SpaceXAI), verified January 1, 2027). Source: https://x.ai/news/grok-4-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[Grok 4.6 (2026-08-12): $2.00 / $6.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (xAI (SpaceXAI), January 1, 2027)"
         },
         {
           "id": "prix-hist-49",
@@ -2606,15 +2611,15 @@
           "valueOutput": 2,
           "unit": "USD / 1M tokens",
           "label": "API pricing for moonshot-v1-8k, per million tokens, date not published",
-          "note": "Historical Moonshot-v1 range, 8K context. The documentation does not give the exact opening date of the USD price.",
+          "note": "Historical Moonshot-v1 range, 8K context. The documentation does not give the exact opening date of the USD price. Source: archived capture of the official Moonshot AI page by archive.ph on March 25, 2026.",
           "source": "Moonshot AI (Kimi)",
           "year": null,
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://platform.moonshot.ai/docs/pricing/chat",
-          "citationText": "moonshot-v1-8k (date not published): $0.20 input / $2.00 output per million tokens (Moonshot AI (Kimi), verified December 31, 2026). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[moonshot-v1-8k (date not published): $0.20 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), December 31, 2026)"
+          "url": "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+          "citationText": "moonshot-v1-8k (date not published): $0.20 input / $2.00 output per million tokens (Moonshot AI (Kimi), verified January 1, 2027). Source: https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[moonshot-v1-8k (date not published): $0.20 / $2.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), January 1, 2027)"
         },
         {
           "id": "prix-hist-50",
@@ -2627,15 +2632,15 @@
           "valueOutput": 3,
           "unit": "USD / 1M tokens",
           "label": "API pricing for moonshot-v1-32k, per million tokens, date not published",
-          "note": "Historical Moonshot-v1 range, 32K context. The documentation does not give the exact opening date of the USD price.",
+          "note": "Historical Moonshot-v1 range, 32K context. The documentation does not give the exact opening date of the USD price. Source: archived capture of the official Moonshot AI page by archive.ph on March 25, 2026.",
           "source": "Moonshot AI (Kimi)",
           "year": null,
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://platform.moonshot.ai/docs/pricing/chat",
-          "citationText": "moonshot-v1-32k (date not published): $1.00 input / $3.00 output per million tokens (Moonshot AI (Kimi), verified December 31, 2026). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[moonshot-v1-32k (date not published): $1.00 / $3.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), December 31, 2026)"
+          "url": "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+          "citationText": "moonshot-v1-32k (date not published): $1.00 input / $3.00 output per million tokens (Moonshot AI (Kimi), verified January 1, 2027). Source: https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[moonshot-v1-32k (date not published): $1.00 / $3.00 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), January 1, 2027)"
         },
         {
           "id": "prix-hist-51",
@@ -2648,15 +2653,15 @@
           "valueOutput": 2.5,
           "unit": "USD / 1M tokens",
           "label": "API pricing for kimi-k2 (0711 / 0905) on July 11, 2025, per million tokens",
-          "note": "Cache miss at $0.60 and cache hit at $0.15 per million tokens, 262K-token context.",
+          "note": "Cache miss at $0.60 and cache hit at $0.15 per million tokens, 262K-token context. Source: archived capture of the official Moonshot AI page by archive.ph on March 25, 2026.",
           "source": "Moonshot AI (Kimi)",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://platform.moonshot.ai/docs/pricing/chat",
-          "citationText": "kimi-k2 (0711 / 0905) (July 11, 2025): $0.60 input / $2.50 output per million tokens (Moonshot AI (Kimi), verified December 31, 2026). Source: https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[kimi-k2 (0711 / 0905) (2025-07-11): $0.60 / $2.50 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), December 31, 2026)"
+          "url": "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+          "citationText": "kimi-k2 (0711 / 0905) (July 11, 2025): $0.60 input / $2.50 output per million tokens (Moonshot AI (Kimi), verified January 1, 2027). Source: https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[kimi-k2 (0711 / 0905) (2025-07-11): $0.60 / $2.50 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (Moonshot AI (Kimi), January 1, 2027)"
         },
         {
           "id": "prix-hist-52",
@@ -2672,12 +2677,12 @@
           "note": "First Lightning Attention model, 4M-token context, official price of $0.20 input and $1.10 output.",
           "source": "MiniMax",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://www.minimax.io/news/minimax-01-series-2",
-          "citationText": "MiniMax-Text-01 (January 15, 2025): $0.20 input / $1.10 output per million tokens (MiniMax, verified December 31, 2026). Source: https://www.minimax.io/news/minimax-01-series-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[MiniMax-Text-01 (2025-01-15): $0.20 / $1.10 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, December 31, 2026)"
+          "citationText": "MiniMax-Text-01 (January 15, 2025): $0.20 input / $1.10 output per million tokens (MiniMax, verified January 1, 2027). Source: https://www.minimax.io/news/minimax-01-series-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[MiniMax-Text-01 (2025-01-15): $0.20 / $1.10 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, January 1, 2027)"
         },
         {
           "id": "prix-hist-53",
@@ -2690,15 +2695,15 @@
           "valueOutput": 2.2,
           "unit": "USD / 1M tokens",
           "label": "API pricing for MiniMax-M1 on June 16, 2025, per million tokens",
-          "note": "Input up to 200K tokens (above: $1.30 per million tokens).",
+          "note": "Input up to 200K tokens (above: $1.30 per million tokens). Source: archived capture of the official MiniMax page (HTML version of the documentation) by Wayback Machine on April 13, 2026.",
           "source": "MiniMax",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://platform.minimax.io/docs/faq/history-modelinfo.md",
-          "citationText": "MiniMax-M1 (June 16, 2025): $0.40 input / $2.20 output per million tokens (MiniMax, verified December 31, 2026). Source: https://platform.minimax.io/docs/faq/history-modelinfo.md via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[MiniMax-M1 (2025-06-16): $0.40 / $2.20 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, December 31, 2026)"
+          "url": "https://web.archive.org/web/20260413211724id_/https://platform.minimax.io/docs/faq/history-modelinfo",
+          "citationText": "MiniMax-M1 (June 16, 2025): $0.40 input / $2.20 output per million tokens (MiniMax, verified January 1, 2027). Source: https://web.archive.org/web/20260413211724id_/https://platform.minimax.io/docs/faq/history-modelinfo via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[MiniMax-M1 (2025-06-16): $0.40 / $2.20 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, January 1, 2027)"
         },
         {
           "id": "prix-hist-54",
@@ -2711,15 +2716,15 @@
           "valueOutput": 1.2,
           "unit": "USD / 1M tokens",
           "label": "API pricing for MiniMax-M2 on October 27, 2025, per million tokens",
-          "note": "Official Chat Completion price.",
+          "note": "Official Chat Completion price. Source: archived capture of the official MiniMax announcement by arquivo.pt on December 29, 2025, as the initial documentation page no longer shows this price.",
           "source": "MiniMax",
           "year": "2025",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
-          "url": "https://www.minimax.io/price",
-          "citationText": "MiniMax-M2 (October 27, 2025): $0.30 input / $1.20 output per million tokens (MiniMax, verified December 31, 2026). Source: https://www.minimax.io/price via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[MiniMax-M2 (2025-10-27): $0.30 / $1.20 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, December 31, 2026)"
+          "url": "https://arquivo.pt/wayback/20251229072316id_/https://www.minimax.io/news/minimax-m2",
+          "citationText": "MiniMax-M2 (October 27, 2025): $0.30 input / $1.20 output per million tokens (MiniMax, verified January 1, 2027). Source: https://arquivo.pt/wayback/20251229072316id_/https://www.minimax.io/news/minimax-m2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[MiniMax-M2 (2025-10-27): $0.30 / $1.20 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, January 1, 2027)"
         },
         {
           "id": "prix-hist-55",
@@ -2735,18 +2740,18 @@
           "note": "Permanent 50% discount on $0.60 input and $2.40 output (up to 512K tokens).",
           "source": "MiniMax",
           "year": "2026",
-          "checkedAt": "2026-12-31",
+          "checkedAt": "2027-01-01",
           "sample": "not applicable (public rate)",
           "country": "international (USD)",
           "url": "https://platform.minimax.io/docs/pricing/overview",
-          "citationText": "MiniMax-M3 (June 1, 2026): $0.30 input / $1.20 output per million tokens (MiniMax, verified December 31, 2026). Source: https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
-          "citationMarkdown": "[MiniMax-M3 (2026-06-01): $0.30 / $1.20 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, December 31, 2026)"
+          "citationText": "MiniMax-M3 (June 1, 2026): $0.30 input / $1.20 output per million tokens (MiniMax, verified January 1, 2027). Source: https://platform.minimax.io/docs/pricing/overview via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-pricing",
+          "citationMarkdown": "[MiniMax-M3 (2026-06-01): $0.30 / $1.20 per 1M tokens](https://www.thevibecompany.co/en/data/ai-model-pricing) (MiniMax, January 1, 2027)"
         }
       ]
     }
   ],
   "statsCount": 115,
-  "sourcesCount": 67,
+  "sourcesCount": 68,
   "jsonLd": {
     "types": [
       "Dataset",

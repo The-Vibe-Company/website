@@ -7,7 +7,7 @@
   "seoTitle": "Open-Weight AI Models 2026: Licenses, Params & Scores",
   "seoDescription": "Sourced comparison of late-2026 open-weight AI models: DeepSeek V4.1, Mistral 5, GLM-5.4, Kimi K3.1, Qwen4, Gemma 4, Llama 4, licenses, scores & API costs.",
   "intro": "This page compares official specifications for leading open-weight AI models as of late 2026: total and active parameters, exact licenses, Artificial Analysis v5.1.1 scores, serverless API costs, and official GPU hardware requirements.",
-  "verifiedBadge": "Checked on December 28 and 30, 2026, 35 data points from 23 primary sources",
+  "verifiedBadge": "Checked on December 28, 2026, January 1, 2027, 35 data points from 23 primary sources",
   "top6": [
     "ow-20",
     "ow-21",
@@ -51,6 +51,10 @@
       "https://www.llama.com/llama4/license/"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Monthly review: 34 figures checked against primary sources on January 1, 2027. 1 figure not fully rechecked keeps its previous date."
+      },
       {
         "date": "2026-12-30",
         "change": "1 model added (Muse Glimmer 1.5)."
@@ -134,7 +138,7 @@
       }
     ]
   },
-  "version": "2026-12-28",
+  "version": "2027-01-01",
   "chapters": [
     {
       "id": "parameters-architecture",
@@ -154,12 +158,12 @@
           "note": "93-layer MoE architecture using Gated DeepSeek Sparse Attention (Gated DSA) with a 1M-token context window.",
           "source": "Moonshot AI (Hugging Face)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official model card",
           "country": "China / international",
           "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
-          "citationText": "Size of multimodal MoE model Kimi K3.1 Pro: 2.8 trillion total parameters with 104 billion active per token : 2.8T total / 104B active (Moonshot AI (Hugging Face), checked December 28, 2026). Source : https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Kimi K3.1 Pro : 2.8T total / 104B active](https://www.thevibecompany.co/en/data/open-weight-models) (Moonshot AI (Hugging Face), December 28, 2026)"
+          "citationText": "Size of multimodal MoE model Kimi K3.1 Pro: 2.8 trillion total parameters with 104 billion active per token : 2.8T total / 104B active (Moonshot AI (Hugging Face), checked January 1, 2027). Source : https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Kimi K3.1 Pro : 2.8T total / 104B active](https://www.thevibecompany.co/en/data/open-weight-models) (Moonshot AI (Hugging Face), January 1, 2027)"
         },
         {
           "id": "ow-02",
@@ -174,12 +178,12 @@
           "note": "1M-token context window, launched alongside DeepSeek-V4-Flash (284B total / 13B active) in April 2026.",
           "source": "DeepSeek API Docs",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "China / international",
           "url": "https://api-docs.deepseek.com/news/news260424/",
-          "citationText": "Size of DeepSeek-V4-Pro: 1.6 trillion total parameters with 49 billion active per token : 1.6T total / 49B active (DeepSeek API Docs, checked December 28, 2026). Source : https://api-docs.deepseek.com/news/news260424/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[DeepSeek-V4-Pro : 1.6T total / 49B active](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek API Docs, December 28, 2026)"
+          "citationText": "Size of DeepSeek-V4-Pro: 1.6 trillion total parameters with 49 billion active per token : 1.6T total / 49B active (DeepSeek API Docs, checked January 1, 2027). Source : https://api-docs.deepseek.com/news/news260424/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[DeepSeek-V4-Pro : 1.6T total / 49B active](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek API Docs, January 1, 2027)"
         },
         {
           "id": "ow-03",
@@ -194,12 +198,12 @@
           "note": "Natively multimodal (text and image) MoE model with 1M-token context trained in Europe. Artificial Analysis lists 1.1T total.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-large-4/",
-          "citationText": "Size of Mistral Large 4 (Le Chonk): 1 trillion total parameters with 52 billion active : 1T total / 52B active (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-large-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral Large 4 (Le Chonk) : 1T total / 52B active](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Size of Mistral Large 4 (Le Chonk): 1 trillion total parameters with 52 billion active : 1T total / 52B active (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-large-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral Large 4 (Le Chonk) : 1T total / 52B active](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-04",
@@ -214,12 +218,12 @@
           "note": "Runs a shared block of layers across multiple iterations with cross-loop KV-cache sharing up to 1M tokens across text, image, and video.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "verified model specification",
           "country": "China / international",
           "url": "https://artificialanalysis.ai/models/glm-5-4",
-          "citationText": "Size of GLM-5.4: 754 billion total parameters with 40 billion active in a Loop Transformer architecture : 754B total / 40B active (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/glm-5-4 via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[GLM-5.4 : 754B total / 40B active](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Size of GLM-5.4: 754 billion total parameters with 40 billion active in a Loop Transformer architecture : 754B total / 40B active (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/glm-5-4 via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[GLM-5.4 : 754B total / 40B active](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-05",
@@ -234,12 +238,12 @@
           "note": "Causal Encoder-Decoder architecture cutting KV-cache HBM by 4x and SSD storage by 8x, with 1M context and native vision.",
           "source": "DeepSeek API Docs",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "China / international",
           "url": "https://api-docs.deepseek.com/news/news260910/",
-          "citationText": "Size of DeepSeek-V4.1-Flash: 552 billion asymmetric MoE parameters (8B active input, 16B active output) : 552B total / 16B active (DeepSeek API Docs, checked December 28, 2026). Source : https://api-docs.deepseek.com/news/news260910/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[DeepSeek-V4.1-Flash : 552B total / 16B active](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek API Docs, December 28, 2026)"
+          "citationText": "Size of DeepSeek-V4.1-Flash: 552 billion asymmetric MoE parameters (8B active input, 16B active output) : 552B total / 16B active (DeepSeek API Docs, checked January 1, 2027). Source : https://api-docs.deepseek.com/news/news260910/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[DeepSeek-V4.1-Flash : 552B total / 16B active](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek API Docs, January 1, 2027)"
         },
         {
           "id": "ow-06",
@@ -254,12 +258,12 @@
           "note": "Co-developed with NVIDIA and the Nemotron Coalition, less than half the size of Mistral Large 4 with higher benchmark scores and 1M context.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Size of Mistral 5 Flash: 422 billion total parameters with 24 billion active per token : 422B total / 24B active (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Flash : 422B total / 24B active](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Size of Mistral 5 Flash: 422 billion total parameters with 24 billion active per token : 422B total / 24B active (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Flash : 422B total / 24B active](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-07",
@@ -274,12 +278,12 @@
           "note": "Paired with Llama 4 Scout (109B total, 16 experts, 17B active, up to 10M context). Maverick supports 1M context.",
           "source": "Meta AI",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "United States / international",
           "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "citationText": "Size of Llama 4 Maverick: 400 billion total parameters (128 experts) with 17 billion active : 400B total / 17B active (Meta AI, checked December 28, 2026). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Llama 4 Maverick : 400B total / 17B active](https://www.thevibecompany.co/en/data/open-weight-models) (Meta AI, December 28, 2026)"
+          "citationText": "Size of Llama 4 Maverick: 400 billion total parameters (128 experts) with 17 billion active : 400B total / 17B active (Meta AI, checked January 1, 2027). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Llama 4 Maverick : 400B total / 17B active](https://www.thevibecompany.co/en/data/open-weight-models) (Meta AI, January 1, 2027)"
         },
         {
           "id": "ow-08",
@@ -294,12 +298,12 @@
           "note": "Paired with gpt-oss-20b (21B total / 3.6B active, 32 experts). 128K context window with native MXFP4 quantization.",
           "source": "OpenAI",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "United States / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
-          "citationText": "Size of gpt-oss-120b: 117 billion total parameters (128 experts, 4 active) with 5.1 billion active : 117B total / 5.1B active (OpenAI, checked December 28, 2026). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[gpt-oss-120b : 117B total / 5.1B active](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
+          "citationText": "Size of gpt-oss-120b: 117 billion total parameters (128 experts, 4 active) with 5.1 billion active : 117B total / 5.1B active (OpenAI, checked January 1, 2027). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[gpt-oss-120b : 117B total / 5.1B active](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, January 1, 2027)"
         },
         {
           "id": "ow-09",
@@ -314,12 +318,12 @@
           "note": "Multimodal (text and image) 1M-context MoE model engineered to run on a single NVIDIA Hopper GPU.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Size of Mistral 5 Nano: 95 billion total parameters with 7 billion active per token : 95B total / 7B active (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Nano : 95B total / 7B active](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Size of Mistral 5 Nano: 95 billion total parameters with 7 billion active per token : 95B total / 7B active (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Nano : 95B total / 7B active](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-10",
@@ -334,12 +338,12 @@
           "note": "Hybrid linear and sparse attention architecture, multimodal (text, image, video), 984K-token context window.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "verified model specification",
           "country": "China / international",
           "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-          "citationText": "Size of Qwen4-35B-A3B: 35 billion total parameters with 3 billion active per token : 35B total / 3B active (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/qwen4-35b-a3b via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Qwen4-35B-A3B : 35B total / 3B active](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Size of Qwen4-35B-A3B: 35 billion total parameters with 3 billion active per token : 35B total / 3B active (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/qwen4-35b-a3b via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Qwen4-35B-A3B : 35B total / 3B active](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-11",
@@ -354,12 +358,12 @@
           "note": "Complemented by Gemma 4 12B Unified (11.95B), E4B (4.5B effective), and E2B (2.3B effective). 256K context on 12B, 26B-A4B, and 31B.",
           "source": "Google DeepMind (Hugging Face)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official model card",
           "country": "international",
           "url": "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
-          "citationText": "Sizes of the two largest Gemma 4 models: 30.7B dense and 25.2B MoE (3.8B active) : 30.7B dense / 25.2B MoE (3.8B active) (Google DeepMind (Hugging Face), checked December 28, 2026). Source : https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Gemma 4 (31B Dense and 26B-A4B MoE) : 30.7B dense / 25.2B MoE (3.8B active)](https://www.thevibecompany.co/en/data/open-weight-models) (Google DeepMind (Hugging Face), December 28, 2026)"
+          "citationText": "Sizes of the two largest Gemma 4 models: 30.7B dense and 25.2B MoE (3.8B active) : 30.7B dense / 25.2B MoE (3.8B active) (Google DeepMind (Hugging Face), checked January 1, 2027). Source : https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Gemma 4 (31B Dense and 26B-A4B MoE) : 30.7B dense / 25.2B MoE (3.8B active)](https://www.thevibecompany.co/en/data/open-weight-models) (Google DeepMind (Hugging Face), January 1, 2027)"
         },
         {
           "id": "ow-35",
@@ -374,12 +378,12 @@
           "note": "",
           "source": "Meta (Hugging Face)",
           "year": "2026",
-          "checkedAt": "2026-12-30",
+          "checkedAt": "2027-01-01",
           "sample": "official model card",
           "country": "international",
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-          "citationText": "Size and license of Meta Muse Glimmer 1.5 (30B), open-weight multimodal agentic model running on a single GPU (2,470 likes on Hugging Face as of 2026-12-30) : 30B parameters (Apache 2.0) (Meta (Hugging Face), checked December 30, 2026). Source : https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Muse Glimmer 1.5 (30B) : 30B parameters (Apache 2.0)](https://www.thevibecompany.co/en/data/open-weight-models) (Meta (Hugging Face), December 30, 2026)"
+          "citationText": "Size and license of Meta Muse Glimmer 1.5 (30B), open-weight multimodal agentic model running on a single GPU (2,470 likes on Hugging Face as of 2026-12-30) : 30B parameters (Apache 2.0) (Meta (Hugging Face), checked January 1, 2027). Source : https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Muse Glimmer 1.5 (30B) : 30B parameters (Apache 2.0)](https://www.thevibecompany.co/en/data/open-weight-models) (Meta (Hugging Face), January 1, 2027)"
         }
       ]
     },
@@ -401,12 +405,12 @@
           "note": "Permits commercial use, modification, redistribution, distillation, and API hosting with no revenue or user threshold.",
           "source": "DeepSeek (Hugging Face)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official LICENSE file",
           "country": "China / international",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
-          "citationText": "Full MIT License covering model weights and repositories for DeepSeek-V4.1-Flash-1214, V4-Pro, and R1 : MIT License (DeepSeek (Hugging Face), checked December 28, 2026). Source : https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[DeepSeek-V4.1-Flash, V4-Pro and R1 : MIT License](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek (Hugging Face), December 28, 2026)"
+          "citationText": "Full MIT License covering model weights and repositories for DeepSeek-V4.1-Flash-1214, V4-Pro, and R1 : MIT License (DeepSeek (Hugging Face), checked January 1, 2027). Source : https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[DeepSeek-V4.1-Flash, V4-Pro and R1 : MIT License](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek (Hugging Face), January 1, 2027)"
         },
         {
           "id": "ow-13",
@@ -421,12 +425,12 @@
           "note": "OSI-approved permissive open-source license with explicit patent grant and no commercial revenue cap.",
           "source": "Qwen (Hugging Face)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official model card",
           "country": "China / international",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
-          "citationText": "Apache 2.0 license on official Qwen4-35B-A3B model weights : Apache 2.0 (Qwen (Hugging Face), checked December 28, 2026). Source : https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Qwen4-35B-A3B : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (Qwen (Hugging Face), December 28, 2026)"
+          "citationText": "Apache 2.0 license on official Qwen4-35B-A3B model weights : Apache 2.0 (Qwen (Hugging Face), checked January 1, 2027). Source : https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Qwen4-35B-A3B : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (Qwen (Hugging Face), January 1, 2027)"
         },
         {
           "id": "ow-14",
@@ -441,12 +445,12 @@
           "note": "Unlike the custom terms used on earlier Gemma generations, Gemma 4 adopts the standard Apache 2.0 license.",
           "source": "Google Blog",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "United States / international",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
-          "citationText": "Switch to the Apache 2.0 license across the entire Gemma 4 model family : Apache 2.0 (Google Blog, checked December 28, 2026). Source : https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Gemma 4 : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (Google Blog, December 28, 2026)"
+          "citationText": "Switch to the Apache 2.0 license across the entire Gemma 4 model family : Apache 2.0 (Google Blog, checked January 1, 2027). Source : https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Gemma 4 : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (Google Blog, January 1, 2027)"
         },
         {
           "id": "ow-15",
@@ -461,12 +465,12 @@
           "note": "Weights freely downloadable on Hugging Face for commercial use, fine-tuning, and local or cloud deployment.",
           "source": "OpenAI",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "United States / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
-          "citationText": "Apache 2.0 license on gpt-oss-120b and gpt-oss-20b : Apache 2.0 (OpenAI, checked December 28, 2026). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
+          "citationText": "Apache 2.0 license on gpt-oss-120b and gpt-oss-20b : Apache 2.0 (OpenAI, checked January 1, 2027). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : Apache 2.0](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, January 1, 2027)"
         },
         {
           "id": "ow-16",
@@ -481,12 +485,12 @@
           "note": "Mistral states that use, modification, and commercialization are free except for Model-as-a-Service (MaaS) providers or large enterprises covered by the commercial clause.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official announcement",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Modified MIT license free for use and commercialization, with a clause for large MaaS hosters or large enterprises : Mistral Ecosystem Open-Weight 5 (modified MIT) (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 (Flash, Nano) and Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT)](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Modified MIT license free for use and commercialization, with a clause for large MaaS hosters or large enterprises : Mistral Ecosystem Open-Weight 5 (modified MIT) (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 (Flash, Nano) and Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT)](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-17",
@@ -501,12 +505,12 @@
           "note": "End-user products with embedded model capabilities and simple request relaying are explicitly excluded from the MaaS definition.",
           "source": "Z.ai (Hugging Face LICENSE)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official license text",
           "country": "China / international",
           "url": "https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE",
-          "citationText": "Permissive GLM-5.4 License requiring Z.ai security review only for MaaS businesses exceeding $1B aggregate revenue over 12 months : GLM-5.4 License ($1B MaaS threshold) (Z.ai (Hugging Face LICENSE), checked December 28, 2026). Source : https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[GLM-5.4 : GLM-5.4 License ($1B MaaS threshold)](https://www.thevibecompany.co/en/data/open-weight-models) (Z.ai (Hugging Face LICENSE), December 28, 2026)"
+          "citationText": "Permissive GLM-5.4 License requiring Z.ai security review only for MaaS businesses exceeding $1B aggregate revenue over 12 months : GLM-5.4 License ($1B MaaS threshold) (Z.ai (Hugging Face LICENSE), checked January 1, 2027). Source : https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[GLM-5.4 : GLM-5.4 License ($1B MaaS threshold)](https://www.thevibecompany.co/en/data/open-weight-models) (Z.ai (Hugging Face LICENSE), January 1, 2027)"
         },
         {
           "id": "ow-18",
@@ -521,12 +525,12 @@
           "note": "Grants free rights to use, copy, modify, and fine-tune subject to those commercial attribution and MaaS thresholds.",
           "source": "Moonshot AI (Hugging Face LICENSE)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official license text",
           "country": "China / international",
           "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
-          "citationText": "Kimi K3.1-Pro License requiring visible attribution above 100M MAU or $20M monthly revenue, plus a $20M threshold for MaaS : Kimi K3.1-Pro License (100M MAU / $20M) (Moonshot AI (Hugging Face LICENSE), checked December 28, 2026). Source : https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Kimi K3.1 Pro : Kimi K3.1-Pro License (100M MAU / $20M)](https://www.thevibecompany.co/en/data/open-weight-models) (Moonshot AI (Hugging Face LICENSE), December 28, 2026)"
+          "citationText": "Kimi K3.1-Pro License requiring visible attribution above 100M MAU or $20M monthly revenue, plus a $20M threshold for MaaS : Kimi K3.1-Pro License (100M MAU / $20M) (Moonshot AI (Hugging Face LICENSE), checked January 1, 2027). Source : https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Kimi K3.1 Pro : Kimi K3.1-Pro License (100M MAU / $20M)](https://www.thevibecompany.co/en/data/open-weight-models) (Moonshot AI (Hugging Face LICENSE), January 1, 2027)"
         },
         {
           "id": "ow-19",
@@ -541,12 +545,12 @@
           "note": "Applies if the licensee or affiliates exceeded 700 million MAU in the preceding calendar month as of the Llama 4 release date (April 5, 2025).",
           "source": "Meta (Llama 4 License)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official license text",
           "country": "United States / international",
           "url": "https://www.llama.com/llama4/license/",
-          "citationText": "Additional commercial terms in the Llama 4 Community License above 700 million monthly active users : Llama 4 Community License (700M MAU) (Meta (Llama 4 License), checked December 28, 2026). Source : https://www.llama.com/llama4/license/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Llama 4 (Scout and Maverick) : Llama 4 Community License (700M MAU)](https://www.thevibecompany.co/en/data/open-weight-models) (Meta (Llama 4 License), December 28, 2026)"
+          "citationText": "Additional commercial terms in the Llama 4 Community License above 700 million monthly active users : Llama 4 Community License (700M MAU) (Meta (Llama 4 License), checked January 1, 2027). Source : https://www.llama.com/llama4/license/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Llama 4 (Scout and Maverick) : Llama 4 Community License (700M MAU)](https://www.thevibecompany.co/en/data/open-weight-models) (Meta (Llama 4 License), January 1, 2027)"
         }
       ]
     },
@@ -568,12 +572,12 @@
           "note": "Highest score observed among open-weight models evaluated on AA Intelligence Index v5.1.1 as of December 28, 2026 (average cost per task: $4.55).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-          "citationText": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (35 tok/s) : 43 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Kimi K3.1 Pro : 43 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (35 tok/s) : 43 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Kimi K3.1 Pro : 43 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-21",
@@ -588,12 +592,12 @@
           "note": "Well above the 30-point median for open-weight models over 150B parameters, at $1.17 average cost per task.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-          "citationText": "Score of DeepSeek-V4.1-Flash 1214 (Max) on the Artificial Analysis Intelligence Index (215 tok/s) : 40 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/deepseek-v4-1-flash via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[DeepSeek-V4.1-Flash (1214) : 40 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of DeepSeek-V4.1-Flash 1214 (Max) on the Artificial Analysis Intelligence Index (215 tok/s) : 40 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/deepseek-v4-1-flash via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[DeepSeek-V4.1-Flash (1214) : 40 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-22",
@@ -608,12 +612,12 @@
           "note": "Average cost of $0.97 and 14.0 minutes per Intelligence Index task, with 422B total parameters (24B active).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
-          "citationText": "Score of Mistral 5 Flash (Max) on the Artificial Analysis Intelligence Index (161 tok/s) : 37 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/mistral-5-0-flash via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Flash : 37 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of Mistral 5 Flash (Max) on the Artificial Analysis Intelligence Index (161 tok/s) : 37 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/mistral-5-0-flash via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Flash : 37 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-23",
@@ -628,12 +632,12 @@
           "note": "Matches Mistral 5 Flash at 37 points, but at a higher $9.25 cost per task due to long Loop Transformer reasoning chains.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/glm-5-4",
-          "citationText": "Score of GLM-5.4 (Max) on the Artificial Analysis Intelligence Index (102 tok/s) : 37 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/glm-5-4 via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[GLM-5.4 : 37 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of GLM-5.4 (Max) on the Artificial Analysis Intelligence Index (102 tok/s) : 37 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/glm-5-4 via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[GLM-5.4 : 37 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-24",
@@ -648,12 +652,12 @@
           "note": "Among the top open-weight models in the 40B-150B parameter class, averaging $0.57 and 8.0 minutes per task.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-          "citationText": "Score of Mistral 5 Nano (Max) on the Artificial Analysis Intelligence Index (284 tok/s) : 34 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/mistral-5-0-nano via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Nano : 34 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of Mistral 5 Nano (Max) on the Artificial Analysis Intelligence Index (284 tok/s) : 34 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/mistral-5-0-nano via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Nano : 34 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-25",
@@ -668,12 +672,12 @@
           "note": "Average cost of $1.79 per task; surpassed by 10 points by Mistral 5 Nano and by 13 points by Mistral 5 Flash two months later.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/mistral-large-4",
-          "citationText": "Score of Mistral Large 4 on the Artificial Analysis Intelligence Index (109 tok/s) : 24 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/mistral-large-4 via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral Large 4 (Le Chonk) : 24 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of Mistral Large 4 on the Artificial Analysis Intelligence Index (109 tok/s) : 24 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/mistral-large-4 via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral Large 4 (Le Chonk) : 24 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-26",
@@ -688,12 +692,12 @@
           "note": "Matches Mistral Large 4 at 24 points with roughly 30x fewer total parameters (35B vs 1.1T) and $0.24 average cost per task.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-          "citationText": "Score of Qwen4-35B-A3B on the Artificial Analysis Intelligence Index (93 tok/s) : 24 points (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/qwen4-35b-a3b via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Qwen4-35B-A3B : 24 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Score of Qwen4-35B-A3B on the Artificial Analysis Intelligence Index (93 tok/s) : 24 points (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/qwen4-35b-a3b via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Qwen4-35B-A3B : 24 points](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         }
       ]
     },
@@ -715,12 +719,12 @@
           "note": "Yields an average cost of $0.24 per Artificial Analysis Intelligence Index task, the lowest in this late-2026 comparison.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "API pricing benchmark",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-          "citationText": "Observed serverless API pricing for Qwen4-35B-A3B: $0.06 input and $0.36 output per million tokens : $0.06 / $0.36 per 1M tokens (Artificial Analysis, checked December 28, 2026). Source : https://artificialanalysis.ai/models/qwen4-35b-a3b via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Qwen4-35B-A3B : $0.06 / $0.36 per 1M tokens](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Observed serverless API pricing for Qwen4-35B-A3B: $0.06 input and $0.36 output per million tokens : $0.06 / $0.36 per 1M tokens (Artificial Analysis, checked January 1, 2027). Source : https://artificialanalysis.ai/models/qwen4-35b-a3b via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Qwen4-35B-A3B : $0.06 / $0.36 per 1M tokens](https://www.thevibecompany.co/en/data/open-weight-models) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "ow-28",
@@ -735,12 +739,12 @@
           "note": "At 34 points on the AA index, Mistral 5 Nano averages $0.57 per task via serverless API.",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official API pricing",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Official Mistral 5 Nano preview API pricing: $0.105 input, $0.0125 cached input, and $0.30 output per million tokens : $0.105 / $0.30 per 1M tokens (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Nano : $0.105 / $0.30 per 1M tokens](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Official Mistral 5 Nano preview API pricing: $0.105 input, $0.0125 cached input, and $0.30 output per million tokens : $0.105 / $0.30 per 1M tokens (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Nano : $0.105 / $0.30 per 1M tokens](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-29",
@@ -755,12 +759,12 @@
           "note": "Peak hours run Monday to Friday (01:00-04:00 and 06:00-10:00 UTC, excluding Chinese public holidays); all other hours and weekends are billed at half price.",
           "source": "DeepSeek API Docs",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official pricing table",
           "country": "China / international",
           "url": "https://api-docs.deepseek.com/quick_start/pricing/",
-          "citationText": "Official DeepSeek-V4.1-Flash-1214 API pricing with 50% off-peak discount and $0.003 cached input : $0.15 / $0.60 (off-peak) and $0.30 / $1.20 (peak) (DeepSeek API Docs, checked December 28, 2026). Source : https://api-docs.deepseek.com/quick_start/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[DeepSeek-V4.1-Flash : $0.15 / $0.60 (off-peak) and $0.30 / $1.20 (peak)](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek API Docs, December 28, 2026)"
+          "citationText": "Official DeepSeek-V4.1-Flash-1214 API pricing with 50% off-peak discount and $0.003 cached input : $0.15 / $0.60 (off-peak) and $0.30 / $1.20 (peak) (DeepSeek API Docs, checked January 1, 2027). Source : https://api-docs.deepseek.com/quick_start/pricing/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[DeepSeek-V4.1-Flash : $0.15 / $0.60 (off-peak) and $0.30 / $1.20 (peak)](https://www.thevibecompany.co/en/data/open-weight-models) (DeepSeek API Docs, January 1, 2027)"
         },
         {
           "id": "ow-30",
@@ -775,12 +779,12 @@
           "note": "Well below Artificial Analysis's median for open-weight models over 150B parameters ($0.43 input / $1.45 output).",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official API pricing",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Official Mistral 5 Flash preview API pricing: $0.21 input, $0.025 cached input, and $0.60 output per million tokens : $0.21 / $0.60 per 1M tokens (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Flash : $0.21 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Official Mistral 5 Flash preview API pricing: $0.21 input, $0.025 cached input, and $0.60 output per million tokens : $0.21 / $0.60 per 1M tokens (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Flash : $0.21 / $0.60 per 1M tokens](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-31",
@@ -822,12 +826,12 @@
           "note": "Delivers 34 points on the Artificial Analysis index on a single server-class Hopper accelerator (H100/H200).",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official hardware specification",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
-          "citationText": "Official hardware announced by Mistral AI to self-host Mistral 5 Nano (95B / 7B active): a single NVIDIA Hopper GPU : 1 NVIDIA Hopper GPU (Mistral AI, checked December 28, 2026). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 Nano : 1 NVIDIA Hopper GPU](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, December 28, 2026)"
+          "citationText": "Official hardware announced by Mistral AI to self-host Mistral 5 Nano (95B / 7B active): a single NVIDIA Hopper GPU : 1 NVIDIA Hopper GPU (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 Nano : 1 NVIDIA Hopper GPU](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
         },
         {
           "id": "ow-33",
@@ -842,12 +846,12 @@
           "note": "Native MXFP4 quantization shipped by OpenAI enables gpt-oss-20b deployment on consumer GPUs or 16 GB workstations.",
           "source": "OpenAI",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official hardware specification",
           "country": "United States / international",
           "url": "https://openai.com/index/introducing-gpt-oss/",
-          "citationText": "Official MXFP4 memory footprint: a single 80 GB GPU for gpt-oss-120b and 16 GB for gpt-oss-20b : 80 GB (120b) / 16 GB (20b) (OpenAI, checked December 28, 2026). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : 80 GB (120b) / 16 GB (20b)](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, December 28, 2026)"
+          "citationText": "Official MXFP4 memory footprint: a single 80 GB GPU for gpt-oss-120b and 16 GB for gpt-oss-20b : 80 GB (120b) / 16 GB (20b) (OpenAI, checked January 1, 2027). Source : https://openai.com/index/introducing-gpt-oss/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[gpt-oss-120b and gpt-oss-20b : 80 GB (120b) / 16 GB (20b)](https://www.thevibecompany.co/en/data/open-weight-models) (OpenAI, January 1, 2027)"
         },
         {
           "id": "ow-34",
@@ -862,12 +866,12 @@
           "note": "With Int4 quantization, the 109-billion-parameter multimodal model fits within a single NVIDIA H100 GPU.",
           "source": "Meta AI",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "official hardware specification",
           "country": "United States / international",
           "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
-          "citationText": "Official hardware announced by Meta to run Llama 4 Scout (109B / 17B active): a single NVIDIA H100 GPU : 1 NVIDIA H100 GPU (Meta AI, checked December 28, 2026). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Llama 4 Scout : 1 NVIDIA H100 GPU](https://www.thevibecompany.co/en/data/open-weight-models) (Meta AI, December 28, 2026)"
+          "citationText": "Official hardware announced by Meta to run Llama 4 Scout (109B / 17B active): a single NVIDIA H100 GPU : 1 NVIDIA H100 GPU (Meta AI, checked January 1, 2027). Source : https://ai.meta.com/blog/llama-4-multimodal-intelligence/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Llama 4 Scout : 1 NVIDIA H100 GPU](https://www.thevibecompany.co/en/data/open-weight-models) (Meta AI, January 1, 2027)"
         }
       ]
     }
