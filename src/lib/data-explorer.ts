@@ -28,7 +28,7 @@ const PARETO_FIELDS = [
   "arcAgi2",
 ] as const;
 
-export type ExplorerRow = Pick<Stat, (typeof FIELDS)[number] | "effectiveDate" | "dateIsCapture"> &
+export type ExplorerRow = Pick<Stat, (typeof FIELDS)[number] | "effectiveDate" | "dateIsCapture" | "article"> &
   Partial<Pick<ParetoStat, (typeof PARETO_FIELDS)[number]>> & {
     chapter: string;
     /** Both citations, packed: `citation` gives them back. */
@@ -57,6 +57,7 @@ export function explorerRows(data: PublicDataset): ExplorerRow[] {
         ...(isPareto(stat) ? PARETO_FIELDS : []),
         ...(stat.effectiveDate !== undefined ? ["effectiveDate"] : []),
         ...(stat.dateIsCapture ? ["dateIsCapture"] : []),
+        ...(stat.article ? ["article"] : []),
       ];
       const dated = isDated(stat);
       const comparable =

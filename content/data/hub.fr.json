@@ -12,7 +12,7 @@
       "description": "Comparez les tarifs API, les abonnements individuels et les offres pour les équipes.",
       "status": "live",
       "url": "/fr/data/prix-modeles-ia",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -21,7 +21,7 @@
       "description": "Quels modèles réussissent le mieux les tests de raisonnement et de code ?",
       "status": "live",
       "url": "/fr/data/benchmarks-modeles-ia",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -30,7 +30,7 @@
       "description": "Comparez les outils qui écrivent, testent et relisent le code.",
       "status": "live",
       "url": "/fr/data/coding-agents",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -39,7 +39,7 @@
       "description": "Quels modèles offrent le meilleur score pour un budget donné ?",
       "status": "live",
       "url": "/fr/data/prix-intelligence-ia",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -48,7 +48,7 @@
       "description": "Suivez les sorties, la cadence des versions et les fenêtres de contexte.",
       "status": "live",
       "url": "/fr/data/sorties-modeles-ia",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -57,7 +57,7 @@
       "description": "Comparez les licences, les paramètres et les scores des modèles à poids ouverts.",
       "status": "live",
       "url": "/fr/data/modeles-open-weight",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "models"
     },
     {
@@ -66,7 +66,7 @@
       "description": "Comparez les usages en France, en Europe et dans le monde.",
       "status": "live",
       "url": "/fr/data/adoption-ia-entreprise",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "enterprise"
     },
     {
@@ -75,7 +75,7 @@
       "description": "Explorez les capacités de calcul, les investissements et les échéances de l’AI Act.",
       "status": "live",
       "url": "/fr/data/ia-souveraine",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "enterprise"
     },
     {
@@ -84,7 +84,7 @@
       "description": "Examinez les budgets, les postes de dépense et les délais de retour sur investissement.",
       "status": "live",
       "url": "/fr/data/cout-projet-ia",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2027-01-01",
       "topic": "enterprise"
     }
   ]

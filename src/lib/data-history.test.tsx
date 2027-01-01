@@ -147,15 +147,41 @@ describe("the spreadsheets of the history", () => {
   test("say of an archived price that its day is the one of the capture", async () => {
     const csv = file(PRICES, "history.csv");
     const archived = parseCsv(csv).filter(({ source_url }) =>
-      /^https:\/\/(archive\.ph|arquivo\.pt)\//.test(source_url),
+      /^https:\/\/(archive\.ph|arquivo\.pt|web\.archive\.org)\//.test(source_url),
     );
     expect(archived.length).toBeGreaterThan(0);
+    // Later captures used in place of dead or changed official pages keep the original dates.
+    const laterCaptures: Record<string, [string, string]> = {
+      "prix-hist-47": ["2024-12-22", "2024-12-12"],
+      "prix-hist-49": ["2026-03-25", ""],
+      "prix-hist-50": ["2026-03-25", ""],
+      "prix-hist-51": ["2026-03-25", "2025-07-11"],
+      "prix-hist-53": ["2026-04-13", "2025-06-16"],
+      "prix-hist-54": ["2025-12-29", "2025-10-27"],
+    };
+    const lines = parseCsv(csv);
+    for (const [id, [captureDay, effective]] of Object.entries(laterCaptures)) {
+      const line = lines.find((one) => one.id === id)!;
+      expect(line.effective_date).toBe(effective);
+      expect(line.source_url.replace(/\D/g, "")).toContain(captureDay.replaceAll("-", ""));
+      expect(line.source_type).toMatch(/^capture archivée/);
+      expect(line.note_fr).toContain("capture archivée");
+      expect(line.note_en).toContain("archived capture");
+    }
     for (const locale of locales) {
       const fr = locale === "fr";
       const words = capture(fr);
       const data = dataset(PRICES, locale);
       const flagged = rows(data).filter((s) => s.dateIsCapture);
-      expect(flagged.map(({ id }) => id).toSorted()).toEqual(archived.map(({ id }) => id).toSorted());
+      expect(flagged.map(({ id }) => id).toSorted()).toEqual(
+        archived.filter(({ id }) => !(id in laterCaptures)).map(({ id }) => id).toSorted(),
+      );
+      for (const [id, [, effective]] of Object.entries(laterCaptures)) {
+        const row = rows(data).find((s) => s.id === id)!;
+        expect(row.url).toBe(lines.find((one) => one.id === id)!.source_url);
+        expect(row.effectiveDate).toBe(effective || null);
+        expect(row.citationText).toContain(row.url);
+      }
       const page = render(body(data.slug, locale), locale);
       const [chart, explorer] = [band(page, "historique-prix-api"), band(page, "explorer")];
       const markdown = await (

@@ -1885,6 +1885,15 @@
 .dh-bill .dh-rows-list {
   transition: none;
 }
+@media (min-width: 768px) {
+  /* Words in place of a bar: beside the narrowest track they take two lines, and the gap. */
+  .dh-bill .dh-track small {
+    position: absolute;
+    inset: 50% -1.25rem auto 0;
+    line-height: 1.2;
+    translate: 0 -50%;
+  }
+}
 
 /* Figures set large inside a plate */
 .dh-bigs {

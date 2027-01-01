@@ -73,6 +73,8 @@ type Anchor = {
   r?: number;
   /** Shown even over lines or lone marks, when no side is free. */
   must?: boolean;
+  /** Where its own name can stand, when something else hangs beside its mark. */
+  sides?: Side[];
 };
 /** What it costs a name to cover a mark, a line being 1. */
 const MARK = 4;
@@ -133,8 +135,8 @@ export function placeLabels(
     if (drawn.length === 1) block(drawn[0], drawn[0].r ?? mark ?? 7, MARK);
     for (let i = 1; i < drawn.length; i++) {
       const [a, b] = [drawn[i - 1], drawn[i]];
-      for (let k = 1; k < 24; k++)
-        block({ x: a.x + ((b.x - a.x) * k) / 24, y: a.y + ((b.y - a.y) * k) / 24 }, clear, 1);
+      for (let k = 1; k < 96; k++)
+        block({ x: a.x + ((b.x - a.x) * k) / 96, y: a.y + ((b.y - a.y) * k) / 96 }, clear, 1);
     }
   });
   const placed: Record<string, Side> = {};
@@ -158,7 +160,7 @@ export function placeLabels(
       ne: [corner, p.cy - corner - line, corner + w, p.cy - corner],
       sw: [-corner - w, p.cy + corner, -corner, p.cy + corner + line],
     };
-    const inside = sides.filter((side) => {
+    const inside = (p.sides ?? sides).filter((side) => {
       const [from, top, to, bottom] = boxes[side];
       // One that slides never leaves by the right.
       const slides = slide && (side === "n" || side === "s");

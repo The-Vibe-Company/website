@@ -134,6 +134,17 @@ describe("layouts", () => {
     expect(Object.keys(placeLabels(stack, box)).length).toBeLessThan(7);
   });
 
+  test("a name keeps to the sides its own mark leaves it, even to cross a line", () => {
+    const box = { width: 300, height: 200 };
+    const point = { id: "a", x: 50, y: 50, text: "Model" };
+    const line = [{ x: 0, y: 50 }, { x: 100, y: 50 }];
+    expect(placeLabels([{ ...point, sides: ["w", "s"] }], box)).toEqual({ a: "w" });
+    expect(placeLabels([{ ...point, sides: ["w"] }], { ...box, others: [line] })).toEqual({});
+    const shown = [{ ...point, sides: ["w" as const], must: true }, { ...point, id: "b", y: 20 }];
+    // Its neighbour has all of them.
+    expect(placeLabels(shown, { ...box, others: [line] })).toEqual({ a: "w", b: "e" });
+  });
+
   test("a mark hidden beside the one a name belongs to is in its way, on a plot that can widen", () => {
     const point = { id: "a", x: 50, y: 50, text: "Model" };
     // They are 4.5px apart here: twice that on a plot twice as wide, under the name.

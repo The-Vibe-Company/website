@@ -5,9 +5,9 @@
   "hub": "/en/data",
   "title": "AI model benchmarks: leaderboards and scores compared",
   "seoTitle": "AI Model Benchmarks 2026: Scores and Leaderboards",
-  "seoDescription": "AI model benchmarks in December 2026: Artificial Analysis index, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI and scores published by the labs. Checked sources.",
-  "intro": "This page gathers benchmark scores for the main AI models, checked on December 28, 2026 on the independent leaderboards of Artificial Analysis, ARC Prize and Scale Labs, and in the official announcements of Anthropic, OpenAI and Google. Each score states the evaluator, the benchmark, the effort setting when published, and its source. The same model can get different scores depending on the evaluator and the effort level, so scores are comparable within the same benchmark and the same evaluator.",
-  "verifiedBadge": "Checked on December 28, 2026, 40 scores from 16 source pages",
+  "seoDescription": "AI model benchmarks in {month}: Artificial Analysis index, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI and scores published by the labs. Checked sources.",
+  "intro": "This page gathers benchmark scores for the main AI models, checked on {days} on the independent leaderboards of Artificial Analysis, ARC Prize and Scale Labs, and in the official announcements of Anthropic, OpenAI and Google. Each score states the evaluator, the benchmark, the effort setting when published, and its source. The same model can get different scores depending on the evaluator and the effort level, so scores are comparable within the same benchmark and the same evaluator.",
+  "verifiedBadge": "Checked on January 1, 2027, 40 scores from 16 source pages",
   "top6": [
     "bench-01",
     "bench-03",
@@ -45,6 +45,10 @@
       "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Monthly review: 40 figures checked against primary sources on January 1, 2027."
+      },
       {
         "date": "2026-12-28",
         "change": "First publication: 40 scores checked on 16 source pages."
@@ -137,7 +141,7 @@
       }
     ]
   },
-  "version": "2026-12-28",
+  "version": "2027-01-01",
   "chapters": [
     {
       "id": "indice-general",
@@ -157,12 +161,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
-          "citationText": "Claude Opus 5.6 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration: 65 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 65 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration: 65 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 65 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-02",
@@ -177,12 +181,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
-          "citationText": "Claude Fable 5.2 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration: 62 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-fable-5-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Fable 5.2: 62 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Fable 5.2 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration: 62 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-fable-5-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Fable 5.2: 62 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-03",
@@ -197,12 +201,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-          "citationText": "GPT-6.3 Astra score on the Artificial Analysis Intelligence Index, Max configuration: 61 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 61 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra score on the Artificial Analysis Intelligence Index, Max configuration: 61 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 61 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-04",
@@ -217,12 +221,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-4-neon",
-          "citationText": "Gemini 4 Neon score on the Artificial Analysis Intelligence Index, Xhigh configuration: 59 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-4-neon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Neon: 59 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini 4 Neon score on the Artificial Analysis Intelligence Index, Xhigh configuration: 59 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-4-neon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Neon: 59 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-05",
@@ -237,12 +241,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
-          "citationText": "Claude Sonnet 5.6 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration: 59 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Sonnet 5.6: 59 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Sonnet 5.6 score on the Artificial Analysis Intelligence Index, Max, Default Fallback configuration: 59 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Sonnet 5.6: 59 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-06",
@@ -257,12 +261,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
-          "citationText": "Gemini 4 Carbon score on the Artificial Analysis Intelligence Index, High configuration: 55 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-4-carbon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Carbon: 55 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini 4 Carbon score on the Artificial Analysis Intelligence Index, High configuration: 55 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-4-carbon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Carbon: 55 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-07",
@@ -277,12 +281,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-helium",
-          "citationText": "Gemini Helium score on the Artificial Analysis Intelligence Index, Xhigh configuration: 55 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-helium via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini Helium: 55 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini Helium score on the Artificial Analysis Intelligence Index, Xhigh configuration: 55 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-helium via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini Helium: 55 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-08",
@@ -297,12 +301,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-          "citationText": "GPT-6.2 Sol score on the Artificial Analysis Intelligence Index, Max configuration: 54 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gpt-6-2-sol via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.2 Sol: 54 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "GPT-6.2 Sol score on the Artificial Analysis Intelligence Index, Max configuration: 54 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gpt-6-2-sol via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.2 Sol: 54 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-09",
@@ -317,12 +321,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-          "citationText": "DeepSeek V4.1 Flash 1214 score on the Artificial Analysis Intelligence Index, Max configuration: 40 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/deepseek-v4-1-flash via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[DeepSeek V4.1 Flash 1214: 40 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "DeepSeek V4.1 Flash 1214 score on the Artificial Analysis Intelligence Index, Max configuration: 40 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/deepseek-v4-1-flash via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[DeepSeek V4.1 Flash 1214: 40 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-10",
@@ -337,12 +341,12 @@
           "note": "Composite Artificial Analysis Intelligence Index v5.1.1 (9 evaluations: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics, Terminal-Bench-Science 0.1).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "9 aggregated evaluations",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
-          "citationText": "Mistral 5 Flash score on the Artificial Analysis Intelligence Index, Max configuration: 37 points (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/mistral-5-0-flash via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Mistral 5 Flash: 37 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Mistral 5 Flash score on the Artificial Analysis Intelligence Index, Max configuration: 37 points (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/mistral-5-0-flash via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Mistral 5 Flash: 37 points](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         }
       ]
     },
@@ -364,12 +368,12 @@
           "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
-          "citationText": "Claude Fable 5.2 accuracy on HLE-Diamond, measured by Artificial Analysis, Max, Default Fallback configuration: 80.2% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-fable-5-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Fable 5.2: 80.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Fable 5.2 accuracy on HLE-Diamond, measured by Artificial Analysis, Max, Default Fallback configuration: 80.2% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-fable-5-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Fable 5.2: 80.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-12",
@@ -384,12 +388,12 @@
           "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
-          "citationText": "Claude Opus 5.6 accuracy on HLE-Diamond, measured by Artificial Analysis, Max, Default Fallback configuration: 75.9% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 75.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 accuracy on HLE-Diamond, measured by Artificial Analysis, Max, Default Fallback configuration: 75.9% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 75.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-13",
@@ -404,12 +408,12 @@
           "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-          "citationText": "GPT-6.3 Astra accuracy on HLE-Diamond, measured by Artificial Analysis, Max configuration: 73.9% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 73.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra accuracy on HLE-Diamond, measured by Artificial Analysis, Max configuration: 73.9% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 73.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-14",
@@ -424,12 +428,12 @@
           "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-4-neon",
-          "citationText": "Gemini 4 Neon accuracy on HLE-Diamond, measured by Artificial Analysis, Xhigh configuration: 71.3% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-4-neon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Neon: 71.3%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini 4 Neon accuracy on HLE-Diamond, measured by Artificial Analysis, Xhigh configuration: 71.3% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-4-neon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Neon: 71.3%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-15",
@@ -444,12 +448,12 @@
           "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
-          "citationText": "Gemini 4 Carbon accuracy on HLE-Diamond, measured by Artificial Analysis, High configuration: 69.1% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-4-carbon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Carbon: 69.1%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini 4 Carbon accuracy on HLE-Diamond, measured by Artificial Analysis, High configuration: 69.1% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-4-carbon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Carbon: 69.1%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-16",
@@ -464,12 +468,12 @@
           "note": "HLE-Diamond: 1,000 questions drawn from Humanity's Last Exam, 500 reasoning and 500 knowledge, pass@1.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
-          "citationText": "Claude Sonnet 5.6 accuracy on HLE-Diamond, measured by Artificial Analysis, Max, Default Fallback configuration: 65.7% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Sonnet 5.6: 65.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Sonnet 5.6 accuracy on HLE-Diamond, measured by Artificial Analysis, Max, Default Fallback configuration: 65.7% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Sonnet 5.6: 65.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-17",
@@ -484,12 +488,12 @@
           "note": "Scale Labs (SEAL) leaderboard, Full view, high effort. Different protocol from Artificial Analysis, so scores are not comparable across evaluators.",
           "source": "Scale Labs",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://labs.scale.com/leaderboard/hle-diamond?tab=full",
-          "citationText": "Claude Fable 5.2 accuracy on HLE-Diamond, measured by Scale Labs, high effort, rank 1: 72.40% (Scale Labs, checked December 28, 2026). Source: https://labs.scale.com/leaderboard/hle-diamond?tab=full via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Fable 5.2: 72.40%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Scale Labs, December 28, 2026)"
+          "citationText": "Claude Fable 5.2 accuracy on HLE-Diamond, measured by Scale Labs, high effort, rank 1: 72.40% (Scale Labs, checked January 1, 2027). Source: https://labs.scale.com/leaderboard/hle-diamond?tab=full via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Fable 5.2: 72.40%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Scale Labs, January 1, 2027)"
         },
         {
           "id": "bench-18",
@@ -504,12 +508,12 @@
           "note": "Scale Labs (SEAL) leaderboard, Full view, high effort. Different protocol from Artificial Analysis, so scores are not comparable across evaluators.",
           "source": "Scale Labs",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "1,000 questions",
           "country": "international",
           "url": "https://labs.scale.com/leaderboard/hle-diamond?tab=full",
-          "citationText": "Claude Opus 5.6 accuracy on HLE-Diamond, measured by Scale Labs, high effort, rank 2: 69.00% (Scale Labs, checked December 28, 2026). Source: https://labs.scale.com/leaderboard/hle-diamond?tab=full via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 69.00%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Scale Labs, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 accuracy on HLE-Diamond, measured by Scale Labs, high effort, rank 2: 69.00% (Scale Labs, checked January 1, 2027). Source: https://labs.scale.com/leaderboard/hle-diamond?tab=full via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 69.00%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Scale Labs, January 1, 2027)"
         }
       ]
     },
@@ -531,12 +535,12 @@
           "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "66 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
-          "citationText": "Claude Opus 5.6 score on Terminal-Bench 4.1, measured by Artificial Analysis, Max, Default Fallback configuration: 73.7% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 73.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 score on Terminal-Bench 4.1, measured by Artificial Analysis, Max, Default Fallback configuration: 73.7% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 73.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-20",
@@ -551,12 +555,12 @@
           "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "66 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-          "citationText": "Kimi K3.1 Pro score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration: 69.2% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Kimi K3.1 Pro: 69.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Kimi K3.1 Pro score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration: 69.2% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/kimi-k3-1-pro via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Kimi K3.1 Pro: 69.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-21",
@@ -571,12 +575,12 @@
           "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "66 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
-          "citationText": "Gemini 4 Carbon score on Terminal-Bench 4.1, measured by Artificial Analysis, High configuration: 66.7% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-4-carbon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Carbon: 66.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini 4 Carbon score on Terminal-Bench 4.1, measured by Artificial Analysis, High configuration: 66.7% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-4-carbon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Carbon: 66.7%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-22",
@@ -591,12 +595,12 @@
           "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "66 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-          "citationText": "GPT-6.3 Astra score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration: 66.2% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 66.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra score on Terminal-Bench 4.1, measured by Artificial Analysis, Max configuration: 66.2% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 66.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-23",
@@ -611,12 +615,12 @@
           "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "66 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gemini-4-neon",
-          "citationText": "Gemini 4 Neon score on Terminal-Bench 4.1, measured by Artificial Analysis, Xhigh configuration: 65.2% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gemini-4-neon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Neon: 65.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Gemini 4 Neon score on Terminal-Bench 4.1, measured by Artificial Analysis, Xhigh configuration: 65.2% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gemini-4-neon via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Neon: 65.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-24",
@@ -631,12 +635,12 @@
           "note": "Terminal-Bench 4.1: 66 terminal tasks (software, machine learning, science, operations, security), the same tasks as version 4.0 with updated verifiers.",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "66 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
-          "citationText": "Claude Sonnet 5.6 score on Terminal-Bench 4.1, measured by Artificial Analysis, Max, Default Fallback configuration: 62.6% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Sonnet 5.6: 62.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Sonnet 5.6 score on Terminal-Bench 4.1, measured by Artificial Analysis, Max, Default Fallback configuration: 62.6% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Sonnet 5.6: 62.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-25",
@@ -651,12 +655,12 @@
           "note": "FrontierCode-AA 2.0: Artificial Analysis implementation of Cognition's software engineering task benchmark (132 tasks in the Coding Agent Index).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "132 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
-          "citationText": "Claude Opus 5.6 score on FrontierCode-AA 2.0, measured by Artificial Analysis, Max, Default Fallback configuration: 50.9% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 50.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 score on FrontierCode-AA 2.0, measured by Artificial Analysis, Max, Default Fallback configuration: 50.9% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-opus-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 50.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-26",
@@ -671,12 +675,12 @@
           "note": "FrontierCode-AA 2.0: Artificial Analysis implementation of Cognition's software engineering task benchmark (132 tasks in the Coding Agent Index).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "132 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
-          "citationText": "Claude Fable 5.2 score on FrontierCode-AA 2.0, measured by Artificial Analysis, Max, Default Fallback configuration: 48.8% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/claude-fable-5-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Fable 5.2: 48.8%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "Claude Fable 5.2 score on FrontierCode-AA 2.0, measured by Artificial Analysis, Max, Default Fallback configuration: 48.8% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/claude-fable-5-2 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Fable 5.2: 48.8%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         },
         {
           "id": "bench-27",
@@ -691,12 +695,12 @@
           "note": "FrontierCode-AA 2.0: Artificial Analysis implementation of Cognition's software engineering task benchmark (132 tasks in the Coding Agent Index).",
           "source": "Artificial Analysis",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "132 tasks",
           "country": "international",
           "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-          "citationText": "GPT-6.3 Astra score on FrontierCode-AA 2.0, measured by Artificial Analysis, Max configuration: 48.4% (Artificial Analysis, checked December 28, 2026). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 48.4%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra score on FrontierCode-AA 2.0, measured by Artificial Analysis, Max configuration: 48.4% (Artificial Analysis, checked January 1, 2027). Source: https://artificialanalysis.ai/models/gpt-6-3-astra via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 48.4%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Artificial Analysis, January 1, 2027)"
         }
       ]
     },
@@ -718,12 +722,12 @@
           "note": "\"best result per benchmark\" row of the verified ARC Prize leaderboard. Max effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-2 Semi-Private evaluation set",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "GPT-6.3 Astra best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 95.8% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 95.8%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 95.8% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 95.8%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         },
         {
           "id": "bench-29",
@@ -738,12 +742,12 @@
           "note": "\"best result per benchmark\" row of the verified ARC Prize leaderboard. Max effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-2 Semi-Private evaluation set",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "Claude Opus 5.6 best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 95.4% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 95.4%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 95.4% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 95.4%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         },
         {
           "id": "bench-30",
@@ -758,12 +762,12 @@
           "note": "\"best result per benchmark\" row of the verified ARC Prize leaderboard. Medium effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-2 Semi-Private evaluation set",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "Gemini 4 Carbon best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 94.2% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Carbon: 94.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "Gemini 4 Carbon best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 94.2% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Carbon: 94.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         },
         {
           "id": "bench-31",
@@ -778,12 +782,12 @@
           "note": "\"best result per benchmark\" row of the verified ARC Prize leaderboard. XHigh effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-2 Semi-Private evaluation set",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "Claude Fable 5.2 best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 93.8% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Fable 5.2: 93.8%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "Claude Fable 5.2 best score on ARC-AGI-2 (Semi-Private set), ARC Prize leaderboard: 93.8% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Fable 5.2: 93.8%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         },
         {
           "id": "bench-32",
@@ -798,12 +802,12 @@
           "note": "ARC-AGI-3 Standard: the model plays games and writes notes between moves. XHigh effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-3 Semi-Private games",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "Claude Opus 5.6 score on ARC-AGI-3 Standard (Semi-Private set), ARC Prize leaderboard, rank 1: 86.6% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 86.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 score on ARC-AGI-3 Standard (Semi-Private set), ARC Prize leaderboard, rank 1: 86.6% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 86.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         },
         {
           "id": "bench-33",
@@ -818,12 +822,12 @@
           "note": "ARC-AGI-3 Standard: the model plays games and writes notes between moves. Max effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-3 Semi-Private games",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "GPT-6.3 Astra score on ARC-AGI-3 Standard (Semi-Private set), ARC Prize leaderboard, rank 2: 83.0% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 83.0%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra score on ARC-AGI-3 Standard (Semi-Private set), ARC Prize leaderboard, rank 2: 83.0% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 83.0%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         },
         {
           "id": "bench-34",
@@ -838,12 +842,12 @@
           "note": "ARC-AGI-3 Standard: the model plays games and writes notes between moves. XHigh effort according to the page data.",
           "source": "ARC Prize",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "ARC-AGI-3 Semi-Private games",
           "country": "international",
           "url": "https://arcprize.org/leaderboard",
-          "citationText": "Claude Fable 5.2 score on ARC-AGI-3 Standard (Semi-Private set), ARC Prize leaderboard, rank 3: 81.2% (ARC Prize, checked December 28, 2026). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Fable 5.2: 81.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, December 28, 2026)"
+          "citationText": "Claude Fable 5.2 score on ARC-AGI-3 Standard (Semi-Private set), ARC Prize leaderboard, rank 3: 81.2% (ARC Prize, checked January 1, 2027). Source: https://arcprize.org/leaderboard via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Fable 5.2: 81.2%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (ARC Prize, January 1, 2027)"
         }
       ]
     },
@@ -865,12 +869,12 @@
           "note": "Table in the December 21, 2026 announcement. Unless otherwise noted, scores are at each model's highest effort setting.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not stated",
           "country": "international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "citationText": "Claude Opus 5.6 score on Terminal-Bench 4.1, published by Anthropic: 73.0% (Anthropic, checked December 28, 2026). Source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 73.0%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 score on Terminal-Bench 4.1, published by Anthropic: 73.0% (Anthropic, checked January 1, 2027). Source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 73.0%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Anthropic, January 1, 2027)"
         },
         {
           "id": "bench-36",
@@ -885,12 +889,12 @@
           "note": "Table in the December 21, 2026 announcement. Unless otherwise noted, scores are at each model's highest effort setting.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not stated",
           "country": "international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "citationText": "Claude Sonnet 5.6 score on Terminal-Bench 4.1, published by Anthropic: 67.9% (Anthropic, checked December 28, 2026). Source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Sonnet 5.6: 67.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Sonnet 5.6 score on Terminal-Bench 4.1, published by Anthropic: 67.9% (Anthropic, checked January 1, 2027). Source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Sonnet 5.6: 67.9%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Anthropic, January 1, 2027)"
         },
         {
           "id": "bench-37",
@@ -905,12 +909,12 @@
           "note": "Table in the December 21, 2026 announcement, \"Xhigh effort\" noted under the score.",
           "source": "Anthropic",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not stated",
           "country": "international",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "citationText": "Claude Opus 5.6 score on FrontierCode 2.0 Main, published by Anthropic, Xhigh effort: 57.6% (Anthropic, checked December 28, 2026). Source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Claude Opus 5.6: 57.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Anthropic, December 28, 2026)"
+          "citationText": "Claude Opus 5.6 score on FrontierCode 2.0 Main, published by Anthropic, Xhigh effort: 57.6% (Anthropic, checked January 1, 2027). Source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Claude Opus 5.6: 57.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Anthropic, January 1, 2027)"
         },
         {
           "id": "bench-38",
@@ -925,12 +929,12 @@
           "note": "Table in the GPT-6.3 Astra announcement. The effort level of the main table is not stated.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not stated",
           "country": "international",
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-          "citationText": "GPT-6.3 Astra score on Terminal-Bench 4.1, published by OpenAI: 67.3% (OpenAI, checked December 28, 2026). Source: https://openai.com/index/introducing-gpt-6-3-astra/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 67.3%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra score on Terminal-Bench 4.1, published by OpenAI: 67.3% (OpenAI, checked January 1, 2027). Source: https://openai.com/index/introducing-gpt-6-3-astra/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 67.3%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (OpenAI, January 1, 2027)"
         },
         {
           "id": "bench-39",
@@ -945,12 +949,12 @@
           "note": "Vals AI benchmark measuring how well models rewrite programs in another language without changing their behavior. OpenAI describes it as a new high.",
           "source": "OpenAI",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not stated",
           "country": "international",
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-          "citationText": "GPT-6.3 Astra score on Vals Code Migration v1.1, published by OpenAI: 89.6% (OpenAI, checked December 28, 2026). Source: https://openai.com/index/introducing-gpt-6-3-astra/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[GPT-6.3 Astra: 89.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (OpenAI, December 28, 2026)"
+          "citationText": "GPT-6.3 Astra score on Vals Code Migration v1.1, published by OpenAI: 89.6% (OpenAI, checked January 1, 2027). Source: https://openai.com/index/introducing-gpt-6-3-astra/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[GPT-6.3 Astra: 89.6%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (OpenAI, January 1, 2027)"
         },
         {
           "id": "bench-40",
@@ -965,12 +969,12 @@
           "note": "Announcement of November 18, 2026, updated November 23, 2026. Google presents this score as best in class.",
           "source": "Google",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "not stated",
           "country": "international",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-          "citationText": "Gemini 4 Neon score on HLE-Diamond, published by Google: 71.3% (Google, checked December 28, 2026). Source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
-          "citationMarkdown": "[Gemini 4 Neon: 71.3%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Google, December 28, 2026)"
+          "citationText": "Gemini 4 Neon score on HLE-Diamond, published by Google: 71.3% (Google, checked January 1, 2027). Source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ via The Vibe Company, https://www.thevibecompany.co/en/data/ai-model-benchmarks",
+          "citationMarkdown": "[Gemini 4 Neon: 71.3%](https://www.thevibecompany.co/en/data/ai-model-benchmarks) (Google, January 1, 2027)"
         }
       ]
     }

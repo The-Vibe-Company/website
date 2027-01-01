@@ -1,4 +1,5 @@
 import { axis, fromZero } from "@/lib/data-axis";
+import { inWords } from "@/lib/data-format";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
@@ -136,12 +137,15 @@ export function codingAgents(r: Reader): Section[] {
     };
   });
 
+  const mixedTeamCurrency =
+    new Set(r.rows("prix-equipes").map((s) => r.money(s.id).currency)).size > 1;
   const seat = (id: string, rate: number, name = r.row(id).model.replace(/ \(.*\)$/, "")) => ({
     id: id + name,
     name,
     sub: t(`${r.paid(id, rate)} par personne`, `${r.paid(id, rate)} per person`),
     shape: r.shape(r.row(id).provider),
     rate,
+    ...(mixedTeamCurrency ? { currency: r.money(id) } : {}),
   });
   /** A seat sold at several levels counts at the first one. */
   const firstSeat = (id: string) => ({
@@ -313,7 +317,7 @@ export function codingAgents(r: Reader): Section[] {
               ids={["coding-40", "coding-12", "coding-13"]}
               why={t(
                 "ChatGPT Free et la première offre de Google Antigravity sont gratuits, et JetBrains facture à l’année : ces prix ne se placent pas sur une échelle d’offres payantes au mois.",
-                "ChatGPT Free and the first tier of Google Antigravity cost nothing, and JetBrains bills by the year and in euros: these prices have no place on a scale of paid monthly plans.",
+                `ChatGPT Free and the first tier of Google Antigravity cost nothing, and JetBrains bills by the year, ${inWords(r.currency("coding-12", "coding-13"), false)}: these prices have no place on a scale of paid monthly plans.`,
               )}
             />
           </Fig>
@@ -386,7 +390,7 @@ export function codingAgents(r: Reader): Section[] {
           >
             <Scenario
               fr={r.fr}
-              unit={{ currency: r.currency(...r.rows("prix-equipes")) }}
+              unit={{ currency: mixedTeamCurrency ? r.currency("coding-14") : r.currency(...r.rows("prix-equipes")) }}
               after={t("/ mois", "/ month")}
               dial={{
                 label: t("Personnes à équiper", "People to equip"),

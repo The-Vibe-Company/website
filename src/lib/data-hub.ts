@@ -22,6 +22,7 @@ import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import { dayWords } from "./data-format";
+import { fill } from "./data-prose";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -49,6 +50,8 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & Archive & {
   dateIsCapture?: boolean;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
+  /** Our article about the model, linked from its row in the explorer. */
+  article?: { url: string; label: string };
 };
 export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
   stats: Stat[];
@@ -110,8 +113,26 @@ function withArchives(data: Dataset): Dataset {
   };
 }
 
+/**
+ * A file as it is published: where its introduction, its meta description or a chapter
+ * holds a word in place of a count or a reading day, the rows give it.
+ */
+export function told(file: Dataset): Dataset {
+  const fr = file.locale === "fr";
+  const rows = file.chapters.flatMap(({ stats }) => stats);
+  return {
+    ...file,
+    seoDescription: fill(file.seoDescription, rows, fr),
+    intro: fill(file.intro, rows, fr),
+    chapters: file.chapters.map((chapter) => ({
+      ...chapter,
+      description: fill(chapter.description, chapter.stats, fr),
+    })),
+  };
+}
+
 export const DATASETS: typeof originals = Object.fromEntries(
-  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: withArchives(fr), en: withArchives(en) }]),
+  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: withArchives(told(fr)), en: withArchives(told(en)) }]),
 );
 
 export function dataFor(locale: string) {

@@ -5,9 +5,9 @@
   "hub": "/fr/data",
   "title": "IA souveraine en France et en Europe : calcul, investissements, AI Act et SecNumCloud",
   "seoTitle": "IA souveraine 2026 : calcul, InvestAI, AI Act, SecNumCloud",
-  "seoDescription": "30 chiffres vérifiés sur l'IA souveraine en Europe : EuroHPC, Jean Zay 4, InvestAI 200 Md€, Sommet IA 109 Md€, calendrier AI Act et 32 offres SecNumCloud.",
-  "intro": "Cette page rassemble 30 données officielles vérifiées le 28 décembre 2026 sur l'écosystème de l'IA souveraine en France et dans l'Union européenne : supercalculateurs exascale et AI Factories, engagements publics et privés (InvestAI, Sommet IA Paris, France 2030), calendrier et sanctions de l'AI Act, qualifications SecNumCloud de l'ANSSI et bilan de la CNIL.",
-  "verifiedBadge": "Vérifié le 28 décembre 2026, 17 sources primaires",
+  "seoDescription": "{count} chiffres vérifiés sur l'IA souveraine en Europe : EuroHPC, Jean Zay 4, InvestAI 200 Md€, Sommet IA 109 Md€, calendrier AI Act et 32 offres SecNumCloud.",
+  "intro": "Cette page rassemble {count} données officielles vérifiées {days} sur l'écosystème de l'IA souveraine en France et dans l'Union européenne : supercalculateurs exascale et AI Factories, engagements publics et privés (InvestAI, Sommet IA Paris, France 2030), calendrier et sanctions de l'AI Act, qualifications SecNumCloud de l'ANSSI et bilan de la CNIL.",
+  "verifiedBadge": "Vérifié le 1er janvier 2027, 17 sources primaires",
   "top6": [
     "souv-01",
     "souv-02",
@@ -45,6 +45,10 @@
       "https://www.insee.fr/fr/statistiques/9025878"
     ],
     "changelog": [
+      {
+        "date": "2027-01-01",
+        "change": "Revue mensuelle : 30 chiffres vérifiés sur les sources primaires le 1er janvier 2027."
+      },
       {
         "date": "2026-12-28",
         "change": "Première publication : 30 chiffres vérifiés sur 17 sources primaires."
@@ -107,7 +111,7 @@
       }
     ]
   },
-  "version": "2026-12-28",
+  "version": "2027-01-01",
   "chapters": [
     {
       "id": "supercalculateurs-calcul",
@@ -127,12 +131,12 @@
           "note": "Installé au Jülich Supercomputing Centre (Allemagne), ouvert aux chercheurs, entreprises et administrations européennes via EuroHPC JU.",
           "source": "EuroHPC JU",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "communiqué officiel d'inauguration EuroHPC JU",
           "country": "Allemagne / Union européenne",
           "url": "https://www.eurohpc-ju.europa.eu/jupiter-launching-europes-exascale-era-2025-09-05_en",
-          "citationText": "JUPITER (Jülich, Allemagne) : 1 ExaFLOP/s (1er exascale européen) (EuroHPC JU, relevé du 28 décembre 2026). Source : https://www.eurohpc-ju.europa.eu/jupiter-launching-europes-exascale-era-2025-09-05_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[JUPITER (Jülich, Allemagne) : 1 ExaFLOP/s (1er exascale européen)](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 28 décembre 2026)"
+          "citationText": "JUPITER (Jülich, Allemagne) : 1 ExaFLOP/s (1er exascale européen) (EuroHPC JU, relevé du 1er janvier 2027). Source : https://www.eurohpc-ju.europa.eu/jupiter-launching-europes-exascale-era-2025-09-05_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[JUPITER (Jülich, Allemagne) : 1 ExaFLOP/s (1er exascale européen)](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 1er janvier 2027)"
         },
         {
           "id": "souv-02",
@@ -147,12 +151,12 @@
           "note": "Contrat signé avec Eviden le 18 novembre 2025 (50 % EuroHPC JU / DEP, 50 % consortium Jules Verne : France, Pays-Bas, Grèce). Installation prévue à partir de 2026 au TGCC (Bruyères-le-Châtel).",
           "source": "EuroHPC JU",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "communiqué officiel de signature du contrat",
           "country": "France / Union européenne",
           "url": "https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en",
-          "citationText": "Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen) (EuroHPC JU, relevé du 28 décembre 2026). Source : https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen)](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 28 décembre 2026)"
+          "citationText": "Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen) (EuroHPC JU, relevé du 1er janvier 2027). Source : https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen)](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 1er janvier 2027)"
         },
         {
           "id": "souv-03",
@@ -167,12 +171,12 @@
           "note": "Extension acquise par GENCI auprès d'Eviden et opérée par l'IDRIS (CNRS), multipliant par 4 les ressources scientifiques françaises en IA.",
           "source": "GENCI",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "communiqué officiel d'inauguration Jean Zay 4",
           "country": "France",
           "url": "https://www.genci.fr/actualites/supercalculateur-jean-zay-la-france-demultiplie-sa-puissance-de-calcul-et-dia-au-service",
-          "citationText": "Jean Zay 4 (IDRIS, France) : 125,9 pétaflops et 100 pétaoctets (GENCI, relevé du 28 décembre 2026). Source : https://www.genci.fr/actualites/supercalculateur-jean-zay-la-france-demultiplie-sa-puissance-de-calcul-et-dia-au-service via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Jean Zay 4 (IDRIS, France) : 125,9 pétaflops et 100 pétaoctets](https://www.thevibecompany.co/fr/data/ia-souveraine) (GENCI, 28 décembre 2026)"
+          "citationText": "Jean Zay 4 (IDRIS, France) : 125,9 pétaflops et 100 pétaoctets (GENCI, relevé du 1er janvier 2027). Source : https://www.genci.fr/actualites/supercalculateur-jean-zay-la-france-demultiplie-sa-puissance-de-calcul-et-dia-au-service via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Jean Zay 4 (IDRIS, France) : 125,9 pétaflops et 100 pétaoctets](https://www.thevibecompany.co/fr/data/ia-souveraine) (GENCI, 1er janvier 2027)"
         },
         {
           "id": "souv-04",
@@ -187,12 +191,12 @@
           "note": "Inclut JUPITER en Allemagne et Alice Recoque en France, accessibles via les appels d'accès EuroHPC aux chercheurs, industriels et acteurs publics.",
           "source": "EuroHPC JU",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "inventaire officiel EuroHPC JU",
           "country": "Union européenne",
           "url": "https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en",
-          "citationText": "Flotte EuroHPC : 11 supercalculateurs acquis (EuroHPC JU, relevé du 28 décembre 2026). Source : https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Flotte EuroHPC : 11 supercalculateurs acquis](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 28 décembre 2026)"
+          "citationText": "Flotte EuroHPC : 11 supercalculateurs acquis (EuroHPC JU, relevé du 1er janvier 2027). Source : https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Flotte EuroHPC : 11 supercalculateurs acquis](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 1er janvier 2027)"
         },
         {
           "id": "souv-05",
@@ -207,12 +211,12 @@
           "note": "Accès prioritaire aux startups et PME européennes de l'IA pour l'entraînement et le développement de modèles.",
           "source": "Commission européenne (DG CNECT)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "page officielle AI Factories (mise à jour 2026)",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
-          "citationText": "AI Factories et Antennas : 19 AI Factories et 13 Antennas (Commission européenne (DG CNECT), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[AI Factories et Antennas : 19 AI Factories et 13 Antennas](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 28 décembre 2026)"
+          "citationText": "AI Factories et Antennas : 19 AI Factories et 13 Antennas (Commission européenne (DG CNECT), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[AI Factories et Antennas : 19 AI Factories et 13 Antennas](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 1er janvier 2027)"
         },
         {
           "id": "souv-06",
@@ -227,12 +231,12 @@
           "note": "Déploiement coordonné par EuroHPC JU dans le cadre du plan d'action AI Continent.",
           "source": "Commission européenne (DG CNECT)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "page officielle AI Factories",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
-          "citationText": "Nouveaux supercalculateurs IA : Au moins 9 machines (capacité x3) (Commission européenne (DG CNECT), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Nouveaux supercalculateurs IA : Au moins 9 machines (capacité x3)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 28 décembre 2026)"
+          "citationText": "Nouveaux supercalculateurs IA : Au moins 9 machines (capacité x3) (Commission européenne (DG CNECT), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Nouveaux supercalculateurs IA : Au moins 9 machines (capacité x3)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 1er janvier 2027)"
         },
         {
           "id": "souv-07",
@@ -247,12 +251,12 @@
           "note": "Conçues pour l'entraînement de modèles frontières comptant des milliers de milliards de paramètres.",
           "source": "Commission européenne (DG CNECT)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "page officielle AI Factories",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
-          "citationText": "AI Gigafactories européennes : Jusqu'à 7 sites (>100 000 puces IA chacun) (Commission européenne (DG CNECT), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[AI Gigafactories européennes : Jusqu'à 7 sites (>100 000 puces IA chacun)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 28 décembre 2026)"
+          "citationText": "AI Gigafactories européennes : Jusqu'à 7 sites (>100 000 puces IA chacun) (Commission européenne (DG CNECT), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[AI Gigafactories européennes : Jusqu'à 7 sites (>100 000 puces IA chacun)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 1er janvier 2027)"
         },
         {
           "id": "souv-08",
@@ -267,12 +271,12 @@
           "note": "Nvidia représente plus de 60 % du calcul mondial et TSMC fabrique presque toutes les puces IA avancées, illustrant l'enjeu de souveraineté européenne.",
           "source": "Stanford HAI (AI Index Report 2026)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "chapitre R&D du Stanford HAI AI Index 2026",
           "country": "international",
           "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development",
-          "citationText": "Capacité mondiale vs centres de données américains : 17,1 M équivalents H100 / 5 427 data centers aux États-Unis (Stanford HAI (AI Index Report 2026), relevé du 28 décembre 2026). Source : https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Capacité mondiale vs centres de données américains : 17,1 M équivalents H100 / 5 427 data centers aux États-Unis](https://www.thevibecompany.co/fr/data/ia-souveraine) (Stanford HAI (AI Index Report 2026), 28 décembre 2026)"
+          "citationText": "Capacité mondiale vs centres de données américains : 17,1 M équivalents H100 / 5 427 data centers aux États-Unis (Stanford HAI (AI Index Report 2026), relevé du 1er janvier 2027). Source : https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Capacité mondiale vs centres de données américains : 17,1 M équivalents H100 / 5 427 data centers aux États-Unis](https://www.thevibecompany.co/fr/data/ia-souveraine) (Stanford HAI (AI Index Report 2026), 1er janvier 2027)"
         }
       ]
     },
@@ -294,12 +298,12 @@
           "note": "Partenariat public-privé annoncé au Sommet pour l'action sur l'IA avec le soutien du groupe Banque européenne d'investissement (BEI).",
           "source": "Commission européenne (IP/25/467)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "communiqué officiel de la Commission européenne",
           "country": "Union européenne",
           "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf",
-          "citationText": "Initiative InvestAI (UE) : 200 Md€ (Commission européenne (IP/25/467), relevé du 28 décembre 2026). Source : https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Initiative InvestAI (UE) : 200 Md€](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (IP/25/467), 28 décembre 2026)"
+          "citationText": "Initiative InvestAI (UE) : 200 Md€ (Commission européenne (IP/25/467), relevé du 1er janvier 2027). Source : https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Initiative InvestAI (UE) : 200 Md€](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (IP/25/467), 1er janvier 2027)"
         },
         {
           "id": "souv-10",
@@ -314,12 +318,12 @@
           "note": "Dans l'appel d'offres AI Gigafactories, jusqu'à 10 Md€ de financements publics UE et nationaux doivent mobiliser au moins 20 Md€ d'investissements privés.",
           "source": "Commission européenne",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "fiche officielle AI Gigafactories et communiqué IP/25/467",
           "country": "Union européenne",
           "url": "https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en",
-          "citationText": "Fonds européen AI Gigafactories : 20 Md€ (Commission européenne, relevé du 28 décembre 2026). Source : https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Fonds européen AI Gigafactories : 20 Md€](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne, 28 décembre 2026)"
+          "citationText": "Fonds européen AI Gigafactories : 20 Md€ (Commission européenne, relevé du 1er janvier 2027). Source : https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Fonds européen AI Gigafactories : 20 Md€](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne, 1er janvier 2027)"
         },
         {
           "id": "souv-11",
@@ -334,12 +338,12 @@
           "note": "Inclut notamment un campus IA et centre de données financé par les Émirats arabes unis.",
           "source": "Gouvernement français (info.gouv.fr)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "bilan officiel du Sommet pour l'action sur l'IA",
           "country": "France",
           "url": "https://www.info.gouv.fr/actualite/paris-accueille-le-sommet-pour-laction-sur-lia",
-          "citationText": "Sommet pour l'action sur l'IA (Paris) : 109 Md€ (Gouvernement français (info.gouv.fr), relevé du 28 décembre 2026). Source : https://www.info.gouv.fr/actualite/paris-accueille-le-sommet-pour-laction-sur-lia via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Sommet pour l'action sur l'IA (Paris) : 109 Md€](https://www.thevibecompany.co/fr/data/ia-souveraine) (Gouvernement français (info.gouv.fr), 28 décembre 2026)"
+          "citationText": "Sommet pour l'action sur l'IA (Paris) : 109 Md€ (Gouvernement français (info.gouv.fr), relevé du 1er janvier 2027). Source : https://www.info.gouv.fr/actualite/paris-accueille-le-sommet-pour-laction-sur-lia via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Sommet pour l'action sur l'IA (Paris) : 109 Md€](https://www.thevibecompany.co/fr/data/ia-souveraine) (Gouvernement français (info.gouv.fr), 1er janvier 2027)"
         },
         {
           "id": "souv-12",
@@ -354,12 +358,12 @@
           "note": "Annoncé dans le cadre de la troisième étape de la stratégie nationale pour l'IA (6 février 2025).",
           "source": "Gouvernement français (info.gouv.fr)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "dossier officiel Stratégie nationale pour l'IA",
           "country": "France",
           "url": "https://www.info.gouv.fr/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale",
-          "citationText": "Sites centres de données France : 35 sites prêts à l'emploi (Gouvernement français (info.gouv.fr), relevé du 28 décembre 2026). Source : https://www.info.gouv.fr/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Sites centres de données France : 35 sites prêts à l'emploi](https://www.thevibecompany.co/fr/data/ia-souveraine) (Gouvernement français (info.gouv.fr), 28 décembre 2026)"
+          "citationText": "Sites centres de données France : 35 sites prêts à l'emploi (Gouvernement français (info.gouv.fr), relevé du 1er janvier 2027). Source : https://www.info.gouv.fr/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Sites centres de données France : 35 sites prêts à l'emploi](https://www.thevibecompany.co/fr/data/ia-souveraine) (Gouvernement français (info.gouv.fr), 1er janvier 2027)"
         },
         {
           "id": "souv-13",
@@ -374,12 +378,12 @@
           "note": "Complété par la création d'INESIA (institut français pour l'évaluation et la sécurité de l'IA) et un objectif de 2 millions de Français sensibilisés d'ici fin 2027.",
           "source": "Gouvernement français (info.gouv.fr)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "dossier officiel Stratégie nationale pour l'IA",
           "country": "France",
           "url": "https://www.info.gouv.fr/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale",
-          "citationText": "Programme IA Clusters : 360 M€ (9 pôles, 100 000 personnes formées) (Gouvernement français (info.gouv.fr), relevé du 28 décembre 2026). Source : https://www.info.gouv.fr/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Programme IA Clusters : 360 M€ (9 pôles, 100 000 personnes formées)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Gouvernement français (info.gouv.fr), 28 décembre 2026)"
+          "citationText": "Programme IA Clusters : 360 M€ (9 pôles, 100 000 personnes formées) (Gouvernement français (info.gouv.fr), relevé du 1er janvier 2027). Source : https://www.info.gouv.fr/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Programme IA Clusters : 360 M€ (9 pôles, 100 000 personnes formées)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Gouvernement français (info.gouv.fr), 1er janvier 2027)"
         },
         {
           "id": "souv-14",
@@ -394,12 +398,12 @@
           "note": "Bpifrance a également investi 240 M€ en capital développement IA en 2025 (vs 17 M€ en 2024) et près de 100 M€ en capital innovation.",
           "source": "Bpifrance (bilan IA, février 2026)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "bilan officiel des dispositifs IA de Bpifrance",
           "country": "France",
           "url": "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
-          "citationText": "Financement public projets IA France : 3,9 Md€ déployés (10 Md€ visés d'ici 2030) (Bpifrance (bilan IA, février 2026), relevé du 28 décembre 2026). Source : https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Financement public projets IA France : 3,9 Md€ déployés (10 Md€ visés d'ici 2030)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Bpifrance (bilan IA, février 2026), 28 décembre 2026)"
+          "citationText": "Financement public projets IA France : 3,9 Md€ déployés (10 Md€ visés d'ici 2030) (Bpifrance (bilan IA, février 2026), relevé du 1er janvier 2027). Source : https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Financement public projets IA France : 3,9 Md€ déployés (10 Md€ visés d'ici 2030)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Bpifrance (bilan IA, février 2026), 1er janvier 2027)"
         },
         {
           "id": "souv-15",
@@ -414,12 +418,12 @@
           "note": "Détail officiel : Brookfield 10 Md€ (Cambrai), MGX/Bpifrance/Mistral/NVIDIA 8,5 Md€ (Île-de-France), Prologis 6,4 Md€ (584 MW), Digital Realty 2,3 Md€ (Marseille et Dugny).",
           "source": "Ministère de l'Économie (economie.gouv.fr)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "bilan officiel Sommet Choose France 2025",
           "country": "France",
           "url": "https://www.economie.gouv.fr/actualites/ia-des-investissements-records-annonces-lors-du-sommet-choose-france-2025",
-          "citationText": "Choose France 2025 (4 projets IA/data centers) : 27,2 Md€ annoncés (Ministère de l'Économie (economie.gouv.fr), relevé du 28 décembre 2026). Source : https://www.economie.gouv.fr/actualites/ia-des-investissements-records-annonces-lors-du-sommet-choose-france-2025 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Choose France 2025 (4 projets IA/data centers) : 27,2 Md€ annoncés](https://www.thevibecompany.co/fr/data/ia-souveraine) (Ministère de l'Économie (economie.gouv.fr), 28 décembre 2026)"
+          "citationText": "Choose France 2025 (4 projets IA/data centers) : 27,2 Md€ annoncés (Ministère de l'Économie (economie.gouv.fr), relevé du 1er janvier 2027). Source : https://www.economie.gouv.fr/actualites/ia-des-investissements-records-annonces-lors-du-sommet-choose-france-2025 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Choose France 2025 (4 projets IA/data centers) : 27,2 Md€ annoncés](https://www.thevibecompany.co/fr/data/ia-souveraine) (Ministère de l'Économie (economie.gouv.fr), 1er janvier 2027)"
         },
         {
           "id": "souv-16",
@@ -434,12 +438,12 @@
           "note": "Initiative pilotée par l'industrie pour renforcer la souveraineté de calcul européenne.",
           "source": "Commission européenne (DG CNECT)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "page officielle AI Factories",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
-          "citationText": "Effet de levier AI Gigafactories : 10 Md€ publics pour >=20 Md€ privés (Commission européenne (DG CNECT), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Effet de levier AI Gigafactories : 10 Md€ publics pour >=20 Md€ privés](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 28 décembre 2026)"
+          "citationText": "Effet de levier AI Gigafactories : 10 Md€ publics pour >=20 Md€ privés (Commission européenne (DG CNECT), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/ai-factories via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Effet de levier AI Gigafactories : 10 Md€ publics pour >=20 Md€ privés](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (DG CNECT), 1er janvier 2027)"
         }
       ]
     },
@@ -461,12 +465,12 @@
           "note": "L'AI Act interdit 9 pratiques jugées inacceptables; la grande majorité des systèmes IA courants relèvent du risque minimal sans obligation nouvelle.",
           "source": "Commission européenne (AI Act)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "cadre réglementaire officiel de la Commission européenne",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-          "citationText": "AI Act (Règlement UE 2024/1689) : 4 niveaux de risque (Commission européenne (AI Act), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[AI Act (Règlement UE 2024/1689) : 4 niveaux de risque](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 28 décembre 2026)"
+          "citationText": "AI Act (Règlement UE 2024/1689) : 4 niveaux de risque (Commission européenne (AI Act), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[AI Act (Règlement UE 2024/1689) : 4 niveaux de risque](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 1er janvier 2027)"
         },
         {
           "id": "souv-18",
@@ -481,12 +485,12 @@
           "note": "La Commission européenne a publié des lignes directrices officielles sur les pratiques interdites pour accompagner l'application.",
           "source": "Commission européenne (AI Act)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "calendrier officiel AI Act",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-          "citationText": "Pratiques IA interdites (1 à 8) : Février 2025 (Commission européenne (AI Act), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Pratiques IA interdites (1 à 8) : Février 2025](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 28 décembre 2026)"
+          "citationText": "Pratiques IA interdites (1 à 8) : Février 2025 (Commission européenne (AI Act), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Pratiques IA interdites (1 à 8) : Février 2025](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 1er janvier 2027)"
         },
         {
           "id": "souv-19",
@@ -501,12 +505,12 @@
           "note": "Accompagnée en juillet 2025 du Code de bonnes pratiques GPAI et du modèle public de résumé des données d'entraînement.",
           "source": "Commission européenne (AI Act)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "calendrier officiel AI Act",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-          "citationText": "Modèles IA à usage général (GPAI) : Août 2025 (Commission européenne (AI Act), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Modèles IA à usage général (GPAI) : Août 2025](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 28 décembre 2026)"
+          "citationText": "Modèles IA à usage général (GPAI) : Août 2025 (Commission européenne (AI Act), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Modèles IA à usage général (GPAI) : Août 2025](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 1er janvier 2027)"
         },
         {
           "id": "souv-20",
@@ -521,12 +525,12 @@
           "note": "En complément, la 9e pratique interdite introduite par l'AI Omnibus est entrée en application le 2 décembre 2026.",
           "source": "Commission européenne (AI Act)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "calendrier officiel AI Act",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-          "citationText": "Obligations de transparence (Art. 50) : Août 2026 (Commission européenne (AI Act), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Obligations de transparence (Art. 50) : Août 2026](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 28 décembre 2026)"
+          "citationText": "Obligations de transparence (Art. 50) : Août 2026 (Commission européenne (AI Act), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Obligations de transparence (Art. 50) : Août 2026](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 1er janvier 2027)"
         },
         {
           "id": "souv-21",
@@ -541,12 +545,12 @@
           "note": "Couvre notamment les composants de sécurité, les RH, le crédit, la santé, les infrastructures critiques et la gestion des frontières.",
           "source": "Commission européenne (AI Act)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "calendrier officiel AI Act actualisé",
           "country": "Union européenne",
           "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
-          "citationText": "Systèmes IA à haut risque (AI Omnibus) : 2 décembre 2027 (Commission européenne (AI Act), relevé du 28 décembre 2026). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Systèmes IA à haut risque (AI Omnibus) : 2 décembre 2027](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 28 décembre 2026)"
+          "citationText": "Systèmes IA à haut risque (AI Omnibus) : 2 décembre 2027 (Commission européenne (AI Act), relevé du 1er janvier 2027). Source : https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Systèmes IA à haut risque (AI Omnibus) : 2 décembre 2027](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act), 1er janvier 2027)"
         },
         {
           "id": "souv-22",
@@ -561,12 +565,12 @@
           "note": "Pour les PME et startups, les États membres doivent tenir compte de leur viabilité économique lors de la fixation des amendes (Art. 99 §1).",
           "source": "Commission européenne (AI Act Service Desk, Art. 99)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "texte officiel de l'article 99 du règlement (UE) 2024/1689",
           "country": "Union européenne",
           "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
-          "citationText": "Sanction plafond pratiques interdites (Art. 99 §3) : 35 M€ ou 7 % du CA mondial (Commission européenne (AI Act Service Desk, Art. 99), relevé du 28 décembre 2026). Source : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Sanction plafond pratiques interdites (Art. 99 §3) : 35 M€ ou 7 % du CA mondial](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act Service Desk, Art. 99), 28 décembre 2026)"
+          "citationText": "Sanction plafond pratiques interdites (Art. 99 §3) : 35 M€ ou 7 % du CA mondial (Commission européenne (AI Act Service Desk, Art. 99), relevé du 1er janvier 2027). Source : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Sanction plafond pratiques interdites (Art. 99 §3) : 35 M€ ou 7 % du CA mondial](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act Service Desk, Art. 99), 1er janvier 2027)"
         },
         {
           "id": "souv-23",
@@ -581,12 +585,12 @@
           "note": "Le plafond le plus élevé entre 15 M€ et 3 % du chiffre d'affaires annuel mondial total de l'exercice précédent s'applique.",
           "source": "Commission européenne (AI Act Service Desk, Art. 99)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "texte officiel de l'article 99 du règlement (UE) 2024/1689",
           "country": "Union européenne",
           "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
-          "citationText": "Sanction plafond obligations opérateurs (Art. 99 §4) : 15 M€ ou 3 % du CA mondial (Commission européenne (AI Act Service Desk, Art. 99), relevé du 28 décembre 2026). Source : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Sanction plafond obligations opérateurs (Art. 99 §4) : 15 M€ ou 3 % du CA mondial](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act Service Desk, Art. 99), 28 décembre 2026)"
+          "citationText": "Sanction plafond obligations opérateurs (Art. 99 §4) : 15 M€ ou 3 % du CA mondial (Commission européenne (AI Act Service Desk, Art. 99), relevé du 1er janvier 2027). Source : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Sanction plafond obligations opérateurs (Art. 99 §4) : 15 M€ ou 3 % du CA mondial](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act Service Desk, Art. 99), 1er janvier 2027)"
         },
         {
           "id": "souv-24",
@@ -601,12 +605,12 @@
           "note": "S'applique aux réponses adressées aux organismes notifiés ou aux autorités nationales compétentes.",
           "source": "Commission européenne (AI Act Service Desk, Art. 99)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "texte officiel de l'article 99 du règlement (UE) 2024/1689",
           "country": "Union européenne",
           "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
-          "citationText": "Sanction informations inexactes (Art. 99 §5) : 7,5 M€ ou 1 % du CA mondial (Commission européenne (AI Act Service Desk, Art. 99), relevé du 28 décembre 2026). Source : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Sanction informations inexactes (Art. 99 §5) : 7,5 M€ ou 1 % du CA mondial](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act Service Desk, Art. 99), 28 décembre 2026)"
+          "citationText": "Sanction informations inexactes (Art. 99 §5) : 7,5 M€ ou 1 % du CA mondial (Commission européenne (AI Act Service Desk, Art. 99), relevé du 1er janvier 2027). Source : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Sanction informations inexactes (Art. 99 §5) : 7,5 M€ ou 1 % du CA mondial](https://www.thevibecompany.co/fr/data/ia-souveraine) (Commission européenne (AI Act Service Desk, Art. 99), 1er janvier 2027)"
         }
       ]
     },
@@ -628,12 +632,12 @@
           "note": "Répartis entre 15 fournisseurs : Cegedim, Cloud Solutions (Wimi), Cloud Temple, Ecritel, Free Pro, Index Education, Magellan, NumSpot, OVH, Oodrive, Orange Business, Outscale, Scaleway, Thales S3NS et Whaller.",
           "source": "ANSSI (Catalogue officiel, 17 décembre 2026)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "section 3.3.1 du catalogue officiel ANSSI (PDF du 17/12/2026)",
           "country": "France",
           "url": "https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf",
-          "citationText": "Services qualifiés SecNumCloud : 32 services qualifiés (15 prestataires) (ANSSI (Catalogue officiel, 17 décembre 2026), relevé du 28 décembre 2026). Source : https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Services qualifiés SecNumCloud : 32 services qualifiés (15 prestataires)](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (Catalogue officiel, 17 décembre 2026), 28 décembre 2026)"
+          "citationText": "Services qualifiés SecNumCloud : 32 services qualifiés (15 prestataires) (ANSSI (Catalogue officiel, 17 décembre 2026), relevé du 1er janvier 2027). Source : https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Services qualifiés SecNumCloud : 32 services qualifiés (15 prestataires)](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (Catalogue officiel, 17 décembre 2026), 1er janvier 2027)"
         },
         {
           "id": "souv-26",
@@ -648,12 +652,12 @@
           "note": "Inclut Aqua Ray, Bleu SAS (IaaS/PaaS/CaaS), BLUE, Cegedim.cloud (S3), GIP Mipih, Interstis, NumSpot (PaaS), KEYES (Belgique), ITS Integra, Prolival/Tenexa et Scalingo (DBaaS).",
           "source": "ANSSI (cyber.gouv.fr)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "liste publique officielle ANSSI consultée le 28/12/2026",
           "country": "France / Belgique",
           "url": "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/",
-          "citationText": "Prestataires en cours de qualification SecNumCloud : 11 prestataires publics en cours (ANSSI (cyber.gouv.fr), relevé du 28 décembre 2026). Source : https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/ via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Prestataires en cours de qualification SecNumCloud : 11 prestataires publics en cours](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (cyber.gouv.fr), 28 décembre 2026)"
+          "citationText": "Prestataires en cours de qualification SecNumCloud : 11 prestataires publics en cours (ANSSI (cyber.gouv.fr), relevé du 1er janvier 2027). Source : https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/ via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Prestataires en cours de qualification SecNumCloud : 11 prestataires publics en cours](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (cyber.gouv.fr), 1er janvier 2027)"
         },
         {
           "id": "souv-27",
@@ -668,12 +672,12 @@
           "note": "Scaleway Cloud a été qualifié le 4 décembre 2026, l'offre IaaS Outscale le 24 novembre 2026, NumSpot et OVH SNC Cloud Platform le 31 juillet 2026.",
           "source": "ANSSI (Catalogue officiel, 17 décembre 2026)",
           "year": "2026",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "décompte exhaustif des dates de début 2026 en section 3.3.1",
           "country": "France",
           "url": "https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf",
-          "citationText": "Qualifications SecNumCloud IaaS/PaaS 2026 : 20 nouvelles décisions en 2026 (ANSSI (Catalogue officiel, 17 décembre 2026), relevé du 28 décembre 2026). Source : https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Qualifications SecNumCloud IaaS/PaaS 2026 : 20 nouvelles décisions en 2026](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (Catalogue officiel, 17 décembre 2026), 28 décembre 2026)"
+          "citationText": "Qualifications SecNumCloud IaaS/PaaS 2026 : 20 nouvelles décisions en 2026 (ANSSI (Catalogue officiel, 17 décembre 2026), relevé du 1er janvier 2027). Source : https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Qualifications SecNumCloud IaaS/PaaS 2026 : 20 nouvelles décisions en 2026](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (Catalogue officiel, 17 décembre 2026), 1er janvier 2027)"
         },
         {
           "id": "souv-28",
@@ -688,12 +692,12 @@
           "note": "Bilan 2025 publié le 9 février 2026 : cookies, surveillance des salariés et sécurité des données figurent parmi les principaux manquements sanctionnés.",
           "source": "CNIL (bilan des sanctions 2025)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "bilan annuel officiel des sanctions CNIL 2025",
           "country": "France",
           "url": "https://www.cnil.fr/fr/bilan-sanctions-2025",
-          "citationText": "Amendes cumulées CNIL (2025) : 486,8 M€ d'amendes en 2025 (CNIL (bilan des sanctions 2025), relevé du 28 décembre 2026). Source : https://www.cnil.fr/fr/bilan-sanctions-2025 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Amendes cumulées CNIL (2025) : 486,8 M€ d'amendes en 2025](https://www.thevibecompany.co/fr/data/ia-souveraine) (CNIL (bilan des sanctions 2025), 28 décembre 2026)"
+          "citationText": "Amendes cumulées CNIL (2025) : 486,8 M€ d'amendes en 2025 (CNIL (bilan des sanctions 2025), relevé du 1er janvier 2027). Source : https://www.cnil.fr/fr/bilan-sanctions-2025 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Amendes cumulées CNIL (2025) : 486,8 M€ d'amendes en 2025](https://www.thevibecompany.co/fr/data/ia-souveraine) (CNIL (bilan des sanctions 2025), 1er janvier 2027)"
         },
         {
           "id": "souv-29",
@@ -708,12 +712,12 @@
           "note": "Inclut 143 mises en demeure, 31 rappels aux obligations légales et 2 avertissements (16 sanctions en formation restreinte et 67 en procédure simplifiée).",
           "source": "CNIL (bilan des sanctions 2025)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "bilan annuel officiel des sanctions CNIL 2025",
           "country": "France",
           "url": "https://www.cnil.fr/fr/bilan-sanctions-2025",
-          "citationText": "Activité répressive CNIL (2025) : 83 sanctions et 259 décisions (CNIL (bilan des sanctions 2025), relevé du 28 décembre 2026). Source : https://www.cnil.fr/fr/bilan-sanctions-2025 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Activité répressive CNIL (2025) : 83 sanctions et 259 décisions](https://www.thevibecompany.co/fr/data/ia-souveraine) (CNIL (bilan des sanctions 2025), 28 décembre 2026)"
+          "citationText": "Activité répressive CNIL (2025) : 83 sanctions et 259 décisions (CNIL (bilan des sanctions 2025), relevé du 1er janvier 2027). Source : https://www.cnil.fr/fr/bilan-sanctions-2025 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Activité répressive CNIL (2025) : 83 sanctions et 259 décisions](https://www.thevibecompany.co/fr/data/ia-souveraine) (CNIL (bilan des sanctions 2025), 1er janvier 2027)"
         },
         {
           "id": "souv-30",
@@ -728,12 +732,12 @@
           "note": "Chez les grandes entreprises (250+) n'utilisant pas encore l'IA, 53 % citent la protection des données et 50 % le manque de clarté juridique.",
           "source": "Insee (Insee Première n° 2120)",
           "year": "2025",
-          "checkedAt": "2026-12-28",
+          "checkedAt": "2027-01-01",
           "sample": "enquête TIC entreprises 2025 (10 salariés ou plus)",
           "country": "France",
           "url": "https://www.insee.fr/fr/statistiques/9025878",
-          "citationText": "Frein protection des données et juridique : 43 % (données) et 42 % (juridique) (Insee (Insee Première n° 2120), relevé du 28 décembre 2026). Source : https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Frein protection des données et juridique : 43 % (données) et 42 % (juridique)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Insee (Insee Première n° 2120), 28 décembre 2026)"
+          "citationText": "Frein protection des données et juridique : 43 % (données) et 42 % (juridique) (Insee (Insee Première n° 2120), relevé du 1er janvier 2027). Source : https://www.insee.fr/fr/statistiques/9025878 via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Frein protection des données et juridique : 43 % (données) et 42 % (juridique)](https://www.thevibecompany.co/fr/data/ia-souveraine) (Insee (Insee Première n° 2120), 1er janvier 2027)"
         }
       ]
     }
