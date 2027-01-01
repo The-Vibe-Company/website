@@ -381,6 +381,11 @@ export function Explorer({ fr, chapters, rows }: ExplorerProps) {
                             dayWords(row, fr)
                           )}
                         </small>
+                        {row.article && (
+                          <small>
+                            <a href={row.article.url}>{row.article.label}</a>
+                          </small>
+                        )}
                       </th>
                       {values.map((column) => {
                         const bar = column.bar!(row);

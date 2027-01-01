@@ -48,6 +48,8 @@ export type Stat = (BaseChapter["stats"][number] | ParetoStat) & {
   dateIsCapture?: boolean;
   /** Whether a release opens its weights, when its chapter does not tell. */
   openWeights?: boolean;
+  /** Our article about the model, linked from its row in the explorer. */
+  article?: { url: string; label: string };
 };
 export type Chapter = Pick<BaseChapter, "id" | "question" | "description"> & {
   stats: Stat[];
