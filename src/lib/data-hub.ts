@@ -21,6 +21,7 @@ import codingEn from "../../content/data/coding-agents/en.json";
 import fr from "../../content/data/prix-modeles-ia/fr.json";
 import en from "../../content/data/prix-modeles-ia/en.json";
 import { dayWords } from "./data-format";
+import { fill } from "./data-prose";
 import {
   DATA_HUBS,
   absoluteUrl,
@@ -76,7 +77,7 @@ export function toPublicDataset({
   return { ...data, license: DATA_LICENSE };
 }
 
-export const DATASETS: Record<string, Record<Locale, Dataset>> = {
+const originals: Record<string, Record<Locale, Dataset>> = {
   "prix-modeles-ia": { fr, en },
   "benchmarks-modeles-ia": { fr: benchFr, en: benchEn },
   "coding-agents": { fr: codingFr, en: codingEn },
@@ -87,6 +88,28 @@ export const DATASETS: Record<string, Record<Locale, Dataset>> = {
   "ia-souveraine": { fr: sovereignFr, en: sovereignEn },
   "cout-projet-ia": { fr: costFr, en: costEn },
 };
+
+/**
+ * A file as it is published: where its introduction, its meta description or a chapter
+ * holds a word in place of a count or a reading day, the rows give it.
+ */
+export function told(file: Dataset): Dataset {
+  const fr = file.locale === "fr";
+  const rows = file.chapters.flatMap(({ stats }) => stats);
+  return {
+    ...file,
+    seoDescription: fill(file.seoDescription, rows, fr),
+    intro: fill(file.intro, rows, fr),
+    chapters: file.chapters.map((chapter) => ({
+      ...chapter,
+      description: fill(chapter.description, chapter.stats, fr),
+    })),
+  };
+}
+
+export const DATASETS: typeof originals = Object.fromEntries(
+  Object.entries(originals).map(([key, { fr, en }]) => [key, { fr: told(fr), en: told(en) }]),
+);
 
 export function dataFor(locale: string) {
   const lang = locale === "fr" ? "fr" : "en";

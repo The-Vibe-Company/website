@@ -6,7 +6,7 @@
   "title": "Coding agents IA : prix, benchmarks et adoption",
   "seoTitle": "Coding agents IA en 2026 : prix, benchmarks, adoption",
   "seoDescription": "Données 2026 sur les coding agents IA : prix de Claude Code, Codex, Copilot et Devin, scores Terminal-Bench et SWE-bench, adoption par les développeurs.",
-  "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées entre le 28 et le 30 décembre 2026 : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
+  "intro": "Cette page réunit les données publiques sur les agents de code IA, relevées {days} : prix des offres individuelles et équipe, audience des agents open source sur GitHub, scores des benchmarks Terminal-Bench et SWE-bench, et études d'adoption auprès des développeurs. Chaque chiffre indique sa source, et chaque source a été rouverte et vérifiée avant publication.",
   "verifiedBadge": "Vérifié le 1er janvier 2027, 21 sources primaires",
   "top6": [
     "coding-06",
@@ -667,7 +667,7 @@
     {
       "id": "open-source",
       "question": "Quels agents de code open source sont les plus suivis sur GitHub ?",
-      "description": "Nombre d'étoiles GitHub des principaux agents de code open source, relevé le 28 décembre 2026.",
+      "description": "Nombre d'étoiles GitHub des principaux agents de code open source, relevé le {day}.",
       "stats": [
         {
           "id": "coding-19",

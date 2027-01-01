@@ -5,8 +5,8 @@
   "hub": "/en/data",
   "title": "AI model benchmarks: leaderboards and scores compared",
   "seoTitle": "AI Model Benchmarks 2026: Scores and Leaderboards",
-  "seoDescription": "AI model benchmarks in December 2026: Artificial Analysis index, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI and scores published by the labs. Checked sources.",
-  "intro": "This page gathers benchmark scores for the main AI models, checked on December 28, 2026 on the independent leaderboards of Artificial Analysis, ARC Prize and Scale Labs, and in the official announcements of Anthropic, OpenAI and Google. Each score states the evaluator, the benchmark, the effort setting when published, and its source. The same model can get different scores depending on the evaluator and the effort level, so scores are comparable within the same benchmark and the same evaluator.",
+  "seoDescription": "AI model benchmarks in {month}: Artificial Analysis index, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI and scores published by the labs. Checked sources.",
+  "intro": "This page gathers benchmark scores for the main AI models, checked on {days} on the independent leaderboards of Artificial Analysis, ARC Prize and Scale Labs, and in the official announcements of Anthropic, OpenAI and Google. Each score states the evaluator, the benchmark, the effort setting when published, and its source. The same model can get different scores depending on the evaluator and the effort level, so scores are comparable within the same benchmark and the same evaluator.",
   "verifiedBadge": "Checked on January 1, 2027, 40 scores from 16 source pages",
   "top6": [
     "bench-01",

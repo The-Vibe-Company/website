@@ -5,8 +5,8 @@
   "hub": "/en/data",
   "title": "Sovereign AI in France and Europe: compute, investment, AI Act and SecNumCloud",
   "seoTitle": "Sovereign AI 2026: EuroHPC, InvestAI, AI Act, SecNumCloud",
-  "seoDescription": "30 verified figures on sovereign AI in Europe: EuroHPC exascale, Jean Zay 4, InvestAI €200B, Paris Summit €109B, EU AI Act fines and 32 SecNumCloud offers.",
-  "intro": "This page compiles 30 official figures checked on December 28, 2026 on France and Europe's sovereign AI ecosystem: exascale supercomputers and AI Factories, public and private investment commitments (InvestAI, Paris AI Action Summit, France 2030), the EU AI Act timeline and Article 99 penalties, ANSSI SecNumCloud qualifications and CNIL enforcement.",
+  "seoDescription": "{count} verified figures on sovereign AI in Europe: EuroHPC exascale, Jean Zay 4, InvestAI €200B, Paris Summit €109B, EU AI Act fines and 32 SecNumCloud offers.",
+  "intro": "This page compiles {count} official figures checked on {days} on France and Europe's sovereign AI ecosystem: exascale supercomputers and AI Factories, public and private investment commitments (InvestAI, Paris AI Action Summit, France 2030), the EU AI Act timeline and Article 99 penalties, ANSSI SecNumCloud qualifications and CNIL enforcement.",
   "verifiedBadge": "Checked on January 1, 2027, 17 primary sources",
   "top6": [
     "souv-01",

@@ -6,7 +6,7 @@
   "title": "AI coding agents: prices, benchmarks and adoption",
   "seoTitle": "AI Coding Agents 2026: Prices, Benchmarks, Adoption",
   "seoDescription": "2026 data on AI coding agents: Claude Code, Codex, Copilot and Devin prices, Terminal-Bench and SWE-bench scores, and developer adoption. Checked sources.",
-  "intro": "This page gathers public data on AI coding agents, checked between December 28 and 30, 2026: individual and team plan prices, GitHub following of open-source agents, Terminal-Bench and SWE-bench scores, and developer adoption studies. Each figure shows its source, and each source was reopened and checked before publication.",
+  "intro": "This page gathers public data on AI coding agents, checked on {days}: individual and team plan prices, GitHub following of open-source agents, Terminal-Bench and SWE-bench scores, and developer adoption studies. Each figure shows its source, and each source was reopened and checked before publication.",
   "verifiedBadge": "Checked on January 1, 2027, 20 primary sources",
   "top6": [
     "coding-06",
@@ -657,7 +657,7 @@
     {
       "id": "open-source",
       "question": "Which open-source coding agents are the most followed on GitHub?",
-      "description": "GitHub star counts of the main open-source coding agents, recorded on December 28, 2026.",
+      "description": "GitHub star counts of the main open-source coding agents, recorded on {day}.",
       "stats": [
         {
           "id": "coding-19",

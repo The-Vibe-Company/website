@@ -1,4 +1,5 @@
 import { axis, fromZero } from "@/lib/data-axis";
+import { inWords } from "@/lib/data-format";
 import { frame } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
@@ -316,7 +317,7 @@ export function codingAgents(r: Reader): Section[] {
               ids={["coding-40", "coding-12", "coding-13"]}
               why={t(
                 "ChatGPT Free et la première offre de Google Antigravity sont gratuits, et JetBrains facture à l’année : ces prix ne se placent pas sur une échelle d’offres payantes au mois.",
-                "ChatGPT Free and the first tier of Google Antigravity cost nothing, and JetBrains bills by the year and in euros: these prices have no place on a scale of paid monthly plans.",
+                `ChatGPT Free and the first tier of Google Antigravity cost nothing, and JetBrains bills by the year, ${inWords(r.currency("coding-12", "coding-13"), false)}: these prices have no place on a scale of paid monthly plans.`,
               )}
             />
           </Fig>

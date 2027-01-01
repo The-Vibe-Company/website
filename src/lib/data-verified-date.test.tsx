@@ -4,17 +4,20 @@ import { describe, expect, test } from "bun:test";
 import sitemap from "@/app/sitemap";
 import { iso } from "@/components/data/figures";
 import { Fig } from "@/components/data/parts";
-import { calendarDate } from "./data-format";
+import { calendarDate, dayList, FULL_MONTHS, longDate, longMonth } from "./data-format";
 import {
   dataFor,
   dataSchemas,
   DATASETS,
   datasetToMarkdown,
   freshness,
+  publicDataFor,
+  told,
+  type Dataset,
   type Stat,
 } from "./data-hub";
 import { reader } from "./data-reader";
-import { body, decoded, locales, render } from "./data-test-kit";
+import { band, body, decoded, locales, render } from "./data-test-kit";
 import { absoluteUrl } from "./site";
 
 /*
@@ -23,20 +26,21 @@ import { absoluteUrl } from "./site";
  * file, never written here, so the test still holds when the data is next refreshed.
  *
  * A chart only answers for its own figures: its caption gives the last reading of one
- * of them, which may be older than the day of the page.
+ * of them, which may be older than the day of the page. The introduction and the
+ * description of a page say how many figures it holds and when they were read: these are
+ * read back in the published sentences, whoever wrote them, and set against the rows.
  */
 
 const latest = (days: string[]) => days.toSorted().at(-1)!;
 
+/** The file of a page, as it is written. */
+const source = (id: string, locale: string) =>
+  readFileSync(new URL(`../../content/data/${id}/${locale}.json`, import.meta.url), "utf8");
+
 /** That day for one file: `checkedAt` dates its figures, `date` its changelog. */
 const inFile = (id: string, locale: string) =>
   latest(
-    [
-      ...readFileSync(
-        new URL(`../../content/data/${id}/${locale}.json`, import.meta.url),
-        "utf8",
-      ).matchAll(/"(?:checkedAt|date)": "([^"]+)"/g),
-    ].map(([, day]) => day),
+    [...source(id, locale).matchAll(/"(?:checkedAt|date)": "([^"]+)"/g)].map(([, day]) => day),
   );
 
 /** Every date of a page, as the machine reads it and as the reader does. */
@@ -84,6 +88,23 @@ describe("verified date", () => {
     expect(calendarDate("2026-12-31", false)).toBe("Dec 31, 2026");
     for (const wrong of ["", "2026", "2026-13-01", "28/12/2026"])
       expect(() => calendarDate(wrong, true)).toThrow();
+  });
+
+  test("is listed with the others as a sentence does, once each", () => {
+    const listed = (...days: string[]) => [dayList(days, true), dayList(days, false)];
+    expect(listed("2027-01-01", "2027-01-01")).toEqual(["le 1er janvier 2027", "January 1, 2027"]);
+    expect(listed("2026-12-30", "2026-12-28")).toEqual([
+      "les 28 et 30 décembre 2026",
+      "December 28 and 30, 2026",
+    ]);
+    expect(listed("2027-01-01", "2026-12-31", "2026-12-30", "2026-12-28")).toEqual([
+      "les 28, 30 et 31 décembre 2026 et 1er janvier 2027",
+      "December 28, 30 and 31, 2026 and January 1, 2027",
+    ]);
+    expect([true, false].map((fr) => longMonth("2027-01-01", fr))).toEqual([
+      "janvier 2027",
+      "January 2027",
+    ]);
   });
 
   test("does not move with the time zone of the server", () => {
@@ -173,6 +194,108 @@ describe("verified date", () => {
       changelog.splice(entries);
     }
     expect(freshness(data)).toBe(before);
+  });
+});
+
+describe("introductions and descriptions", () => {
+  const rows = (data: Dataset) => data.chapters.flatMap<Stat>(({ stats }) => stats);
+  const read = (stats: Stat[]) => stats.map(({ checkedAt }) => checkedAt);
+
+  /** How many times a page counts its figures, in its introduction then its description. */
+  const COUNTS: Record<string, number> = {
+    "prix-intelligence-ia": 1,
+    "adoption-ia-entreprise": 2,
+    "ia-souveraine": 2,
+    "cout-projet-ia": 2,
+  };
+  const COUNT =
+    /(\d+) (?:statistiques|données officielles|chiffres vérifiés|modèles d'IA|(?:public|primary) statistics|(?:official|verified) figures|AI models)/g;
+  /** The figures each date of an introduction speaks for, when it is not all of them. */
+  const SPEAKS: Record<string, ((s: Stat) => boolean)[]> = {
+    // The prices of today: their history was read on days of its own.
+    "prix-modeles-ia": [({ kind }) => kind !== "api-history"],
+    // The releases of 2025 and 2026, then those of 2019 to 2024.
+    "sorties-modeles-ia": [
+      ({ kind, year }) => kind === "release" && year! >= "2025",
+      ({ kind, year }) => kind === "release" && year! < "2025",
+    ],
+    // Gives no reading day.
+    "modeles-open-weight": [],
+  };
+  /** The pages whose description gives a month: that of the same figures. */
+  const MONTHLY = ["prix-modeles-ia", "benchmarks-modeles-ia", "prix-intelligence-ia"];
+
+  function agrees(id: string, data: Dataset) {
+    const [fr, { intro, seoDescription }, all] = [data.locale === "fr", data, rows(data)];
+    const names = FULL_MONTHS[fr ? "fr" : "en"].join("|");
+    const day = new RegExp(fr ? `\\d(?:er)? (?:${names})` : `(?:${names}) \\d{1,2}(?!\\d)`);
+
+    const counts = [...`${intro} ${seoDescription}`.matchAll(COUNT)].map(([, n]) => Number(n));
+    expect(counts).toEqual(Array(COUNTS[id] ?? 0).fill(all.length));
+
+    // The days of its figures, in the order of the sentences, and no other.
+    const days = (SPEAKS[id] ?? [() => true]).map((spoken) => read(all.filter(spoken)));
+    let rest = intro;
+    for (const said of days.map((some) => dayList(some, fr))) {
+      expect(rest).toContain(said);
+      const at = rest.indexOf(said);
+      expect(rest.slice(0, at)).not.toMatch(day);
+      rest = rest.slice(at + said.length);
+    }
+    expect(rest).not.toMatch(day);
+
+    expect(seoDescription).not.toMatch(day);
+    expect(seoDescription.match(new RegExp(`(?:${names}) \\d{4}`, "g")) ?? []).toEqual(
+      MONTHLY.includes(id) ? [longMonth(latest(days[0]), fr)] : [],
+    );
+  }
+
+  for (const locale of locales) {
+    const fr = locale === "fr";
+
+    for (const { id, url } of dataFor(locale).hub.pages) {
+      test(`${url} counts and dates the figures it holds`, () => agrees(id, DATASETS[id][locale]));
+
+      test(`${url} follows them when they change`, () => {
+        const file: Dataset = JSON.parse(source(id, locale));
+        const all = rows(file);
+        all.forEach((s, i) => (s.checkedAt = i < all.length / 2 ? "2031-03-04" : "2031-04-01"));
+        file.chapters[0].stats.push({ ...all[0] });
+        agrees(id, told(file));
+      });
+
+      test(`${url} gives every reading day in its badge`, () => {
+        const { [locale]: data } = DATASETS[id];
+        expect(data.verifiedBadge).toStartWith(
+          `${fr ? "Vérifié" : "Checked on"} ${dayList(read(rows(data)), fr)}, `,
+        );
+      });
+    }
+
+    test(`${locale}: the open agents carry the last day their stars were counted`, () => {
+      const stars = (data: Dataset) =>
+        data.chapters.find(({ stats }) => stats.some(({ id }) => id === "coding-19"))!;
+      const data = DATASETS["coding-agents"][locale];
+      const { id, description, stats } = stars(data);
+      expect(description).toEndWith(` ${longDate(latest(read(stats)), fr)}.`);
+      expect(decoded(band(render(body(data.slug, locale), locale), id))).toContain(description);
+
+      // Two repositories counted again, then a price: only the stars date their chapter.
+      const file: Dataset = JSON.parse(source("coding-agents", locale));
+      const [first, second] = stars(file).stats;
+      first.checkedAt = "2031-05-06";
+      second.checkedAt = "2031-03-04";
+      file.chapters[0].stats[0].checkedAt = "2031-07-08";
+      expect(stars(told(file)).description).toEndWith(fr ? " 6 mai 2031." : " May 6, 2031.");
+    });
+  }
+
+  test("a word its rows cannot fill stops the build, and none is published", () => {
+    const file = DATASETS["coding-agents"].fr;
+    for (const word of ["{counts}", "{days:2031-2032}", "{day:today}", "{}"])
+      expect(() => told({ ...file, intro: `Relevées ${word}.` })).toThrow(word);
+    for (const locale of locales)
+      expect(JSON.stringify(publicDataFor(locale))).not.toMatch(/\{(?:count|days?|month)\b/);
   });
 });
 

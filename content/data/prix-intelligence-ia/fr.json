@@ -5,8 +5,8 @@
   "hub": "/fr/data",
   "title": "Prix par intelligence IA : frontière de Pareto des modèles",
   "seoTitle": "Prix par intelligence IA : frontière de Pareto 2026",
-  "seoDescription": "Prix par intelligence des modèles IA en décembre 2026 : coût API blendé 3:1 face à l'indice Artificial Analysis, avec la frontière de Pareto. Sources vérifiées.",
-  "intro": "Cette page croise le prix API officiel de 18 modèles d'IA avec leur score sur l'Artificial Analysis Intelligence Index v5.1.1, relevés le 28 décembre 2026. Le coût retenu est le prix blendé 3:1, calculé à partir des prix officiels selon la formule (3 x prix en entrée + prix en sortie) / 4, par million de tokens. Un modèle est sur la frontière de Pareto si aucun autre modèle comparé n'est à la fois moins cher en coût blendé et mieux noté sur l'indice. Chaque ligne cite la page tarifaire du fournisseur et la page Artificial Analysis du modèle.",
+  "seoDescription": "Prix par intelligence des modèles IA en {month} : coût API blendé 3:1 face à l'indice Artificial Analysis, avec la frontière de Pareto. Sources vérifiées.",
+  "intro": "Cette page croise le prix API officiel de {count} modèles d'IA avec leur score sur l'Artificial Analysis Intelligence Index v5.1.1, relevés {days}. Le coût retenu est le prix blendé 3:1, calculé à partir des prix officiels selon la formule (3 x prix en entrée + prix en sortie) / 4, par million de tokens. Un modèle est sur la frontière de Pareto si aucun autre modèle comparé n'est à la fois moins cher en coût blendé et mieux noté sur l'indice. Chaque ligne cite la page tarifaire du fournisseur et la page Artificial Analysis du modèle.",
   "verifiedBadge": "Vérifié le 1er janvier 2027, 18 modèles appariés sur 27 pages sources",
   "top6": [
     "pareto-01",

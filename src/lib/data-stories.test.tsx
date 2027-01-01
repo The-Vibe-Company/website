@@ -410,6 +410,22 @@ test("both languages publish the same rows and the same values", () => {
   }
 });
 
+test("a kind has one name in each language, on all its rows", () => {
+  const [fr, en] = locales.map((locale) =>
+    dataFor(locale).datasets.map((data) =>
+      data.chapters.flatMap((chapter) => (chapter.stats as Stat[]).map(({ kind }) => kind)),
+    ),
+  );
+  fr.forEach((kinds, i) => {
+    const named = new Map<string, string>();
+    kinds.forEach((kind, row) => {
+      const name = named.get(kind) ?? en[i][row];
+      named.set(kind, name);
+      expect({ kind, name: en[i][row] }).toEqual({ kind, name });
+    });
+  });
+});
+
 test("a euro price keeps its sign where a plan in dollars costs the same amount", () => {
   let seen = 0;
   for (const data of structuredClone(publicDataFor("fr").datasets)) {
@@ -474,6 +490,20 @@ test("the team simulator counts every offer of its chapter", () => {
       const own = counted.filter((item) => item.id.startsWith(id));
       expect(own.map((item) => item.price)).toContain(r.value(id));
     }
+  }
+});
+
+test("the model the budget opens on keeps its name out from under the tag", () => {
+  for (const locale of locales) {
+    const r = publicDataFor(locale).datasets.map(reader).find((r) => r.key === "prix-intelligence-ia")!;
+    const models = r.data.chapters.flatMap<Stat>(({ stats }) => stats);
+    const score = (s: Stat) => ("intelligenceIndex" in s && s.intelligenceIndex) || 0;
+    const best = models.reduce((a, b) => (score(b) > score(a) ? b : a));
+    // The tag hangs over the top left of its mark: the name stands beside it or below.
+    const [, side, narrow] = new RegExp(
+      `data-mark="${best.id}"[^>]* data-side="(\\w+)" data-narrow="(\\w+)"`,
+    ).exec(band(render(body(r.data.slug, locale), locale), "studio"))!;
+    for (const place of [side, narrow]) expect(["e", "w", "se", "s"]).toContain(place);
   }
 });
 

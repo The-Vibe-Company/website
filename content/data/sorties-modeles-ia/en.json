@@ -6,8 +6,8 @@
   "title": "AI model releases 2019-2026: verified timeline and cadence",
   "seoTitle": "AI Model Releases 2019-2026: Verified Timeline & Cadence",
   "seoDescription": "Verified timeline of major AI model releases from 2019 to 2026: official launch dates from OpenAI, Anthropic, Google, Mistral, DeepSeek, Meta, xAI, and cadence.",
-  "intro": "This page tracks official release dates for major frontier and open-weight AI models between February 2019 and December 2026, checked across primary lab announcements: between December 28 and 30, 2026 for the releases of 2025 and 2026, on December 31, 2026 for those of 2019 to 2024.",
-  "verifiedBadge": "Checked on December 31, 2026, January 1, 2027, 73 milestones from 68 primary sources",
+  "intro": "This page tracks official release dates for major frontier and open-weight AI models between February 2019 and December 2026, checked across primary lab announcements: on {days:2025-2026} for the releases of 2025 and 2026, on {days:2019-2024} for those of 2019 to 2024.",
+  "verifiedBadge": "Checked on December 31, 2026 and January 1, 2027, 73 milestones from 68 primary sources",
   "top6": [
     "rel-19",
     "rel-18",

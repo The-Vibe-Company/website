@@ -5,8 +5,8 @@
   "hub": "/fr/data",
   "title": "Benchmarks des modèles IA : classements et scores comparés",
   "seoTitle": "Benchmarks des modèles IA 2026 : scores et classements",
-  "seoDescription": "Benchmarks des modèles IA en décembre 2026 : indice Artificial Analysis, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI et scores des laboratoires. Sources vérifiées.",
-  "intro": "Cette page réunit les scores de benchmarks des principaux modèles d'IA, relevés le 28 décembre 2026 sur les leaderboards indépendants d'Artificial Analysis, d'ARC Prize et de Scale Labs, ainsi que dans les annonces officielles d'Anthropic, d'OpenAI et de Google. Chaque score indique l'évaluateur, le benchmark, la configuration d'effort quand elle est publiée et sa source. Un même modèle peut obtenir des scores différents selon l'évaluateur et le niveau d'effort : les scores se comparent au sein d'un même benchmark et d'un même évaluateur.",
+  "seoDescription": "Benchmarks des modèles IA en {month} : indice Artificial Analysis, HLE-Diamond, Terminal-Bench 4.1, ARC-AGI et scores des laboratoires. Sources vérifiées.",
+  "intro": "Cette page réunit les scores de benchmarks des principaux modèles d'IA, relevés {days} sur les leaderboards indépendants d'Artificial Analysis, d'ARC Prize et de Scale Labs, ainsi que dans les annonces officielles d'Anthropic, d'OpenAI et de Google. Chaque score indique l'évaluateur, le benchmark, la configuration d'effort quand elle est publiée et sa source. Un même modèle peut obtenir des scores différents selon l'évaluateur et le niveau d'effort : les scores se comparent au sein d'un même benchmark et d'un même évaluateur.",
   "verifiedBadge": "Vérifié le 1er janvier 2027, 40 scores sur 16 pages sources",
   "top6": [
     "bench-01",

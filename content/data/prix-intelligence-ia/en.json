@@ -5,8 +5,8 @@
   "hub": "/en/data",
   "title": "AI price vs intelligence: Pareto frontier of AI models",
   "seoTitle": "AI Price vs Intelligence: LLM Pareto Frontier 2026",
-  "seoDescription": "AI price vs intelligence in December 2026: official API cost blended 3:1 against the Artificial Analysis Intelligence Index, with the Pareto frontier. Checked.",
-  "intro": "This page pairs the official API price of 18 AI models with their score on the Artificial Analysis Intelligence Index v5.1.1, checked on December 28, 2026. The cost used is the 3:1 blended price, computed from the official prices with the formula (3 x input price + output price) / 4, per million tokens. A model sits on the Pareto frontier if no other compared model is both cheaper on the blended cost and higher scoring on the index. Each row cites the provider pricing page and the Artificial Analysis model page.",
+  "seoDescription": "AI price vs intelligence in {month}: official API cost blended 3:1 against the Artificial Analysis Intelligence Index, with the Pareto frontier. Checked.",
+  "intro": "This page pairs the official API price of {count} AI models with their score on the Artificial Analysis Intelligence Index v5.1.1, checked on {days}. The cost used is the 3:1 blended price, computed from the official prices with the formula (3 x input price + output price) / 4, per million tokens. A model sits on the Pareto frontier if no other compared model is both cheaper on the blended cost and higher scoring on the index. Each row cites the provider pricing page and the Artificial Analysis model page.",
   "verifiedBadge": "Checked on January 1, 2027, 18 paired models from 27 source pages",
   "top6": [
     "pareto-01",
