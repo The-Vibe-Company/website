@@ -2,6 +2,8 @@
 
 Instructions for any coding agent working in this repository. The full project guide is `CLAUDE.md` (dev server, bun only, PR rules, articles, images); it applies to every agent, not only Claude.
 
+For any Data Hub work, read docs/data-hub/OPERATIONS.md first.
+
 ## SEO changes: run the smoke check before the PR
 
 Before opening any SEO PR, or any fix that touches SEO (titles, `seoTitle`, meta descriptions, OG images, sitemap, hreflang, canonicals, locale redirects, `noindex`, resource cards and internal links, article or skill `language`):
