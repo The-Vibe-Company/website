@@ -130,3 +130,8 @@ Décision du Data Hub : le communiqué Eurostat archivé https://ec.europa.eu/eu
 - adopt-01 : UE 2025, part des entreprises utilisant l'IA. Communiqué et valeur publiée : 20,0 %. API : 19,9 %. Le chiffre principal 2026 de 32,5 % est confirmé par les deux sources.
 - adopt-04 : Pays-Bas, hausse entre 2025 et 2026. Communiqué et valeur publiée : +25,5 points. API : 33,2 % en 2025 (rupture de série b) et 58,8 % en 2026, soit +25,6 points.
 - adopt-15 : UE 2026, analyse du langage écrit. Communiqué et valeur publiée : 20,8 %, en hausse de +9,0 points. API : 20,7 % en 2026 et 11,8 % en 2025, soit +8,9 points.
+
+## Sorties de modèles, 2027-01-02 : décision sur rel-62 et rel-63
+
+- rel-63 (Claude 3.5 Sonnet, FR et EN) : la date du 20 juin 2024 est conservée. La source primaire devient les notes de version de l'API Anthropic, https://docs.anthropic.com/en/release-notes/api#june-20-2024, datées « June 20, 2024 ». La page https://www.anthropic.com/news/claude-3-5-sonnet affiche « Jun 21, 2024 » ; cette date du 21 juin 2024 n'est pas retenue pour rel-63.
+- rel-62 (Qwen2, FR et EN) : la date du 6 juin 2024 est corrigée en 7 juin 2024, selon le blog officiel https://qwenlm.github.io/blog/qwen2/ (2024-06-07T00:00:00+08:00). La date du 6 juin 2024 n'est plus retenue.
