@@ -2826,7 +2826,7 @@
           "valueOutput": 2.5,
           "unit": "USD / 1M tokens",
           "label": "Prix API de kimi-k2 (0711 / 0905) au 11 juillet 2025, par million de tokens",
-          "note": "Cache miss à 0,60 $ et cache hit à 0,15 $ par million de tokens, contexte de 262K tokens. Source : capture archivée de la page officielle de Moonshot AI par archive.ph le 25 mars 2026.",
+          "note": "Cache miss à 0,60 $ et cache hit à 0,15 $ par million de tokens, contexte de 262 144 tokens pour kimi-k2-0905-preview et de 131 072 tokens pour kimi-k2-0711-preview. Source : capture archivée de la page officielle de Moonshot AI par archive.ph le 25 mars 2026.",
           "source": "Moonshot AI (Kimi)",
           "year": "2025",
           "checkedAt": "2027-01-01",

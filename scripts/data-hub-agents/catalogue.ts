@@ -8,7 +8,7 @@ import { fold } from "../../src/lib/data-search";
 import { cellKey, metric, seriesId, sourceLink, technologies, type Coordinate } from "../../src/lib/enterprise-series";
 import { readSeries, revisionPattern } from "../../src/lib/enterprise-series-store";
 import { readObservations } from "../../src/lib/observation-store";
-import { fragment, keyPattern, type Duo, type Proof } from "../../src/lib/observations";
+import { fragment, keyPattern, validValue, isMoney, type FactValue, type Duo, type Proof } from "../../src/lib/observations";
 
 type Locale = "fr" | "en";
 type Hubs = Record<Locale, ReturnType<typeof publicDataFor>>;
@@ -72,7 +72,7 @@ type Hit = {
   | { locale: Locale; path: string; label: string; figure: string }
   | { locale: null; value: number; flag: string; request: Coordinate & { v: 1; metric: typeof metric; expected: string } }
   | {
-      locale: null; value: number; year?: number; name: Duo; label: Duo; unit: Duo;
+      locale: null; value: FactValue; year?: number; name: Duo; label: Duo; unit: Duo;
       paths: Record<Locale, string>; sources: (Proof & { url: string })[]; related: string[];
       request: { v: 2; dataset: string; metric: string; key: string; expected: string };
     }
@@ -93,7 +93,7 @@ function* observationHits(hubs: Hubs, collection: NonNullable<ReturnType<typeof 
       // A raw key can also be a public editorial ID or belong to several metrics.
       const id = measure + ":" + key;
       if (row.key !== key || !keyPattern.test(key) || !revisionPattern.test(batch) ||
-          !Number.isFinite(value) || (year !== undefined && !Number.isInteger(year)) ||
+          !validValue(group, value) || (year !== undefined && !Number.isInteger(year)) ||
           name.length !== 2 || name.some(n => !n.trim()) || !row.sources.length) {
         throw Error("Invalid observation " + id);
       }
@@ -173,7 +173,10 @@ export function buildCatalogue(
       if (collection) {
         for (const hit of observationHits(hubs, collection)) {
           const { dataset, id, label, name, year, value, unit, related, sources, request } = hit;
-          const words = fold([dataset, id, ...label, ...name, year, value, ...unit, ...related, ...sources.map(s => s.url)].join(" "));
+          const terms = isMoney(value)
+            ? [value.fr.value, value.fr.currency, value.fr.tax, value.en.value, value.en.currency, value.en.tax]
+            : Array.isArray(value) ? value : [value];
+          const words = fold([dataset, id, ...label, ...name, year, ...terms, ...unit, ...related, ...sources.map(s => s.url)].join(" "));
           insert.run(dataset, id, "", year ?? null, null, null, null, request.metric, request.key, words, JSON.stringify(hit));
           observations++;
         }

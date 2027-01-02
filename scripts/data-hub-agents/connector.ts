@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import type { Stat } from "../../src/lib/data-hub";
 import { hash, revisionPattern } from "../../src/lib/enterprise-series-store";
-import { keyPattern, type Fact, type Measure, type Proof } from "../../src/lib/observations";
+import { isMoney, keyPattern, validValue, type Fact, type Measure, type Proof } from "../../src/lib/observations";
 export type { Duo, Fact } from "../../src/lib/observations";
 
 export type Rows = Record<"fr" | "en", Stat[]>;
@@ -40,9 +40,11 @@ export function editorial(dataset: string): Rows {
   function rows(locale: string) {
     const file = JSON.parse(readFileSync(join("content/data", dataset, locale + ".json"), "utf8"));
     return file.chapters.flatMap((c: { stats: Record<string, unknown>[] }) =>
-      c.stats.map((row) =>
-        Object.fromEntries(fields.filter((k) => Object.hasOwn(row, k)).map((k) => [k, row[k]])),
-      ),
+      c.stats.map((row) => ({
+        ...Object.fromEntries(fields.filter((k) => Object.hasOwn(row, k)).map((k) => [k, row[k]])),
+        // Batch discounts have no numeric column. Freeze the percentage for replay.
+        ...(dataset === "prix-modeles-ia" && row.kind === "discount" ? { figure: row.figure } : {}),
+      })),
     );
   }
   return { fr: rows("fr"), en: rows("en") };
@@ -80,6 +82,8 @@ export function archive(url: string, pinned?: Proof) {
   const replay = target.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1];
   if (
     trimSlash(replay ?? target) !== trimSlash(url) &&
+    !(url === "https://docs.x.ai/x-subscription/pricing" &&
+      target === "https://docs.grok.com/x-subscription/pricing") &&
     !(
       url === "https://platform.moonshot.ai/docs/pricing/chat" &&
       target === "https://platform.kimi.ai/docs/pricing/chat"
@@ -100,6 +104,17 @@ export function archive(url: string, pinned?: Proof) {
     ...(replay ? { replay: target } : {}),
   };
   return { body: bytes.toString("utf8"), proof };
+}
+
+// An extractor can explicitly set the optional tax to undefined. Match the
+// omitted field in the JSON receipt when comparing subsequent extractions.
+export function normalizeFact(fact: Fact): Fact {
+  const { value } = fact;
+  if (!isMoney(value) || !value.en || value.en.tax !== undefined || !Object.hasOwn(value.en, "tax"))
+    return fact;
+  const en = { ...value.en };
+  delete en.tax;
+  return { ...fact, value: { ...value, en } };
 }
 
 export function scan(
@@ -129,7 +144,7 @@ export function scan(
       seen.has(key) ||
       name.length !== 2 ||
       name.some((n) => !n.trim()) ||
-      !Number.isFinite(value) ||
+      !validValue(connector, value) ||
       (year !== undefined && !Number.isInteger(year)) ||
       !sources.length ||
       sources.some((url) => !Object.hasOwn(proofs, url)) ||
@@ -139,5 +154,5 @@ export function scan(
       throw Error("Invalid observation " + connector.metric + "/" + key);
     seen.add(key);
   }
-  return { facts, proofs, holds };
+  return { facts: facts.map(normalizeFact), proofs, holds };
 }

@@ -2,7 +2,7 @@ import { isDeepStrictEqual, parseArgs } from "node:util";
 import { batchBytes, readRevisions } from "../../src/lib/enterprise-series-store";
 import { observationsDir } from "../../src/lib/observation-store";
 import type { Publication } from "../../src/lib/observations";
-import { editorial } from "./connector";
+import { editorial, normalizeFact } from "./connector";
 import { registry } from "./observations";
 import { capture, storeCapture } from "./capture";
 
@@ -33,7 +33,7 @@ export async function recheck(pub: Publication, read = primary) {
         return live.get(url)!;
       },
     });
-    const byKey = new Map(rows.map((row) => [row.key, row]));
+    const byKey = new Map(rows.map((row) => [row.key, normalizeFact(row)]));
     if (rows.length !== byKey.size) throw Error("Ambiguous measurement");
     for (const fact of facts)
       if (blocked.has(fact.key) || !isDeepStrictEqual(fact, byKey.get(fact.key)))

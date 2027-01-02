@@ -268,8 +268,8 @@
           "sample": "official public Bpifrance fee schedule",
           "country": "France",
           "url": "https://www.bpifrance.fr/catalogue-offres/diag-data-ia",
-          "archive_url": "https://web.archive.org/web/20251224004840/https://www.bpifrance.fr/catalogue-offres/diag-data-ia",
-          "archived_at": "2025-12-24T00:48:40Z",
+          "archive_url": "https://web.archive.org/web/20270102080822/https://raw.githubusercontent.com/The-Vibe-Company/website/5e3a99ed026c19f17fa77475e30f1af4371f5d1e/data-archive/sources/f976a78ad468a1600144cdf8cb85f8e2848a28739a4ff643b37243da994b2d04/2027-01-02.html.gz",
+          "archived_at": "2027-01-02T08:04:53.244986Z",
           "citationText": "Bpifrance Diag Data IA (France 2030): €10,000 excl. VAT max (€6,000 net after 40% grant) (Bpifrance (official offer catalogue), checked January 1, 2027). Source: https://www.bpifrance.fr/catalogue-offres/diag-data-ia via The Vibe Company, https://www.thevibecompany.co/en/data/ai-project-cost",
           "citationMarkdown": "[Bpifrance Diag Data IA (France 2030): €10,000 excl. VAT max (€6,000 net after 40% grant)](https://www.thevibecompany.co/en/data/ai-project-cost) (Bpifrance (official offer catalogue), January 1, 2027)"
         },
