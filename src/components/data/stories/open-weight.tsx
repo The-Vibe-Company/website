@@ -81,6 +81,9 @@ export function openWeight(r: Reader): Section[] {
     text,
     ...extra,
   });
+  const mistral = row("ow-16");
+  const [mistral5Models] = mistral.model.split(" / ");
+  const [mistral5Licence] = mistral.figure.split(" / ");
   const none = t("Aucun seuil dans la licence", "No threshold in the license");
   const gates = [
     gate("ow-12", none, { name: row("ow-12").model }),
@@ -93,7 +96,11 @@ export function openWeight(r: Reader): Section[] {
         "Clause pour les offres MaaS et les très grandes entreprises",
         "Clause for MaaS offers and very large companies",
       ),
-      { other: true, name: row("ow-16").model },
+      {
+        other: true,
+        name: mistral5Models,
+        licence: mistral5Licence.replace(/ \(.*\)$/, ""),
+      },
     ),
     gate(
       "ow-17",

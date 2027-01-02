@@ -5,7 +5,7 @@ import { batchBytes, hash, readRevisions } from "../../src/lib/enterprise-series
 import { observationsDir } from "../../src/lib/observation-store";
 import type { Publication } from "../../src/lib/observations";
 import { figurePrices, verifyCitationRules } from "./citations";
-import { blockedOpenWeightRules, openWeightRules } from "./citation-rules/modeles-open-weight";
+import { openWeightRules } from "./citation-rules/modeles-open-weight";
 import { archive, scan } from "./connector";
 import { apiPrices } from "./market";
 import { connectors } from "./models";
@@ -49,25 +49,27 @@ test("the existing parameter pairs replay both bilingual figures", () => {
   }
 });
 
-test("all index scores and displayed task costs replay, with a separate hold for each speed", () => {
-  const { facts, holds } = existing("open_index");
-  const speeds = [37, 224, 224, 108, 322, 105, 97];
+test("the index scores, task costs, current speeds and selected task durations replay", () => {
+  const { facts } = existing("open_index");
   expect(facts.map(fact => fact.key)).toEqual(ids(20, 26));
-  expect(holds.map(hold => hold.key)).toEqual(ids(20, 26).map(id => id + ".speed"));
-  for (const [index, { key, value: score }] of facts.entries()) {
-    const evidence = rule(key + ".task-cost");
-    const { body } = archive(evidence.sourceUrl, evidence.archive);
-    const speed = [...body.matchAll(/>Output speed<\/span> (\d+) tok\/s</g)].map(match => Number(match[1]));
-    expect(speed).toEqual([speeds[index]]);
+  for (const { key, value: score } of facts) {
+    const cost = amount(key + ".task-cost");
+    const speed = rule(key + ".speed");
+    const duration = openWeightRules.find(item => item.key === key + ".task-minutes");
     for (const locale of locales) {
       const item = row(locale, key);
       expect(numbers(item.figure)).toEqual([numeric(score)]);
       expect(item.valueInput).toBe(numeric(score));
-      expect(numbers(item.label.match(/\([\d.]+ tok\/s\)/)![0])).toEqual([numeric(item.valueOutput)]);
-      expect(item.valueOutput).not.toBe(speeds[index]);
-      // Date placeholders contain row IDs, but none contain currency.
-      expect(figurePrices(item.note, locale).some(price =>
-        price.symbol === "$" && price.value === evidence.value)).toBeTrue();
+      expect(item.valueOutput).toBe(numeric(speed.value));
+      expect(item.checkedAt).toBe(speed.archive.capturedAt.slice(0, 10));
+      expect(item.label).toContain(`(${speed.value} tok/s)`);
+      expect(item.citationText).toContain(item.label);
+      expect(figurePrices(item.note, locale)).toContainEqual({ symbol: "$", value: cost });
+      if (duration) {
+        const minutes = locale === "fr" ? String(duration.value).replace(".", ",") : String(duration.value);
+        expect(item.note).toContain(`${minutes} minutes`);
+        expect(item.checkedAt).toBe(duration.archive.capturedAt.slice(0, 10));
+      }
     }
   }
 });
@@ -76,6 +78,7 @@ test("the citation proofs identify both locales and any separately archived prim
   const supplementalSources: Record<string, string> = {
     "ow-12.v4-pro-license": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/raw/main/README.md",
     "ow-12.r1-license": "https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/README.md",
+    "ow-16.large-4-license": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
     "ow-19.license": "https://dev.meta.ai/llama/llama4/license",
     "ow-19.million-mau": "https://dev.meta.ai/llama/llama4/license",
   };
@@ -113,9 +116,17 @@ test.each(locales)("parameter, licence, threshold and GPU figures match the %s e
   expect(item("ow-12").figure).toBe(locale === "fr" ? "Licence MIT" : value("ow-12.flash-license") as string);
   expect(item("ow-13").figure.toLowerCase().replace(" ", "-")).toBe(value("ow-13.license") as string);
   for (const id of ["ow-14", "ow-15"]) expect(item(id).figure).toBe(value(id + ".license") as string);
-  expect(item("ow-16").figure).toBe(`${value("ow-16.flash-nano-license")} (${
-    locale === "fr" ? "MIT modifiée" : value("ow-16.modified-mit")
-  })`);
+  const mistral = item("ow-16");
+  expect(mistral.model.split(" / ")).toEqual(["Mistral 5 (Flash, Nano)", "Mistral Large 4"]);
+  expect(mistral.figure.split(" / ")).toEqual([
+    `${value("ow-16.flash-nano-license")} (${locale === "fr" ? "MIT modifiée" : value("ow-16.modified-mit")})`,
+    String(value("ow-16.large-4-license")),
+  ]);
+  const large = rule("ow-16.large-4-license");
+  expect(mistral.checkedAt).toBe(large.archive.capturedAt.slice(0, 10));
+  expect(mistral.note).toContain(large.sourceUrl);
+  expect(mistral.citationText).toContain(large.sourceUrl);
+  expect(mistral.citationMarkdown).toContain(large.sourceUrl);
   const maas = amount("ow-17.maas-billion-usd");
   expect(item("ow-17").figure).toBe(`${value("ow-17.license")} (${locale === "fr"
     ? `seuil MaaS ${maas} Md $` : `$${maas}B MaaS threshold`})`);
@@ -187,15 +198,6 @@ test.each(locales)("every API price, including the extra tariff pair, matches th
   ]);
   expect(value("ow-31.kimi-provider")).toBe("Kimi");
   expect(value("ow-31.glm-provider")).toBe("Z.ai");
-});
-
-test("the Large 4 licence remains a documented mismatch for ow-16", () => {
-  expect(verifyCitationRules(blockedOpenWeightRules)).toBe(1);
-  expect(blockedOpenWeightRules[0].value).toBe("Mistral Ecosystem Open-Weight License");
-  for (const locale of locales) {
-    expect(row(locale, "ow-16").model).toContain("Large 4");
-    expect(row(locale, "ow-16").figure).toContain("Mistral Ecosystem Open-Weight 5");
-  }
 });
 
 test("replay rejects an incorrect secondary value, ambiguous extractor, detached extract or wrong pin", () => {
