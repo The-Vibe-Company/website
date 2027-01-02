@@ -8,6 +8,14 @@ const gartner = {
   },
 };
 
+const deloitte = {
+  sourceUrl: "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+  archive: {
+    digest: "5575f57593f839aad3ad2acecab4033d08e02eaf063e2137bc56b4ba237e9161",
+    capturedAt: "2027-01-01T12:47:30.918986Z",
+  },
+};
+
 const stanfordEconomy = {
   sourceUrl: "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
   archive: {
@@ -37,6 +45,14 @@ const bpifranceDiag = {
   archive: {
     digest: "29808fc9a8e8959139d64eb816de984d7380102d478006ced2dda7dc157a0da1",
     capturedAt: "2027-01-02T08:04:53.244986Z",
+  },
+};
+
+const bpifrancePress = {
+  sourceUrl: "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
+  archive: {
+    digest: "79993546b08f7c2489b893f835a1a053987723f57e311ff770a0ad7babf237e4",
+    capturedAt: "2027-01-01T12:47:30.447505Z",
   },
 };
 
@@ -96,6 +112,24 @@ const cout13 = {
   sha256: "784e98d3cbebdd25898ead9a1369ad5e97808dfaac466462752b00c27dd4b81f",
 };
 
+const cout02 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout02.html",
+  sha256: "c00aa701f1164a763924c0dc3e30cae94f2ae0a0b39ff7cb8fc5fe0616319c4f",
+};
+
+const deloitteSurveyHorizon = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/deloitteSurveyHorizon.html",
+  sha256: "db2b6a33765ae79091f8e9a8c6084f958d7878c6a5822727b68214ba8fb48a00",
+};
+
+const cout03 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout03.html",
+  sha256: "4246194d0b2cc5c94f67b805b03f83555c2b886c58c6f5d72c2704156926f8d2",
+};
+
 const cout04 = {
   ...stanfordEconomy,
   fixturePath: "cout-projet-ia/cout04.html",
@@ -120,10 +154,46 @@ const cout07 = {
   sha256: "2edfb1c95ba6360d71b5a05dfd403b48fb6108fdfae57b689227acb773e166da",
 };
 
+const cout08 = {
+  ...bpifrancePress,
+  fixturePath: "cout-projet-ia/cout08.html",
+  sha256: "7db385db2847537b79dabdd0f1ca8791e50666cccd9bc3697cb6804688e9c134",
+};
+
 const cout15 = {
   ...stanfordInference,
   fixturePath: "cout-projet-ia/cout15.html",
   sha256: "2e0f32725923727cab0596eacd663d9c1b924c1ac84bef2eb15436548724e394",
+};
+
+const cout16 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout16.html",
+  sha256: "8710d66b7bc31c8248bd94305cf5025f8899e4f3542655f9c391554c86e7fef9",
+};
+
+const cout17 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout17.html",
+  sha256: "d7d5bbbe0bea8d8fd3dc9e74d5bdf835a5b596cb1e82601437d9cfacfbc56864",
+};
+
+const cout20 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout20.html",
+  sha256: "e11d91c56b69737bca32f3d579e1471cc5e8bf7f87529abfa7011dbbde30bee4",
+};
+
+const cout21 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout21.html",
+  sha256: "df394ebd7b6bc6ed06245a19b130948bde6aacea00f9259ad9deebe4ffa2b806",
+};
+
+const deloitteTraining = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/deloitteTraining.html",
+  sha256: "7c80f42a318049ebf3ada0d9e78509f462625f144cde8d747dea62b0ff36168e",
 };
 
 const cout23 = {
@@ -212,6 +282,10 @@ export const coutRules: CitationRule[] = [
   figure(gartnerTable, "cout-01", "year-2026", /<strong>(2026)<\/strong>/, 2026),
   figure(gartnerTable, "cout-01", "spend-2027", /<p>(?:<strong>)?Total AI Spending(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?[\d,]+(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?([\d,]+)/, "4,050"),
   figure(gartnerTable, "cout-01", "year-2027", /<strong>(2027)<\/strong>/, 2027),
+  figure(cout02, "cout-02", "increased", /<b>(\d+) percent of organizations/, 85),
+  figure(cout02, "cout-02", "plan", /<b>(\d+) percent<\/b> plan/, 91),
+  figure(deloitteSurveyHorizon, "cout-02", "plan-year", /to August (\d+)/, 2026),
+  figure(cout03, "cout-03", "budget-share", /more than (\d+) percent/, 10),
   figure(cout04, "cout-04", "investment-growth", /grew fastest at (\d+\.\d+)%/, 127.5),
   figure(cout04, "cout-04", "year", /doubled in (\d+)/, 2025),
   figure(cout04, "cout-04", "genai-growth", /growing more than (\d+)%/, 200),
@@ -224,6 +298,8 @@ export const coutRules: CitationRule[] = [
   figure(cout07, "cout-07", "ceiling", /devis est de ([\d ]+)€/, "10 000"),
   figure(cout07, "cout-07", "net", /est de ([\d ]+)€ HT après/, "6 000"),
   figure(cout07, "cout-07", "grant", /subvention de (\d+)%/, 40),
+  figure(cout08, "cout-08", "diagnostics", /(\d+) Diagnostics/, 460),
+  figure(cout08, "cout-08", "advisory", /(\d+) missions/, 205),
   figure(cout09, "cout-09", "share", /account for (\d+)%/, 59),
   figure(cout09, "cout-09", "year-2027", /total AI spending in (\d+)/, 2027),
   figure(gartnerTable, "cout-09", "spend-2027", /<p>(?:<strong>)?AI Infrastructure(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?[\d,]+(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?([\d,]+)/, "2,397"),
@@ -256,6 +332,15 @@ export const coutRules: CitationRule[] = [
   figure(cout15, "cout-15", "months", /approximately (\d+) months/, 18),
   figure(cout15, "cout-15", "old-price", /from \$(\d+) per million tokens/, 20),
   figure(cout15, "cout-15", "new-price", /just \$(\d+\.\d+) per million tokens/, 0.07),
+  figure(cout16, "cout-16", "hybrid", /(\d+) percent favor/, 38),
+  figure(cout16, "cout-16", "vendor", /(\d+) percent lean/, 32),
+  figure(cout16, "cout-16", "internal", /(\d+) percent plan/, 24),
+  figure(cout17, "cout-17", "it-high-months", /seven to (\d+) months expected for technology investments.<sup>/, 12),
+  figure(cout17, "cout-18", "top-projects", /just (\d+) percent saw returns/, 13),
+  figure(cout20, "cout-20", "revenue-growth", /opportunities” \((\d+)%\)/, 49),
+  figure(cout20, "cout-20", "business-model", /reimagination” \((\d+)%\)/, 45),
+  figure(cout21, "cout-21", "separate-frameworks", /(\d+) percent of AI ROI Leaders/, 85),
+  figure(deloitteTraining, "cout-21", "mandatory-training", /(\d+) percent mandate/, 40),
   figure(cout06, "cout-22", "positive-all", /(\d+) % considèrent/, 68),
   figure(cout06, "cout-22", "positive-paying", /(\d+)% pour les utilisateurs/, 85),
   figure(cout23, "cout-23", "users", /(\d+) % évoquent des coûts trop élevés/, 33),

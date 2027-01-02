@@ -98,6 +98,16 @@ export function archive(url: string, pinned?: Proof) {
       url === "https://x.ai/news/grok-4-6" &&
       target === "https://spacexsi.com/news/grok-4-6" &&
       pinned?.digest === "d228eb516810594ca9d30161fe3f3b3b40905b876b9ba7538382982d42681ef2"
+    ) &&
+    !(
+      url === "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html" &&
+      target === "https://www.deloitte.com/global/en/what-we-do/capabilities/ai/research/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html" &&
+      pinned?.digest === "5575f57593f839aad3ad2acecab4033d08e02eaf063e2137bc56b4ba237e9161"
+    ) &&
+    !(
+      url === "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises" &&
+      target === url + "/?lang=fra" &&
+      pinned?.digest === "79993546b08f7c2489b893f835a1a053987723f57e311ff770a0ad7babf237e4"
     )
   )
     throw Error("UNEXPECTED_REDIRECT");
