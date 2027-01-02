@@ -1,0 +1,26 @@
+<thead><tr><th scope="col">Benchmark</th><th scope="col">GPT-6.3 Astra</th><th scope="col">Claude Opus 5.5</th><th scope="col">Claude Fable 5.2</th><th scope="col">Gemini 4 Neon</th></tr></thead><tbody><tr><th scope="row"><p>Vals Index v2.3<br/>
+<small><em>Professional work</em></small></p></th><td data-highlight="blue" bgcolor="#173e76"><p><strong>71.7%</strong><br/>
+<em><strong>$15.94</strong></em></p></td><td><p>68.6%<br/>
+<em>$24.93</em></p></td><td><p>70.4%<br/>
+<em>$17.93</em></p></td><td><p>69.8%<br/>
+<em>$7.36</em></p></td></tr><tr><th scope="row"><p>AA Intelligence Index v5.0.2<br/>
+<small><em>General capabilities</em></small></p></th><td><p>64.0<br/>
+<em>$6.13</em></p></td><td><p>59.1<br/>
+<em>$10.04</em></p></td><td data-highlight="gray" bgcolor="#333333"><p><strong>64.8</strong><br/>
+<em><strong>$26.54</strong></em></p></td><td><p>61.5<br/>
+<em>$6.44</em></p></td></tr><tr><th scope="row"><p>Terminal-Bench 4.1<br/>
+<small><em>Agentic coding</em></small></p></th><td data-highlight="blue" bgcolor="#173e76"><p><strong>67.3%</strong><br/>
+<em><strong>$4.40</strong></em></p></td><td><p>65.8%<br/>
+<em>$14.30</em></p></td><td><p>65.8%<br/>
+<em>$49.98</em></p></td><td><p>61.2%<br/>
+<em>$5.82</em></p></td></tr><tr><th scope="row"><p>FrontierCode-AA 2.0<br/>
+<small><em>Agentic coding</em></small></p></th><td><p>48.4%<br/>
+<em>$7.78</em></p></td><td><p>46.9%<br/>
+<em>$13.46</em></p></td><td data-highlight="gray" bgcolor="#333333"><p><strong>48.8%</strong><br/>
+<em><strong>$43.37</strong></em></p></td><td><p>44.4%<br/>
+<em>$8.65</em></p></td></tr><tr><th scope="row"><p>Vals Code Migration v1.1<br/>
+<small><em>Agentic coding</em></small></p></th><td data-highlight="blue" bgcolor="#173e76"><p><strong>89.6%</strong><br/>
+<em><strong>$46.77</strong></em></p></td><td><p>80.5%<br/>
+<em>$72.30</em></p></td><td><p>85.8%<br/>
+<em>$68.68</em></p></td><td><p>75.8%<br/>
+<em>$18.09</em></p></td></tr>
