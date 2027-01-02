@@ -1,0 +1,15 @@
+{
+  "original_url": "https://community.openai.com/t/announcing-gpt-4o-in-the-api/744700",
+  "final_url": "https://community.openai.com/t/announcing-gpt-4o-in-the-api/744700",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:19:08.693870Z",
+  "content_sha256": "855aad464584dadc84eff7d42903be7c89427ab8c8a2af204b1c8d60ba83eafd",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "curl",
+  "figure_ids": [
+    "prix-hist-08"
+  ],
+  "operator": "Data Hub",
+  "retrieved_at": "2027-01-02T12:19:08.693870+00:00"
+}
