@@ -1,0 +1,17 @@
+{
+  "original_url": "https://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis",
+  "final_url": "https://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:32:30.422000Z",
+  "content_sha256": "cc5d7f254e8c926fa41b8dd8ad16617cd6767ceefc53d89ff260a4958fd2c25d",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "markdown_sha256": "0d6cde08ede701780d18c8b7627fd9d46dc4e2100510304a0614f60a385b5181",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "rel-44"
+  ]
+}
