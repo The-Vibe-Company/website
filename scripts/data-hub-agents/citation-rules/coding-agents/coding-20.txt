@@ -1,0 +1,1 @@
+"stargazerCount":140930,"watcherCount":679,"forksCount":22346,"stargazersPath":"/openai/codex/stargazers"
