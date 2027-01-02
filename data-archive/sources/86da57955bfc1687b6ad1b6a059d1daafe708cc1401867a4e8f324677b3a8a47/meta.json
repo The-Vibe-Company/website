@@ -1,0 +1,18 @@
+{
+  "original_url": "https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way",
+  "final_url": "https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way",
+  "http_status": 200,
+  "captured_at": "2027-01-02T13:33:19.997000Z",
+  "content_sha256": "b2295af9455e8464679becfce31f57b9cce62559dfe797866c265ddd68768f52",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "EUR",
+  "markdown_sha256": "923dacf5458c317263aa3eb3c595d0665c3169e6d09dd3f623a7611a271c4930",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "souv-02"
+  ]
+}
