@@ -387,6 +387,9 @@ export function Explorer({ fr, canonical, chapters, rows }: ExplorerProps) {
             </thead>
             <tbody>
               {results.map((row, i) => {
+                const label = row.labelCitationUrl
+                  ? <a className="underline" href={row.labelCitationUrl}>{row.label}</a>
+                  : row.label;
                 const opens = !sorts.length && row.chapter !== results[i - 1]?.chapter;
                 return (
                   <Fragment key={row.id}>
@@ -441,10 +444,10 @@ export function Explorer({ fr, canonical, chapters, rows }: ExplorerProps) {
                       })}
                       <td className="dh-table-figure">
                         <p>{row.figure}</p>
-                        {!dense && <small>{row.label}</small>}
+                        {!dense && <small>{label}</small>}
                         <details>
                           <summary>Note</summary>
-                          {dense && <p>{row.label}</p>}
+                          {dense && <p>{label}</p>}
                           <p>{row.note}</p>
                           <Scripted>
                             <Copy

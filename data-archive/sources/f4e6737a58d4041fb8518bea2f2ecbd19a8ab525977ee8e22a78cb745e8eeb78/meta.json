@@ -1,11 +1,33 @@
 {
   "original_url": "https://www.tbench.ai/leaderboard",
-  "final_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard",
+  "final_url": "https://www.tbench.ai/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:52:59.961961Z",
-  "content_sha256": "e0cfec675f2c97bb866a3d93862931e0291f63444afe526b6b5e940c6411d418",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T12:33:09.783000Z",
+  "content_sha256": "d346d602dfbaedd2d4b578c45c0b0feeafd30924a0ac2f7e0e1f0a6391d745ca",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://www.tbench.ai/leaderboard",
+      "final_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:52:59.961961Z",
+      "content_sha256": "e0cfec675f2c97bb866a3d93862931e0291f63444afe526b6b5e940c6411d418",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "coding-23",
+        "coding-24",
+        "coding-25",
+        "coding-26"
+      ],
+      "archive_url": "https://web.archive.org/web/20260813124827/https://www.tbench.ai/leaderboard"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "fe8fef62974c8d43b8751d11db509d021d2508c41183db4bb3a2e09d8eafe062",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "coding-23",
     "coding-24",

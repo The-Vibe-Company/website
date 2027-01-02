@@ -46,6 +46,8 @@ type BaseChapter = (typeof fr)["chapters"][number];
 type WithOptionalArchive<T> = T extends unknown ? Omit<T, keyof Archive> & Archive : never;
 export type ParetoStat = WithOptionalArchive<(typeof paretoFr)["chapters"][number]["stats"][number]>;
 export type Stat = (WithOptionalArchive<BaseChapter["stats"][number]> | ParetoStat) & {
+  /** Supplementary source for the label, when it differs from the figure's source. */
+  labelCitationUrl?: string;
   /**
    * Day a past price applies from, null when its source does not publish it: the
    * rows of kind "api-history" only.

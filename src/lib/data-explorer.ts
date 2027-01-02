@@ -10,6 +10,7 @@ const FIELDS = [
   "kind",
   "figure",
   "label",
+  "labelCitationUrl",
   "note",
   "source",
   "url",
