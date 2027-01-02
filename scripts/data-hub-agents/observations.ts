@@ -14,8 +14,11 @@ import { editorial, scan, type Rows } from "./connector";
 import { connectors as studies } from "./studies";
 import { connectors as market } from "./market";
 import { connectors as models } from "./models";
+import { connectors as stagedPricing } from "./pricing";
 
-const all = [...market, ...models, ...studies];
+// Phase 2 pricing is available to the agent before its first publication.
+const published = [...market, ...models, ...studies];
+const all = [...published, ...stagedPricing];
 export const registry = new Map(all.map((c) => [c.metric, c]));
 export const measures = all.map(({ extract, ...spec }) => {
   void extract;
@@ -265,7 +268,7 @@ export function verifyObservations(dir = observationsDir, strict = false) {
         if (![...state.groups.values()].some((g) => g.dataset === id && g.rows.size))
           throw Error("No observations for " + id);
       }
-    for (const { metric } of all) if (!state.groups.has(metric)) throw Error("Unpublished metric " + metric);
+    for (const { metric } of published) if (!state.groups.has(metric)) throw Error("Unpublished metric " + metric);
   }
   return state;
 }
