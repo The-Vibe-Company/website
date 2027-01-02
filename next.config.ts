@@ -13,6 +13,9 @@ import { mergedArticleRedirects } from "./src/lib/merged-article-redirects";
 const articleLanguages = readArticleLanguages();
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/data-series/enterprise-ai": ["./content/data-series/enterprise-ai/*.json"],
+  },
   outputFileTracingExcludes: { "/*": ["./data-archive/**"] },
   env: {
     // Vercel's deployment environment ("production" | "preview" |

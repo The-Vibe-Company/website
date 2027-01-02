@@ -4,6 +4,8 @@ Read this file before any work on the Data Hub: figures, sources, archives, fres
 
 Sections 1 to 5 describe what the code in this repository does. Sections 6 and 7 record operating rules set by Stan, which the code does not enforce unless stated.
 
+The [agent protocol](AGENT-PROTOCOL.md) covers the separate Eurostat comparison, the publication journal, the independent scope check and the local catalogue. The existing editorial workflow below continues to apply.
+
 ## Contents
 
 1. [The circuit in short](#1-the-circuit-in-short)

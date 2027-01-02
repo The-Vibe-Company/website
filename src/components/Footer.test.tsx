@@ -2,11 +2,14 @@ import { describe, expect, mock, test } from "bun:test";
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import * as navigation from "@/i18n/navigation";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 
 // The locale-aware Link needs Next's router; a plain anchor is enough here.
+const realNavigation = { ...navigation };
 mock.module("@/i18n/navigation", () => ({
+  ...realNavigation,
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>{children}</a>
   ),

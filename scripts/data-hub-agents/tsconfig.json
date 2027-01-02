@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "incremental": false, "target": "ES2022", "types": ["bun"] },
+  "include": ["./*.ts"],
+  "exclude": ["../../node_modules"]
+}

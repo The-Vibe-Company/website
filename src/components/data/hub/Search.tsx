@@ -100,13 +100,13 @@ export function Search() {
           ? fr
             ? "Le cadran s’allume selon votre recherche."
             : "The dial lights up as you search."
-          : figures === 0
+          : open === 0
             ? fr
               ? "Aucun chiffre ne correspond. Essayez un autre mot."
               : "No figure matches. Try another word."
             : fr
-              ? `${figures} chiffres sur ${rays.length}, dans ${open} ${open > 1 ? "jeux" : "jeu"} de données`
-              : `${figures} of ${rays.length} figures, in ${open} ${open > 1 ? "datasets" : "dataset"}`}
+              ? `${figures} ${figures > 1 ? "chiffres" : "chiffre"} sur ${rays.length} · ${open} ${open > 1 ? "jeux" : "jeu"} de données`
+              : `${figures} of ${rays.length} figures · ${open} ${open > 1 ? "datasets" : "dataset"}`}
       </p>
     </div>
   );

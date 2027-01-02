@@ -10,6 +10,8 @@ import { Fig } from "@/components/data/parts";
 import { STORIES } from "@/components/data/stories";
 import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
 import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
+import { EU, contrast, gap, sector } from "./enterprise-series";
+import { readSeries, sliceOf } from "./enterprise-series-store";
 import { reader } from "./data-reader";
 import { labName, providerShape } from "./data-viz";
 import { absoluteUrl } from "./site";
@@ -174,6 +176,15 @@ for (const locale of locales) {
         const page = render(body(data.slug, locale), locale);
         const sections = STORIES[key](reader(data));
         const known = held(data);
+        if (key === "adoption-ia-entreprise") {
+          // Only the default server-rendered comparison, its exact derived
+          // differences, and the dimensions of its selectors may appear.
+          const series = readSeries()!;
+          const year = Number(reader(data).row("adopt-09").year);
+          const { rows } = sliceOf(series, { geo: "FR", year, tech: "ANY" });
+          for (const n of held([series.years, rows.map(row => [row.size, row.value]),
+            gap(rows, "FR"), gap(rows, EU), Math.abs(contrast(rows, "FR")!), EU, sector])) known.add(n);
+        }
         const read = [
           // The other datasets, announced at the foot, count their own rows.
           ...(await texts(page.replace(band(page, "related"), ""))),

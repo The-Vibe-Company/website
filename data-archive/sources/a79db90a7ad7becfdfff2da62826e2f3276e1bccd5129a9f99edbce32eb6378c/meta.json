@@ -1,0 +1,10 @@
+{
+  "original_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?format=JSON&lang=FR&unit=PC_ENT",
+  "final_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?format=JSON&lang=FR&unit=PC_ENT",
+  "http_status": 200,
+  "captured_at": "2027-01-01T19:52:53.466550Z",
+  "content_sha256": "b592d51168884ad26061d87f324253cdcd6e6251cb205b15c91a562cb7f88aae",
+  "file": "2027-01-01.html.gz",
+  "history": [],
+  "figure_ids": []
+}

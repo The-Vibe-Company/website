@@ -35,6 +35,16 @@ jobs:
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Detect Data Hub review paths
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! git diff --quiet HEAD^1 HEAD -- content/data content/data-series scripts/data-hub-agents ':(literal)src/app/[locale]/data' src/components/data 'src/lib/data-*' 'src/lib/enterprise-series*' src/app/api/data-series; then
+            echo "REVIEW_DATA_HUB=true" >> "$GITHUB_ENV"
+          fi
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -50,6 +60,9 @@ jobs:
           key: ${{ runner.os }}-nextjs-${{ hashFiles('bun.lock') }}-${{ hashFiles('package.json', 'next.config.ts', 'src/**/*') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('bun.lock') }}-
+
+      - name: Replay Data Hub observations from archived primary responses
+        run: bun run data:agent-check
 
       - name: Unit tests
         run: bun run test
@@ -72,3 +85,17 @@ jobs:
           bunx next start -p 4200 &
           curl -sfo /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:4200/fr/data
           bun run dial:check
+
+      - name: Capture Data Hub review images
+        if: env.REVIEW_DATA_HUB == 'true'
+        timeout-minutes: 2
+        continue-on-error: true
+        run: bash scripts/data-hub-agents/screenshots.sh
+
+      - uses: actions/upload-artifact@v4
+        if: env.REVIEW_DATA_HUB == 'true'
+        with:
+          name: data-hub-review
+          path: ${{ runner.temp }}/data-hub/*.png
+          retention-days: 14
+          if-no-files-found: warn

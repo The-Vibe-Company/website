@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'content/data/**'
+      - 'content/data-series/**'
+      - 'scripts/data-hub-agents/**'
       - 'data-archive/**'
       - 'scripts/data-hub-watch/**'
       - '.github/workflows/data-hub-watch.yml'
@@ -11,6 +13,8 @@ on:
     branches: [main]
     paths:
       - 'content/data/**'
+      - 'content/data-series/**'
+      - 'scripts/data-hub-agents/**'
       - 'data-archive/**'
       - 'scripts/data-hub-watch/**'
       - '.github/workflows/data-hub-watch.yml'
@@ -31,3 +35,32 @@ jobs:
       - run: python -m pip install -r scripts/data-hub-watch/requirements.txt
       - run: python -m unittest discover -s scripts/data-hub-watch/tests
       - run: python scripts/data-hub-watch/check_archives.py
+
+  scope:
+    name: Classify observation changes with the base revision
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 64
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      # Report eligibility only. A structural PR is expected to need approval.
+      # The external merge bot repeats the check with the current main and PR SHA.
+      - name: Check committed objects only
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags --depth=64 origin "refs/pull/$PR/head"
+          if test -f scripts/data-hub-agents/policy.ts && bun scripts/data-hub-agents/policy.ts "$BASE" "$HEAD_SHA" > "$RUNNER_TEMP/scope.json"; then
+            echo "Observation-only diff. Primary evidence and all other gates still required." >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/scope.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Outside automatic observation scope. Apply the existing approval rules." >> "$GITHUB_STEP_SUMMARY"
+          fi

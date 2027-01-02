@@ -171,17 +171,31 @@ export const isDated = (stat: Pick<Stat, "kind" | "unit">) =>
 const shown = (s: Stat) =>
   (apiPrice(s) || pastPrice(s) ? s.valueOutput : s.valueInput) ?? 0;
 
+export const metricKey = (stat: Stat) => JSON.stringify([stat.unit, metric(stat)]);
+
+/** Build the denominators once per chapter. A monthly USD plan uses only
+ * other monthly plans, even when a non-plan has the same unit. */
+export function barScale(peers: Stat[]) {
+  const counts = new Map<string, number>();
+  const maxima = new Map<string, number>();
+  const plans = new Map<string, number>();
+  for (const peer of peers) {
+    const unit = peer.unit;
+    counts.set(unit, (counts.get(unit) ?? 0) + 1);
+    const key = metricKey(peer);
+    const value = shown(peer);
+    maxima.set(key, Math.max(maxima.get(key) ?? 0, value));
+    if (monthlyUsd(peer)) plans.set(unit, Math.max(plans.get(unit) ?? 0, value));
+  }
+  return { counts, maxima, plans };
+}
+
 /** Length of a row's bar: of a hundred for a share, else of its largest peer. */
-export function barFraction(stat: Stat, peers: Stat[]) {
+export function barFraction(stat: Stat, peers: Stat[] | ReturnType<typeof barScale>) {
   if (stat.unit.startsWith("%")) return Math.min(1, shown(stat) / 100);
-  const max = Math.max(
-    ...peers
-      .filter(
-        (s) =>
-          s.unit === stat.unit &&
-          (monthlyUsd(stat) ? monthlyUsd(s) : metric(s) === metric(stat)),
-      )
-      .map(shown),
-  );
-  return max > 0 ? shown(stat) / max : 0;
+  const scale = Array.isArray(peers) ? barScale(peers) : peers;
+  const max = monthlyUsd(stat)
+    ? scale.plans.get(stat.unit)
+    : scale.maxima.get(metricKey(stat));
+  return max ? shown(stat) / max : 0;
 }
