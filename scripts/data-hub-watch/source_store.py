@@ -72,6 +72,8 @@ def extracted(body):
 def validate_capture(meta):
     """Legacy copies have no tool. New fields describe one immutable reading."""
     tool = meta.get("tool")
+    if meta.get("file", "").endswith(".png.gz") and tool != "arquivo.pt":
+        raise ValueError("Invalid PNG capture tool")
     if not tool and not any(k in meta for k in ("tool", "tool_version", "fallback", "capture_ip_country",
                                                 "displayed_currency", "markdown_file", "markdown_sha256",
                                                 "image_file", "image_sha256")):

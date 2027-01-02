@@ -3,13 +3,14 @@ import type { Stat } from "../../src/lib/data-hub";
 import { archive, editorial } from "./connector";
 import { expect, test } from "bun:test";
 import { rules } from "./citation-rules";
-import { figurePrices, verifyCitationRules, type CitationRule } from "./citations";
+import { convertedHistoryRules } from "./citation-rules/converted-history";
+import { figurePrices, replayCitationRules, verifyCitationRules, type CitationRule } from "./citations";
 
 const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(155);
+  expect(verifyCitationRules()).toBe(175);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -34,7 +35,7 @@ test("never silently use the latest archive or an unrelated capture", () => {
 });
 
 test("replay both published USD prices for every supported row in both locales", () => {
-  const missing = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 56, 57, 58, 59, 60]);
+  const missing = new Set([56, 57, 58, 59, 60]);
   for (const rows of Object.values(editorial("prix-modeles-ia"))) {
     const scope = rows.filter(row => row.kind === "api-history" || row.id === "prix-42");
     expect(scope).toHaveLength(73);
@@ -49,11 +50,69 @@ test("replay both published USD prices for every supported row in both locales",
         ["pricing.input_usd", row.valueInput, row.url],
         ["pricing.output_usd", row.valueOutput, row.url],
       ];
-      const inputOnly = row.id === "prix-hist-31" || row.id === "prix-hist-44";
-      expect(pair.map(rule => [rule.metric, rule.value, rule.sourceUrl])).toEqual(
-        inputOnly ? expected.slice(0, 1) : expected,
-      );
+      const actual = pair.map(rule => [rule.metric, rule.value, rule.publishedPriceUrl ?? rule.sourceUrl]);
+      expect(actual.sort()).toEqual(expected.sort());
     }
+  }
+});
+
+test("converted tariffs replay offline and retain their exact source amounts and units", () => {
+  const replayed = replayCitationRules(convertedHistoryRules);
+  expect(replayed.map(({ id, source_value, value }) => [id, source_value, value])).toEqual([
+    ["prix-hist-01-input", "0.002", "2"], ["prix-hist-01-output", "0.002", "2"],
+    ["prix-hist-02-input", "0.03", "30"], ["prix-hist-02-output", "0.06", "60"],
+    ["prix-hist-03-input", "0.06", "60"], ["prix-hist-03-output", "0.12", "120"],
+    ["prix-hist-04-input", "0.0015", "1.5"], ["prix-hist-04-output", "0.002", "2"],
+    ["prix-hist-05-input", "0.01", "10"], ["prix-hist-05-output", "0.03", "30"],
+    ["prix-hist-06-input", "0.001", "1"], ["prix-hist-06-output", "0.002", "2"],
+    ["prix-hist-07-input", "0.0005", "0.5"], ["prix-hist-07-output", "0.0015", "1.5"],
+    ["prix-hist-09-input", "15", "0.15"], ["prix-hist-09-output", "60", "0.6"],
+  ]);
+  for (const result of replayed) {
+    const cents = result.id.startsWith("prix-hist-09");
+    expect(result.source_unit).toBe(cents ? "US cents / 1M tokens" : "USD / 1K tokens");
+    expect(result.conversion).toEqual({ factor: cents ? "0.01" : "1000", to_unit: "USD / 1M tokens" });
+  }
+});
+
+test("historical alternate archives retain the bilingual published citation bindings", () => {
+  const alternate = rules.filter(rule => ["prix-hist-08", "prix-hist-31", "prix-hist-44"].includes(rule.key)
+    && rule.sourceUrl.startsWith("https://arquivo.pt/"));
+  expect(alternate.map(rule => rule.id)).toEqual([
+    "prix-hist-08-input", "prix-hist-08-output", "prix-hist-31-output", "prix-hist-44-output",
+  ]);
+  expect(verifyCitationRules(alternate)).toBe(4);
+  for (const rule of alternate) {
+    expect(() => verifyCitationRules([{ ...rule, publishedPriceUrl: rule.sourceUrl }]))
+      .toThrow("published price mismatch");
+  }
+  expect(rules.some(rule => rule.figureIds.includes("prix-31"))).toBe(false);
+});
+
+test("converted replay rejects changed source amounts, units and context", () => {
+  const rule = convertedHistoryRules.find(rule => rule.id === "prix-hist-02-output")!;
+  const sourceConversion = rule.sourceConversion!;
+  expect(() => replayCitationRules([{ ...rule, sourceConversion: {
+    ...sourceConversion, source_value: "0.060",
+  } }])).toThrow("extracted value mismatch");
+  expect(() => replayCitationRules([{ ...rule, sourceConversion: {
+    ...sourceConversion, source_unit: "US cents / 1M tokens",
+  } }])).toThrow("invalid source unit");
+  expect(() => replayCitationRules([{ ...rule, extractor: /\$(\d+\.\d+) per 1M completion tokens/ }]))
+    .toThrow("extracted value mismatch");
+  const otherContext = convertedHistoryRules.find(rule => rule.id === "prix-hist-03-input")!;
+  expect(() => replayCitationRules([{
+    ...rule, fixturePath: otherContext.fixturePath, sha256: otherContext.sha256,
+    // The same $0.06 in the same archive is an input rate at 32K.
+  }])).toThrow("extracted value mismatch");
+});
+
+test("DevDay extractors require the shared per-1,000-token unit", () => {
+  for (const rule of convertedHistoryRules.filter(rule => /prix-hist-0[56]/.test(rule.id))) {
+    const fixture = readFileSync(new URL("./citation-rules/" + rule.fixturePath, import.meta.url), "utf8");
+    const changedUnit = fixture.replace("per 1,000 tokens", "per 1,000,000 tokens");
+    expect(fixture.match(rule.extractor)?.[1]).toBe(rule.sourceConversion!.source_value);
+    expect(changedUnit.match(rule.extractor)).toBeNull();
   }
 });
 

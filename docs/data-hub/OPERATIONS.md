@@ -141,6 +141,7 @@ data-archive/
 - A second, different reading on the same UTC day gets a suffix: `<YYYY-MM-DD>-002.html.gz`.
 - Ordinary copies over the size limits in `source_store.py` fall back to extracted text, `.txt.gz`. Registered observation sources need the original markup. The store recognizes their published proof URLs. Pass `structured=True` to `store` for a new structured source. The raw capture is limited to 32 MiB before compression and 5 MB compressed, with a 250 MB aggregate cutoff. Escalate a capacity error for storage migration. Never prune old cited evidence to make room.
 - Earlier copies are kept and listed in `history`.
+- An image captured directly from Arquivo.pt is stored as `<YYYY-MM-DD>.png.gz` with `tool: "arquivo.pt"`. The offline check verifies the PNG signature and the SHA-256 of its uncompressed bytes. It is evidence for manual inspection.
 
 Fields of `meta.json`: `original_url`, `final_url`, `http_status`, `captured_at`, `content_sha256`, `file`, `history` and `figure_ids`, plus `text_sha256`, `archive_url` and `archive_urls` when they apply. The hash is that of the uncompressed content.
 
@@ -151,6 +152,8 @@ Each rule in `scripts/data-hub-agents/citation-rules/index.ts` names a dataset, 
 Run `bun scripts/data-hub-agents/citations.ts` or `bun run data:agent-check`. Replay checks both hashes, finds the entire extract in the capture and the exact passage in the extract, then compares the first capture group of a single regex match with the expected number or string. The two initial examples use short-context input prices. Rules do not publish observations.
 
 Bun loads `no-network.preload.ts` through `bunfig.toml` for every test. The Python watch tests load `tests/no_network.py` through unittest discovery, shared support and pytest. Inject fixture responses for transport and country checks. CI and tests must stay offline. Live source rechecks belong only in the 08:00 and 20:00 Europe/Paris watch and in `data:recheck`.
+
+The historical OpenAI rules for `prix-hist-01` through `prix-hist-07` and `prix-hist-09` pin the original amounts, units and tariff context. Replay uses exact decimal factors of 1000 for USD per 1K tokens and 0.01 for US cents per 1M tokens. It checks both published locales and reports `source_value`, `source_unit` and `conversion`. A discrepancy blocks replay pending source review.
 
 ### Capture with Firecrawl Local
 
@@ -222,6 +225,10 @@ Pour les deux PDF Anthropic de 2023, archive.ph fournit uniquement une image de 
 
 Les [cinq lignes concernées](../../scripts/data-hub-agents/citation-rules/prix-history/manual.md) restent en catégorie D, avec vérification manuelle et sans relecture automatique. Ne jamais utiliser de transcription comme extrait de preuve.
 
+The [Gemini 2.0 Flash pricing image](../../data-archive/sources/85ca11512b671424c8f21b5e97cdfd6ca4f5891f8b48c0699d4baa892eac09f9/meta.json) supports the February 2025 tariff. The replay rule uses the Standard paid-tier HTML table in the September 2025 archive. The [May 2024 GPT-4o launch announcement](../../data-archive/sources/960ddbebf9359b69c07681f6c6727a604e6768ee2df470ef8ff35b1738e330ce/meta.json) corroborates the rates replayed from the archived Help Center article.
+
+ChatGPT Business (`prix-31`) is [category D](../../scripts/data-hub-agents/citation-rules/prix-history/manual.md#chatgpt-business-prix-31). The French pricing page leaves the tax basis of its displayed seat prices unspecified.
+
 ## 5. Freshness
 
 In the titles, metas, introductions, FAQs and other texts, dates, counts and latest models are computed from the rows at build time. These texts hold tokens such as `{month}`, `{days}`, `{count}`, `{year}` or `{latest}`. The fields listed in [section 2](#rows) are not covered.
@@ -290,7 +297,7 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
 
 ### Figures and sources
 
-- Primary source or rejected. Never invent, estimate or convert a figure to fill a gap.
+- Primary source or rejected. Never invent or estimate a figure to fill a gap. Approved exact unit conversions require pinned source evidence and a declared factor.
 - Archive each source when it is read, and commit the archive.
 - Cover every frontier model release on day 0, with data and an SEO article.
 - Keep both languages in line: same rows, same ids, same values, except an official price that differs by country.
