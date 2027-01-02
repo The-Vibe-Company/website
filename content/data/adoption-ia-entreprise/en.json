@@ -559,7 +559,7 @@
           "valueInput": 24,
           "valueOutput": 11,
           "unit": "% of businesses",
-          "label": "Share of French VSEs/SMEs using AI chatbots/assistants (24%) or AI task automation (11%)",
+          "label": "Share of French VSEs/SMEs using AI chatbots, assistants or information search tools (24%) or AI task automation (11%)",
           "note": "Text, voice or image generation leads at 34% (+12 points), ahead of document analysis/classification at 13% (+7 points).",
           "source": "French Directorate General for Enterprise (France Num)",
           "year": "2026",
