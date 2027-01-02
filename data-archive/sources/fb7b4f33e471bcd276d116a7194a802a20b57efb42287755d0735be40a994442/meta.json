@@ -2,10 +2,31 @@
   "original_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
   "final_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:36.539430Z",
-  "content_sha256": "cd9cbedf0155635c36ab4ab794ffb200d0def2644c1231575358117f2c452ec3",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T14:38:08.212000Z",
+  "content_sha256": "1eabfa85d0b83eec306170439e5b50b38958f45483ab401a1b8cd9acc7a258a1",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "final_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:36.539430Z",
+      "content_sha256": "cd9cbedf0155635c36ab4ab794ffb200d0def2644c1231575358117f2c452ec3",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "bench-20",
+        "ow-20",
+        "ow-31"
+      ],
+      "archive_url": "https://web.archive.org/web/20261223084124/https://artificialanalysis.ai/models/kimi-k3-1-pro"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "0a44267ccdfa2b9476c65b7948fc8f372534f279e2cb7b39290dbde75227756a",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "bench-20",
     "ow-20",

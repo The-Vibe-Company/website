@@ -97,9 +97,14 @@ test("model cards convert trillions, preserve decimals and use the decoder count
 });
 
 test("an output speed discrepancy cannot overwrite or suppress a verified open-weight index", () => {
-  const { facts, holds } = run("models.open_index");
-  expect(facts.find(f => f.key === "ow-20")?.value).toBe(43);
-  expect(holds.some(h => h.key === "ow-20.speed")).toBeTrue();
-  const matched = run("models.open_index", html => html.replaceAll("37 tok/s", "35 tok/s"));
+  const edit = (rows: Rows) => {
+    for (const locale of ["fr", "en"] as const) {
+      rows[locale].find(row => row.id === "ow-20")!.valueOutput = 37;
+    }
+  };
+  const matched = run("models.open_index", undefined, edit);
   expect(matched.holds.some(h => h.key === "ow-20.speed")).toBeFalse();
+  const changed = run("models.open_index", html => html.replaceAll("37 tok/s", "38 tok/s"), edit);
+  expect(changed.facts.find(f => f.key === "ow-20")?.value).toBe(43);
+  expect(changed.holds.some(h => h.key === "ow-20.speed")).toBeTrue();
 });
