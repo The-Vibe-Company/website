@@ -1,0 +1,1 @@
+Both models are available under the Mistral Ecosystem Open-Weight 5 license (a modified MIT license).

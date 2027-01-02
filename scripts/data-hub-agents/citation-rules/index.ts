@@ -1,3 +1,4 @@
+import { openWeightRules } from "./modeles-open-weight";
 import { coutRules } from "./cout-projet-ia";
 import { alternativeHistoryRules } from "./prix-history/alternative-sources";
 import { convertedHistoryRules } from "./converted-history";
@@ -46,4 +47,5 @@ export const rules: CitationRule[] = [
   ...subscriptionFigureRules,
   ...codingRules,
   ...coutRules,
+  ...openWeightRules,
 ];
