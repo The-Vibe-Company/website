@@ -1,0 +1,17 @@
+{
+  "original_url": "https://web.archive.org/web/20270102062127/https://z.ai/blog/glm-5.4",
+  "final_url": "https://web.archive.org/web/20270102062127/https://z.ai/blog/glm-5.4",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:32:44.375000Z",
+  "content_sha256": "562a31e82008f4174f45f9128fba903322b6399f2287ef4a81c24ae0e0aef5c5",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "markdown_sha256": "7d06622653a0323a99f909ea7655257680db9e1e43fbccd77cbc59f6724843b5",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "rel-25"
+  ]
+}
