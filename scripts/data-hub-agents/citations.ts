@@ -12,6 +12,17 @@ type SourceConversion = {
   conversion: { factor: "1000" | "0.01"; to_unit: "USD / 1M tokens" };
 };
 
+type SourceTextNormalization = {
+  source_text: string;
+  normalized_value: number;
+  rule: `words-to-number:${string}=${number}`;
+};
+
+const numbersInWords = new Map([
+  ["ninety-five", 95], ["six", 6], ["ten", 10], ["half", 50], ["one in four", 25],
+  ["two", 2], ["four", 4], ["seven", 7], ["three", 3], ["five", 5],
+]);
+
 export type CitationRule = {
   id: string;
   dataset: string;
@@ -30,6 +41,7 @@ export type CitationRule = {
   extractor: RegExp; // Exactly one match, with the value in group 1.
   value: string | number;
   sourceConversion?: SourceConversion;
+  sourceTextNormalization?: SourceTextNormalization;
 };
 
 function decimalFigurePrices(figure: string, locale: "fr" | "en") {
@@ -58,7 +70,8 @@ function multiplyDecimals(amount: string, factor: string) {
 
 export function replayCitationRules(selection = rules) {
   const ids = new Set<string>();
-  const results: Array<{ id: string; value: string | number } & Partial<SourceConversion>> = [];
+  const results: Array<{ id: string; value: string | number } &
+    Partial<SourceConversion & SourceTextNormalization>> = [];
   const figures = new Map<string, Stat[]>();
   function rowsFor(locale: "fr" | "en") {
     if (!figures.has(locale)) {
@@ -68,7 +81,7 @@ export function replayCitationRules(selection = rules) {
     return figures.get(locale)!;
   }
   for (const rule of selection) {
-    const { id, extractor, value, sourceConversion } = rule;
+    const { id, extractor, value, sourceConversion, sourceTextNormalization } = rule;
     if (ids.has(id) || !rule.figureIds.length ||
         [id, rule.dataset, rule.metric, rule.key, ...rule.figureIds].some(s => !s.trim()))
       throw Error(id + ": invalid citation identity");
@@ -89,10 +102,21 @@ export function replayCitationRules(selection = rules) {
     const pattern = new RegExp(extractor.source, extractor.flags.replace("g", "") + "g");
     const matches = [...passage.matchAll(pattern)];
     const raw = matches[0]?.[1];
-    const sourceValue = sourceConversion?.source_value ?? value;
+    const sourceValue = sourceTextNormalization?.source_text ?? sourceConversion?.source_value ?? value;
     if (matches.length !== 1 || !raw?.trim() ||
         (typeof sourceValue === "number" ? !Number.isFinite(sourceValue) || Number(raw) !== sourceValue : raw !== sourceValue))
       throw Error(id + ": extracted value mismatch");
+    if (sourceTextNormalization) {
+      if (rule.dataset !== "cout-projet-ia" || sourceConversion)
+        throw Error(id + ": source text normalization is unavailable for this rule");
+      // Match the archived spelling and case above. Fold case only for the closed lookup.
+      const words = raw.toLowerCase();
+      const normalized = numbersInWords.get(words);
+      if (normalized === undefined || sourceTextNormalization.rule !== `words-to-number:${words}=${normalized}`)
+        throw Error(id + ": invalid source text normalization rule");
+      if (normalized !== sourceTextNormalization.normalized_value || normalized !== value)
+        throw Error(id + ": normalized value mismatch");
+    }
     let converted: string | undefined;
     if (sourceConversion) {
       const { source_unit, conversion } = sourceConversion;
@@ -104,7 +128,7 @@ export function replayCitationRules(selection = rules) {
       if (converted !== String(value))
         throw Error(id + ": converted value mismatch (" + converted + " vs " + value + ")");
     }
-    results.push({ id, value: converted ?? value, ...sourceConversion });
+    results.push({ id, value: converted ?? value, ...sourceConversion, ...sourceTextNormalization });
     if (!rule.publishedPriceUrl && !rule.publishedFigure) continue;
     const field = rule.metric === "pricing.input_usd" ? "valueInput" :
       rule.metric === "pricing.output_usd" ? "valueOutput" : undefined;
@@ -139,7 +163,7 @@ export function verifyCitationRules(selection = rules) {
 if (import.meta.main) {
   const results = replayCitationRules();
   for (const result of results) {
-    if (result.conversion) console.log(JSON.stringify(result));
+    if (result.conversion || result.rule) console.log(JSON.stringify(result));
   }
   console.log(`[ok] ${results.length} citations replayed offline`);
 }

@@ -1,18 +1,1 @@
-[
-  {
-    "id": "rel-62",
-    "category": "blocked",
-    "displayed": 20240606,
-    "replayed": 20240607,
-    "reason": "The Qwen announcement displays June 7, 2024 in its source timezone (+08:00).",
-    "unblock": "Resolve whether the row should use the publisher's local date or the UTC date, or provide primary evidence explicitly dating the announcement June 6."
-  },
-  {
-    "id": "rel-63",
-    "category": "blocked",
-    "displayed": 20240620,
-    "replayed": 20240621,
-    "reason": "The pinned Anthropic announcement displays June 21, 2024.",
-    "unblock": "Provide an earlier official capture showing June 20, or obtain editorial approval to correct the date."
-  }
-]
+[]

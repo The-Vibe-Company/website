@@ -192,6 +192,88 @@ const cout30 = {
   sha256: "77a5433497a41b96407181f250fa539aa656d2b528fdb2b4064b4fef8b7b4d59",
 };
 
+const deloitte = {
+  sourceUrl: "https://www.deloitte.com/global/en/issues/generative-ai/ai-roi-the-paradox-of-rising-investment-and-elusive-returns.html",
+  archive: {
+    digest: "5575f57593f839aad3ad2acecab4033d08e02eaf063e2137bc56b4ba237e9161",
+    capturedAt: "2027-01-01T12:47:30.918986Z",
+  },
+};
+
+const bpifrance = {
+  sourceUrl: "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises",
+  archive: {
+    digest: "79993546b08f7c2489b893f835a1a053987723f57e311ff770a0ad7babf237e4",
+    capturedAt: "2027-01-01T12:47:30.447505Z",
+  },
+};
+
+const cout02 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout02.html",
+  sha256: "f3a9ce8b18f16f056efdf587c98b28fb7dc349c3044f78651133e2206404e8d1",
+};
+
+const cout02Horizon = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout02-horizon.html",
+  sha256: "db2b6a33765ae79091f8e9a8c6084f958d7878c6a5822727b68214ba8fb48a00",
+};
+
+const cout03 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout03.html",
+  sha256: "4246194d0b2cc5c94f67b805b03f83555c2b886c58c6f5d72c2704156926f8d2",
+};
+
+const cout08 = {
+  ...bpifrance,
+  fixturePath: "cout-projet-ia/cout08.html",
+  sha256: "b987f86d34c5a9f8fa48be9a082c1928e59fc863aa913827b62d9f863e063e60",
+};
+
+const cout16 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout16.html",
+  sha256: "8710d66b7bc31c8248bd94305cf5025f8899e4f3542655f9c391554c86e7fef9",
+};
+
+const cout17And18 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout17-18.html",
+  sha256: "714ff728dda6dd0e50bbe7113c958ac893f377c15c4d5e6dbbadca0b0aa00d51",
+};
+
+const cout20 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout20.html",
+  sha256: "e11d91c56b69737bca32f3d579e1471cc5e8bf7f87529abfa7011dbbde30bee4",
+};
+
+const cout21 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout21.html",
+  sha256: "df394ebd7b6bc6ed06245a19b130948bde6aacea00f9259ad9deebe4ffa2b806",
+};
+
+const cout21Training = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout21-training.html",
+  sha256: "7c80f42a318049ebf3ada0d9e78509f462625f144cde8d747dea62b0ff36168e",
+};
+
+const cout24 = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout24.html",
+  sha256: "189c87bead023537c8d28aae34d2262b3a35b3cc1f7aec477b7761fc12477d91",
+};
+
+const cout24Leadership = {
+  ...deloitte,
+  fixturePath: "cout-projet-ia/cout24-leadership.html",
+  sha256: "6c1bbe057540350ac12d3d7cd0c97b105ebf8b85eefd748b172c8e226db90f06",
+};
+
 type Evidence = Pick<CitationRule, "sourceUrl" | "archive" | "fixturePath" | "sha256">;
 
 function figure(evidence: Evidence, row: string, key: string, extractor: RegExp, value: CitationRule["value"]): CitationRule {
@@ -207,11 +289,34 @@ function figure(evidence: Evidence, row: string, key: string, extractor: RegExp,
   };
 }
 
+function wordFigure(
+  evidence: Evidence,
+  row: string,
+  key: string,
+  extractor: RegExp,
+  sourceText: string,
+  value: number,
+): CitationRule {
+  return {
+    ...figure(evidence, row, key, extractor, value),
+    sourceTextNormalization: {
+      source_text: sourceText,
+      normalized_value: value,
+      rule: `words-to-number:${sourceText.toLowerCase()}=${value}`,
+    },
+  };
+}
+
 export const coutRules: CitationRule[] = [
   figure(gartnerTable, "cout-01", "spend-2026", /<p>(?:<strong>)?Total AI Spending(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?([\d,]+)/, "2,746"),
   figure(gartnerTable, "cout-01", "year-2026", /<strong>(2026)<\/strong>/, 2026),
   figure(gartnerTable, "cout-01", "spend-2027", /<p>(?:<strong>)?Total AI Spending(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?[\d,]+(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?([\d,]+)/, "4,050"),
   figure(gartnerTable, "cout-01", "year-2027", /<strong>(2027)<\/strong>/, 2027),
+  figure(cout02, "cout-02", "increased", /(\d+) percent of organizations<\/b> increased/, 85),
+  figure(cout02, "cout-02", "planned", /(\d+) percent<\/b> plan to increase/, 91),
+  figure(cout02Horizon, "cout-02", "year", /to August (\d{4})/, 2026),
+  wordFigure(cout03, "cout-03", "leaders", /^(Ninety-five) percent of AI ROI Leaders/, "Ninety-five", 95),
+  figure(cout03, "cout-03", "budget-threshold", /more than (\d+) percent of their technology budget/, 10),
   figure(cout04, "cout-04", "investment-growth", /grew fastest at (\d+\.\d+)%/, 127.5),
   figure(cout04, "cout-04", "year", /doubled in (\d+)/, 2025),
   figure(cout04, "cout-04", "genai-growth", /growing more than (\d+)%/, 200),
@@ -224,6 +329,8 @@ export const coutRules: CitationRule[] = [
   figure(cout07, "cout-07", "ceiling", /devis est de ([\d ]+)€/, "10 000"),
   figure(cout07, "cout-07", "net", /est de ([\d ]+)€ HT après/, "6 000"),
   figure(cout07, "cout-07", "grant", /subvention de (\d+)%/, 40),
+  figure(cout08, "cout-08", "diagnostics", /^(\d+) Diagnostics Data IA/, 460),
+  figure(cout08, "cout-08", "advisory-missions", /et (\d+) missions de conseil stratégique/, 205),
   figure(cout09, "cout-09", "share", /account for (\d+)%/, 59),
   figure(cout09, "cout-09", "year-2027", /total AI spending in (\d+)/, 2027),
   figure(gartnerTable, "cout-09", "spend-2027", /<p>(?:<strong>)?AI Infrastructure(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?[\d,]+(?:<\/strong>)?<\/p>\n<\/td><td[^>]*><p[^>]*>(?:<strong>)?([\d,]+)/, "2,397"),
@@ -256,10 +363,25 @@ export const coutRules: CitationRule[] = [
   figure(cout15, "cout-15", "months", /approximately (\d+) months/, 18),
   figure(cout15, "cout-15", "old-price", /from \$(\d+) per million tokens/, 20),
   figure(cout15, "cout-15", "new-price", /just \$(\d+\.\d+) per million tokens/, 0.07),
+  figure(cout16, "cout-16", "hybrid", /(\d+) percent favor a hybrid approach/, 38),
+  figure(cout16, "cout-16", "vendor-built", /(\d+) percent lean more heavily on vendor-built solutions/, 32),
+  figure(cout16, "cout-16", "internal", /(\d+) percent plan to invest in internal build capabilities/, 24),
+  wordFigure(cout17And18, "cout-17", "ai-years-low", /within (two) to four years/, "two", 2),
+  wordFigure(cout17And18, "cout-17", "ai-years-high", /within two to (four) years/, "four", 4),
+  wordFigure(cout17And18, "cout-17", "it-months-low", /payback period of (seven) to 12 months/, "seven", 7),
+  figure(cout17And18, "cout-17", "it-months-high", /payback period of seven to (\d+) months/, 12),
+  wordFigure(cout17And18, "cout-18", "payback", /Only (six) percent reported payback in under a year/, "six", 6),
+  figure(cout17And18, "cout-18", "top-projects", /most successful projects, just (\d+) percent saw returns/, 13),
+  figure(cout20, "cout-20", "revenue", /revenue growth opportunities” \((\d+)%\)/, 49),
+  figure(cout20, "cout-20", "business-model", /business model reimagination” \((\d+)%\)/, 45),
+  figure(cout21, "cout-21", "frameworks", /^(\d+) percent of AI ROI Leaders explicitly use different frameworks/, 85),
+  figure(cout21Training, "cout-21", "training", /(\d+) percent mandate AI training/, 40),
   figure(cout06, "cout-22", "positive-all", /(\d+) % considèrent/, 68),
   figure(cout06, "cout-22", "positive-paying", /(\d+)% pour les utilisateurs/, 85),
   figure(cout23, "cout-23", "users", /(\d+) % évoquent des coûts trop élevés/, 33),
   figure(inseeNonUsers, "cout-23", "non-users", />40<\/td>\s*<td class="nombre total ">(\d+)<\/td>/, 32),
+  wordFigure(cout24, "cout-24", "barrier", /^(One in four) cite inadequate infrastructure and data/, "One in four", 25),
+  wordFigure(cout24Leadership, "cout-24", "ceo", /In (ten) percent of organizations, the CEO is the primary leader/, "ten", 10),
   figure(cout25, "cout-25", "cost", /cost \$(\d+) in human labor/, 55),
   figure(cout25, "cout-25", "hours", /take people (\d+\.\d+) hours/, 1.4),
   figure(cout25, "cout-25", "time-reduction", /task completion time by (\d+)%/, 80),

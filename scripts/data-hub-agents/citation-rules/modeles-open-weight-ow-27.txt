@@ -1,0 +1,1 @@
+Qwen4 35B A3B costs $0.06 per 1M input tokens and $0.36 per 1M output tokens (based on Alibaba&#x27;s API).
