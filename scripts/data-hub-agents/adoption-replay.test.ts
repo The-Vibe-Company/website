@@ -61,6 +61,10 @@ for (const [id, fixture, frText, enText] of [
         row[field] = original.replace(text, "99");
         expect(row[field]).not.toBe(original);
         expect(() => replayAdoption()).toThrow(id + ": editorial value");
+        if (original.includes("+" + text)) {
+          row[field] = original.replace("+" + text, "-" + text);
+          expect(() => replayAdoption()).toThrow(id + ": editorial value");
+        }
       } finally {
         row[field] = original;
       }

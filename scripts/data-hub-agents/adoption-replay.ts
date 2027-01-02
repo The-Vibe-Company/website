@@ -76,10 +76,10 @@ export function verifyEditorial(id: string, row: Row, locale: Locale, bindings: 
     ["% d'entreprises", ["adopt-11", "adopt-12", "adopt-20"].includes(id) ? "% of businesses" : "% of enterprises"]
   )[locales.indexOf(locale)];
   if (row.id !== id || row.unit !== expectedUnit) throw Error(id + ": editorial identity or unit");
-  const tokens = (text: string) => [...text.matchAll(/\d+(?:[, .\u00a0\u202f]\d{3}(?!\d)|[.,]\d+)?/g)].map(([raw]) =>
-    Number(raw.replace(/[ \u00a0\u202f]/g, "").replace(locale === "fr" ? "," : /,/g, locale === "fr" ? "." : "")));
+  const tokens = (text: string, signed = false) => [...text.matchAll(/([+\-\u2212]?)(\d+(?:[, .\u00a0\u202f]\d{3}(?!\d)|[.,]\d+)?)/g)].map(([, sign, raw]) =>
+    (signed && /^[-\u2212]$/.test(sign) ? -1 : 1) * Number(raw.replace(/[ \u00a0\u202f]/g, "").replace(locale === "fr" ? "," : /,/g, locale === "fr" ? "." : "")));
   // Positions count dates and size thresholds as well as figures. A slash selects FR/EN positions.
-  const fields = { f: tokens(row.figure), n: tokens(row.note), l: tokens(row.label) };
+  const fields = { f: tokens(row.figure), n: tokens(row.note, id === "adopt-04" || id === "adopt-15"), l: tokens(row.label) };
   const covered = new Set<string>();
   for (const { targets, value, sourceUrl } of bindings) {
     if (row.url !== sourceUrl) throw Error(id + ": editorial source URL");
