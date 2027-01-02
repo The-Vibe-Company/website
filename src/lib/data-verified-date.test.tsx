@@ -17,7 +17,7 @@ import {
 } from "./data-hub";
 import { releasesOf } from "./data-live";
 import { reader } from "./data-reader";
-import { band, body, decoded, locales, render } from "./data-test-kit";
+import { band, body, decoded, locales, render, spanOf } from "./data-test-kit";
 import { absoluteUrl } from "./site";
 
 /*
@@ -324,23 +324,29 @@ describe("introductions and descriptions", () => {
       ["2026-12-31", "2027-01-01"],
       ["2026-12-30", "2026-12-31"],
     ];
+    const releases = rows(DATASETS["sorties-modeles-ia"].fr).filter(({ kind }) => kind === "release");
+    const spans = [true, false].map((late) => spanOf(releases.filter(({ year }) => year! >= "2025" === late)));
+    /** The years of both groups: "2025 et 2026" for two in a row, "2019 à 2024" for more. */
+    const years = (two: string, more: string) =>
+      spans.map(([first, last]) => `${first} ${last - first > 1 ? more : two} ${last}`);
+    const [fr, en] = [years("et", "à"), years("and", "to")];
 
     // The same days, whichever row was read first.
     for (const same of [both, both.toReversed()]) {
       expect(ending("fr", both, same)).toBe(
-        "les 31 décembre 2026 et 1er janvier 2027 pour les sorties de 2025 et 2026 et pour celles de 2019 à 2024.",
+        `les 31 décembre 2026 et 1er janvier 2027 pour les sorties de ${fr[0]} et pour celles de ${fr[1]}.`,
       );
       expect(ending("en", both, same)).toBe(
-        "on December 31, 2026 and January 1, 2027 for the releases of 2025 and 2026 and for those of 2019 to 2024.",
+        `on December 31, 2026 and January 1, 2027 for the releases of ${en[0]} and for those of ${en[1]}.`,
       );
     }
 
     // Days of their own, one of them shared: each group keeps its own.
     expect(ending("fr", both, older)).toBe(
-      "les 31 décembre 2026 et 1er janvier 2027 pour les sorties de 2025 et 2026, les 30 et 31 décembre 2026 pour celles de 2019 à 2024.",
+      `les 31 décembre 2026 et 1er janvier 2027 pour les sorties de ${fr[0]}, les 30 et 31 décembre 2026 pour celles de ${fr[1]}.`,
     );
     expect(ending("en", both, older)).toBe(
-      "on December 31, 2026 and January 1, 2027 for the releases of 2025 and 2026, on December 30 and 31, 2026 for those of 2019 to 2024.",
+      `on December 31, 2026 and January 1, 2027 for the releases of ${en[0]}, on December 30 and 31, 2026 for those of ${en[1]}.`,
     );
   });
 
