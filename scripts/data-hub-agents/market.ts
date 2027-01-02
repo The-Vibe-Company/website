@@ -1,28 +1,28 @@
 import type { Connector, Context, Fact } from "./connector";
 
-const openAI = "https://developers.openai.com/api/docs/pricing";
-const anthropic = "https://platform.claude.com/docs/en/about-claude/pricing";
+export const openAI = "https://developers.openai.com/api/docs/pricing";
+export const anthropic = "https://platform.claude.com/docs/en/about-claude/pricing";
 const deepSeek = "https://api-docs.deepseek.com/quick_start/pricing";
 const miniMax = "https://platform.minimax.io/docs/pricing/overview";
-const copilot = "https://github.com/features/copilot/plans";
+export const copilot = "https://github.com/features/copilot/plans";
 const seats = "https://docs.github.com/en/copilot/get-started/plans";
-const claude = "https://claude.com/pricing";
+export const claude = "https://claude.com/pricing";
 const devin = "https://devin.ai/pricing";
 
-function check(valid: unknown): asserts valid {
+export function check(valid: unknown): asserts valid {
   if (!valid) throw Error("Unexpected market source");
 }
 
-function only<T>(values: T[]): T {
+export function only<T>(values: T[]): T {
   check(values.length === 1);
   return values[0];
 }
 
-function compact(value: string) {
+export function compact(value: string) {
   return value.replaceAll("&nbsp;", " ").replace(/\s+/g, " ").trim();
 }
 
-function elements(html: string, selector: string, attr?: string) {
+export function elements(html: string, selector: string, attr?: string) {
   const values: string[] = [];
   new HTMLRewriter().on(selector, {
     element(el) { values.push(attr ? el.getAttribute(attr) ?? "" : ""); },
@@ -34,7 +34,7 @@ function elements(html: string, selector: string, attr?: string) {
 }
 
 // Scope each result to a real table and its column headings, ignoring HTML inside scripts.
-function tables(html: string, selector = "table") {
+export function tables(html: string, selector = "table") {
   const all: string[][][] = [];
   const cell: HTMLRewriterTypes.HTMLRewriterElementContentHandlers = {
     element() { all.at(-1)!.at(-1)!.push(""); },
@@ -52,11 +52,24 @@ function tables(html: string, selector = "table") {
   return all.map(table => table.map(row => row.map(compact)));
 }
 
-function usd(text: string) {
+export function usd(text: string) {
   check(/^\$\d+(?:\.\d{1,6})?$/.test(text));
   const price = Number(text.slice(1));
   check(price > 0 && price < 1_000_000);
   return price;
+}
+
+export function openAIRows(html: string, mode: "standard" | "batch") {
+  check(elements(html, "small.flagship-pricing-meta").some(s => compact(s) === "Prices per 1M tokens."));
+  const table = only(tables(html, `#content-switcher-latest-pricing [data-value="${mode}"] astro-island[component-export="TextTokenPricingTables"] table[data-pricing-context="short"]`));
+  check(table[1]?.join("|") === "Model|Input|Output|Cached input|30m write|12h write");
+  return table.slice(2);
+}
+
+export function short(cell: string) {
+  const pair = /^Short (\$[\d.]+) Long (\$[\d.]+)$/.exec(cell);
+  check(pair && usd(pair[2]) >= usd(pair[1]));
+  return pair[1];
 }
 
 type Rates = Map<string, [number, number]>;
@@ -70,15 +83,8 @@ export function apiPrices(url: string, html: string): Rates {
   }
   check(only(elements(html, 'link[rel="canonical"]', "href")).replace(/\/$/, "") === url);
   if (url === openAI) {
-    check(elements(html, "small.flagship-pricing-meta").some(s => compact(s) === "Prices per 1M tokens."));
-    const table = only(tables(html, '#content-switcher-latest-pricing [data-value="standard"] astro-island[component-export="TextTokenPricingTables"] table[data-pricing-context="short"]'));
-    check(table[1]?.join("|") === "Model|Input|Output|Cached input|30m write|12h write");
-    const short = (cell: string) => {
-      const pair = /^Short (\$[\d.]+) Long (\$[\d.]+)$/.exec(cell);
-      check(pair && usd(pair[2]) >= usd(pair[1]));
-      return pair[1];
-    };
-    for (const row of table.slice(2)) {
+    const rows = openAIRows(html, "standard");
+    for (const row of rows) {
       const model = /^gpt-(\d+(?:\.\d+)?)-([a-z]+)$/.exec(row[0]);
       check(row.length === 6 && model);
       add("GPT-" + model[1] + " " + model[2][0].toUpperCase() + model[2].slice(1), short(row[1]), short(row[2]));
@@ -120,7 +126,7 @@ export function apiPrices(url: string, html: string): Rates {
   return rates;
 }
 
-function monthlyPrices(url: string, html: string) {
+export function monthlyPrices(url: string, html: string) {
   check(only(elements(html, 'meta[property="og:url"]', "content")) === url);
   const plans = new Map<string, number>();
   function add(name: string, amount: string) {
