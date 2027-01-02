@@ -1,0 +1,18 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/qwen4-max",
+  "final_url": "https://artificialanalysis.ai/models/qwen4-max",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:37.264000Z",
+  "content_sha256": "2b52dd85291d7e9a85dfcd6f59f070d33a017502c8e7a0a9bad23f8a6b175293",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "2eded9e8e12a807d4a6f09fe69ddb7347ea62f72ea3a332c092f21fbd2e7c361",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-14"
+  ]
+}
