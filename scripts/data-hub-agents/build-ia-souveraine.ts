@@ -40,7 +40,7 @@ export function generateSovereignEditions(selection = evidence) {
           let citationText = replaceCitationPart(row.citationText, row.figure, figure, row.id);
           citationText = replaceCitationPart(citationText, row.url, url, row.id);
           let citationMarkdown = replaceCitationPart(row.citationMarkdown, row.figure, figure, row.id);
-          const supplementary = row.labelCitationUrl;
+          const supplementary = "labelCitationUrl" in row ? row.labelCitationUrl : undefined;
           if (supplementary !== supplementaryUrl) throw Error(row.id + ": inconsistent supplementary citation");
           if (supplementary && supplementaryUrl) {
             citationText = replaceCitationPart(citationText, supplementary, supplementaryUrl, row.id);
