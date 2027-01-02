@@ -96,7 +96,7 @@ export const jetbrains = [
     fixture: "coding-13-en.html",
     sha256: "c58c56d97bfc7ac7b5e50c368db07f2702df90fec2b807500ddc7ba9f678fabe",
   },
-];
+] as const;
 
 export function annualPrice(html: string, plan: string) {
   check(compact(only(elements(html, "h3"))) === plan);
