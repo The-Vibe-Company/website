@@ -1,0 +1,1 @@
+New Causal Encoder–Decoder architecture: just 8B active parameters for input, 16B for output.

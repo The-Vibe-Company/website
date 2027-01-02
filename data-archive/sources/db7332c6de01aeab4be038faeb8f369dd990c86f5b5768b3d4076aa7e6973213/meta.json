@@ -1,0 +1,18 @@
+{
+  "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/README.md",
+  "final_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/raw/main/README.md",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:27.864000Z",
+  "content_sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "XXX",
+  "markdown_sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "ow-12"
+  ]
+}

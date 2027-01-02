@@ -10,7 +10,7 @@ const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(266);
+  expect(verifyCitationRules()).toBe(320);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 

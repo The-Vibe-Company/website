@@ -1,0 +1,1 @@
+Pricing for Mistral 5 Nano (Max) is $0.10 per 1M input tokens (competitively priced, median: $0.25) and $0.30 per 1M output tokens (competitively priced, median: $0.76). On average, it costs $0.57 per task to evaluate Mistral 5 Nano (Max) on the Intelligence Index.

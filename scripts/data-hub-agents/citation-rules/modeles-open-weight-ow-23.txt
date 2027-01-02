@@ -1,0 +1,1 @@
+Pricing for GLM-5.4 (Max) is $1.40 per 1M input tokens (expensive, median: $0.40) and $4.40 per 1M output tokens (expensive, median: $1.40). On average, it costs $9.25 per task to evaluate GLM-5.4 (Max) on the Intelligence Index.
