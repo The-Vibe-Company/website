@@ -1,0 +1,2 @@
+[test]
+preload = ["./scripts/data-hub-agents/no-network.preload.ts"]

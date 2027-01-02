@@ -219,7 +219,8 @@ def record_readings(root, now, sources, results, state, queue):
             # A proof URL can have a separate machine export. Keep the actual
             # response URL, and never substitute a combined GitHub star digest.
             page = result.pages[url if source.get("repositories") else source["url"]]
-            source_store.store(url, page.content, now, page.url, page.status, rows)
+            source_store.store(url, page.content, now, page.url, page.status, rows,
+                               tool="chromium" if source.get("render") else "http")
             valid[url] = page
             pending[url] = name
 

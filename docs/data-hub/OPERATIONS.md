@@ -144,6 +144,40 @@ data-archive/
 
 Fields of `meta.json`: `original_url`, `final_url`, `http_status`, `captured_at`, `content_sha256`, `file`, `history` and `figure_ids`, plus `text_sha256`, `archive_url` and `archive_urls` when they apply. The hash is that of the uncompressed content.
 
+### Replay citations offline
+
+Each rule in `scripts/data-hub-agents/citation-rules/index.ts` names a dataset, metric, key, figure IDs and source URL. Save the exact UTF-8 extract beside the rule, without reformatting it. Record its SHA-256 and pin the full capture by uncompressed digest and UTC timestamp. The URL hash selects the archive folder. The pin can point into its history.
+
+Run `bun scripts/data-hub-agents/citations.ts` or `bun run data:agent-check`. Replay checks both hashes, finds the entire extract in the capture and the exact passage in the extract, then compares the first capture group of a single regex match with the expected number or string. The two initial examples use short-context input prices. Rules do not publish observations.
+
+Bun loads `no-network.preload.ts` through `bunfig.toml` for every test. The Python watch tests load `tests/no_network.py` through unittest discovery, shared support and pytest. Inject fixture responses for transport and country checks. CI and tests must stay offline. Live source rechecks belong only in the 08:00 and 20:00 Europe/Paris watch and in `data:recheck`.
+
+### Capture with Firecrawl Local
+
+Install the pinned Rust binary and local Chrome or Chromium for JavaScript rendering. The local parser also handles PDFs. No API key is needed.
+
+```bash
+cargo install --locked firecrawl-local --version 0.1.1
+export FIRECRAWL_API_URL=http://localhost:3002
+export FIRECRAWL_CLOUD=off
+```
+
+`scripts/data-hub-agents/capture.ts` starts `firecrawl-local serve` itself for each read. Leave the port free. The client accepts only loopback HTTP, defaults to `http://localhost:3002`, forces `FIRECRAWL_CLOUD=off` in the server process and waits for its cloud-off notice. An already running server cannot prove that setting through its health endpoint. The client skips it if the bind fails. There is no cloud retry for blocked pages.
+
+The client posts to `/v2/scrape` for HTML, raw HTML and Markdown. If local scraping fails, it tries direct HTTP once with redirects disabled. A failed country or currency check stops capture. Connectors can use `capture(url, options)` during live collection and pass verified readings to `storeCapture`. Offline extraction continues to read pinned copies.
+
+Run French pricing checks on Stan's Docker server for French residential egress.
+
+```bash
+armada new data-hub-fr --provider docker --host stan-server
+# Inside the checkout, with BATCH set to the published digest
+bun run data:recheck --require-country FR --require-currency EUR "$BATCH"
+```
+
+Use these flags for batches where every source must meet those conditions. `requireCountry: "FR"` checks `https://ipinfo.io/country` before each source. An unknown or foreign result stops the read. `requireCurrency: "EUR"` requires a price with € or EUR in page text. Recheck is read-only by default. Add `--store` only when collecting evidence. The Python writer runs after all facts in that batch match.
+
+New captures record UTC `captured_at`, `tool` (e.g. `firecrawl-local`, `http`, `wayback` or `archive.ph`), and `capture_ip_country` and `displayed_currency` when checked. Firecrawl Local records `tool_version` as `0.1.1`. The original bytes in `YYYY-MM-DD.html.gz` have a `content_sha256`. Local Markdown in the matching `YYYY-MM-DD.md.gz` has `markdown_file` and `markdown_sha256`. Both digests cover uncompressed bytes. For parsed PDFs the original bytes come from a second direct read. Direct HTTP fallback records `fallback` with `from` set to `firecrawl-local` and a failure `reason`. The offline archive check covers current and historical copies. Legacy metadata remains valid without these fields.
+
 ### Scripts
 
 All are in `scripts/data-hub-watch/`.
