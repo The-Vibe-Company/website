@@ -10,7 +10,7 @@ const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(160);
+  expect(verifyCitationRules()).toBe(164);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -35,7 +35,7 @@ test("never silently use the latest archive or an unrelated capture", () => {
 });
 
 test("replay both published USD prices for every supported row in both locales", () => {
-  const missing = new Set([8, 56, 57, 58, 59, 60]);
+  const missing = new Set([56, 57, 58, 59, 60]);
   for (const rows of Object.values(editorial("prix-modeles-ia"))) {
     const scope = rows.filter(row => row.kind === "api-history" || row.id === "prix-42");
     expect(scope).toHaveLength(73);
@@ -50,10 +50,8 @@ test("replay both published USD prices for every supported row in both locales",
         ["pricing.input_usd", row.valueInput, row.url],
         ["pricing.output_usd", row.valueOutput, row.url],
       ];
-      const inputOnly = row.id === "prix-hist-31" || row.id === "prix-hist-44";
-      expect(pair.map(rule => [rule.metric, rule.value, rule.sourceUrl])).toEqual(
-        inputOnly ? expected.slice(0, 1) : expected,
-      );
+      const actual = pair.map(rule => [rule.metric, rule.value, rule.publishedPriceUrl ?? rule.sourceUrl]);
+      expect(actual.sort()).toEqual(expected.sort());
     }
   }
 });
@@ -75,6 +73,20 @@ test("converted tariffs replay offline and retain their exact source amounts and
     expect(result.source_unit).toBe(cents ? "US cents / 1M tokens" : "USD / 1K tokens");
     expect(result.conversion).toEqual({ factor: cents ? "0.01" : "1000", to_unit: "USD / 1M tokens" });
   }
+});
+
+test("historical alternate archives retain the bilingual published citation bindings", () => {
+  const alternate = rules.filter(rule => ["prix-hist-08", "prix-hist-31", "prix-hist-44"].includes(rule.key)
+    && rule.sourceUrl.startsWith("https://arquivo.pt/"));
+  expect(alternate.map(rule => rule.id)).toEqual([
+    "prix-hist-08-input", "prix-hist-08-output", "prix-hist-31-output", "prix-hist-44-output",
+  ]);
+  expect(verifyCitationRules(alternate)).toBe(4);
+  for (const rule of alternate) {
+    expect(() => verifyCitationRules([{ ...rule, publishedPriceUrl: rule.sourceUrl }]))
+      .toThrow("published price mismatch");
+  }
+  expect(rules.some(rule => rule.figureIds.includes("prix-31"))).toBe(false);
 });
 
 test("converted replay rejects changed source amounts, units and context", () => {

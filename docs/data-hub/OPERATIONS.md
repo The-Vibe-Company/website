@@ -141,6 +141,7 @@ data-archive/
 - A second, different reading on the same UTC day gets a suffix: `<YYYY-MM-DD>-002.html.gz`.
 - Ordinary copies over the size limits in `source_store.py` fall back to extracted text, `.txt.gz`. Registered observation sources need the original markup. The store recognizes their published proof URLs. Pass `structured=True` to `store` for a new structured source. The raw capture is limited to 32 MiB before compression and 5 MB compressed, with a 250 MB aggregate cutoff. Escalate a capacity error for storage migration. Never prune old cited evidence to make room.
 - Earlier copies are kept and listed in `history`.
+- An image captured directly from Arquivo.pt is stored as `<YYYY-MM-DD>.png.gz` with `tool: "arquivo.pt"`. The offline check verifies the PNG signature and the SHA-256 of its uncompressed bytes. It is evidence for manual inspection.
 
 Fields of `meta.json`: `original_url`, `final_url`, `http_status`, `captured_at`, `content_sha256`, `file`, `history` and `figure_ids`, plus `text_sha256`, `archive_url` and `archive_urls` when they apply. The hash is that of the uncompressed content.
 
@@ -223,6 +224,10 @@ The commands are in the [watch README](../../scripts/data-hub-watch/README.md#wh
 Pour les deux PDF Anthropic de 2023, archive.ph fournit uniquement une image de la grille tarifaire. Le fichier HTML et le PNG compressé sont conservés ensemble. Pour vérifier un prix, décompresser le fichier indiqué par `image_file` dans `meta.json` et lire la grille. Le contrôle hors ligne vérifie le SHA-256 du PNG décompressé (`image_sha256`).
 
 Les [cinq lignes concernées](../../scripts/data-hub-agents/citation-rules/prix-history/manual.md) restent en catégorie D, avec vérification manuelle et sans relecture automatique. Ne jamais utiliser de transcription comme extrait de preuve.
+
+The [Gemini 2.0 Flash pricing image](../../data-archive/sources/85ca11512b671424c8f21b5e97cdfd6ca4f5891f8b48c0699d4baa892eac09f9/meta.json) supports the February 2025 tariff. The replay rule uses the Standard paid-tier HTML table in the September 2025 archive. The [May 2024 GPT-4o launch announcement](../../data-archive/sources/960ddbebf9359b69c07681f6c6727a604e6768ee2df470ef8ff35b1738e330ce/meta.json) corroborates the rates replayed from the archived Help Center article.
+
+ChatGPT Business (`prix-31`) is [category D](../../scripts/data-hub-agents/citation-rules/prix-history/manual.md#chatgpt-business-prix-31). The French pricing page leaves the tax basis of its displayed seat prices unspecified.
 
 ## 5. Freshness
 
