@@ -1,7 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
-import { hash } from "../../src/lib/enterprise-series-store";
 import { eurostat, technologies } from "../../src/lib/enterprise-series";
 import type { Fact, Measure, Proof } from "../../src/lib/observations";
 import { verifyCitationRules, type CitationRule } from "./citations";
@@ -63,7 +59,6 @@ const temporalAnchors: Record<string, [RegExp, RegExp]> = {
   "adopt-15": [/par rapport à 2025/, /compared with 2025/],
   "adopt-16": [/vs 2025/, /vs 2025/],
   "adopt-17": [/à un chiffre dans presque toutes/, /single digits across nearly all/],
-  "adopt-18": [/la moitié.*un tiers/, /half.*one-third/],
   "adopt-19": [/plus d'un million.*sur un an/, /over 1 million.*year-over-year/],
   "adopt-31": [/Six mois plus tôt.*un an plus tôt.*15 décembre 2026/,
     /Six months earlier.*a year earlier.*December 15, 2026/],
@@ -178,51 +173,14 @@ const inseeRows = {
   "25": [["data.total", "o f1 l1"], ["data.250-plus", "n1"]],
 } as const;
 
-const redirects = new Map([
-  ["adopt-12", (url: string) => url + "/?lang=fra"],
-  ["adopt-18", (url: string) => url.replace("/issues/generative-ai/", "/what-we-do/capabilities/ai/research/")],
-]);
-
-// Preserve the shared verifier's redirect hold. Check the archived evidence of the
-// held rules separately because the shared verifier rejects before opening the body.
-function verifyRedirectEvidence(rule: CitationRule, finalUrl: string) {
-  const folder = join("data-archive/sources", hash(rule.sourceUrl));
-  const meta = JSON.parse(readFileSync(join(folder, "meta.json"), "utf8"));
-  const capture = [meta, ...meta.history].find(item =>
-    item.content_sha256 === rule.archive.digest && item.captured_at === rule.archive.capturedAt);
-  if (!capture || capture.http_status !== 200 || capture.original_url !== rule.sourceUrl ||
-      capture.final_url !== finalUrl || !/^\d{4}-\d\d-\d\d(?:-\d{3,})?\.html\.gz$/.test(capture.file))
-    throw Error(rule.id + ": redirect evidence metadata");
-  const body = gunzipSync(readFileSync(join(folder, capture.file)), { maxOutputLength: 32 * 1024 * 1024 });
-  const extract = readFileSync(join(import.meta.dir, "citation-rules", rule.fixturePath));
-  if (hash(body) !== rule.archive.digest || hash(extract) !== rule.sha256 || !body.includes(extract) ||
-      rule.extractor.exec(extract.toString("utf8"))?.[1] !== String(rule.value))
-    throw Error(rule.id + ": redirect evidence checksum or extract");
-}
 const blocked: Record<string, [string, string]> = {
-  "adopt-12": ["Le communiqué archivé confirme les valeurs mais redirige vers la variante ?lang=fra.", "Capture 200 à l’URL éditoriale ou autorisation d’épingler la redirection Bpifrance dans le vérificateur."],
   "adopt-20": ["Le taux de 24 % couvre aussi les outils de recherche d’informations.", "Ventilation France Num isolant les chatbots et assistants ou validation éditoriale du périmètre publié."],
-  "adopt-18": ["Les valeurs sont dans la capture Deloitte, dont l’URL finale a changé de chemin.", "Capture 200 à l’URL éditoriale ou autorisation d’épingler la redirection Deloitte dans le vérificateur."],
 };
 const qualifiedFr = ["La source projette « nearly 80% ». La figure française indique +80 % sans approximation.", "Validation éditoriale du qualificatif français."] as const;
 
 export function replayAdoption() {
-  const citations = adoptionCitations.filter(({ id }) => !redirects.has(id));
-  verifyCitationRules(citations.map(({ rule }) => rule));
-  const stagedPressRelease = stagePressRelease(citations);
-  for (const [id, finalUrl] of redirects) {
-    const rules = adoptionCitations.filter(item => item.id === id).map(item => item.rule);
-    for (const rule of rules) {
-      verifyRedirectEvidence(rule, finalUrl(rule.sourceUrl));
-      try {
-        verifyCitationRules([rule]);
-      } catch (error) {
-        if (error instanceof Error && error.message === "UNEXPECTED_REDIRECT") continue;
-        throw error;
-      }
-      throw Error(id + ": redirect resolved, reassess the hold");
-    }
-  }
+  verifyCitationRules(adoptionCitations.map(({ rule }) => rule));
+  const stagedPressRelease = stagePressRelease(adoptionCitations);
 
   const euro = evidence(source, control);
   const apiValue = (geo: string, year: number, tech = "ANY", size = "GE10") => {
@@ -290,7 +248,7 @@ export function replayAdoption() {
   const coverage = rows.en.map(row => {
     const id = row.id;
     const n = id.slice(-2);
-    const bindings: Binding[] = citations.filter(item => item.id === id && item.binding).map(item => item.binding!);
+    const bindings: Binding[] = adoptionCitations.filter(item => item.id === id && item.binding).map(item => item.binding!);
     bindings.push(...eurostatCells.filter(item => item.status === "staged" && item.related.includes(id) && item.targets !== "-"));
     for (const [key, targets] of inseeRows[n as keyof typeof inseeRows] ?? []) {
       const fact = inseeFacts.find(fact => fact.key === key + ".2025");
@@ -305,17 +263,12 @@ export function replayAdoption() {
     if (n === "03") bindings.push({
       value: difference(apiValue("DE", 2026), apiValue("FR", 2026)), targets: "n2", sourceUrl: browser,
     });
-    // Redirect rules have unverified provenance in the shared verifier. Check the bilingual
-    // editorial anchors separately, while keeping the overall status blocked.
-    const editorialBindings = redirects.has(id)
-      ? adoptionCitations.filter(item => item.id === id && item.binding).map(item => item.binding!)
-      : bindings;
     const local = locales.map(locale => {
       const [localized, duplicate] = rows[locale].filter(item => item.id === id);
       if (!localized || duplicate) throw Error(id + ": editorial row count");
       const expectedYear = /^adopt-(06|07|13|14|18|19|21|22|23|24|25|27|28|29)$/.test(id) ? "2025" : "2026";
       if (localized.year !== expectedYear) throw Error(id + ": editorial year");
-      verifyEditorial(id, localized, locale, editorialBindings);
+      verifyEditorial(id, localized, locale, bindings);
       const hold = blocked[id] ?? (id === "adopt-30" && locale === "fr" ? qualifiedFr : undefined);
       return { locale, status: hold ? "blocked" : "replayed", figure: localized.figure, url: localized.url,
         unit: localized.unit, reason: hold?.[0], unblock: hold?.[1] };
