@@ -10,7 +10,7 @@ import { freeMonth, yearlyPrices } from "./citation-rules/coding-agents/subscrip
 import { replayCodingCharts } from "./coding-agents-charts";
 import { replayCitationRules } from "./citations";
 
-const edition = "6e09cbb178dda6d08dbeb38de074919d72602cd76d09ed994579b941a1a6f4f5";
+const edition = "d822cbf4246865415f61940a12959dcd103beb0fd72fb993842fa2d4962d498f";
 const templates = { fr, en };
 
 export function generateCodingEditions() {
