@@ -6,6 +6,7 @@ import { plan, registry, replayObservation } from "./observations";
 
 const dataset = "coding-agents";
 const expected: Record<string, Record<string, number>> = {
+  "coding.swebench_pct": { "coding-27": 76.8, "coding-28": 72.7 },
   "coding.monthly_usd": {
     "coding-01": 17, "coding-06": 10, "coding-07": 39, "coding-08": 100,
     "coding-09": 20, "coding-10": 200, "coding-16": 19, "coding-17": 39,
@@ -49,6 +50,42 @@ for (const [metric, prices] of Object.entries(expected)) {
     }
   });
 }
+
+const swebench = registry.get("coding.swebench_pct")!;
+
+test("SWE-bench requires the exact split, entry and agent even when other scores tie", () => {
+  const rows = editorial(dataset);
+  const { body } = archive("https://www.swebench.com/");
+  const entry = '"name": "Claude 4.5 Opus (high)"';
+  for (const [from, to, key, reason] of [
+    [entry, '"name": "Claude 4.5 Opus"', "coding-27", "MISSING_OR_CHANGED_TABLE"],
+    ['"name": "Verified"', '"name": "Lite"', "coding-27", "MISSING_OR_CHANGED_TABLE"],
+    ['"agent": "mini-SWE-agent"', '"agent": "Other"', "coding-27", "MISSING_OR_CHANGED_TABLE"],
+    ['"resolved": 72.67', '"resolved": 72.6', "coding-28", "EDITORIAL_MISMATCH"],
+  ]) {
+    const holds: Record<string, string> = {};
+    const facts = swebench.extract({
+      rows, read: () => body.replaceAll(from, to), hold: (id, code) => { holds[id] = code; },
+    });
+    expect(holds[key]).toBe(reason);
+    expect(facts.some(f => f.key === key)).toBeFalse();
+  }
+});
+
+test("SWE-bench checks bilingual row identity and view", () => {
+  for (const locale of ["fr", "en"] as const) {
+    for (const field of ["model", "kind", "url", "unit", "label", "valueInput"] as const) {
+      const rows = editorial(dataset);
+      const row = rows[locale].find(r => r.id === "coding-27")!;
+      if (field === "valueInput") row.valueInput = null;
+      else if (field === "label") row.label = row.label.replace("Bash only", locale === "fr" ? "hors Bash only" : "excluding Bash only");
+      else row[field] = "changed";
+      const { facts, holds } = scan(swebench, rows);
+      expect(holds).toEqual([{ key: row.id, reason: "EDITORIAL_MISMATCH" }]);
+      expect(facts.map(f => f.key)).toEqual(["coding-28"]);
+    }
+  }
+});
 
 test("changed plans, currencies, tax and billing terms cannot supply a price", () => {
   const rows = editorial(dataset);
@@ -166,5 +203,5 @@ test("staged coding measures replay in memory with pinned proofs", () => {
   const { raw, decisions } = plan(state, requests);
   expect(decisions.every(d => d.status === "ADD")).toBeTrue();
   replayObservation(state, hash(raw!), raw!, true);
-  expect(state.groups.size).toBe(3);
+  expect(state.groups.size).toBe(4);
 });
