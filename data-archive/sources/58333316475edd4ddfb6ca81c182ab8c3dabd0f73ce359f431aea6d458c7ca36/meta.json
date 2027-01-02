@@ -2,10 +2,37 @@
   "original_url": "https://claude.com/pricing",
   "final_url": "https://claude.com/pricing",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:31.374281Z",
-  "content_sha256": "4bad417213dd8149c206aa6dfd6f8cf98c789fd7fea5d1f94d7b3632e2a958f2",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T11:46:16.231000Z",
+  "content_sha256": "844eb8d124d3b0322132950aa103be7a983f59c5c04622d8fe340e4996927039",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://claude.com/pricing",
+      "final_url": "https://claude.com/pricing",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:31.374281Z",
+      "content_sha256": "4bad417213dd8149c206aa6dfd6f8cf98c789fd7fea5d1f94d7b3632e2a958f2",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "coding-01",
+        "coding-02",
+        "coding-03",
+        "coding-14",
+        "prix-24",
+        "prix-25",
+        "prix-26",
+        "prix-32",
+        "prix-33"
+      ],
+      "archive_url": "https://web.archive.org/web/20270101003430/https://claude.com/pricing"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
+  "markdown_sha256": "2ddf4e0ceaead7c08b6cf4e15b21fc84280117557f4d2f22f8b44c1f8823027b",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "coding-01",
     "coding-02",

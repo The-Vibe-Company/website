@@ -2,10 +2,29 @@
   "original_url": "https://openai.com/fr-FR/business/pricing/",
   "final_url": "https://openai.com/fr-FR/business/pricing/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:24.475965Z",
-  "content_sha256": "d5f6aacce80de07c3a19b353696425d37e8b039ae0aa6cbdc1e83f31daf35c51",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T11:40:06.634000Z",
+  "content_sha256": "d286e9ad47110244550fd65b662c767c08200fe3726135ceb58d8d71f58ca12e",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://openai.com/fr-FR/business/pricing/",
+      "final_url": "https://openai.com/fr-FR/business/pricing/",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:24.475965Z",
+      "content_sha256": "d5f6aacce80de07c3a19b353696425d37e8b039ae0aa6cbdc1e83f31daf35c51",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "coding-15",
+        "prix-31"
+      ]
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "EUR",
+  "markdown_sha256": "4c3bdd64b2c8e3ba538ed9a6688d695d95ed7a257b4d1d72fdacbdb42e682cc2",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "coding-15",
     "prix-31"
