@@ -93,6 +93,16 @@ for (const locale of ["fr", "en"]) {
       }
     }
   });
+  test(locale + " links the Alice Recoque table label to its supplementary source", () => {
+    const data = datasets.find((d) => d.slug.endsWith(locale === "fr" ? "/ia-souveraine" : "/sovereign-ai"))!;
+    const stat = data.chapters.flatMap<Stat>((c) => c.stats).find(({ id }) => id === "souv-02")!;
+    const html = decoded(page(data.slug, locale));
+    const [, alice] = html.split('<tr id="souv-02"');
+    expect(alice.split("</tr>")[0]).toContain(
+      `<small><a class="underline" href="${stat.labelCitationUrl}">${stat.label}</a></small>`,
+    );
+    expect(html).not.toContain(">Alice Recoque</a>");
+  });
   test(locale + " study citations distinguish the population, study year and retrieval date", () => {
     const fr = locale === "fr";
     for (const data of datasets.filter((d) => d.titleYearSource === "study")) {
