@@ -15,11 +15,12 @@ import { connectors as studies } from "./studies";
 import { connectors as market } from "./market";
 import { connectors as subscriptions } from "./subscriptions";
 import { connectors as models } from "./models";
+import { connectors as stagedPricing } from "./pricing";
 
-// Subscription metrics are registered before their first publication. Keep the
-// existing publication requirement and verify their offline evidence separately.
+// Pricing and subscription metrics are registered before their first publication. Keep the
+// existing publication requirement and verify offline subscription evidence separately.
 const published = [...market, ...models, ...studies];
-const all = [...published, ...subscriptions];
+const all = [...published, ...stagedPricing, ...subscriptions];
 export const registry = new Map(all.map((c) => [c.metric, c]));
 export const measures = all.map(({ extract, ...spec }) => {
   void extract;

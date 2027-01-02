@@ -40,9 +40,11 @@ export function editorial(dataset: string): Rows {
   function rows(locale: string) {
     const file = JSON.parse(readFileSync(join("content/data", dataset, locale + ".json"), "utf8"));
     return file.chapters.flatMap((c: { stats: Record<string, unknown>[] }) =>
-      c.stats.map((row) =>
-        Object.fromEntries(fields.filter((k) => Object.hasOwn(row, k)).map((k) => [k, row[k]])),
-      ),
+      c.stats.map((row) => ({
+        ...Object.fromEntries(fields.filter((k) => Object.hasOwn(row, k)).map((k) => [k, row[k]])),
+        // Batch discounts have no numeric column. Freeze the percentage for replay.
+        ...(dataset === "prix-modeles-ia" && row.kind === "discount" ? { figure: row.figure } : {}),
+      })),
     );
   }
   return { fr: rows("fr"), en: rows("en") };
@@ -82,6 +84,8 @@ export function archive(url: string, pinned?: Proof) {
   const replay = target.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1];
   if (
     trimSlash(replay ?? target) !== trimSlash(url) &&
+    !(url === "https://docs.x.ai/x-subscription/pricing" &&
+      target === "https://docs.grok.com/x-subscription/pricing") &&
     !(
       url === "https://platform.moonshot.ai/docs/pricing/chat" &&
       target === "https://platform.kimi.ai/docs/pricing/chat"
