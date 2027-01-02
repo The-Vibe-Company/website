@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { verifyCitationRules } from "./citations";
+import { replayCitationRules, verifyCitationRules, type CitationRule } from "./citations";
 import { scan } from "./connector";
 import { connectors } from "./studies";
 import { coutRules } from "./citation-rules/cout-projet-ia";
@@ -13,8 +13,9 @@ const rows = {
 };
 const blockedRows = [
   "cout-02", "cout-03", "cout-08", "cout-16", "cout-17",
-  "cout-18", "cout-19", "cout-20", "cout-21", "cout-24", "cout-31",
+  "cout-18", "cout-20", "cout-21", "cout-24",
 ];
+const manualRows = ["cout-19", "cout-31"];
 
 for (const locale of ["fr", "en"] as const) {
   test(`cout citation rules cover every figure value in ${locale}`, () => {
@@ -23,7 +24,7 @@ for (const locale of ["fr", "en"] as const) {
 
     const covered = new Set(coutRules.flatMap(rule => rule.figureIds));
     expect([...covered].sort()).toEqual(
-      rows[locale].map(row => row.id).filter(id => !blockedRows.includes(id)).sort(),
+      rows[locale].map(row => row.id).filter(id => !blockedRows.includes(id) && !manualRows.includes(id)).sort(),
     );
 
     const numberPattern = locale === "fr"
@@ -68,4 +69,75 @@ test("cout citations reject drift and nested fixture paths", () => {
   expect(() => verifyCitationRules([{ ...grant, value: 50 }])).toThrow("extracted value mismatch");
   expect(() => verifyCitationRules([{ ...grant, fixturePath: "cout-projet-ia/nested/cout07.html" }]))
     .toThrow("invalid fixture path");
+});
+
+// Exercise replay with an existing pinned extract and a test-only rule.
+const wordsRule = {
+  id: "words-test",
+  dataset: "cout-projet-ia",
+  metric: "test.months",
+  key: "months",
+  figureIds: ["test-months"],
+  sourceUrl: "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+  archive: {
+    digest: "187ff5242190ce8756d12810ce98eed57375edf47101b0c91510cf70b49a1174",
+    capturedAt: "2027-01-01T12:47:18.056705Z",
+  },
+  fixturePath: "adopt-29-3.html",
+  sha256: "59d5ad76b74d7227ebf5670f30aadba5fae3d250a78fc2359288dd5a08abf4bd",
+  extractor: /past (six) months/,
+  value: 6,
+  sourceTextNormalization: {
+    source_text: "six",
+    normalized_value: 6,
+    rule: "words-to-number:six=6",
+  },
+} satisfies CitationRule;
+
+test("cout citations replay and report an exact words-to-number mapping", () => {
+  expect(replayCitationRules([wordsRule])).toEqual([{
+    id: wordsRule.id,
+    value: 6,
+    source_text: "six",
+    normalized_value: 6,
+    rule: "words-to-number:six=6",
+  }]);
+});
+
+test("cout citations reject a different archived word even when both words are listed", () => {
+  expect(() => replayCitationRules([{
+    ...wordsRule,
+    value: 2,
+    sourceTextNormalization: { source_text: "two", normalized_value: 2, rule: "words-to-number:two=2" },
+  }])).toThrow("extracted value mismatch");
+});
+
+test("cout citations reject exact extraction of an unlisted phrase", () => {
+  expect(() => replayCitationRules([{
+    ...wordsRule,
+    extractor: /the (past six) months/,
+    sourceTextNormalization: { ...wordsRule.sourceTextNormalization, source_text: "past six", rule: "words-to-number:past six=6" },
+  }])).toThrow("invalid source text normalization rule");
+});
+
+test("cout citations reject mismatches in either declared normalized value", () => {
+  expect(() => replayCitationRules([{ ...wordsRule, value: 7 }])).toThrow("normalized value mismatch");
+  expect(() => replayCitationRules([{
+    ...wordsRule,
+    sourceTextNormalization: { ...wordsRule.sourceTextNormalization, normalized_value: 7 },
+  }])).toThrow("normalized value mismatch");
+});
+
+test("cout citations preserve archive case even with a case-insensitive extractor", () => {
+  const rule = { ...wordsRule, extractor: /past (SIX) months/i };
+  expect(replayCitationRules([rule])[0].source_text).toBe("six");
+  expect(() => replayCitationRules([{
+    ...rule,
+    sourceTextNormalization: { ...wordsRule.sourceTextNormalization, source_text: "Six" },
+  }])).toThrow("extracted value mismatch");
+});
+
+test("word normalization is restricted to cout-projet-ia", () => {
+  expect(() => replayCitationRules([{ ...wordsRule, dataset: "adoption-ia-entreprise" }]))
+    .toThrow("source text normalization is unavailable");
 });
