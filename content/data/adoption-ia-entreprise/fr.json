@@ -559,7 +559,7 @@
           "valueInput": 24,
           "valueOutput": 11,
           "unit": "% d'entreprises",
-          "label": "Part des TPE-PME françaises utilisant des chatbots/assistants (24 %) ou l'automatisation de tâches par IA (11 %)",
+          "label": "Part des TPE-PME françaises utilisant des chatbots, assistants ou outils de recherche d'informations (24 %) ou l'automatisation de tâches par IA (11 %)",
           "note": "La génération de texte, voix ou images reste en tête (34 %, +12 points), devant l'analyse de documents (13 %, +7 points).",
           "source": "Direction générale des Entreprises (France Num)",
           "year": "2026",
@@ -811,7 +811,7 @@
           "provider": "OCDE",
           "model": "Projection fracture taille 2030",
           "kind": "productivite",
-          "figure": "+80 % d'avance des grandes entreprises",
+          "figure": "près de 80 % d'avance des grandes entreprises",
           "valueInput": 80,
           "valueOutput": null,
           "unit": "% au-dessus de la moyenne",
@@ -826,8 +826,8 @@
           "url": "https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
           "archive_url": "https://web.archive.org/web/20261209052617/https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
           "archived_at": "2026-12-09T05:26:17Z",
-          "citationText": "Projection fracture taille 2030 : +80 % d'avance des grandes entreprises (OCDE (Digital Economy and Society Outlook 2026), relevé du 1er janvier 2027). Source : https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html via The Vibe Company, https://www.thevibecompany.co/fr/data/adoption-ia-entreprise",
-          "citationMarkdown": "[Projection fracture taille 2030 : +80 % d'avance des grandes entreprises](https://www.thevibecompany.co/fr/data/adoption-ia-entreprise) (OCDE (Digital Economy and Society Outlook 2026), 1er janvier 2027)"
+          "citationText": "Projection fracture taille 2030 : près de 80 % d'avance des grandes entreprises (OCDE (Digital Economy and Society Outlook 2026), relevé du 1er janvier 2027). Source : https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html via The Vibe Company, https://www.thevibecompany.co/fr/data/adoption-ia-entreprise",
+          "citationMarkdown": "[Projection fracture taille 2030 : près de 80 % d'avance des grandes entreprises](https://www.thevibecompany.co/fr/data/adoption-ia-entreprise) (OCDE (Digital Economy and Society Outlook 2026), 1er janvier 2027)"
         },
         {
           "id": "adopt-32",
