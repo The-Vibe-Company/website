@@ -7,7 +7,9 @@ test("releases replay both locales, including both values in context and cadence
   expect(fr).toEqual(en);
   expect(fr.observations).toHaveLength(53);
   expect(fr.derived).toEqual(["rel-27", "rel-28", "rel-29", "rel-30"]);
-  expect(fr.blocked).toEqual(["rel-62", "rel-63"]);
+  expect(fr.citations).toHaveLength(16);
+  expect(fr.blocked).toEqual([]);
+  expect(fr.D).toEqual([]);
 });
 
 test("release rules reject a changed capture pin, fixture hash, replay, redirect and extraction", () => {

@@ -1,0 +1,19 @@
+{
+  "original_url": "https://docs.anthropic.com/en/release-notes/api#june-20-2024",
+  "final_url": "https://platform.claude.com/docs/en/release-notes/overview",
+  "http_status": 200,
+  "captured_at": "2027-01-02T13:18:59.093000Z",
+  "content_sha256": "40b6a1c1e0985e42fcc75faf8f9c5151072ba744b7f9458b2292a4ff51ebc00f",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "40b6a1c1e0985e42fcc75faf8f9c5151072ba744b7f9458b2292a4ff51ebc00f",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "rel-63"
+  ],
+  "archive_url": "https://web.archive.org/web/20250807061938/https://docs.anthropic.com/en/release-notes/api"
+}
