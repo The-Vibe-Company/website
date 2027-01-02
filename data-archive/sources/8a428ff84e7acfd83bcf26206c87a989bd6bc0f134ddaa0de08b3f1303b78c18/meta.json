@@ -1,0 +1,21 @@
+{
+  "original_url": "https://archive.ph/2023.11.25-130542/https://www-files.anthropic.com/production/images/model_pricing_nov2023.pdf",
+  "final_url": "https://archive.ph/2023.11.25-130542/https://www-files.anthropic.com/production/images/model_pricing_nov2023.pdf",
+  "http_status": 200,
+  "captured_at": "2023-11-25T13:05:42Z",
+  "content_sha256": "651c211dbbb9be1726757b6855968432d4e48dc72c39bb4359f3a3a10e2e25f1",
+  "file": "2023-11-25.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-59",
+    "prix-hist-60"
+  ],
+  "archive_url": "https://archive.ph/2023.11.25-130542/https://www-files.anthropic.com/production/images/model_pricing_nov2023.pdf",
+  "tool": "cloud-browser",
+  "operator": "Data Hub",
+  "source_url": "https://www-files.anthropic.com/production/images/model_pricing_nov2023.pdf",
+  "retrieved_at": "2027-01-02T09:12:17.259698+00:00",
+  "image_file": "2023-11-25.png.gz",
+  "image_sha256": "444fb72a9e3e5364f12c371659636ef843dab90792e497d25fee2e7682eb1e55",
+  "image_url": "https://archive.ph/zdg6U/02853c7f01029eff6de9619d4e3c022dade84f4b/scr.png"
+}

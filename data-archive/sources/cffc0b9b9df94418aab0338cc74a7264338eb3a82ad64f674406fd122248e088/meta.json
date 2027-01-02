@@ -1,0 +1,19 @@
+{
+  "original_url": "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+  "final_url": "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+  "http_status": 200,
+  "captured_at": "2026-03-25T16:35:39Z",
+  "content_sha256": "477c75fd382985b829344209020bb8b004ec93fc8124a85a0716143d474d7efc",
+  "file": "2026-03-25.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-49",
+    "prix-hist-50",
+    "prix-hist-51"
+  ],
+  "archive_url": "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+  "tool": "cloud-browser",
+  "operator": "Data Hub",
+  "source_url": "https://platform.moonshot.ai/docs/pricing/chat",
+  "retrieved_at": "2027-01-02T09:12:48.146276+00:00"
+}

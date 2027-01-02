@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import type { Stat } from "../../src/lib/data-hub";
 import { archive, editorial } from "./connector";
 import { expect, test } from "bun:test";
 import { rules } from "./citation-rules";
@@ -7,7 +9,7 @@ const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(98);
+  expect(verifyCitationRules()).toBe(118);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -32,12 +34,12 @@ test("never silently use the latest archive or an unrelated capture", () => {
 });
 
 test("replay both published USD prices for every supported row in both locales", () => {
-  const missing = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 31, 44, 49, 50, 51, 56, 57, 58, 59, 60, 61, 62, 63, 64, 68, 69]);
+  const missing = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 31, 44, 56, 57, 58, 59, 60]);
   for (const rows of Object.values(editorial("prix-modeles-ia"))) {
     const scope = rows.filter(row => row.kind === "api-history" || row.id === "prix-42");
     expect(scope).toHaveLength(73);
     for (const row of scope) {
-      const pair = rules.filter(rule => rule.figureIds.includes(row.id));
+      const pair = rules.filter(rule => rule.figureIds.includes(row.id) && rule.metric.endsWith("_usd"));
       if (missing.has(Number(row.id.replace("prix-hist-", "")))) {
         expect(pair).toHaveLength(0);
         continue;
@@ -58,4 +60,19 @@ test("reject cached or old prices, fixture traversal and unpinned redirects", ()
   expect(() => verifyCitationRules([{ ...large, value: 3 }])).toThrow("value mismatch");
   expect(() => replay({ fixturePath: "../gpt-6.3-astra.html" })).toThrow("invalid fixture path");
   expect(() => archive("https://x.ai/news/grok-4-6")).toThrow("UNEXPECTED_REDIRECT");
+});
+
+test("Mistral Large EUR prices match the input and output notes in both languages", () => {
+  const pair = rules.filter(rule => rule.key === "prix-hist-69" && rule.metric.endsWith("_eur"));
+  expect(pair.map(rule => rule.metric)).toEqual(["pricing.input_eur", "pricing.output_eur"]);
+  const [input, output] = pair.map(rule => String(rule.value));
+  for (const locale of ["fr", "en"]) {
+    const data = JSON.parse(readFileSync(`content/data/prix-modeles-ia/${locale}.json`, "utf8"));
+    const row = data.chapters.flatMap((chapter: { stats: Stat[] }) => chapter.stats)
+      .find((stat: Stat) => stat.id === "prix-hist-69");
+    expect(pair.every(rule => rule.sourceUrl === row.url)).toBe(true);
+    expect(row.note).toContain(locale === "fr"
+      ? `${input.replace(".", ",")} € en entrée et ${output.replace(".", ",")} € en sortie`
+      : `€${input} input and €${output} output`);
+  }
 });

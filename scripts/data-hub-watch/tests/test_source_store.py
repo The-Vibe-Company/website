@@ -65,6 +65,25 @@ class SourceStoreTests(WatchCase):
         with self.assertRaisesRegex(ValueError, "hash mismatch"):
             check(self.data)
 
+    def test_cloud_browser_image_is_bound_to_capture_and_checked_offline(self):
+        meta = self.capture(tool="cloud-browser")
+        png = b"\x89PNG\r\n\x1a\n" + b"test"
+        meta.update(image_file="2027-01-05.png.gz", image_sha256=hashlib.sha256(png).hexdigest())
+        for key in ("image_sha256", "image_file", "tool"):
+            with self.assertRaises(ValueError):
+                store.validate_capture({k: v for k, v in meta.items() if k != key})
+        with self.assertRaises(ValueError):
+            store.validate_capture(dict(meta, image_file="../2027-01-05.png.gz"))
+        (self.directory / "meta.json").write_text(json.dumps(meta))
+        image = self.directory / meta["image_file"]
+        with self.assertRaises(FileNotFoundError):
+            check(self.data)
+        image.write_bytes(gzip.compress(png))
+        self.assertEqual(check(self.data), (1, 1))
+        image.write_bytes(gzip.compress(png + b"changed"))
+        with self.assertRaisesRegex(ValueError, "image hash mismatch"):
+            check(self.data)
+
     def test_csv_reference_and_missing_gzip(self):
         (self.dataset / "fr.json").unlink()
         (self.dataset / "history.csv").write_text(f"id,source_url,archive_url\nfigure,{URL},{REPLAY}\n")

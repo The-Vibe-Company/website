@@ -73,7 +73,8 @@ def validate_capture(meta):
     """Legacy copies have no tool. New fields describe one immutable reading."""
     tool = meta.get("tool")
     if not tool and not any(k in meta for k in ("tool", "tool_version", "fallback", "capture_ip_country",
-                                                "displayed_currency", "markdown_file", "markdown_sha256")):
+                                                "displayed_currency", "markdown_file", "markdown_sha256",
+                                                "image_file", "image_sha256")):
         return
     if not isinstance(tool, str) or not re.fullmatch(r"[a-z][a-z0-9.-]*", tool):
         raise ValueError("Invalid capture tool")
@@ -81,6 +82,12 @@ def validate_capture(meta):
                          ("tool_version", r"[\w.-]+")):
         if key in meta and (not isinstance(meta[key], str) or not re.fullmatch(pattern, meta[key])):
             raise ValueError(f"Invalid {key}")
+    if "image_file" in meta or "image_sha256" in meta:
+        if (tool != "cloud-browser" or not meta["file"].endswith(".html.gz")
+                or meta.get("image_file") != meta["file"].removesuffix(".html.gz") + ".png.gz"
+                or not isinstance(meta.get("image_sha256"), str)
+                or not re.fullmatch("[a-f0-9]{64}", meta["image_sha256"])):
+            raise ValueError("Invalid capture image metadata")
     if "fallback" in meta:
         fallback = meta["fallback"]
         if (tool != "http" or not isinstance(fallback, dict) or fallback.get("from") != "firecrawl-local"
