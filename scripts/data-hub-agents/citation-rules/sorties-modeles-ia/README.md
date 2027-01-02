@@ -21,5 +21,14 @@ Z.ai posts and the official Grok 5 launch post. Firecrawl Local 0.1.1 ran with U
 egress and cloud disabled. The evidence concerns dates. Currency is inapplicable
 and the capture validator accepts omission of that metadata field.
 
-The two source-date conflicts are tracked in `status.json` for editorial
-resolution. The evidence remains offline and unpublished.
+The Qwen2 rule uses the publisher's local calendar date from its publication
+timestamp. The Anthropic news post displays “Jun 21, 2024”. The June 20 API
+release-notes entry is the primary evidence for rel-63. The news capture remains
+in the archive.
+
+Firecrawl Local 0.1.1 captured both publishers with US egress and cloud
+disabled. The cited Anthropic URL redirects to the current release-notes
+overview, which returned Markdown to Firecrawl. The rule pins those exact
+response bytes and records the final URL. Wayback's older copy of the cited
+path dates the same entry “June 20th, 2024”. The live notes also display USD
+prices. The Qwen2 post displays no currency, so its metadata omits currency.

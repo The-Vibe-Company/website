@@ -48,6 +48,7 @@
       "https://blog.google/intl/en-in/company-news/technology/introducing-gemini-our-largest-and-most-capable-ai-model/",
       "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
       "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+      "https://docs.anthropic.com/en/release-notes/api#june-20-2024",
       "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
       "https://mistral.ai/news/announcing-mistral-7b",
       "https://mistral.ai/news/mistral-5/",
@@ -79,7 +80,6 @@
       "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "https://www.anthropic.com/news/3-5-models-and-computer-use",
       "https://www.anthropic.com/news/claude-2-1",
-      "https://www.anthropic.com/news/claude-3-5-sonnet",
       "https://www.anthropic.com/news/claude-3-7-sonnet",
       "https://www.anthropic.com/news/claude-3-family",
       "https://www.anthropic.com/news/claude-4",
@@ -785,8 +785,8 @@
           "model": "Qwen2",
           "kind": "release",
           "openWeights": true,
-          "figure": "6 juin 2024",
-          "valueInput": 20240606,
+          "figure": "7 juin 2024",
+          "valueInput": 20240607,
           "valueOutput": null,
           "unit": "date de sortie",
           "label": "Sortie de la famille open-weight Qwen2 (0,5B, 1,5B, 7B, 57B-A14B et 72B)",
@@ -799,8 +799,8 @@
           "url": "https://qwenlm.github.io/blog/qwen2/",
           "archive_url": "https://web.archive.org/web/20261223210324/https://qwenlm.github.io/blog/qwen2/",
           "archived_at": "2026-12-23T21:03:24Z",
-          "citationText": "Sortie de la famille open-weight Qwen2 (0,5B, 1,5B, 7B, 57B-A14B et 72B) : 6 juin 2024 (Qwen Team, relevé du 1er janvier 2027). Source : https://qwenlm.github.io/blog/qwen2/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
-          "citationMarkdown": "[Qwen2 : 6 juin 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Qwen Team, 1er janvier 2027)"
+          "citationText": "Sortie de la famille open-weight Qwen2 (0,5B, 1,5B, 7B, 57B-A14B et 72B) : 7 juin 2024 (Qwen Team, relevé du 1er janvier 2027). Source : https://qwenlm.github.io/blog/qwen2/ via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
+          "citationMarkdown": "[Qwen2 : 7 juin 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Qwen Team, 1er janvier 2027)"
         },
         {
           "id": "rel-63",
@@ -819,10 +819,10 @@
           "checkedAt": "2026-12-31",
           "sample": "annonce officielle",
           "country": "États-Unis / international",
-          "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
-          "archive_url": "https://web.archive.org/web/20261223044534/https://www.anthropic.com/news/claude-3-5-sonnet",
-          "archived_at": "2026-12-23T04:45:34Z",
-          "citationText": "Sortie de Claude 3.5 Sonnet, qui surpasse Claude 3 Opus au tarif Sonnet : 20 juin 2024 (Anthropic, relevé du 31 décembre 2026). Source : https://www.anthropic.com/news/claude-3-5-sonnet via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
+          "url": "https://docs.anthropic.com/en/release-notes/api#june-20-2024",
+          "archive_url": "https://web.archive.org/web/20250807061938/https://docs.anthropic.com/en/release-notes/api",
+          "archived_at": "2025-08-07T06:19:38Z",
+          "citationText": "Sortie de Claude 3.5 Sonnet, qui surpasse Claude 3 Opus au tarif Sonnet : 20 juin 2024 (Anthropic, relevé du 31 décembre 2026). Source : https://docs.anthropic.com/en/release-notes/api#june-20-2024 via The Vibe Company, https://www.thevibecompany.co/fr/data/sorties-modeles-ia",
           "citationMarkdown": "[Claude 3.5 Sonnet : 20 juin 2024](https://www.thevibecompany.co/fr/data/sorties-modeles-ia) (Anthropic, 31 décembre 2026)"
         },
         {
