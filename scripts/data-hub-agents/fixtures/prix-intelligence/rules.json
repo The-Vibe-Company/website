@@ -1,0 +1,495 @@
+{
+  "pareto-01": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "archive": {
+        "digest": "0aeffef50352f082e7c6698be4032df6b33ecedba59c61a010103c44e1f330d5",
+        "capturedAt": "2027-01-01T12:47:16.626728Z",
+        "replay": "https://web.archive.org/web/20270101033525/https://artificialanalysis.ai/models/claude-opus-5-6"
+      },
+      "extracts": [
+        {
+          "file": "pareto-01-index-1.html",
+          "sha256": "e2114c1d9274067519904c3c07be0262560470796df4ed2e3cfebf642ff969ce"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "archive": {
+        "digest": "3190a0a402cd56cbe3f7e052485716d55fc58bb20adae1ca1afc747aa7c8f5dd",
+        "capturedAt": "2027-01-01T12:47:36.275044Z",
+        "replay": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-01-price-1.html",
+          "sha256": "0599fe2cfefc46fa464b208078aa653a2fdb1d4ea915f4a66ed25c12dbac1e52"
+        }
+      ]
+    }
+  },
+  "pareto-02": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "archive": {
+        "digest": "811925fb3a09a0507ea02b560f7a99f2a64351fcc923ebdac3dde54c7721037d",
+        "capturedAt": "2027-01-01T12:47:18.586082Z",
+        "replay": "https://web.archive.org/web/20261221134625/https://artificialanalysis.ai/models/claude-fable-5-2"
+      },
+      "extracts": [
+        {
+          "file": "pareto-02-index-1.html",
+          "sha256": "ba4277894d26ac44a820b1c401780d7a7828e7859f330f81072e15d60d3fb8d3"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "archive": {
+        "digest": "3190a0a402cd56cbe3f7e052485716d55fc58bb20adae1ca1afc747aa7c8f5dd",
+        "capturedAt": "2027-01-01T12:47:36.275044Z",
+        "replay": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-02-price-1.html",
+          "sha256": "ae3969f76f13241bc49b829d53a2d92af9d23ef7e04c9fbc17d10956de8aaba1"
+        }
+      ]
+    }
+  },
+  "pareto-03": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "archive": {
+        "digest": "3b05a8bfa744cbadbbfa96b3f63e151022213493fde92cc27e0ea5d87d9f1326",
+        "capturedAt": "2027-01-01T12:47:20.589738Z",
+        "replay": "https://web.archive.org/web/20270101125151/https://artificialanalysis.ai/models/gpt-6-3-astra"
+      },
+      "extracts": [
+        {
+          "file": "pareto-03-index-1.html",
+          "sha256": "c831ec99cf824190b372380c24caef72781ab625b71d300b12b5d21901346045"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "archive": {
+        "digest": "ca6586d616630d39d11e74cea5242164bc3e3925333fd238e314f88b854dc73c",
+        "capturedAt": "2027-01-01T12:47:24.664211Z",
+        "replay": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-03-price-1.html",
+          "sha256": "432b27411fe2623ed1345aafd290780c531a5b09051c8ae25896de46bc4bf024"
+        }
+      ]
+    }
+  },
+  "pareto-04": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "archive": {
+        "digest": "5c29cf75a1385673275af422c39936951713c32e92fce33a2f5cec5f635757aa",
+        "capturedAt": "2027-01-01T12:47:24.608300Z",
+        "replay": "https://web.archive.org/web/20270101125155/https://artificialanalysis.ai/models/claude-sonnet-5-6"
+      },
+      "extracts": [
+        {
+          "file": "pareto-04-index-1.html",
+          "sha256": "0860e9be2a96afaa492f201cc920a66436f8807869e5190883331678e992ce0d"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "archive": {
+        "digest": "3190a0a402cd56cbe3f7e052485716d55fc58bb20adae1ca1afc747aa7c8f5dd",
+        "capturedAt": "2027-01-01T12:47:36.275044Z",
+        "replay": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-04-price-1.html",
+          "sha256": "d1d947c285e44d158d900027000047352cd4ed150970476ced475d0f1ce6d02b"
+        }
+      ]
+    }
+  },
+  "pareto-05": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "archive": {
+        "digest": "5c22e0faf41a73d160d2ea0321343a896541e9b8510dada7fc86ed1d2f1f48c1",
+        "capturedAt": "2027-01-01T12:47:22.604626Z",
+        "replay": "https://web.archive.org/web/20261222104102/https://artificialanalysis.ai/models/gemini-4-neon"
+      },
+      "extracts": [
+        {
+          "file": "pareto-05-index-1.html",
+          "sha256": "85baefc949b03462b5ed1204a86d0d98c4724e049cd7c83f703927a36a448376"
+        }
+      ]
+    }
+  },
+  "pareto-06": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "archive": {
+        "digest": "03cd43e20bcb2e62edd849dfbc18ec022d74564a36c7998f6d3609b1529905a8",
+        "capturedAt": "2027-01-01T12:47:28.506667Z",
+        "replay": "https://web.archive.org/web/20270101125219/https://artificialanalysis.ai/models/gemini-helium"
+      },
+      "extracts": [
+        {
+          "file": "pareto-06-index-1.html",
+          "sha256": "82e206233aad88cbf47cbb9c0a05d4da2e36b0da1c4989e9d7c1725a8fa276ea"
+        }
+      ]
+    }
+  },
+  "pareto-07": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "archive": {
+        "digest": "19bccd8d5485518eadb7e58f44d0331f485df6ff4bff3d290711f5f521409edf",
+        "capturedAt": "2027-01-01T12:47:26.686307Z",
+        "replay": "https://web.archive.org/web/20270101125217/https://artificialanalysis.ai/models/gemini-4-carbon"
+      },
+      "extracts": [
+        {
+          "file": "pareto-07-index-1.html",
+          "sha256": "c75380c305b56d746061c417453f246c26ca5736b8cc298add8aeaa737e876e0"
+        }
+      ]
+    }
+  },
+  "pareto-08": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "archive": {
+        "digest": "84cc9299b1d53fba6fe9eae211e2fb53688855488d4a695f144f16b3ea6c76e4",
+        "capturedAt": "2027-01-01T12:47:30.517490Z",
+        "replay": "https://web.archive.org/web/20261219121816/https://artificialanalysis.ai/models/gpt-6-2-sol"
+      },
+      "extracts": [
+        {
+          "file": "pareto-08-index-1.html",
+          "sha256": "9b0705d27c947a6dc18b87dd1ef1f05083187eb8ec2bc7da25d7affdddd73b04"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "archive": {
+        "digest": "ca6586d616630d39d11e74cea5242164bc3e3925333fd238e314f88b854dc73c",
+        "capturedAt": "2027-01-01T12:47:24.664211Z",
+        "replay": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-08-price-1.html",
+          "sha256": "8125219683cc30ba429bccc1f652eab497d9d9d407caa51e6bf7daa58dc95011"
+        }
+      ]
+    }
+  },
+  "pareto-09": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "archive": {
+        "digest": "7a2c3b159772e49ad00af03907f28c25f9fb92a9ce9dd1f26aef1544356d14ed",
+        "capturedAt": "2027-01-02T12:31:36.816000Z",
+        "replay": "https://web.archive.org/web/20261226143837/https://artificialanalysis.ai/models/gemini-4-hydrogen"
+      },
+      "extracts": [
+        {
+          "file": "pareto-09-index-1.html",
+          "sha256": "facd4203e6400faedeae754db54b97fa040bd3e15df5bfc8ac70598b9392c2bf"
+        }
+      ]
+    }
+  },
+  "pareto-10": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "archive": {
+        "digest": "baddc76ec41edd7a398547ba5223a5b2b979c0c5b350bedbc71251c5b1fdaf0d",
+        "capturedAt": "2027-01-02T12:31:36.002000Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-10-index-1.html",
+          "sha256": "ca3c9289bb85425bed4356c96894218e29285f3158ab00bc19a712f98954f660"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "archive": {
+        "digest": "ca6586d616630d39d11e74cea5242164bc3e3925333fd238e314f88b854dc73c",
+        "capturedAt": "2027-01-01T12:47:24.664211Z",
+        "replay": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-10-price-1.html",
+          "sha256": "61e74e252838c181e2a38c8e22978740c401fe8b3f3ec470d1f87419d222530d"
+        }
+      ]
+    }
+  },
+  "pareto-11": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+      "archive": {
+        "digest": "a1635f5d04ba904a16c8ce6ba06f37581323e35d75a5450741cdb2e25cc8d849",
+        "capturedAt": "2027-01-02T12:31:36.341000Z",
+        "replay": "https://web.archive.org/web/20261222104045/https://artificialanalysis.ai/models/kimi-k3-2-flash"
+      },
+      "extracts": [
+        {
+          "file": "pareto-11-index-1.html",
+          "sha256": "a183a3fb2f7aeda6220d15be42e89cbad3a9fc00f3b9e4e72b05f4e7901fbfe3"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://platform.moonshot.ai/docs/pricing/chat",
+      "archive": {
+        "digest": "212bc4a5d1023a3e195c56363adb8541344ec10ad89e84ef70db3fd09c4a2f09",
+        "capturedAt": "2027-01-01T12:47:37.162836Z",
+        "replay": "https://web.archive.org/web/20260330194820/https://platform.moonshot.ai/docs/pricing/chat"
+      },
+      "extracts": [
+        {
+          "file": "pareto-11-price-1.html",
+          "sha256": "86232cf2cd7ef9560e9eb5e635843ba8aa7f9783a8ec9ddc948d4e7e7e5a8938"
+        }
+      ]
+    }
+  },
+  "pareto-12": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "archive": {
+        "digest": "cd9cbedf0155635c36ab4ab794ffb200d0def2644c1231575358117f2c452ec3",
+        "capturedAt": "2027-01-01T12:47:36.539430Z",
+        "replay": "https://web.archive.org/web/20261223084124/https://artificialanalysis.ai/models/kimi-k3-1-pro"
+      },
+      "extracts": [
+        {
+          "file": "pareto-12-index-1.html",
+          "sha256": "49376aedd528eed11dfc4c81b71172a9717b3ac435c295965c9472a9464c1d01"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://platform.moonshot.ai/docs/pricing/chat",
+      "archive": {
+        "digest": "212bc4a5d1023a3e195c56363adb8541344ec10ad89e84ef70db3fd09c4a2f09",
+        "capturedAt": "2027-01-01T12:47:37.162836Z",
+        "replay": "https://web.archive.org/web/20260330194820/https://platform.moonshot.ai/docs/pricing/chat"
+      },
+      "extracts": [
+        {
+          "file": "pareto-12-price-1.html",
+          "sha256": "0061c0d1608b3d61d2e59f242ce84e8e6272071afc63c71cb526f1cac4db1608"
+        }
+      ]
+    }
+  },
+  "pareto-13": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "archive": {
+        "digest": "67a43d047f8e9ae94465efa74b334ebeb97a8e5a913ee4e16790c55b7dbd7275",
+        "capturedAt": "2027-01-01T12:47:32.528761Z",
+        "replay": "https://web.archive.org/web/20270101125210/https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+      },
+      "extracts": [
+        {
+          "file": "pareto-13-index-1.html",
+          "sha256": "fc7d18b699876e3cae1fb4894768e1489e4fdf4fbb9b2c6dc900d89eba87689a"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "archive": {
+        "digest": "bf037415fd61bc77116e3760cc4dbb2eafbbee28da3f2e9439ddc2a85770e2b5",
+        "capturedAt": "2027-01-01T12:47:22.890670Z",
+        "replay": "https://web.archive.org/web/20270101113300/https://api-docs.deepseek.com/quick_start/pricing/"
+      },
+      "extracts": [
+        {
+          "file": "pareto-13-price-1.html",
+          "sha256": "9362322602156696aa5ac20f1a752bf7bf3d8aad263218b4f70d6f7513168a1b"
+        }
+      ]
+    }
+  },
+  "pareto-14": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/qwen4-max",
+      "archive": {
+        "digest": "2b52dd85291d7e9a85dfcd6f59f070d33a017502c8e7a0a9bad23f8a6b175293",
+        "capturedAt": "2027-01-02T12:31:37.264000Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-14-index-1.html",
+          "sha256": "388f99dc13cf3983bcdd8f384f2fb358b300d73098efab35da4a7e95e5b7cc67"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "archive": {
+        "digest": "124531b01515d259169d41fb9a2edc47e12ec1144de0e0c0b41b0a1feb6afb5d",
+        "capturedAt": "2027-01-01T12:47:37.517583Z",
+        "replay": "https://web.archive.org/web/20261224115223/https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-14-price-1.html",
+          "sha256": "3b52401690823c94bac43c4a569f071c894b02b405df0120d69a6e93a9ff7800"
+        }
+      ]
+    }
+  },
+  "pareto-15": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+      "archive": {
+        "digest": "61c8c4a042cebf881a147ed980fdb47f7147bc7749a91ee8295c8f15bef956e6",
+        "capturedAt": "2027-01-01T12:47:34.555855Z",
+        "replay": "https://web.archive.org/web/20261222173246/https://artificialanalysis.ai/models/mistral-5-0-flash"
+      },
+      "extracts": [
+        {
+          "file": "pareto-15-index-1.html",
+          "sha256": "a829eea96c7251a3d97d142f029299ddd4f893e0731b74776194f142a62bbed9"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://docs.mistral.ai/inference/pricing",
+      "archive": {
+        "digest": "940e3b75d63b21459a552030b8b332260a37787af6155fdd6897e93fc9274d46",
+        "capturedAt": "2027-01-01T12:47:36.996393Z",
+        "replay": "https://web.archive.org/web/20261231013438/https://docs.mistral.ai/inference/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-15-price-1.html",
+          "sha256": "5472ea9a41541b2f92f87b18d44c46d278f7a4e730180788a64630b2c8405a87"
+        }
+      ]
+    }
+  },
+  "pareto-16": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "archive": {
+        "digest": "27028731a3cc2f6f5ddc9ee71ea247402a145bfda82bc16621751bee0be6bcce",
+        "capturedAt": "2027-01-02T12:31:36.567000Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-16-index-1.html",
+          "sha256": "94a1e13517e65623339ad0cd60e5d94b4222400a5aa79b5521ac7fd8acd38b63"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "archive": {
+        "digest": "3190a0a402cd56cbe3f7e052485716d55fc58bb20adae1ca1afc747aa7c8f5dd",
+        "capturedAt": "2027-01-01T12:47:36.275044Z",
+        "replay": "https://web.archive.org/web/20261224125947/https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-16-price-1.html",
+          "sha256": "5f914a285e990bc8fca03cc125b9fa8831e1653020543fabb11640208dd3168c"
+        }
+      ]
+    }
+  },
+  "pareto-17": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/grok-4-7",
+      "archive": {
+        "digest": "547b3fb11cabde5c43f3486a7717f901ff095b202c921b6046825469fe6bf27b",
+        "capturedAt": "2027-01-02T12:31:37.488000Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-17-index-1.html",
+          "sha256": "e2ff557770b75a4779b14f5ec5244d7cba29ca615214796e6191647a53357f44"
+        }
+      ]
+    }
+  },
+  "pareto-18": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "archive": {
+        "digest": "6fe131ff98e0d07df9199fa9a536e8056ed7ff8b50ab9e674516b30e00884d1a",
+        "capturedAt": "2027-01-02T12:31:37.042000Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-18-index-1.html",
+          "sha256": "6500ab528a6d2f6d13a64766b4686234898822dc1a1e8a9391135fa42ad122e7"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "archive": {
+        "digest": "ca6586d616630d39d11e74cea5242164bc3e3925333fd238e314f88b854dc73c",
+        "capturedAt": "2027-01-01T12:47:24.664211Z",
+        "replay": "https://web.archive.org/web/20261231190545/https://developers.openai.com/api/docs/pricing"
+      },
+      "extracts": [
+        {
+          "file": "pareto-18-price-1.html",
+          "sha256": "5bd089b31fee265b04c40a2330a65f6b2e66e1ef3c931416f40ded83c7914188"
+        }
+      ]
+    }
+  },
+  "pareto-19": {
+    "index": {
+      "url": "https://artificialanalysis.ai/models/grok-5",
+      "archive": {
+        "digest": "adcb6e39b7a249d6dffb6b1438363d9674218b4dd8357f12554c9dec3e74887d",
+        "capturedAt": "2027-01-01T19:30:25.435236Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-19-index-1.html",
+          "sha256": "ed78f2b4bcbc2bc6a56b8b888cede8b13f2e2e512222d2b0e0070654f3e9fc6b"
+        }
+      ]
+    },
+    "price": {
+      "url": "https://docs.grok.com/developers/models/grok-5-beta",
+      "archive": {
+        "digest": "f8b3136c7a1bf134a4807b8a4c996215b20ca108f5e7118a4671f7e7944919fb",
+        "capturedAt": "2027-01-01T19:30:25.711297Z"
+      },
+      "extracts": [
+        {
+          "file": "pareto-19-price-1.html",
+          "sha256": "f291f289398cf4d20d007e2c7202e176747180d8e1a1b6a3837fca1cc9ca0e23"
+        }
+      ]
+    }
+  }
+}

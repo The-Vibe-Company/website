@@ -1,0 +1,19 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+  "final_url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:36.816000Z",
+  "content_sha256": "7a2c3b159772e49ad00af03907f28c25f9fb92a9ce9dd1f26aef1544356d14ed",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "ae320f41ca0f3799748efe2edb958904427292ca369d22f4c820df0d748d98ed",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-09"
+  ],
+  "archive_url": "https://web.archive.org/web/20261226143837/https://artificialanalysis.ai/models/gemini-4-hydrogen"
+}

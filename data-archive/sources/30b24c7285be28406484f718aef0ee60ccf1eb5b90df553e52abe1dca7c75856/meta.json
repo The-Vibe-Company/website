@@ -1,0 +1,18 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/grok-4-7",
+  "final_url": "https://artificialanalysis.ai/models/grok-4-7",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:37.488000Z",
+  "content_sha256": "547b3fb11cabde5c43f3486a7717f901ff095b202c921b6046825469fe6bf27b",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "2d6b0a7480229d5f39407b85e0104e02a366e3d53c042d400c5738ab2f5a6ce5",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-17"
+  ]
+}
