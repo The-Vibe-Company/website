@@ -3,19 +3,25 @@ import { expect, test } from "bun:test";
 import { benchmarkCandidates, scaleFullHigh } from "./benchmark-connectors";
 import { benchmarkRows, verifyBenchmarkPage } from "./benchmarks-modeles-ia";
 import { benchmarkRules, scaleRules } from "./citation-rules/benchmarks-modeles-ia";
+import { writeOrCheckBenchmarkEditions } from "./build-benchmarks-modeles-ia";
 import { verifyCitationRules } from "./citations";
 import { archive, editorial, scan } from "./connector";
 import { registry, verifyObservations } from "./observations";
 
-test("all benchmark rows agree with offline evidence in French and English", () => {
-  const report = verifyBenchmarkPage();
-  expect(report.published).toHaveLength(35);
-  expect(report.citationOnly).toEqual([
-    "bench-17", "bench-18", "bench-35", "bench-36", "bench-37", "bench-38", "bench-39", "bench-40",
-  ]);
+test("committed benchmark editions match the observation-backed build", () => {
+  expect(() => writeOrCheckBenchmarkEditions(true)).not.toThrow();
 });
 
-test("the six benchmark metrics are registered without requiring a published group", () => {
+test("all benchmark rows agree with offline evidence in French and English", () => {
+  const report = verifyBenchmarkPage();
+  expect(report.published).toHaveLength(43);
+  expect(report.unlinked).toHaveLength(20);
+  expect(report.published).toEqual(expect.arrayContaining([
+    "bench-17", "bench-18", "bench-35", "bench-36", "bench-37", "bench-38", "bench-39", "bench-40",
+  ]));
+});
+
+test("the six benchmark metrics are registered with published groups", () => {
   const metrics = [
     "benchmarks.hle_diamond_scale_full_high",
     "benchmarks.terminal_bench_anthropic",
@@ -28,7 +34,7 @@ test("the six benchmark metrics are registered without requiring a published gro
   const { groups } = verifyObservations(undefined, true);
   for (const connector of benchmarkCandidates) {
     expect(registry.get(connector.metric)).toBe(connector);
-    expect(groups.has(connector.metric)).toBeFalse();
+    expect(groups.has(connector.metric)).toBeTrue();
   }
 });
 
@@ -56,7 +62,7 @@ test("changing a fixture or its expected value fails citation replay", () => {
   expect(() => verifyCitationRules([{ ...rule, value: 72.41 }])).toThrow("extracted value mismatch");
 });
 
-test("editorial drift fails in either language for observation-backed and citation-only rows", () => {
+test("editorial drift fails in either language for observation-backed and newly published rows", () => {
   const state = verifyObservations();
   for (const locale of ["fr", "en"] as const) {
     for (const id of ["bench-01", "bench-17", "bench-35"]) {

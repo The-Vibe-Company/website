@@ -87,6 +87,9 @@ export function verifyBenchmarkPage(rows = benchmarkRows(), state = verifyObserv
   const replayed = new Set<string>();
   for (const connector of benchmarkCandidates) {
     const rules = benchmarkRules.filter(rule => rule.metric === connector.metric);
+    const group = state.groups.get(connector.metric);
+    if (group?.dataset !== dataset || group.rows.size !== rules.length)
+      error(connector.metric, "unexpected published scope");
     const pins = Object.fromEntries(rules.map(rule => [rule.sourceUrl, rule.archive]));
     const { facts, holds } = scan(connector, rows, pins);
     if (!rules.length || holds.length || facts.length !== rules.length ||
@@ -97,7 +100,14 @@ export function verifyBenchmarkPage(rows = benchmarkRows(), state = verifyObserv
     }
     for (const rule of rules) {
       if (replayed.has(rule.id)) error(rule.id, "duplicate candidate");
+      const fact = group?.rows.get(rule.key);
+      const proof = fact?.evidence[rule.sourceUrl];
+      if (fact?.value !== rule.value || fact.related?.length !== 1 || fact.related[0] !== rule.id ||
+          fact.sources.length !== 1 || fact.sources[0] !== rule.sourceUrl ||
+          proof?.digest !== rule.archive.digest || proof.capturedAt !== rule.archive.capturedAt)
+        error(rule.id, "published observation differs from pinned evidence");
       replayed.add(rule.id);
+      published.push(rule.id);
     }
   }
   if (replayed.size !== benchmarkRules.length) error(dataset, "missing benchmark candidates");
@@ -107,5 +117,5 @@ export function verifyBenchmarkPage(rows = benchmarkRows(), state = verifyObserv
       error(locale, "editorial inventory differs from the replay inventory");
     }
   }
-  return { published: published.sort(), citationOnly: benchmarkRules.map(rule => rule.id), unlinked };
+  return { published: published.sort(), unlinked };
 }

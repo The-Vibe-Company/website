@@ -11,6 +11,20 @@ import {
 } from "@/lib/observations";
 import { Copy } from "./CopyButton";
 
+// These published measures remain available through edition permalinks.
+const permalinkMeasures = new Set([
+  "benchmarks.hle_diamond_scale_full_high",
+  "benchmarks.terminal_bench_anthropic",
+  "benchmarks.frontier_code_anthropic_xhigh",
+  "benchmarks.terminal_bench_openai",
+  "benchmarks.vals_code_migration_openai",
+  "benchmarks.hle_diamond_google",
+  "coding.swebench_pct",
+  "coding.subscription",
+  "coding.subscription_usd",
+  "coding.seat_usd",
+]);
+
 export function SeriesExplorer({
   initial,
   options,
@@ -87,7 +101,7 @@ export function SeriesExplorer({
   const { dataset, metric, edition } = view;
   const base = { dataset, metric, edition };
   const datasets = [...new Map(options.map((o) => [o.dataset, o.title])).entries()];
-  const measures = options.filter((o) => o.dataset === dataset);
+  const measures = options.filter((o) => o.dataset === dataset && !permalinkMeasures.has(o.metric));
   const row = view.rows.find((r) => r.key === active);
   const link = (key: string) => pages[dataset] + fragment({ ...base, key });
   const label = (r: View["rows"][number]) => r.name + (r.year ? " · " + r.year : "");
@@ -129,7 +143,7 @@ export function SeriesExplorer({
             <select
               value={dataset}
               onChange={(e) => {
-                const next = options.find((o) => o.dataset === e.target.value)!;
+                const next = options.find((o) => o.dataset === e.target.value && !permalinkMeasures.has(o.metric))!;
                 choose({ dataset: next.dataset, metric: next.metric, edition: initial.edition });
               }}
             >
@@ -148,6 +162,11 @@ export function SeriesExplorer({
               value={metric}
               onChange={(e) => choose({ dataset, metric: e.target.value, edition: initial.edition })}
             >
+              {permalinkMeasures.has(metric) && (
+                <option value={metric} disabled>
+                  {view.label}
+                </option>
+              )}
               {measures.map((o) => (
                 <option key={o.metric} value={o.metric}>
                   {o.label}
