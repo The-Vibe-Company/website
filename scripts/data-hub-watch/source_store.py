@@ -104,7 +104,7 @@ def validate_capture(meta):
 
 def store(url, body, now, final_url, status, rows, replay=None, *, structured=False,
           tool=None, tool_version=None, capture_ip_country=None, displayed_currency=None,
-          fallback=None, markdown=None):
+          fallback=None, markdown=None, sources=None, pin_time=False):
     """Keep immutable bodies. Pass structured=True for a connector's first capture."""
     if status != 200 or not body:
         raise ValueError(f"Not a successful reading of {url}")
@@ -122,7 +122,8 @@ def store(url, body, now, final_url, status, rows, replay=None, *, structured=Fa
     structured = structured or bool(packed_md) or url in structured_urls()
     if structured and len(body) > STRUCTURED_BODY_LIMIT:
         raise ValueError(f"Structured capture of {url} exceeds the uncompressed body limit")
-    directory = folder(url)
+    sources = SOURCES if sources is None else sources
+    directory = sources / folder(url).name
     path = directory / "meta.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     cited = [r for r in rows if r.get("url", r.get("source_url")) == url]
@@ -138,11 +139,13 @@ def store(url, body, now, final_url, status, rows, replay=None, *, structured=Fa
     # A prior text fallback records the original digest but cannot reproduce a table.
     promote = structured and old.get("file", "").endswith(".txt.gz")
     changed = details and any(old.get(k) != v for k, v in details.items() if k != "markdown_file")
+    if pin_time and old and datetime.fromisoformat(old["captured_at"]) != now:
+        changed = True
     if old.get("content_sha256") != digest or promote or changed:
         stamp = now.astimezone(UTC)
         packed = gzip.compress(body, mtime=0)
         suffix = ".html.gz"
-        size = sum(p.stat().st_size for p in SOURCES.glob("*/*"))
+        size = sum(p.stat().st_size for p in sources.glob("*/*"))
         if structured:
             if max(len(packed), len(packed_md)) > FILE_LIMIT:
                 raise ValueError(f"Structured capture of {url} exceeds the file budget")

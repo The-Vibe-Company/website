@@ -1,0 +1,1 @@
+"stargazerCount":50673,"watcherCount":272,"forksCount":5231,"stargazersPath":"/Aider-AI/aider/stargazers"

@@ -6,7 +6,7 @@ import json
 import unittest
 from typing import Any
 
-from support import FakeWeb, page
+from support import FakeWeb, page, stars
 
 from extractors import PRICE_RE, ExtractionError, currencies, extract, html_blocks, squeeze
 
@@ -204,7 +204,7 @@ class Boards(unittest.TestCase):
 
     def test_github_stars(self) -> None:
         web = FakeWeb()
-        web.serve("https://github.com/a/b", '{"stargazerCount":1234}')
+        web.serve("https://github.com/a/b", stars("other/b", 1) + stars("a/b", 1234))
         self.assertEqual(signals("", web, extractor="github_stars", repositories=["a/b"]), ["a/b | 1234"])
 
     def test_pdf_date(self) -> None:

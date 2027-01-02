@@ -74,6 +74,11 @@ def down() -> SourceFailure:
     return SourceFailure("NETWORK", "ConnectionError", transient=True)
 
 
+def stars(repo, count):
+    return (f'"stargazerCount":{count},"watcherCount":7,"forksCount":8,'
+            f'"stargazersPath":"/{repo}/stargazers"')
+
+
 def price_page(**plans: str) -> str:
     """price_page(Plus="$20") -> a small pricing page with one block per plan."""
     blocks = "".join(f"<h3>{name}</h3><p>{price} per month</p>" for name, price in plans.items())
