@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { replayCoding } from "./replay";
 import type { CitationRule } from "../../citations";
 import { starRules } from "./stars";
 
@@ -77,3 +79,9 @@ export const codingRules: CitationRule[] = [
     sha256: "d583b643feeb96b76631ae58ee080b07698b2a4e9bf3e940001ec41919048654",
   },
 ];
+
+// The CLI also checks the page-specific pins, including two browser redirects
+// outside the shared archive allowlist. Keep registry imports side-effect free.
+if (Bun.main === join(import.meta.dir, "../../citations.ts")) {
+  console.log(`[ok] coding-agents FR/EN: ${replayCoding().join(", ")}`);
+}
