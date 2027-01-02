@@ -28,6 +28,8 @@ import {
   revisionPattern,
   seriesDir,
 } from "../../src/lib/enterprise-series-store";
+import { observationsDir } from "../../src/lib/observation-store";
+import { discover, plan, schema, measures, verifyObservations } from "./observations";
 import contract from "./contract.json";
 import { editorialChecks, evidence } from "./eurostat";
 import { Journal } from "./journal";
@@ -157,6 +159,9 @@ export function publish(
   changes: Map<string, Cell>,
 ) {
   const raw = encode(batch(prior.at(-1) ?? null, input, changes));
+  return publishBatch(dir, dbPath, prior, raw);
+}
+export function publishBatch(dir: string, dbPath: string, prior: string[], raw: string) {
   const ref = hash(raw);
   // Serialize all writers to a checkout, even with separate journals. SQLite
   // releases the lock on process death. A retry reuses staged bytes and receipt.
@@ -194,9 +199,29 @@ export function missingCells(input: Evidence, current: Map<string, Observation>)
 
 async function main() {
   const [mode = "--plan", dbPath, ...extra] = Bun.argv.slice(2);
-  if (extra.length || (mode === "--apply" ? !dbPath : !!dbPath))
+  const filter = mode === "--discover" && dbPath === "--dataset" && extra.length === 1 ? extra[0] : undefined;
+  const protocol =
+    mode === "--discover" && extra.length === 0 && (dbPath === "--v1" || dbPath === "--v2") ? dbPath : null;
+  if (!protocol && !filter && (extra.length || (mode === "--apply" ? !dbPath : !!dbPath)))
     throw Error("Expected --apply <journal.sqlite> or one read-only option");
-  if (mode === "--describe") return console.log(JSON.stringify(contract));
+  if (mode === "--describe") return console.log(JSON.stringify({ oneOf: [contract, schema], measures }));
+  if (mode === "--apply" || mode === "--plan") return requests(mode, dbPath);
+  if (mode !== "--discover" && mode !== "--check") throw Error("Unknown agent command");
+  if (protocol !== "--v1") {
+    const state = verifyObservations(observationsDir, mode === "--check");
+    if (mode === "--discover") {
+      for (const request of discover(state, filter)) console.log(JSON.stringify(request));
+      if (protocol === "--v2" || (filter && filter !== "adoption-ia-entreprise")) return;
+    }
+    if (mode === "--check")
+      console.log(
+        "[ok] " +
+          state.groups.size +
+          " measures, " +
+          [...state.groups.values()].reduce((n, g) => n + g.rows.size, 0) +
+          " observations, all datasets in both languages",
+      );
+  }
   const { rows, versions } = verify(seriesDir, mode === "--check");
   if (mode === "--check") {
     const files = readdirSync(seriesDir);
@@ -227,17 +252,68 @@ async function main() {
     }
     return;
   }
-  if (mode !== "--apply" && mode !== "--plan")
-    throw Error("Expected --describe, --discover, --plan, --apply or --check");
+}
+
+async function requests(mode: "--plan" | "--apply", dbPath?: string) {
   const lines = (await Bun.stdin.text()).split(/\r?\n/).filter((s) => s.trim());
-  const { changes, decisions } = propose(lines, input, rows, checks);
-  const ref =
-    mode === "--apply" && dbPath && changes.size
-      ? publish(seriesDir, dbPath, versions, input, changes)
-      : null;
-  for (const result of decisions) console.log(JSON.stringify(result));
-  console.error(JSON.stringify({ mode, changes: changes.size, ref, proof: input.proof }));
-  if (decisions.some(({ status }) => !["UNCHANGED", "ADD", "UPDATE", "DUPLICATE"].includes(status)))
+  const parsed = lines.map((line) => {
+    try {
+      return JSON.parse(line);
+    } catch {
+      return null;
+    }
+  });
+  const modern = parsed.map((p) => p?.v === 2);
+  if (mode === "--apply" && modern.includes(true) && parsed.some((p) => p?.v === 1))
+    throw Error("Separate v1 and v2 into independent PRs before applying");
+
+  // The two publication streams share a journal but have independent evidence.
+  // An incomplete Eurostat refresh must not stall unrelated datasets.
+  const legacy = parsed.map((p) => p?.v === 1);
+  let eurostat: ReturnType<typeof propose>["decisions"] = [];
+  if (legacy.includes(true)) {
+    const { rows, versions } = verify(seriesDir, false);
+    const input = evidence();
+    const { changes, decisions } = propose(
+      lines.filter((_, i) => legacy[i]),
+      input,
+      rows,
+      editorialChecks(),
+    );
+    eurostat = decisions;
+    const ref =
+      mode === "--apply" && dbPath && changes.size
+        ? publish(seriesDir, dbPath, versions, input, changes)
+        : null;
+    console.error(JSON.stringify({ mode, changes: changes.size, ref, proof: input.proof }));
+  }
+  let observations: ReturnType<typeof plan>["decisions"] = [];
+  if (modern.includes(true)) {
+    const state = verifyObservations();
+    const { decisions, raw } = plan(
+      state,
+      parsed.filter((_, i) => modern[i]),
+    );
+    observations = decisions;
+    const ref =
+      mode === "--apply" && dbPath && raw ? publishBatch(observationsDir, dbPath, state.prior, raw) : null;
+    console.error(
+      JSON.stringify({
+        mode,
+        v: 2,
+        changes: decisions.filter((d) => d.status === "ADD" || d.status === "UPDATE").length,
+        ref,
+      }),
+    );
+  }
+  let a = 0,
+    b = 0;
+  const results = modern.map((isV2, i) => ({
+    ...(isV2 ? observations[a++] : legacy[i] ? eurostat[b++] : { status: "REJECT_SCHEMA" }),
+    number: i + 1,
+  }));
+  for (const result of results) console.log(JSON.stringify(result));
+  if (results.some(({ status }) => !["UNCHANGED", "ADD", "UPDATE", "DUPLICATE"].includes(status)))
     process.exitCode = 2;
 }
 

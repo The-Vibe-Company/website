@@ -1,11 +1,14 @@
 import { afterEach, expect, test } from "bun:test";
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { eurostat } from "../../src/lib/enterprise-series";
-import { hash } from "../../src/lib/enterprise-series-store";
+import { batchBytes, hash, readRevisions } from "../../src/lib/enterprise-series-store";
+import { observationsDir } from "../../src/lib/observation-store";
+import type { Publication } from "../../src/lib/observations";
+import type { Rows } from "./connector";
 import { classify } from "./policy";
 
 const series = "content/data-series/enterprise-ai/";
@@ -142,5 +145,86 @@ test("only referenced Eurostat additions may extend archive history", () => {
     if (change === "extra") f.write(folder + "2026-03-03.html.gz", gzipSync(table));
     if (change === "prior") f.write(folder + old.file, gzipSync(table));
     expect(classify(f.base,f.commit(),f.cwd).eligible,change).toBe(change === "valid");
+  }
+});
+
+// A small repository with two real model prices, one published and one pending.
+// Keep the original capture pinned even after a later watch run replaces it.
+function observationFixture(holdPending = false) {
+  const f = fixture();
+  const path = "content/data-series/observations/";
+  const dataset = "prix-modeles-ia";
+  const url = "https://api-docs.deepseek.com/quick_start/pricing";
+  const first: Publication = JSON.parse(batchBytes(readRevisions(observationsDir)[0], observationsDir));
+  const evidence = first.proofs[url];
+  const dir = "data-archive/sources/" + hash(url) + "/";
+  const meta = JSON.parse(readFileSync(dir + "meta.json", "utf8"));
+  const archived = [meta, ...meta.history].find(c =>
+    c.content_sha256 === evidence.digest && c.captured_at === evidence.capturedAt);
+  f.write(dir + "meta.json", JSON.stringify({...archived, history: []}));
+  f.write(dir + archived.file, readFileSync(dir + archived.file));
+
+  const rows = first.context[dataset] as Rows;
+  for (const locale of ["fr", "en"] as const) {
+    rows[locale] = rows[locale].filter(row => row.kind === "api" && row.url === url);
+    const stats = structuredClone(rows[locale]);
+    if (holdPending) stats.find(row => row.id === "prix-16")!.valueInput = 1;
+    f.write("content/data/" + dataset + "/" + locale + ".json", JSON.stringify({chapters:[{stats}]}));
+  }
+
+  const refs: string[] = [];
+  function append(metric: string, key: string, alter?: (pub: Publication) => void) {
+    const change = first.changes.find(c => c.metric === metric)!;
+    const pub: Publication = {
+      v: 2, parent: refs.at(-1) ?? null, proofs: {[url]: evidence}, context: {[dataset]: refs[0] ?? rows},
+      changes: [{...change, facts: [change.facts.find(r => r.key === key)!]}],
+    };
+    alter?.(pub);
+    const raw = JSON.stringify(pub) + "\n";
+    const ref = hash(raw);
+    refs.push(ref);
+    f.write(path + ref + ".json", raw);
+    f.write(path + "index.json", JSON.stringify(refs) + "\n");
+    return ref;
+  }
+  append("pricing.input_usd", "deepseek-v4-pro");
+  const base = f.commit();
+  function inspect(head: string) {
+    const run = Bun.spawnSync([process.execPath, join(import.meta.dir, "policy.ts"), base, head], {cwd:f.cwd, env});
+    const result = JSON.parse(run.stdout.toString());
+    expect(run.exitCode).toBe(result.eligible ? 0 : 1);
+    return result;
+  }
+  return {...f, base, path, append, inspect};
+}
+
+test("v2 replays a chain exclusively from a clean base and reports its exact digests", () => {
+  const f = observationFixture();
+  const a = f.append("pricing.input_usd", "deepseek-v4.1-flash");
+  const b = f.append("pricing.output_usd", "deepseek-v4-pro");
+  const head = f.commit();
+  expect(f.inspect(head)).toEqual({eligible:false, reason:"TRUSTED_BASE_REQUIRED"});
+  f.git("checkout", "-q", "--detach", f.base);
+  expect(f.inspect(head)).toEqual({eligible:true, v:2, base:f.base, head, batches:[a,b], archives:[]});
+  f.write("data-archive/sources/.untracked", "another source");
+  expect(f.inspect(head)).toEqual({eligible:false, reason:"DIRTY_BASE_INPUTS"});
+});
+
+test("v2 rejects forged evidence, changed values, replay, unknown metrics and mixed scope", () => {
+  for (const change of ["price", "proof", "context", "parent", "metric", "replay", "source", "orphan", "mixed", "held"]) {
+    const f = observationFixture(change === "held");
+    f.append("pricing.input_usd", change === "replay" ? "deepseek-v4-pro" : "deepseek-v4.1-flash", pub => {
+      if (change === "price") pub.changes[0].facts[0].value += 1;
+      if (change === "proof") Object.values(pub.proofs)[0].capturedAt = "2026-01-01T00:00:00Z";
+      if (change === "context") pub.context["prix-modeles-ia"] = {fr:[], en:[]};
+      if (change === "parent") pub.parent = null;
+      if (change === "metric") pub.changes[0].metric = "unknown.metric";
+    });
+    if (change === "source") f.write("data-archive/sources/new/meta.json", "{}");
+    if (change === "orphan") f.write(f.path + hash("other") + ".json", "other");
+    if (change === "mixed") f.write(index, "[]\n");
+    const head = f.commit();
+    f.git("checkout", "-q", "--detach", f.base);
+    expect(f.inspect(head).eligible, change).toBe(false);
   }
 });

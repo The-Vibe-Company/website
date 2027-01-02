@@ -1,0 +1,137 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
+import type { Stat } from "../../src/lib/data-hub";
+import { hash, revisionPattern } from "../../src/lib/enterprise-series-store";
+import { keyPattern, type Fact, type Measure, type Proof } from "../../src/lib/observations";
+export type { Duo, Fact } from "../../src/lib/observations";
+
+export type Rows = Record<"fr" | "en", Stat[]>;
+export type Context = {
+  rows: Rows;
+  read: (url: string) => string;
+  hold: (key: string, reason: string) => void;
+};
+export type Connector = Measure & { extract: (ctx: Context) => Fact[] };
+
+// Only freeze inputs used to identify a row or check a value. A later edit to an
+// article, translation or citation must not change the replay of an old observation.
+const fields = [
+  "id",
+  "kind",
+  "model",
+  "url",
+  "label",
+  "valueInput",
+  "valueOutput",
+  "unit",
+  "year",
+  "forecast",
+  "priceUrl",
+  "intelligenceUrl",
+  "intelligenceIndex",
+  "intelligenceConfig",
+  "intelligenceIndexName",
+  "blendedFormula",
+  "blendedPrice",
+];
+export function editorial(dataset: string): Rows {
+  if (!keyPattern.test(dataset)) throw Error("Invalid dataset");
+  function rows(locale: string) {
+    const file = JSON.parse(readFileSync(join("content/data", dataset, locale + ".json"), "utf8"));
+    return file.chapters.flatMap((c: { stats: Record<string, unknown>[] }) =>
+      c.stats.map((row) =>
+        Object.fromEntries(fields.filter((k) => Object.hasOwn(row, k)).map((k) => [k, row[k]])),
+      ),
+    );
+  }
+  return { fr: rows("fr"), en: rows("en") };
+}
+
+type Capture = {
+  original_url: string;
+  final_url: string;
+  http_status: number;
+  content_sha256: string;
+  captured_at: string;
+  file: string;
+};
+const trimSlash = (s: string) => s.replace(/\/$/, "");
+function archive(url: string, pinned?: Proof) {
+  const dir = join("data-archive/sources", hash(url));
+  const meta: Capture & { history: Capture[] } = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+  const c = pinned
+    ? [meta, ...meta.history].find(
+        (item) => item.content_sha256 === pinned.digest && item.captured_at === pinned.capturedAt,
+      )
+    : meta;
+  if (
+    !c ||
+    !url.startsWith("https://") ||
+    c.original_url !== url ||
+    c.http_status !== 200 ||
+    !revisionPattern.test(c.content_sha256) ||
+    !Number.isFinite(Date.parse(c.captured_at)) ||
+    !/^\d{4}-\d\d-\d\d(?:-\d{3,})?\.(html|txt)\.gz$/.test(c.file)
+  )
+    throw Error("INVALID_CAPTURE");
+  if (c.file.endsWith(".txt.gz")) throw Error("STRUCTURED_CAPTURE_REQUIRED");
+  const target = c.final_url;
+  const replay = target.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1];
+  if (
+    trimSlash(replay ?? target) !== trimSlash(url) &&
+    !(
+      url === "https://platform.moonshot.ai/docs/pricing/chat" &&
+      target === "https://platform.kimi.ai/docs/pricing/chat"
+    )
+  )
+    throw Error("UNEXPECTED_REDIRECT");
+  const bytes = gunzipSync(readFileSync(join(dir, c.file)), { maxOutputLength: 32 * 1024 * 1024 });
+  if (hash(bytes) !== c.content_sha256) throw Error("ARCHIVE_CHECKSUM");
+  const proof: Proof = {
+    digest: c.content_sha256,
+    capturedAt: c.captured_at,
+    ...(replay ? { replay: target } : {}),
+  };
+  return { body: bytes.toString("utf8"), proof };
+}
+
+export function scan(
+  connector: Connector,
+  rows = editorial(connector.dataset),
+  pinned?: Record<string, Proof>,
+) {
+  const holds: { key: string; reason: string }[] = [];
+  const proofs: Record<string, Proof> = {};
+  const cache = new Map<string, string>();
+  function read(url: string) {
+    if (pinned && !Object.hasOwn(pinned, url)) throw Error("NO_CAPTURE");
+    if (!cache.has(url)) {
+      const { body, proof } = archive(url, pinned?.[url]);
+      cache.set(url, body);
+      proofs[url] = proof;
+    }
+    return cache.get(url)!;
+  }
+  const facts = connector.extract({ rows, read, hold: (key, reason) => holds.push({ key, reason }) });
+  const seen = new Set<string>();
+  const paired = new Set(rows.en.map((r) => r.id));
+  const ids = new Set(rows.fr.filter((r) => paired.has(r.id)).map((r) => r.id));
+  for (const { key, name, value, year, sources, related } of facts) {
+    if (
+      !keyPattern.test(key) ||
+      seen.has(key) ||
+      name.length !== 2 ||
+      name.some((n) => !n.trim()) ||
+      !Number.isFinite(value) ||
+      (year !== undefined && !Number.isInteger(year)) ||
+      !sources.length ||
+      sources.some((url) => !Object.hasOwn(proofs, url)) ||
+      related?.some((id) => !ids.has(id)) ||
+      holds.some((h) => h.key === key)
+    )
+      throw Error("Invalid observation " + connector.metric + "/" + key);
+    seen.add(key);
+  }
+  return { facts, proofs, holds };
+}

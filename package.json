@@ -24,6 +24,7 @@
     "data:agent-check": "tsc -p scripts/data-hub-agents/tsconfig.json && bun run data:agent --check",
     "data:journal": "bun scripts/data-hub-agents/journal.ts",
     "data:confirm": "bun scripts/data-hub-agents/confirm.ts",
+    "data:recheck": "bun scripts/data-hub-agents/recheck.ts",
     "data:catalogue": "bun scripts/data-hub-agents/catalogue.ts",
     "data:policy": "bun scripts/data-hub-agents/policy.ts",
     "data:freshness-check": "bun scripts/check-data-freshness.ts",

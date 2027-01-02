@@ -11,13 +11,35 @@ export function Entrances() {
   // A versioned comparison has parameters in its fragment. Bring its band
   // into view first, so that Wake can hydrate its controls and fetch the slice.
   useEffect(() => {
+    const isSeries = () => location.hash === "#observations" || location.hash.startsWith("#observations?");
     const visit = () => {
+      if (isSeries())
+        document.getElementById("observations")?.scrollIntoView({ block: "start", behavior: "instant" });
       if (location.hash.startsWith("#enterprise-ai?"))
         document.getElementById("enterprise-ai")?.scrollIntoView({ block: "start" });
     };
     visit();
+    // Estimated heights change while the chapters above the requested slice
+    // hydrate. Keep the initial anchor aligned until the reader takes over.
+    const control = new AbortController();
+    const observer = new ResizeObserver(visit);
+    const stop = () => {
+      observer.disconnect();
+      control.abort();
+    };
+    const timer = setTimeout(stop, 4000);
+    if (isSeries()) {
+      const target = document.getElementById("observations");
+      if (target?.parentElement) observer.observe(target.parentElement);
+      for (const event of ["pointerdown", "touchstart", "wheel", "keydown", "hashchange"])
+        addEventListener(event, stop, { passive:true, signal:control.signal });
+    }
     addEventListener("hashchange", visit);
-    return () => removeEventListener("hashchange", visit);
+    return () => {
+      stop();
+      clearTimeout(timer);
+      removeEventListener("hashchange", visit);
+    };
   }, []);
   useEffect(() => {
     // A deep link crosses sleeping bands before hydration. Leave their server

@@ -1,3 +1,4 @@
+import { SeriesPanel } from "./SeriesPanel";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { BrandSquare } from "@/components/BrandSquare";
@@ -222,6 +223,7 @@ export function DataHub({ locale }: { locale: string }) {
                 </div>
               ))}
             </dl>
+            <a className="dh-link" href="#observations">{t("Explorer les séries vérifiées", "Explore verified series")}</a>
             <details className="dh-data">
               <summary>
                 {t("Lire le cadran en tableau", "Read the dial as a table")}
@@ -323,6 +325,11 @@ export function DataHub({ locale }: { locale: string }) {
           </div>
         </div>
       </HubState>
+
+      <section id="observations" className="dh-band" aria-labelledby="observations-title">
+        <div aria-hidden className="dh-ruler" />
+        <div className="dh-in"><SeriesPanel locale={locale} /></div>
+      </section>
 
       <section className="dh-band" aria-labelledby="pairs-title">
         <div aria-hidden className="dh-ruler" />

@@ -14,6 +14,7 @@ const articleLanguages = readArticleLanguages();
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
+    "/api/data-series/observations": ["./content/data-series/observations/*.json"],
     "/api/data-series/enterprise-ai": ["./content/data-series/enterprise-ai/*.json"],
   },
   outputFileTracingExcludes: { "/*": ["./data-archive/**"] },

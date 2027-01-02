@@ -473,13 +473,19 @@ export function dataResponse(
       : ext === "csv"
         ? datasetToCsv(data)
         : datasetToMarkdown(data);
+  const hub = DATA_HUBS[data.locale as Locale];
+  const id = hub.pages.find(p => p.url === data.slug)?.id;
+  const observations = "/api/data-series/observations?locale=" + data.locale +
+    (id && !catalogue ? "&dataset=" + id : "");
   return new Response(body, {
     headers: {
+      Link: '<' + absoluteUrl(observations) + '>; rel="related"; type="application/json"',
       "Content-Type": formats[ext] + "; charset=utf-8",
       "Content-Disposition": `inline; filename="tvc-${data.slug.split("/").pop()}-${data.locale}.${ext}"`,
       "Cache-Control":
         "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
       "Access-Control-Allow-Origin": "*",
+      "Access-Control-Expose-Headers": "Link",
       "X-Robots-Tag": "noindex, follow",
     },
   });

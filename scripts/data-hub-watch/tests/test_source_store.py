@@ -29,8 +29,8 @@ class SourceStoreTests(WatchCase):
         page = {"chapters": [{"stats": [self.row]}]}
         (self.dataset / "fr.json").write_text(json.dumps(page))
 
-    def capture(self, body=b"one"):
-        return store.store(URL, body, self.now, URL + "/", 200, [self.row])
+    def capture(self, body=b"one", **kwargs):
+        return store.store(URL, body, self.now, URL + "/", 200, [self.row], **kwargs)
 
     def test_only_content_changes_add_files_even_with_same_day_corrections(self):
         first = self.capture()
@@ -82,6 +82,75 @@ class SourceStoreTests(WatchCase):
         self.assertEqual(meta["content_sha256"], hashlib.sha256(body).hexdigest())
         self.assertIn(b"$20", gzip.decompress((self.directory / meta["file"]).read_bytes()))
         self.assertEqual(check(self.data), (1, 1))
+
+    def test_published_proofs_keep_exact_html_above_the_normal_budget(self):
+        first = json.loads((store.OBSERVATIONS / "index.json").read_bytes())[0]
+        proofs = json.loads((store.OBSERVATIONS / f"{first}.json").read_bytes())["proofs"]
+        url = "https://www.insee.fr/fr/statistiques/9025878"
+        self.assertIn(url, proofs)
+        self.assertTrue(set(proofs).issubset(store.structured_urls()))
+        self.assertNotIn(URL, store.structured_urls())
+        body = b"<html><table><tr><td>12</td></tr></table></html>"
+        with patch.object(store, "TOTAL_LIMIT", 1):
+            meta = store.store(url, body, self.now, url, 200, [])
+        self.assertTrue(meta["file"].endswith(".html.gz"))
+        self.assertEqual(gzip.decompress((store.folder(url) / meta["file"]).read_bytes()), body)
+        self.assertNotIn("text_sha256", meta)
+
+    def test_only_installed_releases_count_and_manifest_changes_invalidate_the_cache(self):
+        directory = self.runtime / "observations"
+        directory.mkdir()
+        index = directory / "index.json"
+
+        def release(parent, url):
+            raw = json.dumps({"v": 2, "parent": parent, "proofs": {url: {}}}).encode()
+            ref = hashlib.sha256(raw).hexdigest()
+            (directory / f"{ref}.json").write_bytes(raw)
+            return ref
+
+        with patch.object(store, "OBSERVATIONS", directory):
+            first = release(None, URL)
+            second = release(first, URL + "/next")
+            index.write_text(json.dumps([first]))
+            self.assertEqual(store.structured_urls(), {URL})
+            index.write_text(json.dumps([first, second]))
+            self.assertEqual(store.structured_urls(), {URL, URL + "/next"})
+            bad = "a" * 64
+            (directory / f"{bad}.json").write_text("{}")
+            index.write_text(json.dumps([first, second, bad]))
+            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                self.capture()
+            self.assertFalse(self.directory.exists())
+
+    def test_explicit_registration_promotes_identical_text_fallback_without_losing_history(self):
+        body = price_page(Plus="$20").encode()
+        with patch.object(store, "TOTAL_LIMIT", 1):
+            text = self.capture(body)
+            self.now += timedelta(hours=1)
+            full = self.capture(body, structured=True)
+            self.assertEqual(self.capture(body, structured=True), full)
+        self.assertTrue(text["file"].endswith(".txt.gz"))
+        self.assertTrue(full["file"].endswith(".html.gz"))
+        self.assertEqual(full["history"], [{k: v for k, v in text.items() if k != "history"}])
+        self.assertEqual(full["content_sha256"], text["content_sha256"])
+        self.assertNotIn("text_sha256", full)
+        self.assertEqual(gzip.decompress((self.directory / full["file"]).read_bytes()), body)
+        self.assertEqual(check(self.data), (1, 1))
+
+    def test_structured_overflow_never_downgrades_or_mutates_the_previous_capture(self):
+        self.capture(structured=True)
+        before = {p.name: p.read_bytes() for p in self.directory.iterdir()}
+        body = price_page(Plus="$30").encode()
+        packed_size = len(gzip.compress(body, mtime=0))
+        for field, limit, reason in [
+            ("STRUCTURED_BODY_LIMIT", len(body) - 1, "uncompressed body limit"),
+            ("FILE_LIMIT", packed_size - 1, "file budget"),
+            ("STRUCTURED_TOTAL_LIMIT", packed_size, "aggregate archive budget"),
+        ]:
+            with self.subTest(field=field), patch.object(store, field, limit):
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.capture(body, structured=True)
+                self.assertEqual({p.name: p.read_bytes() for p in self.directory.iterdir()}, before)
 
     def test_watch_keeps_full_html_and_runtime_text_separately(self):
         self.register([source("model")])
