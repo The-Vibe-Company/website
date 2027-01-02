@@ -1,0 +1,241 @@
+[
+  {
+    "key": "rel-06",
+    "sourceUrl": "https://x.ai/news/grok-4",
+    "finalUrl": "https://spacexsi.com/news/grok-4",
+    "archiveUrl": "https://web.archive.org/web/20261129090253/https://x.ai/news/grok-4",
+    "capturedAt": "2027-01-01T12:47:23.068534Z",
+    "digest": "a000dca03df9d4739d64e1f98b2b86a81df0a0dc557af15fae2a95751a1e5d32",
+    "sha256": "1570d8a7a64ec8c243cf0714a0a44b7bd7a8d19865595cf0a1b62353852662c3",
+    "fields": [
+      "<time dateTime=\"(\\d{4}-\\d\\d-\\d\\d)\" class=\"text-eyebrow\">Jul \\d+, \\d+</time>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-14",
+    "sourceUrl": "https://x.ai/news/grok-4-7",
+    "finalUrl": "https://spacexsi.com/news/grok-4-7",
+    "archiveUrl": "https://web.archive.org/web/20261130154447/https://x.ai/news/grok-4-7",
+    "capturedAt": "2027-01-01T12:47:24.975570Z",
+    "digest": "14c6cc8b0ff9d02f8194da9df4da018fa9570a2ceca3a117237c6e1148a8efc2",
+    "sha256": "1119bd3d353ea656293816f4187e1508f96209697eb24b18c98a047aed2f596b",
+    "fields": [
+      "<time dateTime=\"(\\d{4}-\\d\\d-\\d\\d)\" class=\"text-eyebrow\">Sep \\d+, \\d+</time>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-51",
+    "sourceUrl": "https://x.ai/news/grok",
+    "finalUrl": "https://spacexsi.com/news/grok",
+    "archiveUrl": "https://web.archive.org/web/20261129114308/https://x.ai/news/grok",
+    "capturedAt": "2027-01-01T12:47:18.893500Z",
+    "digest": "6d35924bd1957adc3c3e00ee3a1f1199cad443fe8b44fcd646939394a623f859",
+    "sha256": "55ca4d1fa53b2a5d1b649bb3bc7d31427c4fe8a04db02073c863f57e00647b84",
+    "fields": [
+      "<time dateTime=\"(\\d{4}-\\d\\d-\\d\\d)\" class=\"text-eyebrow\">Nov \\d+, \\d+</time>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-67",
+    "sourceUrl": "https://x.ai/news/grok-2",
+    "finalUrl": "https://spacexsi.com/news/grok-2",
+    "archiveUrl": "https://web.archive.org/web/20261126083759/https://x.ai/news/grok-2",
+    "capturedAt": "2027-01-01T12:47:21.036818Z",
+    "digest": "bb9cef98a81c636c6117d2cb6acea724c9f5b6157d34e86b9aedf4cd09bccda6",
+    "sha256": "78e06372d1fd5aa36e162163ef0b1e573b3b66f9b3b9e06884eab3894ea13420",
+    "fields": [
+      "<time dateTime=\"(\\d{4}-\\d\\d-\\d\\d)\" class=\"text-eyebrow\">Aug \\d+, \\d+</time>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-48",
+    "sourceUrl": "https://www.anthropic.com/research/claude-2",
+    "finalUrl": "https://www.anthropic.com/news/claude-2",
+    "archiveUrl": "https://web.archive.org/web/20270101125813/https://www.anthropic.com/news/claude-2",
+    "capturedAt": "2027-01-01T12:47:42.862270Z",
+    "digest": "12dfaa606d433f915e9dfdf733f0a8bc521a78815d20a38c82fc46ff73bad33b",
+    "sha256": "276523359e5338c7c7c8587d1759827f2799baeaaed873a8db39590bd1b915c7",
+    "fields": [
+      "<time dateTime=\"(\\d{4}-\\d\\d-\\d\\d)\">Jul \\d+, \\d+</time>"
+    ],
+    "separatePublicReplay": true
+  },
+  {
+    "key": "rel-49",
+    "sourceUrl": "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+    "finalUrl": "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+    "archiveUrl": "https://web.archive.org/web/20261217041126/https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+    "capturedAt": "2027-01-01T12:47:21.234252Z",
+    "digest": "5da125a996fe704fcc913703efd11f1a503c8ad21fbc96c1f8bfc864442cda4d",
+    "sha256": "05d021e3a9473bac8642709ac1d35d113b0f5cbfd5e85979453228963aea12c1",
+    "fields": [
+      "Fine-Tuned Chat Models</h1></div><p class=\"_8w6f _8wl0 _8w6h\">(July \\d+, \\d{4})</p>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-56",
+    "sourceUrl": "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+    "finalUrl": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
+    "archiveUrl": "https://web.archive.org/web/20260105063618/https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+    "capturedAt": "2027-01-01T12:47:26.811590Z",
+    "digest": "6cc8c657b90b11eac14883b52115bad138f36efe8289a6831327bb18161f2afb",
+    "sha256": "cb1ae4169eee2e88b88e06640be395257f1d5cdd24966f3b7c10ed5ed4370967",
+    "fields": [
+      "<p class=\"uni-article-hero__date font-body-s\">(Feb \\d+, \\d{4})</p>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-62",
+    "sourceUrl": "https://qwenlm.github.io/blog/qwen2/",
+    "finalUrl": "https://qwenlm.github.io/blog/qwen2/",
+    "archiveUrl": "https://web.archive.org/web/20261223210324/https://qwenlm.github.io/blog/qwen2/",
+    "capturedAt": "2027-01-01T12:47:25.115332Z",
+    "digest": "11e2bdfaf8414e63266ef2dafb38df123283d6d8c321aeb2c694847b06703179",
+    "sha256": "8b47e39a885bd87042a9e403fe8b1627c11867bd4083351bac6f0c03d25d298d",
+    "fields": [
+      "<span title='[^']+'>(June \\d+, \\d{4})</span>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-63",
+    "sourceUrl": "https://www.anthropic.com/news/claude-3-5-sonnet",
+    "finalUrl": "https://www.anthropic.com/news/claude-3-5-sonnet",
+    "archiveUrl": "https://web.archive.org/web/20261223044534/https://www.anthropic.com/news/claude-3-5-sonnet",
+    "capturedAt": "2027-01-01T12:47:26.566045Z",
+    "digest": "a0792814ac8e449d4b752eb5b8362cb51e188be9cdaeca0c06302ce4acbbf004",
+    "sha256": "772181f7c2415978ede267beae7631bd7d61e2b4013a556c2bea145460bbd43b",
+    "fields": [
+      "<time dateTime=\"\\d{4}-\\d\\d-\\d\\d\">(Jun \\d+, \\d{4})</time>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-31",
+    "sourceUrl": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "finalUrl": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "archiveUrl": "https://web.archive.org/web/20261225213600/https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "capturedAt": "2027-01-01T12:47:17.125441Z",
+    "digest": "26b277e77b33ce1858d5f8748d95a256090b56abc5e71a5c8b341f15411eaef4",
+    "sha256": "885f1aa335cce665b51b9795ce25758c8973a94dab1c9dba154c798098afd071",
+    "fields": [
+      "best-in-class (\\d+M) input context length for Llama 4 Scout\\.</p>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-32",
+    "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "finalUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "archiveUrl": "https://web.archive.org/web/20270101113300/https://api-docs.deepseek.com/quick_start/pricing/",
+    "capturedAt": "2027-01-01T12:47:20.480237Z",
+    "digest": "bf037415fd61bc77116e3760cc4dbb2eafbbee28da3f2e9439ddc2a85770e2b5",
+    "sha256": "3e70c2e78ad7ebf5270f68ab0ec953a338a7544d9b9e16b486decb64833651e4",
+    "fields": [
+      "<tr><td colspan=\"3\">CONTEXT LENGTH</td><td colspan=\"2\">(\\d+M)</td></tr>",
+      "<tr><td colspan=\"3\">MAX OUTPUT</td><td colspan=\"2\">MAXIMUM: (\\d+K)</td></tr>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-33",
+    "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
+    "finalUrl": "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
+    "archiveUrl": "https://web.archive.org/web/20260513031635/https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
+    "capturedAt": "2027-01-01T12:47:18.500737Z",
+    "digest": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b",
+    "sha256": "f944194c40050464d4f576b441b7e3027d5968f1163fbbbe4d8779d2a8eff989",
+    "fields": [
+      "and (\\d+K) tokens \\(12B, 26B A4B/31B\\)",
+      "Context windows of up to (\\d+K) tokens \\(E2B/E4B\\)"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-18",
+    "sourceUrl": "https://openai.com/index/gpt-6-astra/",
+    "finalUrl": "https://openai.com/index/gpt-6-astra/",
+    "archiveUrl": "https://web.archive.org/web/20261224020214/https://openai.com/index/gpt-6-astra/",
+    "capturedAt": "2027-01-01T12:48:04.934483Z",
+    "digest": "66154687db7a2087b560bfe00670aeee307697314150b14799a5703c5cb05293",
+    "sha256": "8cdc59d63841cecc2fa0802e6086cc0a21389e79b0b92e741abaf9994fbb8162",
+    "fields": [
+      "<i><b><span>Update on ([A-Za-z]+ \\d+, \\d{4}): </span></b></i>[^<]*(?:<i><span>[^<]+</span></i>)?<a [^>]+href=\"(?:https://openai.com)?/index/introducing-gpt-6-3-astra/\">.*?</a>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "gpt-6-2",
+    "sourceUrl": "https://openai.com/index/gpt-6-astra/",
+    "finalUrl": "https://openai.com/index/gpt-6-astra/",
+    "archiveUrl": "https://web.archive.org/web/20261224020214/https://openai.com/index/gpt-6-astra/",
+    "capturedAt": "2027-01-01T12:48:04.934483Z",
+    "digest": "66154687db7a2087b560bfe00670aeee307697314150b14799a5703c5cb05293",
+    "sha256": "deed568ca7e945e09c2ae6139cf29c39b35f0a6258caf886084e035af5f595a3",
+    "fields": [
+      "<i><b><span>Update on ([A-Za-z]+ \\d+, \\d{4}): </span></b></i>[^<]*(?:<i><span>[^<]+</span></i>)?<a [^>]+href=\"(?:https://openai.com)?/index/introducing-gpt-6-2-astra-sol/\">.*?</a>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "gpt-6-1-sol",
+    "sourceUrl": "https://openai.com/index/gpt-6-astra/",
+    "finalUrl": "https://openai.com/index/gpt-6-astra/",
+    "archiveUrl": "https://web.archive.org/web/20261224020214/https://openai.com/index/gpt-6-astra/",
+    "capturedAt": "2027-01-01T12:48:04.934483Z",
+    "digest": "66154687db7a2087b560bfe00670aeee307697314150b14799a5703c5cb05293",
+    "sha256": "93a210cb6a66dc4fc0c210dcb8ce4dab65979d90f7fb9c0be5718ad12cf34ae3",
+    "fields": [
+      "<i><b><span>Update on ([A-Za-z]+ \\d+, \\d{4}): </span></b></i>[^<]*(?:<i><span>[^<]+</span></i>)?<a [^>]+href=\"(?:https://openai.com)?/index/introducing-gpt-6-1-sol/\">.*?</a>"
+    ],
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-44",
+    "sourceUrl": "https://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis",
+    "finalUrl": "https://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis",
+    "archiveUrl": "https://web.archive.org/web/20230302224815/https://openai.com/blog/introducing-chatgpt-and-whisper-apis",
+    "capturedAt": "2027-01-02T12:32:30.422000Z",
+    "digest": "cc5d7f254e8c926fa41b8dd8ad16617cd6767ceefc53d89ff260a4958fd2c25d",
+    "sha256": "652b552c5028b6cf9f78d8bf037fc3b6807fd9af94552de03f6e124ac95a7e5e",
+    "fields": [
+      "<span class=\"f-meta-2\">(March \\d+, \\d{4})</span>"
+    ],
+    "editorialUrl": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+    "separatePublicReplay": false
+  },
+  {
+    "key": "rel-73",
+    "sourceUrl": "https://spacexsi.com/news/grok-5",
+    "finalUrl": "https://spacexsi.com/news/grok-5",
+    "archiveUrl": "https://web.archive.org/web/20270102113213/https://spacexsi.com/news/grok-5",
+    "capturedAt": "2027-01-02T12:32:30.645000Z",
+    "digest": "407087ed5bb63c81325ce0467489e3b9331480c0d71c89c4725f998f09a98253",
+    "sha256": "1db5abf27adc996f0b0526365748aa274192ff45165f0fe64777856b5f44c528",
+    "fields": [
+      "<time dateTime=\"(\\d{4}-\\d\\d-\\d\\d)\" class=\"text-eyebrow\">Dec \\d+, \\d+</time>"
+    ],
+    "editorialUrl": "https://x.com/SpaceXSI/status/2138737888007487986",
+    "separatePublicReplay": true
+  },
+  {
+    "key": "rel-25",
+    "sourceUrl": "https://web.archive.org/web/20270102062127/https://z.ai/blog/glm-5.4",
+    "finalUrl": "https://web.archive.org/web/20270102062127/https://z.ai/blog/glm-5.4",
+    "archiveUrl": "https://web.archive.org/web/20270102062127/https://z.ai/blog/glm-5.4",
+    "capturedAt": "2027-01-02T12:32:44.375000Z",
+    "digest": "562a31e82008f4174f45f9128fba903322b6399f2287ef4a81c24ae0e0aef5c5",
+    "sha256": "1182daeec56b21dae3eaf481eae2741dfaa2fed32a66f253e3457573b7b21b14",
+    "fields": [
+      "<div class=\"text-grey-5 text-base font-normal leading-\\[125%\\]\">(\\d{4}-\\d\\d-\\d\\d) \u00b7 Research</div><h1[^>]+><p>GLM-5\\.4:[^<]+</p></h1>"
+    ],
+    "editorialUrl": "https://z.ai/blog/glm-5.4",
+    "separatePublicReplay": false
+  }
+]

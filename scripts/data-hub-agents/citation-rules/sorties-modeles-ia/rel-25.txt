@@ -1,0 +1,1 @@
+<div class="text-grey-5 text-base font-normal leading-[125%]">2026-11-23 · Research</div><h1 class="max-w-[60rem] text-grey-9 text-center text-5xl font-medium leading-[125%] m-0"><p>GLM-5.4: Toward Generalized Coding with Our First Loop Transformer</p></h1>

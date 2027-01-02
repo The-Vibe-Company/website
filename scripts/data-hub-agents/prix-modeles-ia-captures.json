@@ -1,0 +1,71 @@
+{
+  "https://ai.google.dev/gemini-api/docs/pricing": {
+    "capturedAt": "2027-01-01T12:55:05.416738Z",
+    "digest": "ff70cf1ffa09b22b220329a29fc7bdd22906d6833c41cb4285a369956daf5490",
+    "replay": "https://web.archive.org/web/20261102112127/https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  "https://chatgpt.com/fr-FR/pricing/": {
+    "capturedAt": "2027-01-02T08:59:58.716000Z",
+    "digest": "34e9232973db45087af1a63ae77d7858c75ed704bf2fca7ce7e92e630d844d37"
+  },
+  "https://claude.com/pricing": {
+    "capturedAt": "2027-01-02T11:46:16.231000Z",
+    "digest": "844eb8d124d3b0322132950aa103be7a983f59c5c04622d8fe340e4996927039"
+  },
+  "https://developers.openai.com/api/docs/pricing": {
+    "capturedAt": "2027-01-01T12:47:24.664211Z",
+    "digest": "ca6586d616630d39d11e74cea5242164bc3e3925333fd238e314f88b854dc73c"
+  },
+  "https://docs.grok.com/developers/models/grok-5-beta": {
+    "capturedAt": "2027-01-01T19:30:25.711297Z",
+    "digest": "f8b3136c7a1bf134a4807b8a4c996215b20ca108f5e7118a4671f7e7944919fb"
+  },
+  "https://docs.x.ai/x-subscription/pricing": {
+    "capturedAt": "2027-01-01T12:47:30.603255Z",
+    "digest": "6f85075f0a6cd40d64867187360cf14f784f23617c10469e58a6baf9be35655d"
+  },
+  "https://gemini.google/subscriptions/": {
+    "capturedAt": "2027-01-02T11:46:16.625000Z",
+    "digest": "34d224964529f0cd75595b4210e9ecbd27d0f6f1ab8e84da99f671def3e20813"
+  },
+  "https://gemini.google/us/subscriptions/?hl=en": {
+    "capturedAt": "2027-01-02T11:46:17.427000Z",
+    "digest": "d6edb971388728fef8763a4a768a3acb0a72e5cce736a13c841220c7b85b668f"
+  },
+  "https://github.com/features/copilot/plans": {
+    "capturedAt": "2027-01-01T12:47:16.823664Z",
+    "digest": "55793b9f9ab7d4d0b878c6acb085b4823f1e7483abf9491f5ca9e2c16553dda4"
+  },
+  "https://help.openai.com/en/articles/8792828-chatgpt-business-overview": {
+    "capturedAt": "2027-01-02T12:19:15.603529Z",
+    "digest": "0f97485309937c7ae4870f5cccc637a53f278d1c297a1534158ff43773af16fd"
+  },
+  "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers": {
+    "capturedAt": "2027-01-02T11:46:15.618000Z",
+    "digest": "0db8d09acadbaeaa27085449112ebfd60c3473cf23184d223522cf0334172143"
+  },
+  "https://learn.chatgpt.com/docs/pricing": {
+    "capturedAt": "2027-01-02T11:46:15.834000Z",
+    "digest": "38cd5a293134d5f7855cd79607c3d82e29eb461460f0e631f8bdb54f594d3665"
+  },
+  "https://mistral.ai/pricing/": {
+    "capturedAt": "2027-01-02T09:02:31.719000Z",
+    "digest": "567029d0338272c05693b95b8c34fe72610e46bda6b51a978589d7eaa70e8c26"
+  },
+  "https://openai.com/fr-FR/business/pricing/": {
+    "capturedAt": "2027-01-02T11:40:06.634000Z",
+    "digest": "d286e9ad47110244550fd65b662c767c08200fe3726135ceb58d8d71f58ca12e"
+  },
+  "https://platform.claude.com/docs/en/about-claude/pricing": {
+    "capturedAt": "2027-01-01T12:47:36.275044Z",
+    "digest": "3190a0a402cd56cbe3f7e052485716d55fc58bb20adae1ca1afc747aa7c8f5dd"
+  },
+  "https://platform.moonshot.ai/docs/pricing/chat": {
+    "capturedAt": "2027-01-01T12:47:37.162836Z",
+    "digest": "212bc4a5d1023a3e195c56363adb8541344ec10ad89e84ef70db3fd09c4a2f09"
+  },
+  "https://www.perplexity.ai/pro": {
+    "capturedAt": "2027-01-02T09:02:02.638000Z",
+    "digest": "0c5916d66dec4ebba4cb4aa58cbffd623e8a2edeba25187bdff4c48501af853e"
+  }
+}

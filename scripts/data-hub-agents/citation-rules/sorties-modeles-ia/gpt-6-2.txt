@@ -1,0 +1,1 @@
+<i><b><span>Update on November 17, 2026: </span></b></i><i><span> Learn about OpenAI&#x27;s latest model: </span></i><a class="transition ease-curve-a duration-250 text-primary-100 hover:text-primary-60 underline-offset-[0.25rem] decoration-1 underline" href="https://openai.com/index/introducing-gpt-6-2-astra-sol/"><i><span>GPT‑6.2 Astra and Sol</span></i>⁠</a>
