@@ -75,7 +75,7 @@ function discount(html: string, url: string) {
   return Number(match[1]);
 }
 
-function claudePlan(html: string, name: string, plan: string) {
+export function claudePlan(html: string, name: string, plan: string) {
   canonical(html, claude);
   const card = only(elements(html, 'div[class*="__card "]').map(compact).filter(s => s.startsWith(name + " ")));
   if (name === "Enterprise") {
@@ -103,11 +103,11 @@ function xPlus(html: string) {
   return usd(row[1].slice(0, -3));
 }
 
-type Price = {
+export type Price = {
   id: string;
   model: string | Duo;
   url: string;
-  kind: "api" | "batch" | "discount" | "subscription" | "coding" | "business";
+  kind: "api" | "batch" | "discount" | "subscription" | "coding" | "business" | "abonnement" | "entreprise";
   parse: (html: string, url: string) => number | Pair;
 };
 
@@ -139,7 +139,7 @@ const seats: Price[] = [
   { id: "prix-33", model: "Claude Enterprise", url: claude, kind: "business", parse: h => claudePlan(h, "Enterprise", "") },
 ];
 
-function extract(ctx: Context, prices: Price[], unit: string, output: boolean) {
+export function extractPrices(ctx: Context, prices: Price[], unit: string, output = false) {
   const facts: Fact[] = [];
   for (const { id, model, url, kind, parse } of prices) {
     let rate;
@@ -170,7 +170,7 @@ function extract(ctx: Context, prices: Price[], unit: string, output: boolean) {
 function measure(metric: string, prices: Price[], label: Duo, unit: Duo, description: Duo, precision: number, output = false): Connector {
   return {
     dataset: "prix-modeles-ia", metric: "pricing." + metric, label, unit, description, precision,
-    extract: ctx => extract(ctx, prices, unit[0], output),
+    extract: ctx => extractPrices(ctx, prices, unit[0], output),
   };
 }
 
