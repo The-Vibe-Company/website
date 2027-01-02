@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import type { Stat } from "../../src/lib/data-hub";
 import { hash, revisionPattern } from "../../src/lib/enterprise-series-store";
-import { keyPattern, type Fact, type Measure, type Proof } from "../../src/lib/observations";
+import { isMoney, keyPattern, validValue, type Fact, type Measure, type Proof } from "../../src/lib/observations";
 export type { Duo, Fact } from "../../src/lib/observations";
 
 export type Rows = Record<"fr" | "en", Stat[]>;
@@ -96,6 +96,17 @@ function archive(url: string, pinned?: Proof) {
   return { body: bytes.toString("utf8"), proof };
 }
 
+// An extractor can explicitly set the optional tax to undefined. Match the
+// omitted field in the JSON receipt when comparing subsequent extractions.
+export function normalizeFact(fact: Fact): Fact {
+  const { value } = fact;
+  if (!isMoney(value) || !value.en || value.en.tax !== undefined || !Object.hasOwn(value.en, "tax"))
+    return fact;
+  const en = { ...value.en };
+  delete en.tax;
+  return { ...fact, value: { ...value, en } };
+}
+
 export function scan(
   connector: Connector,
   rows = editorial(connector.dataset),
@@ -123,7 +134,7 @@ export function scan(
       seen.has(key) ||
       name.length !== 2 ||
       name.some((n) => !n.trim()) ||
-      !Number.isFinite(value) ||
+      !validValue(connector, value) ||
       (year !== undefined && !Number.isInteger(year)) ||
       !sources.length ||
       sources.some((url) => !Object.hasOwn(proofs, url)) ||
@@ -133,5 +144,5 @@ export function scan(
       throw Error("Invalid observation " + connector.metric + "/" + key);
     seen.add(key);
   }
-  return { facts, proofs, holds };
+  return { facts: facts.map(normalizeFact), proofs, holds };
 }

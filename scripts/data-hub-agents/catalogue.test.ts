@@ -150,3 +150,20 @@ test("a missing series is valid and a failed replacement preserves the previous 
   expect(queryCatalogue(path).total).toBe(count * 2);
   expect(() => buildCatalogue("catalogue.sqlite", hubs, null)).toThrow("outside the checkout");
 });
+
+test("the local catalogue keeps both translations and monetary units searchable", () => {
+  const path = join(dir, "localized.sqlite");
+  const snapshot = structuredClone(collection);
+  const [text, money] = snapshot.groups.values();
+  text.valueType = "text";
+  money.valueType = "localized_money";
+  for (const row of text.rows.values()) row.value = ["Propriétaire", "Proprietary"];
+  for (const row of money.rows.values()) row.value = {
+    fr: { value: 24, currency: "EUR", tax: "ttc" }, en: { value: 20, currency: "USD" },
+  };
+  buildCatalogue(path, hubs, null, snapshot);
+  for (const [group, q] of [[text, "proprietary"], [money, "ttc"]] as const) {
+    const row = group.rows.values().next().value!;
+    expect(queryCatalogue(path, { metric: group.metric, key: row.key, q }).rows[0]).toMatchObject({ value: row.value });
+  }
+});

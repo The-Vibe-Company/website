@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { fold, matcher } from "./data-search";
 import { batchBytes, readRevisions } from "./enterprise-series-store";
+import { isMoney, validValue } from "./observations";
 import type { Fact, Language, Measure, Option, Proof, Publication, Query, View } from "./observations";
 import { DATA_HUBS } from "./site";
 
@@ -10,7 +11,12 @@ export type Group = Measure & { rows: Map<string, RecordFact> };
 export type Groups = Map<string, Group>;
 export function addPublication(groups: Groups, pub: Publication, ref: string) {
   for (const { facts, ...measure } of pub.changes) {
-    const rows = groups.get(measure.metric)?.rows ?? new Map<string, RecordFact>();
+    const prior = groups.get(measure.metric);
+    if (prior && (prior.valueType ?? "number") !== (measure.valueType ?? "number"))
+      throw Error("Changed observation type " + measure.metric);
+    if (facts.some((fact) => !validValue(measure, fact.value)))
+      throw Error("Invalid observation value " + measure.metric);
+    const rows = prior?.rows ?? new Map<string, RecordFact>();
     for (const fact of facts) rows.set(fact.key, { ...fact, batch: ref, evidence: pub.proofs });
     groups.set(measure.metric, { ...measure, rows });
   }
@@ -30,15 +36,21 @@ export function optionsFor(groups: Groups, locale: Language): Option[] {
   );
 }
 const pageSize = 8;
-function indexGroup(group: Group) {
+function indexGroup(group: Group, locale: Language) {
+  const amount = ({ value }: RecordFact) =>
+    typeof value === "number" ? value : isMoney(value) ? value[locale].value : 0;
   const sorted = [...group.rows.values()].sort(
-    (a, b) => (b.year ?? 0) - (a.year ?? 0) || b.value - a.value || (a.key < b.key ? -1 : 1),
+    (a, b) => (b.year ?? 0) - (a.year ?? 0) || amount(b) - amount(a) || (a.key < b.key ? -1 : 1),
   );
   const words = sorted.map((row) => fold([row.key, ...row.name, row.year, ...(row.related ?? [])].join(" ")));
-  const max = sorted.reduce((m, r) => Math.max(m, r.value), 0);
+  const max = sorted.reduce((m, r) => Math.max(m, amount(r)), 0);
   return { sorted, words, max, group };
 }
-type Collection = { edition: string; groups: Groups; index: Map<string, ReturnType<typeof indexGroup>> };
+function indexLocales(group: Group) {
+  const fr = indexGroup(group, "fr");
+  return { fr, en: group.valueType === "localized_money" ? indexGroup(group, "en") : fr };
+}
+type Collection = { edition: string; groups: Groups; index: Map<string, ReturnType<typeof indexLocales>> };
 let latest: Collection | undefined;
 export function readObservations(edition?: string, dir = observationsDir): Collection | null {
   const refs = readRevisions(dir);
@@ -50,14 +62,14 @@ export function readObservations(edition?: string, dir = observationsDir): Colle
     addPublication(groups, JSON.parse(batchBytes(ref, dir)), ref);
     if (ref === target) break;
   }
-  const index = new Map([...groups].map(([key, group]) => [key, indexGroup(group)]));
+  const index = new Map([...groups].map(([key, group]) => [key, indexLocales(group)]));
   const collection = { edition: target, groups, index };
   if (dir === observationsDir && refs.at(-1) === target) latest = collection;
   return collection;
 }
 
 export function selectView(collection: Collection, locale: Language, query: Query): View | null {
-  const found = collection.index.get(query.metric);
+  const found = collection.index.get(query.metric)?.[locale];
   if (!found || found.group.dataset !== query.dataset || query.edition !== collection.edition) return null;
   const { group, sorted, words, max } = found;
   const { page = 1, key, q } = query;
@@ -73,6 +85,7 @@ export function selectView(collection: Collection, locale: Language, query: Quer
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: group.precision });
   return {
     ...query,
+    ...(group.valueType && group.valueType !== "number" ? { valueType: group.valueType } : {}),
     page,
     total,
     pages,
@@ -80,18 +93,25 @@ export function selectView(collection: Collection, locale: Language, query: Quer
     label: group.label[l],
     description: group.description[l],
     rows: result.slice((page - 1) * pageSize, page * pageSize).map((row) => {
-      const display =
-        group.format === "date"
-          ? String(row.value).replace(/^(....)(..)(..)$/, "$1-$2-$3")
-          : number.format(row.value) + (unit ? " " + unit : "");
+      const selected = isMoney(row.value)
+        ? row.value[locale]
+        : { value: Array.isArray(row.value) ? row.value[l] : row.value };
+      const { value } = selected;
+      let display: string;
+      if (typeof value === "string") display = value;
+      else if ("currency" in selected)
+        display = [number.format(value), selected.currency, selected.tax?.toUpperCase(), unit]
+          .filter(Boolean).join(" ");
+      else if (group.format === "date") display = String(value).replace(/^(....)(..)(..)$/, "$1-$2-$3");
+      else display = number.format(value) + (unit ? " " + unit : "");
       return {
         key: row.key,
         name: row.name[l],
         year: row.year,
-        value: row.value,
+        ...selected,
         display,
         batch: row.batch,
-        width: group.format === "date" || !max ? undefined : (100 * row.value) / max,
+        width: typeof row.value === "number" && group.format !== "date" && max ? (100 * row.value) / max : undefined,
         sources: row.sources.map((url) => ({ url, ...row.evidence[url] })),
         related: row.related ?? [],
       };

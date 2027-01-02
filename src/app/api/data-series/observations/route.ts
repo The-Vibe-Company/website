@@ -43,6 +43,7 @@ function render(view: View, locale: Language, format: string, immutable: boolean
       immutable,
     );
   const csv = format === "csv";
+  const money = view.valueType === "localized_money";
   const table = [
     [
       "dataset",
@@ -51,6 +52,7 @@ function render(view: View, locale: Language, format: string, immutable: boolean
       "name",
       "year",
       "value",
+      ...(money ? ["currency", "tax"] : []),
       "unit",
       "description",
       "sources",
@@ -69,6 +71,7 @@ function render(view: View, locale: Language, format: string, immutable: boolean
       row.name,
       row.year ?? "",
       row.value,
+      ...(money ? [row.currency, row.tax ?? ""] : []),
       view.unit,
       view.description,
       row.sources.map((p) => p.url).join(" "),
