@@ -87,6 +87,12 @@ export function archive(url: string, pinned?: Proof) {
     !(
       url === "https://platform.moonshot.ai/docs/pricing/chat" &&
       target === "https://platform.kimi.ai/docs/pricing/chat"
+    ) &&
+    // Only the pinned Grok 4.6 announcement may follow this cross-domain move.
+    !(
+      url === "https://x.ai/news/grok-4-6" &&
+      target === "https://spacexsi.com/news/grok-4-6" &&
+      pinned?.digest === "d228eb516810594ca9d30161fe3f3b3b40905b876b9ba7538382982d42681ef2"
     )
   )
     throw Error("UNEXPECTED_REDIRECT");

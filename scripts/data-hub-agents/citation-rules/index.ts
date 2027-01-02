@@ -1,3 +1,4 @@
+import { historyRules } from "./prix-history";
 import type { CitationRule } from "../citations";
 
 const standardInput = {
@@ -32,4 +33,5 @@ export const rules: CitationRule[] = [
     passage: 'Short </span>$2.00</span><span data-rate-context="long">',
     value: 2,
   },
+  ...historyRules,
 ];
