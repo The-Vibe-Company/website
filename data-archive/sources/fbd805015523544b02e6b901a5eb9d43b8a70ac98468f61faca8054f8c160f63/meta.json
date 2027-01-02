@@ -1,0 +1,18 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/gpt-6-luna",
+  "final_url": "https://artificialanalysis.ai/models/gpt-6-luna",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:37.042000Z",
+  "content_sha256": "6fe131ff98e0d07df9199fa9a536e8056ed7ff8b50ab9e674516b30e00884d1a",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "1da3bfe9c6db0126fdd9aa4ee967e59b4ef9d7c9d394b5feb9eb419a8a5c1723",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-18"
+  ]
+}
