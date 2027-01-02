@@ -17,11 +17,12 @@ import { connectors as subscriptions } from "./subscriptions";
 import { connectors as models } from "./models";
 import { connectors as stagedPricing } from "./pricing";
 import { connectors as coding } from "./coding";
+import { benchmarkCandidates as stagedBenchmarks } from "./benchmark-connectors";
 
-// Pricing and subscription metrics are registered before their first publication. Keep the
-// existing publication requirement and verify offline subscription evidence separately.
+// Staged metrics are registered before their first publication. Only published metrics
+// are required to have a journal group.
 const published = [...market, ...models, ...studies];
-const all = [...published, ...stagedPricing, ...subscriptions, ...coding];
+const all = [...published, ...stagedPricing, ...subscriptions, ...coding, ...stagedBenchmarks];
 export const registry = new Map(all.map((c) => [c.metric, c]));
 export const measures = all.map(({ extract, ...spec }) => {
   void extract;
