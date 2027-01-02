@@ -18,7 +18,7 @@ export function sovereignEditorial(): Rows {
 }
 
 export function sourceNumber(raw: string): number {
-  const words: Record<string, number> = { triple: 3, seven: 7, Neuf: 9 };
+  const words: Record<string, number> = { triple: 3, seven: 7, Neuf: 9, second: 2 };
   if (Object.hasOwn(words, raw)) return words[raw];
   const token = raw.replaceAll("&nbsp;", " ");
   if (/^\d+(?:,\d{1,2})?$/.test(token)) return Number(token.replace(",", "."));
@@ -188,12 +188,21 @@ function readValues(rule: SovereignEvidence, text: string) {
       figures: [display.replace(".", ",") + " Md€ annoncés", "€" + display + " billion announced"],
     };
   }
-  return { input: numbers[0], output: numbers[1] ?? null };
+  return { input: numbers[0], output: numbers[1] ?? null, numbers };
 }
 
-export function verifyRow(rule: SovereignEvidence, text: string, rows: Rows) {
+export function verifyRow(rule: SovereignEvidence, text: string, rows: Rows, rank?: number) {
   const reading = readValues(rule, text);
-  const figures = reading.date?.figures ?? reading.figures ?? rule.figures;
+  const numbers = rank === undefined ? reading.numbers ?? [reading.input, reading.output] : [reading.input, rank];
+  const figures = reading.date?.figures ?? reading.figures ?? rule.figures.map((template, index) =>
+    template.replace(/\{(\d+)\}/g, (_, slot: string) => {
+      const value = numbers[Number(slot)];
+      if (value === null || value === undefined || !Number.isFinite(value))
+        throw Error(rule.id + ": missing figure value for slot " + slot);
+      return new Intl.NumberFormat(locales[index], { maximumFractionDigits: 6 })
+        .format(value).replaceAll("\u202f", " ");
+    }),
+  );
   const mismatches: string[] = [];
   const pair = locales.map((locale, i) => {
     const matches = rows[locale].filter((row) => row.id === rule.id);
@@ -216,18 +225,21 @@ export function replayRule(rule: SovereignEvidence, rows: Rows, source?: string)
       throw Error(rule.id + ": PDF source differs from the pinned capture");
     source = regeneratePdf(rule, pdf);
   }
-  const reading = verifyRow(rule, verifyExtract(rule, bytes, source ?? pinnedSource(rule)), rows);
+  const text = verifyExtract(rule, bytes, source ?? pinnedSource(rule));
+  let rank: number | undefined;
+  let supplementaryUrl: string | undefined;
   if (rule.id === aliceRecoqueRank.id) {
-    const rank = aliceRecoqueRank;
-    const extract = verifyExtract(rank, readFixture(rank), archive(rank.sourceUrl, rank.archive).body);
-    tokens(rank, extract);
-    if (reading.pair.some((row) => !("labelCitationUrl" in row) || row.labelCitationUrl !== rank.sourceUrl ||
-        !row.citationText.includes(rank.sourceUrl) ||
-        !row.citationMarkdown.includes(`](${rank.sourceUrl})`)))
-      throw Error(rule.id + ": missing supplementary rank citation");
-    return { ...reading, supplementaryUrl: rank.sourceUrl };
+    const citation = aliceRecoqueRank;
+    const extract = verifyExtract(citation, readFixture(citation), archive(citation.sourceUrl, citation.archive).body);
+    rank = sourceNumber(tokens(citation, extract)[0]);
+    supplementaryUrl = citation.sourceUrl;
   }
-  return { ...reading, supplementaryUrl: undefined };
+  const reading = verifyRow(rule, text, rows, rank);
+  if (supplementaryUrl && reading.pair.some((row) => !("labelCitationUrl" in row) || row.labelCitationUrl !== supplementaryUrl ||
+      !row.citationText.includes(supplementaryUrl) ||
+      !row.citationMarkdown.includes(`](${supplementaryUrl})`)))
+    throw Error(rule.id + ": missing supplementary rank citation");
+  return { ...reading, supplementaryUrl };
 }
 
 function regeneratePdf(rule: SovereignEvidence, bytes: Buffer): string {

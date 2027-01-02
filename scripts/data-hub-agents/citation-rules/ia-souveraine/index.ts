@@ -6,6 +6,7 @@ export type SovereignEvidence = {
   archive: Proof;
   fixturePath: string;
   sha256: string;
+  // Localized figure templates with slots for normalized replay values.
   figures: [string, string];
   parts: [RegExp, string][];
   scale?: number[];
@@ -25,8 +26,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-01.html",
     sha256: "ccd5a5d1ee63bc85e0c9ea5fbaaffe9686e79b75a8a8c3e46f51589ee1105db6",
     figures: [
-      "1 ExaFLOP/s (1er exascale européen)",
-      "1 ExaFLOP/s (Europe's 1st exascale)",
+      "{0} ExaFLOP/s ({0}er exascale européen)",
+      "{0} ExaFLOP/s (Europe's {0}st exascale)",
     ],
     parts: [
       [/JUPITER stands as the first European supercomputer[^<]+\((\d+) ExaFLOP\/s\)/, "1"],
@@ -42,8 +43,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-02.html",
     sha256: "a5debe6e6ccaa311cd97e5793394a456dbdbb63b322bf35deabcc077bf45f2e4",
     figures: [
-      "354,8 M€ (2e exascale européen)",
-      "€354.8M (Europe's 2nd exascale)",
+      "{0} M€ ({1}e exascale européen)",
+      "€{0}M (Europe's {1}nd exascale)",
     ],
     scale: [1000000],
     parts: [
@@ -60,8 +61,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-03.html",
     sha256: "3ad7519e34db9db2d1e39b980080aad5508cd2963c1aa6fee6c25cd6ad807c85",
     figures: [
-      "125,9 pétaflops et 100 pétaoctets",
-      "125.9 petaflops and 100 petabytes",
+      "{0} pétaflops et {1} pétaoctets",
+      "{0} petaflops and {1} petabytes",
     ],
     parts: [
       [/Jean Zay 4 dispose désormais de (\d+,\d+) pétaflops de puissance de calcul 64 bits/, "125,9"],
@@ -78,8 +79,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-04.html",
     sha256: "d174f416e85b981253cfbb3b447732f2b548d6a40bc26c726a9a949f168bc7e1",
     figures: [
-      "11 supercalculateurs acquis",
-      "11 supercomputers procured",
+      "{0} supercalculateurs acquis",
+      "{0} supercomputers procured",
     ],
     parts: [
       [/EuroHPC JU has already procured[^<]*<a [^>]+>(\d+) supercomputers<\/a>, distributed across Europe/, "11"],
@@ -95,8 +96,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-05.html",
     sha256: "f40fecceaebd8090c569e8fe4be702e46fe64fea5bb3482ea072ff7bf90bd845",
     figures: [
-      "19 AI Factories et 13 Antennas",
-      "19 AI Factories and 13 Antennas",
+      "{0} AI Factories et {1} Antennas",
+      "{0} AI Factories and {1} Antennas",
     ],
     parts: [
       [/Currently, (\d+) AI Factories/, "19"],
@@ -113,8 +114,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-06.html",
     sha256: "c7103362cd99193fc9bd36fbed01e1b0934eb882f40889dbbb84c5413e9b2863",
     figures: [
-      "Au moins 9 machines (capacité x3)",
-      "At least 9 systems (>3x capacity)",
+      "Au moins {0} machines (capacité x{1})",
+      "At least {0} systems (>{1}x capacity)",
     ],
     parts: [
       [/at least (\d+) new AI optimised supercomputers will be procured/, "9"],
@@ -131,8 +132,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-07.html",
     sha256: "701f9e6b589d089e25a618074cd4a07f13c81b70ee394da7076c3714036afa3a",
     figures: [
-      "Jusqu'à 7 sites (>100 000 puces IA chacun)",
-      "Up to 7 sites (>100,000 AI chips each)",
+      "Jusqu'à {0} sites (>{1} puces IA chacun)",
+      "Up to {0} sites (>{1} AI chips each)",
     ],
     parts: [
       [/to establish up to (seven) AI Gigafactories across Europe/, "seven"],
@@ -149,8 +150,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-08.html",
     sha256: "442cdae4c2b7948ec64d3d8032f9e73397776d702319618b0fd27433e289f2e8",
     figures: [
-      "17,1 M équivalents H100 / 5 427 data centers aux États-Unis",
-      "17.1M H100-equivalents / 5,427 U.S. data centers",
+      "{0} M équivalents H100 / {1} data centers aux États-Unis",
+      "{0}M H100-equivalents / {1} U.S. data centers",
     ],
     parts: [
       [/Global AI compute capacity grew 3\.3x per year since 2022, reaching (\d+\.\d+) million H100-equivalents\.<\/h4>/, "17.1"],
@@ -167,8 +168,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-09.txt",
     sha256: "ff00ac202c82ca2fb590915ea6eacfa8c647593afcc452b37ed9081761baea23",
     figures: [
-      "200 Md€",
-      "€200 billion",
+      "{0} Md€",
+      "€{0} billion",
     ],
     pdf: true,
     parts: [
@@ -185,8 +186,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-10.html",
     sha256: "587cde6cd21049dcdb3d99549f3311dd8ea8e3847035efb49d93469bd664ca9e",
     figures: [
-      "20 Md€",
-      "€20 billion",
+      "{0} Md€",
+      "€{0} billion",
     ],
     parts: [
       [/announced in February 2025 that EUR (\d+) billion will be mobilised to finance the deployment of several AIGF/, "20"],
@@ -202,8 +203,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-11.html",
     sha256: "fa409741472b49ce5bed5b7ba587d1717f18c6be9c0c5e61bbdf9e999da3fc83",
     figures: [
-      "109 Md€",
-      "€109 billion",
+      "{0} Md€",
+      "€{0} billion",
     ],
     parts: [
       [/le 9 février 2025, que <b>(\d+) milliards d’euros allaient être investis en France<\/b> par des entreprises privées dans l’IA/, "109"],
@@ -219,8 +220,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-12.html",
     sha256: "f6390f6d7626d85e797ffc689d83e323ad07963f91f55b6fa898da39583e52a0",
     figures: [
-      "35 sites prêts à l'emploi",
-      "35 ready-to-use sites",
+      "{0} sites prêts à l'emploi",
+      "{0} ready-to-use sites",
     ],
     parts: [
       [/<b>(\d+) sites « prêts à l’emploi » ont été identifiés<\/b> pour des projets de centres de données en France métropolitaine/, "35"],
@@ -236,8 +237,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-13.html",
     sha256: "0f7eb143692428601d3498daeef9015ea7dcf61c5ce73b60eb141331a951ad51",
     figures: [
-      "360 M€ (9 pôles, 100 000 personnes formées)",
-      "€360M (9 clusters, 100,000 trained)",
+      "{0} M€ ({2} pôles, {1} personnes formées)",
+      "€{0}M ({2} clusters, {1} trained)",
     ],
     parts: [
       [/Financé à hauteur de (\d+) millions d’euros, <b>le programme<\/b> « <b><i>IA Clusters<\/i>/, "360"],
@@ -255,8 +256,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-14.html",
     sha256: "05c926e47bbf365782c6486e8aeebdf5183b2ad42e9583b01e0ee7536405a312",
     figures: [
-      "3,9 Md€ déployés (10 Md€ visés d'ici 2030)",
-      "€3.9B deployed (€10B target by 2030)",
+      "{0} Md€ déployés ({1} Md€ visés d'ici 2030)",
+      "€{0}B deployed (€{1}B target by 2030)",
     ],
     redirect: "https://presse.bpifrance.fr/bpifrance-dresse-le-bilan-sur-le-deploiement-de-ses-dispositifs-visant-a-developper-lecosysteme-ia-et-soutenir-lappropriation-de-lintelligence-artificielle-par-les-entreprises-francaises/?lang=fra",
     parts: [
@@ -294,8 +295,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-16.html",
     sha256: "83e2230d3f4b975ec746db75c89dcdc09a7c80b8ad6e3dfa330a70ad1d4717c6",
     figures: [
-      "10 Md€ publics pour >=20 Md€ privés",
-      "€10B public for >=€20B private",
+      "{0} Md€ publics pour >={1} Md€ privés",
+      "€{0}B public for >=€{1}B private",
     ],
     parts: [
       [/supported by up to €(\d+) billion in EU and national funding/, "10"],
@@ -312,8 +313,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-17.html",
     sha256: "2bc719518831093f04de88953b31bb64e44dfbaaf2600f179a7aef5a69d84a8e",
     figures: [
-      "4 niveaux de risque",
-      "4 risk tiers",
+      "{0} niveaux de risque",
+      "{0} risk tiers",
     ],
     parts: [
       [/The AI Act defines (\d+) levels of risk for AI systems:[\s\S]*?alt="pyramid showing the four levels of risk: Unacceptable risk; High-risk; limited risk, minimal or no risk"/, "4"],
@@ -399,8 +400,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-22.html",
     sha256: "20184e7c7b3086396645dc5bcab7b35964e785302fb21beef8e8a88ffa5454b5",
     figures: [
-      "35 M€ ou 7 % du CA mondial",
-      "€35M or 7% of global turnover",
+      "{0} M€ ou {1} % du CA mondial",
+      "€{0}M or {1}% of global turnover",
     ],
     scale: [1000000],
     parts: [
@@ -418,8 +419,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-23.html",
     sha256: "a35171e749a93e1fcca4a4a2e5b39bfa87e3b5bf5198c9720a5aed52b2a217eb",
     figures: [
-      "15 M€ ou 3 % du CA mondial",
-      "€15M or 3% of global turnover",
+      "{0} M€ ou {1} % du CA mondial",
+      "€{0}M or {1}% of global turnover",
     ],
     scale: [1000000],
     parts: [
@@ -437,8 +438,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-24.html",
     sha256: "3ca60e9f0828081e2700a914043c6b01936b7b22420146b45ad265a10b75e773",
     figures: [
-      "7,5 M€ ou 1 % du CA mondial",
-      "€7.5M or 1% of global turnover",
+      "{0} M€ ou {1} % du CA mondial",
+      "€{0}M or {1}% of global turnover",
     ],
     scale: [1000000],
     parts: [
@@ -456,8 +457,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-25.txt",
     sha256: "bdb346be4a80ab0916cef8256cba1465d7e5bd230f53d9e06b2610c418eca330",
     figures: [
-      "32 services qualifiés (15 prestataires)",
-      "32 qualified services (15 providers)",
+      "{0} services qualifiés ({1} prestataires)",
+      "{0} qualified services ({1} providers)",
     ],
     pdf: true,
     parts: [
@@ -473,8 +474,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-26.html",
     sha256: "389eb6b6795c505c5438a4569a268deeb679f7f0bab19ae6772191736b4a0e9a",
     figures: [
-      "14 prestataires publics en cours",
-      "14 providers publicly in progress",
+      "{0} prestataires publics en cours",
+      "{0} providers publicly in progress",
     ],
     parts: [
     ],
@@ -489,8 +490,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-25.txt",
     sha256: "bdb346be4a80ab0916cef8256cba1465d7e5bd230f53d9e06b2610c418eca330",
     figures: [
-      "19 nouvelles décisions en 2026",
-      "19 new qualification decisions in 2026",
+      "{0} nouvelles décisions en 2026",
+      "{0} new qualification decisions in 2026",
     ],
     pdf: true,
     parts: [
@@ -523,8 +524,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-29.html",
     sha256: "93dd5f96a56d50f4a1461b2409d1e16c1b8e9e2df16f6bf46445ce3195bb08e3",
     figures: [
-      "83 sanctions et 259 décisions",
-      "83 sanctions and 259 decisions",
+      "{0} sanctions et {1} décisions",
+      "{0} sanctions and {1} decisions",
     ],
     parts: [
       [/En 2025, <strong>(\d+) sanctions ont été prononcées par la CNIL/, "83"],
@@ -542,8 +543,8 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-30.html",
     sha256: "851531b1a67b05da8846f0638b5b1c23b7411da8f013dd374388d11e7c9280b3",
     figures: [
-      "43 % (données) et 42 % (juridique)",
-      "43% (data) and 42% (legal)",
+      "{0} % (données) et {1} % (juridique)",
+      "{0}% (data) and {1}% (legal)",
     ],
     parts: [
       [/(\d+)&nbsp;% ont des inquiétudes\s+concernant la violation de la protection des données et de la vie privée/, "43"],
@@ -562,6 +563,6 @@ export const aliceRecoqueRank = {
   fixturePath: "ia-souveraine/souv-02-rank.html",
   sha256: "2fbd2e6baa7d74f1e06026ff2d2d304fcfe4f47fafd666cd86b8b01697bc5d5b",
   parts: [
-    [/The construction of Alice Recoque - (Europe’s second exascale system), to be hosted in France/, "Europe’s second exascale system"],
+    [/The construction of Alice Recoque - Europe’s (second) exascale system, to be hosted in France/, "second"],
   ],
 } satisfies Omit<SovereignEvidence, "figures">;
