@@ -1,0 +1,19 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+  "final_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:36.341000Z",
+  "content_sha256": "a1635f5d04ba904a16c8ce6ba06f37581323e35d75a5450741cdb2e25cc8d849",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "07e2e2465efc888306d4f59bf502f15fadb3881123e9dc739c0ff529670decbb",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-11"
+  ],
+  "archive_url": "https://web.archive.org/web/20261222104045/https://artificialanalysis.ai/models/kimi-k3-2-flash"
+}
