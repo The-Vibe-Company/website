@@ -135,3 +135,8 @@ Décision du Data Hub : le communiqué Eurostat archivé https://ec.europa.eu/eu
 
 - rel-63 (Claude 3.5 Sonnet, FR et EN) : la date du 20 juin 2024 est conservée. La source primaire devient les notes de version de l'API Anthropic, https://docs.anthropic.com/en/release-notes/api#june-20-2024, datées « June 20, 2024 ». La page https://www.anthropic.com/news/claude-3-5-sonnet affiche « Jun 21, 2024 » ; cette date du 21 juin 2024 n'est pas retenue pour rel-63.
 - rel-62 (Qwen2, FR et EN) : la date du 6 juin 2024 est corrigée en 7 juin 2024, selon le blog officiel https://qwenlm.github.io/blog/qwen2/ (2024-06-07T00:00:00+08:00). La date du 6 juin 2024 n'est plus retenue.
+
+## IA souveraine, 2027-01-02 : décisions SecNumCloud
+
+- souv-26 (FR et EN) : l’ancien chiffre de 11 prestataires et la mention du 28/12/2026 sont écartés. La copie Wayback du 14 décembre 2026 contient 14 fiches de prestataires distinctes.
+- souv-27 (FR et EN) : l’ancien chiffre de 20 décisions est écarté. La section 3.3.1 du catalogue ANSSI du 17 décembre 2026 contient 19 décisions distinctes dont la date de début tombe en 2026. Aucune vingtième décision n’a été trouvée dans une source primaire ANSSI.
