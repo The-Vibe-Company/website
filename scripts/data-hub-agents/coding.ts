@@ -162,12 +162,12 @@ export const connectors: Connector[] = [
   },
   {
     dataset: "coding-agents", metric: "coding.subscription", valueType: "localized_money",
-    label: ["Abonnement ChatGPT", "ChatGPT subscription"], unit: ["/ mois", "/ month"], precision: 2,
+    label: ["Abonnement mensuel (EUR TTC)", "Monthly subscription (ChatGPT, USD)"], unit: ["/ mois", "/ month"], precision: 2,
     description: ["Tarif mensuel du premier palier avec Codex.", "Monthly entry price including Codex."],
     extract: codingSubscriptions,
   },
-  measure("coding.subscription_usd", plans, ["Abonnement mensuel", "Monthly subscription"], ["USD / mois", "USD / month"],
+  measure("coding.subscription_usd", plans, ["Abonnement mensuel (USD)", "Monthly subscription (USD)"], ["USD / mois", "USD / month"],
     ["Amazon Q par utilisateur, Devin Teams par équipe et offre Plus pour X.", "Amazon Q per user, Devin Teams per team and the Plus plan for X."]),
-  measure("coding.seat_usd", seats, ["Prix mensuel par siège", "Monthly seat price"], ["USD / siège / mois", "USD / seat / month"],
+  measure("coding.seat_usd", seats, ["Prix mensuel par siège (USD)", "Monthly seat price (USD)"], ["USD / siège / mois", "USD / seat / month"],
     ["Siège Standard en annuel pour Claude et Gemini, premier palier Teams pour X.", "Annual Standard seat for Claude and Gemini, entry Teams tier for X."]),
 ];
