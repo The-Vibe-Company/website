@@ -214,13 +214,12 @@ def record_readings(root, now, sources, results, state, queue):
         if not healthy:
             continue
         for url in urls:
-            read_url = url if source.get("repositories") else result.baseline["final_url"]
-            snapshots[url] = snapshot(root, url, result.document or result.evidence.encode(), now, read_url)
-            # A proof URL can have a separate machine export. Keep the actual
-            # response URL, and never substitute a combined GitHub star digest.
-            page = result.pages[url if source.get("repositories") else source["url"]]
+            repositories = bool(source.get("repositories"))
+            page = result.pages[url if repositories else source["url"]]
+            body = page.content if repositories else result.document or result.evidence.encode()
+            snapshots[url] = snapshot(root, url, body, now, page.url)
             source_store.store(url, page.content, now, page.url, page.status, rows,
-                               tool="chromium" if source.get("render") else "http")
+                               structured=repositories, tool="chromium" if source.get("render") else "http")
             valid[url] = page
             pending[url] = name
 
