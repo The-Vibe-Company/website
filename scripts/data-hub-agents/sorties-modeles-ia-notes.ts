@@ -57,5 +57,11 @@ export function replayReleaseNotes() {
   ]);
   const [grokPreviousDate] = match("grok", /<time dateTime="(\d{4}-\d\d-\d\d)" class="text-eyebrow"/g, true);
   const [geminiLaunch] = match("rel-56", /enterprise customers can try it with a context window of up to (\d+) million tokens/g);
-  return { openWeights, contexts, grokPreviousDate, geminiLaunch };
+  // The pinned comparison payload records named milestones that have no row
+  // in the releases series. The publisher remains the source for each row's own date.
+  const [hydrogenDate] = match("glm",
+    /\\"slug\\":\\"gemini-4-hydrogen\\",\\"name\\":\\"Gemini 4 Hydrogen\\",\\"releaseDate\\":\\"(\d{4}-\d\d-\d\d)\\"/g, true);
+  const [deepSeekGaDate] = match("glm",
+    /\\"slug\\":\\"deepseek-v4-pro\\",\\"name\\":\\"DeepSeek V4 Pro 0813\\",\\"releaseDate\\":\\"(\d{4}-\d\d-\d\d)\\"/g, true);
+  return { openWeights, contexts, grokPreviousDate, geminiLaunch, hydrogenDate, deepSeekGaDate };
 }

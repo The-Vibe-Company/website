@@ -41,7 +41,7 @@ function compactTokens(value: number) {
 
 export function generateReleaseEditions() {
   const { results, values, sources } = replayReleaseEvidence();
-  const { openWeights, contexts, grokPreviousDate, geminiLaunch } = replayReleaseNotes();
+  const { openWeights, contexts, grokPreviousDate, geminiLaunch, hydrogenDate, deepSeekGaDate } = replayReleaseNotes();
   function measure(id: string, index = 0) {
     const value = values.get(id)?.[index];
     if (value === undefined) throw Error(id + ": missing release measurement");
@@ -56,7 +56,9 @@ export function generateReleaseEditions() {
       new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" })
         .format(Date.UTC(2026, month, 1))).join("|");
     const dayPattern = locale === "fr" ? new RegExp(`\\d+(?:er)? (?:${monthNames})(?: \\d{4})?`, "g")
-      : new RegExp(`(?:${monthNames}) \\d+(?:, \\d{4})?`, "g");
+      : new RegExp(`(?:${monthNames}) \\d{1,2}(?!\\d)(?:, \\d{4})?`, "g");
+    const formatIso = (date: string, withYear = true) =>
+      releaseDate(locale, Number(date.replaceAll("-", "")), withYear);
     const gapPattern = locale === "fr" ? /\d+(?= jours)/g : /\d+(?= days)/g;
     function dates(text: string, keys: readonly string[], withYear: boolean, id: string) {
       return replaceMeasurements(text, dayPattern, keys.map(key => releaseDate(locale, measure(key), withYear)), id);
@@ -105,12 +107,10 @@ export function generateReleaseEditions() {
             if (Object.hasOwn(cadenceLabelDates, row.id))
               label = dates(label, cadenceLabelDates[row.id as keyof typeof cadenceLabelDates], true, row.id);
             if (row.id === "rel-28") {
-              note = note.replace(/((?:Carbon|Neon) \()([^)]+)(\))/g, (_, prefix, _date, suffix) => {
-                const key = prefix.startsWith("Carbon") ? "rel-16" : "rel-17";
-                const value = values.get(key)?.[0];
-                if (value === undefined) throw Error(row.id + ": missing dependency " + key);
-                return prefix + releaseDate(locale, value, false) + suffix;
-              });
+              const carbon = isoDate(measure("rel-16"));
+              const neon = isoDate(measure("rel-17"));
+              note = replaceMeasurements(note, dayPattern,
+                [carbon, hydrogenDate, neon].map(date => formatIso(date, false)), row.id);
             } else if (Object.hasOwn(cadenceNoteDates, row.id))
               note = dates(note, cadenceNoteDates[row.id as keyof typeof cadenceNoteDates], row.id === "rel-29", row.id);
             if (row.id === "rel-27" || row.id === "rel-29")
@@ -142,8 +142,15 @@ export function generateReleaseEditions() {
             label = replaceMeasurements(label, gapPattern, [grokGap], row.id);
             const firstDate = [...note.matchAll(dayPattern)][0]?.[0];
             if (!firstDate) throw Error(row.id + ": missing previous launch date template");
-            note = note.replace(firstDate, releaseDate(locale, Number(grokPreviousDate.replaceAll("-", ""))));
+            note = note.replace(firstDate, formatIso(grokPreviousDate));
           }
+
+          if (row.id === "rel-17") {
+            label = replaceMeasurements(label, gapPattern, [gapInDays(hydrogenDate, isoDate(valueInput))], row.id);
+            label = replaceMeasurements(label, dayPattern, [formatIso(hydrogenDate)], row.id);
+          }
+          if (row.id === "rel-21")
+            note = replaceMeasurements(note, dayPattern, [formatIso(deepSeekGaDate)], row.id);
 
           // Preserve citation wording, reading dates and public replay metadata.
           // Reinsert the evidence-backed label, figure and primary URL.
