@@ -94,7 +94,11 @@ export function verifyEditorial(id: string, row: Row, locale: Locale, bindings: 
       fields.f.some((value, i) => !covered.has("f" + i) && !(id === "adopt-22" && i === 2 && value === 250))) throw Error(id + ": unbound figure");
   const time = temporalAnchors[id]?.[locales.indexOf(locale)];
   if (time && !time.test(row.note)) throw Error(id + ": editorial time or qualifier");
-  if (id === "adopt-30" && locale === "en" && !row.figure.startsWith("nearly "))
+  if (id === "adopt-20" && row.label !== (locale === "fr"
+    ? "Part des TPE-PME françaises utilisant des chatbots, assistants ou outils de recherche d'informations (24 %) ou l'automatisation de tâches par IA (11 %)"
+    : "Share of French VSEs/SMEs using AI chatbots, assistants or information search tools (24%) or AI task automation (11%)"))
+    throw Error(id + ": editorial label scope");
+  if (id === "adopt-30" && !row.figure.startsWith(locale === "fr" ? "près de " : "nearly "))
     throw Error(id + ": missing approximate qualifier");
 }
 
@@ -163,10 +167,8 @@ const blocked: Record<string, [string, string]> = {
   "adopt-04": ["Le communiqué annonce +25,5 points aux Pays-Bas. API : 33,2 % en 2025 (rupture b), 58,8 % en 2026, soit un écart arithmétique de 25,6 points.", "Clarification Eurostat sur la comparaison des deux éditions et la rupture de série."],
   "adopt-12": ["Le communiqué archivé confirme les valeurs mais redirige vers la variante ?lang=fra.", "Capture 200 à l’URL éditoriale ou autorisation d’épingler la redirection Bpifrance dans le vérificateur."],
   "adopt-15": ["UE analyse de texte 2026 : le communiqué et la page donnent 20,8 %, l’API donne 20,7 %. API 2025 : 11,8 %, donc +8,9 points contre +9,0 dans le communiqué.", "Réconciliation Eurostat du chiffre principal 2026 et de la hausse annuelle."],
-  "adopt-20": ["Le taux de 24 % couvre aussi les outils de recherche d’informations.", "Ventilation France Num isolant les chatbots et assistants ou validation éditoriale du périmètre publié."],
   "adopt-18": ["Les valeurs sont dans la capture Deloitte, dont l’URL finale a changé de chemin.", "Capture 200 à l’URL éditoriale ou autorisation d’épingler la redirection Deloitte dans le vérificateur."],
 };
-const qualifiedFr = ["La source projette « nearly 80% ». La figure française indique +80 % sans approximation.", "Validation éditoriale du qualificatif français."] as const;
 
 export function replayAdoption() {
   const citations = adoptionCitations.filter(({ id }) => !redirects.has(id));
@@ -277,7 +279,7 @@ export function replayAdoption() {
       const expectedYear = /^adopt-(06|07|13|14|18|19|21|22|23|24|25|27|28|29)$/.test(id) ? "2025" : "2026";
       if (localized.year !== expectedYear) throw Error(id + ": editorial year");
       verifyEditorial(id, localized, locale, editorialBindings);
-      const hold = blocked[id] ?? (id === "adopt-30" && locale === "fr" ? qualifiedFr : undefined);
+      const hold = blocked[id];
       return { locale, status: hold ? "blocked" : "replayed", figure: localized.figure, url: localized.url,
         unit: localized.unit, reason: hold?.[0], unblock: hold?.[1] };
     });
