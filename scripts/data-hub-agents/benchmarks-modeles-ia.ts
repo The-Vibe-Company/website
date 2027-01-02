@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { benchmarkRules, dataset, scaleMetric, scaleRules } from "./citation-rules/benchmarks-modeles-ia";
 import { verifyCitationRules } from "./citations";
 import { scan, type Connector, type Rows } from "./connector";
@@ -113,52 +113,6 @@ const publishedMetrics = {
 
 const error = (identity: string, problem: string): never => { throw Error(identity + ": " + problem); };
 
-const publicationFile = new URL("./benchmarks-modeles-ia.publication.json", import.meta.url);
-
-function buildBenchmarkPublication(rows = benchmarkRows()) {
-  const replayed = new Set<string>();
-  const observations = benchmarkCandidates.flatMap(connector => {
-    const { metric } = connector;
-    const rules = benchmarkRules.filter(rule => rule.metric === metric);
-    const pins = Object.fromEntries(rules.map(rule => [rule.sourceUrl, rule.archive]));
-    const { facts, holds, proofs } = scan(connector, rows, pins);
-    if (!rules.length || holds.length || facts.length !== rules.length) {
-      error(metric, JSON.stringify(holds) + " or connector/citation count disagreement");
-    }
-    return rules.map(rule => {
-      const fact = facts.find(candidate => candidate.key === rule.key);
-      if (!fact || fact.value !== rule.value || fact.related?.length !== 1 ||
-          fact.related[0] !== rule.id || fact.sources.length !== 1 || fact.sources[0] !== rule.sourceUrl) {
-        return error(rule.id, "connector/citation disagreement");
-      }
-      if (replayed.has(rule.id)) error(rule.id, "duplicate candidate");
-      replayed.add(rule.id);
-      const [sourceUrl] = fact.sources;
-      return { metric, key: fact.key, related: fact.related, value: fact.value, sourceUrl, archive: proofs[sourceUrl] };
-    });
-  });
-  if (replayed.size !== benchmarkRules.length) error(dataset, "missing benchmark candidates");
-  return JSON.stringify({ dataset, observations }, null, 2) + "\n";
-}
-
-function verifyBenchmarkPublication(rows = benchmarkRows()) {
-  if (readFileSync(publicationFile, "utf8") !== buildBenchmarkPublication(rows)) {
-    error(dataset, "page-local publication differs from archive replay");
-  }
-}
-
-if (import.meta.main) {
-  const args = process.argv.slice(2);
-  if (args.length === 1 && args[0] === "--write-publication") {
-    writeFileSync(publicationFile, buildBenchmarkPublication());
-  } else if (args.length === 0) {
-    verifyBenchmarkPublication();
-    console.log("[ok] benchmark publication matches archive replay");
-  } else {
-    throw Error("Expected no arguments or --write-publication");
-  }
-}
-
 export function verifyBenchmarkPage(rows = benchmarkRows(), state = verifyObservations()) {
   const seen = new Set<string>();
   function checkRow(id: string, compare: (row: Row, locale: Locale) => boolean) {
@@ -208,7 +162,23 @@ export function verifyBenchmarkPage(rows = benchmarkRows(), state = verifyObserv
       matchesRow(row, locale, { ...rule, lab }) && labEffortMatches(row, locale, rule) &&
       (lab || row.note.includes(locale === "fr" ? "vue Full, effort high" : "Full view, high effort")));
   }
-  verifyBenchmarkPublication(rows);
+  const replayed = new Set<string>();
+  for (const connector of benchmarkCandidates) {
+    const rules = benchmarkRules.filter(rule => rule.metric === connector.metric);
+    const pins = Object.fromEntries(rules.map(rule => [rule.sourceUrl, rule.archive]));
+    const { facts, holds } = scan(connector, rows, pins);
+    if (!rules.length || holds.length || facts.length !== rules.length ||
+        rules.some(rule => !facts.some(fact => fact.key === rule.key && fact.value === rule.value &&
+          fact.related?.length === 1 && fact.related[0] === rule.id &&
+          fact.sources.length === 1 && fact.sources[0] === rule.sourceUrl))) {
+      error(connector.metric, JSON.stringify(holds) + " or connector/citation disagreement");
+    }
+    for (const rule of rules) {
+      if (replayed.has(rule.id)) error(rule.id, "duplicate candidate");
+      replayed.add(rule.id);
+    }
+  }
+  if (replayed.size !== benchmarkRules.length) error(dataset, "missing benchmark candidates");
 
   for (const locale of locales) {
     if (rows[locale].length !== seen.size || rows[locale].some(row => !seen.has(row.id))) {
