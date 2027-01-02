@@ -2,12 +2,35 @@
   "original_url": "https://mistral.ai/pricing/",
   "final_url": "https://mistral.ai/pricing/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:22.540116Z",
-  "content_sha256": "ab61f852a02e58f1a4936824de3152373da63517943c9ab0a6093481494c7a91",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T09:02:31.719000Z",
+  "content_sha256": "567029d0338272c05693b95b8c34fe72610e46bda6b51a978589d7eaa70e8c26",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://mistral.ai/pricing/",
+      "final_url": "https://mistral.ai/pricing/",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:22.540116Z",
+      "content_sha256": "ab61f852a02e58f1a4936824de3152373da63517943c9ab0a6093481494c7a91",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "prix-30",
+        "prix-38"
+      ],
+      "archive_url": "https://web.archive.org/web/20261224121410/https://mistral.ai/pricing/"
+    }
+  ],
+  "tool": "http",
+  "tool_version": "chromium-158.0.8127.0",
+  "fallback": {
+    "from": "firecrawl-local",
+    "reason": "Executable not found in $PATH: firecrawl-local. Direct HTTPS with Chromium JS rendering."
+  },
+  "capture_ip_country": "FR",
+  "displayed_currency": "EUR",
   "figure_ids": [
     "prix-30",
+    "prix-34",
     "prix-38"
   ],
   "archive_url": "https://web.archive.org/web/20261224121410/https://mistral.ai/pricing/"
