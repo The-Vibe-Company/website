@@ -11,10 +11,6 @@ const rows = {
   fr: fr.chapters.flatMap<Figure>(chapter => chapter.stats),
   en: en.chapters.flatMap<Figure>(chapter => chapter.stats),
 };
-const blockedRows = [
-  "cout-02", "cout-03", "cout-08", "cout-16", "cout-17",
-  "cout-18", "cout-20", "cout-21", "cout-24",
-];
 const manualRows = ["cout-19", "cout-31"];
 
 for (const locale of ["fr", "en"] as const) {
@@ -24,7 +20,7 @@ for (const locale of ["fr", "en"] as const) {
 
     const covered = new Set(coutRules.flatMap(rule => rule.figureIds));
     expect([...covered].sort()).toEqual(
-      rows[locale].map(row => row.id).filter(id => !blockedRows.includes(id) && !manualRows.includes(id)).sort(),
+      rows[locale].map(row => row.id).filter(id => !manualRows.includes(id)).sort(),
     );
 
     const numberPattern = locale === "fr"
