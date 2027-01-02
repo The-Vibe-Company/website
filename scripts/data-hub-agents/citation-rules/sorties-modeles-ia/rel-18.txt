@@ -1,0 +1,1 @@
+<i><b><span>Update on December 11, 2026: </span></b></i><i><span>Learn about </span></i><a class="transition ease-curve-a duration-250 text-primary-100 hover:text-primary-60 underline-offset-[0.25rem] decoration-1 underline" href="/index/introducing-gpt-6-3-astra/"><i><span>GPT‑6.3 Astra</span></i>⁠</a>
