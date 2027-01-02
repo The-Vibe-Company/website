@@ -301,8 +301,8 @@ export function priceIntelligence(r: Reader): Section[] {
             plate="D"
             rows={duelists("hors-frontiere-haut-indice")}
             title={t(
-              "Le même score, ou mieux, pour moins cher",
-              "The same score, or better, for less",
+              "Le même score, ou mieux, sans payer plus cher",
+              "The same score, or better, without paying more",
             )}
             lede={t(
               "Pour chaque modèle, le moins cher de ceux qui font au moins aussi bien.",

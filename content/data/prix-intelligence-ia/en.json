@@ -394,7 +394,7 @@
     {
       "id": "hors-frontiere-haut-indice",
       "question": "Which high-index models sit off the Pareto frontier?",
-      "description": "Models scoring 50 points or more on the index that are dominated by at least one model that is both cheaper and higher scoring.",
+      "description": "Models scoring 50 points or more on the index that are dominated by a model that does at least as well without costing more.",
       "stats": [
         {
           "id": "pareto-02",
