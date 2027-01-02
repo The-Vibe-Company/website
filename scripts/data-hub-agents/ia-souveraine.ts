@@ -18,7 +18,7 @@ export function sovereignEditorial(): Rows {
 }
 
 export function sourceNumber(raw: string): number {
-  const words: Record<string, number> = { triple: 3, seven: 7, Neuf: 9, second: 2 };
+  const words: Record<string, number> = { triple: 3, seven: 7, Neuf: 9, first: 1, second: 2 };
   if (Object.hasOwn(words, raw)) return words[raw];
   const token = raw.replaceAll("&nbsp;", " ");
   if (/^\d+(?:,\d{1,2})?$/.test(token)) return Number(token.replace(",", "."));
@@ -188,7 +188,9 @@ function readValues(rule: SovereignEvidence, text: string) {
       figures: [display.replace(".", ",") + " Md€ annoncés", "€" + display + " billion announced"],
     };
   }
-  return { input: numbers[0], output: numbers[1] ?? null, numbers };
+  // For JUPITER the second token is a display rank, not a stored output value.
+  const output = rule.id === "souv-01" ? null : numbers[1] ?? null;
+  return { input: numbers[0], output, numbers };
 }
 
 export function verifyRow(rule: SovereignEvidence, text: string, rows: Rows, rank?: number) {

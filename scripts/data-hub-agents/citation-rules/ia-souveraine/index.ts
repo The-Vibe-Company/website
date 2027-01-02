@@ -26,11 +26,12 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-01.html",
     sha256: "ccd5a5d1ee63bc85e0c9ea5fbaaffe9686e79b75a8a8c3e46f51589ee1105db6",
     figures: [
-      "{0} ExaFLOP/s ({0}er exascale européen)",
-      "{0} ExaFLOP/s (Europe's {0}st exascale)",
+      "{0} ExaFLOP/s ({1}er exascale européen)",
+      "{0} ExaFLOP/s (Europe's {1}st exascale)",
     ],
     parts: [
       [/JUPITER stands as the first European supercomputer[^<]+\((\d+) ExaFLOP\/s\)/, "1"],
+      [/JUPITER stands as the (first) European supercomputer/, "first"],
     ],
   },
   {
