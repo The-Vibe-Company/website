@@ -17,6 +17,21 @@
         "coding-15",
         "prix-31"
       ]
+    },
+    {
+      "original_url": "https://openai.com/fr-FR/business/pricing/",
+      "final_url": "https://openai.com/fr-FR/business/pricing/",
+      "http_status": 200,
+      "captured_at": "2027-01-02T12:16:30.833986Z",
+      "content_sha256": "d75167248cee7dfd5499322afe06a4510f3d662f718ebab54ba8d2acb088c9c9",
+      "file": "2027-01-02-002.html.gz",
+      "tool": "curl",
+      "displayed_currency": "EUR",
+      "figure_ids": [
+        "prix-31"
+      ],
+      "operator": "Data Hub",
+      "retrieved_at": "2027-01-02T12:16:30.833986+00:00"
     }
   ],
   "tool": "firecrawl-local",

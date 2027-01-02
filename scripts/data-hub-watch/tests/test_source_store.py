@@ -93,6 +93,30 @@ class SourceStoreTests(WatchCase):
         with self.assertRaises(FileNotFoundError):
             check(self.data)
 
+    def test_arquivo_png_capture_requires_signature_and_digest(self):
+        url = "https://arquivo.pt/wayback/20250101120000id_/https://vendor.test/pricing.png"
+        directory = store.folder(url)
+        directory.mkdir(parents=True)
+        meta = dict(original_url=url, final_url=url, http_status=200, captured_at="2025-01-01T12:00:00Z",
+                    file="2025-01-01.png.gz", history=[], tool="arquivo.pt")
+        png = b"\x89PNG\r\n\x1a\n" + b"test"
+        meta["content_sha256"] = hashlib.sha256(png).hexdigest()
+        path = directory / "meta.json"
+        image = directory / meta["file"]
+        path.write_text(json.dumps(meta))
+        image.write_bytes(gzip.compress(png))
+        self.capture()
+        self.assertEqual(check(self.data), (2, 1))
+        image.write_bytes(gzip.compress(png + b"changed"))
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            check(self.data)
+        image.write_bytes(gzip.compress(b"not an image"))
+        with self.assertRaisesRegex(ValueError, "invalid PNG"):
+            check(self.data)
+        path.write_text(json.dumps(dict(meta, tool="curl")))
+        with self.assertRaisesRegex(ValueError, "Invalid PNG capture tool"):
+            check(self.data)
+
     def test_size_fallback_preserves_the_original_digest(self):
         body = price_page(Plus="$20").encode()
         with patch.object(store, "TOTAL_LIMIT", 1):

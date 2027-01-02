@@ -1,4 +1,6 @@
 import { coutRules } from "./cout-projet-ia";
+import { alternativeHistoryRules } from "./prix-history/alternative-sources";
+import { convertedHistoryRules } from "./converted-history";
 import { codingRules } from "./coding-agents";
 import { subscriptionFigureRules } from "./prix-subscriptions";
 import { frenchCaptureRules } from "./prix-fr";
@@ -38,6 +40,8 @@ export const rules: CitationRule[] = [
     value: 2,
   },
   ...historyRules,
+  ...alternativeHistoryRules,
+  ...convertedHistoryRules,
   ...frenchCaptureRules,
   ...subscriptionFigureRules,
   ...codingRules,
