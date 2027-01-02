@@ -1,4 +1,6 @@
 import { codingRules } from "./coding-agents";
+import { subscriptionFigureRules } from "./prix-subscriptions";
+import { frenchCaptureRules } from "./prix-fr";
 import { historyRules } from "./prix-history";
 import type { CitationRule } from "../citations";
 
@@ -35,5 +37,7 @@ export const rules: CitationRule[] = [
     value: 2,
   },
   ...historyRules,
+  ...frenchCaptureRules,
+  ...subscriptionFigureRules,
   ...codingRules,
 ];

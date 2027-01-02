@@ -2,10 +2,29 @@
   "original_url": "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
   "final_url": "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:23.534429Z",
-  "content_sha256": "79813ed28ea87e1d154dac434f0eb00ee6a46ebf10f49fd363bac8fee270c37b",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T11:40:12.848000Z",
+  "content_sha256": "3a1671e89aafbd3cf70c6e6a1f04a0aa799b4dc7605b834603c2bad958124971",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
+      "final_url": "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:23.534429Z",
+      "content_sha256": "79813ed28ea87e1d154dac434f0eb00ee6a46ebf10f49fd363bac8fee270c37b",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "prix-hist-31"
+      ],
+      "archive_url": "https://web.archive.org/web/20260813174824/https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
+  "markdown_sha256": "3607ca22ea6ac9c882a415a12a63bd47513613d46d88e5817ba32065fb23f921",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "prix-hist-31"
   ],

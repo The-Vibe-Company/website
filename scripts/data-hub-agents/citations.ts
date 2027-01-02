@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { hash } from "../../src/lib/enterprise-series-store";
+import type { Stat } from "../../src/lib/data-hub";
 import type { Proof } from "../../src/lib/observations";
 import { archive } from "./connector";
 import { rules } from "./citation-rules";
@@ -12,16 +13,37 @@ export type CitationRule = {
   key: string;
   figureIds: string[];
   sourceUrl: string;
+  publishedModel?: string;
+  publishedFigure?: Partial<Record<"fr" | "en", { position: number; currency: "EUR" | "USD" }>>;
+  publishedPriceUrl?: string; // Check the bilingual USD/token row, including when its URL has moved.
   archive: Proof;
   fixturePath: string;
+  archiveSection?: string; // Exact level-two Markdown heading, for repeated tables.
   sha256: string;
   passage?: string; // Omit when the fixture itself is the exact passage.
   extractor: RegExp; // Exactly one match, with the value in group 1.
   value: string | number;
 };
 
+export function figurePrices(figure: string, locale: "fr" | "en") {
+  if (locale === "fr") {
+    return [...figure.matchAll(/(?<![\d.,])(\d+(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?)\s*([$€])/g)]
+      .map(([, amount, symbol]) => ({ value: Number(amount.replace(/[ \u00a0\u202f]/g, "").replace(",", ".")), symbol }));
+  }
+  return [...figure.matchAll(/([$€])(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d.]|,\d)/g)]
+    .map(([, symbol, amount]) => ({ value: Number(amount.replaceAll(",", "")), symbol }));
+}
+
 export function verifyCitationRules(selection = rules) {
   const ids = new Set<string>();
+  const figures = new Map<string, Stat[]>();
+  function rowsFor(locale: "fr" | "en") {
+    if (!figures.has(locale)) {
+      const file = JSON.parse(readFileSync(join("content/data/prix-modeles-ia", locale + ".json"), "utf8"));
+      figures.set(locale, file.chapters.flatMap((chapter: { stats: Stat[] }) => chapter.stats));
+    }
+    return figures.get(locale)!;
+  }
   for (const rule of selection) {
     const { id, extractor, value } = rule;
     if (ids.has(id) || !rule.figureIds.length ||
@@ -35,7 +57,10 @@ export function verifyCitationRules(selection = rules) {
     if (hash(bytes) !== rule.sha256) throw Error(id + ": fixture checksum");
     const extract = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     const { body } = archive(rule.sourceUrl, rule.archive);
-    if (!body.includes(extract)) throw Error(id + ": extract absent from archive");
+    const scope = rule.archiveSection
+      ? body.split(/^## /m).filter(section => ("## " + section).startsWith(rule.archiveSection + "\n"))
+      : [body];
+    if (scope.length !== 1 || !scope[0].includes(extract)) throw Error(id + ": extract absent from archive");
     const passage = rule.passage ?? extract;
     if (!passage.trim() || !extract.includes(passage)) throw Error(id + ": missing passage");
     const pattern = new RegExp(extractor.source, extractor.flags.replace("g", "") + "g");
@@ -44,6 +69,26 @@ export function verifyCitationRules(selection = rules) {
     if (matches.length !== 1 || !raw?.trim() ||
         (typeof value === "number" ? !Number.isFinite(value) || Number(raw) !== value : raw !== value))
       throw Error(id + ": extracted value mismatch");
+    if (!rule.publishedPriceUrl && !rule.publishedFigure) continue;
+    const field = rule.metric === "pricing.input_usd" ? "valueInput" :
+      rule.metric === "pricing.output_usd" ? "valueOutput" : undefined;
+    for (const locale of ["fr", "en"] as const) {
+      const expected = rule.publishedPriceUrl
+        ? { position: field === "valueInput" ? 0 : 1, currency: "USD" }
+        : rule.publishedFigure?.[locale];
+      if (!expected) continue;
+      for (const figureId of rule.figureIds) {
+        const row = rowsFor(locale).find(item => item.id === figureId);
+        if (rule.publishedPriceUrl &&
+            (!row || !field || typeof value !== "number" || row.url !== rule.publishedPriceUrl ||
+              row.model !== rule.publishedModel || row.unit !== "USD / 1M tokens" || row[field] !== value))
+          throw Error(id + ": published price mismatch");
+        const price = figurePrices(row?.figure ?? "", locale)[expected.position];
+        const symbol = expected.currency === "EUR" ? "€" : "$";
+        if (rule.dataset !== "prix-modeles-ia" || !price || price.symbol !== symbol ||
+            price.value !== Number(String(value).replace(",", "."))) throw Error(id + ": published figure mismatch");
+      }
+    }
   }
   return ids.size;
 }

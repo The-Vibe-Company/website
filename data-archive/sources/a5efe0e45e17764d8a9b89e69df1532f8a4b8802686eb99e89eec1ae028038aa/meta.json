@@ -1,0 +1,18 @@
+{
+  "original_url": "https://docs.grok.com/x-subscription/pricing",
+  "final_url": "https://docs.grok.com/x-subscription/pricing",
+  "http_status": 200,
+  "captured_at": "2027-01-02T11:46:18.220000Z",
+  "content_sha256": "0377d3da92794580ae6c7744f9373c1d5a39a991993d3ea45f914e1dc4b204fe",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
+  "markdown_sha256": "0377d3da92794580ae6c7744f9373c1d5a39a991993d3ea45f914e1dc4b204fe",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "prix-40"
+  ]
+}
