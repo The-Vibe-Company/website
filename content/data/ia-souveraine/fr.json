@@ -30,7 +30,6 @@
       "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
       "https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en",
       "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/",
-      "https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way",
       "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
       "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
       "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf",
@@ -809,7 +808,7 @@
     }
   ],
   "statsCount": 30,
-  "sourcesCount": 18,
+  "sourcesCount": 17,
   "jsonLd": {
     "types": [
       "Dataset",
