@@ -1,0 +1,1 @@
+"stargazerCount":238492,"watcherCount":895,"forksCount":33113,"stargazersPath":"/anomalyco/opencode/stargazers"
