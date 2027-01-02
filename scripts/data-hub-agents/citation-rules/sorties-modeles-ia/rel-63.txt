@@ -1,1 +1,3 @@
-<time dateTime="2024-06-21">Jun 21, 2024</time>
+### June 20, 2024
+
+* [Claude Sonnet 3.5](https://www.anthropic.com/news/claude-3-5-sonnet)
