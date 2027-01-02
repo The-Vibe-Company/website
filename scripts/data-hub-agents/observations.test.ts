@@ -6,8 +6,8 @@ import { gunzipSync } from "node:zlib";
 import { GET } from "../../src/app/api/data-series/observations/route";
 import { hash, batchBytes, readRevisions } from "../../src/lib/enterprise-series-store";
 import { observationsDir, readObservations, selectView } from "../../src/lib/observation-store";
-import type { Publication } from "../../src/lib/observations";
-import { plan, verifyObservations } from "./observations";
+import type { FactValue, Measure, Publication } from "../../src/lib/observations";
+import { measures, plan, registry, replayObservation, verifyObservations } from "./observations";
 import { publishBatch } from "./agent";
 import { confirm } from "./confirm";
 import { Journal } from "./journal";
@@ -81,6 +81,7 @@ test("appends are atomic and prior citations survive newer publications", () => 
     expect(selectView(readObservations(ref, dir)!, "fr", { ...query, edition: ref })?.total).toBe(1);
     expect(selectView(readObservations(head, dir)!, "en", { ...query, edition: head })?.total).toBe(2);
     const published = state.groups.get(query.metric)!.rows.get(requests[0].key)!;
+    if (typeof published.value !== "number") throw Error("Expected numeric price");
     published.value += 1;
     const pending = { ...requests[0], expected: ref };
     expect(plan(state, [requests[0], pending], first).decisions.map((d) => d.status)).toEqual([
@@ -217,5 +218,69 @@ test("v2 queues can plan and apply without a Eurostat store", () => {
     expect(readRevisions(store)).toHaveLength(1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("text and price connectors replay both languages and hold changes to measurement identity", async () => {
+  const source = first.changes[0].facts[0].sources[0];
+  const metric = "fixture.localized";
+  const request = { ...requests[0], key: "fixture", metric };
+  const price = (usd: number, tax: "ttc" | "ht" = "ttc"): FactValue => ({
+    fr: { value: 24, currency: "EUR", tax }, en: { value: usd, currency: "USD", tax: undefined },
+  });
+  const cases: [Measure["valueType"], FactValue, FactValue, FactValue][] = [
+    ["text", "MIT", "Apache 2.0", "  "],
+    ["text", ["Propriétaire", "Proprietary"], ["Propriétaire", "Commercial"], ["MIT", " "]],
+    ["localized_money", price(20), price(21), price(Infinity)],
+  ];
+  for (const [valueType, initial, updated, invalid] of cases) {
+    const spec: Measure = {
+      metric, dataset: request.dataset, valueType, precision: 2,
+      label: ["Test", "Test"], unit: ["", ""], description: ["Test", "Test"],
+    };
+    let value = initial;
+    registry.set(metric, {
+      ...spec,
+      extract({ read }) {
+        read(source);
+        return [{ key: request.key, name: ["Test", "Test"], sources: [source], value }];
+      },
+    });
+    measures.push(spec);
+    try {
+      const state = blank();
+      const added = plan(state, [request], first);
+      expect(added.decisions[0]).toMatchObject({ status: "ADD", value: JSON.parse(JSON.stringify(value)) });
+      expect(await recheck(JSON.parse(added.raw!), async () => "local fixture")).toBe(1);
+      const ref = hash(added.raw!);
+      replayObservation(state, ref, added.raw!, true);
+      const next = { ...request, expected: ref };
+      const decide = () => plan(state, [next], first).decisions[0].status;
+      expect(decide()).toBe("UNCHANGED");
+      const forged = JSON.parse(added.raw!);
+      forged.changes[0].facts[0].value = updated;
+      const bytes = JSON.stringify(forged) + "\n";
+      expect(() => replayObservation(blank(), hash(bytes), bytes, true)).toThrow("Noncanonical");
+      value = invalid;
+      expect(() => decide()).toThrow("Invalid observation");
+      value = updated;
+      expect(decide()).toBe("HOLD_REVISION");
+      const group = state.groups.get(metric);
+      const prior = group.rows.get(request.key);
+      prior.evidence[source].capturedAt = "2000-01-01T00:00:00Z";
+      expect(decide()).toBe("UPDATE");
+      prior.name = ["Autre", "Other"];
+      expect(decide()).toBe("HOLD_IDENTITY");
+      prior.name = ["Test", "Test"];
+      if (valueType === "localized_money") {
+        value = price(20, "ht");
+        expect(decide()).toBe("HOLD_IDENTITY");
+      }
+      group.valueType = "number";
+      expect(decide()).toBe("HOLD_IDENTITY");
+    } finally {
+      registry.delete(metric);
+      measures.pop();
+    }
   }
 });

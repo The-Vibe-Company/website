@@ -1,4 +1,8 @@
 import { expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { FactValue, Measure, Publication } from "./observations";
 import { GET as dataFile } from "@/app/api/data/[locale]/[file]/route";
 import { GET as catalogue } from "@/app/api/data/[locale]/route";
 import { GET } from "@/app/api/data-series/observations/route";
@@ -6,7 +10,7 @@ import { dataFor, downloadUrl, extensions, fileName, formats } from "./data-hub"
 import { band, body, decoded, locales, render } from "./data-test-kit";
 import { license } from "./enterprise-series";
 import { hash, readRevisions, revisionPattern } from "./enterprise-series-store";
-import { observationsDir } from "./observation-store";
+import { addPublication, observationsDir, readObservations, selectView } from "./observation-store";
 import { endpoint, fragment, observationUrl, type Language, type Option, type View } from "./observations";
 import { absoluteUrl, DATA_HUBS } from "./site";
 
@@ -186,4 +190,86 @@ test("unknown selections cannot silently display the latest page or another data
   }
   const empty = await readPage(url + "&q=no-matching-observation-000000");
   expect(empty).toMatchObject({ rows: [], total: 0, next: null });
+});
+
+const sample: Measure = {
+  dataset: "coding-agents", metric: "example", precision: 2,
+  label: ["Test", "Test"], unit: ["", ""], description: ["Test", "Test"],
+};
+function publication(valueType: Measure["valueType"], ...values: FactValue[]): Publication {
+  return {
+    v: 2, parent: null, context: {}, proofs: {},
+    changes: [{
+      ...sample, valueType,
+      facts: values.map((value, i) => ({ key: String(i), name: ["Nom", "Name"], value, sources: [] })),
+    }],
+  };
+}
+const fr = { value: 24, currency: "EUR", tax: "ttc" } as const;
+const en = { value: 20, currency: "USD" } as const;
+
+test("the store rejects invalid values and type drift within and across batches", () => {
+  const invalid: [Measure["valueType"], unknown[]][] = [
+    [undefined, ["24", Infinity, null, { fr, en }]],
+    ["text", ["", " \n", ["", "MIT"], ["MIT", "\t"], ["MIT"], ["MIT", "MIT", "MIT"], 24]],
+    ["localized_money", [
+      24, { fr }, { en }, { fr, en, de: en }, { fr: { ...fr, currency: "USD" }, en },
+      { fr, en: { ...en, currency: "ZZZ" } }, { fr: { ...fr, tax: undefined }, en },
+      { fr, en: { ...en, tax: "bad" } }, { fr: { ...fr, value: NaN }, en },
+      { fr, en: { ...en, value: Infinity } },
+    ]],
+  ];
+  for (const [type, values] of invalid)
+    for (const value of values)
+      expect(() => addPublication(new Map(), publication(type, value as FactValue), edition)).toThrow("Invalid observation");
+  const groups = new Map();
+  addPublication(groups, publication(undefined, 42), edition);
+  addPublication(groups, publication("number", 43), edition);
+  expect(() => addPublication(groups, publication("text", "MIT"), edition)).toThrow("Changed observation type");
+  expect(() => addPublication(new Map(), publication("text", "MIT", 1), edition)).toThrow();
+});
+
+test("localized receipts select the right language, price order and export columns offline", () => {
+  const root = mkdtempSync(join(tmpdir(), "observation-values-"));
+  try {
+    const dir = join(root, "content/data-series/observations");
+    mkdirSync(dir, { recursive: true });
+    const pub = publication("localized_money", { fr, en }, {
+      fr: { ...fr, value: 20, tax: "ht" }, en: { ...en, value: 25, tax: "excl" },
+    });
+    pub.changes.push({ ...publication("text", "MIT", ["Propriétaire", "Proprietary"]).changes[0], metric: "license" });
+    const raw = JSON.stringify(pub) + "\n";
+    const ref = hash(raw);
+    writeFileSync(join(dir, ref + ".json"), raw);
+    writeFileSync(join(dir, "index.json"), JSON.stringify([ref]));
+    const collection = readObservations(ref, dir)!;
+    const query = { dataset: sample.dataset, metric: sample.metric, edition: ref };
+    for (const locale of locales) {
+      const rows = selectView(collection, locale, { ...query, metric: "license" })!.rows;
+      const label = locale === "fr" ? "Propriétaire" : "Proprietary";
+      expect(rows.map(r => r.value)).toEqual(["MIT", label]);
+      expect(rows[1].display).toBe(label);
+      expect(rows[1].width).toBeUndefined();
+    }
+    expect(selectView(collection, "fr", query)!.rows.map(r => r.display)).toEqual(["24 EUR TTC", "20 EUR HT"]);
+    expect(selectView(collection, "en", query)!.rows.map(r => r.display)).toEqual(["25 USD EXCL", "20 USD"]);
+    // Load the actual route in a separate process rooted at the temporary receipt store.
+    const route = join(import.meta.dir, "../app/api/data-series/observations/route.ts");
+    const run = Bun.spawnSync([process.execPath, "-e", `
+      import { GET } from ${JSON.stringify(route)};
+      for (const path of ${JSON.stringify([
+        observationUrl("en", { ...query, key: "0" }), observationUrl("fr", query, "csv"),
+        observationUrl("en", query, "md"), observationUrl("fr", { ...query, metric: "license" }, "csv"),
+      ])}) console.log(JSON.stringify(await GET(new Request("https://example.org" + path)).text()));
+    `], { cwd: root });
+    expect(run.exitCode, run.stderr.toString()).toBe(0);
+    const [json, csv, md, text] = run.stdout.toString().trim().split("\n").map(line => JSON.parse(line));
+    expect(JSON.parse(json).rows[0]).toMatchObject(en);
+    expect(JSON.parse(json).rows[0]).not.toHaveProperty("tax");
+    expect(csv).toContain('"24","EUR","ttc"');
+    expect(md).toContain("25 | USD | excl");
+    expect(text).toContain('"Propriétaire"');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

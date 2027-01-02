@@ -211,10 +211,19 @@ test("v2 replays a chain exclusively from a clean base and reports its exact dig
 });
 
 test("v2 rejects forged evidence, changed values, replay, unknown metrics and mixed scope", () => {
-  for (const change of ["price", "proof", "context", "parent", "metric", "replay", "source", "orphan", "mixed", "held"]) {
+  for (const change of ["price", "text", "money", "proof", "context", "parent", "metric", "replay", "source", "orphan", "mixed", "held"]) {
     const f = observationFixture(change === "held");
     f.append("pricing.input_usd", change === "replay" ? "deepseek-v4-pro" : "deepseek-v4.1-flash", pub => {
-      if (change === "price") pub.changes[0].facts[0].value += 1;
+      const fact = pub.changes[0].facts[0];
+      if (change === "price" && typeof fact.value === "number") fact.value += 1;
+      if (change === "text") {
+        pub.changes[0].valueType = "text";
+        fact.value = ["MIT", " "];
+      }
+      if (change === "money") {
+        pub.changes[0].valueType = "localized_money";
+        fact.value = {fr: {value: 24, currency: "EUR", tax: "ttc"}, en: {value: 20, currency: "USD"}};
+      }
       if (change === "proof") Object.values(pub.proofs)[0].capturedAt = "2026-01-01T00:00:00Z";
       if (change === "context") pub.context["prix-modeles-ia"] = {fr:[], en:[]};
       if (change === "parent") pub.parent = null;

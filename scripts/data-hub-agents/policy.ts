@@ -113,6 +113,8 @@ export function classify(base: string, head = "HEAD", cwd = process.cwd()) {
         requirePolicy(bytes.equals(Buffer.from(raw)), "INVALID_ENCODING");
         // Only coordinates come from the PR. Regenerate every byte, including
         // editorial snapshots, archive pointers and values, from the base.
+        // Replay validates each value against the trusted connector's type
+        // before comparing the full bilingual payload byte for byte.
         replayObservation(state, ref, raw, false);
       }
       return { eligible: true, v: 2, base, head, batches, archives: [] };
