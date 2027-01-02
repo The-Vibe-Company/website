@@ -1,0 +1,16 @@
+{
+  "original_url": "https://arquivo.pt/wayback/20240828184728id_/https://deepseek.com/",
+  "final_url": "https://arquivo.pt/wayback/20240828184728id_/https://deepseek.com/",
+  "http_status": 200,
+  "captured_at": "2024-08-28T18:47:28Z",
+  "content_sha256": "a48fef80c098186b8ad571bfa5f1ec06ae25a9ba456bcd2f1a7d1c92cc30fb72",
+  "file": "2024-08-28.html.gz",
+  "history": [],
+  "tool": "arquivo.pt",
+  "figure_ids": [
+    "prix-hist-44"
+  ],
+  "archive_url": "https://arquivo.pt/wayback/20240828184728id_/https://deepseek.com/",
+  "operator": "Data Hub",
+  "retrieved_at": "2027-01-02T12:19:09.700522+00:00"
+}
