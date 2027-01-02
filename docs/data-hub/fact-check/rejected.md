@@ -140,3 +140,17 @@ Décision du Data Hub : le communiqué Eurostat archivé https://ec.europa.eu/eu
 
 - souv-26 (FR et EN) : l’ancien chiffre de 11 prestataires et la mention du 28/12/2026 sont écartés. La copie Wayback du 14 décembre 2026 contient 14 fiches de prestataires distinctes.
 - souv-27 (FR et EN) : l’ancien chiffre de 20 décisions est écarté. La section 3.3.1 du catalogue ANSSI du 17 décembre 2026 contient 19 décisions distinctes dont la date de début tombe en 2026. Aucune vingtième décision n’a été trouvée dans une source primaire ANSSI.
+
+## 2027-01-02 | modeles-open-weight | mesures Artificial Analysis
+
+Les valeurs antérieures ci-dessous sont remplacées après une nouvelle lecture de la configuration publiée. Captures Firecrawl Local 0.1.1, sortie US, devise USD.
+
+- ow-20, tok/s : FR 35 → 39, EN 35 → 39. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/kimi-k3-1-pro).
+- ow-21, tok/s : FR 215 → 231, EN 215 → 231. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/deepseek-v4-1-flash).
+- ow-22, tok/s : FR 161 → 255, EN 161 → 255. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/mistral-5-0-flash).
+- ow-22, min/tâche : FR 14,0 → 8,8, EN 14.0 → 8.8. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/mistral-5-0-flash).
+- ow-23, tok/s : FR 102 → 112, EN 102 → 112. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/glm-5-4).
+- ow-24, tok/s : FR 284 → 347, EN 284 → 347. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/mistral-5-0-nano).
+- ow-24, min/tâche : FR 8,0 → 6,5, EN 8.0 → 6.5. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/mistral-5-0-nano).
+- ow-25, tok/s : FR 109 → 106, EN 109 → 106. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/mistral-large-4).
+- ow-26, tok/s : FR 93 → 98, EN 93 → 98. Relevé du 2027-01-02, [Artificial Analysis](https://artificialanalysis.ai/models/qwen4-35b-a3b).
