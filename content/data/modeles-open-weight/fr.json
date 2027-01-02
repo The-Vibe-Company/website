@@ -43,6 +43,7 @@
       "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
       "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
       "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
       "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
       "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
       "https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE",
@@ -139,7 +140,7 @@
       }
     ]
   },
-  "version": "2027-01-01",
+  "version": "2027-01-02",
   "chapters": [
     {
       "id": "parametres-architecture",
@@ -506,24 +507,24 @@
         {
           "id": "ow-16",
           "provider": "Mistral AI",
-          "model": "Mistral 5 (Flash, Nano) et Large 4",
+          "model": "Mistral 5 (Flash, Nano) / Mistral Large 4",
           "kind": "license",
-          "figure": "Mistral Ecosystem Open-Weight 5 (MIT modifiée)",
+          "figure": "Mistral Ecosystem Open-Weight 5 (MIT modifiée) / Mistral Ecosystem Open-Weight License",
           "valueInput": null,
           "valueOutput": null,
-          "unit": "licence open-weight conditionnelle",
-          "label": "Licence MIT modifiée gratuite pour usage et commercialisation, avec clause pour grands hébergeurs MaaS ou grandes entreprises",
-          "note": "Mistral précise que l'usage, la modification et la commercialisation sont libres sauf pour les fournisseurs de modèles en tant que service (MaaS) ou très grandes entreprises concernées par la clause dédiée.",
+          "unit": "licences open-weight",
+          "label": "Licences de Mistral 5 Flash, Mistral 5 Nano et Mistral Large 4",
+          "note": "Pour Mistral 5 Flash et Nano, Mistral précise que l'usage, la modification et la commercialisation sont libres sauf pour les fournisseurs de modèles en tant que service (MaaS) ou très grandes entreprises concernées par la clause dédiée. Fichier LICENSE de Mistral Large 4 : https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2027-01-01",
-          "sample": "annonce officielle",
+          "checkedAt": "2027-01-02",
+          "sample": "annonce officielle et fichier LICENSE",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
           "archive_url": "https://web.archive.org/web/20261223223455/https://mistral.ai/news/mistral-5/",
           "archived_at": "2026-12-23T22:34:55Z",
-          "citationText": "Licence MIT modifiée gratuite pour usage et commercialisation, avec clause pour grands hébergeurs MaaS ou grandes entreprises : Mistral Ecosystem Open-Weight 5 (MIT modifiée) (Mistral AI, relevé du 1er janvier 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/fr/data/modeles-open-weight",
-          "citationMarkdown": "[Mistral 5 (Flash, Nano) et Large 4 : Mistral Ecosystem Open-Weight 5 (MIT modifiée)](https://www.thevibecompany.co/fr/data/modeles-open-weight) (Mistral AI, 1er janvier 2027)"
+          "citationText": "Licences de Mistral 5 Flash, Mistral 5 Nano et Mistral Large 4 : Mistral Ecosystem Open-Weight 5 (MIT modifiée) / Mistral Ecosystem Open-Weight License (Mistral AI, Mistral 5 : 1er janvier 2027, Mistral Large 4 : 2 janvier 2027). Sources : https://mistral.ai/news/mistral-5/ et https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE via The Vibe Company, https://www.thevibecompany.co/fr/data/modeles-open-weight",
+          "citationMarkdown": "[Mistral 5 (Flash, Nano) / Mistral Large 4 : Mistral Ecosystem Open-Weight 5 (MIT modifiée) / Mistral Ecosystem Open-Weight License](https://www.thevibecompany.co/fr/data/modeles-open-weight) (Mistral AI, Mistral 5 : 1er janvier 2027, Mistral Large 4 : 2 janvier 2027) · [Mistral Large 4 LICENSE](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE)"
         },
         {
           "id": "ow-17",
@@ -944,7 +945,7 @@
     }
   ],
   "statsCount": 35,
-  "sourcesCount": 23,
+  "sourcesCount": 24,
   "jsonLd": {
     "types": [
       "Dataset",

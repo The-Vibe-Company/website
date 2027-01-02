@@ -139,6 +139,17 @@ export const openWeightRules = [
     ["flash-nano-license", "models.license", /under the (Mistral Ecosystem Open-Weight 5) license/, "Mistral Ecosystem Open-Weight 5"],
     ["modified-mit", "models.license", /\(a (modified MIT) license\)/, "modified MIT"],
   ]),
+  ...cite("ow-16", {
+    sourceUrl: "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
+    archive: {
+      digest: "d242ebedb53ffd7e26c220e3305665ca47e4e5267fa62ff4cdeb3953b8353c78",
+      capturedAt: "2027-01-02T12:33:12.341000Z",
+    },
+    fixturePath: "modeles-open-weight-ow-16-large-4.txt",
+    sha256: "2063d9293d366484f1cb9577770967ea080ba5a27a2e853691176a4a99e86f15",
+  }, [
+    ["large-4-license", "models.license", /^(Mistral Ecosystem Open-Weight License)\./, "Mistral Ecosystem Open-Weight License"],
+  ]),
   ...cite("ow-17", {
     sourceUrl: "https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE",
     archive: {
@@ -475,20 +486,5 @@ export const openWeightRules = [
     sha256: "fa2e4c21de1be835fb7227259f7ffd3c80410c44c5f5e0e06c6fa98ee0470368",
   }, [
     ["license", "models.license", />(Apache 2\.0)<\/a>/, "Apache 2.0"],
-  ]),
-];
-
-// Evidence for the Large 4 licence discrepancy. This rule is verified only by the audit test.
-export const blockedOpenWeightRules = [
-  ...cite("ow-16", {
-    sourceUrl: "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
-    archive: {
-      digest: "d242ebedb53ffd7e26c220e3305665ca47e4e5267fa62ff4cdeb3953b8353c78",
-      capturedAt: "2027-01-02T12:33:12.341000Z",
-    },
-    fixturePath: "modeles-open-weight-ow-16-large-4.txt",
-    sha256: "2063d9293d366484f1cb9577770967ea080ba5a27a2e853691176a4a99e86f15",
-  }, [
-    ["large-4-license", "models.license", /^(Mistral Ecosystem Open-Weight License)\./, "Mistral Ecosystem Open-Weight License"],
   ]),
 ];
