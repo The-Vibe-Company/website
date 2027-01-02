@@ -376,7 +376,7 @@ const CLOSED = "frontiere-2026";
 type Plate = { plate?: string; title?: ReactNode; lede?: ReactNode; children?: ReactNode };
 
 /** The plate of this letter, its title and its sentence, somewhere in what a chapter draws. */
-function plateOf(letter: string, node: ReactNode): Plate | undefined {
+export function plateOf(letter: string, node: ReactNode): Plate | undefined {
   for (const child of Children.toArray(node)) {
     if (!isValidElement<Plate>(child)) continue;
     const found = child.props.plate === letter ? child.props : plateOf(letter, child.props.children);
