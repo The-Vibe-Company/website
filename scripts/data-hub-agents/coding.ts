@@ -1,4 +1,4 @@
-import type { Connector, Duo } from "./connector";
+import type { Connector, Context, Duo, Fact } from "./connector";
 import { check, claude, compact, elements, only, tables, usd } from "./market";
 import { claudePlan, extractPrices, type Price } from "./pricing";
 import { codingSubscriptions } from "./subscriptions";
@@ -89,7 +89,77 @@ function measure(metric: string, prices: Price[], label: Duo, unit: Duo, descrip
   };
 }
 
+const swebench = "https://www.swebench.com/";
+const benchmarks = [
+  {
+    id: "coding-27", split: "Verified", entry: "Claude 4.5 Opus (high)", model: "Claude 4.5 Opus",
+    labels: {
+      fr: "Part des tâches résolues sur SWE-bench Verified, vue Bash only, par Claude 4.5 Opus avec mini-SWE-agent",
+      en: "Share of tasks resolved on SWE-bench Verified, Bash only view, by Claude 4.5 Opus with mini-SWE-agent",
+    },
+  },
+  {
+    id: "coding-28", split: "Multilingual", entry: "Gemini 3 Flash", model: "Gemini 3 Flash",
+    labels: {
+      fr: "Part des tâches résolues sur SWE-bench Multilingual par Gemini 3 Flash avec mini-SWE-agent, rang 1",
+      en: "Share of tasks resolved on SWE-bench Multilingual by Gemini 3 Flash with mini-SWE-agent, rank 1",
+    },
+  },
+];
+
+type Leaderboard = {
+  name: string;
+  results: { name: string; agent: string; model_display: string; resolved: number }[];
+};
+
+function swebenchScores(ctx: Context) {
+  let boards: Leaderboard[];
+  try {
+    const html = ctx.read(swebench);
+    boards = JSON.parse(only(elements(html, 'script#leaderboard-data[type="application/json"]')));
+    check(Array.isArray(boards));
+  } catch {
+    for (const { id } of benchmarks) ctx.hold(id, "MISSING_OR_CHANGED_TABLE");
+    return [];
+  }
+
+  const facts: Fact[] = [];
+  for (const { id, split, entry, model, labels } of benchmarks) {
+    let value: number;
+    try {
+      const board = only(boards.filter(b => b.name === split));
+      const result = only(board.results.filter(r => r.name === entry));
+      // The Verified Bash only view uses mini-SWE-agent within the full board.
+      check(result.agent === "mini-SWE-agent" && result.model_display === model);
+      check(Number.isFinite(result.resolved) && result.resolved >= 0 && result.resolved <= 100);
+      value = Math.round(result.resolved * 10) / 10;
+    } catch {
+      ctx.hold(id, "MISSING_OR_CHANGED_TABLE");
+      continue;
+    }
+
+    const name = model + " + mini-SWE-agent";
+    const matches = (["fr", "en"] as const).every(locale => {
+      const rows = ctx.rows[locale].filter(r => r.id === id);
+      const row = rows[0];
+      return rows.length === 1 && row.model === name && row.kind === "benchmark" &&
+        row.url === swebench && row.unit === "% résolu" && row.valueInput === value && row.valueOutput === null &&
+        row.label === labels[locale];
+    });
+    if (!matches) ctx.hold(id, "EDITORIAL_MISMATCH");
+    else facts.push({ key: id, name: [name, name], value, related: [id], sources: [swebench] });
+  }
+  return facts;
+}
+
 export const connectors: Connector[] = [
+  {
+    dataset: "coding-agents", metric: "coding.swebench_pct", precision: 1,
+    label: ["Tâches SWE-bench résolues", "SWE-bench tasks resolved"], unit: ["%", "%"],
+    description: ["Part des tâches résolues par mini-SWE-agent sur Verified (Bash only) ou Multilingual.",
+      "Share of tasks resolved by mini-SWE-agent on Verified (Bash only) or Multilingual."],
+    extract: swebenchScores,
+  },
   {
     dataset: "coding-agents", metric: "coding.subscription", valueType: "localized_money",
     label: ["Abonnement ChatGPT", "ChatGPT subscription"], unit: ["/ mois", "/ month"], precision: 2,
