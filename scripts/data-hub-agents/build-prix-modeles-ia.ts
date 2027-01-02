@@ -7,8 +7,8 @@ import { observationsDir } from "../../src/lib/observation-store";
 import { isMoney, type Publication } from "../../src/lib/observations";
 import { rules } from "./citation-rules";
 import { replayCitationRules } from "./citations";
-import { archive, scan } from "./connector";
-import { compact, elements, only } from "./market";
+import { scan } from "./connector";
+import { replayPricingNotes } from "./prix-modeles-ia-notes";
 import { connectors as prices } from "./pricing";
 import { connectors as subscriptions } from "./subscriptions";
 import captures from "./prix-modeles-ia-captures.json";
@@ -33,7 +33,7 @@ const manual = {
 function amounts(locale: Locale, text: string, kind: "price" | "discount" | "euro") {
   const pattern = kind === "discount" ? /(\d+)(?= ?%)/g : locale === "fr"
     ? /(?<![\d.,])(\d+(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?)(?=\s*[$€])/g
-    : /(?<=[$€])(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d.]|,\d)/g;
+    : /(?<=[$€])(\d+(?:,\d{3})*(?:\.\d+)?)(?!\d|[.,]\d)/g;
   return [...text.matchAll(pattern)].filter(match => kind !== "euro" ||
     (locale === "fr" ? text.slice(match.index + match[0].length).trimStart().startsWith("€")
       : text[match.index - 1] === "€"));
@@ -105,15 +105,7 @@ export function generatePricingEditions() {
     for (const locale of ["fr", "en"] as const)
       values[locale].forEach((value, position) => record(locale, id, position, value));
 
-  // The beta observation covers the discounted price. The chart also uses
-  // the list rates printed beside it on the same archived pricing card.
-  const grokUrl = fr.chapters.flatMap(chapter => chapter.stats).find(row => row.id === "prix-43")!.url;
-  const grokRates = elements(archive(grokUrl, captures[grokUrl as keyof typeof captures]).body, "dl > div").map(compact).filter(row => row.endsWith("/ 1M tokens"));
-  const listRate = (direction: string) =>
-    Number(only(grokRates.map(row => new RegExp("^" + direction + " List price \\$(\\d+(?:\\.\\d+)?), beta price ").exec(row))
-      .filter(match => match !== null))[1]);
-
-  const listPrices = [listRate("Input"), listRate("Output")];
+  const { listPrices, business, shared, thresholds } = replayPricingNotes(pub.proofs);
 
   function edition(locale: Locale) {
     const template = editions[locale];
@@ -132,9 +124,19 @@ export function generatePricingEditions() {
           const figure = render(locale, row.figure, values, kind, row.id);
           const citationText = render(locale, row.citationText, row.id === "prix-43" ? [...values, ...listPrices] : values, kind, row.id);
           const citationMarkdown = render(locale, row.citationMarkdown, values, kind, row.id);
+          const notePrices = row.id === "prix-31" ? business[locale]
+            : row.id === "prix-18" ? observations[locale].get("prix-01") : shared.get(row.id);
+          const euro = euroNotes.get(row.id);
+          const pricedNote = euro ? render(locale, row.note, euro, "euro", row.id)
+            : notePrices ? render(locale, row.note, notePrices, "price", row.id) : row.note;
+          const threshold = thresholds.get(row.id);
+          const note = threshold === undefined ? pricedNote : pricedNote.replace(
+            locale === "fr" ? /(?<=Au-delà de )[\d ]+(?= tokens)/g : /(?<=Above )[\d,]+(?= (?:input |prompt )?tokens)/g,
+            threshold.toLocaleString("en-US").replaceAll(",", locale === "fr" ? " " : ","),
+          );
           return {
             ...row, figure, citationText, citationMarkdown,
-            ...(euroNotes.has(row.id) ? { note: render(locale, row.note, euroNotes.get(row.id)!, "euro", row.id) } : {}),
+            note,
             valueInput: kind === "discount" ? null : values[0],
             valueOutput: ["api", "api-history", "batch"].includes(row.kind) ? values[1] : null,
           };
@@ -147,7 +149,7 @@ export function generatePricingEditions() {
   for (const locale of ["fr", "en"] as const) {
     if (!isDeepStrictEqual(result[locale], editions[locale])) {
       const rows = result[locale].chapters.flatMap(chapter => chapter.stats);
-      const oldRows = editions[locale].chapters.flatMap(chapter => chapter.stats);
+      const oldRows = editions[locale].chapters.map(chapter => chapter.stats).flat();
       const changed = rows.filter((row, index) => !isDeepStrictEqual(row, oldRows[index]));
       throw Error(locale + ": observation-backed edition differs from the baseline: " +
         JSON.stringify(changed.map(row => [row.id, row.figure, row.citationMarkdown])));
