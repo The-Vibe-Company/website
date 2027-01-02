@@ -21,8 +21,7 @@ requires that exact destination and the original cited URL in the metadata.
 Article 99 and the Alice Recoque budget preserve exact EUR tokens with spaces
 or HTML nonbreaking spaces and divide by 1,000,000 for the editorial millions.
 The Alice Recoque press release verifies the budget and calls it Europe's
-newest exascale system. The ordinal in the displayed figure is not stated
-explicitly in that passage. The Choose France total adds the four project
+newest exascale system. The passage leaves the displayed claim of second place unconfirmed. The Choose France total adds the four project
 amounts in tenths of a billion EUR.
 
 The page rules run through the repository's existing Bun test step. Adding
