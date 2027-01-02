@@ -32,7 +32,7 @@ def check(data=DATA):
             stamp = item["captured_at"]
             if (item["original_url"] != url or not item["final_url"] or item["http_status"] != 200
                     or not stamp.endswith("Z") or not name.startswith(datetime.fromisoformat(stamp).date().isoformat())
-                    or Path(name).name != name or not name.endswith((".html.gz", ".txt.gz"))):
+                    or Path(name).name != name or not name.endswith((".html.gz", ".txt.gz", ".png.gz"))):
                 raise ValueError(f"{path}: invalid capture metadata")
             source_store.validate_capture(item)
             if "markdown_file" in item:
@@ -47,6 +47,8 @@ def check(data=DATA):
                     raise ValueError(f"{image}: invalid PNG or image hash mismatch")
             blob = path.parent / name
             body = gzip.decompress(blob.read_bytes())
+            if name.endswith(".png.gz") and not body.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError(f"{blob}: invalid PNG")
             key = "text_sha256" if name.endswith(".txt.gz") else "content_sha256"
             if not body or hashlib.sha256(body).hexdigest() != item[key]:
                 raise ValueError(f"{blob}: content hash mismatch")
