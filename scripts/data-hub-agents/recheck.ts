@@ -1,30 +1,13 @@
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { batchBytes, readRevisions } from "../../src/lib/enterprise-series-store";
 import { observationsDir } from "../../src/lib/observation-store";
 import type { Publication } from "../../src/lib/observations";
 import { editorial } from "./connector";
 import { registry } from "./observations";
+import { capture, storeCapture } from "./capture";
 
-// Run only after trusted-base classification, in the clean candidate. HTML
-// includes volatile markup, so compare extracted facts, including their units,
-// identities and sources. Never follow an arbitrary redirect or save this read.
 async function primary(url: string) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(30000), redirect: "error" });
-  if (res.status !== 200 || !res.body) throw Error("Source unavailable " + url);
-  const bytes: Uint8Array[] = [];
-  let size = 0;
-  const reader = res.body.getReader();
-  while (true) {
-    const { value: chunk, done } = await reader.read();
-    if (done) break;
-    size += chunk.byteLength;
-    if (size > 32 * 1024 * 1024) {
-      await reader.cancel();
-      throw Error("Oversized source " + url);
-    }
-    bytes.push(chunk);
-  }
-  return Buffer.concat(bytes).toString("utf8");
+  return (await capture(url)).body.toString("utf8");
 }
 
 export async function recheck(pub: Publication, read = primary) {
@@ -61,11 +44,32 @@ export async function recheck(pub: Publication, read = primary) {
 
 if (import.meta.main) {
   const versions = readRevisions(observationsDir);
-  const refs = Bun.argv.slice(2);
+  const { values, positionals: refs } = parseArgs({
+    args: Bun.argv.slice(2),
+    allowPositionals: true,
+    options: { "require-country": { type: "string" }, "require-currency": { type: "string" },
+      store: { type: "boolean" } },
+  });
+  const requireCountry = values["require-country"];
+  const requireCurrency = values["require-currency"];
+  if ((requireCountry !== undefined && requireCountry !== "FR") ||
+      (requireCurrency !== undefined && requireCurrency !== "EUR")) throw Error("Expected FR / EUR");
   if (!refs.length || !refs.every((ref) => versions.includes(ref)))
     throw Error("Expected published batch digests");
   for (const ref of refs) {
-    const pub = JSON.parse(batchBytes(ref, observationsDir));
-    console.log(JSON.stringify({ ref, sources: await recheck(pub) }));
+    const pub: Publication = JSON.parse(batchBytes(ref, observationsDir));
+    const readings = new Map<string, Awaited<ReturnType<typeof capture>>>();
+    const sources = await recheck(pub, async url => {
+      const reading = await capture(url, { requireCountry, requireCurrency });
+      if (values.store) readings.set(url, reading);
+      return reading.body.toString("utf8");
+    });
+    // Default rechecks are read-only. Write only after the entire batch agrees.
+    for (const [url, reading] of readings) {
+      const ids = pub.changes.flatMap(change => change.facts.flatMap(fact =>
+        fact.sources.includes(url) ? fact.related ?? [] : []));
+      storeCapture(reading, ids);
+    }
+    console.log(JSON.stringify({ ref, sources }));
   }
 }

@@ -21,7 +21,7 @@
     "data-og:generate": "bun scripts/generate-data-og.tsx",
     "data-history:build": "bun scripts/data-history.ts",
     "data:agent": "bun scripts/data-hub-agents/agent.ts",
-    "data:agent-check": "tsc -p scripts/data-hub-agents/tsconfig.json && bun run data:agent --check",
+    "data:agent-check": "tsc -p scripts/data-hub-agents/tsconfig.json && bun scripts/data-hub-agents/citations.ts && bun run data:agent --check",
     "data:journal": "bun scripts/data-hub-agents/journal.ts",
     "data:confirm": "bun scripts/data-hub-agents/confirm.ts",
     "data:recheck": "bun scripts/data-hub-agents/recheck.ts",

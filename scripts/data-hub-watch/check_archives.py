@@ -34,6 +34,12 @@ def check(data=DATA):
                     or not stamp.endswith("Z") or not name.startswith(datetime.fromisoformat(stamp).date().isoformat())
                     or Path(name).name != name or not name.endswith((".html.gz", ".txt.gz"))):
                 raise ValueError(f"{path}: invalid capture metadata")
+            source_store.validate_capture(item)
+            if "markdown_file" in item:
+                markdown = path.parent / item["markdown_file"]
+                text = gzip.decompress(markdown.read_bytes())
+                if not text.strip() or hashlib.sha256(text).hexdigest() != item["markdown_sha256"]:
+                    raise ValueError(f"{markdown}: markdown hash mismatch")
             blob = path.parent / name
             body = gzip.decompress(blob.read_bytes())
             key = "text_sha256" if name.endswith(".txt.gz") else "content_sha256"
