@@ -180,7 +180,13 @@ function readValues(rule: SovereignEvidence, text: string) {
   const numbers = raw.map((value, i) => sourceNumber(value) / (rule.scale?.[i] ?? 1));
   if (rule.id === "souv-15") {
     // Sum in tenths of a billion to keep the decimal arithmetic exact.
-    return { input: numbers.reduce((sum, value) => sum + Math.round(value * 10), 0) / 10, output: null };
+    const input = numbers.reduce((sum, value) => sum + Math.round(value * 10), 0) / 10;
+    const display = input.toFixed(1);
+    return {
+      input,
+      output: null,
+      figures: [display.replace(".", ",") + " Md€ annoncés", "€" + display + " billion announced"],
+    };
   }
   return { input: numbers[0], output: numbers[1] ?? null };
 }
@@ -198,7 +204,7 @@ export function verifyRow(rule: SovereignEvidence, text: string, rows: Rows) {
     return row;
   });
   if (mismatches.length) throw Error(rule.id + ": " + mismatches.join("/") + " editorial value mismatch");
-  return { ...reading, pair };
+  return { ...reading, figures, pair };
 }
 
 export function replayRule(rule: SovereignEvidence, rows: Rows, source?: string) {
@@ -219,8 +225,9 @@ export function replayRule(rule: SovereignEvidence, rows: Rows, source?: string)
         !row.citationText.includes(rank.sourceUrl) ||
         !row.citationMarkdown.includes(`](${rank.sourceUrl})`)))
       throw Error(rule.id + ": missing supplementary rank citation");
+    return { ...reading, supplementaryUrl: rank.sourceUrl };
   }
-  return reading;
+  return { ...reading, supplementaryUrl: undefined };
 }
 
 function regeneratePdf(rule: SovereignEvidence, bytes: Buffer): string {
