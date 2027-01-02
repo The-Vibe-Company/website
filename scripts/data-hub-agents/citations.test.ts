@@ -9,7 +9,7 @@ const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(118);
+  expect(verifyCitationRules()).toBe(125);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -75,4 +75,25 @@ test("Mistral Large EUR prices match the input and output notes in both language
       ? `${input.replace(".", ",")} € en entrée et ${output.replace(".", ",")} € en sortie`
       : `€${input} input and €${output} output`);
   }
+});
+
+test("replay coding agent percentages against both editorial languages", () => {
+  const coding = rules.filter(rule => rule.dataset === "coding-agents");
+  expect(verifyCitationRules(coding)).toBe(7);
+  for (const rows of Object.values(editorial("coding-agents"))) {
+    for (let i = 29; i <= 35; i++) {
+      const id = "coding-" + i;
+      const row = rows.find(row => row.id === id);
+      if (row?.valueInput == null) throw Error(id + ": missing percentage");
+      const matches = coding.filter(rule => rule.figureIds.includes(id));
+      expect(matches.map(rule => [rule.sourceUrl, rule.value])).toEqual([[row.url, row.valueInput]]);
+    }
+  }
+});
+
+test("reject the execution percentage for planning and nested fixture paths", () => {
+  const planning = rules.find(rule => rule.id === "coding-35")!;
+  expect(() => verifyCitationRules([{ ...planning, value: 80 }])).toThrow("value mismatch");
+  expect(() => verifyCitationRules([{ ...planning, fixturePath: "coding-agents/../coding-35.txt" }]))
+    .toThrow("invalid fixture path");
 });

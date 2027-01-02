@@ -1,3 +1,4 @@
+import { codingRules } from "./coding-agents";
 import { historyRules } from "./prix-history";
 import type { CitationRule } from "../citations";
 
@@ -34,4 +35,5 @@ export const rules: CitationRule[] = [
     value: 2,
   },
   ...historyRules,
+  ...codingRules,
 ];
