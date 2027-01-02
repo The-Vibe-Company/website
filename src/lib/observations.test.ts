@@ -237,6 +237,7 @@ test("localized receipts select the right language, price order and export colum
     const pub = publication("localized_money", { fr, en }, {
       fr: { ...fr, value: 20, tax: "ht" }, en: { ...en, value: 25, tax: "excl" },
     });
+    pub.changes.push({ ...publication(undefined, 24, 12).changes[0], metric: "numeric" });
     pub.changes.push({ ...publication("text", "MIT", ["Propriétaire", "Proprietary"]).changes[0], metric: "license" });
     const raw = JSON.stringify(pub) + "\n";
     const ref = hash(raw);
@@ -245,6 +246,12 @@ test("localized receipts select the right language, price order and export colum
     const collection = readObservations(ref, dir)!;
     const query = { dataset: sample.dataset, metric: sample.metric, edition: ref };
     for (const locale of locales) {
+      const numeric = selectView(collection, locale, { ...query, metric: "numeric" })!;
+      expect(numeric).not.toHaveProperty("valueType");
+      expect(JSON.stringify(numeric.rows[1])).toBe(JSON.stringify({
+        key: "1", name: locale === "fr" ? "Nom" : "Name", value: 12, display: "12",
+        batch: ref, width: 50, sources: [], related: [],
+      }));
       const rows = selectView(collection, locale, { ...query, metric: "license" })!.rows;
       const label = locale === "fr" ? "Propriétaire" : "Proprietary";
       expect(rows.map(r => r.value)).toEqual(["MIT", label]);

@@ -224,7 +224,11 @@ export function replayObservation(state: State, ref: string, raw: string, truste
   const pub: Publication = JSON.parse(raw);
   for (const measure of pub.changes) {
     const connector = registry.get(measure.metric);
-    if (!connector || measure.facts.some(({ value }) => !validValue(connector, value)))
+    if (
+      !connector ||
+      (measure.valueType ?? "number") !== (connector.valueType ?? "number") ||
+      measure.facts.some(({ value }) => !validValue(connector, value))
+    )
       throw Error("INVALID_OBSERVATION_VALUE");
   }
   const requests = pub.changes.flatMap(({ dataset, metric, facts }) =>

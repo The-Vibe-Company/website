@@ -211,11 +211,12 @@ test("v2 replays a chain exclusively from a clean base and reports its exact dig
 });
 
 test("v2 rejects forged evidence, changed values, replay, unknown metrics and mixed scope", () => {
-  for (const change of ["price", "text", "money", "proof", "context", "parent", "metric", "replay", "source", "orphan", "mixed", "held"]) {
+  for (const change of ["price", "type", "text", "money", "proof", "context", "parent", "metric", "replay", "source", "orphan", "mixed", "held"]) {
     const f = observationFixture(change === "held");
     f.append("pricing.input_usd", change === "replay" ? "deepseek-v4-pro" : "deepseek-v4.1-flash", pub => {
       const fact = pub.changes[0].facts[0];
       if (change === "price" && typeof fact.value === "number") fact.value += 1;
+      if (change === "type") pub.changes[0].valueType = "text";
       if (change === "text") {
         pub.changes[0].valueType = "text";
         fact.value = ["MIT", " "];
@@ -234,6 +235,8 @@ test("v2 rejects forged evidence, changed values, replay, unknown metrics and mi
     if (change === "mixed") f.write(index, "[]\n");
     const head = f.commit();
     f.git("checkout", "-q", "--detach", f.base);
-    expect(f.inspect(head).eligible, change).toBe(false);
+    const result = f.inspect(head);
+    expect(result.eligible, change).toBe(false);
+    if (["type", "text", "money"].includes(change)) expect(result.reason).toBe("INVALID_OBSERVATION_VALUE");
   }
 });

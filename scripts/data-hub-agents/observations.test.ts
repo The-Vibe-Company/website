@@ -273,10 +273,16 @@ test("text and price connectors replay both languages and hold changes to measur
       expect(decide()).toBe("HOLD_IDENTITY");
       prior.name = ["Test", "Test"];
       if (valueType === "localized_money") {
+        value = { fr: { value: 24, currency: "EUR", tax: "ttc" }, en: { value: 20, currency: "USD", tax: "excl" } };
+        expect(decide()).toBe("HOLD_IDENTITY");
         value = price(20, "ht");
         expect(decide()).toBe("HOLD_IDENTITY");
       }
-      group.valueType = "number";
+      value = updated;
+      const delta = plan(state, [next], first).raw!;
+      replayObservation(state, hash(delta), delta, true);
+      expect(decide()).toBe("UNCHANGED");
+      state.groups.get(metric).valueType = "number";
       expect(decide()).toBe("HOLD_IDENTITY");
     } finally {
       registry.delete(metric);
