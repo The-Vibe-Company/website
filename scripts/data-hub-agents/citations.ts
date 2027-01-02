@@ -6,6 +6,12 @@ import type { Proof } from "../../src/lib/observations";
 import { archive } from "./connector";
 import { rules } from "./citation-rules";
 
+type SourceConversion = {
+  source_value: string;
+  source_unit: "USD / 1K tokens" | "US cents / 1M tokens";
+  conversion: { factor: "1000" | "0.01"; to_unit: "USD / 1M tokens" };
+};
+
 export type CitationRule = {
   id: string;
   dataset: string;
@@ -23,19 +29,36 @@ export type CitationRule = {
   passage?: string; // Omit when the fixture itself is the exact passage.
   extractor: RegExp; // Exactly one match, with the value in group 1.
   value: string | number;
+  sourceConversion?: SourceConversion;
 };
 
-export function figurePrices(figure: string, locale: "fr" | "en") {
+function decimalFigurePrices(figure: string, locale: "fr" | "en") {
   if (locale === "fr") {
     return [...figure.matchAll(/(?<![\d.,])(\d+(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?)\s*([$€])/g)]
-      .map(([, amount, symbol]) => ({ value: Number(amount.replace(/[ \u00a0\u202f]/g, "").replace(",", ".")), symbol }));
+      .map(([, amount, symbol]) => ({ value: amount.replace(/[ \u00a0\u202f]/g, "").replace(",", "."), symbol }));
   }
   return [...figure.matchAll(/([$€])(\d+(?:,\d{3})*(?:\.\d+)?)(?![\d.]|,\d)/g)]
-    .map(([, symbol, amount]) => ({ value: Number(amount.replaceAll(",", "")), symbol }));
+    .map(([, symbol, amount]) => ({ value: amount.replaceAll(",", ""), symbol }));
 }
 
-export function verifyCitationRules(selection = rules) {
+export function figurePrices(figure: string, locale: "fr" | "en") {
+  return decimalFigurePrices(figure, locale).map(({ value, symbol }) => ({ value: Number(value), symbol }));
+}
+
+function multiplyDecimals(amount: string, factor: string) {
+  const [whole, fraction = ""] = amount.split(".");
+  const [factorWhole, factorFraction = ""] = factor.split(".");
+  const scale = fraction.length + factorFraction.length;
+  const digits = (BigInt(whole + fraction) * BigInt(factorWhole + factorFraction))
+    .toString().padStart(scale + 1, "0");
+  if (!scale) return digits;
+  const decimal = digits.slice(-scale).replace(/0+$/, "");
+  return digits.slice(0, -scale) + (decimal ? "." + decimal : "");
+}
+
+export function replayCitationRules(selection = rules) {
   const ids = new Set<string>();
+  const results: Array<{ id: string; value: string | number } & Partial<SourceConversion>> = [];
   const figures = new Map<string, Stat[]>();
   function rowsFor(locale: "fr" | "en") {
     if (!figures.has(locale)) {
@@ -45,7 +68,7 @@ export function verifyCitationRules(selection = rules) {
     return figures.get(locale)!;
   }
   for (const rule of selection) {
-    const { id, extractor, value } = rule;
+    const { id, extractor, value, sourceConversion } = rule;
     if (ids.has(id) || !rule.figureIds.length ||
         [id, rule.dataset, rule.metric, rule.key, ...rule.figureIds].some(s => !s.trim()))
       throw Error(id + ": invalid citation identity");
@@ -66,9 +89,22 @@ export function verifyCitationRules(selection = rules) {
     const pattern = new RegExp(extractor.source, extractor.flags.replace("g", "") + "g");
     const matches = [...passage.matchAll(pattern)];
     const raw = matches[0]?.[1];
+    const sourceValue = sourceConversion?.source_value ?? value;
     if (matches.length !== 1 || !raw?.trim() ||
-        (typeof value === "number" ? !Number.isFinite(value) || Number(raw) !== value : raw !== value))
+        (typeof sourceValue === "number" ? !Number.isFinite(sourceValue) || Number(raw) !== sourceValue : raw !== sourceValue))
       throw Error(id + ": extracted value mismatch");
+    let converted: string | undefined;
+    if (sourceConversion) {
+      const { source_unit, conversion } = sourceConversion;
+      const factors = { "USD / 1K tokens": "1000", "US cents / 1M tokens": "0.01" };
+      if (!rule.publishedPriceUrl || conversion.to_unit !== "USD / 1M tokens" ||
+          conversion.factor !== factors[source_unit] || !/^\d+(?:\.\d+)?$/.test(raw))
+        throw Error(id + ": invalid source unit or conversion");
+      converted = multiplyDecimals(raw, conversion.factor);
+      if (converted !== String(value))
+        throw Error(id + ": converted value mismatch (" + converted + " vs " + value + ")");
+    }
+    results.push({ id, value: converted ?? value, ...sourceConversion });
     if (!rule.publishedPriceUrl && !rule.publishedFigure) continue;
     const field = rule.metric === "pricing.input_usd" ? "valueInput" :
       rule.metric === "pricing.output_usd" ? "valueOutput" : undefined;
@@ -81,16 +117,29 @@ export function verifyCitationRules(selection = rules) {
         const row = rowsFor(locale).find(item => item.id === figureId);
         if (rule.publishedPriceUrl &&
             (!row || !field || typeof value !== "number" || row.url !== rule.publishedPriceUrl ||
-              row.model !== rule.publishedModel || row.unit !== "USD / 1M tokens" || row[field] !== value))
-          throw Error(id + ": published price mismatch");
-        const price = figurePrices(row?.figure ?? "", locale)[expected.position];
+              row.model !== rule.publishedModel || row.unit !== "USD / 1M tokens" ||
+              (converted !== undefined ? String(row[field]) !== converted : row[field] !== value)))
+          throw Error(`${id}: published price mismatch (${locale}, ${figureId}, replayed ${converted ?? value}, published ${field && row?.[field]})`);
+        const price = decimalFigurePrices(row?.figure ?? "", locale)[expected.position];
         const symbol = expected.currency === "EUR" ? "€" : "$";
         if (rule.dataset !== "prix-modeles-ia" || !price || price.symbol !== symbol ||
-            price.value !== Number(String(value).replace(",", "."))) throw Error(id + ": published figure mismatch");
+            (converted !== undefined ? multiplyDecimals(price.value, "1") !== converted :
+              Number(price.value) !== Number(String(value).replace(",", "."))))
+          throw Error(id + ": published figure mismatch (" + locale + ", " + figureId + ")");
       }
     }
   }
-  return ids.size;
+  return results;
 }
 
-if (import.meta.main) console.log(`[ok] ${verifyCitationRules()} citations replayed offline`);
+export function verifyCitationRules(selection = rules) {
+  return replayCitationRules(selection).length;
+}
+
+if (import.meta.main) {
+  const results = replayCitationRules();
+  for (const result of results) {
+    if (result.conversion) console.log(JSON.stringify(result));
+  }
+  console.log(`[ok] ${results.length} citations replayed offline`);
+}

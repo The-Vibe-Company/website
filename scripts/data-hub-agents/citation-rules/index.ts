@@ -1,3 +1,4 @@
+import { convertedHistoryRules } from "./converted-history";
 import { subscriptionFigureRules } from "./prix-subscriptions";
 import { frenchCaptureRules } from "./prix-fr";
 import { historyRules } from "./prix-history";
@@ -36,6 +37,7 @@ export const rules: CitationRule[] = [
     value: 2,
   },
   ...historyRules,
+  ...convertedHistoryRules,
   ...frenchCaptureRules,
   ...subscriptionFigureRules,
 ];

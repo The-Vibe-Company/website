@@ -152,6 +152,8 @@ Run `bun scripts/data-hub-agents/citations.ts` or `bun run data:agent-check`. Re
 
 Bun loads `no-network.preload.ts` through `bunfig.toml` for every test. The Python watch tests load `tests/no_network.py` through unittest discovery, shared support and pytest. Inject fixture responses for transport and country checks. CI and tests must stay offline. Live source rechecks belong only in the 08:00 and 20:00 Europe/Paris watch and in `data:recheck`.
 
+The historical OpenAI rules for `prix-hist-01` through `prix-hist-07` and `prix-hist-09` pin the original amounts, units and tariff context. Replay uses exact decimal factors of 1000 for USD per 1K tokens and 0.01 for US cents per 1M tokens. It checks both published locales and reports `source_value`, `source_unit` and `conversion`. A discrepancy blocks replay pending source review.
+
 ### Capture with Firecrawl Local
 
 Install the pinned Rust binary and local Chrome or Chromium for JavaScript rendering. The local parser also handles PDFs. No API key is needed.
@@ -290,7 +292,7 @@ This table replaces section 7, point 5 of [METHODOLOGY](../data-hub-watch/METHOD
 
 ### Figures and sources
 
-- Primary source or rejected. Never invent, estimate or convert a figure to fill a gap.
+- Primary source or rejected. Never invent or estimate a figure to fill a gap. Approved exact unit conversions require pinned source evidence and a declared factor.
 - Archive each source when it is read, and commit the archive.
 - Cover every frontier model release on day 0, with data and an SEO article.
 - Keep both languages in line: same rows, same ids, same values, except an official price that differs by country.
