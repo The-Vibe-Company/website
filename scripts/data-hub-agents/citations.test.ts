@@ -9,7 +9,7 @@ const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(144);
+  expect(verifyCitationRules()).toBe(151);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -119,4 +119,25 @@ test("grouped subscription amounts cannot match a smaller price", () => {
     .toEqual([103, 1229, 510]);
   expect(figurePrices("$100, $200,000, or $500 per month", "en").map(p => p.value))
     .toEqual([100, 200000, 500]);
+});
+
+test("replay coding agent percentages against both editorial languages", () => {
+  const coding = rules.filter(rule => rule.dataset === "coding-agents");
+  expect(verifyCitationRules(coding)).toBe(7);
+  for (const rows of Object.values(editorial("coding-agents"))) {
+    for (let i = 29; i <= 35; i++) {
+      const id = "coding-" + i;
+      const row = rows.find(row => row.id === id);
+      if (row?.valueInput == null) throw Error(id + ": missing percentage");
+      const matches = coding.filter(rule => rule.figureIds.includes(id));
+      expect(matches.map(rule => [rule.sourceUrl, rule.value])).toEqual([[row.url, row.valueInput]]);
+    }
+  }
+});
+
+test("reject the execution percentage for planning and nested fixture paths", () => {
+  const planning = rules.find(rule => rule.id === "coding-35")!;
+  expect(() => verifyCitationRules([{ ...planning, value: 80 }])).toThrow("value mismatch");
+  expect(() => verifyCitationRules([{ ...planning, fixturePath: "coding-agents/../coding-35.txt" }]))
+    .toThrow("invalid fixture path");
 });
