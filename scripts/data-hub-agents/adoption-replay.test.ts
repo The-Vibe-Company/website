@@ -8,7 +8,7 @@ test("covers all 32 bilingual rows and keeps the Eurostat conflicts out of stage
   expect(coverage.map(({ id }) => id).sort())
     .toEqual(Array.from({ length: 32 }, (_, i) => "adopt-" + String(i + 1).padStart(2, "0")));
   expect(coverage.filter(row => row.locales.some(row => row.status === "blocked")).map(row => row.id))
-    .toEqual(["adopt-01", "adopt-04", "adopt-12", "adopt-15", "adopt-18", "adopt-20", "adopt-30"]);
+    .toEqual(["adopt-01", "adopt-04", "adopt-12", "adopt-15", "adopt-18"]);
   expect(heldEurostat.map(cell => [cell.coordinate, cell.value]).sort())
     .toEqual([["EU27_2020.2025.ANY.GE10", 19.9], ["EU27_2020.2026.TM.GE10", 20.7]]);
   const { facts } = stagedEurostat.measure;
@@ -52,4 +52,22 @@ test("all 15 editorial citation rows have pinned extracts", () => {
   for (const n of ["06", "07", "11", "12", "17", "18", "19", "20", "26", "27", "28", "29", "30", "31", "32"]) {
     expect(citationIds.has("adopt-" + n)).toBe(true);
   }
+});
+
+for (const locale of locales) {
+  test(`rejects ${locale} adopt-20 labels that omit information search tools`, () => {
+    const id = "adopt-20";
+    const row = rows[locale].find(row => row.id === id)!;
+    const bindings = adoptionCitations.flatMap(item => item.id === id && item.binding ? [item.binding] : []);
+    const label = row.label.replace(/ ou outils de recherche d'informations| or information search tools/, "");
+    expect(() => verifyEditorial(id, { ...row, label }, locale, bindings)).toThrow("editorial label scope");
+  });
+}
+
+test("rejects the French adopt-30 figure without its approximate qualifier", () => {
+  const id = "adopt-30";
+  const row = rows.fr.find(row => row.id === id)!;
+  const bindings = adoptionCitations.flatMap(item => item.id === id && item.binding ? [item.binding] : []);
+  const figure = row.figure.replace(/^près de /, "+");
+  expect(() => verifyEditorial(id, { ...row, figure }, "fr", bindings)).toThrow("missing approximate qualifier");
 });
