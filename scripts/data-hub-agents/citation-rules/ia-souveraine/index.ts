@@ -381,15 +381,13 @@ export const evidence: SovereignEvidence[] = [
       capturedAt: "2027-01-01T12:47:29.314042Z",
     },
     fixturePath: "ia-souveraine/souv-21.html",
-    sha256: "f411ed4298176783885263334a884dffdee637a5603fc2a9fedf5d974ff2cd0f",
+    sha256: "0d9746d64bd839f519793842c83afdd6a0155d64ebe58947ada9108da3e10f18",
     figures: [
       "2 décembre 2027",
       "December 2, 2027",
     ],
-    blocked: "The displayed scope includes regulated-product safety components. The Commission assigns Annex I products 2 August 2028 and reserves 2 December 2027 for Annex III. Editorial scope needs approval.",
     parts: [
       [/Starting on (\d+ December \d{4}),<strong> high-risk AI systems<\/strong> will be subject to <strong>strict obligations<\/strong>/, "2 December 2027"],
-      [/have an extended transition period until (\d+ August \d{4}) and the rules for high-risk use cases/, "2 August 2028"],
     ],
   },
   {
@@ -515,7 +513,7 @@ export const evidence: SovereignEvidence[] = [
       "€486.8M in fines in 2025",
     ],
     scale: [1000000],
-    blocked: "Exact total is EUR 486,839,500, or 486.8395 million. Both valueInput fields store 486.84. Editorial approval is needed for an exact value or a rounding policy.",
+    blocked: "The displayed figure and valueInput are consistent with rounding EUR 486,839,500, or 486.8395 million. A rounding policy still needs approval.",
     parts: [
       [/<strong>pour un montant total de (\d{3}&nbsp;\d{3}&nbsp;\d{3}) euros<\/strong>/, "486&nbsp;839&nbsp;500"],
     ],

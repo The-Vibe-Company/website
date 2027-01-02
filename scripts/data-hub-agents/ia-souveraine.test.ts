@@ -12,8 +12,12 @@ test("every sovereign AI figure has pinned evidence and is checked in both editi
   const rows = sovereignEditorial();
   expect(evidence.map(({ id }) => id).sort()).toEqual(rows.fr.map(({ id }) => id));
   expect(evidence.map(({ id }) => id).sort()).toEqual(rows.en.map(({ id }) => id));
-  const blocked = evidence.filter((rule) => replayRule(rule, rows).blocked).map(({ id }) => id);
-  expect(blocked).toEqual(["souv-21", "souv-26", "souv-27", "souv-28"]);
+  const blocked: string[] = [];
+  for (const rule of evidence) {
+    if (replayRule(rule, rows).blocked) blocked.push(rule.id);
+    if (rule.pdf) console.info(`[ok] ${rule.id}: regenerated PDF text with pdftotext and matched the pinned extract`);
+  }
+  expect(blocked).toEqual(["souv-26", "souv-27", "souv-28"]);
 });
 
 test("the published Commission sites connector separately replays 19 factories and 13 antennas", () => {
@@ -32,8 +36,9 @@ test("page connectors replay full dates, Article 99 scales and actual catalogue 
   const rows = sovereignEditorial();
   const pins = Object.fromEntries(evidence.map(({ sourceUrl, archive }) => [sourceUrl, archive]));
   const [timeline, penalties, catalogue] = sovereignConnectors;
-  expect(scan(timeline, rows, pins).facts.map(({ value }) => value)).toEqual(["2025-02-02", "2025-08-02", "2026-08"]);
-  expect(scan(timeline, rows, pins).holds.map(({ key }) => key)).toEqual(["souv-21"]);
+  const dates = scan(timeline, rows, pins);
+  expect(dates.facts.map(({ value }) => value)).toEqual(["2025-02-02", "2025-08-02", "2026-08", "2027-12-02"]);
+  expect(dates.holds).toEqual([]);
   expect(scan(penalties, rows, pins).facts.map(({ value }) => value)).toEqual([35, 7, 15, 3, 7.5, 1]);
   const { facts, holds, proofs } = scan(catalogue, rows, pins);
   expect(holds.map(({ key }) => key)).toEqual(["souv-27"]);

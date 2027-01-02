@@ -9,12 +9,16 @@ against pinned captures.
 Each source extract is a contiguous byte slice with its own SHA-256 and an
 archive pin in `index.ts`. For the PDF sources, the slice comes from the
 unmodified output of `pdftotext -layout - -` on the uncompressed archived
-PDF. With Poppler installed, replay regenerates that output and checks the
-slice. The Bun-only path checks the PDF and extract checksums independently
-and parses the committed extraction. The ANSSI extract covers the complete
+PDF. Replay always regenerates that output and checks the slice. CI installs
+`poppler-utils` before running the Bun suite. Install Poppler locally to run
+these tests. The ANSSI extract covers the complete
 qualified-services table on pages 79 and 80. It counts one service per
 distinct decision ID and uses the qualification start date for the 2026
 subtotal.
+
+The Commission passage supports 2 December 2027 for the published high-risk
+AI date. The same capture gives regulated products in Annex I a separate
+transition deadline of 2 August 2028.
 
 The archived Bpifrance capture has a same-site `?lang=fra` redirect. Replay
 requires that exact destination and the original cited URL in the metadata.

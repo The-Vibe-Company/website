@@ -191,19 +191,13 @@ export function replayRule(rule: SovereignEvidence, rows: Rows, source?: string)
     if (source !== undefined && source !== pdf.toString("utf8"))
       throw Error(rule.id + ": PDF source differs from the pinned capture");
     source = regeneratePdf(rule, pdf);
-    if (source === undefined) {
-      if (hash(bytes) !== rule.sha256) throw Error(rule.id + ": fixture checksum");
-      return verifyRow(rule, new TextDecoder("utf-8", { fatal: true }).decode(bytes), rows);
-    }
   }
   return verifyRow(rule, verifyExtract(rule, bytes, source ?? pinnedSource(rule)), rows);
 }
 
-function regeneratePdf(rule: SovereignEvidence, bytes: Buffer): string | undefined {
+function regeneratePdf(rule: SovereignEvidence, bytes: Buffer): string {
   const executable = Bun.which("pdftotext");
-  // Bun-only environments can replay the committed derivative after both
-  // checksums have been checked. Poppler also verifies the derivation when installed.
-  if (!executable) return;
+  if (!executable) throw Error(rule.id + ": install poppler-utils to replay archived PDFs");
   const result = Bun.spawnSync([executable, "-layout", "-", "-"], { stdin: bytes, stderr: "pipe" });
   if (result.exitCode !== 0) throw Error(rule.id + ": pdftotext failed");
   return new TextDecoder("utf-8", { fatal: true }).decode(result.stdout);
