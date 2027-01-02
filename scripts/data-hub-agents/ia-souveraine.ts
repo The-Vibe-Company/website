@@ -4,7 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { hash } from "../../src/lib/enterprise-series-store";
 import type { Stat } from "../../src/lib/data-hub";
 import { archive, type Connector, type Rows } from "./connector";
-import { evidence, type SovereignEvidence } from "./citation-rules/ia-souveraine";
+import { aliceRecoqueRank, evidence, type SovereignEvidence } from "./citation-rules/ia-souveraine";
 
 const dataset = "ia-souveraine";
 const locales = ["fr", "en"] as const;
@@ -53,18 +53,18 @@ export function pinnedSource(rule: SovereignEvidence): string {
   return archive(rule.sourceUrl, rule.archive).body;
 }
 
-export function readFixture(rule: SovereignEvidence): Buffer {
+export function readFixture(rule: Pick<SovereignEvidence, "fixturePath">): Buffer {
   return readFileSync(join(import.meta.dir, "citation-rules", rule.fixturePath));
 }
 
-export function verifyExtract(rule: SovereignEvidence, bytes: Buffer, source: string) {
+export function verifyExtract(rule: Pick<SovereignEvidence, "id" | "sha256">, bytes: Buffer, source: string) {
   if (hash(bytes) !== rule.sha256) throw Error(rule.id + ": fixture checksum");
   const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   if (!source.includes(text)) throw Error(rule.id + ": extract absent from archive");
   return text;
 }
 
-function tokens(rule: SovereignEvidence, text: string): string[] {
+function tokens(rule: Pick<SovereignEvidence, "id" | "parts">, text: string): string[] {
   return rule.parts.map(([pattern, expected]) => {
     const matches = [...text.matchAll(new RegExp(pattern.source, "g"))];
     if (matches.length !== 1 || matches[0][1] !== expected) throw Error(rule.id + ": source token mismatch");
@@ -125,6 +125,14 @@ function dateValue(raw: string) {
   };
 }
 
+const cnilRounding = {
+  factor: 0.000001,
+  to_unit: "million EUR",
+  rounding: "half-up",
+  storage_decimals: 2,
+  display_decimals: 1,
+} as const;
+
 function readValues(rule: SovereignEvidence, text: string) {
   const raw = tokens(rule, text);
   if (rule.id >= "souv-18" && rule.id <= "souv-21") {
@@ -146,6 +154,29 @@ function readValues(rule: SovereignEvidence, text: string) {
     if (new Set(providers).size !== providers.length) throw Error(rule.id + ": duplicate provider");
     return { input: providers.length, output: null };
   }
+  if (rule.id === "souv-28") {
+    const euros = sourceNumber(raw[0]);
+    const { factor, storage_decimals, display_decimals } = cnilRounding;
+    // Round directly from integer euros at each precision, avoiding double rounding.
+    const roundMillions = (decimals: number) => {
+      const units = 10 ** decimals;
+      return Math.round(euros / Math.round(1 / (factor * units))) / units;
+    };
+    const input = roundMillions(storage_decimals);
+    const display = roundMillions(display_decimals).toFixed(display_decimals);
+    return {
+      input,
+      output: null,
+      figures: [display.replace(".", ",") + " M€ d'amendes en 2025", "€" + display + "M in fines in 2025"],
+      roundingObservation: {
+        source_text: raw[0] + " euros",
+        source_value: euros,
+        source_unit: "EUR",
+        normalized_value: input,
+        conversion: cnilRounding,
+      },
+    };
+  }
   const numbers = raw.map((value, i) => sourceNumber(value) / (rule.scale?.[i] ?? 1));
   if (rule.id === "souv-15") {
     // Sum in tenths of a billion to keep the decimal arithmetic exact.
@@ -156,7 +187,7 @@ function readValues(rule: SovereignEvidence, text: string) {
 
 export function verifyRow(rule: SovereignEvidence, text: string, rows: Rows) {
   const reading = readValues(rule, text);
-  const figures = reading.date?.figures ?? rule.figures;
+  const figures = reading.date?.figures ?? reading.figures ?? rule.figures;
   const mismatches: string[] = [];
   const pair = locales.map((locale, i) => {
     const matches = rows[locale].filter((row) => row.id === rule.id);
@@ -166,21 +197,8 @@ export function verifyRow(rule: SovereignEvidence, text: string, rows: Rows) {
     if (row.valueInput !== reading.input || (row.valueOutput ?? null) !== reading.output) mismatches.push(locale);
     return row;
   });
-  // Pin the discrepancies as well, so a new value or an editorial correction
-  // requires reviewing and reactivating the rule explicitly.
-  const discrepancy = {
-    "souv-26": { editorial: 11, source: 14 },
-    "souv-27": { editorial: 20, source: 19 },
-    "souv-28": { editorial: 486.84, source: 486.8395 },
-  }[rule.id];
-  if (discrepancy) {
-    if (mismatches.length !== 2 || reading.input !== discrepancy.source ||
-        pair.some((row) => row.valueInput !== discrepancy.editorial || row.valueOutput != null))
-      throw Error(rule.id + ": blocked discrepancy changed");
-  } else if (mismatches.length) {
-    throw Error(rule.id + ": " + mismatches.join("/") + " editorial value mismatch");
-  }
-  return { ...reading, pair, blocked: rule.blocked };
+  if (mismatches.length) throw Error(rule.id + ": " + mismatches.join("/") + " editorial value mismatch");
+  return { ...reading, pair };
 }
 
 export function replayRule(rule: SovereignEvidence, rows: Rows, source?: string) {
@@ -192,7 +210,17 @@ export function replayRule(rule: SovereignEvidence, rows: Rows, source?: string)
       throw Error(rule.id + ": PDF source differs from the pinned capture");
     source = regeneratePdf(rule, pdf);
   }
-  return verifyRow(rule, verifyExtract(rule, bytes, source ?? pinnedSource(rule)), rows);
+  const reading = verifyRow(rule, verifyExtract(rule, bytes, source ?? pinnedSource(rule)), rows);
+  if (rule.id === aliceRecoqueRank.id) {
+    const rank = aliceRecoqueRank;
+    const extract = verifyExtract(rank, readFixture(rank), archive(rank.sourceUrl, rank.archive).body);
+    tokens(rank, extract);
+    if (reading.pair.some((row) => !("labelCitationUrl" in row) || row.labelCitationUrl !== rank.sourceUrl ||
+        !row.citationText.includes(rank.sourceUrl) ||
+        !row.citationMarkdown.includes(`](${rank.sourceUrl})`)))
+      throw Error(rule.id + ": missing supplementary rank citation");
+  }
+  return reading;
 }
 
 function regeneratePdf(rule: SovereignEvidence, bytes: Buffer): string {
@@ -210,10 +238,6 @@ function connector(metric: string, label: [string, string], ids: string[], value
       return evidence.filter((rule) => ids.includes(rule.id)).flatMap((rule) => {
         const source = ctx.read(rule.sourceUrl);
         const reading = replayRule(rule, ctx.rows, source);
-        if (reading.blocked) {
-          ctx.hold(rule.id, reading.blocked);
-          return [];
-        }
         const name: [string, string] = [reading.pair[0].label, reading.pair[1].label];
         const fact = { name, sources: [rule.sourceUrl], related: [rule.id] };
         return [
@@ -237,4 +261,8 @@ export const sovereignConnectors = [
     ["souv-22", "souv-23", "souv-24"], "number"),
   connector("anssi.secnumcloud_catalog", ["Catalogue SecNumCloud", "SecNumCloud catalogue"],
     ["souv-25", "souv-27"], "number"),
+  connector("anssi.secnumcloud_pending", ["Prestataires en cours de qualification", "Providers undergoing qualification"],
+    ["souv-26"], "number"),
+  connector("cnil.fines_2025", ["Amendes CNIL en 2025", "CNIL fines in 2025"],
+    ["souv-28"], "number"),
 ];
