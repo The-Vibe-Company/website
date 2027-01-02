@@ -1,0 +1,1 @@
+Pricing for Qwen4 35B A3B (Xhigh) is $0.06 per 1M input tokens (competitively priced, median: $0.12) and $0.36 per 1M output tokens (moderately priced, median: $0.36). On average, it costs $0.24 per task to evaluate Qwen4 35B A3B (Xhigh) on the Intelligence Index.

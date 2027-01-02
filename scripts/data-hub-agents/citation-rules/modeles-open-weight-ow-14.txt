@@ -1,0 +1,1 @@
+Gemma 4 is released under a commercially permissive <a href="https://goo.gle/gemma-4-apache-2">Apache 2.0 license.</a>

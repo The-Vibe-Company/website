@@ -1,0 +1,18 @@
+{
+  "original_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
+  "final_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:33:12.341000Z",
+  "content_sha256": "d242ebedb53ffd7e26c220e3305665ca47e4e5267fa62ff4cdeb3953b8353c78",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "XXX",
+  "markdown_sha256": "d242ebedb53ffd7e26c220e3305665ca47e4e5267fa62ff4cdeb3953b8353c78",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "ow-16"
+  ]
+}

@@ -1,0 +1,1 @@
+Pricing for Mistral 5 Flash (Max) is $0.21 per 1M input tokens (competitively priced, median: $0.40) and $0.60 per 1M output tokens (competitively priced, median: $1.40). On average, it costs $0.97 per task to evaluate Mistral 5 Flash (Max) on the Intelligence Index.
