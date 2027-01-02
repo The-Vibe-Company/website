@@ -1,0 +1,17 @@
+{
+  "original_url": "https://spacexsi.com/news/grok-5",
+  "final_url": "https://spacexsi.com/news/grok-5",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:32:30.645000Z",
+  "content_sha256": "407087ed5bb63c81325ce0467489e3b9331480c0d71c89c4725f998f09a98253",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "markdown_sha256": "8dc5b36c30e8c16c5b90a8da652546f32fc10f6e9f6b6b54ffb443862fa01775",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "rel-73"
+  ]
+}
