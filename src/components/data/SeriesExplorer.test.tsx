@@ -34,3 +34,32 @@ for (const locale of ["fr", "en"] as const) {
     expect(html).toContain(`href="${page + fragment(query).replaceAll("&", "&amp;")}"`);
   });
 }
+
+for (const locale of ["fr", "en"] as const) {
+  test(`${locale} coding keeps the measure selector hidden and resolves each new series`, async () => {
+    const dataset = "coding-agents";
+    const { options, view } = initialView(locale, dataset);
+    const page = `/${locale}/data/coding-agents`;
+    const render = (initial: View) =>
+      renderToStaticMarkup(<SeriesExplorer initial={initial} options={options} pages={{ [dataset]: page }} locale={locale} />);
+
+    expect(view.metric).toBe("coding.monthly_usd");
+    expect(render(view)).not.toContain("<select");
+    for (const [metric, key] of [
+      ["coding.swebench_pct", "coding-27"],
+      ["coding.subscription", "coding-04"],
+      ["coding.subscription_usd", "coding-02"],
+      ["coding.seat_usd", "coding-14"],
+    ]) {
+      const query = { dataset, metric, edition: view.edition, key };
+      expect(options.some((option) => option.metric === metric)).toBe(true);
+      const response = GET(new Request("https://example.com" + observationUrl(locale, query)));
+      expect(response.status).toBe(200);
+      const linked: View = await response.json();
+      expect(linked.rows.map((row) => row.key)).toEqual([key]);
+      const html = render(linked);
+      expect(html).not.toContain("<select");
+      expect(html).toContain(`href="${page + fragment(query).replaceAll("&", "&amp;")}"`);
+    }
+  });
+}

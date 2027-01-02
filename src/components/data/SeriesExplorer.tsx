@@ -19,6 +19,10 @@ const permalinkMeasures = new Set([
   "benchmarks.terminal_bench_openai",
   "benchmarks.vals_code_migration_openai",
   "benchmarks.hle_diamond_google",
+  "coding.swebench_pct",
+  "coding.subscription",
+  "coding.subscription_usd",
+  "coding.seat_usd",
 ]);
 
 export function SeriesExplorer({
