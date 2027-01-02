@@ -6,7 +6,7 @@ import { gapInDays } from "../../src/lib/observation-derived";
 import { editorial } from "./connector";
 import { verifyObservations } from "./observations";
 import rules from "./citation-rules/sorties-modeles-ia/rules.json";
-import status from "./citation-rules/sorties-modeles-ia/status.json";
+import statusEntries from "./citation-rules/sorties-modeles-ia/status.json";
 
 type Rule = (typeof rules)[number];
 type Capture = {
@@ -23,6 +23,7 @@ type Capture = {
 const dataset = "sorties-modeles-ia";
 const locales = ["fr", "en"] as const;
 const fixtureDir = join(import.meta.dir, "citation-rules", dataset);
+const status = statusEntries as { id: string; category: "blocked" | "D"; displayed: number; replayed: number | null }[];
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
 function requireEvidence(condition: unknown, message: string): asserts condition {
@@ -45,7 +46,7 @@ export function replayReleaseRule(rule: Rule): number[] {
   const { key, sourceUrl, finalUrl, archiveUrl, capturedAt, digest, sha256, fields } = rule;
   const replayTarget = archiveUrl.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1];
   requireEvidence(/^[\w-]+$/.test(key) && replayTarget &&
-    [archiveUrl, replayTarget].some(url => url === sourceUrl || url === finalUrl), key + ": invalid evidence reference");
+    [sourceUrl, finalUrl].some(url => url === archiveUrl || url.split("#", 1)[0] === replayTarget), key + ": invalid evidence reference");
   const dir = join("data-archive/sources", hash(sourceUrl));
   const meta: Capture & { history: Capture[] } = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
   const capture = [meta, ...meta.history].find(c => c.content_sha256 === digest && c.captured_at === capturedAt);
