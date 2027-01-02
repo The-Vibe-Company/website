@@ -17,6 +17,10 @@ export function sovereign(r: Reader): Section[] {
   const one = (id: string, field: "figure" | "label" | "note", template: string) =>
     r.read(id, field, template)[0];
   const sum = inMillions(r);
+  const alice = r.row("souv-02");
+  const aliceName = "labelCitationUrl" in alice && typeof alice.labelCitationUrl === "string"
+    ? <a href={alice.labelCitationUrl} className="underline">Alice Recoque</a>
+    : "Alice Recoque";
   const amount = amountOf(r);
   const money = announcements(r);
   const [compute, storage] = [r.value("souv-03"), r.value("souv-03", "valueOutput")];
@@ -313,11 +317,11 @@ export function sovereign(r: Reader): Section[] {
                 t("Une machine", "One machine"),
                 t(
                   <>
-                    Alice Recoque, le futur supercalculateur exascale en France, coûte{" "}
+                    {aliceName}, le futur supercalculateur exascale en France, coûte{" "}
                     <N>{sum(r.value("souv-02"))}</N>, maintenance comprise.
                   </>,
                   <>
-                    Alice Recoque, France’s future exascale supercomputer, costs{" "}
+                    {aliceName}, France’s future exascale supercomputer, costs{" "}
                     <N>{sum(r.value("souv-02"))}</N>, maintenance included.
                   </>,
                 ),

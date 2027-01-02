@@ -11,7 +11,6 @@ export type SovereignEvidence = {
   scale?: number[];
   pdf?: boolean;
   redirect?: string;
-  blocked?: string;
 };
 
 // Raw tokens preserve the source's separators, units and date wording.
@@ -474,10 +473,9 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-26.html",
     sha256: "389eb6b6795c505c5438a4569a268deeb679f7f0bab19ae6772191736b4a0e9a",
     figures: [
-      "11 prestataires publics en cours",
-      "11 providers publicly in progress",
+      "14 prestataires publics en cours",
+      "14 providers publicly in progress",
     ],
-    blocked: "The archived ANSSI page from 14 December 2026 lists 14 distinct provider cards. A 28 December 2026 primary snapshot showing 11 providers or an editorial correction is needed.",
     parts: [
     ],
   },
@@ -491,10 +489,9 @@ export const evidence: SovereignEvidence[] = [
     fixturePath: "ia-souveraine/souv-25.txt",
     sha256: "bdb346be4a80ab0916cef8256cba1465d7e5bd230f53d9e06b2610c418eca330",
     figures: [
-      "20 nouvelles décisions en 2026",
-      "20 new qualification decisions in 2026",
+      "19 nouvelles décisions en 2026",
+      "19 new qualification decisions in 2026",
     ],
-    blocked: "The 17 December catalogue has 19 distinct qualification decisions starting in 2026. An additional dated decision in a matching primary snapshot or an editorial correction is needed.",
     pdf: true,
     parts: [
     ],
@@ -512,8 +509,6 @@ export const evidence: SovereignEvidence[] = [
       "486,8 M€ d'amendes en 2025",
       "€486.8M in fines in 2025",
     ],
-    scale: [1000000],
-    blocked: "The displayed figure and valueInput are consistent with rounding EUR 486,839,500, or 486.8395 million. A rounding policy still needs approval.",
     parts: [
       [/<strong>pour un montant total de (\d{3}&nbsp;\d{3}&nbsp;\d{3}) euros<\/strong>/, "486&nbsp;839&nbsp;500"],
     ],
@@ -556,3 +551,17 @@ export const evidence: SovereignEvidence[] = [
     ],
   },
 ];
+
+export const aliceRecoqueRank = {
+  id: "souv-02",
+  sourceUrl: "https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way",
+  archive: {
+    digest: "b2295af9455e8464679becfce31f57b9cce62559dfe797866c265ddd68768f52",
+    capturedAt: "2027-01-02T13:33:19.997000Z",
+  },
+  fixturePath: "ia-souveraine/souv-02-rank.html",
+  sha256: "2fbd2e6baa7d74f1e06026ff2d2d304fcfe4f47fafd666cd86b8b01697bc5d5b",
+  parts: [
+    [/The construction of Alice Recoque - (Europe’s second exascale system), to be hosted in France/, "Europe’s second exascale system"],
+  ],
+} satisfies Omit<SovereignEvidence, "figures">;

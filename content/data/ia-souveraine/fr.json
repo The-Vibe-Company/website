@@ -30,6 +30,7 @@
       "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99",
       "https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en",
       "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/",
+      "https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way",
       "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
       "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
       "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_467/IP_25_467_EN.pdf",
@@ -60,7 +61,7 @@
   "faq": [
     {
       "q": "Combien d'offres cloud sont officiellement qualifiées SecNumCloud fin 2026 ?",
-      "a": "Selon le catalogue officiel de l'ANSSI mis à jour le 17 décembre 2026 (section 3.3.1), 32 services cloud répartis entre 15 prestataires sont qualifiés SecNumCloud (dont 20 décisions datées de 2026, notamment Scaleway Cloud, Outscale, NumSpot et OVH SNC Cloud Platform). 11 prestataires supplémentaires affichent publiquement une qualification en cours sur cyber.gouv.fr."
+      "a": "Selon le catalogue officiel de l'ANSSI mis à jour le 17 décembre 2026 (section 3.3.1), 32 services cloud répartis entre 15 prestataires sont qualifiés SecNumCloud (dont 19 décisions datées de 2026, notamment Scaleway Cloud, Outscale, NumSpot et OVH SNC Cloud Platform). 14 prestataires supplémentaires affichent publiquement une qualification en cours sur cyber.gouv.fr."
     },
     {
       "q": "Quels sont les plafonds d'amendes prévus par l'article 99 de l'AI Act ?",
@@ -151,6 +152,7 @@
           "valueOutput": null,
           "unit": "millions d'euros",
           "label": "Budget d'acquisition, livraison et maintenance d'Alice Recoque, futur supercalculateur exascale implanté en France",
+          "labelCitationUrl": "https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way",
           "note": "Contrat signé avec Eviden le 18 novembre 2025 (50 % EuroHPC JU / DEP, 50 % consortium Jules Verne : France, Pays-Bas, Grèce). Installation prévue à partir de 2026 au TGCC (Bruyères-le-Châtel).",
           "source": "EuroHPC JU",
           "year": "2025",
@@ -160,8 +162,8 @@
           "url": "https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en",
           "archive_url": "https://web.archive.org/web/20261213004615/https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en",
           "archived_at": "2026-12-13T00:46:15Z",
-          "citationText": "Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen) (EuroHPC JU, relevé du 1er janvier 2027). Source : https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen)](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 1er janvier 2027)"
+          "citationText": "Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen) (EuroHPC JU, relevé du 1er janvier 2027). Source : https://www.eurohpc-ju.europa.eu/contract-signed-alice-recoque-europes-new-exascale-supercomputer-2025-11-18_en · Commission européenne : https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Alice Recoque (CEA TGCC, France) : 354,8 M€ (2e exascale européen)](https://www.thevibecompany.co/fr/data/ia-souveraine) (EuroHPC JU, 1er janvier 2027) · [Commission européenne](https://digital-strategy.ec.europa.eu/en/news/alice-recoque-europes-second-exascale-supercomputer-its-way)"
         },
         {
           "id": "souv-03",
@@ -698,30 +700,30 @@
           "provider": "ANSSI",
           "model": "Prestataires en cours de qualification SecNumCloud",
           "kind": "cloud-souverain",
-          "figure": "11 prestataires publics en cours",
-          "valueInput": 11,
+          "figure": "14 prestataires publics en cours",
+          "valueInput": 14,
           "valueOutput": null,
           "unit": "prestataires",
           "label": "Nombre de prestataires ayant rendu publique leur démarche de qualification SecNumCloud en cours auprès de l'ANSSI",
-          "note": "Inclut Aqua Ray, Bleu SAS (IaaS/PaaS/CaaS), BLUE, Cegedim.cloud (S3), GIP Mipih, Interstis, NumSpot (PaaS), KEYES (Belgique), ITS Integra, Prolival/Tenexa et Scalingo (DBaaS).",
+          "note": "Inclut Aqua Ray, Bleu SAS (IaaS/PaaS/CaaS), BLUE, Cegedim.cloud (S3), GIP Mipih, Interstis, NumSpot (PaaS), KEYES (Belgique), ITS Integra, Prolival/Tenexa, Scalingo (DBaaS), Adista, Free Pro et Scaleway.",
           "source": "ANSSI (cyber.gouv.fr)",
           "year": "2026",
           "checkedAt": "2027-01-01",
-          "sample": "liste publique officielle ANSSI consultée le 28/12/2026",
+          "sample": "liste publique officielle ANSSI au 14 décembre 2026",
           "country": "France / Belgique",
           "url": "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/",
           "archive_url": "https://web.archive.org/web/20261214072507/https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/",
           "archived_at": "2026-12-14T07:25:07Z",
-          "citationText": "Prestataires en cours de qualification SecNumCloud : 11 prestataires publics en cours (ANSSI (cyber.gouv.fr), relevé du 1er janvier 2027). Source : https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/ via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Prestataires en cours de qualification SecNumCloud : 11 prestataires publics en cours](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (cyber.gouv.fr), 1er janvier 2027)"
+          "citationText": "Prestataires en cours de qualification SecNumCloud : 14 prestataires publics en cours (ANSSI (cyber.gouv.fr), au 14 décembre 2026, relevé du 1er janvier 2027). Source : https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/ via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Prestataires en cours de qualification SecNumCloud : 14 prestataires publics en cours](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (cyber.gouv.fr), au 14 décembre 2026, 1er janvier 2027)"
         },
         {
           "id": "souv-27",
           "provider": "ANSSI",
           "model": "Qualifications SecNumCloud IaaS/PaaS 2026",
           "kind": "cloud-souverain",
-          "figure": "20 nouvelles décisions en 2026",
-          "valueInput": 20,
+          "figure": "19 nouvelles décisions en 2026",
+          "valueInput": 19,
           "valueOutput": null,
           "unit": "qualifications 2026",
           "label": "Nombre de qualifications SecNumCloud datées de 2026 au catalogue ANSSI (dont Scaleway Cloud, Outscale, NumSpot et OVH SNC)",
@@ -732,10 +734,8 @@
           "sample": "décompte exhaustif des dates de début 2026 en section 3.3.1",
           "country": "France",
           "url": "https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf",
-          "archive_url": "https://web.archive.org/web/20261206081800/https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf",
-          "archived_at": "2026-12-06T08:18:00Z",
-          "citationText": "Qualifications SecNumCloud IaaS/PaaS 2026 : 20 nouvelles décisions en 2026 (ANSSI (Catalogue officiel, 17 décembre 2026), relevé du 1er janvier 2027). Source : https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
-          "citationMarkdown": "[Qualifications SecNumCloud IaaS/PaaS 2026 : 20 nouvelles décisions en 2026](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (Catalogue officiel, 17 décembre 2026), 1er janvier 2027)"
+          "citationText": "Qualifications SecNumCloud IaaS/PaaS 2026 : 19 nouvelles décisions en 2026 (ANSSI (Catalogue officiel, 17 décembre 2026), relevé du 1er janvier 2027). Source : https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf via The Vibe Company, https://www.thevibecompany.co/fr/data/ia-souveraine",
+          "citationMarkdown": "[Qualifications SecNumCloud IaaS/PaaS 2026 : 19 nouvelles décisions en 2026](https://www.thevibecompany.co/fr/data/ia-souveraine) (ANSSI (Catalogue officiel, 17 décembre 2026), 1er janvier 2027)"
         },
         {
           "id": "souv-28",
@@ -807,7 +807,7 @@
     }
   ],
   "statsCount": 30,
-  "sourcesCount": 17,
+  "sourcesCount": 18,
   "jsonLd": {
     "types": [
       "Dataset",
