@@ -16,11 +16,12 @@ import { connectors as market } from "./market";
 import { connectors as subscriptions } from "./subscriptions";
 import { connectors as models } from "./models";
 import { connectors as stagedPricing } from "./pricing";
+import { connectors as coding } from "./coding";
 
 // Pricing and subscription metrics are registered before their first publication. Keep the
 // existing publication requirement and verify offline subscription evidence separately.
 const published = [...market, ...models, ...studies];
-const all = [...published, ...stagedPricing, ...subscriptions];
+const all = [...published, ...stagedPricing, ...subscriptions, ...coding];
 export const registry = new Map(all.map((c) => [c.metric, c]));
 export const measures = all.map(({ extract, ...spec }) => {
   void extract;
@@ -270,7 +271,7 @@ export function verifyObservations(dir = observationsDir, strict = false) {
         if (![...state.groups.values()].some((g) => g.dataset === id && g.rows.size))
           throw Error("No observations for " + id);
       }
-    for (const connector of subscriptions) {
+    for (const connector of [...subscriptions, ...coding]) {
       if (!state.groups.has(connector.metric) && !scan(connector).facts.length)
         throw Error("No verified candidate for " + connector.metric);
     }

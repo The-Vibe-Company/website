@@ -168,6 +168,14 @@ function keyFor(model: string) {
   return model.toLowerCase().replaceAll("+", "-plus").replaceAll(" ", "-");
 }
 
+// Bind published monthly keys to their editorial rows even if both translations drift.
+const monthlyIds = new Map([
+  ["Claude Pro", "coding-01"], ["GitHub Copilot Pro", "coding-06"],
+  ["GitHub Copilot Pro+", "coding-07"], ["GitHub Copilot Max", "coding-08"],
+  ["Devin Pro", "coding-09"], ["Devin Max", "coding-10"],
+  ["GitHub Copilot Business", "coding-16"], ["GitHub Copilot Enterprise", "coding-17"],
+]);
+
 function prices(ctx: Context, direction: "input" | "output" | "monthly") {
   const monthly = direction === "monthly";
   const urls = monthly ? [copilot, seats, claude, devin] : [openAI, anthropic, miniMax, deepSeek];
@@ -191,6 +199,15 @@ function prices(ctx: Context, direction: "input" | "output" | "monthly") {
       const unit = monthly ? (url === seats ? "USD / siège / mois" : "USD / mois") : "USD / 1M tokens";
       const fr = expected.filter(r => r.model === model);
       const en = ctx.rows.en.filter(r => r.model === model && r.url === url && (monthly || r.kind === "api"));
+      const kind = url === seats ? "entreprise" : url === claude ? "abonnement" : "coding";
+      const id = monthlyIds.get(model);
+      if (monthly && id && [ctx.rows.fr, ctx.rows.en].some(rows => {
+        const matches = rows.filter(r => r.id === id);
+        return matches.length !== 1 || matches[0].model !== model || matches[0].url !== url || matches[0].kind !== kind;
+      })) {
+        ctx.hold(key, "EDITORIAL_MISMATCH");
+        continue;
+      }
       if (fr.length !== en.length || fr.length > 1 || fr[0]?.id !== en[0]?.id ||
           [...fr,...en].some(row => row.valueInput !== input || row.valueOutput !== output || row.unit !== unit)) {
         ctx.hold(key, "EDITORIAL_MISMATCH");
