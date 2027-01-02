@@ -258,6 +258,10 @@ def read_page(source: dict[str, Any], previous: dict[str, Any] | None, context: 
         reading.alerts.append(make_alert(source, "redirect", "P2", title, url=page.url))
     if not versions:
         return reading
+    if source["extractor"] == "github_stars":
+        # Counters can go back down. Compare only to the last read, without A/B retries.
+        _report_change(source, reading, *_changes(versions[0]["signals"], found.signals), "", context)
+        return reading
     others = [version for version in versions if not _same(version["signals"], found.signals)]
     if len(others) < len(versions):  # nothing new; a version that nobody serves any more fades out
         for version in others:

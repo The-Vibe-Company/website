@@ -10,7 +10,7 @@ const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(240);
+  expect(verifyCitationRules()).toBe(244);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -181,7 +181,7 @@ test("grouped subscription amounts cannot match a smaller price", () => {
 });
 
 test("replay coding agent percentages against both editorial languages", () => {
-  const coding = rules.filter(rule => rule.dataset === "coding-agents");
+  const coding = rules.filter(rule => rule.dataset === "coding-agents" && rule.metric === "coding.percent");
   expect(verifyCitationRules(coding)).toBe(7);
   for (const rows of Object.values(editorial("coding-agents"))) {
     for (let i = 29; i <= 35; i++) {
@@ -199,4 +199,25 @@ test("reject the execution percentage for planning and nested fixture paths", ()
   expect(() => verifyCitationRules([{ ...planning, value: 80 }])).toThrow("value mismatch");
   expect(() => verifyCitationRules([{ ...planning, fixturePath: "coding-agents/../coding-35.txt" }]))
     .toThrow("invalid fixture path");
+});
+
+test("GitHub star counts match each repository and both published rows exactly", () => {
+  const stars = rules.filter(rule => rule.metric === "coding.github_stars");
+  expect(verifyCitationRules(stars)).toBe(4);
+  const rows = (locale: string): Stat[] => JSON.parse(readFileSync(
+    "content/data/coding-agents/" + locale + ".json", "utf8",
+  )).chapters.flatMap((chapter: { stats: Stat[] }) => chapter.stats);
+  for (const rule of stars) {
+    expect(() => verifyCitationRules([{ ...rule, value: Number(rule.value) + 1 }])).toThrow("value mismatch");
+    for (const locale of ["fr", "en"] as const) {
+      const row = rows(locale).find(item => item.id === rule.id)!;
+      expect(row.url).toBe(rule.sourceUrl);
+      expect(row.valueInput).toBe(Number(rule.value));
+      expect(row.checkedAt).toBe(rule.archive.capturedAt.slice(0, 10));
+      const number = Number(rule.value).toLocaleString("en-US").replaceAll(",", locale === "fr" ? " " : ",");
+      expect(row.figure).toStartWith(number + " ");
+      expect(row.citationText).toContain(row.figure);
+      expect(row.citationMarkdown).toContain(row.figure);
+    }
+  }
 });
