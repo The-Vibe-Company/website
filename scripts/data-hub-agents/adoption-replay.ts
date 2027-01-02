@@ -94,7 +94,11 @@ export function verifyEditorial(id: string, row: Row, locale: Locale, bindings: 
       fields.f.some((value, i) => !covered.has("f" + i) && !(id === "adopt-22" && i === 2 && value === 250))) throw Error(id + ": unbound figure");
   const time = temporalAnchors[id]?.[locales.indexOf(locale)];
   if (time && !time.test(row.note)) throw Error(id + ": editorial time or qualifier");
-  if (id === "adopt-30" && locale === "en" && !row.figure.startsWith("nearly "))
+  if (id === "adopt-20" && row.label !== (locale === "fr"
+    ? "Part des TPE-PME françaises utilisant des chatbots, assistants ou outils de recherche d'informations (24 %) ou l'automatisation de tâches par IA (11 %)"
+    : "Share of French VSEs/SMEs using AI chatbots, assistants or information search tools (24%) or AI task automation (11%)"))
+    throw Error(id + ": editorial label scope");
+  if (id === "adopt-30" && !row.figure.startsWith(locale === "fr" ? "près de " : "nearly "))
     throw Error(id + ": missing approximate qualifier");
 }
 
@@ -173,11 +177,6 @@ const inseeRows = {
   "24": [["legal.total", "o f1"], ["legal.250-plus", "n0"], ["equipment.total", "n2"]],
   "25": [["data.total", "o f1 l1"], ["data.250-plus", "n1"]],
 } as const;
-
-const blocked: Record<string, [string, string]> = {
-  "adopt-20": ["Le taux de 24 % couvre aussi les outils de recherche d’informations.", "Ventilation France Num isolant les chatbots et assistants ou validation éditoriale du périmètre publié."],
-};
-const qualifiedFr = ["La source projette « nearly 80% ». La figure française indique +80 % sans approximation.", "Validation éditoriale du qualificatif français."] as const;
 
 export function replayAdoption() {
   verifyCitationRules(adoptionCitations.map(({ rule }) => rule));
@@ -270,9 +269,8 @@ export function replayAdoption() {
       const expectedYear = /^adopt-(06|07|13|14|18|19|21|22|23|24|25|27|28|29)$/.test(id) ? "2025" : "2026";
       if (localized.year !== expectedYear) throw Error(id + ": editorial year");
       verifyEditorial(id, localized, locale, bindings);
-      const hold = blocked[id] ?? (id === "adopt-30" && locale === "fr" ? qualifiedFr : undefined);
-      return { locale, status: hold ? "blocked" : "replayed", figure: localized.figure, url: localized.url,
-        unit: localized.unit, reason: hold?.[0], unblock: hold?.[1] };
+      return { locale, status: "replayed", figure: localized.figure, url: localized.url,
+        unit: localized.unit, reason: undefined, unblock: undefined };
     });
     return { id, locales: local };
   });
