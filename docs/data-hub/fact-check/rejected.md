@@ -122,3 +122,11 @@ Sources tierces écartées comme base de publication. Contrôle depuis une IP fr
 - Alerte ee3e0333, https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct : écartée. Prix d'hébergement tiers, modèle non publié comme tarif courant du Data Hub. Le modèle Qwen publié sur prix-intelligence-ia est Qwen4 Max.
 - Alerte 6853f61e, https://openrouter.ai/meta-llama/llama-3.1-8b-instruct : écartée. Prix d'hébergement tiers, modèle non publié comme tarif courant du Data Hub.
 - Alerte 6be44bfd, https://huggingface.co/Agnes-AI/Agnes-3.1-Pro : écartée. Éditeur Agnes-AI hors de la liste des éditeurs suivis du radar open-weight, 257 likes, 65 téléchargements, créé le 2026-12-31. Pas une sortie d'une organisation suivie à ajouter.
+
+## Adoption de l'IA en entreprise, 2027-01-02 : écarts entre le communiqué et l'API Eurostat
+
+Décision du Data Hub : le communiqué Eurostat archivé https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2 (SHA-256 8474e0cc21ce3998970f8ffcfdb1b4935252f2b1f72121b6614e00703f6e6483) est la source de référence pour adopt-01, adopt-04 et adopt-15. Les valeurs API ci-dessous (isoc_e_aits, https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?format=JSON&lang=EN, SHA-256 b810a06c864778a21249cf210d272bfe42393ce919aca86f4a527ca768441ed9) ne sont pas retenues pour ces lignes. Les valeurs publiées restent inchangées.
+
+- adopt-01 : UE 2025, part des entreprises utilisant l'IA. Communiqué et valeur publiée : 20,0 %. API : 19,9 %. Le chiffre principal 2026 de 32,5 % est confirmé par les deux sources.
+- adopt-04 : Pays-Bas, hausse entre 2025 et 2026. Communiqué et valeur publiée : +25,5 points. API : 33,2 % en 2025 (rupture de série b) et 58,8 % en 2026, soit +25,6 points.
+- adopt-15 : UE 2026, analyse du langage écrit. Communiqué et valeur publiée : 20,8 %, en hausse de +9,0 points. API : 20,7 % en 2026 et 11,8 % en 2025, soit +8,9 points.
