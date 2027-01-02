@@ -6,16 +6,19 @@ import {
   addPublication,
   observationsDir,
   type Groups,
-  type RecordFact,
+  type Group,
 } from "../../src/lib/observation-store";
-import { keyPattern, type Fact, type Publication, type Proof } from "../../src/lib/observations";
+import { isMoney, keyPattern, validValue, type Fact, type Publication, type Proof } from "../../src/lib/observations";
 import { DATA_HUBS } from "../../src/lib/site";
 import { editorial, scan, type Rows } from "./connector";
 import { connectors as studies } from "./studies";
 import { connectors as market } from "./market";
 import { connectors as models } from "./models";
+import { connectors as stagedPricing } from "./pricing";
 
-const all = [...market, ...models, ...studies];
+// Phase 2 pricing is available to the agent before its first publication.
+const published = [...market, ...models, ...studies];
+const all = [...published, ...stagedPricing];
 export const registry = new Map(all.map((c) => [c.metric, c]));
 export const measures = all.map(({ extract, ...spec }) => {
   void extract;
@@ -74,17 +77,25 @@ function snapshot(state: State, dataset: string, frozen?: Publication) {
 // Keep the measurement configuration stable. The blended-cost caption also
 // reports an independently verified score which can change for the same model.
 function identity(metric: string, fact: Fact) {
-  return metric === "models.blended_usd"
+  const name = metric === "models.blended_usd"
     ? fact.name.map((name) => name.replace(/ · \d+(?:\.\d+)? pts$/, ""))
     : fact.name;
+  // The amount can change with new evidence. Changing its tax basis or
+  // currency would make the new reading incomparable with its predecessor.
+  if (!isMoney(fact.value)) return name;
+  const { fr, en } = fact.value;
+  return { name, fr: [fr.currency, fr.tax], en: [en.currency, en.tax] };
 }
 function change(
   metric: string,
-  before: RecordFact | undefined,
+  group: Group | undefined,
   fact: Fact,
   proofs: Record<string, Proof>,
   expected: string | null,
 ) {
+  const connector = registry.get(metric)!;
+  if (group && (group.valueType ?? "number") !== (connector.valueType ?? "number")) return "HOLD_IDENTITY";
+  const before = group?.rows.get(fact.key);
   if (!before) return expected === null ? "ADD" : "REBASE";
   const { batch, evidence, ...old } = before;
   if (same(old, fact)) return "UNCHANGED";
@@ -110,7 +121,7 @@ type Decision = {
   key?: string;
   metric?: string;
   status: string;
-  value?: number;
+  value?: Fact["value"];
   revision?: string | null;
 };
 export function plan(state: State, requests: Request[], frozen?: Publication) {
@@ -153,7 +164,7 @@ export function plan(state: State, requests: Request[], frozen?: Publication) {
       ? (input.holds.get(key) ?? "MISSING")
       : selected.get(metric)?.has(key)
         ? "DUPLICATE"
-        : change(metric, before, fact, input.proofs, expected);
+        : change(metric, state.groups.get(metric), fact, input.proofs, expected);
     decisions.push({ number, metric, key, status, value: fact?.value, revision: before?.batch ?? null });
     if (fact && (status === "ADD" || status === "UPDATE")) {
       if (!selected.has(metric)) selected.set(metric, new Map());
@@ -201,7 +212,7 @@ export function* discover(state: State, filter?: string) {
       seen.add(key);
       const old = published?.get(key);
       const expected = old?.batch ?? null;
-      const status = change(metric, old, fact, input.proofs, expected);
+      const status = change(metric, state.groups.get(metric), fact, input.proofs, expected);
       if (status === "ADD" || status === "UPDATE") yield { v: 2 as const, dataset, metric, key, expected };
       else if (status !== "UNCHANGED") report(key, status);
     }
@@ -214,6 +225,15 @@ export function* discover(state: State, filter?: string) {
 export function replayObservation(state: State, ref: string, raw: string, trustedHistory: boolean) {
   if (hash(raw) !== ref) throw Error("CHECKSUM_MISMATCH");
   const pub: Publication = JSON.parse(raw);
+  for (const measure of pub.changes) {
+    const connector = registry.get(measure.metric);
+    if (
+      !connector ||
+      (measure.valueType ?? "number") !== (connector.valueType ?? "number") ||
+      measure.facts.some(({ value }) => !validValue(connector, value))
+    )
+      throw Error("INVALID_OBSERVATION_VALUE");
+  }
   const requests = pub.changes.flatMap(({ dataset, metric, facts }) =>
     facts.map(({ key }) => ({
       v: 2 as const,
@@ -248,7 +268,7 @@ export function verifyObservations(dir = observationsDir, strict = false) {
         if (![...state.groups.values()].some((g) => g.dataset === id && g.rows.size))
           throw Error("No observations for " + id);
       }
-    for (const { metric } of all) if (!state.groups.has(metric)) throw Error("Unpublished metric " + metric);
+    for (const { metric } of published) if (!state.groups.has(metric)) throw Error("Unpublished metric " + metric);
   }
   return state;
 }

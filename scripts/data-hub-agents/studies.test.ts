@@ -43,7 +43,10 @@ test("Commission counts each named site only once, grouped by country and site t
   expect(facts.find((f) => f.key === "factory.germany.2026")?.value).toBe(2);
   expect(facts.find((f) => f.key === "antenna.uk.2026")?.value).toBe(1);
   expect(facts.find((f) => f.key === "factory.france.2026")?.name[0]).toContain("AI2F");
-  expect(facts.reduce((sum, f) => sum + f.value, 0)).toBe(32);
+  expect(facts.reduce((sum, f) => {
+    if (typeof f.value !== "number") throw Error("Expected numeric site count");
+    return sum + f.value;
+  }, 0)).toBe(32);
 });
 
 test("Insee separates firms using AI from the reasons reported by non-users", () => {
