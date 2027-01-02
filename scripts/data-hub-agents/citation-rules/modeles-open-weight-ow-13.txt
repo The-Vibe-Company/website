@@ -1,0 +1,7 @@
+---
+library_name: transformers
+license: apache-2.0
+pipeline_tag: image-text-to-text
+---
+
+# Qwen4-35B-A3B

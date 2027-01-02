@@ -2,10 +2,30 @@
   "original_url": "https://artificialanalysis.ai/models/glm-5-4",
   "final_url": "https://artificialanalysis.ai/models/glm-5-4",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:38.507572Z",
-  "content_sha256": "237cee90216593e4bc4d5a098ad38ddd5771199959185bc1dbaee5d793ef73e7",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T14:38:08.653000Z",
+  "content_sha256": "b196cd14a9db47a68a1454d2b6fd708ed8d5acc661360d235a316777fbe6c7a2",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://artificialanalysis.ai/models/glm-5-4",
+      "final_url": "https://artificialanalysis.ai/models/glm-5-4",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:38.507572Z",
+      "content_sha256": "237cee90216593e4bc4d5a098ad38ddd5771199959185bc1dbaee5d793ef73e7",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "ow-04",
+        "ow-23"
+      ],
+      "archive_url": "https://web.archive.org/web/20261220102555/https://artificialanalysis.ai/models/glm-5-4"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "eb223f24ce45437a2cb6ccd5d302b51cfbf42fbbb4a33ec4ae8d290377f0d4d6",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "ow-04",
     "ow-23"
