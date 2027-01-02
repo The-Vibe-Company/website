@@ -43,6 +43,7 @@
       "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
       "https://huggingface.co/google/gemma-4-31B-it/raw/main/README.md",
       "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
       "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
       "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
       "https://huggingface.co/zai-org/GLM-5.4-FP8/raw/main/LICENSE",
@@ -506,24 +507,24 @@
         {
           "id": "ow-16",
           "provider": "Mistral AI",
-          "model": "Mistral 5 (Flash, Nano) and Large 4",
+          "model": "Mistral 5 (Flash, Nano) / Mistral Large 4",
           "kind": "license",
-          "figure": "Mistral Ecosystem Open-Weight 5 (modified MIT)",
+          "figure": "Mistral Ecosystem Open-Weight 5 (modified MIT) / Mistral Ecosystem Open-Weight License",
           "valueInput": null,
           "valueOutput": null,
-          "unit": "conditional open-weight license",
-          "label": "Modified MIT license free for use and commercialization, with a clause for large MaaS hosters or large enterprises",
-          "note": "Mistral states that use, modification, and commercialization are free except for Model-as-a-Service (MaaS) providers or large enterprises covered by the commercial clause.",
+          "unit": "open-weight licenses",
+          "label": "Licenses for Mistral 5 Flash, Mistral 5 Nano and Mistral Large 4",
+          "note": "For Mistral 5 Flash and Nano, Mistral states that use, modification, and commercialization are free except for Model-as-a-Service (MaaS) providers or large enterprises covered by the commercial clause. Mistral Large 4 LICENSE file: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE",
           "source": "Mistral AI",
           "year": "2026",
-          "checkedAt": "2027-01-01",
-          "sample": "official announcement",
+          "checkedAt": "2027-01-02",
+          "sample": "official announcement and LICENSE file",
           "country": "France / Europe",
           "url": "https://mistral.ai/news/mistral-5/",
           "archive_url": "https://web.archive.org/web/20261223223455/https://mistral.ai/news/mistral-5/",
           "archived_at": "2026-12-23T22:34:55Z",
-          "citationText": "Modified MIT license free for use and commercialization, with a clause for large MaaS hosters or large enterprises : Mistral Ecosystem Open-Weight 5 (modified MIT) (Mistral AI, checked January 1, 2027). Source : https://mistral.ai/news/mistral-5/ via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
-          "citationMarkdown": "[Mistral 5 (Flash, Nano) and Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT)](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, January 1, 2027)"
+          "citationText": "Licenses for Mistral 5 Flash, Mistral 5 Nano and Mistral Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT) / Mistral Ecosystem Open-Weight License (Mistral AI, Mistral 5: January 1, 2027, Mistral Large 4: January 2, 2027). Sources : https://mistral.ai/news/mistral-5/ and https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE via The Vibe Company, https://www.thevibecompany.co/en/data/open-weight-models",
+          "citationMarkdown": "[Mistral 5 (Flash, Nano) / Mistral Large 4 : Mistral Ecosystem Open-Weight 5 (modified MIT) / Mistral Ecosystem Open-Weight License](https://www.thevibecompany.co/en/data/open-weight-models) (Mistral AI, Mistral 5: January 1, 2027, Mistral Large 4: January 2, 2027) · [Mistral Large 4 LICENSE](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/LICENSE)"
         },
         {
           "id": "ow-17",
@@ -944,7 +945,7 @@
     }
   ],
   "statsCount": 35,
-  "sourcesCount": 23,
+  "sourcesCount": 24,
   "jsonLd": {
     "types": [
       "Dataset",
