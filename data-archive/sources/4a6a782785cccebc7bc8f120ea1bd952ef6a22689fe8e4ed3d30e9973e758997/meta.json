@@ -1,0 +1,18 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+  "final_url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:36.002000Z",
+  "content_sha256": "baddc76ec41edd7a398547ba5223a5b2b979c0c5b350bedbc71251c5b1fdaf0d",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "08dc7ffc230d853c6a274521b0ddc1fdedc8d7ade5c6618d3e3531e52e892288",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-10"
+  ]
+}

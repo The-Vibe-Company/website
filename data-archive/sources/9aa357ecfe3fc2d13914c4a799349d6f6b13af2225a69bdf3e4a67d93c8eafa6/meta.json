@@ -1,0 +1,18 @@
+{
+  "original_url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+  "final_url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:36.567000Z",
+  "content_sha256": "27028731a3cc2f6f5ddc9ee71ea247402a145bfda82bc16621751bee0be6bcce",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "34b68bfe109e75411f5cc15410651ae4d9c7795ec32caec3f1636b62f3653417",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "pareto-16"
+  ]
+}
