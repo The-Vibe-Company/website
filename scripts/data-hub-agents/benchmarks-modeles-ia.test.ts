@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "bun:test";
-import { benchmarkRows, scaleFullHigh, verifyBenchmarkPage } from "./benchmarks-modeles-ia";
+import { benchmarkCandidates, benchmarkRows, scaleFullHigh, verifyBenchmarkPage } from "./benchmarks-modeles-ia";
 import { benchmarkRules, scaleRules } from "./citation-rules/benchmarks-modeles-ia";
 import { verifyCitationRules } from "./citations";
-import { archive } from "./connector";
+import { archive, editorial, scan } from "./connector";
 import { verifyObservations } from "./observations";
 
 test("all benchmark rows agree with offline evidence in French and English", () => {
@@ -12,6 +12,21 @@ test("all benchmark rows agree with offline evidence in French and English", () 
   expect(report.citationOnly).toEqual([
     "bench-17", "bench-18", "bench-35", "bench-36", "bench-37", "bench-38", "bench-39", "bench-40",
   ]);
+});
+
+test("staged benchmark connectors replay against frozen editorial fields", () => {
+  const rows = editorial("benchmarks-modeles-ia");
+  expect(benchmarkCandidates).toHaveLength(6);
+  for (const connector of benchmarkCandidates) {
+    const rules = benchmarkRules.filter(rule => rule.metric === connector.metric);
+    const pins = Object.fromEntries(rules.map(rule => [rule.sourceUrl, rule.archive]));
+    const { facts, holds } = scan(connector, rows, pins);
+    expect(holds).toEqual([]);
+    expect(facts).toEqual(rules.map(rule => ({
+      key: rule.key, value: rule.value, related: [rule.id],
+      name: [rule.model, rule.model], sources: [rule.sourceUrl],
+    })));
+  }
 });
 
 test("changing a fixture or its expected value fails citation replay", () => {

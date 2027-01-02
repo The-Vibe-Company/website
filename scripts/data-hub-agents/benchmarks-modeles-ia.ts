@@ -16,53 +16,91 @@ export function benchmarkRows(): Rows {
   return { fr: rows("fr"), en: rows("en") };
 }
 
-function matchesRow(row: Row, locale: Locale, expected: {
+type ExpectedRow = {
   model: string; benchmark: string; source: string; sourceUrl: string; value: number; points?: boolean; lab?: boolean;
-}) {
-  const { model, benchmark, source, sourceUrl, value, points, lab } = expected;
-  const figure = row.figure.match(points ? /^(\d+) points$/ :
-    locale === "fr" ? /^(\d+(?:,\d+)?)\s+%$/ : /^(\d+(?:\.\d+)?)%$/);
-  return row.model === model && row.label.includes(model) && row.label.includes(benchmark + (benchmark.startsWith("ARC-AGI") ? " (" : ",")) &&
-    row.kind === (points ? "index" : lab ? "lab" : "benchmark") && row.source === source && row.url === sourceUrl &&
+};
+
+function matchesSnapshot(row: Row, locale: Locale, expected: ExpectedRow) {
+  const { model, benchmark, sourceUrl, value, points, lab } = expected;
+  return row.model === model && row.label.includes(model) &&
+    row.label.includes(benchmark + (benchmark.startsWith("ARC-AGI") ? " (" : ",")) &&
+    row.kind === (points ? "index" : lab ? "lab" : "benchmark") && row.url === sourceUrl &&
     row.unit === (points ? (locale === "fr" ? "points (indice AA)" : "points (AA index)") : "%") &&
-    row.valueInput === value && row.valueOutput === null &&
-    !!figure && Number(figure[1].replace(",", ".")) === value;
+    row.valueInput === value && row.valueOutput === null;
 }
 
-// Staged for review. The live registry does not select or publish this measure.
-export const scaleFullHigh: Connector = {
-  dataset,
+function matchesRow(row: Row, locale: Locale, expected: ExpectedRow) {
+  const figure = row.figure.match(expected.points ? /^(\d+) points$/ :
+    locale === "fr" ? /^(\d+(?:,\d+)?)\s+%$/ : /^(\d+(?:\.\d+)?)%$/);
+  return matchesSnapshot(row, locale, expected) && row.source === expected.source &&
+    !!figure && Number(figure[1].replace(",", ".")) === expected.value;
+}
+
+type Rule = typeof benchmarkRules[number];
+
+function benchmarkConnector(
+  spec: Omit<Connector, "dataset" | "unit" | "extract">,
+  rules: Rule[],
+  agrees: (row: Row, locale: Locale, rule: Rule, index: number) => boolean,
+): Connector {
+  return {
+    ...spec, dataset, unit: ["%", "%"],
+    extract({ rows, read, hold }) {
+      return rules.flatMap((rule, index) => {
+        const html = read(rule.sourceUrl);
+        const matches = [...html.matchAll(new RegExp(rule.extractor.source, rule.extractor.flags + "g"))];
+        const value = Number(matches[0]?.[1]);
+        if (matches.length !== 1 || !Number.isFinite(value) || value < 0 || value > 100) {
+          hold(rule.key, "MISSING_OR_AMBIGUOUS_SCORE");
+          return [];
+        }
+        if (!locales.every(locale => {
+          const pair = rows[locale].filter(row => row.id === rule.id);
+          return pair.length === 1 && matchesSnapshot(pair[0], locale, {
+            ...rule, value, lab: rule.metric !== "benchmarks." + scaleMetric,
+          }) && agrees(pair[0], locale, rule, index);
+        })) {
+          hold(rule.key, "EDITORIAL_MISMATCH");
+          return [];
+        }
+        return [{ key: rule.key, related: [rule.id], name: [rule.model, rule.model] as [string, string],
+          value, sources: [rule.sourceUrl] }];
+      });
+    },
+  };
+}
+
+// Staged for an offline replay. The live registry requires this metric to be published.
+export const scaleFullHigh = benchmarkConnector({
   metric: "benchmarks." + scaleMetric,
   label: ["HLE-Diamond (Scale Labs, Full, effort high)", "HLE-Diamond (Scale Labs, Full, high effort)"],
-  unit: ["%", "%"],
   precision: 2,
   description: ["Classement Scale Labs, vue Full, effort high.", "Scale Labs leaderboard, Full view, high effort."],
-  extract({ rows, read, hold }) {
-    const html = read(scaleRules[0].sourceUrl);
-    return scaleRules.flatMap((rule, index) => {
-      const matches = [...html.matchAll(new RegExp(rule.extractor.source, "g"))];
-      const value = Number(matches[0]?.[1]);
-      if (matches.length !== 1 || !Number.isFinite(value) || value < 0 || value > 100) {
-        hold(rule.id, "MISSING_OR_AMBIGUOUS_FULL_HIGH_SCORE");
-        return [];
-      }
-      const agrees = locales.every(locale => {
-        const pair = rows[locale].filter(row => row.id === rule.id);
-        const protocol = locale === "fr" ? "vue Full, effort high" : "Full view, high effort";
-        const rank = (locale === "fr" ? "rang " : "rank ") + (index + 1);
-        const effort = locale === "fr" ? "effort high" : "high effort";
-        return pair.length === 1 && matchesRow(pair[0], locale, { ...rule, value }) &&
-          pair[0].note.includes(protocol) && pair[0].label.endsWith(", " + effort + ", " + rank);
-      });
-      if (!agrees) {
-        hold(rule.id, "EDITORIAL_MISMATCH");
-        return [];
-      }
-      return [{ key: rule.key, related: [rule.id], name: [rule.model, rule.model] as [string, string],
-        value, sources: [rule.sourceUrl] }];
-    });
-  },
-};
+}, scaleRules, (row, locale, _rule, index) => {
+  const effort = locale === "fr" ? "effort high, rang " : "high effort, rank ";
+  return row.label.endsWith(", " + effort + (index + 1));
+});
+
+function labEffortMatches(row: Row, locale: Locale, rule: Rule) {
+  return rule.id !== "bench-37" || row.label.endsWith(locale === "fr" ? "effort Xhigh" : "Xhigh effort");
+}
+
+export const benchmarkCandidates = [
+  scaleFullHigh,
+  ...Object.entries({
+    terminal_bench_anthropic: ["Terminal-Bench 4.1 (Anthropic)", "Terminal-Bench 4.1 (Anthropic)"],
+    frontier_code_anthropic_xhigh: ["FrontierCode 2.0 Main (Anthropic, effort Xhigh)", "FrontierCode 2.0 Main (Anthropic, Xhigh effort)"],
+    terminal_bench_openai: ["Terminal-Bench 4.1 (OpenAI)", "Terminal-Bench 4.1 (OpenAI)"],
+    vals_code_migration_openai: ["Vals Code Migration v1.1 (OpenAI)", "Vals Code Migration v1.1 (OpenAI)"],
+    hle_diamond_google: ["HLE-Diamond (Google)", "HLE-Diamond (Google)"],
+  } satisfies Record<string, Connector["label"]>).map(([suffix, label]) => {
+    const metric = "benchmarks." + suffix;
+    return benchmarkConnector({
+      metric, label, precision: 1,
+      description: ["Score publié dans l’annonce du modèle.", "Score published in the model announcement."],
+    }, benchmarkRules.filter(rule => rule.metric === metric), labEffortMatches);
+  }),
+];
 
 const publishedMetrics = {
   "benchmarks.aa_index": ["Artificial Analysis Intelligence Index", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 41]],
@@ -119,16 +157,28 @@ export function verifyBenchmarkPage(rows = benchmarkRows(), state = verifyObserv
 
   verifyCitationRules(benchmarkRules);
   for (const rule of benchmarkRules) {
+    const lab = rule.metric !== scaleFullHigh.metric;
     checkRow(rule.id, (row, locale) =>
-      matchesRow(row, locale, { ...rule, lab: rule.metric !== scaleFullHigh.metric }) && (rule.id !== "bench-37" ||
-        row.label.endsWith(locale === "fr" ? "effort Xhigh" : "Xhigh effort")));
+      matchesRow(row, locale, { ...rule, lab }) && labEffortMatches(row, locale, rule) &&
+      (lab || row.note.includes(locale === "fr" ? "vue Full, effort high" : "Full view, high effort")));
   }
-  const { sourceUrl, archive } = scaleRules[0];
-  const { facts, holds } = scan(scaleFullHigh, rows, { [sourceUrl]: archive });
-  if (holds.length || facts.length !== scaleRules.length ||
-      facts.some(fact => !scaleRules.some(rule => rule.key === fact.key && rule.value === fact.value))) {
-    error(scaleFullHigh.metric, JSON.stringify(holds) + " or connector/citation disagreement");
+  const replayed = new Set<string>();
+  for (const connector of benchmarkCandidates) {
+    const rules = benchmarkRules.filter(rule => rule.metric === connector.metric);
+    const pins = Object.fromEntries(rules.map(rule => [rule.sourceUrl, rule.archive]));
+    const { facts, holds } = scan(connector, rows, pins);
+    if (!rules.length || holds.length || facts.length !== rules.length ||
+        rules.some(rule => !facts.some(fact => fact.key === rule.key && fact.value === rule.value &&
+          fact.related?.length === 1 && fact.related[0] === rule.id &&
+          fact.sources.length === 1 && fact.sources[0] === rule.sourceUrl))) {
+      error(connector.metric, JSON.stringify(holds) + " or connector/citation disagreement");
+    }
+    for (const rule of rules) {
+      if (replayed.has(rule.id)) error(rule.id, "duplicate candidate");
+      replayed.add(rule.id);
+    }
   }
+  if (replayed.size !== benchmarkRules.length) error(dataset, "missing benchmark candidates");
 
   for (const locale of locales) {
     if (rows[locale].length !== seen.size || rows[locale].some(row => !seen.has(row.id))) {
