@@ -189,7 +189,15 @@ function differences(row: Row, replay: Partial<Row>) {
   });
 }
 
-export function replayPrixIntelligence(rows = publishedRows()) {
+type ReplayRow = {
+  locale: "fr" | "en";
+  id: string;
+  fields: Partial<Row>;
+  status: "blocked" | "replayed";
+  problems: string[];
+};
+
+export function reconstructPrixIntelligence(rows = publishedRows()): ReplayRow[] {
   const cache = new Map<string, string>();
   function read(url: string, proof: Proof) {
     const key = JSON.stringify([url, proof.digest, proof.capturedAt]);
@@ -197,7 +205,7 @@ export function replayPrixIntelligence(rows = publishedRows()) {
     return cache.get(key)!;
   }
   const ids = Object.keys(rules).sort();
-  return (["fr", "en"] as const).flatMap(locale => {
+  return (["fr", "en"] as const).flatMap<ReplayRow>(locale => {
     const published = rows[locale];
     const counts = new Map<string, number>();
     for (const row of published) counts.set(row.id, (counts.get(row.id) ?? 0) + 1);
@@ -205,7 +213,7 @@ export function replayPrixIntelligence(rows = publishedRows()) {
     const invalid = scope.filter(id => !Object.hasOwn(rules, id) || counts.get(id) !== 1);
     if (invalid.length) {
       return scope.map(id => ({
-        locale, id, status: "blocked", problems: ["Row coverage differs from replay rules: " + invalid.join(", ")],
+        locale, id, fields: {}, status: "blocked", problems: ["Row coverage differs from replay rules: " + invalid.join(", ")],
       }));
     }
     const replay = published.map(row => {
@@ -220,32 +228,41 @@ export function replayPrixIntelligence(rows = publishedRows()) {
       }
       const aa = extract("index", () => indexFromCapture(row, index, read(index.url, index.archive)));
       const rate = extract("tariff", () => price ? directPrice(row, price, read(price.url, price.archive)) : readMovedPrice(row, read));
-      if (aa) problems.push(...differences(row, { ...aa, intelligenceIndexName: edition }));
-      if (rate) problems.push(...differences(row, {
-        valueInput: rate[0], valueOutput: rate[1], priceUrl: row.url,
-        blendedPrice: blendedCost(...rate), blendedFormula: "(3 x input + output) / 4",
-      }));
+      const fields = {
+        ...(aa && { ...aa, intelligenceIndexName: edition }),
+        ...(rate && {
+          valueInput: rate[0], valueOutput: rate[1], priceUrl: row.url,
+          blendedPrice: blendedCost(...rate), blendedFormula: "(3 x input + output) / 4",
+        }),
+      };
+      problems.push(...differences(row, fields));
       const point = aa && rate && {
         id: row.id, model: row.model, intelligenceIndex: aa.intelligenceIndex, blendedPrice: blendedCost(...rate),
       };
-      return { row, point, problems };
+      return { row, fields, point, problems };
     });
     const points = replay.flatMap(({ point }) => point ? [point] : []).sort((a, b) => a.id.localeCompare(b.id));
     const missing = replay.filter(({ point }) => !point).map(({ row }) => row.id).sort();
     const weakFrontier = paretoFrontier(points);
-    return replay.map(({ row, point, problems }) => {
+    return replay.map(({ row, fields, point, problems }) => {
+      let derived: Partial<Row> = {};
       if (point && !missing.length) {
         const dominatedBy = points.filter(candidate => candidate.blendedPrice < point.blendedPrice &&
           candidate.intelligenceIndex > point.intelligenceIndex).map(candidate => candidate.model);
-        problems.push(...differences(row, {
+        derived = {
           dominatedBy, weaklyDominatedBy: weaklyDominatedBy(point, points),
           paretoFrontier: dominatedBy.length === 0, paretoFrontierWeak: weakFrontier.includes(point),
-        }));
+        };
+        problems.push(...differences(row, derived));
       }
       if (missing.length) problems.push("Full Pareto replay requires evidence for " + missing.join(", "));
-      return { locale, id: row.id, status: problems.length ? "blocked" : "replayed", problems };
+      return { locale, id: row.id, fields: { ...fields, ...derived }, status: problems.length ? "blocked" : "replayed", problems };
     });
   });
+}
+
+export function replayPrixIntelligence(rows = publishedRows()) {
+  return reconstructPrixIntelligence(rows).map(({ locale, id, status, problems }) => ({ locale, id, status, problems }));
 }
 
 if (import.meta.main) {
