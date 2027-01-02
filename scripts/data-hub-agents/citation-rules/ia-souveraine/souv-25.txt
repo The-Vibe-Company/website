@@ -1,0 +1,139 @@
+3.3.1       Les services qualifiés
+Les services d'informatique en nuage (« cloud computing ») permettent l’accès via un réseau à des ressources
+informatiques pouvant être partagées et attribuées à la demande.
+
+Les prestataires de services d'informatique en nuage sont qualifiés par l'ANSSI pour la fourniture des services
+suivants :
+
+       –        SaaS : Software as a service16
+
+       –        PaaS : Platform as a service17
+
+       –        CaaS : Container as a service18
+
+       –        IaaS : Infrastructure as a service19
+
+Les prestataires de services d'informatique en nuage sont qualifiés par l'ANSSI au titre de l'article 14 du décret
+n°2015-350.
+     Nom du fournisseur de service             Nom du service      SaaS   PaaS   CaaS   IaaS   Date de début de   Date de fin de   Lien vers la décision      Niveau de
+       (par ordre alphabétique)                                                                  qualification     qualification     de qualification      recommandation
+
+
+                                     CegNumCloud Secured
+Cegedim                                                                                 X      04/12/2024         04/12/2027              1951
+                                     IaaS
+
+Cloud Solutions                      Wimi - Air times               X                          18/05/2026         19/05/2029             2820
+
+
+Cloud Solutions                      Wimi - Workboard               X                          18/05/2026         19/05/2029             2816
+
+
+Cloud Solutions                      Wimi - Espaces de travail      X                          18/05/2026         19/05/2029             2818
+
+
+Cloud Solutions                      Wimi - Communautés             X                          18/05/2026         19/05/2029             2822
+
+
+Cloud Solutions                      Wimi - Chat                    X                          18/05/2026         19/05/2029             2821
+
+
+Cloud Solutions                      Wimi - Taches et gantt         X                          18/05/2026         19/05/2029             2817
+
+
+Cloud Solutions                      Wimi - Agenda                  X                          18/05/2026         19/05/2029             2819
+
+                                     Wimi - Documents et co-
+Cloud Solutions                                                     X                          03/07/2026         18/05/2029              3110
+                                     edition
+
+Cloud Temple                         PaaS Openshift                        X                   30/05/2025         30/05/2028              919
+
+                                     IAAS - Secure Temple (IaaS
+                                     Vmware, IaaS Opensource,
+Cloud Temple                         stockage objet S3, brique                          X      31/07/2026         30/05/2028             3389
+                                     HSM-KMS, Baremetal, VPC,
+                                     VMI)
+
+Ecritel                              Ecritel Secure Cloud (IaaS)                        X      22/09/2026         22/09/2029             4267
+
+                                     Ecritel Secure Backup
+Ecritel                                                             X                          10/11/2026         22/09/2029             4268
+                                     (SaaS)
+
+Free Pro                             Dedicated Secure Cloud                             X      17/11/2026         17/11/2029             4291
+
+
+Index Education                      Pronote                        X                          05/05/2025         18/06/2027              795
+
+
+Index Education                      Pronote Primaire               X                          05/05/2025         18/06/2027              796
+
+
+Index Education                      Hyperplanning                  X                          05/05/2025         18/06/2027              797
+
+
+Index Education                      EDT                            X                          05/05/2025         18/06/2027              798
+
+Magellan strategic                   Magellan Cloud Services -
+                                                                                        X      17/11/2026         21/03/2028             4289
+solutions & services France          Secured Services
+
+                                     Plateforme des services
+Numspot                                                                                 X      31/07/2026         31/07/2029             3395
+                                     cloud de Numspot
+
+
+
+
+16   logiciels en tant que service
+17   plateforme en tant que service
+18   container en tant que service
+19   infrastructure en tant que service
+
+
+                                                                                                                                                           Page 79 sur 137
+   Nom du fournisseur de service                Nom du service          SaaS   PaaS          CaaS   IaaS       Date de début de          Date de fin de   Lien vers la décision        Niveau de
+     (par ordre alphabétique)                                                                                    qualification            qualification     de qualification        recommandation
+
+
+                                        Hosted Private Cloud
+OVH                                                                                                 X          28/12/2023                29/12/2026              2279
+                                        powered by VMware
+
+OVH                                     Bare Metal Pod                                              X          24/03/2025                24/03/2028              559
+
+
+OVH                                     SNC Cloud Platform                                          X          31/07/2026                31/07/2029              3393
+
+
+Oodrive                                 Oodrive_Board                    X                                     10/11/2026                25/01/2028              4260
+
+
+Oodrive                                 Oodrive_Work                     X                                     20/01/2025                25/01/2028              243
+
+
+Oodrive                                 Oodrive_Work_Share               X                                     20/01/2025                25/01/2028              241
+
+
+Orange Business Services                Cloud Avenue SecNum                                         X          11/07/2025                11/07/2028              1147
+
+                                        Cloud Avenue Secnum
+Orange Business Services                                                                            X          22/09/2026                22/09/2029              4111
+                                        Dynamic
+
+Outscale                                IaaS Cloud on Demand                                        X          24/11/2026                24/11/2029              4310
+
+
+Scaleway                                Scaleway Cloud                          X                              04/12/2026                04/12/2029              4358
+
+
+Thales Cloud Sécurisé                   Cloud de confiance S3NS                 X             X     X          17/12/2025                17/12/2028              2057
+
+
+Whaller                                 Whaller Donjon SaaS              X                                     02/08/2024                02/08/2027              1369
+
+
+
+
+                              
