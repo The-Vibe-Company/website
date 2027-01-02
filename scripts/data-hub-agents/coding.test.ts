@@ -66,7 +66,7 @@ test("changed plans, currencies, tax and billing terms cannot supply a price", (
     ["coding-39", "Per seat per month billed annually.", "Per seat per month billed monthly."],
   ]) {
     const url = rows.fr.find(r => r.id === id)!.url;
-    const connector = connectors.find(c => Object.hasOwn(expected[c.metric], id))!;
+    const connector = connectors.find(c => Object.hasOwn(expected[c.metric] ?? {}, id))!;
     const holds: string[] = [];
     const facts = connector.extract({
       rows, hold: key => holds.push(key),
@@ -82,12 +82,89 @@ test("changed plans, currencies, tax and billing terms cannot supply a price", (
   }
 });
 
+const localized = { "coding-41": [8, 8], "coding-04": [23, 20], "coding-05": [103, 100] };
+const chatGPT = registry.get("coding.subscription")!;
+const learn = "https://learn.chatgpt.com/docs/pricing";
+
+test("ChatGPT uses the cited prices, with Learn for all three Pro tiers and no assumed tax", () => {
+  const rows = editorial(dataset);
+  const { facts, holds } = scan(chatGPT, rows);
+  expect(holds).toEqual(["coding-40", "coding-15"].map(key => ({ key, reason: "UNSPECIFIED_FR_TAX" })));
+  expect(facts).toEqual(Object.entries(localized).map(([key, [eur, usd]]) => {
+    const fr = rows.fr.find(r => r.id === key)!;
+    const en = rows.en.find(r => r.id === key)!;
+    return {
+      key, related: [key], name: [fr.model, en.model], sources: [fr.url, key === "coding-05" ? learn : en.url],
+      value: { fr: { currency: "EUR", tax: "ttc", value: eur }, en: { currency: "USD", value: usd } },
+    };
+  }));
+});
+
+test("ChatGPT checks both editorial versions before applying tax holds", () => {
+  for (const locale of ["fr", "en"] as const) {
+    const rows = editorial(dataset);
+    const row = (id: string) => rows[locale].find(r => r.id === id)!;
+    row("coding-40").model = "ChatGPT";
+    row("coding-41").kind = "subscription";
+    row("coding-04").url = learn;
+    row("coding-05").figure = row("coding-05").figure.replace("500", "510").replace("229", "200");
+    row("coding-15").unit = "USD / mois";
+    const { facts, holds } = scan(chatGPT, rows);
+    expect(facts).toEqual([]);
+    expect(holds).toHaveLength(5);
+    expect(holds.every(h => h.reason === "EDITORIAL_MISMATCH")).toBeTrue();
+  }
+});
+
+test("ChatGPT cannot reuse TTC when the French tax marker changes or disappears", () => {
+  const rows = editorial(dataset);
+  for (const [id, replacement] of [["coding-41", " HT"], ["coding-04", ""], ["coding-05", " HT"]]) {
+    const row = rows.fr.find(r => r.id === id)!;
+    row.figure = row.figure.replace(" TTC", replacement);
+  }
+  const { facts, holds } = scan(chatGPT, rows);
+  expect(facts).toEqual([]);
+  for (const key of Object.keys(localized)) expect(holds).toContainEqual({ key, reason: "EDITORIAL_MISMATCH" });
+});
+
+test("ChatGPT requires unique rows and the exact numeric columns", () => {
+  const rows = editorial(dataset);
+  rows.en.push(rows.en.find(r => r.id === "coding-41")!);
+  rows.fr.find(r => r.id === "coding-04")!.valueOutput = 0;
+  rows.en.find(r => r.id === "coding-05")!.valueInput = 200;
+  const { facts, holds } = scan(chatGPT, rows);
+  expect(facts).toEqual([]);
+  for (const key of Object.keys(localized)) expect(holds).toContainEqual({ key, reason: "EDITORIAL_MISMATCH" });
+});
+
+test("ChatGPT rejects missing or changed archive evidence including secondary amounts", () => {
+  const rows = editorial(dataset);
+  for (const [key, from, to, reason] of [
+    ["coding-40", "Commencer gratuitement", "Other", "MISSING_OR_CHANGED_PLAN"],
+    ["coding-41", "Get Go", "Get Other", "MISSING_OR_CHANGED_PLAN"],
+    ["coding-04", "Get Plus", "Get Other", "MISSING_OR_CHANGED_PLAN"],
+    ["coding-05", "Plans at $100, $200, or $500 USD per month", "", "MISSING_OR_CHANGED_PLAN"],
+    ["coding-05", "$500 USD per month", "$200 USD per month", "EDITORIAL_MISMATCH"],
+    ["coding-05", "229\u00a0€", "103\u00a0€", "EDITORIAL_MISMATCH"],
+    ["coding-15", "billed monthly", "billed annually", "MISSING_OR_CHANGED_PLAN"],
+    ["coding-15", "$25 per user per month", "$20 per user per month", "EDITORIAL_MISMATCH"],
+  ]) {
+    const holds: Record<string, string> = {};
+    const facts = chatGPT.extract({
+      rows, read: url => archive(url).body.replaceAll(from, to),
+      hold: (id, code) => { holds[id] = code; },
+    });
+    expect(holds[key]).toBe(reason);
+    expect(facts.some(f => f.key === key)).toBeFalse();
+  }
+});
+
 test("staged coding measures replay in memory with pinned proofs", () => {
   const state = { groups: new Map(), prior: [], inputs: new Map() };
-  const requests = connectors.flatMap(({ metric }) => Object.keys(expected[metric])
+  const requests = connectors.flatMap(({ metric }) => Object.keys(expected[metric] ?? localized)
     .map(key => ({ v: 2 as const, dataset, metric, key, expected: null })));
   const { raw, decisions } = plan(state, requests);
   expect(decisions.every(d => d.status === "ADD")).toBeTrue();
   replayObservation(state, hash(raw!), raw!, true);
-  expect(state.groups.size).toBe(2);
+  expect(state.groups.size).toBe(3);
 });

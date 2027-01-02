@@ -35,6 +35,8 @@ const fields = [
   "blendedFormula",
   "blendedPrice",
 ];
+const codingFigures = new Set(["coding-04", "coding-05", "coding-15", "coding-40", "coding-41"]);
+
 export function editorial(dataset: string): Rows {
   if (!keyPattern.test(dataset)) throw Error("Invalid dataset");
   function rows(locale: string) {
@@ -42,8 +44,9 @@ export function editorial(dataset: string): Rows {
     return file.chapters.flatMap((c: { stats: Record<string, unknown>[] }) =>
       c.stats.map((row) => ({
         ...Object.fromEntries(fields.filter((k) => Object.hasOwn(row, k)).map((k) => [k, row[k]])),
-        // Batch discounts have no numeric column. Freeze the percentage for replay.
-        ...(dataset === "prix-modeles-ia" && row.kind === "discount" ? { figure: row.figure } : {}),
+        // Freeze tax markers, secondary prices and discounts absent from numeric columns.
+        ...((dataset === "prix-modeles-ia" && row.kind === "discount") ||
+          (dataset === "coding-agents" && codingFigures.has(String(row.id))) ? { figure: row.figure } : {}),
       })),
     );
   }

@@ -6,6 +6,7 @@ const business = "https://openai.com/fr-FR/business/pricing/";
 // From France the English ChatGPT pages serve euros too. The Codex pricing
 // link now redirects here and lists the same subscriptions in dollars.
 const codex = "https://learn.chatgpt.com/docs/pricing";
+const developer = "https://developers.openai.com/codex/pricing";
 const google = "https://gemini.google/subscriptions/";
 const us = "https://gemini.google/us/subscriptions/?hl=en";
 const mistral = "https://mistral.ai/pricing/";
@@ -39,11 +40,12 @@ export function subscriptionCapture(url: string) {
 
 function page(ctx: Context, url: string) {
   const html = ctx.read(url, subscriptionCapture(url).requireCountry);
-  check(only(elements(html, 'link[rel="canonical"]', "href")) === url);
+  const href = only(elements(html, 'link[rel="canonical"]', "href"));
+  check((url === developer ? href.replace(/^https:\/\/web\.archive\.org\/web\/\d{14}\//, "") : href) === url);
   // Business is a switchable Codex tab and the French seat section is
   // delivered inside a React streaming segment.
   const hidden = url === business ? "[hidden]:not([id^='S:'])"
-    : url === codex ? "[hidden]:not([data-value='business-enterprise'])" : "[hidden]";
+    : url === codex || url === developer ? "[hidden]:not([data-value='business-enterprise'])" : "[hidden]";
   return new HTMLRewriter().on("script, style, template, noscript, .hidden, [aria-hidden=true], " + hidden, {
     element(el) { el.remove(); },
   }).transform(html);
@@ -80,24 +82,99 @@ function mistralPrices(html: string, plan: string) {
   return [priceEur, priceUsd];
 }
 
-function openAIPrices(ctx: Context, url: string, plan: string) {
+type Offer = { prices: number[]; figures?: Duo };
+
+function openAIPrices(ctx: Context, url: string, plan: string, codingSource?: string): Offer {
   const html = page(ctx, url);
-  const cards = elements(page(ctx, codex), "div.not-prose.rounded-xl");
+  const cards = elements(page(ctx, codingSource ?? codex), "div.not-prose.rounded-xl");
   const card = only(cards.filter(s => s.startsWith(plan + " ")));
   if (url === business) {
     const seat = only(elements(html, "section").filter(s => s.startsWith("Licence Standard ")));
     check(card.includes("billed annually"));
-    return [amount(seat, /^Licence Standard (\d+) € \/ mois [^€]+ \1 €\/mois avec facturation annuelle/g),
+    const prices = [amount(seat, /^Licence Standard (\d+) € \/ mois [^€]+ \1 €\/mois avec facturation annuelle/g),
       amount(card, /\$(\d+) \/ user \/ month\* Get Business/g)];
+    if (!codingSource) return { prices };
+    const eurMonthly = amount(seat, /avec facturation annuelle\. (\d+) €\/mois avec facturation mensuelle\./g);
+    const usdMonthly = amount(card, /billed annually\. \$(\d+) per user per month when billed monthly\./g);
+    return { prices, figures: [
+      `${prices[0]} € par utilisateur et par mois en annuel, ${eurMonthly} € en mensuel`,
+      `$${prices[1]} per user per month billed annually, $${usdMonthly} billed monthly`,
+    ] };
+  }
+  if (plan === "Free") {
+    const fr = only([...only(elements(html, "body")).matchAll(/\bFree [^€$]{1,70} (0) € \/ mois Commencer gratuitement/g)]);
+    const en = only([...card.matchAll(/\$(0) \/month Get Free\b/g)]);
+    return { prices: [Number(fr[1]), Number(en[1])] };
   }
   const usd = amount(card, new RegExp("\\$(\\d+) /month Get " + plan + "\\b", "g"));
   if (url === help) {
     const rows = elements(html, "article tr");
     check(rows[0].startsWith("Forfait Tarif mensuel ( EUR )"));
-    return [amount(only(rows.filter(s => s.startsWith("Pro 100 "))), /^Pro 100 (\d+) €/g), usd];
+    const tier = (name: string) => amount(only(rows.filter(s => s.startsWith(name + " "))), /^Pro \d+ (\d+) €/g);
+    const prices = [tier("Pro 100"), usd];
+    if (!codingSource) return { prices };
+    const tiers = only([...card.matchAll(/Plans at \$(\d+), \$(\d+), or \$(\d+) USD per month\b/g)]);
+    check(Number(tiers[1]) === usd);
+    return { prices, figures: [
+      `${prices[0]} €, ${tier("Pro 200")} € ou ${tier("Pro 500")} € TTC par mois`,
+      `$${tiers[1]}, $${tiers[2]}, or $${tiers[3]} per month`,
+    ] };
   }
   const price = new RegExp("\\b" + plan + " [^€$]{1,70} (\\d+) € / mois Passer à " + plan + "\\b", "g");
-  return [amount(only(elements(html, "body")), price), usd];
+  return { prices: [amount(only(elements(html, "body")), price), usd] };
+}
+
+// As for prix-23, the developer link advertises only the starting price.
+// The Learn card supplies all three USD tiers for the same Pro plan.
+const codingPlans = [
+  { id: "coding-40", plan: "Free", url: chat, source: codex },
+  { id: "coding-41", plan: "Go", url: chat, source: codex, tax: "ttc" },
+  { id: "coding-04", plan: "Plus", url: chat, source: developer, tax: "ttc" },
+  { id: "coding-05", plan: "Pro", url: help, source: codex, tax: "ttc" },
+  { id: "coding-15", plan: "Business", url: business, source: developer },
+] as const;
+
+export function codingSubscriptions(ctx: Context) {
+  const facts: Fact[] = [];
+  for (const offer of codingPlans) {
+    const { id, plan, url, source } = offer;
+    const name: Duo = [`ChatGPT ${plan} (Codex inclus)`, `ChatGPT ${plan} (includes Codex)`];
+    const seat = url === business;
+    const enLink = url === help ? developer + "/" : source;
+    let result: Offer;
+    try {
+      result = openAIPrices(ctx, url, plan, source);
+    } catch {
+      ctx.hold(id, "MISSING_OR_CHANGED_PLAN");
+      continue;
+    }
+    const figures = result.figures ?? [
+      `${result.prices[0]} €${"tax" in offer ? " TTC" : ""} par mois`,
+      `$${result.prices[1]} per month`,
+    ];
+    const matches = (["fr", "en"] as const).every((locale, i) => {
+      const rows = ctx.rows[locale].filter(row => row.id === id);
+      const row = rows[0];
+      return rows.length === 1 && row.model === name[i] && row.kind === (seat ? "entreprise" : "abonnement") &&
+        row.url === (i ? enLink : url) && row.unit === (i ? "USD" : "EUR") + (seat ? " / utilisateur / mois" : " / mois") &&
+        row.valueInput === result.prices[i] && row.valueOutput === null &&
+        row.figure === figures[i];
+    });
+    if (!matches) {
+      ctx.hold(id, "EDITORIAL_MISMATCH");
+      continue;
+    }
+    // studies.csv explicitly records TTC only for Go, Plus and Pro.
+    if (!("tax" in offer)) {
+      ctx.hold(id, "UNSPECIFIED_FR_TAX");
+      continue;
+    }
+    facts.push({ key: id, related: [id], name, sources: [url, source], value: {
+      fr: { currency: "EUR", tax: offer.tax, value: result.prices[0] },
+      en: { currency: "USD", value: result.prices[1] },
+    } });
+  }
+  return facts;
 }
 
 function proAnnual(html: string) {
@@ -138,7 +215,7 @@ function subscriptions(ctx: Context, plans: Plan[]) {
       if (url === google) prices = [googlePrice(page(ctx, url), plan, true), googlePrice(page(ctx, us), plan, false)];
       else if (url === mistral) prices = mistralPrices(page(ctx, url), plan);
       else if (url === perplexity) prices = Array(2).fill(proAnnual(page(ctx, url)));
-      else prices = openAIPrices(ctx, url, plan);
+      else prices = openAIPrices(ctx, url, plan).prices;
     } catch {
       ctx.hold(id, "MISSING_OR_CHANGED_PLAN");
       continue;

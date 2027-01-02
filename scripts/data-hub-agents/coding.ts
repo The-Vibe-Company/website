@@ -1,6 +1,7 @@
 import type { Connector, Duo } from "./connector";
 import { check, claude, compact, elements, only, tables, usd } from "./market";
 import { claudePlan, extractPrices, type Price } from "./pricing";
+import { codingSubscriptions } from "./subscriptions";
 
 const aws = "https://aws.amazon.com/q/developer/pricing/";
 const devin = "https://devin.ai/pricing";
@@ -88,7 +89,13 @@ function measure(metric: string, prices: Price[], label: Duo, unit: Duo, descrip
   };
 }
 
-export const connectors = [
+export const connectors: Connector[] = [
+  {
+    dataset: "coding-agents", metric: "coding.subscription", valueType: "localized_money",
+    label: ["Abonnement ChatGPT", "ChatGPT subscription"], unit: ["/ mois", "/ month"], precision: 2,
+    description: ["Tarif mensuel du premier palier avec Codex.", "Monthly entry price including Codex."],
+    extract: codingSubscriptions,
+  },
   measure("coding.subscription_usd", plans, ["Abonnement mensuel", "Monthly subscription"], ["USD / mois", "USD / month"],
     ["Amazon Q par utilisateur, Devin Teams par équipe et offre Plus pour X.", "Amazon Q per user, Devin Teams per team and the Plus plan for X."]),
   measure("coding.seat_usd", seats, ["Prix mensuel par siège", "Monthly seat price"], ["USD / siège / mois", "USD / seat / month"],
