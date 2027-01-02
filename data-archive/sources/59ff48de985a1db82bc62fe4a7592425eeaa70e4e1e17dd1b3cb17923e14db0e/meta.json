@@ -1,0 +1,18 @@
+{
+  "original_url": "https://dev.meta.ai/llama/llama4/license",
+  "final_url": "https://dev.meta.ai/llama/llama4/license",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:31:27.768000Z",
+  "content_sha256": "285227d7d8c2ce2c9294cc057cdedef71d8985c4d9c9cbcd93e4ca9f2713af57",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "XXX",
+  "markdown_sha256": "d57b1d488ba170b14dd2af45ac6e4811f03af5f398c9970578ff9e654ff5aeb1",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "ow-19"
+  ]
+}

@@ -1,0 +1,1 @@
+<strong>License:</strong> <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="nofollow">Apache 2.0</a>

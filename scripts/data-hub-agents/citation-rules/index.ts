@@ -1,3 +1,4 @@
+import { openWeightRules } from "./modeles-open-weight";
 import { codingRules } from "./coding-agents";
 import { subscriptionFigureRules } from "./prix-subscriptions";
 import { frenchCaptureRules } from "./prix-fr";
@@ -40,4 +41,5 @@ export const rules: CitationRule[] = [
   ...frenchCaptureRules,
   ...subscriptionFigureRules,
   ...codingRules,
+  ...openWeightRules,
 ];
