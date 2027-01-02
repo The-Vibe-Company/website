@@ -24,7 +24,7 @@ import {
 } from "./data-hub";
 import { reader } from "./data-reader";
 import { rankDays } from "./data-releases";
-import { band, body, colourOf, decoded, locales, marks, render } from "./data-test-kit";
+import { band, body, colourOf, decoded, locales, marks, render, spanOf } from "./data-test-kit";
 import { project } from "./data-scale";
 import { apiPrice, isDated, labTone, pastPrice } from "./data-viz";
 import { absoluteUrl } from "./site";
@@ -1282,6 +1282,9 @@ for (const locale of locales) {
     const data = dataset(RELEASES, locale);
     const dated = rows(data).filter(isDated);
     const past = dated.filter((s) => s.openWeights !== undefined);
+    /** The years of every release, of those of the history, then of the others. */
+    const spans = [dated, past, dated.filter((s) => !past.includes(s))].map(spanOf);
+    const names = spans.map((span) => span.join("-"));
     const sections = story(data);
     const chart = only(sections.map(({ body }) => body), Lanes);
 
@@ -1305,19 +1308,18 @@ for (const locale of locales) {
       expect(new Set(ids).size).toBe(ids.length);
     });
 
-    test("run on one axis from 2019 to 2026, or by period", () => {
-      const span = (from: string, to: string) => ({ min: dayOf(from), max: dayOf(to) });
-      expect(chart.periods).toEqual(["2019-2026", "2019-2024", "2025-2026"]);
-      expect(chart.scales.map(({ domain }) => domain)).toEqual([
-        span("2019-01-01", "2027-01-01"),
-        span("2019-01-01", "2025-01-01"),
-        span("2025-01-01", "2027-01-01"),
-      ]);
-      const [full, before, recent] = chart.scales.map(({ ticks }) => ticks.map(({ text }) => text));
-      const years = Array.from({ length: 8 }, (_, i) => String(2019 + i));
-      expect(full).toEqual(years);
-      expect(before).toEqual(years.slice(0, 6));
-      expect(recent).toHaveLength(8);
+    test("run on one axis from the first year to the last, or by period", () => {
+      expect(chart.periods).toEqual(names);
+      expect(chart.scales.map(({ domain }) => domain)).toEqual(
+        spans.map(([from, to]) => ({ min: dayOf(`${from}-01-01`), max: dayOf(`${to + 1}-01-01`) })),
+      );
+      for (const [i, [from, to]] of spans.entries()) {
+        const ticks = chart.scales[i].ticks.map(({ text }) => text);
+        const years = Array.from({ length: to - from + 1 }, (_, k) => String(from + k));
+        // A mark per year, or per quarter over one or two years.
+        if (years.length > 2) expect(ticks).toEqual(years);
+        else expect(ticks).toHaveLength(4 * years.length);
+      }
       // Every release is on the axis, and in one of the two periods.
       const drawn = chart.lanes.flatMap((lane) => lane.marks);
       expect(drawn.map(({ id }) => id).toSorted()).toEqual(dated.map(({ id }) => id).toSorted());
@@ -1333,9 +1335,9 @@ for (const locale of locales) {
       const html = band(render(body(data.slug, locale), locale), id);
       const buttons = [...html.matchAll(/<button[^>]*aria-pressed="(true|false)"[^>]*>(\d{4}-\d{4})</g)];
       expect(buttons.map(([, pressed, name]) => [name, pressed])).toEqual([
-        ["2019-2026", "true"],
-        ["2019-2024", "false"],
-        ["2025-2026", "false"],
+        [names[0], "true"],
+        [names[1], "false"],
+        [names[2], "false"],
       ]);
     });
 

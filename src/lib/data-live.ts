@@ -105,6 +105,24 @@ export function launches(data: Pick<Dataset, "chapters">, fr: boolean) {
   return fr ? `${/^[ao]/.test(from) ? "D’" : "De "}${from} à ${to}, ${count}` : `From ${from} to ${to}, ${count}`;
 }
 
+/**
+ * "Deux sorties au printemps, huit à partir de septembre", "Two in spring, eight from September on":
+ * how many releases came out in the spring of their first year, March 20 to June 20, and how many
+ * since its September, a later year included. Any other one is on the calendar, in neither count.
+ */
+export function springAndSeptember(data: Pick<Dataset, "chapters">, fr: boolean) {
+  const days = releasesOf(data).map(({ day }) => day);
+  const year = days.at(-1)!.slice(0, 4);
+  const spring = days.filter((day) => day >= `${year}-03-20` && day <= `${year}-06-20`).length;
+  const september = days.filter((day) => day >= `${year}-09-01`).length;
+  // "Sortie" is feminine: "une", "vingt et une". No count ends this way in English.
+  const [first, then] = [spring, september].map((count) => spelled(count, fr).replace(/un$/, "une"));
+  const title = fr
+    ? `${first} ${spring > 1 ? "sorties" : "sortie"} au printemps, ${then} à partir de septembre`
+    : `${first} in spring, ${then} from September on`;
+  return title[0].toUpperCase() + title.slice(1);
+}
+
 /** The last of some years, none when there are none. */
 const latestYear = (years: string[]) => years.toSorted().at(-1);
 

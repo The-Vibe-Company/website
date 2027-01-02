@@ -1,5 +1,5 @@
 import { dayOf, fromZero, logAndLinear, yearly } from "@/lib/data-axis";
-import { lastRelease, launches, releasesOf } from "@/lib/data-live";
+import { lastRelease, launches, releasesOf, springAndSeptember } from "@/lib/data-live";
 import { project } from "@/lib/data-scale";
 import type { Reader } from "@/lib/data-reader";
 import type { Stat } from "@/lib/data-hub";
@@ -494,7 +494,7 @@ export function releases(r: Reader): Section[] {
           {calendar(
             r.rows("open-weight-2026"),
             "F",
-            t("Deux sorties au printemps, huit à partir de septembre", "Two in spring, eight from September on"),
+            springAndSeptember({ chapters: [r.chapter("open-weight-2026")] }, r.fr),
           )}
           <Fig
             r={r}

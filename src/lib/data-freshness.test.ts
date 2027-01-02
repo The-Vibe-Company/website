@@ -6,6 +6,7 @@ import {
   hardCoded,
   misdated,
   OBSERVED,
+  plateOf,
   problems,
   releaseCard,
   stale,
@@ -16,8 +17,9 @@ import {
 import { recorded, staleCards } from "../../scripts/data-og-record";
 import { cardStat, dataFor, dataMetadata, dataSchemas, DATASETS, hubFigure, told, type Dataset, type Stat } from "./data-hub";
 import { calendarDate, longDate, longMonth } from "./data-format";
-import { daysBetween, launches, META_MAX, releasesOf, spelled, titleYear } from "./data-live";
+import { daysBetween, launches, META_MAX, releasesOf, spelled, springAndSeptember, titleYear } from "./data-live";
 import { KPIS } from "@/components/data/figures";
+import { STORIES } from "@/components/data/stories";
 import { reader } from "./data-reader";
 import { lastRead } from "./data-viz";
 import { absoluteUrl } from "./site";
@@ -533,6 +535,45 @@ describe("the last release", () => {
       };
       expect(launches(some(20261231), fr)).toBe(fr ? "En décembre, un lancement" : "In December, one launch");
       expect(launches(some(20261201, 20261231), fr)).toBe(fr ? "En décembre, deux lancements" : "In December, two launches");
+    });
+
+    test(`${locale}: the title of plate F counts the releases of its rows, and new ones change it`, () => {
+      const OPEN = "open-weight-2026";
+      /** As the page draws it, with some open-weight releases more: a title typed in would not move. */
+      const plateF = (...days: number[]) => {
+        const data = live(CALENDAR, locale, ({ chapters }) => {
+          const { stats } = chapters.find(({ id }) => id === OPEN)!;
+          for (const [i, day] of days.entries()) stats.push({ ...stats[0], id: `next-${i}`, valueInput: day });
+        });
+        return plateOf("F", STORIES[CALENDAR](reader(data)).find(({ id }) => id === OPEN)!.body)!.title;
+      };
+      // Counted straight from the rows of its chapter, without `springAndSeptember`.
+      const days = reader(DATASETS[CALENDAR][locale]).rows(OPEN).map(({ valueInput }) => valueInput!);
+      const spring = days.filter((day) => day > 20260319 && day < 20260621).length;
+      const september = days.filter((day) => day > 20260831).length;
+      const title = (...counts: number[]) => {
+        const [first, then] = counts.map((n) => spelled(n, fr).replace(/un$/, "une"));
+        const start = first[0].toUpperCase() + first.slice(1);
+        return fr ? `${start} sorties au printemps, ${then} à partir de septembre` : `${start} in spring, ${then} from September on`;
+      };
+      expect(plateF()).toBe(title(spring, september));
+      // The first day of spring and its last one.
+      expect(plateF(20260320, 20260620)).toBe(title(spring + 2, september));
+      // From September 1 on, the next year and its spring included.
+      expect(plateF(20260901, 20270105, 20270410)).toBe(title(spring, september + 3));
+      // Before spring, or between the two: on the calendar, in neither count.
+      expect(plateF(20260319, 20260621, 20260831)).toBe(title(spring, september));
+    });
+
+    test(`${locale}: the title of plate F keeps its words, and agrees with a single release`, () => {
+      const some = (spring: number, september: number) => {
+        const [{ stats, ...chapter }] = DATASETS[CALENDAR][locale].chapters;
+        const days = [...Array(spring).fill(20260424), ...Array(september).fill(20260910)];
+        return springAndSeptember({ chapters: [{ ...chapter, stats: days.map((valueInput) => ({ ...stats[0], valueInput })) }] }, fr);
+      };
+      expect(some(2, 8)).toBe(fr ? "Deux sorties au printemps, huit à partir de septembre" : "Two in spring, eight from September on");
+      expect(some(1, 1)).toBe(fr ? "Une sortie au printemps, une à partir de septembre" : "One in spring, one from September on");
+      expect(some(3, 21)).toBe(fr ? "Trois sorties au printemps, vingt et une à partir de septembre" : "Three in spring, twenty-one from September on");
     });
   }
 

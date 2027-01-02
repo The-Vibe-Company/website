@@ -8,7 +8,7 @@ import type { Timeline } from "@/components/data/timeline/Timeline";
 import { calendarDate, monthNames } from "./data-format";
 import { DATASETS, publicDataFor } from "./data-hub";
 import { reader } from "./data-reader";
-import { band, body, colourOf, decoded, locales, render, stream } from "./data-test-kit";
+import { band, body, colourOf, decoded, locales, render, spanOf, stream } from "./data-test-kit";
 import { isDated, labName, labTone } from "./data-viz";
 
 /*
@@ -200,18 +200,21 @@ for (const locale of locales) {
     });
 
     test("runs from the first year to the last", () => {
+      const [first, last] = spanOf(dated);
       expect(years(html).map(({ year }) => year)).toEqual(
-        Array.from({ length: 8 }, (_, i) => String(2019 + i)),
+        Array.from({ length: last - first + 1 }, (_, i) => String(first + i)),
       );
     });
 
     test("opens on every year, and folds to one period with a box alone", async () => {
+      // The history stops before 2025, whatever comes out next.
+      const [past, recent] = [true, false].map((old) => dated.filter(({ year }) => Number(year) < 2025 === old));
       const sent = await stream(body(data.slug, locale), locale);
       const radios = [...sent.matchAll(/<input type="radio"[^>]*name="period"[^>]*>([^<]*)</g)];
       expect(radios.map(([box, label]) => [box.match(/value="(\w+)"/)![1], label])).toEqual([
-        ["all", "2019-2026"],
-        ["past", "2019-2024"],
-        ["recent", "2025-2026"],
+        ["all", spanOf(dated).join("-")],
+        ["past", spanOf(past).join("-")],
+        ["recent", spanOf(recent).join("-")],
       ]);
       expect(radios.map(([box]) => box.includes("checked"))).toEqual([true, false, false]);
       for (const { year, period } of years(html))

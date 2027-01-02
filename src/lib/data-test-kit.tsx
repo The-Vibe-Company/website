@@ -7,7 +7,7 @@ import { DataPage } from "@/components/data/DataPages";
 import { DataHub } from "@/components/data/Hub";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
-import { dataFor } from "./data-hub";
+import { dataFor, type Stat } from "./data-hub";
 
 /** Helpers shared by the Data Hub suites. */
 
@@ -43,6 +43,12 @@ export async function stream(node: ReactNode, locale: string) {
   return new Response(
     await renderToReadableStream(page(node, locale)),
   ).text();
+}
+
+/** The first and the last year some rows give in `year`: the pages take theirs from the dates. */
+export function spanOf(rows: Pick<Stat, "year">[]) {
+  const years = rows.map(({ year }) => Number(year));
+  return [Math.min(...years), Math.max(...years)] as const;
 }
 
 /** The same markup with its characters as a reader sees them. */
