@@ -1,0 +1,1 @@
+Pricing for Mistral Large 4 (High) is $0.70 per 1M input tokens (somewhat expensive, median: $0.40) and $2.10 per 1M output tokens (somewhat expensive, median: $1.40). On average, it costs $1.79 per task to evaluate Mistral Large 4 (High) on the Intelligence Index.

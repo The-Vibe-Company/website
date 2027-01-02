@@ -1,0 +1,1 @@
+Pricing for DeepSeek V4.1 Flash 1214 (Max) is $0.30 per 1M input tokens (moderately priced, median: $0.40) and $1.20 per 1M output tokens (moderately priced, median: $1.40). On average, it costs $1.17 per task to evaluate DeepSeek V4.1 Flash 1214 (Max) on the Intelligence Index.
