@@ -1,0 +1,1 @@
+Claude Code (66%) and GitHub Copilot (59%) are the leaders for coding agents.

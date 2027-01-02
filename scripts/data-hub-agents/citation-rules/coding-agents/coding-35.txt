@@ -1,0 +1,1 @@
+In the typical session, the user makes about 70% of planning decisions while Claude makes about 80% of execution decisions.
