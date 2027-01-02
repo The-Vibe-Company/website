@@ -6,6 +6,7 @@ type PricePair = [
   output: number,
   inputPosition?: number,
   outputPosition?: number,
+  format?: "usd-suffix" | "eur",
 ];
 
 // Each fixture is the entire passage. Count USD amounts from 1, skipping
@@ -13,6 +14,11 @@ type PricePair = [
 function amountAt(position: number) {
   const before = String.raw`(?:[^$]|\$(?!\d))*`;
   return new RegExp(String.raw`^(?:${before}\$(?=\d)){${position - 1}}${before}\$(\d+(?:\.\d+)?)`);
+}
+
+// These Mistral tables put the currency symbol after the amount.
+function suffixAmount(position: number, symbol: string) {
+  return new RegExp(String.raw`^(?:[^${symbol}]*${symbol}){${position - 1}}[^${symbol}]*?(\d+(?:\.\d+)?)${symbol}`);
 }
 
 function prices(
@@ -23,7 +29,12 @@ function prices(
   capturedAt: string,
   ...pairs: PricePair[]
 ): CitationRule[] {
-  return pairs.flatMap(([key, input, output, inputPosition = 1, outputPosition = 2]) => {
+  return pairs.flatMap(([key, input, output, inputPosition = 1, outputPosition = 2, format]) => {
+    const currency = format === "eur" ? "eur" : "usd";
+    const suffix = currency === "eur" ? "-eur" : "";
+    const extract = (position: number) => format
+      ? suffixAmount(position, currency === "eur" ? "€" : "\\$")
+      : amountAt(position);
     const common = {
       dataset: "prix-modeles-ia",
       key,
@@ -36,16 +47,16 @@ function prices(
     return [
       {
         ...common,
-        id: key + "-input",
-        metric: "pricing.input_usd",
-        extractor: amountAt(inputPosition),
+        id: key + "-input" + suffix,
+        metric: "pricing.input_" + currency,
+        extractor: extract(inputPosition),
         value: input,
       },
       {
         ...common,
-        id: key + "-output",
-        metric: "pricing.output_usd",
-        extractor: amountAt(outputPosition),
+        id: key + "-output" + suffix,
+        metric: "pricing.output_" + currency,
+        extractor: extract(outputPosition),
         value: output,
       },
     ];
@@ -371,6 +382,33 @@ export const historyRules: CitationRule[] = [
     "2027-01-01T12:47:16.988455Z",
     ["prix-hist-48", 2, 6],
   ),
+  // moonshot-v1-8k
+  ...prices(
+    "prix-hist-49.html",
+    "01fd8fdb161fe55284e83a14361e4e127e232aa244e7040ee3ac2b90bea514d1",
+    "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+    "477c75fd382985b829344209020bb8b004ec93fc8124a85a0716143d474d7efc",
+    "2026-03-25T16:35:39Z",
+    ["prix-hist-49", 0.2, 2],
+  ),
+  // moonshot-v1-32k
+  ...prices(
+    "prix-hist-50.html",
+    "a4d220a7b210799105c8eb58d767b403c89c833391fd97c250facabbe2a64736",
+    "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+    "477c75fd382985b829344209020bb8b004ec93fc8124a85a0716143d474d7efc",
+    "2026-03-25T16:35:39Z",
+    ["prix-hist-50", 1, 3],
+  ),
+  // kimi-k2-0905-preview
+  ...prices(
+    "prix-hist-51.html",
+    "c1f4787d30773387a575f94e0cebf23393ed61742db470b92c09011ebf176060",
+    "https://archive.ph/2026.03.25-163539/https://platform.moonshot.ai/docs/pricing/chat",
+    "477c75fd382985b829344209020bb8b004ec93fc8124a85a0716143d474d7efc",
+    "2026-03-25T16:35:39Z",
+    ["prix-hist-51", 0.6, 2.5, 2, 3],
+  ),
   // MiniMax-Text-01
   ...prices(
     "prix-hist-52.html",
@@ -407,6 +445,42 @@ export const historyRules: CitationRule[] = [
     "2027-01-01T12:47:37.483751Z",
     ["prix-hist-55", 0.3, 1.2, 2, 4],
   ),
+  // 1.0 Pro
+  ...prices(
+    "prix-hist-61.html",
+    "76885e84407a70391eda35188a6bef94c0167d76fd5a4073b075b2d229ff0bca",
+    "https://archive.ph/2024.04.02-045500/https://ai.google.dev/pricing",
+    "e9a5bb40f12450e96fa6e0128aeaefc1025461ffc80eaaa0f3f5e3a443e291da",
+    "2024-04-02T04:55:00Z",
+    ["prix-hist-61", 0.5, 1.5],
+  ),
+  // 1.5 Pro
+  ...prices(
+    "prix-hist-62.html",
+    "f80a580b20dcb3bc64a7179e7d7ad12c8629535de40f7c4f6f68157b1bdf63f1",
+    "https://archive.ph/2024.04.02-045500/https://ai.google.dev/pricing",
+    "e9a5bb40f12450e96fa6e0128aeaefc1025461ffc80eaaa0f3f5e3a443e291da",
+    "2024-04-02T04:55:00Z",
+    ["prix-hist-62", 7, 21],
+  ),
+  // 1.5 Pro
+  ...prices(
+    "prix-hist-63.html",
+    "79de3d256da2c95c7397202914a71ce548d21a85a5cc5a6ac03cccda65f778da",
+    "https://archive.ph/2024.05.14-202426/https://ai.google.dev/pricing",
+    "a45c5f02a4abe7cb910f38450387e4fa2fab5bcdef46a4330008f8759ede0e28",
+    "2024-05-14T20:24:26Z",
+    ["prix-hist-63", 3.5, 10.5, 1, 6],
+  ),
+  // 1.5 Flash
+  ...prices(
+    "prix-hist-64.html",
+    "15fc53649d47b6bcc18dbff4e32cdbf88d1e2bd9bbe20ece1cf5f136416953e0",
+    "https://archive.ph/2024.05.14-202426/https://ai.google.dev/pricing",
+    "a45c5f02a4abe7cb910f38450387e4fa2fab5bcdef46a4330008f8759ede0e28",
+    "2024-05-14T20:24:26Z",
+    ["prix-hist-64", 0.35, 0.53, 1, 3],
+  ),
   // Gemini 1.5 Flash (avant baisse du 12 août)
   ...prices(
     "prix-hist-65.html",
@@ -433,6 +507,33 @@ export const historyRules: CitationRule[] = [
     "5690e8b87cdba797cf5c2c9a6118b8e7a0ceb1dc4b40700938d308447f1b6e7f",
     "2027-01-01T13:01:29.361735Z",
     ["prix-hist-67", 2, 12, 1, 3],
+  ),
+  // mistral-large-latest
+  ...prices(
+    "prix-hist-68.html",
+    "5343ca5c2c1ead472f73e00f17b66d64119f7effbf7df68e8a8a66e480bea0d6",
+    "https://archive.ph/2024.04.02-200912/https://docs.mistral.ai/platform/pricing/",
+    "e190c642f09f93de930c14c01226a74287c0ffe5cabc4886dd3651eab583e840",
+    "2024-04-02T20:09:12Z",
+    ["prix-hist-68", 8, 24, 1, 2, "usd-suffix"],
+  ),
+  // mistral-large-2402
+  ...prices(
+    "prix-hist-69.html",
+    "f1a073620d52004a58e009b5adc6a0d336843ebe6aeff97358bec3651fc688d3",
+    "https://archive.ph/2024.06.05-210835/https://mistral.ai/technology/",
+    "ef6f32770777fcec3f561ef4607eb2cc9757e7e7b2221e7adc6eb003d2bf8d0d",
+    "2024-06-05T21:08:35Z",
+    ["prix-hist-69", 4, 12],
+  ),
+  // mistral-large-2402
+  ...prices(
+    "prix-hist-69-eur.html",
+    "e3f82b47c1478f411647bcac925ee2525920710a98a50ff80037d16ad4728a98",
+    "https://archive.ph/2024.06.05-210835/https://mistral.ai/technology/",
+    "ef6f32770777fcec3f561ef4607eb2cc9757e7e7b2221e7adc6eb003d2bf8d0d",
+    "2024-06-05T21:08:35Z",
+    ["prix-hist-69", 3.8, 11.3, 1, 2, "eur"],
   ),
   // DeepSeek-V3.2-Exp
   ...prices(

@@ -40,6 +40,11 @@ def check(data=DATA):
                 text = gzip.decompress(markdown.read_bytes())
                 if not text.strip() or hashlib.sha256(text).hexdigest() != item["markdown_sha256"]:
                     raise ValueError(f"{markdown}: markdown hash mismatch")
+            if "image_file" in item:
+                image = path.parent / item["image_file"]
+                png = gzip.decompress(image.read_bytes())
+                if not png.startswith(b"\x89PNG\r\n\x1a\n") or hashlib.sha256(png).hexdigest() != item["image_sha256"]:
+                    raise ValueError(f"{image}: invalid PNG or image hash mismatch")
             blob = path.parent / name
             body = gzip.decompress(blob.read_bytes())
             key = "text_sha256" if name.endswith(".txt.gz") else "content_sha256"
