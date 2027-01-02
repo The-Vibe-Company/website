@@ -111,6 +111,9 @@ export function Hero({ r, id }: { r: Reader; id: string }) {
               {t("Explorer les graphes", "Explore charts")}
               <ArrowDown size={16} aria-hidden />
             </a>
+            <a href="#observations" className="dh-link">
+              {t("Comparer et citer", "Compare and cite")}
+            </a>
             <span className="dh-files">
               {extensions.map((ext) => (
                 <a key={ext} className="dh-link" href={downloadUrl(data, ext)}>

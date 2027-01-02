@@ -6,10 +6,10 @@ import { Journal } from "./journal";
 type Get = (url: string, init: RequestInit) => Promise<Response>;
 const maxBytes = 2 * 1024 * 1024;
 
-async function checkReceipt(ref: string, get: Get) {
+async function checkReceipt(ref: string, get: Get, route: string) {
   const signal = AbortSignal.timeout(10_000);
   try {
-    const url = absoluteUrl(`/api/data-series/enterprise-ai?receipt=${ref}`);
+    const url = absoluteUrl(`/api/data-series/${route}?receipt=${ref}`);
     const response = await get(url, { method: "GET", redirect: "error", signal });
     if (response.status !== 200) {
       await response.body?.cancel();
@@ -46,7 +46,7 @@ export async function* confirm(journal: Journal, get: Get = fetch) {
       yield { ref, revision, state, merge, reason: "INVALID_RECEIPT" };
       continue;
     }
-    const result = await checkReceipt(ref, get);
+    const result = await checkReceipt(ref, get, payload.startsWith('{"v":2,') ? "observations" : "enterprise-ai");
     if (result.observedSha256 === undefined) {
       yield { ref, revision, state, merge, reason: result.reason };
       continue;

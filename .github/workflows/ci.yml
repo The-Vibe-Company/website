@@ -42,7 +42,7 @@ jobs:
       - name: Detect Data Hub review paths
         if: github.event_name == 'pull_request'
         run: |
-          if ! git diff --quiet HEAD^1 HEAD -- content/data content/data-series scripts/data-hub-agents ':(literal)src/app/[locale]/data' src/components/data 'src/lib/data-*' 'src/lib/enterprise-series*' src/app/api/data-series; then
+          if ! git diff --quiet HEAD^1 HEAD -- content/data content/data-series scripts/data-hub-agents ':(literal)src/app/[locale]/data' src/components/data 'src/lib/data-*' 'src/lib/enterprise-series*' 'src/lib/observation*' src/app/api/data-series; then
             echo "REVIEW_DATA_HUB=true" >> "$GITHUB_ENV"
           fi
 

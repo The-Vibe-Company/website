@@ -13,9 +13,11 @@ capture() {
   browser screenshot "$out/$2.png"
 }
 browser set viewport 390 844
+capture "en/data#observations" mobile-observations
 capture "en/data/ai-model-pricing#prix-43" mobile-price
 capture "fr/data/adoption-ia-entreprise#enterprise-ai" mobile-comparison
 browser set viewport 1440 1100
+capture "fr/data/benchmarks-modeles-ia#observations" desktop-observations
 capture "en/data/enterprise-ai-adoption#enterprise-ai" desktop-comparison
 browser open "http://localhost:4200/fr/data"
 browser wait 1500

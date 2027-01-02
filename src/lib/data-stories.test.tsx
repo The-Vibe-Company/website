@@ -11,6 +11,7 @@ import { STORIES } from "@/components/data/stories";
 import { band, body, decoded, locales, marks, render, stream } from "./data-test-kit";
 import { DATA_LICENSE, dataFor, downloadUrl, extensions, publicDataFor, type Stat } from "./data-hub";
 import { EU, contrast, gap, sector } from "./enterprise-series";
+import { initialView } from "./observation-store";
 import { readSeries, sliceOf } from "./enterprise-series-store";
 import { reader } from "./data-reader";
 import { labName, providerShape } from "./data-viz";
@@ -56,6 +57,15 @@ function held(data: unknown) {
     return value;
   });
   return found;
+}
+
+// Only measurements and captions in this page's server-rendered observation slice.
+function heldSeries(locale: Locale, dataset?: string) {
+  const { view, options } = initialView(locale, dataset);
+  return held([
+    options.map(o => o.label), view.label, view.description, view.page, view.pages, view.total,
+    view.rows.map(row => [row.name, row.display, row.year, row.related, row.sources.map(p => p.capturedAt.slice(0,10))]),
+  ]);
 }
 
 /** Amounts of a text, each with its currency: "23 €" gives "23 €", "$20" gives "20 $". */
@@ -176,6 +186,7 @@ for (const locale of locales) {
         const page = render(body(data.slug, locale), locale);
         const sections = STORIES[key](reader(data));
         const known = held(data);
+        for (const n of heldSeries(locale,key)) known.add(n);
         if (key === "adoption-ia-entreprise") {
           // Only the default server-rendered comparison, its exact derived
           // differences, and the dimensions of its selectors may appear.
@@ -370,6 +381,7 @@ for (const locale of locales) {
 
     test("the hub shows no figure the files do not hold", async () => {
       const known = held(datasets);
+      for (const n of heldSeries(locale)) known.add(n);
       const html = render(body(hub.slug, locale), locale);
       const counts = new Set([
         datasets.reduce((sum, data) => sum + data.statsCount, 0),

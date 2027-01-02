@@ -4,7 +4,7 @@ Read this file before any work on the Data Hub: figures, sources, archives, fres
 
 Sections 1 to 5 describe what the code in this repository does. Sections 6 and 7 record operating rules set by Stan, which the code does not enforce unless stated.
 
-The [agent protocol](AGENT-PROTOCOL.md) covers the separate Eurostat comparison, the publication journal, the independent scope check and the local catalogue. The existing editorial workflow below continues to apply.
+The [agent protocol](AGENT-PROTOCOL.md) covers the verified series on every dataset and hub, the Eurostat comparison, the publication journal, the independent scope check and the local catalogue. The editorial workflow below still produces the signed-off bilingual pages. Only bots edit files. For an observation, submit a coordinate through the protocol. Never edit a batch or copy numbers into a page.
 
 ## Contents
 
@@ -37,6 +37,8 @@ The [agent protocol](AGENT-PROTOCOL.md) covers the separate Eurostat comparison,
 | `content/data/hub.fr.json`, `content/data/hub.en.json` | The hub page and its list of datasets |
 | `content/data/prix-modeles-ia/history.csv` | Past API prices, and the effective days of current ones |
 | `content/data/sorties-modeles-ia/history.csv` | Releases before 2025 |
+| `content/data-series/observations` | Immutable v2 observations and receipts for all nine datasets |
+| `content/data-series/enterprise-ai` | Compatible v1 Eurostat comparison |
 | `src/lib/data-hub.ts` | Loads the datasets, fills their text tokens, builds metadata, JSON-LD and exports |
 | `src/lib/data-archive.ts` | Validates the archive fields |
 | `scripts/data-history.ts` | Writes the history rows of the JSON files from the two CSV files |
@@ -137,7 +139,7 @@ data-archive/
 
 - The folder name is the SHA-256 of the exact URL cited by the row.
 - A second, different reading on the same UTC day gets a suffix: `<YYYY-MM-DD>-002.html.gz`.
-- A copy that would exceed the size limits in `source_store.py` is stored as extracted text, `.txt.gz`.
+- Ordinary copies over the size limits in `source_store.py` fall back to extracted text, `.txt.gz`. Registered observation sources need the original markup. The store recognizes their published proof URLs. Pass `structured=True` to `store` for a new structured source. The raw capture is limited to 32 MiB before compression and 5 MB compressed, with a 250 MB aggregate cutoff. Escalate a capacity error for storage migration. Never prune old cited evidence to make room.
 - Earlier copies are kept and listed in `history`.
 
 Fields of `meta.json`: `original_url`, `final_url`, `http_status`, `captured_at`, `content_sha256`, `file`, `history` and `figure_ids`, plus `text_sha256`, `archive_url` and `archive_urls` when they apply. The hash is that of the uncompressed content.

@@ -7,6 +7,8 @@ import { publicDataFor, type Stat } from "../../src/lib/data-hub";
 import { fold } from "../../src/lib/data-search";
 import { cellKey, metric, seriesId, sourceLink, technologies, type Coordinate } from "../../src/lib/enterprise-series";
 import { readSeries, revisionPattern } from "../../src/lib/enterprise-series-store";
+import { readObservations } from "../../src/lib/observation-store";
+import { fragment, keyPattern, type Duo, type Proof } from "../../src/lib/observations";
 
 type Locale = "fr" | "en";
 type Hubs = Record<Locale, ReturnType<typeof publicDataFor>>;
@@ -69,13 +71,57 @@ type Hit = {
 } & (
   | { locale: Locale; path: string; label: string; figure: string }
   | { locale: null; value: number; flag: string; request: Coordinate & { v: 1; metric: typeof metric; expected: string } }
+  | {
+      locale: null; value: number; year?: number; name: Duo; label: Duo; unit: Duo;
+      paths: Record<Locale, string>; sources: (Proof & { url: string })[]; related: string[];
+      request: { v: 2; dataset: string; metric: string; key: string; expected: string };
+    }
 );
+
+function* observationHits(hubs: Hubs, collection: NonNullable<ReturnType<typeof readObservations>>) {
+  const { edition, groups } = collection;
+  if (!revisionPattern.test(edition)) throw Error("Invalid observation edition");
+  for (const [measure, group] of groups) {
+    const { dataset, label, unit } = group;
+    const fr = hubs.fr.hub.pages.find(p => p.id === dataset);
+    const en = hubs.en.hub.pages.find(p => p.id === dataset);
+    if (!fr || !en || measure !== group.metric || !keyPattern.test(measure)) {
+      throw Error("Invalid observation metric " + measure);
+    }
+    for (const [key, row] of group.rows) {
+      const { name, value, year, batch, related = [] } = row;
+      // A raw key can also be a public editorial ID or belong to several metrics.
+      const id = measure + ":" + key;
+      if (row.key !== key || !keyPattern.test(key) || !revisionPattern.test(batch) ||
+          !Number.isFinite(value) || (year !== undefined && !Number.isInteger(year)) ||
+          name.length !== 2 || name.some(n => !n.trim()) || !row.sources.length) {
+        throw Error("Invalid observation " + id);
+      }
+      const sources = row.sources.map(url => {
+        const proof = row.evidence[url];
+        sourceKey(url);
+        if (!proof || !revisionPattern.test(proof.digest) || !Number.isFinite(Date.parse(proof.capturedAt))) {
+          throw Error("Invalid observation evidence " + id);
+        }
+        return { ...proof, url };
+      });
+      const anchor = fragment({ dataset, metric: measure, key, edition });
+      yield {
+        dataset, id, locale: null, value, year, name, label, unit, related, sources,
+        source: new URL(sources[0].url).hostname, url: sources[0].url, checkedAt: sources[0].capturedAt,
+        paths: { fr: fr.url + anchor, en: en.url + anchor },
+        request: { v: 2, dataset, metric: measure, key, expected: batch },
+      } satisfies Hit;
+    }
+  }
+}
 
 /** Rebuild a disposable index off the publication path, replacing an earlier index atomically. */
 export function buildCatalogue(
   path: string,
   hubs: Hubs = { fr: publicDataFor("fr"), en: publicDataFor("en") },
-  series = readSeries(),
+  enterprise?: ReturnType<typeof readSeries>,
+  collection = enterprise === null ? null : readObservations(),
 ) {
   const target = join(realpathSync(dirname(path)), basename(path));
   const root = realpathSync(resolve(import.meta.dir, "../.."));
@@ -83,6 +129,7 @@ export function buildCatalogue(
     throw Error("Choose a local database outside the checkout");
   }
   validate(hubs);
+  const series = enterprise === undefined ? readSeries() : enterprise;
   const db = new Database(target, { create: true, strict: true });
   try {
     return db.transaction(() => {
@@ -92,11 +139,11 @@ export function buildCatalogue(
       db.exec(`
         DROP TABLE IF EXISTS hub_catalogue;
         CREATE TABLE hub_catalogue (
-          dataset TEXT, id TEXT, locale TEXT, year INTEGER, geo TEXT, tech TEXT, size TEXT,
+          dataset TEXT, id TEXT, locale TEXT, year INTEGER, geo TEXT, tech TEXT, size TEXT, metric TEXT, key TEXT,
           words TEXT NOT NULL, detail TEXT NOT NULL, PRIMARY KEY(dataset, id, locale)
         ) STRICT, WITHOUT ROWID;
       `);
-      const insert = db.prepare("INSERT INTO hub_catalogue VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+      const insert = db.prepare("INSERT INTO hub_catalogue VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
       let editorial = 0;
       for (const locale of locales) {
         const { hub, datasets } = hubs[locale];
@@ -106,7 +153,7 @@ export function buildCatalogue(
             const { id, label, figure, source, url, checkedAt, model, provider, note } = row;
             const hit: Hit = { dataset, id, locale, path: data.slug + "#" + id, label, figure, source, url, checkedAt };
             const words = fold([id, label, figure, model, provider, source, note].join(" "));
-            insert.run(dataset, id, locale, row.year, null, null, null, words, JSON.stringify(hit));
+            insert.run(dataset, id, locale, row.year, null, null, null, null, null, words, JSON.stringify(hit));
             editorial++;
           }
         }
@@ -120,22 +167,36 @@ export function buildCatalogue(
           request: { v: 1, metric, geo, tech, size, year, expected: batch },
         };
         const words = fold([id, metric, hit.source, ...technologies[tech]].join(" "));
-        insert.run(seriesId, id, "", year, geo, tech, size, words, JSON.stringify(hit));
+        insert.run(seriesId, id, "", year, geo, tech, size, metric, null, words, JSON.stringify(hit));
+      }
+      let observations = 0;
+      if (collection) {
+        for (const hit of observationHits(hubs, collection)) {
+          const { dataset, id, label, name, year, value, unit, related, sources, request } = hit;
+          const words = fold([dataset, id, ...label, ...name, year, value, ...unit, ...related, ...sources.map(s => s.url)].join(" "));
+          insert.run(dataset, id, "", year ?? null, null, null, null, request.metric, request.key, words, JSON.stringify(hit));
+          observations++;
+        }
       }
       db.exec(`
         CREATE INDEX by_id ON hub_catalogue (id);
+        CREATE INDEX by_metric ON hub_catalogue (metric, key);
+        CREATE INDEX by_key ON hub_catalogue (key);
         CREATE INDEX by_geo ON hub_catalogue (geo, year, tech, size);
         CREATE INDEX by_year ON hub_catalogue (year, tech, size);
         CREATE INDEX by_locale ON hub_catalogue (locale, dataset);
       `);
-      return { editorial, observations: series?.rows.size ?? 0, edition: series?.edition ?? null };
+      return {
+        editorial, observations: series?.rows.size ?? 0, edition: series?.edition ?? null,
+        v2: { observations, edition: collection?.edition ?? null },
+      };
     }).immediate();
   } finally {
     db.close();
   }
 }
 
-const facets = ["dataset", "id", "locale", "geo", "size", "tech", "year"] as const;
+const facets = ["dataset", "id", "locale", "geo", "size", "tech", "year", "metric", "key"] as const;
 type Query = Partial<Record<typeof facets[number] | "q", string>> & { page?: number };
 
 export function queryCatalogue(path: string, query: Query = {}) {
@@ -176,5 +237,5 @@ if (import.meta.main) {
     console.log(JSON.stringify(buildCatalogue(build)));
   } else if (query && build === undefined) {
     console.log(JSON.stringify(queryCatalogue(query, { ...filters, page: Number(page ?? 1) })));
-  } else throw Error("Use --build <db> or --query <db> [--dataset key --id key --q text --locale fr|en --geo code --size class --tech key --year yyyy --page n]");
+  } else throw Error("Use --build <db> or --query <db> [--dataset key --id key --metric metric --key key --q text --locale fr|en --geo code --size class --tech key --year yyyy --page n]");
 }

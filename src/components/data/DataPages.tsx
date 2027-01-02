@@ -1,3 +1,4 @@
+import { SeriesPanel } from "./SeriesPanel";
 import { Plus } from "lucide-react";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { dataFor, incomingDataLinks, toPublicDataset } from "@/lib/data-hub";
@@ -98,6 +99,11 @@ export function DataPage({ locale, slug }: { locale: string; slug: string }) {
   const names = Object.fromEntries(sections.map((s) => [s.id, s.nav]));
   const bands: Section[] = [
     ...sections,
+    {
+      id: "observations",
+      nav: t("Comparer et citer", "Compare and cite"),
+      body: <SeriesPanel locale={locale} dataset={key} />,
+    },
     {
       id: "explorer",
       nav: t("Tous les chiffres", "All the figures"),

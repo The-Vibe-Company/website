@@ -1,10 +1,14 @@
 import { execFileSync } from "node:child_process";
+import { realpathSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { asCoordinate, eurostat, type Batch } from "../../src/lib/enterprise-series";
 import { hash, revisionPattern } from "../../src/lib/enterprise-series-store";
+import { replayObservation, verifyObservations } from "./observations";
 
 const series = "content/data-series/enterprise-ai";
 const index = series + "/index.json";
+const observations = "content/data-series/observations";
+const observationsIndex = observations + "/index.json";
 const sources = {
   source: eurostat + "?format=JSON&lang=EN",
   control: eurostat + "?format=JSON&lang=FR&unit=PC_ENT",
@@ -79,12 +83,40 @@ export function classify(base: string, head = "HEAD", cwd = process.cwd()) {
       files.delete(path);
     }
 
-    consume(index, "M");
-    const prior = manifest(blob(base, index).toString());
-    const next = manifest(blob(head, index).toString());
+    const v2 = files.has(observationsIndex);
+    const manifestPath = v2 ? observationsIndex : index;
+    consume(manifestPath, "M");
+    const prior = manifest(blob(base, manifestPath).toString());
+    const next = manifest(blob(head, manifestPath).toString());
     requirePolicy(prior.length > 0 && next.length > prior.length &&
       prior.every((ref, i) => ref === next[i]), "NOT_APPEND_ONLY");
     const batches = next.slice(prior.length);
+    if (v2) {
+      for (const ref of batches) consume(observations + "/" + ref + ".json", "A");
+      requirePolicy(!files.size, "OUTSIDE_SCOPE");
+
+      // The extractor reads the local data tree. Keep that tree on the trusted
+      // base, including ignored files that could otherwise supply a new source.
+      const inputs = ["content/data", "data-archive/sources", observations];
+      requirePolicy(realpathSync(cwd) === process.cwd() &&
+        git("rev-parse", "--show-toplevel").toString().trim() === process.cwd() &&
+        git("rev-parse", "--verify", "HEAD").toString().trim() === base, "TRUSTED_BASE_REQUIRED");
+      requirePolicy(!git("status", "--porcelain=v1", "--ignored", "--untracked-files=all", "--", ...inputs).length &&
+        git("ls-files", "-v", "-z", "--", ...inputs).toString().split("\0").every(s => !s || s.startsWith("H ")),
+        "DIRTY_BASE_INPUTS");
+
+      const state = verifyObservations(observations);
+      for (const ref of batches) {
+        const bytes = blob(head, observations + "/" + ref + ".json");
+        requirePolicy(bytes.length <= 2 * 1024 * 1024, "OVERSIZED_BATCH");
+        const raw = bytes.toString("utf8");
+        requirePolicy(bytes.equals(Buffer.from(raw)), "INVALID_ENCODING");
+        // Only coordinates come from the PR. Regenerate every byte, including
+        // editorial snapshots, archive pointers and values, from the base.
+        replayObservation(state, ref, raw, false);
+      }
+      return { eligible: true, v: 2, base, head, batches, archives: [] };
+    }
     const added = batches.map((ref, i) => {
       const path = series + "/" + ref + ".json";
       consume(path, "A");
