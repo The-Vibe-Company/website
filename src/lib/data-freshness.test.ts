@@ -489,8 +489,9 @@ describe("the last release", () => {
       );
       expect(chapterE(data)).toMatchObject({ id: last(closed).id, opens: to, said: sentence(from, to) });
 
-      const [older, newer] = locale === "fr" ? ["14 avr. 2026", "2 janv. 2031"] : ["Apr 14, 2026", "Jan 2, 2031"];
-      const next = added(locale, 20310102, 20301230, 20260414);
+      // Outside 2026: they stay the first one and the last one, whatever the chapter holds.
+      const [older, newer] = locale === "fr" ? ["14 avr. 2025", "2 janv. 2031"] : ["Apr 14, 2025", "Jan 2, 2031"];
+      const next = added(locale, 20310102, 20301230, 20250414);
       expect(chapterE(next)).toMatchObject({ id: "next-0", opens: newer, said: sentence(older, newer) });
       expect(disagreements(CALENDAR, locale, next).join()).not.toContain("chapter E");
     });
@@ -498,15 +499,23 @@ describe("the last release", () => {
   for (const locale of locales) {
     const fr = locale === "fr";
     test(`${locale}: the title of plate E counts the releases of its rows, and a newer row changes it`, () => {
-      expect(chapterE(DATASETS[CALENDAR][locale]).title).toBe(
-        fr ? "De juin à décembre, onze lancements" : "From June to December, eleven launches",
-      );
-      const one = added(locale, 20261231);
-      expect(chapterE(one).title).toBe(fr ? "De juin à décembre, douze lancements" : "From June to December, twelve launches");
+      const data = DATASETS[CALENDAR][locale];
+      // Counted and dated straight from the rows of its chapter, without `launches`: "juin" from "9 juin 2026".
+      const closed = { ...data, chapters: [reader(data).chapter("frontiere-2026")] };
+      const count = rows(closed).filter(({ kind }) => kind === "release").length;
+      const [from, to] = [first(closed), last(closed)].map(({ figure }) => /\p{L}{3,}/u.exec(figure)![0]);
+      const title = (n: number) =>
+        fr
+          ? `${/^[aeiou]/.test(from) ? "D’" : "De "}${from} à ${to}, ${spelled(n, fr)} lancements`
+          : `From ${from} to ${to}, ${spelled(n, fr)} launches`;
+      expect(chapterE(data).title).toBe(title(count));
+      // One more on the last day: the same months, and one launch more.
+      const one = added(locale, last(closed).valueInput!);
+      expect(chapterE(one).title).toBe(title(count + 1));
       expect(disagreements(CALENDAR, locale, one).join()).not.toContain("chapter E");
-      // Its months are those of the first release and of the last.
-      expect(chapterE(added(locale, 20260414, 20261231)).title).toBe(
-        fr ? "D’avril à décembre, treize lancements" : "From April to December, thirteen launches",
+      // Its months are those of the first release and of the last, in whatever order the rows stand.
+      expect(chapterE(added(locale, 20310214, 20250414)).title).toBe(
+        fr ? `D’avril à février, ${spelled(count + 2, fr)} lancements` : `From April to February, ${spelled(count + 2, fr)} launches`,
       );
       // An open-weight release belongs to another chapter.
       const open = live(CALENDAR, locale, ({ chapters }) => {
