@@ -30,7 +30,7 @@ function requireEvidence(condition: unknown, message: string): asserts condition
   if (!condition) throw Error(message);
 }
 
-function isoDate(value: number) {
+export function isoDate(value: number) {
   const digits = String(value);
   requireEvidence(/^\d{8}$/.test(digits), "Invalid release date " + value);
   return digits.slice(0, 4) + "-" + digits.slice(4, 6) + "-" + digits.slice(6);
@@ -42,8 +42,8 @@ function dateValue(raw: string) {
   return Number(date.replaceAll("-", ""));
 }
 
-export function replayReleaseRule(rule: Rule): number[] {
-  const { key, sourceUrl, finalUrl, archiveUrl, capturedAt, digest, sha256, fields } = rule;
+export function releaseRuleCapture(rule: Rule): Buffer {
+  const { key, sourceUrl, finalUrl, archiveUrl, capturedAt, digest } = rule;
   const replayTarget = archiveUrl.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1];
   requireEvidence(/^[\w-]+$/.test(key) && replayTarget &&
     [sourceUrl, finalUrl].some(url => url === archiveUrl || url.split("#", 1)[0] === replayTarget), key + ": invalid evidence reference");
@@ -60,8 +60,15 @@ export function replayReleaseRule(rule: Rule): number[] {
   requireEvidence(rule.separatePublicReplay ? recordedReplays.length === 0 && !replayRecorded : replayRecorded,
     key + ": public replay provenance mismatch");
   const body = gunzipSync(readFileSync(join(dir, capture.file)), { maxOutputLength: 32 * 1024 * 1024 });
+  requireEvidence(hash(body) === digest, key + ": capture mismatch");
+  return body;
+}
+
+export function replayReleaseRule(rule: Rule): number[] {
+  const { key, sha256, fields } = rule;
+  const body = releaseRuleCapture(rule);
   const fixture = readFileSync(join(fixtureDir, key + ".txt"));
-  requireEvidence(hash(body) === digest && hash(fixture) === sha256 && fixture.length && body.includes(fixture),
+  requireEvidence(hash(fixture) === sha256 && fixture.length && body.includes(fixture),
     key + ": capture or fixture mismatch");
   const text = decoder.decode(fixture);
   return fields.map(field => {
@@ -73,18 +80,19 @@ export function replayReleaseRule(rule: Rule): number[] {
   });
 }
 
-const gaps = {
+export const gaps = {
   "rel-27": [["gpt-6-2", "rel-18"], ["gpt-6-1-sol", "gpt-6-2"]],
   "rel-28": [["rel-09", "rel-17"], ["rel-16", "rel-17"]],
   "rel-29": [["rel-13", "rel-19"], ["rel-05", "rel-13"]],
   "rel-30": [["rel-23", "rel-26"]],
 } as const;
 
-export function verifyReleaseReplay() {
+export function replayReleaseEvidence() {
   const rows = editorial(dataset);
   const published = verifyObservations().groups.get("releases.announcement");
   requireEvidence(published?.dataset === dataset, "Missing published releases");
   const values = new Map<string, number[]>();
+  const sources = new Map<string, string>();
   const observationIds = new Set<string>();
   function add(key: string, numbers: number[]) {
     requireEvidence(!values.has(key) && (numbers.length === 1 || numbers.length === 2), key + ": invalid replay values");
@@ -95,6 +103,9 @@ export function verifyReleaseReplay() {
     const [id] = fact.related;
     add(id, [fact.value]);
     observationIds.add(id);
+    const source = fact.sources[0];
+    requireEvidence(fact.sources.length === 1 && source, id + ": ambiguous release source");
+    sources.set(id, source);
     for (const [index, locale] of locales.entries()) {
       const row = rows[locale].find(r => r.id === id);
       requireEvidence(row && row.model === fact.name[index] && fact.sources.includes(row.url),
@@ -103,6 +114,7 @@ export function verifyReleaseReplay() {
   }
   for (const rule of rules) {
     add(rule.key, replayReleaseRule(rule));
+    sources.set(rule.key, rule.editorialUrl ?? rule.sourceUrl);
     if (rule.key.startsWith("rel-")) {
       for (const locale of locales) {
         const row = rows[locale].find(item => item.id === rule.key);
@@ -117,8 +129,12 @@ export function verifyReleaseReplay() {
     requireEvidence(numbers?.length === 1, key + ": missing date dependency");
     return isoDate(numbers[0]);
   }
-  for (const [key, pairs] of Object.entries(gaps))
+  for (const [key, pairs] of Object.entries(gaps)) {
     add(key, pairs.map(([from, to]) => gapInDays(date(from), date(to))));
+    const source = sources.get(pairs[0][1]);
+    requireEvidence(source, key + ": missing gap source");
+    sources.set(key, source);
+  }
 
   const results = {} as Record<(typeof locales)[number], Record<string, string[]>>;
   for (const locale of locales) {
@@ -147,7 +163,11 @@ export function verifyReleaseReplay() {
     requireEvidence(status.every(item => ids.has(item.id)), locale + ": unknown status row");
     results[locale] = Object.fromEntries(Object.entries(groups).map(([key, entries]) => [key, entries.sort()]));
   }
-  return results;
+  return { results, values, sources };
+}
+
+export function verifyReleaseReplay() {
+  return replayReleaseEvidence().results;
 }
 
 if (import.meta.main) console.log(JSON.stringify(verifyReleaseReplay(), null, 2));

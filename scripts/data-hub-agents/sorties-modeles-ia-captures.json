@@ -1,0 +1,82 @@
+{
+  "rel-21": {
+    "url": "https://api-docs.deepseek.com/news/news260424/",
+    "digest": "8140f482c286183ffe1a27a931786f803653af3bf467fc7faa08f3a07faf1553",
+    "capturedAt": "2027-01-01T12:47:16.575906Z"
+  },
+  "rel-23": {
+    "url": "https://mistral.ai/news/mistral-large-4/",
+    "digest": "acb5bd2bd81f226ffda9c1e1407e802fca7117ee526c409801f2762edc23dc67",
+    "capturedAt": "2027-01-01T12:47:16.702417Z"
+  },
+  "rel-26": {
+    "url": "https://mistral.ai/news/mistral-5/",
+    "digest": "5cb3cda930a6c539d6bada54389bd8a89d9bfc7375f0bbe29b2bdb623ba1aa60",
+    "capturedAt": "2027-01-01T12:47:18.612080Z"
+  },
+  "rel-31": {
+    "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "digest": "26b277e77b33ce1858d5f8748d95a256090b56abc5e71a5c8b341f15411eaef4",
+    "capturedAt": "2027-01-01T12:47:17.125441Z"
+  },
+  "rel-45": {
+    "url": "https://openai.com/index/gpt-4-research/",
+    "digest": "720bb16abff9fd2563690d3069971291b3ca7abcd20660f52b9d603e69f5b850",
+    "capturedAt": "2027-01-02T11:40:08.480000Z"
+  },
+  "rel-52": {
+    "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+    "digest": "6f230d3525303c309d47194dc7bbe5b2e1868be2ea2dde5f0cb0058a82245559",
+    "capturedAt": "2027-01-02T11:40:09.729000Z"
+  },
+  "rel-53": {
+    "url": "https://www.anthropic.com/news/claude-2-1",
+    "digest": "3b8e184f5b579b7a6ae311769373b86c7008d942cf54493ccad96da4371426f9",
+    "capturedAt": "2027-01-01T12:47:44.592909Z"
+  },
+  "rel-58": {
+    "url": "https://www.anthropic.com/news/claude-3-family",
+    "digest": "5b0ec1a61fe55bfd28349a343fc22a942cb5e7d954365f045ccd66ede6285be0",
+    "capturedAt": "2027-01-01T12:47:24.738228Z"
+  },
+  "rel-65": {
+    "url": "https://ai.meta.com/blog/meta-llama-3-1/",
+    "digest": "52e565d7ab7d317b03d3461d86e827af2e346910c97417d493970379a1bedda4",
+    "capturedAt": "2027-01-01T12:47:25.102126Z"
+  },
+  "rel-66": {
+    "url": "https://mistral.ai/news/mistral-large-2407/",
+    "digest": "3f468f5a531c5869dea839668e8359cd84309d11f6e3fde36dcb8d394480a790",
+    "capturedAt": "2027-01-01T12:47:36.616061Z"
+  },
+  "rel-07": {
+    "url": "https://openai.com/index/introducing-gpt-oss/",
+    "digest": "8c0d750a65c37f2fe43db2f8f1ccdb91b46453b66e7ca1782d4cfd107e68a227",
+    "capturedAt": "2027-01-01T12:47:26.151075Z"
+  },
+  "kimi": {
+    "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
+    "digest": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+    "capturedAt": "2027-01-01T12:47:16.504028Z"
+  },
+  "glm": {
+    "url": "https://artificialanalysis.ai/models/glm-5-4",
+    "digest": "237cee90216593e4bc4d5a098ad38ddd5771199959185bc1dbaee5d793ef73e7",
+    "capturedAt": "2027-01-01T12:47:38.507572Z"
+  },
+  "mistral-flash": {
+    "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+    "digest": "61c8c4a042cebf881a147ed980fdb47f7147bc7749a91ee8295c8f15bef956e6",
+    "capturedAt": "2027-01-01T12:47:34.555855Z"
+  },
+  "mistral-nano": {
+    "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+    "digest": "e2f508eff26ace804f99a10a48cc5ae1657e3a384617c60653636fac37f5b2de",
+    "capturedAt": "2027-01-01T12:47:42.501531Z"
+  },
+  "grok": {
+    "url": "https://x.ai/news/grok-4-6",
+    "digest": "d228eb516810594ca9d30161fe3f3b3b40905b876b9ba7538382982d42681ef2",
+    "capturedAt": "2027-01-01T12:47:16.988455Z"
+  }
+}
