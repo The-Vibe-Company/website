@@ -62,9 +62,10 @@ function googlePrice(html: string, plan: string, fr: boolean) {
   const card = only(elements(html, '[class^="_card_"]').filter(s =>
     s.replace(/^Includes Gemini \w+ /, "").startsWith("Google AI " + plan + " ")));
   // Ultra also lists 20x. Read only the first (5x) offer.
-  if (plan === "Ultra") check(fr ? card.includes("cinq fois") : card.includes("5x 20x"));
+  if (plan === "Ultra") check(fr ? card.includes("cinq fois") : (card.includes("5x 20x") ||
+    /5x higher usage limits vs\. AI Pro .*20x higher usage limits vs\. AI Pro/.test(card)));
   return amount(card, fr ? /^[^€$]{1,220}€ (\d+,\d\d) EUR\s*\/\s*mois\b/g
-    : /^[^€$]{1,220}\$(\d+\.\d\d) per month\b/g);
+    : /^[^€$]{1,220}\$(\d+\.\d\d)\s*(?:per|\/)\s*month\b/g);
 }
 
 function mistralPrices(html: string, plan: string) {

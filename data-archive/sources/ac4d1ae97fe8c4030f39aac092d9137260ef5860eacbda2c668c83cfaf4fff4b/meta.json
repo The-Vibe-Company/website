@@ -2,9 +2,9 @@
   "original_url": "https://learn.chatgpt.com/docs/pricing",
   "final_url": "https://learn.chatgpt.com/docs/pricing",
   "http_status": 200,
-  "captured_at": "2027-01-02T09:02:29.910000Z",
+  "captured_at": "2027-01-02T11:46:15.834000Z",
   "content_sha256": "38cd5a293134d5f7855cd79607c3d82e29eb461460f0e631f8bdb54f594d3665",
-  "file": "2027-01-02.html.gz",
+  "file": "2027-01-02-002.html.gz",
   "history": [
     {
       "original_url": "https://learn.chatgpt.com/docs/pricing",
@@ -17,16 +17,38 @@
         "coding-40",
         "coding-41"
       ]
+    },
+    {
+      "original_url": "https://learn.chatgpt.com/docs/pricing",
+      "final_url": "https://learn.chatgpt.com/docs/pricing",
+      "http_status": 200,
+      "captured_at": "2027-01-02T09:02:29.910000Z",
+      "content_sha256": "38cd5a293134d5f7855cd79607c3d82e29eb461460f0e631f8bdb54f594d3665",
+      "file": "2027-01-02.html.gz",
+      "tool": "http",
+      "tool_version": "bun-1.4.2",
+      "fallback": {
+        "from": "firecrawl-local",
+        "reason": "Executable not found in $PATH: \"firecrawl-local\""
+      },
+      "capture_ip_country": "FR",
+      "displayed_currency": "USD",
+      "figure_ids": [
+        "coding-40",
+        "coding-41",
+        "prix-21",
+        "prix-22",
+        "prix-23",
+        "prix-31"
+      ]
     }
   ],
-  "tool": "http",
-  "tool_version": "bun-1.4.2",
-  "fallback": {
-    "from": "firecrawl-local",
-    "reason": "Executable not found in $PATH: \"firecrawl-local\""
-  },
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
   "capture_ip_country": "FR",
   "displayed_currency": "USD",
+  "markdown_sha256": "8284790582331a4c37a48a4a39249e43cd8a6442641746ca41e780b2572a5de1",
+  "markdown_file": "2027-01-02-002.md.gz",
   "figure_ids": [
     "coding-40",
     "coding-41",

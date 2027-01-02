@@ -3,13 +3,13 @@ import type { Stat } from "../../src/lib/data-hub";
 import { archive, editorial } from "./connector";
 import { expect, test } from "bun:test";
 import { rules } from "./citation-rules";
-import { verifyCitationRules, type CitationRule } from "./citations";
+import { figurePrices, verifyCitationRules, type CitationRule } from "./citations";
 
 const [first, second] = rules;
 const replay = (changes: Partial<CitationRule>) => verifyCitationRules([{ ...first, ...changes }]);
 
 test("replay pinned source rows and extract numeric or literal values", () => {
-  expect(verifyCitationRules()).toBe(118);
+  expect(verifyCitationRules()).toBe(144);
   expect(replay({ value: "8.00" })).toBe(1);
 });
 
@@ -34,7 +34,7 @@ test("never silently use the latest archive or an unrelated capture", () => {
 });
 
 test("replay both published USD prices for every supported row in both locales", () => {
-  const missing = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 31, 44, 56, 57, 58, 59, 60]);
+  const missing = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 56, 57, 58, 59, 60]);
   for (const rows of Object.values(editorial("prix-modeles-ia"))) {
     const scope = rows.filter(row => row.kind === "api-history" || row.id === "prix-42");
     expect(scope).toHaveLength(73);
@@ -45,10 +45,14 @@ test("replay both published USD prices for every supported row in both locales",
         continue;
       }
       if (row.valueInput == null || row.valueOutput == null) throw Error(row.id + ": missing price");
-      expect(pair.map(rule => [rule.metric, rule.value, rule.sourceUrl])).toEqual([
+      const expected = [
         ["pricing.input_usd", row.valueInput, row.url],
         ["pricing.output_usd", row.valueOutput, row.url],
-      ]);
+      ];
+      const inputOnly = row.id === "prix-hist-31" || row.id === "prix-hist-44";
+      expect(pair.map(rule => [rule.metric, rule.value, rule.sourceUrl])).toEqual(
+        inputOnly ? expected.slice(0, 1) : expected,
+      );
     }
   }
 });
@@ -63,16 +67,56 @@ test("reject cached or old prices, fixture traversal and unpinned redirects", ()
 });
 
 test("Mistral Large EUR prices match the input and output notes in both languages", () => {
-  const pair = rules.filter(rule => rule.key === "prix-hist-69" && rule.metric.endsWith("_eur"));
-  expect(pair.map(rule => rule.metric)).toEqual(["pricing.input_eur", "pricing.output_eur"]);
-  const [input, output] = pair.map(rule => String(rule.value));
-  for (const locale of ["fr", "en"]) {
-    const data = JSON.parse(readFileSync(`content/data/prix-modeles-ia/${locale}.json`, "utf8"));
-    const row = data.chapters.flatMap((chapter: { stats: Stat[] }) => chapter.stats)
-      .find((stat: Stat) => stat.id === "prix-hist-69");
-    expect(pair.every(rule => rule.sourceUrl === row.url)).toBe(true);
-    expect(row.note).toContain(locale === "fr"
-      ? `${input.replace(".", ",")} € en entrée et ${output.replace(".", ",")} € en sortie`
-      : `€${input} input and €${output} output`);
+  for (const id of ["prix-hist-68", "prix-hist-69"]) {
+    const pair = rules.filter(rule => rule.key === id && rule.metric.endsWith("_eur"));
+    expect(pair.map(rule => rule.metric)).toEqual(["pricing.input_eur", "pricing.output_eur"]);
+    const [input, output] = pair.map(rule => String(rule.value));
+    const tax = id === "prix-hist-68" ? " HT" : "";
+    for (const locale of ["fr", "en"]) {
+      const data = JSON.parse(readFileSync(`content/data/prix-modeles-ia/${locale}.json`, "utf8"));
+      const row = data.chapters.flatMap((chapter: { stats: Stat[] }) => chapter.stats)
+        .find((stat: Stat) => stat.id === id);
+      expect(pair.every(rule => rule.sourceUrl === row.url)).toBe(true);
+      expect(row.note).toContain(locale === "fr"
+        ? `${input.replace(".", ",")} €${tax} en entrée et ${output.replace(".", ",")} €${tax} en sortie`
+        : `€${input} input and €${output} output`);
+    }
   }
+});
+
+
+test("France captures check both published prices and retain the cited URL", () => {
+  for (const id of ["prix-05", "prix-06", "prix-07", "prix-13", "prix-14"]) {
+    const pair = rules.filter(rule => rule.figureIds.includes(id));
+    expect(pair.map(rule => rule.metric)).toEqual(["pricing.input_usd", "pricing.output_usd"]);
+    expect(verifyCitationRules(pair)).toBe(2);
+    expect(() => verifyCitationRules([{ ...pair[0], publishedPriceUrl: pair[0].sourceUrl }]))
+      .toThrow("published price mismatch");
+    expect(() => verifyCitationRules([{ ...pair[0], metric: "pricing.output_usd" }]))
+      .toThrow("published price mismatch");
+  }
+});
+
+test("identical Gemini tables cannot be tied to the sibling editorial model", () => {
+  const hydrogen = rules.find(rule => rule.id === "prix-14-input")!;
+  expect(() => verifyCitationRules([{ ...hydrogen, figureIds: ["prix-13"] }]))
+    .toThrow("published price mismatch");
+});
+
+test("secondary subscription prices replay against each published figure position", () => {
+  const max = rules.find(rule => rule.id === "prix-39-max-annual")!;
+  expect(verifyCitationRules([max])).toBe(1);
+  expect(() => verifyCitationRules([{
+    ...max, publishedFigure: { fr: { currency: "USD", position: 0 } },
+  }])).toThrow("published figure mismatch");
+  expect(() => verifyCitationRules([{
+    ...max, publishedFigure: { en: { currency: "EUR", position: 1 } },
+  }])).toThrow("published figure mismatch");
+});
+
+test("grouped subscription amounts cannot match a smaller price", () => {
+  expect(figurePrices("103 €, 1\u202f229 € ou 510 € TTC par mois", "fr").map(p => p.value))
+    .toEqual([103, 1229, 510]);
+  expect(figurePrices("$100, $200,000, or $500 per month", "en").map(p => p.value))
+    .toEqual([100, 200000, 500]);
 });

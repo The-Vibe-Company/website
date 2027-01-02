@@ -2,10 +2,29 @@
   "original_url": "https://openai.com/index/new-embedding-models-and-api-updates/",
   "final_url": "https://openai.com/index/new-embedding-models-and-api-updates/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:37.864640Z",
-  "content_sha256": "0754ae5dc60c9f72762c1eaf51926b1e86a4cb76ba00bf3a70183b03dd541e03",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T11:40:10.330000Z",
+  "content_sha256": "6102227feea36a136778203cd171f4562cec016e35ea2a447b4b49aafda76b92",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://openai.com/index/new-embedding-models-and-api-updates/",
+      "final_url": "https://openai.com/index/new-embedding-models-and-api-updates/",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:37.864640Z",
+      "content_sha256": "0754ae5dc60c9f72762c1eaf51926b1e86a4cb76ba00bf3a70183b03dd541e03",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "prix-hist-07"
+      ],
+      "archive_url": "https://web.archive.org/web/20261222225948/https://openai.com/index/new-embedding-models-and-api-updates/"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
+  "markdown_sha256": "95c26fd48c3fe840a68c1ab501c553fc49a04de067e0240a5a97ee53f6a32ada",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "prix-hist-07"
   ],
