@@ -134,3 +134,19 @@ dates and reading dates intact. Hub listings refer to datasets, not sources.
   If a provider is down, blocked or returns no matching candidate, leave the
   row in place and investigate other dates and prior official URLs. Consider
   manual removal only after documenting that no archive shows the value.
+
+### Prepare a GitHub stars correction
+
+The monthly `github_stars` watch alerts on any change, even one star in either
+direction. It saves each repository's own HTML. After checking the latest
+accepted reading, run this offline in the data PR branch with
+`DATA_HUB_WATCH_RUNTIME` set to that watch's runtime directory.
+
+```bash
+python3 scripts/data-hub-watch/prepare_stars.py
+```
+
+The command verifies the four snapshots, stages their archives, FR and EN
+figures, dates, citations, fixtures and replay pins together, and rolls back
+on write errors. Review and commit the changes together in the draft PR.
+The scheduled watch never runs this command or edits published rows.

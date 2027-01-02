@@ -1,0 +1,42 @@
+[
+  {
+    "id": "coding-19",
+    "repository": "anomalyco/opencode",
+    "value": 238492,
+    "sha256": "e5ef999e9e01a83b91f48c6234895a4b4fd036a2dd90b629dd87f1a834e415c8",
+    "archive": {
+      "digest": "88cad43fe81277e2129870acc627f016ba22c752af6778e9b1645c79e908284d",
+      "capturedAt": "2027-01-01T12:47:18.853712Z"
+    }
+  },
+  {
+    "id": "coding-20",
+    "repository": "openai/codex",
+    "value": 140930,
+    "sha256": "c6e146ea65ed7ee32fc1b8c19f53ca30f4f5bb794a72b23077fa8529a9c1e934",
+    "archive": {
+      "digest": "803196fa8bd3c59dbc03c6129bfab6a2a6ada958bae04c29346674d6f1ddf57d",
+      "capturedAt": "2027-01-01T12:47:20.892091Z"
+    }
+  },
+  {
+    "id": "coding-21",
+    "repository": "cline/cline",
+    "value": 72482,
+    "sha256": "3803d258783f5434d62942472fdec36456756686ccec7b7e8ab7f1d44ce76cec",
+    "archive": {
+      "digest": "4891e4c158f9c7705bfc5733e4ccdf8be692019afd8b72a7f2e7a7478a14c83b",
+      "capturedAt": "2027-01-01T12:47:22.521457Z"
+    }
+  },
+  {
+    "id": "coding-22",
+    "repository": "Aider-AI/aider",
+    "value": 50673,
+    "sha256": "ce1e723b5426d4b7c797b5a4ec39decdb2077af9cb656ea0b1ac5b1ab7a1b9ac",
+    "archive": {
+      "digest": "60acdaa200bdfe4bb12ad682d94b7051e48da0c109c12dab692a036a4e4dff82",
+      "capturedAt": "2027-01-01T12:47:24.936087Z"
+    }
+  }
+]

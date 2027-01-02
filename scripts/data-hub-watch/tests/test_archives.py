@@ -134,11 +134,12 @@ class ArchiveTests(WatchCase):
         self.assertIn("0 URLs", self.run_backfill(self.queue(), "--from-watch"))
 
     def test_multiple_publications_in_one_reading(self):
+        from support import stars
         repos = ["vendor/project", "vendor/agent"]
         self.register([source("stars", extractor="github_stars", repositories=repos)])
         urls = [f"https://github.com/{repo}" for repo in repos]
-        for url in urls:
-            self.web.serve(url, '{"stargazerCount":123}')
+        for url, repo in zip(urls, repos):
+            self.web.serve(url, stars(repo, 123))
         self.web.archive_get = Mock(side_effect=[
             response(302, Location=f"{WAYBACK}/web/{DATE}/{url}") for url in urls
         ])
@@ -148,7 +149,7 @@ class ArchiveTests(WatchCase):
         self.assertEqual(list(entry["snapshots"]), urls)
         for url in urls:
             copy, = source_store.folder(url).glob("*.html.gz")
-            self.assertEqual(gzip.decompress(copy.read_bytes()), b'{"stargazerCount":123}')
+            self.assertEqual(gzip.decompress(copy.read_bytes()), stars(url.removeprefix("https://github.com/"), 123).encode())
 
     def test_vendor_backoff(self):
         from extractors import Page
