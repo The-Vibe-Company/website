@@ -86,16 +86,16 @@
   "public/og/fr/data/modeles-open-weight.jpg": {
     "title": "Modèles open-weight",
     "figure": "43 points",
-    "label": "Score de Kimi K3.1 Pro sur l'Artificial Analysis Intelligence Index (35 tok/s)",
+    "label": "Score de Kimi K3.1 Pro sur l'Artificial Analysis Intelligence Index (39 tok/s)",
     "source": "Artificial Analysis",
-    "sha256": "61a3ad2a9b4b24b0bead393a397e0df7f7d24d9c8db90bdbc7184d66f43fbe01"
+    "sha256": "866c559b9f599ea027d13ddaa0154b194f71b0d4c79f7f92c38c3a841aff9160"
   },
   "public/og/en/data/open-weight-models.jpg": {
     "title": "Open-weight models",
     "figure": "43 points",
-    "label": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (35 tok/s)",
+    "label": "Score of Kimi K3.1 Pro on the Artificial Analysis Intelligence Index (39 tok/s)",
     "source": "Artificial Analysis",
-    "sha256": "3f3631cfccd9a48c6ee4d7cac6c9a5a6dba4ce55f1061a901ce1d04e571f11af"
+    "sha256": "7b71beb44854c8c1f44dba9ad9a4d8863bc257ce4b7d2e2e7b84f8f4235aa33f"
   },
   "public/og/fr/data/adoption-ia-entreprise.jpg": {
     "title": "Adoption IA en entreprise",

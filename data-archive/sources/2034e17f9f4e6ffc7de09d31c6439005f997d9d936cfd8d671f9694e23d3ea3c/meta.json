@@ -2,10 +2,30 @@
   "original_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
   "final_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:32.528761Z",
-  "content_sha256": "67a43d047f8e9ae94465efa74b334ebeb97a8e5a913ee4e16790c55b7dbd7275",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T14:38:08.364000Z",
+  "content_sha256": "9a78276808141b0f6b13c77582362088497ed79030ba711231fdf758a5a84a91",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "final_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:32.528761Z",
+      "content_sha256": "67a43d047f8e9ae94465efa74b334ebeb97a8e5a913ee4e16790c55b7dbd7275",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "bench-09",
+        "ow-21"
+      ],
+      "archive_url": "https://web.archive.org/web/20270101125210/https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "d75655c4ce396086a671ba64179d028aaea9fd0a41d8afa3c1b766f67848ecc8",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "bench-09",
     "ow-21"
