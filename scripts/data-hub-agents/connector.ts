@@ -9,7 +9,7 @@ export type { Duo, Fact } from "../../src/lib/observations";
 export type Rows = Record<"fr" | "en", Stat[]>;
 export type Context = {
   rows: Rows;
-  read: (url: string) => string;
+  read: (url: string, market?: "FR") => string;
   hold: (key: string, reason: string) => void;
 };
 export type Connector = Measure & { extract: (ctx: Context) => Fact[] };
@@ -51,6 +51,8 @@ export function editorial(dataset: string): Rows {
 }
 
 type Capture = {
+  capture_ip_country?: string;
+  displayed_currency?: string;
   original_url: string;
   final_url: string;
   http_status: number;
@@ -87,6 +89,12 @@ export function archive(url: string, pinned?: Proof) {
     !(
       url === "https://platform.moonshot.ai/docs/pricing/chat" &&
       target === "https://platform.kimi.ai/docs/pricing/chat"
+    ) &&
+    // Only the pinned Grok 4.6 announcement may follow this cross-domain move.
+    !(
+      url === "https://x.ai/news/grok-4-6" &&
+      target === "https://spacexsi.com/news/grok-4-6" &&
+      pinned?.digest === "d228eb516810594ca9d30161fe3f3b3b40905b876b9ba7538382982d42681ef2"
     )
   )
     throw Error("UNEXPECTED_REDIRECT");
@@ -97,7 +105,7 @@ export function archive(url: string, pinned?: Proof) {
     capturedAt: c.captured_at,
     ...(replay ? { replay: target } : {}),
   };
-  return { body: bytes.toString("utf8"), proof };
+  return { body: bytes.toString("utf8"), proof, frenchEuro: c.capture_ip_country === "FR" && c.displayed_currency === "EUR" };
 }
 
 // An extractor can explicitly set the optional tax to undefined. Match the
@@ -118,15 +126,16 @@ export function scan(
 ) {
   const holds: { key: string; reason: string }[] = [];
   const proofs: Record<string, Proof> = {};
-  const cache = new Map<string, string>();
-  function read(url: string) {
+  const cache = new Map<string, ReturnType<typeof archive>>();
+  function read(url: string, market?: "FR") {
     if (pinned && !Object.hasOwn(pinned, url)) throw Error("NO_CAPTURE");
     if (!cache.has(url)) {
-      const { body, proof } = archive(url, pinned?.[url]);
-      cache.set(url, body);
-      proofs[url] = proof;
+      cache.set(url, archive(url, pinned?.[url]));
     }
-    return cache.get(url)!;
+    const reading = cache.get(url)!;
+    if (market === "FR" && !reading.frenchEuro) throw Error("EXPECTED_FR_EUR_CAPTURE");
+    proofs[url] = reading.proof;
+    return reading.body;
   }
   const facts = connector.extract({ rows, read, hold: (key, reason) => holds.push({ key, reason }) });
   const seen = new Set<string>();

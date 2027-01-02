@@ -1,0 +1,18 @@
+{
+  "original_url": "https://archive.ph/2024.04.02-045500/https://ai.google.dev/pricing",
+  "final_url": "https://archive.ph/2024.04.02-045500/https://ai.google.dev/pricing",
+  "http_status": 200,
+  "captured_at": "2024-04-02T04:55:00Z",
+  "content_sha256": "e9a5bb40f12450e96fa6e0128aeaefc1025461ffc80eaaa0f3f5e3a443e291da",
+  "file": "2024-04-02.html.gz",
+  "history": [],
+  "figure_ids": [
+    "prix-hist-61",
+    "prix-hist-62"
+  ],
+  "archive_url": "https://archive.ph/2024.04.02-045500/https://ai.google.dev/pricing",
+  "tool": "cloud-browser",
+  "operator": "Data Hub",
+  "source_url": "https://ai.google.dev/pricing",
+  "retrieved_at": "2027-01-02T09:12:25.533943+00:00"
+}

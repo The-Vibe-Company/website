@@ -1,0 +1,240 @@
+{
+  "rows": {
+    "fr": [
+      {
+        "id": "prix-21",
+        "model": "ChatGPT Go",
+        "kind": "subscription",
+        "valueInput": 8,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://chatgpt.com/fr-FR/pricing/"
+      },
+      {
+        "id": "prix-22",
+        "model": "ChatGPT Plus",
+        "kind": "subscription",
+        "valueInput": 23,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://chatgpt.com/fr-FR/pricing/"
+      },
+      {
+        "id": "prix-23",
+        "model": "ChatGPT Pro",
+        "kind": "subscription",
+        "valueInput": 103,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers"
+      },
+      {
+        "id": "prix-27",
+        "model": "Google AI Plus",
+        "kind": "subscription",
+        "valueInput": 4.99,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://gemini.google/subscriptions/"
+      },
+      {
+        "id": "prix-28",
+        "model": "Google AI Pro",
+        "kind": "subscription",
+        "valueInput": 21.99,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://gemini.google/subscriptions/"
+      },
+      {
+        "id": "prix-29",
+        "model": "Google AI Ultra",
+        "kind": "subscription",
+        "valueInput": 99.99,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://gemini.google/subscriptions/"
+      },
+      {
+        "id": "prix-30",
+        "model": "Mistral Pro",
+        "kind": "subscription",
+        "valueInput": 14.99,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://mistral.ai/pricing/"
+      },
+      {
+        "id": "prix-38",
+        "model": "Mistral Max",
+        "kind": "subscription",
+        "valueInput": 74.99,
+        "valueOutput": null,
+        "unit": "EUR / mois",
+        "url": "https://mistral.ai/pricing/"
+      },
+      {
+        "id": "prix-39",
+        "model": "Perplexity Pro et Max",
+        "kind": "subscription",
+        "valueInput": 17,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://www.perplexity.ai/pro"
+      },
+      {
+        "id": "prix-31",
+        "model": "ChatGPT Business (siège Standard)",
+        "kind": "business",
+        "valueInput": 21,
+        "valueOutput": null,
+        "unit": "EUR / siège / mois",
+        "url": "https://openai.com/fr-FR/business/pricing/"
+      },
+      {
+        "id": "prix-34",
+        "model": "Mistral Team",
+        "kind": "business",
+        "valueInput": 24.99,
+        "valueOutput": null,
+        "unit": "EUR / utilisateur / mois",
+        "url": "https://mistral.ai/pricing"
+      }
+    ],
+    "en": [
+      {
+        "id": "prix-21",
+        "model": "ChatGPT Go",
+        "kind": "subscription",
+        "valueInput": 8,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://chatgpt.com/pricing/"
+      },
+      {
+        "id": "prix-22",
+        "model": "ChatGPT Plus",
+        "kind": "subscription",
+        "valueInput": 20,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://chatgpt.com/pricing/"
+      },
+      {
+        "id": "prix-23",
+        "model": "ChatGPT Pro",
+        "kind": "subscription",
+        "valueInput": 100,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://developers.openai.com/codex/pricing/"
+      },
+      {
+        "id": "prix-27",
+        "model": "Google AI Plus",
+        "kind": "subscription",
+        "valueInput": 4.99,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://gemini.google/subscriptions/"
+      },
+      {
+        "id": "prix-28",
+        "model": "Google AI Pro",
+        "kind": "subscription",
+        "valueInput": 19.99,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://gemini.google/us/subscriptions/?hl=en"
+      },
+      {
+        "id": "prix-29",
+        "model": "Google AI Ultra",
+        "kind": "subscription",
+        "valueInput": 99.99,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://gemini.google/subscriptions/"
+      },
+      {
+        "id": "prix-30",
+        "model": "Mistral Pro",
+        "kind": "subscription",
+        "valueInput": 14.99,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://mistral.ai/pricing"
+      },
+      {
+        "id": "prix-38",
+        "model": "Mistral Max",
+        "kind": "subscription",
+        "valueInput": 74.99,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://mistral.ai/pricing/"
+      },
+      {
+        "id": "prix-39",
+        "model": "Perplexity Pro and Max",
+        "kind": "subscription",
+        "valueInput": 17,
+        "valueOutput": null,
+        "unit": "USD / mois",
+        "url": "https://www.perplexity.ai/pro"
+      },
+      {
+        "id": "prix-31",
+        "model": "ChatGPT Business (Standard seat)",
+        "kind": "business",
+        "valueInput": 20,
+        "valueOutput": null,
+        "unit": "USD / siège / mois",
+        "url": "https://openai.com/business/pricing/"
+      },
+      {
+        "id": "prix-34",
+        "model": "Mistral Team",
+        "kind": "business",
+        "valueInput": 24.99,
+        "valueOutput": null,
+        "unit": "USD / utilisateur / mois",
+        "url": "https://mistral.ai/pricing"
+      }
+    ]
+  },
+  "proofs": {
+    "https://chatgpt.com/fr-FR/pricing/": {
+      "digest": "34e9232973db45087af1a63ae77d7858c75ed704bf2fca7ce7e92e630d844d37",
+      "capturedAt": "2027-01-02T08:59:58.716000Z"
+    },
+    "https://learn.chatgpt.com/docs/pricing": {
+      "digest": "38cd5a293134d5f7855cd79607c3d82e29eb461460f0e631f8bdb54f594d3665",
+      "capturedAt": "2027-01-02T09:02:29.910000Z"
+    },
+    "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers": {
+      "digest": "e9db80e2d1223212cc2e0fb882f57872bddf61e48062ce1e9b933a3e964fe8ca",
+      "capturedAt": "2027-01-02T08:59:59.454000Z"
+    },
+    "https://gemini.google/subscriptions/": {
+      "digest": "610d2e5eaddc83ff0f8b02c3c24a80043ce43e03edd84d9eea190c1a60b4f181",
+      "capturedAt": "2027-01-02T08:59:59.893000Z"
+    },
+    "https://gemini.google/us/subscriptions/?hl=en": {
+      "digest": "f39bb340685272fc4667e9f0f964dbe8e772b903af87e20680803adbef584deb",
+      "capturedAt": "2027-01-02T09:00:02.628000Z"
+    },
+    "https://mistral.ai/pricing/": {
+      "digest": "567029d0338272c05693b95b8c34fe72610e46bda6b51a978589d7eaa70e8c26",
+      "capturedAt": "2027-01-02T09:02:31.719000Z"
+    },
+    "https://openai.com/fr-FR/business/pricing/": {
+      "digest": "d5f6aacce80de07c3a19b353696425d37e8b039ae0aa6cbdc1e83f31daf35c51",
+      "capturedAt": "2027-01-01T12:47:24.475965Z"
+    },
+    "https://www.perplexity.ai/pro": {
+      "digest": "0c5916d66dec4ebba4cb4aa58cbffd623e8a2edeba25187bdff4c48501af853e",
+      "capturedAt": "2027-01-02T09:02:02.638000Z"
+    }
+  }
+}

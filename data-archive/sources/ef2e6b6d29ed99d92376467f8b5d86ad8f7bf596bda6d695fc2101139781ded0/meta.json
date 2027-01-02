@@ -2,10 +2,31 @@
   "original_url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
   "final_url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:33.181232Z",
-  "content_sha256": "7875bccad6cb228f7de3638afe67969840d50f9ddff061034fe008d690d9f494",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T08:59:59.454000Z",
+  "content_sha256": "e9db80e2d1223212cc2e0fb882f57872bddf61e48062ce1e9b933a3e964fe8ca",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
+      "final_url": "https://help.openai.com/fr-fr/articles/9793128-about-chatgpt-pro-tiers",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:33.181232Z",
+      "content_sha256": "7875bccad6cb228f7de3638afe67969840d50f9ddff061034fe008d690d9f494",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "coding-05",
+        "prix-23"
+      ]
+    }
+  ],
+  "tool": "http",
+  "tool_version": "bun-1.4.2",
+  "fallback": {
+    "from": "firecrawl-local",
+    "reason": "Executable not found in $PATH: \"firecrawl-local\""
+  },
+  "capture_ip_country": "FR",
+  "displayed_currency": "EUR",
   "figure_ids": [
     "coding-05",
     "prix-23"

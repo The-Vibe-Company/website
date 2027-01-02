@@ -216,6 +216,12 @@ The workflow `.github/workflows/data-hub-watch.yml` runs the Python tests and `c
 
 The commands are in the [watch README](../../scripts/data-hub-watch/README.md#when-a-source-or-figure-disappears).
 
+### Sources disponibles uniquement en image
+
+Pour les deux PDF Anthropic de 2023, archive.ph fournit uniquement une image de la grille tarifaire. Le fichier HTML et le PNG compressé sont conservés ensemble. Pour vérifier un prix, décompresser le fichier indiqué par `image_file` dans `meta.json` et lire la grille. Le contrôle hors ligne vérifie le SHA-256 du PNG décompressé (`image_sha256`).
+
+Les [cinq lignes concernées](../../scripts/data-hub-agents/citation-rules/prix-history/manual.md) restent en catégorie D, avec vérification manuelle et sans relecture automatique. Ne jamais utiliser de transcription comme extrait de preuve.
+
 ## 5. Freshness
 
 In the titles, metas, introductions, FAQs and other texts, dates, counts and latest models are computed from the rows at build time. These texts hold tokens such as `{month}`, `{days}`, `{count}`, `{year}` or `{latest}`. The fields listed in [section 2](#rows) are not covered.
