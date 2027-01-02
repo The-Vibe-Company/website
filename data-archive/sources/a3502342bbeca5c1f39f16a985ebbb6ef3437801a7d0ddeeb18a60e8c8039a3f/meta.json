@@ -2,10 +2,49 @@
   "original_url": "https://www.jetbrains.com/store/ai/",
   "final_url": "https://www.jetbrains.com/store/ai/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:32.040822Z",
-  "content_sha256": "eefcd90f1f283072a44db1fcea08f715141e47c5e4daaa28b18185338286835a",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T12:36:28Z",
+  "content_sha256": "3bcd24663af7cece97e2e5b1901f45a2f2ba0159b558261f735e0b3354332d73",
+  "file": "2027-01-02-002.html.gz",
+  "history": [
+    {
+      "original_url": "https://www.jetbrains.com/store/ai/",
+      "final_url": "https://www.jetbrains.com/store/ai/",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:32.040822Z",
+      "content_sha256": "eefcd90f1f283072a44db1fcea08f715141e47c5e4daaa28b18185338286835a",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "coding-12",
+        "coding-13"
+      ],
+      "archive_url": "https://web.archive.org/web/20261218141920/https://www.jetbrains.com/store/ai/"
+    },
+    {
+      "original_url": "https://www.jetbrains.com/store/ai/",
+      "final_url": "https://www.jetbrains.com/store/ai/?section=personal&billing=yearly",
+      "http_status": 200,
+      "captured_at": "2027-01-02T12:33:17.133000Z",
+      "content_sha256": "20e41c99f22c7ac522880339c8b39bd26924dd12640640587ab7879cd80373ca",
+      "file": "2027-01-02.html.gz",
+      "tool": "firecrawl-local",
+      "tool_version": "0.1.1",
+      "capture_ip_country": "US",
+      "displayed_currency": "USD",
+      "markdown_sha256": "31bd7f5df471c4f70e282d03efe4bec5d14261c6770317b8ded65ca9902e8104",
+      "markdown_file": "2027-01-02.md.gz",
+      "figure_ids": [
+        "coding-12",
+        "coding-13"
+      ],
+      "archive_url": "https://web.archive.org/web/20261218141920/https://www.jetbrains.com/store/ai/"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "EUR",
+  "markdown_sha256": "b6477187907d7be1aaa38b527aab69924393d37be2fbee9e09b3f2072ac7216e",
+  "markdown_file": "2027-01-02-002.md.gz",
   "figure_ids": [
     "coding-12",
     "coding-13"
