@@ -161,3 +161,45 @@ class SourceStoreTests(WatchCase):
         blob, = self.directory.glob("*.html.gz")
         self.assertEqual(gzip.decompress(blob.read_bytes()), body.encode())
         self.assertEqual(len(list((self.runtime / "snapshots").glob("*/*.json"))), 2)
+
+
+class CaptureMetadataTests(WatchCase):
+    def setUp(self):
+        super().setUp()
+        self.data = self.runtime / "data"
+        self.local = dict(tool="firecrawl-local", tool_version="0.1.1", markdown=b"10 EUR",
+                          capture_ip_country="FR", displayed_currency="EUR")
+
+    def save(self, **details):
+        return store.store(URL, b"<p>10 EUR</p>", self.now, URL, 200, [], **details)
+
+    def test_markdown_checksum_and_history(self):
+        self.save()  # Legacy HTML, identical bytes.
+        meta = self.save(**self.local)
+        self.assertEqual(meta["markdown_file"], "2027-01-05-002.md.gz")
+        self.assertEqual(meta["capture_ip_country"], "FR")
+        self.assertEqual(meta["displayed_currency"], "EUR")
+        self.assertEqual(meta["markdown_sha256"], hashlib.sha256(b"10 EUR").hexdigest())
+        self.assertEqual(self.save(**self.local), meta)
+        fallback = {"from": "firecrawl-local", "reason": "HTTP 503"}
+        current = self.save(tool="http", fallback=fallback)
+        self.assertEqual(current["fallback"], fallback)
+        self.assertNotIn("markdown_file", current)
+        self.assertEqual(check(self.data), (1, 0))
+        path = store.folder(URL) / meta["markdown_file"]
+        self.assertEqual(gzip.decompress(path.read_bytes()), b"10 EUR")
+        path.write_bytes(gzip.compress(b"edited"))
+        with self.assertRaisesRegex(ValueError, "markdown hash"):
+            check(self.data)
+
+    def test_invalid_metadata_rejected_before_writing(self):
+        for invalid in [dict(tool_version="0.1.2"), dict(markdown=None), dict(capture_ip_country="France"),
+                        dict(displayed_currency="euro"), dict(fallback={"reason": "failed"})]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.save(**(self.local | invalid))
+        self.assertFalse(store.folder(URL).exists())
+
+    def test_markdown_counts_toward_budget(self):
+        with patch.object(store, "STRUCTURED_TOTAL_LIMIT", 40), self.assertRaisesRegex(ValueError, "aggregate"):
+            self.save(**self.local)
+        self.assertFalse(store.folder(URL).exists())

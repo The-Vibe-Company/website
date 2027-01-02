@@ -59,7 +59,7 @@ type Capture = {
   file: string;
 };
 const trimSlash = (s: string) => s.replace(/\/$/, "");
-function archive(url: string, pinned?: Proof) {
+export function archive(url: string, pinned?: Proof) {
   const dir = join("data-archive/sources", hash(url));
   const meta: Capture & { history: Capture[] } = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
   const c = pinned

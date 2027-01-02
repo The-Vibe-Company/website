@@ -6,7 +6,7 @@ import contextlib
 import gzip
 import io
 import shutil
-import socket
+import no_network  # noqa: F401
 import sys
 import tempfile
 import unittest
@@ -29,13 +29,6 @@ from extractors import Page  # noqa: E402
 SHIPPED_REGISTRY = SCRIPT_DIR / "registry.yaml"
 ROUTING = yaml.safe_load(SHIPPED_REGISTRY.read_text(encoding="utf-8"))["routing"]
 TUESDAY = datetime(2027, 1, 5, 8, 0, tzinfo=daily_watch.PARIS)
-
-
-def _refuse(*args: Any, **kwargs: Any) -> None:
-    raise AssertionError("a test tried to open a real connection")
-
-
-socket.socket.connect = _refuse  # type: ignore[method-assign]
 
 
 class FakeWeb:
