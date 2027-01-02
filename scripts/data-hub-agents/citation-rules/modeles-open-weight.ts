@@ -317,6 +317,114 @@ export const openWeightRules = [
   }, [
     ["task-cost", "models.index_task_usd", /On average, it costs \$([\d.]+) per task/, 0.24],
   ]),
+  ...cite("ow-20", {
+    sourceUrl: "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+    archive: {
+      digest: "1eabfa85d0b83eec306170439e5b50b38958f45483ab401a1b8cd9acc7a258a1",
+      capturedAt: "2027-01-02T14:38:08.212000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261223084124/https://artificialanalysis.ai/models/kimi-k3-1-pro",
+    fixturePath: "modeles-open-weight-ow-20-speed.txt",
+    sha256: "420a7577d28478cbdc03cc7919d68632350fea3b7ae433aeb0949d7ef6b5b926",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 39],
+  ]),
+  ...cite("ow-21", {
+    sourceUrl: "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    archive: {
+      digest: "9a78276808141b0f6b13c77582362088497ed79030ba711231fdf758a5a84a91",
+      capturedAt: "2027-01-02T14:38:08.364000Z",
+    },
+    archive_url: "https://web.archive.org/web/20270101125210/https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    fixturePath: "modeles-open-weight-ow-21-speed.txt",
+    sha256: "3541ff3ad9dc868276aea114f99e77327a7aa05cb9cbadb31b5652a02c19fa92",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 231],
+  ]),
+  ...cite("ow-22", {
+    sourceUrl: "https://artificialanalysis.ai/models/mistral-5-0-flash",
+    archive: {
+      digest: "606d5cc1d2b3923ab25d07ed501b8784fca72f362649d652ca668672a4195bd9",
+      capturedAt: "2027-01-02T14:38:08.514000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261222173246/https://artificialanalysis.ai/models/mistral-5-0-flash",
+    fixturePath: "modeles-open-weight-ow-22-speed.txt",
+    sha256: "7fd7fa9ebf7c10b61dbb04c17235f238c43dc7eddefe30dab2663980b0a0f5b1",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 255],
+  ]),
+  ...cite("ow-22", {
+    sourceUrl: "https://artificialanalysis.ai/models/mistral-5-0-flash",
+    archive: {
+      digest: "606d5cc1d2b3923ab25d07ed501b8784fca72f362649d652ca668672a4195bd9",
+      capturedAt: "2027-01-02T14:38:08.514000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261222173246/https://artificialanalysis.ai/models/mistral-5-0-flash",
+    fixturePath: "modeles-open-weight-ow-22-task-minutes.txt",
+    sha256: "e78ce0e255bfbeaf6c0a9ca2d6a5051f45451b611a8b85693b5caca806891d74",
+  }, [
+    ["task-minutes", "models.index_task_minutes", /<p>At ([\d.]+) minutes per Intelligence Index task,/, 8.8],
+  ]),
+  ...cite("ow-23", {
+    sourceUrl: "https://artificialanalysis.ai/models/glm-5-4",
+    archive: {
+      digest: "b196cd14a9db47a68a1454d2b6fd708ed8d5acc661360d235a316777fbe6c7a2",
+      capturedAt: "2027-01-02T14:38:08.653000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261220102555/https://artificialanalysis.ai/models/glm-5-4",
+    fixturePath: "modeles-open-weight-ow-23-speed.txt",
+    sha256: "3c56859d0dd0d856fd8fd78ea03daffafdab834f974820ef2f753342b3494c4f",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 112],
+  ]),
+  ...cite("ow-24", {
+    sourceUrl: "https://artificialanalysis.ai/models/mistral-5-0-nano",
+    archive: {
+      digest: "d9d33ce0348f4db8a3375c1efe5c8d5d077ccfd0cc6a85008d64c93b59de7daa",
+      capturedAt: "2027-01-02T14:38:08.775000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261222173346/https://artificialanalysis.ai/models/mistral-5-0-nano",
+    fixturePath: "modeles-open-weight-ow-24-speed.txt",
+    sha256: "1dff5f7cfcadaa018c5c9dcaefe974226e07a5cca1e995b2d4d366ba9b3e30f9",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 347],
+  ]),
+  ...cite("ow-24", {
+    sourceUrl: "https://artificialanalysis.ai/models/mistral-5-0-nano",
+    archive: {
+      digest: "d9d33ce0348f4db8a3375c1efe5c8d5d077ccfd0cc6a85008d64c93b59de7daa",
+      capturedAt: "2027-01-02T14:38:08.775000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261222173346/https://artificialanalysis.ai/models/mistral-5-0-nano",
+    fixturePath: "modeles-open-weight-ow-24-task-minutes.txt",
+    sha256: "e699d160c96f3603c7f486b4ce53cde9ef6dd958098438ff3572ef48db17d47d",
+  }, [
+    ["task-minutes", "models.index_task_minutes", /<p>At ([\d.]+) minutes per Intelligence Index task,/, 6.5],
+  ]),
+  ...cite("ow-25", {
+    sourceUrl: "https://artificialanalysis.ai/models/mistral-large-4",
+    archive: {
+      digest: "9155e2334eda4823698089299ae8d927893d3ec0b83875ab8d5cc8c3b2d1383c",
+      capturedAt: "2027-01-02T14:38:08.910000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261220102603/https://artificialanalysis.ai/models/mistral-large-4",
+    fixturePath: "modeles-open-weight-ow-25-speed.txt",
+    sha256: "a679e47f17d6fdafc5133bfb414fc0c2f9e559c47ee85892648223c6cb07e7e8",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 106],
+  ]),
+  ...cite("ow-26", {
+    sourceUrl: "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+    archive: {
+      digest: "76bb62b26b24a68ff3b54008616fe9c8fe04af811c6a6a9b652421a28678bfbe",
+      capturedAt: "2027-01-02T14:38:09.052000Z",
+    },
+    archive_url: "https://web.archive.org/web/20261223211931/https://artificialanalysis.ai/models/qwen4-35b-a3b",
+    fixturePath: "modeles-open-weight-ow-26-speed.txt",
+    sha256: "4bbb0bc911abb3b3fea8a4410aaa08e57e467deffbddcb7046b1cca8574019ca",
+  }, [
+    ["speed", "models.output_tokens_per_second", />Output speed<\/span> (\d+) tok\/s</, 98],
+  ]),
   ...cite("ow-27", {
     sourceUrl: "https://artificialanalysis.ai/models/qwen4-35b-a3b",
     archive: {

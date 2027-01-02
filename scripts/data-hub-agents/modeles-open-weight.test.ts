@@ -49,25 +49,27 @@ test("the existing parameter pairs replay both bilingual figures", () => {
   }
 });
 
-test("all index scores and displayed task costs replay, with a separate hold for each speed", () => {
-  const { facts, holds } = existing("open_index");
-  const speeds = [37, 224, 224, 108, 322, 105, 97];
+test("the index scores, task costs, current speeds and selected task durations replay", () => {
+  const { facts } = existing("open_index");
   expect(facts.map(fact => fact.key)).toEqual(ids(20, 26));
-  expect(holds.map(hold => hold.key)).toEqual(ids(20, 26).map(id => id + ".speed"));
-  for (const [index, { key, value: score }] of facts.entries()) {
-    const evidence = rule(key + ".task-cost");
-    const { body } = archive(evidence.sourceUrl, evidence.archive);
-    const speed = [...body.matchAll(/>Output speed<\/span> (\d+) tok\/s</g)].map(match => Number(match[1]));
-    expect(speed).toEqual([speeds[index]]);
+  for (const { key, value: score } of facts) {
+    const cost = amount(key + ".task-cost");
+    const speed = rule(key + ".speed");
+    const duration = openWeightRules.find(item => item.key === key + ".task-minutes");
     for (const locale of locales) {
       const item = row(locale, key);
       expect(numbers(item.figure)).toEqual([numeric(score)]);
       expect(item.valueInput).toBe(numeric(score));
-      expect(numbers(item.label.match(/\([\d.]+ tok\/s\)/)![0])).toEqual([numeric(item.valueOutput)]);
-      expect(item.valueOutput).not.toBe(speeds[index]);
-      // Date placeholders contain row IDs, but none contain currency.
-      expect(figurePrices(item.note, locale).some(price =>
-        price.symbol === "$" && price.value === evidence.value)).toBeTrue();
+      expect(item.valueOutput).toBe(numeric(speed.value));
+      expect(item.checkedAt).toBe(speed.archive.capturedAt.slice(0, 10));
+      expect(item.label).toContain(`(${speed.value} tok/s)`);
+      expect(item.citationText).toContain(item.label);
+      expect(figurePrices(item.note, locale)).toContainEqual({ symbol: "$", value: cost });
+      if (duration) {
+        const minutes = locale === "fr" ? String(duration.value).replace(".", ",") : String(duration.value);
+        expect(item.note).toContain(`${minutes} minutes`);
+        expect(item.checkedAt).toBe(duration.archive.capturedAt.slice(0, 10));
+      }
     }
   }
 });
