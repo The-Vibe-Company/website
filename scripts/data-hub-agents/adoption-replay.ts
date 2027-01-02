@@ -1,7 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
-import { hash } from "../../src/lib/enterprise-series-store";
 import { eurostat, technologies } from "../../src/lib/enterprise-series";
 import type { Fact, Measure, Proof } from "../../src/lib/observations";
 import { verifyCitationRules, type CitationRule } from "./citations";
@@ -21,6 +17,10 @@ export const rows = {
 };
 type Row = { id: string; unit: string; url: string; figure: string; note: string; label: string; valueInput: number; valueOutput?: number | null; year: string };
 const release = "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2";
+const releaseProof = {
+  digest: "8474e0cc21ce3998970f8ffcfdb1b4935252f2b1f72121b6614e00703f6e6483",
+  capturedAt: "2027-01-01T12:47:16.653725Z",
+};
 const browser = "https://ec.europa.eu/eurostat/databrowser/view/isoc_e_aits/default/table?lang=en";
 const insee = "https://www.insee.fr/fr/statistiques/9025878";
 const source = "b810a06c864778a21249cf210d272bfe42393ce919aca86f4a527ca768441ed9";
@@ -72,10 +72,10 @@ export function verifyEditorial(id: string, row: Row, locale: Locale, bindings: 
     ["% d'entreprises", ["adopt-11", "adopt-12", "adopt-20"].includes(id) ? "% of businesses" : "% of enterprises"]
   )[locales.indexOf(locale)];
   if (row.id !== id || row.unit !== expectedUnit) throw Error(id + ": editorial identity or unit");
-  const tokens = (text: string) => [...text.matchAll(/\d+(?:[, .\u00a0\u202f]\d{3}(?!\d)|[.,]\d+)?/g)].map(([raw]) =>
-    Number(raw.replace(/[ \u00a0\u202f]/g, "").replace(locale === "fr" ? "," : /,/g, locale === "fr" ? "." : "")));
+  const tokens = (text: string, signed = false) => [...text.matchAll(/([+\-\u2212]?)(\d+(?:[, .\u00a0\u202f]\d{3}(?!\d)|[.,]\d+)?)/g)].map(([, sign, raw]) =>
+    (signed && /^[-\u2212]$/.test(sign) ? -1 : 1) * Number(raw.replace(/[ \u00a0\u202f]/g, "").replace(locale === "fr" ? "," : /,/g, locale === "fr" ? "." : "")));
   // Positions count dates and size thresholds as well as figures. A slash selects FR/EN positions.
-  const fields = { f: tokens(row.figure), n: tokens(row.note), l: tokens(row.label) };
+  const fields = { f: tokens(row.figure), n: tokens(row.note, id === "adopt-04" || id === "adopt-15"), l: tokens(row.label) };
   const covered = new Set<string>();
   for (const { targets, value, sourceUrl } of bindings) {
     if (row.url !== sourceUrl) throw Error(id + ": editorial source URL");
@@ -113,6 +113,43 @@ export const adoptionCitations = extracts.flatMap(([id, sourceUrl, archive, fixt
     return { id, rule, binding: numeric == null ? undefined : { value: numeric, targets, sourceUrl } };
   }));
 
+const releaseFacts = {
+  "adopt-01-1.html": ["eu.ai-use.2025", 2025, "Utilisation de l’IA dans l’UE", "AI use in the EU"],
+  "adopt-04-1.html": ["nl.ai-use-change.2026", 2026, "Hausse aux Pays-Bas depuis 2025", "Increase in the Netherlands since 2025"],
+  "adopt-15-1.html": ["eu.written-language.2026", 2026, "Analyse du langage écrit dans l’UE", "Written-language analysis in the EU"],
+  "adopt-15-2.html": ["eu.written-language-change.2026", 2026, "Hausse de l’analyse du langage écrit depuis 2025", "Increase in written-language analysis since 2025"],
+} as const;
+
+function stagePressRelease(citations: typeof adoptionCitations) {
+  const facts = Object.entries(releaseFacts).map(([fixture, [key, year, fr, en]]): Fact => {
+    const matches = citations.filter(({ rule }) => rule.fixturePath === fixture);
+    if (matches.length !== 1) throw Error(fixture + ": expected one press release citation");
+    const [{ id, rule, binding }] = matches;
+    const value = Number(rule.value);
+    if (rule.sourceUrl !== release ||
+        rule.archive.digest !== releaseProof.digest || rule.archive.capturedAt !== releaseProof.capturedAt ||
+        !Number.isFinite(value) || value !== binding?.value)
+      throw Error(fixture + ": invalid press release observation");
+    return { key, year, name: [fr, en], value, sources: [release], related: [id] };
+  });
+  const measure: Measure = {
+    dataset, metric: "eurostat.press_release_share", precision: 1, unit: ["%", "%"],
+    label: ["Parts publiées par Eurostat", "Shares reported by Eurostat"],
+    description: ["Communiqué Eurostat du 15 décembre 2026.", "Eurostat news release of 15 December 2026."],
+  };
+  const change: Measure = {
+    ...measure, metric: "eurostat.press_release_change", unit: ["points de pourcentage", "percentage points"],
+    label: ["Hausses annuelles publiées par Eurostat", "Annual increases reported by Eurostat"],
+  };
+  return {
+    proofs: { [release]: releaseProof },
+    changes: [
+      { ...measure, facts: facts.filter(fact => !fact.key.includes("-change.")) },
+      { ...change, facts: facts.filter(fact => fact.key.includes("-change.")) },
+    ],
+  };
+}
+
 // Coordinates only. Values and quality flags always come from the two pinned JSON-stat tables.
 const eu = "EU27_2020";
 const euroRows = {
@@ -141,51 +178,9 @@ const inseeRows = {
   "25": [["data.total", "o f1 l1"], ["data.250-plus", "n1"]],
 } as const;
 
-const redirects = new Map([
-  ["adopt-12", (url: string) => url + "/?lang=fra"],
-  ["adopt-18", (url: string) => url.replace("/issues/generative-ai/", "/what-we-do/capabilities/ai/research/")],
-]);
-
-// Preserve the shared verifier's redirect hold. Check the archived evidence of the
-// held rules separately because the shared verifier rejects before opening the body.
-function verifyRedirectEvidence(rule: CitationRule, finalUrl: string) {
-  const folder = join("data-archive/sources", hash(rule.sourceUrl));
-  const meta = JSON.parse(readFileSync(join(folder, "meta.json"), "utf8"));
-  const capture = [meta, ...meta.history].find(item =>
-    item.content_sha256 === rule.archive.digest && item.captured_at === rule.archive.capturedAt);
-  if (!capture || capture.http_status !== 200 || capture.original_url !== rule.sourceUrl ||
-      capture.final_url !== finalUrl || !/^\d{4}-\d\d-\d\d(?:-\d{3,})?\.html\.gz$/.test(capture.file))
-    throw Error(rule.id + ": redirect evidence metadata");
-  const body = gunzipSync(readFileSync(join(folder, capture.file)), { maxOutputLength: 32 * 1024 * 1024 });
-  const extract = readFileSync(join(import.meta.dir, "citation-rules", rule.fixturePath));
-  if (hash(body) !== rule.archive.digest || hash(extract) !== rule.sha256 || !body.includes(extract) ||
-      rule.extractor.exec(extract.toString("utf8"))?.[1] !== String(rule.value))
-    throw Error(rule.id + ": redirect evidence checksum or extract");
-}
-const blocked: Record<string, [string, string]> = {
-  "adopt-01": ["UE 2025 : communiqué 20,0 %, API 19,9 %. Le chiffre principal 2026 de 32,5 % est confirmé.", "Réconciliation Eurostat du total 2025."],
-  "adopt-04": ["Le communiqué annonce +25,5 points aux Pays-Bas. API : 33,2 % en 2025 (rupture b), 58,8 % en 2026, soit un écart arithmétique de 25,6 points.", "Clarification Eurostat sur la comparaison des deux éditions et la rupture de série."],
-  "adopt-12": ["Le communiqué archivé confirme les valeurs mais redirige vers la variante ?lang=fra.", "Capture 200 à l’URL éditoriale ou autorisation d’épingler la redirection Bpifrance dans le vérificateur."],
-  "adopt-15": ["UE analyse de texte 2026 : le communiqué et la page donnent 20,8 %, l’API donne 20,7 %. API 2025 : 11,8 %, donc +8,9 points contre +9,0 dans le communiqué.", "Réconciliation Eurostat du chiffre principal 2026 et de la hausse annuelle."],
-  "adopt-18": ["Les valeurs sont dans la capture Deloitte, dont l’URL finale a changé de chemin.", "Capture 200 à l’URL éditoriale ou autorisation d’épingler la redirection Deloitte dans le vérificateur."],
-};
-
 export function replayAdoption() {
-  const citations = adoptionCitations.filter(({ id }) => !redirects.has(id));
-  verifyCitationRules(citations.map(({ rule }) => rule));
-  for (const [id, finalUrl] of redirects) {
-    const rules = adoptionCitations.filter(item => item.id === id).map(item => item.rule);
-    for (const rule of rules) {
-      verifyRedirectEvidence(rule, finalUrl(rule.sourceUrl));
-      try {
-        verifyCitationRules([rule]);
-      } catch (error) {
-        if (error instanceof Error && error.message === "UNEXPECTED_REDIRECT") continue;
-        throw error;
-      }
-      throw Error(id + ": redirect resolved, reassess the hold");
-    }
-  }
+  verifyCitationRules(adoptionCitations.map(({ rule }) => rule));
+  const stagedPressRelease = stagePressRelease(adoptionCitations);
 
   const euro = evidence(source, control);
   const apiValue = (geo: string, year: number, tech = "ANY", size = "GE10") => {
@@ -201,7 +196,7 @@ export function replayAdoption() {
         coordinate: key, key: key.toLowerCase(), year, value: apiValue(geo, year, tech, size),
         name: technologies[tech].map(label => `${label} · ${geo} · ${size} · ${year}`) as Fact["name"],
         sources: apiUrls, flag: euro.cells.get(key)![1], related: ["adopt-" + n],
-        targets, status: (n === "01" && year === 2025) || (n === "15" && year === 2026) ? "blocked" : "staged",
+        targets, status: (n === "01" && year === 2025) || (n === "04" && year === 2025) || n === "15" ? "blocked" : "staged",
         sourceUrl: ["02", "03", "08", "09", "10"].includes(n) ? browser : release,
       };
     }));
@@ -253,8 +248,8 @@ export function replayAdoption() {
   const coverage = rows.en.map(row => {
     const id = row.id;
     const n = id.slice(-2);
-    const bindings: Binding[] = citations.filter(item => item.id === id && item.binding).map(item => item.binding!);
-    bindings.push(...eurostatCells.filter(item => item.related.includes(id) && item.targets !== "-"));
+    const bindings: Binding[] = adoptionCitations.filter(item => item.id === id && item.binding).map(item => item.binding!);
+    bindings.push(...eurostatCells.filter(item => item.status === "staged" && item.related.includes(id) && item.targets !== "-"));
     for (const [key, targets] of inseeRows[n as keyof typeof inseeRows] ?? []) {
       const fact = inseeFacts.find(fact => fact.key === key + ".2025");
       if (fact?.year !== 2025 || typeof fact.value !== "number" || fact.sources.join() !== insee)
@@ -268,25 +263,19 @@ export function replayAdoption() {
     if (n === "03") bindings.push({
       value: difference(apiValue("DE", 2026), apiValue("FR", 2026)), targets: "n2", sourceUrl: browser,
     });
-    // Redirect rules have unverified provenance in the shared verifier. Check the bilingual
-    // editorial anchors separately, while keeping the overall status blocked.
-    const editorialBindings = redirects.has(id)
-      ? adoptionCitations.filter(item => item.id === id && item.binding).map(item => item.binding!)
-      : bindings;
     const local = locales.map(locale => {
       const [localized, duplicate] = rows[locale].filter(item => item.id === id);
       if (!localized || duplicate) throw Error(id + ": editorial row count");
       const expectedYear = /^adopt-(06|07|13|14|18|19|21|22|23|24|25|27|28|29)$/.test(id) ? "2025" : "2026";
       if (localized.year !== expectedYear) throw Error(id + ": editorial year");
-      verifyEditorial(id, localized, locale, editorialBindings);
-      const hold = blocked[id];
-      return { locale, status: hold ? "blocked" : "replayed", figure: localized.figure, url: localized.url,
-        unit: localized.unit, reason: hold?.[0], unblock: hold?.[1] };
+      verifyEditorial(id, localized, locale, bindings);
+      return { locale, status: "replayed", figure: localized.figure, url: localized.url,
+        unit: localized.unit, reason: undefined, unblock: undefined };
     });
     return { id, locales: local };
   });
   if (coverage.length !== 32 || rows.fr.length !== 32) throw Error("Unexpected adoption inventory");
-  return { coverage, stagedEurostat, heldEurostat };
+  return { coverage, stagedEurostat, stagedPressRelease, heldEurostat };
 }
 
 if (import.meta.main) {
