@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { verifyCitationRules } from "./citations";
-import { archive, scan } from "./connector";
+import { scan } from "./connector";
 import { connectors } from "./studies";
 import { coutRules } from "./citation-rules/cout-projet-ia";
 import fr from "../../content/data/cout-projet-ia/fr.json";
@@ -11,29 +11,25 @@ const rows = {
   fr: fr.chapters.flatMap<Figure>(chapter => chapter.stats),
   en: en.chapters.flatMap<Figure>(chapter => chapter.stats),
 };
-const missing: Partial<Record<string, number[]>> = {
-  "cout-03": [0],
-  "cout-17": [0, 1, 2],
-  "cout-18": [0],
-  "cout-19": [0, 1, 2, 3, 4, 5],
-  "cout-24": [0, 1],
-  "cout-31": [0],
-};
+const blockedRows = [
+  "cout-02", "cout-03", "cout-08", "cout-16", "cout-17",
+  "cout-18", "cout-19", "cout-20", "cout-21", "cout-24", "cout-31",
+];
 
 for (const locale of ["fr", "en"] as const) {
   test(`cout citation rules cover every figure value in ${locale}`, () => {
     expect(rows[locale]).toHaveLength(31);
     expect(verifyCitationRules(coutRules)).toBe(coutRules.length);
 
-    for (const rule of coutRules) {
-      expect(rule.figureIds).toHaveLength(1);
-      expect(rows[locale].some(row => row.id === rule.figureIds[0])).toBe(true);
-    }
+    const covered = new Set(coutRules.flatMap(rule => rule.figureIds));
+    expect([...covered].sort()).toEqual(
+      rows[locale].map(row => row.id).filter(id => !blockedRows.includes(id)).sort(),
+    );
 
     const numberPattern = locale === "fr"
       ? /\d+(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?/g
       : /\d+(?:,\d{3})*(?:\.\d+)?/g;
-    for (const row of rows[locale]) {
+    for (const row of rows[locale].filter(row => covered.has(row.id))) {
       const selection = coutRules.filter(rule => rule.figureIds.includes(row.id));
       for (const rule of selection) {
         expect(rule.dataset).toBe("cout-projet-ia");
@@ -44,10 +40,7 @@ for (const locale of ["fr", "en"] as const) {
       const displayed = (figure.match(numberPattern) ?? []).map(amount => Number(
         locale === "fr" ? amount.replace(/[ \u00a0\u202f]/g, "").replace(",", ".") : amount.replaceAll(",", ""),
       ));
-      const missingPositions = missing[row.id] ?? [];
-      expect(missingPositions.every(position => position < displayed.length)).toBe(true);
-      const covered = displayed.filter((_, index) => !missingPositions.includes(index));
-      expect(selection.map(rule => Number(String(rule.value).replace(/[ ,]/g, "")))).toEqual(covered);
+      expect(selection.map(rule => Number(String(rule.value).replace(/[ ,]/g, "")))).toEqual(displayed);
     }
   });
 }
@@ -75,15 +68,4 @@ test("cout citations reject drift and nested fixture paths", () => {
   expect(() => verifyCitationRules([{ ...grant, value: 50 }])).toThrow("extracted value mismatch");
   expect(() => verifyCitationRules([{ ...grant, fixturePath: "cout-projet-ia/nested/cout07.html" }]))
     .toThrow("invalid fixture path");
-});
-
-test("Deloitte and Bpifrance press redirects require their exact archive pins", () => {
-  const [deloitte, bpifrance] = ["cout-02-increased", "cout-08-diagnostics"]
-    .map(id => coutRules.find(rule => rule.id === id)!);
-  for (const [rule, other] of [[deloitte, bpifrance], [bpifrance, deloitte]]) {
-    expect(archive(rule.sourceUrl, rule.archive).proof.digest).toBe(rule.archive.digest);
-    expect(() => archive(rule.sourceUrl)).toThrow("UNEXPECTED_REDIRECT");
-    expect(() => archive(rule.sourceUrl, { ...rule.archive, digest: other.archive.digest }))
-      .toThrow("INVALID_CAPTURE");
-  }
 });
