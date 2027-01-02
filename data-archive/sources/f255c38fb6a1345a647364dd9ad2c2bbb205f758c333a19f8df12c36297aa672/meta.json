@@ -2,10 +2,31 @@
   "original_url": "https://www.perplexity.ai/pro",
   "final_url": "https://www.perplexity.ai/pro",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:37.394083Z",
-  "content_sha256": "ececf0bd906df32da464134fa1d96d42a1c7fae718994d6f18a26740384a5637",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T09:02:02.638000Z",
+  "content_sha256": "0c5916d66dec4ebba4cb4aa58cbffd623e8a2edeba25187bdff4c48501af853e",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://www.perplexity.ai/pro",
+      "final_url": "https://www.perplexity.ai/pro",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:37.394083Z",
+      "content_sha256": "ececf0bd906df32da464134fa1d96d42a1c7fae718994d6f18a26740384a5637",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "prix-39"
+      ],
+      "archive_url": "https://web.archive.org/web/20261223070714/https://www.perplexity.ai/pro"
+    }
+  ],
+  "tool": "http",
+  "tool_version": "chromium-158.0.8127.0",
+  "fallback": {
+    "from": "firecrawl-local",
+    "reason": "Executable not found in $PATH: firecrawl-local. Direct HTTPS with Chromium JS rendering."
+  },
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
   "figure_ids": [
     "prix-39"
   ],
