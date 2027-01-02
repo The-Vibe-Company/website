@@ -9,9 +9,9 @@ import { GET } from "@/app/api/data-series/observations/route";
 import { dataFor, downloadUrl, extensions, fileName, formats } from "./data-hub";
 import { band, body, decoded, locales, render } from "./data-test-kit";
 import { license } from "./enterprise-series";
-import { hash, readRevisions, revisionPattern } from "./enterprise-series-store";
+import { batchBytes, hash, readRevisions, revisionPattern } from "./enterprise-series-store";
 import { addPublication, observationsDir, readObservations, selectView } from "./observation-store";
-import { endpoint, fragment, observationUrl, type Language, type Option, type View } from "./observations";
+import { endpoint, fragment, isMoney, observationUrl, type Language, type Option, type View } from "./observations";
 import { absoluteUrl, DATA_HUBS } from "./site";
 
 type Manifest = { edition: string; measures: (Option & { url: string })[] };
@@ -150,7 +150,19 @@ test("permalinks resolve the same evidence in both languages and preserve the or
     const query = { dataset, metric, edition, key: row.key };
     const en = await readPage(observationUrl("en", query));
     expect(en.rows).toHaveLength(1);
-    expect(en.rows[0]).toMatchObject({ key: row.key, value: row.value, sources: row.sources, batch: row.batch });
+    expect(en.rows[0]).toMatchObject({ key: row.key, sources: row.sources, batch: row.batch });
+    const receipt = JSON.parse(batchBytes(row.batch, observationsDir)) as Publication;
+    const fact = receipt.changes
+      .filter(change => change.dataset === dataset && change.metric === metric)
+      .flatMap(change => change.facts)
+      .find(item => item.key === row.key);
+    if (!fact) throw new Error(`Missing receipt fact for ${dataset}/${metric}/${row.key}`);
+    if (isMoney(fact.value)) {
+      expect(row).toMatchObject({ value: fact.value.fr.value, currency: fact.value.fr.currency });
+      expect(en.rows[0]).toMatchObject({ value: fact.value.en.value, currency: fact.value.en.currency });
+    } else {
+      expect(en.rows[0].value).toEqual(row.value);
+    }
     expect(en.link).toBe(pageUrl("en", dataset) + new URL(row.link).hash);
     expect(en.rows[0].link).toBe(en.link);
     expect(en.next).toBeNull();
