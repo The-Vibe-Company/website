@@ -52,7 +52,7 @@ export function verifyCitationRules(selection = rules) {
     ids.add(id);
     if (!rule.archive?.digest || !rule.archive.capturedAt || !rule.sourceUrl)
       throw Error(id + ": missing archive link");
-    if (!/^(?:(?:prix-history|coding-agents)\/)?[\w.-]+\.(html|txt|md)$/.test(rule.fixturePath)) throw Error(id + ": invalid fixture path");
+    if (!/^(?:(?:prix-history|coding-agents|cout-projet-ia)\/)?[\w.-]+\.(html|txt|md)$/.test(rule.fixturePath)) throw Error(id + ": invalid fixture path");
     const bytes = readFileSync(join(import.meta.dir, "citation-rules", rule.fixturePath));
     if (hash(bytes) !== rule.sha256) throw Error(id + ": fixture checksum");
     const extract = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
