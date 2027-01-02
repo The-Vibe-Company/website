@@ -95,24 +95,24 @@
     "sourceUrl": "https://qwenlm.github.io/blog/qwen2/",
     "finalUrl": "https://qwenlm.github.io/blog/qwen2/",
     "archiveUrl": "https://web.archive.org/web/20261223210324/https://qwenlm.github.io/blog/qwen2/",
-    "capturedAt": "2027-01-01T12:47:25.115332Z",
+    "capturedAt": "2027-01-02T13:18:45.942000Z",
     "digest": "11e2bdfaf8414e63266ef2dafb38df123283d6d8c321aeb2c694847b06703179",
-    "sha256": "8b47e39a885bd87042a9e403fe8b1627c11867bd4083351bac6f0c03d25d298d",
+    "sha256": "01945371813489bc2b581d5cc2d71b08dad104e4a34359d3d97a4f2ce261f4cb",
     "fields": [
-      "<span title='[^']+'>(June \\d+, \\d{4})</span>"
+      "<meta property=\"article:published_time\" content=\"(\\d{4}-\\d\\d-\\d\\d)T00:00:00\\+08:00\">"
     ],
     "separatePublicReplay": false
   },
   {
     "key": "rel-63",
-    "sourceUrl": "https://www.anthropic.com/news/claude-3-5-sonnet",
-    "finalUrl": "https://www.anthropic.com/news/claude-3-5-sonnet",
-    "archiveUrl": "https://web.archive.org/web/20261223044534/https://www.anthropic.com/news/claude-3-5-sonnet",
-    "capturedAt": "2027-01-01T12:47:26.566045Z",
-    "digest": "a0792814ac8e449d4b752eb5b8362cb51e188be9cdaeca0c06302ce4acbbf004",
-    "sha256": "772181f7c2415978ede267beae7631bd7d61e2b4013a556c2bea145460bbd43b",
+    "sourceUrl": "https://docs.anthropic.com/en/release-notes/api#june-20-2024",
+    "finalUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+    "archiveUrl": "https://web.archive.org/web/20250807061938/https://docs.anthropic.com/en/release-notes/api",
+    "capturedAt": "2027-01-02T13:18:59.093000Z",
+    "digest": "40b6a1c1e0985e42fcc75faf8f9c5151072ba744b7f9458b2292a4ff51ebc00f",
+    "sha256": "ed0137182aa5618105edaf4ba89aa5e6ba4ad36961c332892953d63e96f02b04",
     "fields": [
-      "<time dateTime=\"\\d{4}-\\d\\d-\\d\\d\">(Jun \\d+, \\d{4})</time>"
+      "### (June \\d+, \\d{4})\\n\\n\\* \\[Claude Sonnet 3\\.5\\]"
     ],
     "separatePublicReplay": false
   },
