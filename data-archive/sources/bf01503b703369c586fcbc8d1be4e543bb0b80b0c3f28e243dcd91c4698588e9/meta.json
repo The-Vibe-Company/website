@@ -1,0 +1,22 @@
+{
+  "original_url": "https://aistudio.google.com/docs/pricing",
+  "final_url": "https://aistudio.google.com/docs/pricing",
+  "http_status": 200,
+  "captured_at": "2027-01-02T11:40:26.390000Z",
+  "content_sha256": "d32484b7d377da65b9e0af5b4d0bdd81650368e39b040d4b42a3503df6567465",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
+  "markdown_sha256": "d32484b7d377da65b9e0af5b4d0bdd81650368e39b040d4b42a3503df6567465",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "prix-05",
+    "prix-06",
+    "prix-13",
+    "prix-14",
+    "prix-20"
+  ]
+}

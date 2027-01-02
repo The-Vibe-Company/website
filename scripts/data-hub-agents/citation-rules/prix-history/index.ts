@@ -516,6 +516,7 @@ export const historyRules: CitationRule[] = [
     "e190c642f09f93de930c14c01226a74287c0ffe5cabc4886dd3651eab583e840",
     "2024-04-02T20:09:12Z",
     ["prix-hist-68", 8, 24, 1, 2, "usd-suffix"],
+    ["prix-hist-68", 7.3, 22, 1, 2, "eur"],
   ),
   // mistral-large-2402
   ...prices(

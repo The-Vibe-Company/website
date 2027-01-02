@@ -1,0 +1,18 @@
+{
+  "original_url": "https://docs.grok.com/developers/models",
+  "final_url": "https://docs.grok.com/developers/models",
+  "http_status": 200,
+  "captured_at": "2027-01-02T11:40:43.234000Z",
+  "content_sha256": "25712998b3017bb34de8375dfe7e8cd86c426b638cbcbc202250e93f73ee3dfb",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "FR",
+  "displayed_currency": "USD",
+  "markdown_sha256": "25712998b3017bb34de8375dfe7e8cd86c426b638cbcbc202250e93f73ee3dfb",
+  "markdown_file": "2027-01-02.md.gz",
+  "figure_ids": [
+    "prix-07"
+  ]
+}

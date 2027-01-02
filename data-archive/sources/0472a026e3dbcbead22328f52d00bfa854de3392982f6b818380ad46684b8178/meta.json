@@ -2,9 +2,9 @@
   "original_url": "https://gemini.google/subscriptions/",
   "final_url": "https://gemini.google/subscriptions/",
   "http_status": 200,
-  "captured_at": "2027-01-02T08:59:59.893000Z",
-  "content_sha256": "610d2e5eaddc83ff0f8b02c3c24a80043ce43e03edd84d9eea190c1a60b4f181",
-  "file": "2027-01-02.html.gz",
+  "captured_at": "2027-01-02T11:46:16.625000Z",
+  "content_sha256": "34d224964529f0cd75595b4210e9ecbd27d0f6f1ab8e84da99f671def3e20813",
+  "file": "2027-01-02-002.html.gz",
   "history": [
     {
       "original_url": "https://gemini.google/subscriptions/",
@@ -19,16 +19,36 @@
         "prix-29"
       ],
       "archive_url": "https://web.archive.org/web/20270101101544/https://gemini.google/subscriptions/"
+    },
+    {
+      "original_url": "https://gemini.google/subscriptions/",
+      "final_url": "https://gemini.google/subscriptions/",
+      "http_status": 200,
+      "captured_at": "2027-01-02T08:59:59.893000Z",
+      "content_sha256": "610d2e5eaddc83ff0f8b02c3c24a80043ce43e03edd84d9eea190c1a60b4f181",
+      "file": "2027-01-02.html.gz",
+      "tool": "http",
+      "tool_version": "bun-1.4.2",
+      "fallback": {
+        "from": "firecrawl-local",
+        "reason": "Executable not found in $PATH: \"firecrawl-local\""
+      },
+      "capture_ip_country": "FR",
+      "displayed_currency": "EUR",
+      "figure_ids": [
+        "prix-27",
+        "prix-28",
+        "prix-29"
+      ],
+      "archive_url": "https://web.archive.org/web/20270101101544/https://gemini.google/subscriptions/"
     }
   ],
-  "tool": "http",
-  "tool_version": "bun-1.4.2",
-  "fallback": {
-    "from": "firecrawl-local",
-    "reason": "Executable not found in $PATH: \"firecrawl-local\""
-  },
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
   "capture_ip_country": "FR",
   "displayed_currency": "EUR",
+  "markdown_sha256": "8bd8a116b9dcd5787176a1b6f9bc2e3c7a2ff4fd19bdafd562fd21541a27a208",
+  "markdown_file": "2027-01-02-002.md.gz",
   "figure_ids": [
     "prix-27",
     "prix-28",
