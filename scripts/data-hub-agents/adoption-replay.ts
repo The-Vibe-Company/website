@@ -59,6 +59,7 @@ const temporalAnchors: Record<string, [RegExp, RegExp]> = {
   "adopt-15": [/par rapport à 2025/, /compared with 2025/],
   "adopt-16": [/vs 2025/, /vs 2025/],
   "adopt-17": [/à un chiffre dans presque toutes/, /single digits across nearly all/],
+  "adopt-18": [/la moitié.*un tiers/, /half.*one-third/],
   "adopt-19": [/plus d'un million.*sur un an/, /over 1 million.*year-over-year/],
   "adopt-31": [/Six mois plus tôt.*un an plus tôt.*15 décembre 2026/,
     /Six months earlier.*a year earlier.*December 15, 2026/],
