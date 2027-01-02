@@ -1,0 +1,15 @@
+{
+  "original_url": "https://developers.googleblog.com/en/gemini-2-family-expands/",
+  "final_url": "https://developers.googleblog.com/en/gemini-2-family-expands/",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:18:26.764664Z",
+  "content_sha256": "727f8c6de184c104ac1f413b77710a92f284c9be7aa112a63cb0de0f5eddf8b1",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "curl",
+  "figure_ids": [
+    "prix-hist-31"
+  ],
+  "operator": "Data Hub",
+  "retrieved_at": "2027-01-02T12:18:26.764664+00:00"
+}

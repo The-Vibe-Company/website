@@ -1,0 +1,15 @@
+{
+  "original_url": "https://openai.com/fr-FR/policies/services-agreement/",
+  "final_url": "https://openai.com/fr-FR/policies/services-agreement/",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:19:15.791325Z",
+  "content_sha256": "131a046b52fc4eab97acc4d5db60cd4169690645325c44dc75fa3687a2562acd",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "curl",
+  "figure_ids": [
+    "prix-31"
+  ],
+  "operator": "Data Hub",
+  "retrieved_at": "2027-01-02T12:19:15.791325+00:00"
+}
