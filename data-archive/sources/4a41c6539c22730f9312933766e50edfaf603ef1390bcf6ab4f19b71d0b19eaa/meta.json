@@ -1,0 +1,16 @@
+{
+  "original_url": "https://arquivo.pt/wayback/20250918001842id_/https://ai.google.dev/gemini-api/docs/pricing",
+  "final_url": "https://arquivo.pt/wayback/20250918001842id_/https://ai.google.dev/gemini-api/docs/pricing",
+  "http_status": 200,
+  "captured_at": "2025-09-18T00:18:42Z",
+  "content_sha256": "184287101a1a19339179f68b89f495f46cc5425fa3f1f7c8c602174bccf50cf2",
+  "file": "2025-09-18.html.gz",
+  "history": [],
+  "tool": "arquivo.pt",
+  "figure_ids": [
+    "prix-hist-31"
+  ],
+  "archive_url": "https://arquivo.pt/wayback/20250918001842id_/https://ai.google.dev/gemini-api/docs/pricing",
+  "operator": "Data Hub",
+  "retrieved_at": "2027-01-02T12:21:00.004040+00:00"
+}
