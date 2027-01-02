@@ -1,0 +1,16 @@
+{
+  "original_url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+  "final_url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+  "http_status": 200,
+  "captured_at": "2027-01-02T12:19:15.603529Z",
+  "content_sha256": "0f97485309937c7ae4870f5cccc637a53f278d1c297a1534158ff43773af16fd",
+  "file": "2027-01-02.html.gz",
+  "history": [],
+  "tool": "curl",
+  "displayed_currency": "USD",
+  "figure_ids": [
+    "prix-31"
+  ],
+  "operator": "Data Hub",
+  "retrieved_at": "2027-01-02T12:19:15.603529+00:00"
+}
