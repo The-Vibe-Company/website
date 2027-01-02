@@ -3,11 +3,12 @@ import { batchBytes, readRevisions } from "../../src/lib/enterprise-series-store
 import { observationsDir } from "../../src/lib/observation-store";
 import type { Publication } from "../../src/lib/observations";
 import { editorial, normalizeFact } from "./connector";
+import { subscriptionCapture } from "./subscriptions";
 import { registry } from "./observations";
 import { capture, storeCapture } from "./capture";
 
 async function primary(url: string) {
-  return (await capture(url)).body.toString("utf8");
+  return (await capture(url, subscriptionCapture(url))).body.toString("utf8");
 }
 
 export async function recheck(pub: Publication, read = primary) {
@@ -60,7 +61,7 @@ if (import.meta.main) {
     const pub: Publication = JSON.parse(batchBytes(ref, observationsDir));
     const readings = new Map<string, Awaited<ReturnType<typeof capture>>>();
     const sources = await recheck(pub, async url => {
-      const reading = await capture(url, { requireCountry, requireCurrency });
+      const reading = await capture(url, { requireCountry, requireCurrency, ...subscriptionCapture(url) });
       if (values.store) readings.set(url, reading);
       return reading.body.toString("utf8");
     });

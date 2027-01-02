@@ -2,10 +2,34 @@
   "original_url": "https://chatgpt.com/fr-FR/pricing/",
   "final_url": "https://chatgpt.com/fr-FR/pricing/",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:25.283961Z",
-  "content_sha256": "681b15ee9e01281c8910ade06ebd1ff5c659885900a1ae4ad9b8e78b045d9be3",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T08:59:58.716000Z",
+  "content_sha256": "34e9232973db45087af1a63ae77d7858c75ed704bf2fca7ce7e92e630d844d37",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://chatgpt.com/fr-FR/pricing/",
+      "final_url": "https://chatgpt.com/fr-FR/pricing/",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:25.283961Z",
+      "content_sha256": "681b15ee9e01281c8910ade06ebd1ff5c659885900a1ae4ad9b8e78b045d9be3",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "coding-04",
+        "coding-40",
+        "coding-41",
+        "prix-21",
+        "prix-22"
+      ]
+    }
+  ],
+  "tool": "http",
+  "tool_version": "bun-1.4.2",
+  "fallback": {
+    "from": "firecrawl-local",
+    "reason": "Executable not found in $PATH: \"firecrawl-local\""
+  },
+  "capture_ip_country": "FR",
+  "displayed_currency": "EUR",
   "figure_ids": [
     "coding-04",
     "coding-40",
