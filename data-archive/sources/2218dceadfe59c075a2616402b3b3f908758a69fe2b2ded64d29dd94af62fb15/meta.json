@@ -2,10 +2,30 @@
   "original_url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
   "final_url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
   "http_status": 200,
-  "captured_at": "2027-01-01T12:47:34.555855Z",
-  "content_sha256": "61c8c4a042cebf881a147ed980fdb47f7147bc7749a91ee8295c8f15bef956e6",
-  "file": "2027-01-01.html.gz",
-  "history": [],
+  "captured_at": "2027-01-02T14:38:08.514000Z",
+  "content_sha256": "606d5cc1d2b3923ab25d07ed501b8784fca72f362649d652ca668672a4195bd9",
+  "file": "2027-01-02.html.gz",
+  "history": [
+    {
+      "original_url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+      "final_url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+      "http_status": 200,
+      "captured_at": "2027-01-01T12:47:34.555855Z",
+      "content_sha256": "61c8c4a042cebf881a147ed980fdb47f7147bc7749a91ee8295c8f15bef956e6",
+      "file": "2027-01-01.html.gz",
+      "figure_ids": [
+        "bench-10",
+        "ow-22"
+      ],
+      "archive_url": "https://web.archive.org/web/20261222173246/https://artificialanalysis.ai/models/mistral-5-0-flash"
+    }
+  ],
+  "tool": "firecrawl-local",
+  "tool_version": "0.1.1",
+  "capture_ip_country": "US",
+  "displayed_currency": "USD",
+  "markdown_sha256": "8e9b06e3714318f6911ab48c38bd2fd8d458c5085524315e5445300c23dc4895",
+  "markdown_file": "2027-01-02.md.gz",
   "figure_ids": [
     "bench-10",
     "ow-22"
