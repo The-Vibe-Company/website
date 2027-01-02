@@ -536,15 +536,26 @@ def extract_eurostat(page: Page, source: dict[str, Any], fetch: Callable[[str], 
     return Extraction([f"updated {data['updated']}", f"last period {periods[-1]}"], data["label"])
 
 
+def github_stars(body: bytes, repository: str) -> tuple[int, bytes]:
+    """GitHub repeats the sidebar. All copies for this exact path must agree."""
+    pattern = (rb'"stargazerCount":([0-9]+),"watcherCount":[0-9]+,"forksCount":[0-9]+,'
+               rb'"stargazersPath":"/' + re.escape(repository.encode()) + rb'/stargazers"')
+    matches = list(re.finditer(pattern, body))
+    if len({m[1] for m in matches}) != 1:
+        raise ExtractionError(f"missing or inconsistent star count for {repository}")
+    return int(matches[0][1]), matches[0][0]
+
+
 def extract_github_stars(page: Page, source: dict[str, Any], fetch: Callable[[str], Page]) -> Extraction:
     """Exact counts from the public pages: the anonymous GitHub API is limited to 60 calls an hour."""
     signals = []
     for repository in source["repositories"]:
-        text = fetch(f"https://github.com/{repository}").text
-        count = re.search(r'"stargazerCount":(\d+)', text)
-        if not count:
-            raise ExtractionError(f"star count not found for {repository}")
-        signals.append(f"{repository} | {count.group(1)}")
+        url = f"https://github.com/{repository}"
+        response = page if source.get("url") == url else fetch(url)
+        if response.url != url:
+            raise ExtractionError(f"unexpected redirect for {repository}")
+        count, _ = github_stars(response.content, repository)
+        signals.append(f"{repository} | {count}")
     return Extraction(signals, "\n".join(signals))
 
 
