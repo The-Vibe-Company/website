@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { replayCoding } from "./replay";
 import type { CitationRule } from "../../citations";
+import { starRules } from "./stars";
 
 const survey = {
   sourceUrl: "https://survey.stackoverflow.co/2026/ai",
@@ -30,6 +31,7 @@ function percentage(id: string, extractor: RegExp, value: number) {
 }
 
 export const codingRules: CitationRule[] = [
+  ...starRules,
   {
     ...leaders,
     ...percentage("coding-29", /Claude Code \((\d+)%\)/, 66),
